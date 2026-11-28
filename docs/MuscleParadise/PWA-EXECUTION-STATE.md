@@ -18,6 +18,16 @@ LAST_KNOWN_EVIDENCE=evidence/2026-11-27/MEM-03/current-run.md و فایل‌ها
 
 در تعارض، تصمیم scope با ADR/تصمیم مالک، متن acceptance با کارت canonical، رفتار با کد و تست همان مسیر، و status اجرایی با آخرین شاهد پالایش‌شده تعیین می‌شود. Snapshotهای تاریخی، دیاگرام‌ها، screenshotها، artifact package، mock، skipped test و CI روی SHA دیگر acceptance محصول را ثابت نمی‌کنند.
 
+## ROUND 5/9 — گیت بررسی فیش (STAFF-05)
+
+```text
+NEW_GATES=1 (RECEIPT_REVIEW_CONTRACT) · MUTATIONS_PROVEN=2 · STAFF_GATED=66 · STAFF_PAGES=12
+```
+
+- بررسی فیش فقط از `approve`/`reject` می‌گذرد؛ `verify` (بی‌actor/بی‌دلیل) ممنوع.
+- بازخوانی صف بعد از هر نوشتن؛ دلیل رد ≥۳؛ متن نتیجه از `status` سرور.
+- شاهد: `evidence/2026-11-27/RECEIPT-REVIEW/` و `evidence/2026-11-27/ROUND-5/gates.txt`.
+
 ## Latest continuation — ROUND 4/9: gate چت، gate مالی، رزرو کلاس
 
 ```text

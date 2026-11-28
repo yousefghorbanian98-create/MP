@@ -2,6 +2,16 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## Current follow-up — ROUND 5/9: RECEIPT_REVIEW_CONTRACT (STAFF-05) (2026-11-28 UTC)
+
+STATE_LAST_UPDATED=2026-11-28T22:20:00Z
+ROUND=5/9 · ORDER=v11-final
+STAFF_GATED=66 · STAFF_PAGES=12 · MEMBER_ROUTES=11 · MEMBER_SCREENS=11 · TODO_DONE=7 · OPEN_TESTIDS=0
+NEW_GATES=1 (G9 RECEIPT_REVIEW_CONTRACT) · MUTATIONS_PROVEN=2 (M17 · M18b؛ M18 بی‌اثر ثبت شد)
+STAFF-05/PWA-44=PARTIAL (بسته‌تر) — بررسی فیش فقط approve/reject (نه verify)؛ بازخوانی صف الزامی؛
+  دلیل رد ≥۳ در بدنه؛ نمایش «وضعیت سرور» بعد از عمل. GAP: `verify` بی‌actor/بی‌دلیل · مشاهدهٔ private فیش دستگاه‌محور
+LINT_LOCAL=pass · RELEASE=NO-GO
+
 ## Current follow-up — ROUND 4/9: CHAT_NO_OPTIMISTIC · PAYMENT_NO_APPROVE · رزرو کلاس با وضعیت سرور (2026-11-27 UTC)
 
 STATE_LAST_UPDATED=2026-11-28T21:40:00Z

@@ -1,0 +1,10 @@
+# ROUND 5/9 — RECEIPT_REVIEW_CONTRACT (G9) + وضعیت سرور در صف بررسی فیش
+mp-app/studio/src/components/ReceiptQueue.tsx
+mp-app/studio/tests/receiptReviewGate.test.tsx
+evidence/2026-11-27/RECEIPT-REVIEW/result.md
+evidence/2026-11-27/RECEIPT-REVIEW/mutation-proof.txt
+evidence/2026-11-27/ROUND-5/gates.txt
+.finn/state/STATE.md
+docs/MuscleParadise/PWA-EXECUTION-STATE.md
+docs/MuscleParadise/SESSION_HANDOFF.md
+scripts/allowlists/ROUND-5.txt

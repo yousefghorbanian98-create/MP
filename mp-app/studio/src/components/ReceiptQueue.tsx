@@ -28,6 +28,10 @@ export function ReceiptQueue() {
   const [error, setError] = useState<string | null>(null);
   const [rejecting, setRejecting] = useState<PaymentRow | null>(null);
   const [reason, setReason] = useState("");
+  // وضعیتِ پاسخ سرور برای همان ردیف (نه حذف خوش‌بینانه، نه متن ثابت).
+  const [result, setResult] = useState<{ id: number; action: "approve" | "reject"; status: string } | null>(
+    null,
+  );
 
   const load = useCallback(() => {
     setLoading(true);
@@ -48,8 +52,10 @@ export function ReceiptQueue() {
   async function approve(row: PaymentRow) {
     setBusyId(row.id);
     setError(null);
+    setResult(null);
     try {
-      await approveReceipt(row.id);
+      const res = await approveReceipt(row.id);
+      setResult({ id: row.id, action: "approve", status: String(res?.status ?? "unknown") });
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "تأیید فیش ناموفق بود");
@@ -62,8 +68,10 @@ export function ReceiptQueue() {
     if (!rejecting || reason.trim().length < 3) return;
     const target = rejecting;
     setBusyId(target.id);
+    setResult(null);
     try {
-      await rejectReceipt(target.id, reason.trim());
+      const res = await rejectReceipt(target.id, reason.trim());
+      setResult({ id: target.id, action: "reject", status: String(res?.status ?? "unknown") });
       setRejecting(null);
       setReason("");
       await load();
@@ -88,6 +96,16 @@ export function ReceiptQueue() {
       </p>
 
       {error && <Alert className="mt-3" type="error" showIcon message={error} role="alert" />}
+
+      {result && (
+        <p
+          data-testid={`review-result-${result.id}`}
+          className={result.action === "approve" ? "mt-3 text-xs text-emerald-300" : "mt-3 text-xs text-gold"}
+        >
+          {result.action === "approve" ? "تأیید ثبت شد" : "رد ثبت شد"} · وضعیت سرور: {result.status} · فقط
+          بازخوانی صف تعیین می‌کند ردیف مانده یا رفته است
+        </p>
+      )}
 
       {loading ? (
         <div className="mt-4 flex justify-center">

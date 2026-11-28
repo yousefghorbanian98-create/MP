@@ -1,0 +1,25 @@
+# RECEIPT_REVIEW_CONTRACT — اثبات جهش (ROUND 5)
+branch: arena/3c08bfbd-mp · base_sha: 33b7751
+gate: mp-app/studio/tests/receiptReviewGate.test.tsx
+
+== baseline ==
+      Tests  4 passed (4)
+
+== MUTATION M17 — حذف بازخوانی صف بعد از تأیید ==
+   × RECEIPT_REVIEW_CONTRACT > تأیید: POST بدون دلیل، سپس بازخوانی صف و نمایش وضعیت سرور 743ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 passed (4)
+
+== MUTATION M18 (اجرای اول: بی‌اثر — ثبت صادقانه) ==
+   متن ثابت «failed» گذاشته شد و stub همان failed را برمی‌گرداند ⇒ محافظه‌کارانه قرمز نشد.
+   جهش به وضعیت خوش‌بینانه بازنویسی شد ⇒ M18b.
+== MUTATION M18 — وضعیت ثابت کلاینت به‌جای status سرور ==
+      Tests  4 passed (4)
+
+restore: src/components/ReceiptQueue.tsx: OK
+
+== MUTATION M18b — وضعیت ثابت «paid» برای رد (به‌جای failed سرور) ==
+   × RECEIPT_REVIEW_CONTRACT > رد: دلیل ≥۳ کاراکتر در بدنه و نتیجه از status سرور 2261ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 passed (4)
+restore: src/components/ReceiptQueue.tsx: OK
