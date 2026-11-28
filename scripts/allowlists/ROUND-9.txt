@@ -1,0 +1,14 @@
+# ROUND 9/9 — GATE_INDEX_COMPLETE (G11) + گزارش پایان استیج
+mp-app/studio/tests/gateIndexGate.test.tsx
+mp-app/studio/tests/moneySourceGate.test.tsx
+docs/MuscleParadise/GATES-INDEX.md
+docs/MuscleParadise/STAGE-9-RELEASE-REPORT.md
+docs/MuscleParadise/PWA-EXECUTION-STATE.md
+docs/MuscleParadise/SESSION_HANDOFF.md
+docs/MuscleParadise/architecture/interaction-map-2026-11-19.md
+docs/MuscleParadise/architecture/interaction-map.json
+evidence/2026-11-27/GATE-INDEX/result.md
+evidence/2026-11-27/GATE-INDEX/mutation-proof.txt
+evidence/2026-11-27/ROUND-9/gates.txt
+.finn/state/STATE.md
+scripts/allowlists/ROUND-9.txt

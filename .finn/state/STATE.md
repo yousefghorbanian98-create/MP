@@ -2,6 +2,19 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## STAGE 9 CLOSED — ROUND 9/9: GATE_INDEX_COMPLETE + گزارش پایان استیج (2026-11-28 UTC)
+
+ROUND=9/9 (پایان استیج)
+MEMBER_ROUTES=11 · MEMBER_SCREENS=11 · STAFF_GATED=66 · STAFF_PAGES=12 · TODO_DONE=7 · OPEN_TESTIDS=0
+NEW_GATES=11 (G1…G11، همه با جهش قرمز) · MUTATIONS_PROVEN=26 (+۳ اجرای اولِ بی‌اثر که ثبت شد)
+G11=GATE_INDEX_COMPLETE — فهرست ۱۱ گیت ↔ فایل ↔ ≥۲ تست ↔ ستون جهش (M25/M26 قرمز)
+REPORT=docs/MuscleParadise/STAGE-9-RELEASE-REPORT.md · INDEX=docs/MuscleParadise/GATES-INDEX.md
+SUITE: studio 76 files / 516 passed | 15 skipped · backend 1426 passed | 1 pre-existing failure | 2 skipped
+GATES_LOCAL: ruff check pass · ruff format --check 424 · docs_gate 38/635 · interaction_map 33/163 رانش ۰
+BLOCKED: MEM-16 (policy آفلاین) · تأیید حضور مربی · roster نام‌دار · ADR-008 (Proposed)
+OWNER_DECISION: audit برای `POST /payments/{id}/verify` · برنامهٔ بین‌شعبه‌ای
+RELEASE=NO-GO
+
 ## Current follow-up — ROUND 8/9: A11Y_KEYBOARD_AND_RTL (STAFF-08) (2026-11-28 UTC)
 
 ROUND=8/9

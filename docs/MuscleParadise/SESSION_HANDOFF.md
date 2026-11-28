@@ -2,6 +2,16 @@
 
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
 
+## پایان استیج ۹ — دور ۹/۹
+
+```text
+NEW_GATES=11 · MUTATIONS_PROVEN=26 · STAFF_GATED=66 · TODO_DONE=7 · RELEASE=NO-GO
+```
+
+- فهرست دروازه‌ها: `docs/MuscleParadise/GATES-INDEX.md` (قفل‌شده با `gateIndexGate.test.tsx`).
+- گزارش پایان: `docs/MuscleParadise/STAGE-9-RELEASE-REPORT.md`.
+- باز: MEM-16 (policy آفلاین) · تأیید حضور مربی · roster نام‌دار · ADR-008 · audit `verify`.
+
 ## دور ۸/۹ — گیت کیبورد و RTL
 
 ```text

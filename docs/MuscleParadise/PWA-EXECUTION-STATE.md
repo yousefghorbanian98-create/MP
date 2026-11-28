@@ -18,6 +18,17 @@ LAST_KNOWN_EVIDENCE=evidence/2026-11-27/MEM-03/current-run.md و فایل‌ها
 
 در تعارض، تصمیم scope با ADR/تصمیم مالک، متن acceptance با کارت canonical، رفتار با کد و تست همان مسیر، و status اجرایی با آخرین شاهد پالایش‌شده تعیین می‌شود. Snapshotهای تاریخی، دیاگرام‌ها، screenshotها، artifact package، mock، skipped test و CI روی SHA دیگر acceptance محصول را ثابت نمی‌کنند.
 
+## STAGE 9 CLOSED — دور ۹/۹: GATE_INDEX_COMPLETE + گزارش پایان
+
+```text
+NEW_GATES=11 (G1…G11) · MUTATIONS_PROVEN=26 · STAFF_GATED=66 · STAFF_PAGES=12 · RELEASE=NO-GO
+studio 76 files / 516 passed | 15 skipped · backend 1426 passed | 1 pre-existing failure
+```
+
+- `GATES-INDEX.md` فهرست یکتای ۱۱ دروازه؛ `gateIndexGate.test.tsx` آن را به کد وصل می‌کند.
+- گزارش کامل پایان استیج: [`STAGE-9-RELEASE-REPORT.md`](./STAGE-9-RELEASE-REPORT.md).
+- باز/ادعانشده: MEM-16 (policy آفلاین)، تأیید حضور مربی، roster نام‌دار، ADR-008، audit `verify`.
+
 ## ROUND 8/9 — گیت کیبورد/RTL (STAFF-08)
 
 ```text

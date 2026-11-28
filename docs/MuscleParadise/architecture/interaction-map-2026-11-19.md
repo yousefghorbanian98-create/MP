@@ -120,7 +120,7 @@ python3 scripts/interaction_map.py --check
 | GET | `/api/v1/expenses/*/receipt` | grant:finance.read, permission | manager, admin, super_admin | بله |
 | POST | `/api/v1/expenses/*/receipt` | grant:finance.write, permission | manager, admin, super_admin | بله |
 
-تست: `mp-app/studio/tests/expenseReceipt.test.tsx`، `mp-app/studio/tests/expensesPage.test.tsx`
+تست: `mp-app/studio/tests/expenseReceipt.test.tsx`، `mp-app/studio/tests/expensesPage.test.tsx`، `mp-app/studio/tests/moneySourceGate.test.tsx`
 
 ### Finance
 
@@ -194,7 +194,7 @@ python3 scripts/interaction_map.py --check
 
 ### Programs
 
-دکمه 9 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 7 · ورودی 1 · عدد 0 · انتخاب 0 · دیالوگ 1
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
