@@ -1,0 +1,18 @@
+# MONEY_SERVER_SOURCE — اثبات جهش (ROUND 7)
+branch: arena/3c08bfbd-mp · base_sha: 697e102
+gate: mp-app/studio/tests/moneySourceGate.test.tsx
+
+== baseline ==
+      Tests  5 passed (5)
+
+== MUTATION M21 — صفرگذاری به‌جای نامعلوم (total_rial ?? 0) ==
+   × MONEY_SERVER_SOURCE > Expenses با total_rial غایب «—» نشان می‌دهد، نه صفر 382ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 4 passed (5)
+
+== MUTATION M22 — جمع دستی کلاینت روی هزینه‌ها (reduce) ==
+   × MONEY_SERVER_SOURCE > هیچ سطح مالی جمع دستی مبلغ نمی‌سازد 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 4 passed (5)
+
+restore: src/pages/Expenses.tsx: OK

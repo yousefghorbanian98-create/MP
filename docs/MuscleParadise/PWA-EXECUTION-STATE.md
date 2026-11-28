@@ -18,6 +18,16 @@ LAST_KNOWN_EVIDENCE=evidence/2026-11-27/MEM-03/current-run.md و فایل‌ها
 
 در تعارض، تصمیم scope با ADR/تصمیم مالک، متن acceptance با کارت canonical، رفتار با کد و تست همان مسیر، و status اجرایی با آخرین شاهد پالایش‌شده تعیین می‌شود. Snapshotهای تاریخی، دیاگرام‌ها، screenshotها، artifact package، mock، skipped test و CI روی SHA دیگر acceptance محصول را ثابت نمی‌کنند.
 
+## ROUND 7/9 — گیت منبع سروری عدد مالی (STAFF-06)
+
+```text
+NEW_GATES=1 (MONEY_SERVER_SOURCE) · MUTATIONS_PROVEN=2
+```
+
+- صفر `reduce`/جمع دستی مبلغ در Expenses/Finance/Analytics/PeriodReport/Ledger.
+- نامعلوم «—» نه صفر؛ سود فقط با `complete=true` و عدد سرور.
+- شاهد: `evidence/2026-11-27/{MONEY-SOURCE,ROUND-7}`.
+
 ## ROUND 6/9 — گیت حقیقت سرور در بازبینی برنامه (STAFF-03)
 
 ```text
