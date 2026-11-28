@@ -270,7 +270,7 @@
       "components": [],
       "controls": {
         "buttons": 0,
-        "inputs": 0,
+        "inputs": 1,
         "numbers": 0,
         "selects": 0,
         "modals": 0
@@ -304,6 +304,38 @@
             "member",
             "coach",
             "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "bookClass",
+          "method": "POST",
+          "path": "/api/v1/classes/book",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "member",
+            "coach",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "cancelClassBooking",
+          "method": "POST",
+          "path": "/api/v1/classes/cancel",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "member",
+            "coach",
             "manager",
             "admin",
             "super_admin"

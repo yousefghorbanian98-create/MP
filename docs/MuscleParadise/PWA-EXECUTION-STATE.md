@@ -18,6 +18,19 @@ LAST_KNOWN_EVIDENCE=evidence/2026-11-27/MEM-03/current-run.md و فایل‌ها
 
 در تعارض، تصمیم scope با ADR/تصمیم مالک، متن acceptance با کارت canonical، رفتار با کد و تست همان مسیر، و status اجرایی با آخرین شاهد پالایش‌شده تعیین می‌شود. Snapshotهای تاریخی، دیاگرام‌ها، screenshotها، artifact package، mock، skipped test و CI روی SHA دیگر acceptance محصول را ثابت نمی‌کنند.
 
+## Latest continuation — ROUND 4/9: gate چت، gate مالی، رزرو کلاس
+
+```text
+MEMBER_ROUTES=11 · MEMBER_SCREENS=11 · STAFF_GATED=66 · STAFF_PAGES=12 · TODO_DONE=7 · OPEN_TESTIDS=0
+NEW_GATES=3 (CHAT_NO_OPTIMISTIC · PAYMENT_NO_APPROVE · BOOKING_STATUS_FROM_SERVER) + گسترش sweep
+MUTATIONS_PROVEN=5 · NEW_ENDPOINTS=0 · TESTS_ADDED=9 · RELEASE=NO-GO
+```
+
+- چت: هر POST پیام با بازخوانی GET همراه است و متن نمایشی متن سرور است (`M12b` قرمز).
+- مالی: «رسید تأیید شد/پرداخت شد» در UI ممنوع؛ نوشتن مالی بدون بازخوانی ممنوع (`M13a/M13b` قرمز).
+- کلاس: رزرو/لغو با `POST /classes/book|cancel` و وضعیت از پاسخ سرور (`confirmed|waitlisted|cancelled`)؛ شمارش‌ها فقط بازخوانی سرور (`M14/M15b` قرمز).
+- گیت‌ها: `evidence/2026-11-27/ROUND-4/gates.txt` · جمع‌بندی: `evidence/2026-11-27/MEM-CLOSE/round-4.md`.
+
 ## Latest continuation — ROUND 3/9 (phase B): STAFF-02 detail/edit · STAFF-04 classes
 
 ```text

@@ -2,6 +2,27 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## Current follow-up — ROUND 4/9: CHAT_NO_OPTIMISTIC · PAYMENT_NO_APPROVE · رزرو کلاس با وضعیت سرور (2026-11-27 UTC)
+
+STATE_LAST_UPDATED=2026-11-28T21:40:00Z
+ROUND=4/9 · ORDER=v11-final (standing orders 2026-11-28)
+MAIN_AT_ROUND_START=6facc52 (PR #37 هنوز merge نشده بود؛ behind=0 ⇒ merge لازم نبود، ثبت شد)
+MEMBER_ROUTES=11
+MEMBER_SCREENS=11
+STAFF_GATED=66 (۲۳ GET + ۳۴ POST + ۴ PATCH + ۲ PUT + ۳ DELETE؛ حدِ پایین هر متد در تست قفل است)
+STAFF_PAGES=12 (بدون تغییر — صفحهٔ تازه نداشتیم)
+TODO_DONE=7
+OPEN_TESTIDS=0
+NEW_GATES=3 (G6 CHAT_NO_OPTIMISTIC · G7 PAYMENT_NO_APPROVE · G8 BOOKING_STATUS_FROM_SERVER) + گسترش G1
+MEM-14/GATE=DONE (این بند) — هر POST پیام باید بازخوانی GET داشته باشد؛ متنِ نمایشی متنِ سرور است؛ M12b قرمز
+MEM-12/GATE=DONE (این بند) — متن ادعای پرداخت/رسید + نوشتن بدون بازخوانی ممنوع؛ M13a/M13b قرمز
+STAFF-04/PWA-43=PARTIAL (بسته‌تر) — رزرو/لغو از UI با `{class_id, member_id}` و وضعیت از پاسخ سرور؛ شمارش‌ها فقط بازخوانی سرور
+MUTATIONS_PROVEN=5 این دور (M12b · M13a · M13b · M14 · M15b · M16 روی بک‌اند) — دو اجرای اولِ ناقص صادقانه ثبت شد
+NEW_ENDPOINTS=0 · TESTS_ADDED=9 (۱ چت + ۳ مالی + ۵ رزرو)
+LINT_LOCAL=pass (ruff + studio tsc/eslint قبل از commit)
+CROSSWALK_DIRTY=no (بازتولید پایان دور)
+RELEASE=NO-GO
+
 ## Current follow-up — ROUND 3/9 phase B: STAFF-02 detail/edit + STAFF-04 classes/check-in + 5 vector gates (2026-11-27 UTC)
 
 STATE_LAST_UPDATED=2026-11-28T20:30:00Z

@@ -1,7 +1,14 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import { Button, Input } from "antd";
 import { useMotionPreset } from "../lib/motion";
-import { fetchCheckinFeed, fetchClasses } from "../lib/api";
+import {
+  bookClass,
+  cancelClassBooking,
+  fetchCheckinFeed,
+  fetchClasses,
+  type ClassBookingResult,
+} from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { fa } from "../lib/useApi";
 import { toDate } from "../lib/clock";
@@ -18,7 +25,10 @@ import { toDate } from "../lib/clock";
  *  ۲. **فهرست نام‌دار رزروها endpoint ندارد.** `GAP:` هیچ مسیری رزروهای یک
  *     کلاس را با نام عضو برنمی‌گرداند؛ پس این صفحه «roster» جعلی نمی‌سازد و
  *     نبودش را صریح می‌نویسد.
- *  ۳. **حضور ادعا نمی‌شود.** `POST /face/checkin` فقط توسط خود عضو (یا
+ *  ۳. **رزرو/لغو یک‌طرفه نیست.** `POST /classes/book|cancel` وضعیت را از سرور
+ *     برمی‌گرداند (`confirmed` / `waitlisted` / `cancelled`) و همان نمایش داده
+ *     می‌شود؛ سپس فهرست دوباره از سرور خوانده می‌شود (شمارش‌ها دستی +/- نمی‌شوند).
+ *  ۴. **حضور ادعا نمی‌شود.** `POST /face/checkin` فقط توسط خود عضو (یا
  *     دستگاه پذیرش با توکن همان عضو) صدا زده می‌شود و `result`/`denial_reason`
  *     برمی‌گرداند؛ این صفحه هیچ دکمهٔ «حاضر شد» ندارد. آنچه نشان می‌دهد
  *     جریان واقعی `GET /admin/checkins` است و وضعیت هر ردیف **از سرور**
@@ -31,13 +41,60 @@ export function Classes() {
   const feed = useApi((s) => fetchCheckinFeed(15, undefined, s), []);
 
   const rows = useMemo(() => classes.data ?? [], [classes.data]);
+
+  // ── رزرو/لغو برای پذیرش (STAFF-04) ──
+  const [memberId, setMemberId] = useState<string>("");
+  const [busyClass, setBusyClass] = useState<number | null>(null);
+  const [bookingResult, setBookingResult] = useState<{ classId: number; result: ClassBookingResult } | null>(null);
+  const [bookingError, setBookingError] = useState<{ classId: number; message: string } | null>(null);
+
+  async function mutateBooking(classId: number, action: "book" | "cancel") {
+    const id = Number(memberId.trim());
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      setBookingError({ classId, message: "شناسهٔ عضو معتبر نیست" });
+      return;
+    }
+    setBusyClass(classId);
+    setBookingError(null);
+    setBookingResult(null);
+    try {
+      const result = action === "book" ? await bookClass(classId, id) : await cancelClassBooking(classId, id);
+      // وضعیت از پاسخ سرور است، نه از فرض کلاینت؛ سپس شمارش‌ها بازخوانی می‌شوند.
+      setBookingResult({ classId, result });
+      classes.reload();
+    } catch (e) {
+      setBookingError({ classId, message: (e as Error).message });
+    } finally {
+      setBusyClass(null);
+    }
+  }
+
+  const bookingLabel = (status: string): string =>
+    status === "confirmed"
+      ? "رزرو تأیید شد (سرور)"
+      : status === "waitlisted"
+        ? "در لیست انتظار ثبت شد (سرور)"
+        : status === "cancelled"
+          ? "رزرو لغو شد (سرور)"
+          : `وضعیت سرور: ${status}`;
   const recent = useMemo(() => feed.data?.items ?? [], [feed.data]);
 
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
       <motion.div {...motionPreset.fade} className="glass-card overflow-hidden xl:col-span-2">
-        <div className="flex items-center justify-between border-b border-primary/10 px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-primary/10 px-5 py-4">
           <h2 className="text-base font-semibold">کلاس‌ها — ظرفیت و رزرو</h2>
+          <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+            شناسهٔ عضو
+            <Input
+              size="small"
+              className="w-24"
+              value={memberId}
+              onChange={(e) => setMemberId(e.target.value)}
+              data-testid="booking-member-id"
+              placeholder="مثلاً ۱۲"
+            />
+          </label>
           <span className="text-xs text-ink-dim">
             {classes.loading ? "در حال دریافت…" : `${fa(rows.length)} کلاس`}
             {classes.data?.length ? " · منبع: سرور" : ""}
@@ -75,6 +132,41 @@ export function Classes() {
                   <p className={full ? "text-gold" : "text-emerald-300"}>
                     {full ? "ظرفیت پر — فقط لیست انتظار" : `${fa(c.seats_left)} جای خالی`}
                   </p>
+                  <div className="mt-2 flex items-center gap-1">
+                    <Button
+                      size="small"
+                      loading={busyClass === c.id}
+                      onClick={() => void mutateBooking(c.id, "book")}
+                      data-testid={`book-${c.id}`}
+                    >
+                      رزرو
+                    </Button>
+                    <Button
+                      size="small"
+                      loading={busyClass === c.id}
+                      onClick={() => void mutateBooking(c.id, "cancel")}
+                      data-testid={`cancel-${c.id}`}
+                    >
+                      لغو
+                    </Button>
+                  </div>
+                  {bookingResult?.classId === c.id && (
+                    <p
+                      data-testid={`booking-status-${c.id}`}
+                      className={
+                        bookingResult.result.status === "confirmed"
+                          ? "mt-1 text-emerald-300"
+                          : "mt-1 text-gold"
+                      }
+                    >
+                      {bookingLabel(bookingResult.result.status)} · #{fa(bookingResult.result.id)}
+                    </p>
+                  )}
+                  {bookingError?.classId === c.id && (
+                    <p role="alert" className="mt-1 text-rose-300">
+                      {bookingError.message}
+                    </p>
+                  )}
                 </div>
               </div>
             );

@@ -10,7 +10,7 @@
  *     «حاضر شد» ساخته نمی‌شود (همان قاعدهٔ MEM-12: دکمه ادعا نیست).
  *  ۴. roster نام‌دار endpoint ندارد؛ صفحه GAP را صریح می‌نویسد.
  */
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Classes } from "../src/pages/Classes";
 
@@ -46,7 +46,7 @@ const CLASSES = [
   },
 ];
 
-function stub(result: string) {
+function stub(result: string, booking: { status: string; failStatus?: number } = { status: "confirmed" }) {
   const calls: Call[] = [];
   const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const raw = input instanceof Request ? input.url : String(input);
@@ -54,6 +54,15 @@ function stub(result: string) {
     const method = (init?.method ?? "GET").toUpperCase();
     calls.push({ method, path: `${url.pathname}${url.search}` });
     if (url.pathname === "/api/v1/classes") return reply(200, CLASSES);
+    if (url.pathname === "/api/v1/classes/book" || url.pathname === "/api/v1/classes/cancel") {
+      const body = JSON.parse(String(init?.body ?? "{}"));
+      calls.push({ method: "BODY", path: JSON.stringify(body) });
+      if (booking.failStatus) {
+        return reply(booking.failStatus, { error: { message: "ظرفیت این کلاس پر است" } });
+      }
+      const status = url.pathname.endsWith("/cancel") ? "cancelled" : booking.status;
+      return reply(200, { id: 88, status, member_name: "مینا آزمون", class_id: body.class_id });
+    }
     if (url.pathname === "/api/v1/admin/checkins") {
       return reply(200, {
         items: [
@@ -131,6 +140,77 @@ describe("STAFF-04 — کلاس‌ها و حضور کارکنان", () => {
     expect(await screen.findByText("رد شد")).toBeTruthy();
     expect(screen.getByText(/دلیل سرور: اشتراک منقضی/)).toBeTruthy();
     expect(screen.queryByText("در باشگاه (باز)")).toBeNull();
+  }, 15000);
+
+  // ── رزرو/لغو (STAFF-04 ادامه، ROUND 4) ──
+  it("رزرو با شناسهٔ عضو فرستاده می‌شود و وضعیت از پاسخ سرور نمایش داده می‌شود", async () => {
+    const calls = stub("ok");
+    render(<Classes />);
+
+    await screen.findByText("کراس‌فیت صبح");
+    fireEvent.change(screen.getByTestId("booking-member-id"), { target: { value: "12" } });
+    fireEvent.click(screen.getByTestId("book-3"));
+
+    const status = await screen.findByTestId("booking-status-3");
+    expect(status.textContent).toContain("رزرو تأیید شد (سرور)");
+    expect(status.textContent).toContain("#۸۸");
+    expect(calls.some((c) => c.path === JSON.stringify({ class_id: 3, member_id: 12 }))).toBe(true);
+    // پس از نوشتن، فهرست از سرور بازخوانی می‌شود (شمارش دستی +/- نمی‌شود).
+    await waitFor(() =>
+      expect(calls.filter((c) => c.path === "/api/v1/classes").length).toBeGreaterThanOrEqual(2),
+    );
+    // شمارش‌ها همان اعداد سرور می‌مانند: رزرو موفق در UI «+۱» کلاینتی نمی‌سازد.
+    expect(screen.getByText(/ظرفیت ۱۲ · تأییدشده ۵ · انتظار ۲/)).toBeTruthy();
+    expect(screen.getAllByText(/۷ جای خالی/).length).toBeGreaterThan(0);
+  }, 15000);
+
+  it("اگر سرور waitlisted بدهد، «لیست انتظار» نشان می‌دهد نه تأیید", async () => {
+    stub("ok", { status: "waitlisted" });
+    render(<Classes />);
+
+    await screen.findByText("کراس‌فیت صبح");
+    fireEvent.change(screen.getByTestId("booking-member-id"), { target: { value: "12" } });
+    fireEvent.click(screen.getByTestId("book-3"));
+
+    const status = await screen.findByTestId("booking-status-3");
+    expect(status.textContent).toContain("در لیست انتظار ثبت شد (سرور)");
+    expect(status.textContent).not.toContain("رزرو تأیید شد");
+  }, 15000);
+
+  it("لغو رزرو هم از سرور تأیید می‌گیرد", async () => {
+    stub("ok");
+    render(<Classes />);
+
+    await screen.findByText("کراس‌فیت صبح");
+    fireEvent.change(screen.getByTestId("booking-member-id"), { target: { value: "12" } });
+    fireEvent.click(screen.getByTestId("cancel-3"));
+
+    const status = await screen.findByTestId("booking-status-3");
+    expect(status.textContent).toContain("رزرو لغو شد (سرور)");
+  }, 15000);
+
+  it("خطای ظرفیت از پیام سرور نمایش داده می‌شود و موفقیت جعلی ساخته نمی‌شود", async () => {
+    stub("ok", { status: "confirmed", failStatus: 409 });
+    render(<Classes />);
+
+    await screen.findByText("کراس‌فیت صبح");
+    fireEvent.change(screen.getByTestId("booking-member-id"), { target: { value: "12" } });
+    fireEvent.click(screen.getByTestId("book-3"));
+
+    expect(await screen.findByText(/ظرفیت این کلاس پر است/)).toBeTruthy();
+    expect(screen.queryByTestId("booking-status-3")).toBeNull();
+  }, 15000);
+
+  it("بدون شناسهٔ معتبر هیچ درخواستی فرستاده نمی‌شود", async () => {
+    const calls = stub("ok");
+    render(<Classes />);
+
+    await screen.findByText("کراس‌فیت صبح");
+    const before = calls.length;
+    fireEvent.click(screen.getByTestId("book-3"));
+
+    expect(await screen.findByText(/شناسهٔ عضو معتبر نیست/)).toBeTruthy();
+    expect(calls.length).toBe(before);
   }, 15000);
 
   it("هیچ درخواست نوشتنی نمی‌فرستد و دکمهٔ «حاضر شد» ندارد", async () => {

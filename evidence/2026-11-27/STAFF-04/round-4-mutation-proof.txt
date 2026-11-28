@@ -1,0 +1,31 @@
+# STAFF-04 (ادامه، ROUND 4) — رزرو/لغو با وضعیت سرور: اثبات جهش
+branch: arena/3c08bfbd-mp · base_sha: e2e1c24
+gate: mp-app/studio/tests/staffClasses.test.tsx
+
+== baseline ==
+      Tests  9 passed (9)
+
+== MUTATION M14 — وضعیت رزرو ثابت «تأیید شد» نمایش داده می‌شود (مستقل از پاسخ سرور) ==
+   × STAFF-04 — کلاس‌ها و حضور کارکنان > اگر سرور waitlisted بدهد، «لیست انتظار» نشان می‌دهد نه تأیید 71ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 8 passed (9)
+
+== MUTATION M15 (اجرای اول: نامعتبر — ثبت صادقانه) ==
+   نسخهٔ اول جهش، useMemo را به bookingResult گره زد که پیش از اعلان آن خوانده می‌شد
+   ⇒ TDZ و ۹ تست قرمز شد، ولی دلیلش «باگ خود جهش» بود نه گیت. جهش بازنویسی شد ⇒ M15b.
+
+== MUTATION M15b — نمایش شمارش +۱ خوش‌بینانه به‌جای عدد سرور ==
+restore: src/pages/Classes.tsx: OK
+cp src/pages/Classes.tsx /tmp/classes.m15b
+   × STAFF-04 — کلاس‌ها و حضور کارکنان > رزرو با شناسهٔ عضو فرستاده می‌شود و وضعیت از پاسخ سرور نمایش داده می‌شود 89ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 8 passed (9)
+restore: src/pages/Classes.tsx: OK
+
+== MUTATION M16 — باز شدن یک مسیر PATCH کارکنان به روی member (sweep متدهای نوشتنی) ==
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_staff_ownership_gate.py::test_live_selection_matches_artifact
+1 failed, 69 passed, 1 warning in 15.73s
+restore: security/rbac.py: OK

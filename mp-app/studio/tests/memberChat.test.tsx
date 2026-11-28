@@ -174,6 +174,51 @@ describe("member chat (MEM-14)", () => {
     expect(container.querySelector('[data-message-id="99"]')).toBeNull();
   });
 
+  // ── دروازهٔ برداری CHAT_NO_OPTIMISTIC (ROUND 4) ──
+  // «ارسال = بازخوانی» نه یک عادت، بلکه یک قفل: هر POST پیام باید یک GET بعد از
+  // خودش داشته باشد، و آنچه دیده می‌شود باید متنِ سرور باشد، نه متن کاربر.
+  it("every message POST is followed by a server re-read and shows the server's text", async () => {
+    const stored: unknown[] = [message()];
+    const calls = installApi(({ path, method, body }) => {
+      if (path === "/api/v1/chat/conversations" && method === "GET") return reply(200, [conversation()]);
+      if (path === "/api/v1/chat/conversations/4/messages" && method === "GET")
+        return reply(200, thread(stored, 0));
+      if (path === "/api/v1/chat/conversations/4/read" && method === "POST")
+        return reply(200, { marked_read: 0, rule_version: "chat-1.0" });
+      if (path === "/api/v1/chat/conversations/4/messages" && method === "POST") {
+        expect(body).toContain("سلام مربی");
+        // سرور پیام را نرمال می‌کند: چیزی که در فهرست می‌نشیند با متن کاربر یکی نیست.
+        stored.push(message({ id: 77, sender_role: "member", body: "سلام مربی [ثبت‌شده در سرور]" }));
+        return reply(200, message({ id: 77, sender_role: "member", body: "سلام مربی [ثبت‌شده در سرور]" }));
+      }
+      throw new Error(`unexpected API call: ${method} ${path}`);
+    });
+
+    const { container } = render(<MemberChat />);
+    fireEvent.click(await screen.findByText("برنامهٔ تمرین"));
+    const box = (await waitFor(() => {
+      const el = container.querySelector("textarea") as HTMLTextAreaElement | null;
+      if (!el) throw new Error("composer not ready");
+      return el;
+    })) as HTMLTextAreaElement;
+    fireEvent.change(box, { target: { value: "سلام مربی" } });
+    fireEvent.click(screen.getByRole("button", { name: "ارسال" }));
+
+    expect(await screen.findByText("سلام مربی [ثبت‌شده در سرور]")).toBeTruthy();
+    // متن خام کاربر هرگز به‌عنوان حباب پیام دیده نمی‌شود (افزودن خوش‌بینانه ⇒ قرمز).
+    // تطبیق دقیق: حبابی با متنِ خام کاربر وجود ندارد؛ تنها متنِ سرور دیده می‌شود.
+    expect(screen.queryByText("سلام مربی")).toBeNull();
+
+    const postAt = calls.findIndex(
+      (c) => c.method === "POST" && c.path === "/api/v1/chat/conversations/4/messages",
+    );
+    expect(postAt).toBeGreaterThanOrEqual(0);
+    const readAfter = calls.findIndex(
+      (c, i) => i > postAt && c.method === "GET" && c.path === "/api/v1/chat/conversations/4/messages",
+    );
+    expect(readAfter, "هر POST پیام باید با بازخوانی GET همراه باشد").toBeGreaterThan(postAt);
+  });
+
   it("surfaces the server's refusal and keeps the draft when the conversation is closed", async () => {
     installApi(({ path, method }) => {
       if (path === "/api/v1/chat/conversations" && method === "GET")

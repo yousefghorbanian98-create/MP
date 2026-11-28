@@ -2,6 +2,19 @@
 
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
 
+## وضعیت جاری — دور ۴/۹: سه دروازهٔ تازه و رزرو کلاس (UTC 2026-11-28)
+
+```text
+MEMBER_ROUTES=11 · MEMBER_SCREENS=11 · STAFF_GATED=66 · STAFF_PAGES=12 · TODO_DONE=7 · OPEN_TESTIDS=0
+NEW_GATES=3 · MUTATIONS_PROVEN=5 · TESTS_ADDED=9 · RELEASE=NO-GO
+```
+
+- چت (`CHAT_NO_OPTIMISTIC`): POST بدون بازخوانی GET ⇒ قرمز؛ متنِ سرور، نه متن کاربر.
+- مالی (`PAYMENT_NO_APPROVE`): ادعای «پرداخت/رسید تأیید شد» و نوشتن بدون بازخوانی ⇒ قرمز.
+- کلاس (`BOOKING_STATUS_FROM_SERVER`): وضعیت رزرو/لغو از پاسخ سرور؛ شمارش محلی ممنوع.
+- گیت مالکیت حالا متدهای نوشتنی را هم می‌سنجد: ۶۶ مسیر (۲۳ GET + ۳۴ POST + ۴ PATCH + ۲ PUT + ۳ DELETE).
+- جمع‌بندی: `evidence/2026-11-27/MEM-CLOSE/round-4.md`.
+
 ## وضعیت جاری — دور ۳/۹ فاز B: پروندهٔ عضو و کلاس/حضور (UTC 2026-11-28)
 
 ```text

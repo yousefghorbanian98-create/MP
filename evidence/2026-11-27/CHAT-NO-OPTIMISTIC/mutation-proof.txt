@@ -1,0 +1,21 @@
+# CHAT_NO_OPTIMISTIC — اثبات جهش (ROUND 4)
+branch: arena/3c08bfbd-mp · base_sha: e2e1c24
+gate: mp-app/studio/tests/memberChat.test.tsx
+
+== baseline ==
+      Tests  7 passed (7)
+
+== MUTATION M12 — افزودن خوش‌بینانهٔ پیام به حباب‌ها پس از ارسال ==
+      Tests  7 passed (7)
+restore: src/components/MemberChat.tsx: OK
+
+== نتیجهٔ اجرای اول: قرمز نشد (ثبت صادقانه) ==
+   افزودن خوش‌بینانه + بازخوانیِ بلافاصله: React فرصت paint ندارد و thread با پاسخ سرور بازنویسی می‌شود؛
+   پس جهش از دید کاربر بی‌اثر است. رگرسیونِ واقعی «ارسال بدون بازخوانی» است ⇒ M12b.
+
+== MUTATION M12b — ارسال با افزودن خوش‌بینانه و بدون بازخوانی سرور ==
+   × member chat (MEM-14) > does not invent a sent message: it re-reads and shows only what the server stores 1253ms
+   × member chat (MEM-14) > every message POST is followed by a server re-read and shows the server's text 124ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 5 passed (7)
+restore: src/components/MemberChat.tsx: OK

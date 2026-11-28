@@ -1,0 +1,23 @@
+# PAYMENT_NO_APPROVE — اثبات جهش (ROUND 4)
+branch: arena/3c08bfbd-mp · base_sha: e2e1c24
+gate: mp-app/studio/tests/paymentNoApproveGate.test.ts
+
+== baseline ==
+      Tests  3 passed (3)
+
+== MUTATION M13a — ادعای «رسید تأیید شد» در UI ==
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/paymentNoApproveGate.test.ts > PAYMENT_NO_APPROVE > هیچ متن UIای رسید را «پرداخت‌شده/تأییدشده» جا نمی‌زند
+AssertionError: رسید proof واریز نیست؛ این متن‌ها باید حذف شوند: expected [ Array(1) ] to deeply equal []
+[31m+   "components/MemberPayments.tsx: «رسید تأیید شد»",[39m
+     71|     expect(violations, "رسید proof واریز نیست؛ این متن‌ها باید حذف شون…
+      Tests  1 failed | 2 passed (3)
+
+== MUTATION M13b — نوشتن مالی بدون بازخوانی سرور در یک فایل تازه ==
+   × PAYMENT_NO_APPROVE > هر فراخوانی verify/refund/approve با بازخوانی از سرور در همان فایل همراه است 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+[31m+   "pages/__gate_probe.tsx: نوشتن بدون بازخوانی سرور",[39m
+      Tests  1 failed | 2 passed (3)
+
+restore: src/components/MemberPayments.tsx: OK
+src/pages/Finance.tsx: OK

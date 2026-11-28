@@ -19,7 +19,7 @@ python3 scripts/interaction_map.py --check
 | مسیر قرارداد API | 163 |
 | صفحهٔ استودیو | 15 |
 | ویژگی کلاینت | 18 |
-| endpoint یکتای استفاده‌شده | 95 |
+| endpoint یکتای استفاده‌شده | 97 |
 | سطح بی‌تست | 5 |
 
 ## گپ‌های قرارداد
@@ -86,12 +86,14 @@ python3 scripts/interaction_map.py --check
 
 ### Classes
 
-دکمه 0 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 0 · ورودی 1 · عدد 0 · انتخاب 0 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
 | GET | `/api/v1/admin/checkins` | permission | coach, reception, manager, admin, super_admin | بله |
 | GET | `/api/v1/classes` | permission | member, coach, reception, manager, admin, super_admin | بله |
+| POST | `/api/v1/classes/book` | permission | member, coach, manager, admin, super_admin | بله |
+| POST | `/api/v1/classes/cancel` | permission | member, coach, manager, admin, super_admin | بله |
 
 تست: `mp-app/studio/tests/staffClasses.test.tsx`
 
@@ -298,12 +300,12 @@ python3 scripts/interaction_map.py --check
 
 | نقش | تعداد endpoint | نمونهٔ سطح‌ها |
 |---|---|---|
-| admin | 107 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
-| coach | 77 | Assessment، Chat، CheckIn، Classes، Dashboard، MemberAccount |
-| manager | 107 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
-| member | 79 | Assessment، Chat، Classes، Finance، MemberAccount، Members |
+| admin | 109 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| coach | 79 | Assessment، Chat، CheckIn، Classes، Dashboard، MemberAccount |
+| manager | 109 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| member | 81 | Assessment، Chat، Classes، Finance، MemberAccount، Members |
 | reception | 53 | Assessment، CheckIn، Classes، Dashboard، Finance، MemberAccount |
-| super_admin | 114 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| super_admin | 116 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
 
 ## محدودیت صریح
 
