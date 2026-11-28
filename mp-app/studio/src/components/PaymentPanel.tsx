@@ -9,7 +9,7 @@ import {
   type PaymentRow,
   type Receipt,
 } from "../lib/api";
-import { Input, Select } from "antd";
+import { Input, Popconfirm, Select } from "antd";
 import { parseRial } from "../lib/money";
 import { toDate } from "../lib/clock";
 
@@ -116,7 +116,8 @@ export function PaymentPanel() {
   const refund = () =>
     call(async () => {
       if (!tx) throw new Error("تراکنشی نیست");
-      if (!window.confirm(`بازگشت ${fmt(tx.amount_rial)} ریال برای پرداخت #${tx.id}؟`)) return;
+      // تأیید با کنترل کتابخانه‌ای (Popconfirm) است، نه window.confirm: دیالوگ مرورگر
+      // در jsdom قابل آزمون نیست و RTL/keyboard را رعایت نمی‌کند (G10/Q11).
       const updated = await refundPayment(tx.id);
       setTx(updated);
       setReceipt(null);
@@ -234,10 +235,17 @@ export function PaymentPanel() {
           )}
 
           {tx.status === "paid" && tx.gateway_authority && (
-            <button onClick={() => void refund()} disabled={busy}
-              className="rounded-lg border border-rose-500/40 px-3 py-1.5 text-rose-300 disabled:opacity-50">
-              بازگشت وجه
-            </button>
+            <Popconfirm
+              title={`بازگشت ${fmt(tx.amount_rial)} ریال برای پرداخت #${tx.id}؟`}
+              okText="بازگشت بده"
+              cancelText="انصراف"
+              onConfirm={() => void refund()}
+            >
+              <button disabled={busy}
+                className="rounded-lg border border-rose-500/40 px-3 py-1.5 text-rose-300 disabled:opacity-50">
+                بازگشت وجه
+              </button>
+            </Popconfirm>
           )}
 
           {(tx.status === "paid" || tx.status === "refunded") && (

@@ -1,0 +1,18 @@
+# PROGRAM_REVIEW_SERVER_TRUTH — اثبات جهش (ROUND 6)
+branch: arena/3c08bfbd-mp · base_sha: 60929c1
+gate: mp-app/studio/tests/programReviewGate.test.tsx
+
+== baseline ==
+      Tests  4 passed (4)
+
+== MUTATION M19 — متن موفقیت ثابت، مستقل از status سرور ==
+   × PROGRAM_REVIEW_SERVER_TRUTH > اگر سرور وضعیت approved ندهد، ادعای موفقیت ساخته نمی‌شود 72ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 passed (4)
+
+== MUTATION M20 — بازگشت به دیالوگ مرورگری (window.prompt) در مسیر رد ==
+   × PROGRAM_REVIEW_SERVER_TRUTH > منبع UI هیچ دیالوگ مرورگری (prompt/confirm/alert) ندارد 14ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 passed (4)
+
+restore: src/components/ProgramReviewActions.tsx: OK

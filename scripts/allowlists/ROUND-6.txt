@@ -1,0 +1,14 @@
+# ROUND 6/9 — PROGRAM_REVIEW_SERVER_TRUTH (G10) + حذف دیالوگ‌های مرورگری
+mp-app/studio/src/lib/api.ts
+mp-app/studio/src/components/ProgramReviewActions.tsx
+mp-app/studio/src/components/PaymentPanel.tsx
+mp-app/studio/src/pages/Programs.tsx
+mp-app/studio/tests/programReviewGate.test.tsx
+mp-app/studio/tests/paymentPanel.test.tsx
+evidence/2026-11-27/PROGRAM-REVIEW/result.md
+evidence/2026-11-27/PROGRAM-REVIEW/mutation-proof.txt
+evidence/2026-11-27/ROUND-6/gates.txt
+.finn/state/STATE.md
+docs/MuscleParadise/PWA-EXECUTION-STATE.md
+docs/MuscleParadise/SESSION_HANDOFF.md
+scripts/allowlists/ROUND-6.txt

@@ -18,6 +18,16 @@ LAST_KNOWN_EVIDENCE=evidence/2026-11-27/MEM-03/current-run.md و فایل‌ها
 
 در تعارض، تصمیم scope با ADR/تصمیم مالک، متن acceptance با کارت canonical، رفتار با کد و تست همان مسیر، و status اجرایی با آخرین شاهد پالایش‌شده تعیین می‌شود. Snapshotهای تاریخی، دیاگرام‌ها، screenshotها، artifact package، mock، skipped test و CI روی SHA دیگر acceptance محصول را ثابت نمی‌کنند.
 
+## ROUND 6/9 — گیت حقیقت سرور در بازبینی برنامه (STAFF-03)
+
+```text
+NEW_GATES=1 (PROGRAM_REVIEW_SERVER_TRUTH) · MUTATIONS_PROVEN=2 · STAFF_GATED=66 · STAFF_PAGES=12
+```
+
+- `ProgramReviewActions`: تأیید/رد با Modal/Popconfirm کتابخانه‌ای، متن از `status`/`approved_by`/`reject_reason`.
+- صفر `window.prompt|confirm|alert` در `src/` (PaymentPanel.refund هم Popconfirm شد).
+- شاهد: `evidence/2026-11-27/{PROGRAM-REVIEW,ROUND-6}`.
+
 ## ROUND 5/9 — گیت بررسی فیش (STAFF-05)
 
 ```text

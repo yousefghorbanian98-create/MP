@@ -2,6 +2,15 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## Current follow-up — ROUND 6/9: PROGRAM_REVIEW_SERVER_TRUTH (STAFF-03) (2026-11-28 UTC)
+
+ROUND=6/9
+STAFF_GATED=66 · STAFF_PAGES=12 · MEMBER_ROUTES=11 · MEMBER_SCREENS=11 · TODO_DONE=7 · OPEN_TESTIDS=0
+NEW_GATES=1 (G10 PROGRAM_REVIEW_SERVER_TRUTH) · MUTATIONS_PROVEN=2 (M19 · M20)
+STAFF-03/PWA-42=PARTIAL (بسته‌تر) — approve/reject با بازخوانی و متن از `status`/`approved_by`/`reject_reason`؛
+  صفر دیالوگ مرورگری در `src/` (PaymentPanel هم اصلاح شد). GAP: `ProgramOut.version` ندارد
+LINT_LOCAL=pass · RELEASE=NO-GO
+
 ## Current follow-up — ROUND 5/9: RECEIPT_REVIEW_CONTRACT (STAFF-05) (2026-11-28 UTC)
 
 STATE_LAST_UPDATED=2026-11-28T22:20:00Z

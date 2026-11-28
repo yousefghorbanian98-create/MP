@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { useState } from "react";
-import { approveProgram, fetchProgramsSummary, rejectProgram } from "../lib/api";
+import { fetchProgramsSummary } from "../lib/api";
+import { ProgramReviewActions } from "../components/ProgramReviewActions";
 import { SafetyBadge, parseSafety } from "../components/SafetyBadge";
 import { ReadinessPanel } from "../components/ReadinessPanel";
 import { VolumePanel } from "../components/VolumePanel";
@@ -32,35 +33,7 @@ const filters = [
 
 export function Programs() {
   const motionPreset = useMotionPreset();
-  const [busyId, setBusyId] = useState<number | null>(null);
-  const [actionError, setActionError] = useState<string | null>(null);
-  const [actionMsg, setActionMsg] = useState<string | null>(null);
-
-  async function act(id: number, kind: "approve" | "reject") {
-    setBusyId(id);
-    setActionError(null);
-    setActionMsg(null);
-    try {
-      if (kind === "approve") {
-        await approveProgram(id);
-        setActionMsg(`برنامهٔ #${id} تأیید شد.`);
-      } else {
-        const reason = window.prompt("دلیل رد برنامه (الزامی):", "") ?? "";
-        if (!reason.trim()) {
-          setActionError("رد برنامه بدون دلیل ثبت نمی‌شود.");
-          return;
-        }
-        await rejectProgram(id, reason.trim());
-        setActionMsg(`برنامهٔ #${id} رد شد.`);
-      }
-      reload();
-    } catch (e) {
-      setActionError((e as Error).message);
-    } finally {
-      setBusyId(null);
-    }
-  }
-
+  // STAFF-03: تأیید/رد در کامپوننت اختصاصی است (دلیل با antd Modal، نتیجه از سرور).
   const [status, setStatus] = useState<string | null>(null);
   // M61/D7 — عضو انتخاب‌شده در صفحهٔ «اعضا» منبع حقیقت پنل‌های پایین صفحه است.
   // قبلاً پنل حجم با `items[0].member_id` سوار می‌شد: مربی عضو B را انتخاب
@@ -76,16 +49,6 @@ export function Programs() {
 
   return (
     <>
-      {actionMsg && (
-        <p className="mb-3 rounded-lg bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
-          {actionMsg}
-        </p>
-      )}
-      {actionError && (
-        <p className="mb-3 rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-300" role="alert">
-          {actionError}
-        </p>
-      )}
       <motion.div
         {...motionPreset.rise}
         className="space-y-4"
@@ -197,22 +160,7 @@ export function Programs() {
                   : "تأیید نشده"}
               </span>
               {p.status === "draft" && (
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => void act(p.id, "approve")}
-                    disabled={busyId === p.id}
-                    className="btn-primary px-3 py-1.5 text-xs disabled:opacity-50"
-                  >
-                    تأیید
-                  </button>
-                  <button
-                    onClick={() => void act(p.id, "reject")}
-                    disabled={busyId === p.id}
-                    className="btn-ghost px-3 py-1.5 text-xs disabled:opacity-50"
-                  >
-                    رد
-                  </button>
-                </div>
+                <ProgramReviewActions programId={p.id} onSettled={reload} />
               )}
             </div>
           </motion.div>

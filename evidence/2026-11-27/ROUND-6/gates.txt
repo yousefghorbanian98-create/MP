@@ -1,0 +1,9 @@
+ROUND 6/9 — دروازهٔ برداری (NEW_GATES=1)
+========================================
+G10 · PROGRAM_REVIEW_SERVER_TRUTH
+  فایل: mp-app/studio/tests/programReviewGate.test.tsx (۴ تست)
+  قفل: صفر دیالوگ مرورگری در src/ · تأیید/رد با بازخوانی · متن از status/approved_by/reject_reason سرور ·
+        fail-closed وقتی سرور approved نمی‌دهد.
+  جهش: M19 (متن ثابت) ⇒ 1 failed · M20 (window.prompt) ⇒ 1 failed
+  محصول: ProgramReviewActions تازه + حذف prompt از Programs + حذف confirm از PaymentPanel
+  یافتهٔ واقعی: PaymentPanel با window.confirm ردیف static را قرمز کرد ⇒ کد اصلاح شد
