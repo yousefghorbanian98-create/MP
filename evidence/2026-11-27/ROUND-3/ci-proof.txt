@@ -1,0 +1,28 @@
+ROUND 3/9 (phase B) — CI proof
+==============================
+date: 2026-11-28T21:05Z · branch: arena/3c08bfbd-mp
+PR: #37 (draft) https://github.com/yousefghorbanian98-create/MP/pull/37
+verified head: e201f6ac9f99c85fb4fa734637fbc5f353c282f9 (e201f6a) — mergeable_state: CLEAN
+
+PR checks (gh pr checks 37): 12 checks, all pass
+  backend · studio · client-flutter · Client — pinned SDK/format/Android debug
+  live-contract · secret-scan · Documentation links and handoff · markdownlint
+  Reviewdog (Markdown findings) · Super-Linter (PWA-00 Markdown only)
+  PWA-00 patch applies cleanly · e2e-api
+
+push-level workflow runs on e201f6a:
+  mp-ci             success
+  pwa00-doc-quality success
+
+CODERABBIT=absent — check-runs on e201f6a with a name matching /CodeRabbit/i: 0.
+(تفاوت با دور ۱: آن‌جا یک run با نام CodeRabbit وجود داشت و بعد cancelled شد؛
+ این دور هیچ run‌ای نیست. «نبود» و «لغو» جدا گزارش می‌شوند.)
+
+LINT_LOCAL=pass — اجرا **قبل از** commit (درس دور ۲):
+  ruff check --select E,F,W,I,N,UP,B,SIM,DTZ,TRY400,S --ignore E501 .  → All checks passed
+  ruff format --check .                                              → 424 files already formatted
+  studio: npx tsc -b (بدون خطا) و npx eslint . (بدون خطا)
+  studio: npx vitest run → 70 files passed, 487 tests passed, 15 skipped
+
+Local gates: interaction_map --check (33 سطح، رانش صفر) · docs_gate (38 فایل/۶۳۵ لینک)
+· verify_crosswalk_digests (2 artifact OK، 2 STALE تاریخی)
