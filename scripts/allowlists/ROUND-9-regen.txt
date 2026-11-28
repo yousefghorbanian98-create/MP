@@ -1,0 +1,4 @@
+# ROUND 9/9 — بازتولید crosswalk روی درخت تمیز (پس از commit دور ۹)
+evidence/2026-11-27/INV-02/member-capability-crosswalk.json
+evidence/2026-11-27/INV-02/member-capability-crosswalk.md
+scripts/allowlists/ROUND-9-regen.txt
