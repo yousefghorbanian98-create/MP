@@ -1,0 +1,9 @@
+# ROUND 8/9 — A11Y_KEYBOARD_AND_RTL (G12)
+mp-app/studio/tests/a11yKeyboardGate.test.tsx
+evidence/2026-11-27/A11Y-KEYBOARD/result.md
+evidence/2026-11-27/A11Y-KEYBOARD/mutation-proof.txt
+evidence/2026-11-27/ROUND-8/gates.txt
+.finn/state/STATE.md
+docs/MuscleParadise/PWA-EXECUTION-STATE.md
+docs/MuscleParadise/SESSION_HANDOFF.md
+scripts/allowlists/ROUND-8.txt

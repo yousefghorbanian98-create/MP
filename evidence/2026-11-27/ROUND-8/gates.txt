@@ -1,0 +1,7 @@
+ROUND 8/9 — دروازهٔ برداری (NEW_GATES=1)
+========================================
+G12 · A11Y_KEYBOARD_AND_RTL (STAFF-08)
+  فایل: mp-app/studio/tests/a11yKeyboardGate.test.tsx (۴ تست)
+  قفل: lang=fa + dir=rtl در سند و پوسته · Esc دیالوگ‌ها را می‌بندد · دکمه‌ها نام دسترس‌پذیر دارند.
+  جهش: M23 (keyboard=false) ⇒ 1 failed · M24 (حذف dir) ⇒ 1 failed
+  DEVICE_REQUIRED: screen reader/zoom/focus-visible روی دستگاه

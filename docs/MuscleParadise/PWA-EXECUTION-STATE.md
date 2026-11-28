@@ -18,6 +18,16 @@ LAST_KNOWN_EVIDENCE=evidence/2026-11-27/MEM-03/current-run.md و فایل‌ها
 
 در تعارض، تصمیم scope با ADR/تصمیم مالک، متن acceptance با کارت canonical، رفتار با کد و تست همان مسیر، و status اجرایی با آخرین شاهد پالایش‌شده تعیین می‌شود. Snapshotهای تاریخی، دیاگرام‌ها، screenshotها، artifact package، mock، skipped test و CI روی SHA دیگر acceptance محصول را ثابت نمی‌کنند.
 
+## ROUND 8/9 — گیت کیبورد/RTL (STAFF-08)
+
+```text
+NEW_GATES=1 (A11Y_KEYBOARD_AND_RTL) · MUTATIONS_PROVEN=2
+```
+
+- `lang=fa`/`dir=rtl` قفل شد؛ Esc دیالوگ‌های رد برنامه/رد فیش را می‌بندد؛ دکمه‌ها نام دارند.
+- `DEVICE_REQUIRED`: screen reader، zoom، focus-visible روی دستگاه.
+- شاهد: `evidence/2026-11-27/{A11Y-KEYBOARD,ROUND-8}`.
+
 ## ROUND 7/9 — گیت منبع سروری عدد مالی (STAFF-06)
 
 ```text

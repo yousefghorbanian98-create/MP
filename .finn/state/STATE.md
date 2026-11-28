@@ -2,6 +2,15 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## Current follow-up — ROUND 8/9: A11Y_KEYBOARD_AND_RTL (STAFF-08) (2026-11-28 UTC)
+
+ROUND=8/9
+STAFF_GATED=66 · STAFF_PAGES=12 · MEMBER_ROUTES=11 · MEMBER_SCREENS=11 · TODO_DONE=7 · OPEN_TESTIDS=0
+NEW_GATES=1 (G12 A11Y_KEYBOARD_AND_RTL) · MUTATIONS_PROVEN=2 (M23 · M24)
+STAFF-08/PWA-47=PARTIAL — lang/dir RTL قفل شد؛ Esc دیالوگ‌های برنامه/فیش؛ دکمه‌ها نام دارند.
+  DEVICE_REQUIRED: screen reader · zoom · focus-visible روی دستگاه
+LINT_LOCAL=pass · RELEASE=NO-GO
+
 ## Current follow-up — ROUND 7/9: MONEY_SERVER_SOURCE (STAFF-06) (2026-11-28 UTC)
 
 ROUND=7/9

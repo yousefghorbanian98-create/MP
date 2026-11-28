@@ -2,6 +2,14 @@
 
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
 
+## دور ۸/۹ — گیت کیبورد و RTL
+
+```text
+NEW_GATES=1 (A11Y_KEYBOARD_AND_RTL) · MUTATIONS_PROVEN=2 · DEVICE_REQUIRED: screen reader
+```
+
+- شاهد: `evidence/2026-11-27/{A11Y-KEYBOARD,ROUND-8}`.
+
 ## دور ۷/۹ — گیت منبع سروری عدد مالی
 
 ```text
