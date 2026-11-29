@@ -160,12 +160,39 @@ def check(matrix: Path = DEFAULT_MATRIX, todo: Path = DEFAULT_TODO, gates: Path 
     return problems
 
 
+def _sync_counts(path: Path) -> None:
+    """خط شمارش را از ردیف‌ها می‌نویسد؛ عدد دستی در سند ممنوع.
+
+    دلیل وجود این تابع: در ۲۳ دور، سه بار عدد دستی با واقعیت فرق کرد
+    (`30/30→31/31`, `G36 ۵→۶`, `SKIPPED_LINES ۱۱→۱۴`). عددی که از منبع شمرده
+    می‌شود نمی‌تواند کهنه شود.
+    """
+    text = path.read_text(encoding="utf-8")
+    computed = dict.fromkeys(STATUSES, 0)
+    for row in _rows(text):
+        if row["status"] in computed:
+            computed[row["status"]] += 1
+    line = "MATRIX_COUNTS: " + " ".join(f"{k}={v}" for k, v in computed.items())
+    text = re.sub(r"^MATRIX_COUNTS: .+$", line, text, count=1, flags=re.MULTILINE)
+    path.write_text(text, encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="بستهٔ E — اعتبارسنجی ماتریس وضعیت")
     parser.add_argument("--matrix", type=Path, default=DEFAULT_MATRIX)
     parser.add_argument("--todo", type=Path, default=DEFAULT_TODO)
     parser.add_argument("--gates", type=Path, default=DEFAULT_GATES)
+    parser.add_argument(
+        "--sync",
+        action="store_true",
+        help="خط MATRIX_COUNTS را از ردیف‌های همین فایل بازنویسی کن (منبع یکی)",
+    )
     args = parser.parse_args(argv)
+
+    if args.sync:
+        _sync_counts(args.matrix)
+        print(f"MATRIX_COUNTS همگام شد: {args.matrix}")
+        return 0
 
     problems = check(args.matrix, args.todo, args.gates)
     if problems:

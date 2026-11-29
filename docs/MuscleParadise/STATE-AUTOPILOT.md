@@ -182,3 +182,22 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - `MATRIX_ROUND=22`: `DONE=18 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=5`.
 - `READINESS_COUNTS: total=23 group1=3 group2=6 group3=14 closed=4 group1_open=0` ⇒ **BUILD-SATURATED=yes**.
 - `OWNER_DECISION: CI-CVE-01/02` باز: `pip-audit`/`gitleaks` فعلاً `|| true` — تصمیم مالک.
+
+---
+
+## بستن مسیر ساخت (دور ۲۳)
+
+```
+BUILD-SATURATED: yes
+CLOSED_AT: e75f069 (commit خودِ همین سند؛ tip نهایی بعد از آن یکی جلوتر است)
+OPEN: 20 بند بیرونی — همه در RELEASE-READINESS.md با سؤال دقیق
+NEXT_OWNER: مالک
+RELEASE: NO-GO
+```
+
+**کار ساختنی در این فضا تمام شد.** از این پس هر commit تازه یعنی یا یک بند در
+`RELEASE-READINESS.md` ثبت شده، یا یک باگ واقعی رفع شده — نه گیت تازه. هر گیت تازه از
+این به بعد بدهی است، نه دارایی (فایل + ردیف + جهش + نگهدارندهٔ آینده).
+
+راهنمای تحویل: `docs/MuscleParadise/HANDOVER.md` (بخش الف: چه ساخته شد · بخش ب: سؤال
+دقیقِ ۲۰ بند بیرونی · بخش ج: سه تلهٔ مسیر).

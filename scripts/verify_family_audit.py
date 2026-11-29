@@ -189,13 +189,31 @@ def check(
     return problems
 
 
+def _sync_counts(path: Path) -> None:
+    """`AUDIT_COUNTS` را از ردیف‌ها می‌نویسد — عدد دستی ممنوع."""
+    text = path.read_text(encoding="utf-8")
+    computed = dict.fromkeys(STATUSES, 0)
+    for row in _rows(text):
+        if row["status"] in computed:
+            computed[row["status"]] += 1
+    line = "AUDIT_COUNTS: " + " ".join(f"{k}={v}" for k, v in computed.items())
+    text = re.sub(r"^AUDIT_COUNTS: .+$", line, text, count=1, flags=re.MULTILINE)
+    path.write_text(text, encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="حسابرسی MEM/STAFF/INV")
     parser.add_argument("--audit", type=Path, default=DEFAULT_AUDIT)
     parser.add_argument("--todo", type=Path, default=DEFAULT_TODO)
     parser.add_argument("--gates", type=Path, default=DEFAULT_GATES)
     parser.add_argument("--routes", type=Path, default=ROUTES)
+    parser.add_argument("--sync", action="store_true", help="AUDIT_COUNTS را از ردیف‌ها بنویس")
     args = parser.parse_args(argv)
+
+    if args.sync:
+        _sync_counts(args.audit)
+        print(f"AUDIT_COUNTS همگام شد: {args.audit}")
+        return 0
 
     problems = check(args.audit, args.todo, args.gates, args.routes)
     if problems:
