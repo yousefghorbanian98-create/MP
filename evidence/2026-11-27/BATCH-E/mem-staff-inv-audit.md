@@ -44,6 +44,6 @@ AUDIT_ROUND: 20
 | INV-06 | DONE | G25 scripts/verify_inv_crosswalks.py | — |
 | INV-07 | DONE | G25 scripts/verify_inv_crosswalks.py | — |
 | INV-08 | DONE | G25 scripts/verify_inv_crosswalks.py | — |
-| INV-09 | PARTIAL | PARTIAL_SINCE=20؛ باقی‌مانده: ماتریس پذیرش ماشین‌ساز از `mp-app/backend/api/routes.json` | G25 `scripts/verify_inv_crosswalks.py` |
+| INV-09 | DONE | G25 scripts/inv09_acceptance.py + evidence/2026-11-27/INV-09/acceptance-matrix.json | — |
 
-AUDIT_COUNTS: DONE=31 PARTIAL=1 BLOCKED=0 DEVICE_REQUIRED=0 STAGING_REQUIRED=0 OWNER_DECISION=1
+AUDIT_COUNTS: DONE=32 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=0 STAGING_REQUIRED=0 OWNER_DECISION=1

@@ -83,6 +83,9 @@ CORE_MARKDOWN_FILES = (
     Path("docs/MuscleParadise/architecture/session-decisions-2026-11-23/PWA-00-EVIDENCE.fa.md"),
     Path("docs/MuscleParadise/architecture/session-decisions-2026-11-23/README.md"),
     Path("docs/MuscleParadise/architecture/session-decisions-2026-11-23/WIRING-LEDGER.md"),
+    # دور ۲۱: تنها سندی که «فاصله تا انتشار» را به هزینهٔ هر بند ترجمه می‌کند؛
+    # شاهدهای داخلش (evidence/...) باید وجودشان و لینک‌هایشان سنجیده شود.
+    Path("docs/MuscleParadise/RELEASE-READINESS.md"),
 )
 MARKDOWN_FILES = (*CORE_MARKDOWN_FILES, *_module_docs())
 SVG_FILES = (

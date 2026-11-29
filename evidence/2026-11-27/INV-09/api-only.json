@@ -1,0 +1,142 @@
+{
+  "rows": [
+    {
+      "category": "ops-endpoint",
+      "method": "GET",
+      "path": "/api/v1/admin/retention",
+      "why": "job نگهداشت/پاک‌سازی داده؛ ابزار عملیاتی است و هیچ صفحه‌ای آن را صدا نمی‌زند."
+    },
+    {
+      "category": "ops-endpoint",
+      "method": "POST",
+      "path": "/api/v1/admin/retention/run",
+      "why": "اجرای دستی job نگهداشت داده؛ از داشبورد اجرا نمی‌شود و فقط ابزار/CI صدایش می‌زند."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "DELETE",
+      "path": "/api/v1/admin/users/{user_id}/role",
+      "why": "حذف نقش کاربر؛ Settings.tsx فقط grantهای سرور را می‌خواند و این مسیر را صدا نمی‌زند."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/role",
+      "why": "اعطای نقش کاربر؛ هیچ صفحهٔ استودیو این مسیر را صدا نمی‌زند (فقط grantها خوانده می‌شوند)."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "POST",
+      "path": "/api/v1/face/checkin-qr",
+      "why": "check-in با QR چهره؛ CheckIn.tsx از /checkins استفاده می‌کند نه این مسیر."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "POST",
+      "path": "/api/v1/face/checkins/{checkin_id}/exit",
+      "why": "ثبت خروج با چهره؛ نه استودیو و نه Flutter این مسیر را صدا نمی‌زنند."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "POST",
+      "path": "/api/v1/face/consent/revoke",
+      "why": "لغو رضایت چهره؛ Flutter فقط /face/consent را صدا می‌زند و این مسیر بدون UI است."
+    },
+    {
+      "category": "ops-endpoint",
+      "method": "GET",
+      "path": "/api/v1/face/deep-status",
+      "why": "وضعیت عمیق سرویس چهره برای پایش؛ بدون مصرف‌کنندهٔ UI."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "POST",
+      "path": "/api/v1/face/enroll",
+      "why": "ثبت‌نام چهره؛ هیچ کلاینتی (استودیو/Dart) این مسیر را صدا نمی‌زند."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "DELETE",
+      "path": "/api/v1/face/enroll/{member_id}",
+      "why": "حذف ثبت‌نام چهرهٔ عضو؛ بدون call-site در هر دو کلاینت."
+    },
+    {
+      "category": "ops-endpoint",
+      "method": "GET",
+      "path": "/api/v1/finance/reports/schedule",
+      "why": "فهرست زمان‌بندی گزارش‌ها؛ ابزار عملیاتی بدون صفحه."
+    },
+    {
+      "category": "ops-endpoint",
+      "method": "POST",
+      "path": "/api/v1/finance/reports/schedule/{job_key}/run",
+      "why": "اجرای دستی job گزارش؛ فقط ابزار/CI صدایش می‌زند."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "POST",
+      "path": "/api/v1/members/memberships/from-plan",
+      "why": "ساخت عضویت از پلن؛ هیچ صفحه‌ای این مسیر را صدا نمی‌زند."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "GET",
+      "path": "/api/v1/members/memberships/{membership_id}/invoice",
+      "why": "فاکتور عضویت؛ صفحهٔ مالی از /payments استفاده می‌کند نه این مسیر."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "GET",
+      "path": "/api/v1/payments/invoice/{member_id}",
+      "why": "فاکتور عضو؛ Finance.tsx این مسیر را صدا نمی‌زند."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "POST",
+      "path": "/api/v1/payments/wallet/charge",
+      "why": "شارژ کیف پول؛ داشبورد فقط checkoutCart(\"wallet\") را صدا می‌زند."
+    },
+    {
+      "category": "gateway-callback",
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/callback",
+      "why": "callback درگاه پرداخت؛ سرور‌به‌سرور است و هیچ UI نباید صدایش بزند."
+    },
+    {
+      "category": "gateway-callback",
+      "method": "GET",
+      "path": "/api/v1/payments/{payment_id}/gateway-return",
+      "why": "بازگشت از درگاه؛ مقصد مرورگر کاربر است، نه fetch کلاینت."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/start",
+      "why": "شروع پرداخت آنلاین؛ صفحهٔ پنل این مسیر را صدا نمی‌زند."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "POST",
+      "path": "/api/v1/population/intake/next",
+      "why": "گام بعدی intake؛ Flutter فقط gate-check را صدا می‌زند."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "GET",
+      "path": "/api/v1/population/paths",
+      "why": "مسیرهای population؛ بدون call-site در هر دو کلاینت."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "POST",
+      "path": "/api/v1/programs/from-engine",
+      "why": "ساخت برنامه از موتور؛ فقط از طریق admin/CLI، بدون UI."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "GET",
+      "path": "/api/v1/reports/confidential/{member_id}",
+      "why": "گزارش محرمانهٔ عضو؛ هیچ صفحه‌ای این مسیر را صدا نمی‌زند."
+    }
+  ]
+}

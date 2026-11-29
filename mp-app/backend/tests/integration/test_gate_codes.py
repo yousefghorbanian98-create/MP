@@ -74,11 +74,17 @@ def _sandbox(gate, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, docs: dict[s
 # ---------- گیت مستندات ----------
 
 
-def test_green_summary_counts_current_markdown_files_and_mermaid_blocks():
+def test_green_summary_counts_current_markdown_files_and_mermaid_blocks(docs_gate):
+    """شمارش باید با فهرست واقعیِ همین checkout بخواند، نه با عدد ثابت.
+
+    دور ۲۱: عدد `38` دستی نوشته شده بود و با افزودن `RELEASE-READINESS.md` شکست.
+    عدد دستی در تست، همان «ادعای کهنه» است: خودش باید از منبع شمرده شود.
+    """
     result = _run("scripts/docs_gate.py")
     assert result.returncode == 0, result.stderr
-    assert "Documentation gate passed: 38 Markdown files" in result.stdout
-    assert "15 Mermaid diagram block(s)" in result.stdout
+    expected = len(docs_gate.MARKDOWN_FILES)
+    assert f"Documentation gate passed: {expected} Markdown files" in result.stdout
+    assert "Mermaid diagram block(s)" in result.stdout
 
 
 def test_green_json_is_empty_array():

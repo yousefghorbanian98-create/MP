@@ -1,0 +1,7 @@
+# OPS-14 — pip-audit (دور ۲۱)
+$ pip-audit -r mp-app/backend/requirements.txt --no-deps
+No known vulnerabilities found   (exit=0)
+
+# gitleaks / syft
+curl به gitleaks_8.30.1_linux_x64.tar.gz → http=302 size=0
+میزبان asset (objects.githubusercontent.com) در این محیط مجاز نیست ⇒ نصب نشد.

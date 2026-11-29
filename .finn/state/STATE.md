@@ -864,3 +864,15 @@ backend ۳۵۱ · ruff پاک · bandit ۰H/۰M · tsc ۰ · vitest ۳۰ · semg
   عددی بود: ۳۱ بند شاهد دارند و تیک‌ها به‌روز نشده‌اند. `RELEASE=NO-GO`.
 - اجرا: backend **2561 passed / 3 skipped** (پس از بازتولید crosswalk)، Studio **547 passed /
   15 skipped (85 files)**، `tsc -b` و `eslint .` صفر، docs gate موفق، ماتریس دور ۱۹ تأیید شد.
+
+## دور ۲۱ (۲۰۲۶-۱۱-۲۷) — INV-09 و آمادگی انتشار
+
+- `INV-09` بسته شد: `scripts/inv09_acceptance.py` → `PAGE=67 STUDIO=62 NATIVE=6 OPS=5 API_ONLY=23`
+  (۱۶۳ operation، صفر ردیف بی‌شاهد)؛ `API_ONLY` فقط با دستهٔ بسته + دلیل ≥۲۰ نویسه.
+  داخل G25 (۹ ادعا / ۱۴ تست)؛ M76/M77 قرمز، restore=OK.
+- `docs/MuscleParadise/RELEASE-READINESS.md` با ۲۳ بند و ستون‌های «لازم است/هزینه/مالک»؛
+  گروه۱=۳ گروه۲=۶ گروه۳=۱۴؛ G40 `RELEASE_READINESS_HONEST` (۱۱ تست، M78/M79 قرمز)؛
+  `GATE_COVERAGE=40/40`.
+- `OPS-06` واقعاً بسته شد (drill مهاجرت؛ ۶۵ جدول در هر دو مسیر، integrity=ok). `OPS-14` نیمه:
+  `pip-audit` صفر آسیب‌پذیری، اما `gitleaks`/`syft` از GitHub Releases قابل دانلود نبودند.
+- `BUILD-SATURATED = no` (گروه ۱ خالی نیست: docker + میزبان دانلود). `RELEASE = NO-GO`.

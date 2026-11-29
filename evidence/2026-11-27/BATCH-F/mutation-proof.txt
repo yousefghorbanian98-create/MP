@@ -1,0 +1,15 @@
+# دور ۲۱ — جهش‌ها
+
+```
+M76-api-only-row-dropped : exit=1 restore=OK :: 1 failed
+M77-matrix-claim-flipped : exit=1 restore=OK :: 1 failed
+M78-group1-without-reason: exit=1 restore=OK :: 1 failed
+M79-readiness-row-removed: exit=1 restore=OK :: 1 failed
+```
+
+| جهش | تغییر | قرمزی مورد انتظار |
+|---|---|---|
+| M76 | حذف توجیه `/api/v1/face/enroll` از `api-only.json` | G25/INV-09 — API_ONLY بدون ورودی |
+| M77 | سبد همان مسیر در `acceptance-matrix.json` → `STUDIO` | G25/INV-09 — بازتولید نمی‌خواند و دامنه در api.ts نیست |
+| M78 | `OPS-14` = «باز» بدون «دلیل:» | G40 — گروه ۱ بدون بسته/دلیل |
+| M79 | حذف ردیف `OPS-12` از فایل آمادگی | G40 — بند بیرونی گم‌شده |
