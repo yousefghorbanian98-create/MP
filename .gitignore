@@ -39,6 +39,7 @@ build/
 # --- Environment / secrets ---
 .env
 .env.*
+!.env.staging.example
 !.env.example
 *.key
 *.pem

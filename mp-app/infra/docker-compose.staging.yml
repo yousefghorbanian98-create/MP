@@ -1,0 +1,145 @@
+# Muscle Paradise — استک staging برای CI (رایگان، بدون سرور)
+#
+# چرا این فایل وجود دارد؟
+#   ۱۴ بند از ماتریس وضعیت (STAGING_REQUIRED + بخشی از OPS/QA) فقط منتظر
+#   یک چیز بودند: جایی که `docker compose up` واقعاً اجرا شود.
+#   این فایل همان «جا» را می‌سازد — روی GitHub Actions، بدون سرور، بدون هزینه.
+#
+# تفاوت با docker-compose.yml (production):
+#   • ollama حذف شد        → ۱.۵GB دانلود، در runner هیچ‌کاربردی ندارد
+#   • caddy حذف شد         → TLS/دامنه در CI معنا ندارد؛ مستقیم به پورت می‌زنیم
+#   • پورت‌ها به host bind می‌شوند → تا CI بتواند curl کند
+#   • IMAGE_OWNER/IMAGE_TAG لازم نیست → build محلی
+#   • مقادیر آزمونی از `.env.staging` می‌آید (هیچ راز واقعی)
+#
+# اجرا:  docker compose -f docker-compose.staging.yml up -d --wait
+
+name: mp-staging
+
+services:
+  backend:
+    build:
+      context: ../..
+      dockerfile: mp-app/infra/Dockerfile.backend
+    image: mp-backend:staging
+    restart: "no"
+    environment:
+      MP_ENVIRONMENT: staging
+      MP_DATABASE_URL: sqlite:////data/mp.db
+      MP_SECRET_KEY: ${MP_SECRET_KEY:?set MP_SECRET_KEY}
+      MP_BIOMETRIC_KEY: ${MP_BIOMETRIC_KEY:?set MP_BIOMETRIC_KEY}
+      MP_CORS_ORIGINS: ${MP_CORS_ORIGINS:-http://localhost:8080}
+      MP_VALKEY_URL: redis://valkey:6379/0
+      # `noop` مقدار مجاز نیست؛ validator فقط dev/webmagfa/kavenegar را می‌پذیرد.
+      MP_SMS_PROVIDER: ${MP_SMS_PROVIDER:-dev}
+      MP_SMS_API_URL: ""
+      MP_SMS_API_KEY: ""
+      MP_PAYMENT_GATEWAY: manual
+      MP_PAYMENT_SANDBOX: "true"
+      PROMETHEUS_MULTIPROC_DIR: /tmp/prometheus-multiproc
+      MP_METRICS_TOKEN: ${MP_METRICS_TOKEN:?set MP_METRICS_TOKEN}
+      MP_TRUSTED_PROXIES: ${MP_TRUSTED_PROXIES:-}
+    volumes:
+      - mp-data:/data
+    tmpfs:
+      - /tmp/prometheus-multiproc
+    ports:
+      # 8000 روی host — تا CI بتواند مستقیم curl کند (بدون caddy)
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      valkey:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request;urllib.request.urlopen('http://localhost:8000/api/v1/health/ready')
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 30s
+
+  studio:
+    build:
+      context: ../..
+      dockerfile: mp-app/studio/Dockerfile
+    image: mp-studio:staging
+    restart: "no"
+    environment:
+      STUDIO_TRUSTED_PROXY: ${STUDIO_TRUSTED_PROXY:-127.0.0.1/32}
+      NGINX_ENVSUBST_FILTER: "^STUDIO_TRUSTED_PROXY$"
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # سرویس backup همان ایمیج بک‌اند است؛ دستور را دستی صدا می‌زنیم تا
+  # حلقهٔ «هر ۲۴ ساعت» در CI بی‌معنا نباشد.
+  backup:
+    image: mp-backend:staging
+    restart: "no"
+    profiles: ["tools"]        # با --profile tools بالا می‌آید
+    volumes:
+      - mp-data:/data:ro
+      - mp-backups:/backups
+
+  valkey:
+    image: valkey/valkey:9.1.3
+    restart: "no"
+    command:
+      - valkey-server
+      - --appendonly
+      - "yes"
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - noeviction
+    volumes:
+      - valkey-data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  valkey-exporter:
+    image: oliver006/redis_exporter:v1.97.0
+    restart: "no"
+    environment:
+      REDIS_ADDR: redis://valkey:6379
+    expose:
+      - "9121"
+    depends_on:
+      valkey:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    restart: "no"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --config.expand-env
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=1h
+    environment:
+      PROMETHEUS_BACKEND_PORT: "8000"
+      MP_METRICS_TOKEN: ${MP_METRICS_TOKEN:?set MP_METRICS_TOKEN}
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      backend:
+        condition: service_healthy
+      valkey-exporter:
+        condition: service_started
+
+volumes:
+  mp-data:
+  mp-backups:
+  valkey-data:
+  prometheus-data:
