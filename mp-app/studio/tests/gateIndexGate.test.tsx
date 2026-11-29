@@ -9,23 +9,43 @@
  *
  * # قفل تازه (دو طرفه، پویا)
  *
- *   ۱. کشف: هر `tests/*Gate.test.ts(x)` باید در `GATES-INDEX.md` باشد.
+ *   ۱. کشف **دو-ریشه**: هر `studio/tests/*Gate.test.ts(x)` و هر
+ *      `backend/tests/integration/test_*_gate.py` باید در `GATES-INDEX.md` باشد.
  *   ۲. هر ردیف فهرست باید فایل موجود و ≥۲ تست داشته باشد.
  *   ۳. هر ردیف Studio باید نامش الگوی `*Gate.test.ts(x)` را رعایت کند (یکدستی).
- *   ۴. پوشش نباید بی‌صدا کوچک شود: تعداد فایل‌های کشف‌شده ≥ ۱۰.
+ *   ۴. پوشش نباید بی‌صدا کوچک شود: ≥۱۰ فایل Studio و ≥۵ فایل Backend.
  *   ۵. رگرسیون خودِ گیت: با ورودی سنتتیک (`zzNewGate.test.tsx`) باید قرمز شود.
  */
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { coverageProblems, discoverGateFiles, parseIndex } from "./helpers/gateIndex";
+import {
+  BACKEND_PREFIX,
+  STUDIO_PREFIX,
+  coverageProblems,
+  discoverAllGateFiles,
+  discoverGateFiles,
+  parseIndex,
+} from "./helpers/gateIndex";
 
 const ROOT = join(process.cwd(), "..", "..");
 const TESTS_DIR = join(process.cwd(), "tests");
 const INDEX = join(ROOT, "docs", "MuscleParadise", "GATES-INDEX.md");
+const BACKEND_TESTS_DIR = join(ROOT, "mp-app", "backend", "tests", "integration");
 const BACKEND_GATE = "mp-app/backend/tests/integration/test_staff_ownership_gate.py";
 
-const discovered = discoverGateFiles(TESTS_DIR, "mp-app/studio/tests");
+// دو ریشه، یک فهرست. ریشهٔ Backend در دور ۱۳ اضافه شد: پیش‌تر چهار گیت pytest
+// (G12…) بیرون از کشف بودند و حذفشان گیت را سبز می‌گذاشت.
+const studioDiscovered = discoverGateFiles(TESTS_DIR, STUDIO_PREFIX);
+const backendDiscovered = discoverGateFiles(
+  BACKEND_TESTS_DIR,
+  BACKEND_PREFIX,
+  /^test_.*_gate\.py$/,
+);
+const discovered = discoverAllGateFiles({
+  studioAbs: TESTS_DIR,
+  backendAbs: BACKEND_TESTS_DIR,
+});
 const rows = parseIndex(readFileSync(INDEX, "utf8"));
 const exists = (path: string) => existsSync(join(ROOT, path));
 
@@ -42,9 +62,12 @@ describe("GATE_INDEX_COMPLETE", () => {
     expect(coverageProblems(discovered, rows, exists)).toEqual([]);
   });
 
-  it("پوشش کوچک نمی‌شود: حداقل ۱۰ فایل گیت و ۱۱ ردیف، بدون شناسهٔ تکراری", () => {
-    expect(discovered.length).toBeGreaterThanOrEqual(10);
-    expect(rows.length).toBeGreaterThanOrEqual(11);
+  it("پوشش کوچک نمی‌شود: ≥۱۰ Studio و ≥۵ Backend، بدون شناسهٔ تکراری", () => {
+    expect(studioDiscovered.length).toBeGreaterThanOrEqual(10);
+    // ۵ گیت pytest: staff-ownership، role-matrix، retention، policy، sensitive-field.
+    expect(backendDiscovered.length).toBeGreaterThanOrEqual(5);
+    expect(discovered.length).toBe(studioDiscovered.length + backendDiscovered.length);
+    expect(rows.length).toBeGreaterThanOrEqual(15);
     const ids = rows.map((row) => row.id);
     expect(new Set(ids).size).toBe(ids.length);
     // گیت بک‌اند (pytest) در پوشهٔ Studio نیست ولی باید ثبت و موجود باشد.
@@ -63,13 +86,18 @@ describe("GATE_INDEX_COMPLETE", () => {
     expect(mutationless).toEqual([]);
   });
 
-  it("رگرسیون خودِ گیت: فایل تازهٔ ثبت‌نشده باید قرمز شود", () => {
+  it("رگرسیون خودِ گیت: فایل تازهٔ ثبت‌نشده باید قرمز شود (هر دو ریشه)", () => {
     // همان آزمایش دستیِ داور، خودکار و بدون نوشتن فایل روی دیسک.
     const synthetic = [...discovered, "mp-app/studio/tests/zzNewGate.test.tsx"];
     const problems = coverageProblems(synthetic, rows, exists);
     expect(problems.some((p) => p.includes("zzNewGate.test.tsx"))).toBe(true);
+    // ریشهٔ دوم هم باید همین‌قدر کور نباشد: گیت pytest تازه و ثبت‌نشده.
+    const syntheticBackend = [...discovered, "mp-app/backend/tests/integration/test_zz_new_gate.py"];
+    const backendProblems = coverageProblems(syntheticBackend, rows, exists);
+    expect(backendProblems.some((p) => p.includes("test_zz_new_gate.py"))).toBe(true);
     // و کشف واقعی نباید همچین فایلی ببیند.
     expect(discovered.some((file) => file.includes("zzNewGate"))).toBe(false);
     expect(readdirSync(TESTS_DIR).some((name) => name.startsWith("zzNewGate"))).toBe(false);
+    expect(readdirSync(BACKEND_TESTS_DIR).some((name) => name.includes("zz_new"))).toBe(false);
   });
 });

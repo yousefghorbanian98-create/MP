@@ -13,6 +13,13 @@
 3. **مالکیت افقی**: عضو A نباید رکورد عضو B را بخواند (۴۰۳/۴۰۴)، هرچند سیاست
    نقش به `member` اجازهٔ `GET /members/{id}` می‌دهد.
 
+# متریک جدا از `SEC_GATED`
+
+`SEC_GATED` = سلولی که **یک پاسخ HTTP واقعی** گرفت (۹۷۸ در `SEC-09`).
+`CONTENT_SCANNED` = پاسخی که **بدنهٔ آن** بازرسی شد (۳۴۰ در همین فایل).
+این دو یکی نیستند و در گزارش‌ها باید جدا بیایند؛ جمع‌زدنشان «۹۷۸ سلول محتوا سنجیده شد»
+می‌سازد که دروغ است: بدنهٔ مسیرهای POST/PATCH و مسیرهای ۴۰۱/۴۰۳ هرگز خوانده نمی‌شود.
+
 # دستور-اول
 
 ```bash
@@ -43,6 +50,10 @@ _BACKEND = Path(__file__).resolve().parents[2]
 _ARTIFACT = _BACKEND / "api" / "routes.json"
 
 ROLES: tuple[str, ...] = ("member", "coach", "reception", "manager", "admin", "super_admin")
+
+# متریک مستقل: تعداد پاسخ‌هایی که بدنه‌شان اسکن می‌شود = ۹۹ operation GET × نقش مجاز.
+# با `SEC_GATED` جمع نمی‌شود (نگاه کنید به docstring).
+CONTENT_SCANNED = 340
 
 # کلیدهایی که در **هیچ** پاسخ JSON نباید دیده شوند. عمداً «token» خالی نیست:
 # مسیر `/face/qr-token` عمداً یک نشانهٔ کوتاه‌عمر برای خودِ عضو می‌دهد؛ آن کلید
@@ -242,8 +253,9 @@ def test_forbidden_keys_never_appear(g15_client, actors):
             for key_path, key in _keys(payload):
                 if key in FORBIDDEN_KEYS:
                     leaks.append(f"{op['method']} {op['path']} [{role}] → {key_path}")
-    # عدد قفل است: ۹۹ operation GET (artifact) × نقش‌های مجاز هر کدام = ۳۴۰.
-    assert scanned == 340, f"درخواست اسکن‌شده: {scanned} (انتظار ۳۴۰) — گسترهٔ گیت عوض شده"
+    assert scanned == CONTENT_SCANNED, (
+        f"CONTENT_SCANNED={scanned}، انتظار {CONTENT_SCANNED} — گسترهٔ گیت عوض شده"
+    )
     assert non_empty >= 50, f"فقط {non_empty} پاسخ غیرخالی — گیت داده‌ای ندید"
     assert not leaks, f"{len(leaks)} کلید ممنوع در پاسخ‌ها:\n  " + "\n  ".join(leaks[:20])
 

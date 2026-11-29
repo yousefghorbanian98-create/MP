@@ -13,7 +13,18 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 
 ---
 
-## بستهٔ A — بستن لایهٔ سیاست (دور ۱۱–۱۲)
+## تعریف قفل‌شدهٔ متریک‌ها (سه عدد، هرگز جمع نمی‌شوند)
+
+| متریک | تعریف | امروز |
+|---|---|---|
+| `STAFF_GATED` | تست HTTP با نقش غیرمجاز روی مسیر staff-only که ۴۰۳ می‌گیرد | ۶۶ (ثابت) |
+| `SEC_GATED` | سلول (route × role) با **پاسخ HTTP واقعی** | ۹۷۸ |
+| `CONTENT_SCANNED` | پاسخی که **بدنهٔ JSON آن** بازرسی شد | ۳۴۰ |
+| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۱۸/۱۸ |
+
+---
+
+## بستهٔ A — بستن لایهٔ سیاست (دور ۱۱–۱۳)
 
 ### دور ۱۱ — G14 `SEC09_POLICY_DENIED`
 
@@ -23,6 +34,8 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - [x] `ALLOWED_STATUS = {200, 201, 204, 400, 404, 409, 422}` در `SEC-09` + قفل تعریف در G14
 - [x] یافتهٔ G14: ۴۳ واگرایی سیاست↔artifact ⇒ ۲۸ سلول `super_admin_only` با `DENIES` بسته شد، ۱۵ سلول تنگ‌تر با allow هم‌داستان شد
 - [x] mutation: M31 (حذف DENY عضو‌محور) و M32 (حذف بلوک `_DENY_TAIL`) قرمز
+- [x] G11 دو-ریشه: کشف `backend/tests/integration/test_*_gate.py` + سه گیت تازه ثبت‌شده (G16–G18، M35–M37)
+- [x] تست M59 دقیق شد (نام نقش + operation، نه «مجاز نیست» عمومی)
 - [x] evidence: `evidence/2026-11-27/SEC-09-POLICY/`
 
 ### دور ۱۲ — G15 `SENSITIVE_FIELD_SCOPING` + SEC-02…08

@@ -60,7 +60,9 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 3. **تست را شل نکردی؟** هر تستی که قرمز بود و سبز شد: «کد غلط بود» یا «تست غلط بود». هیچ‌کدام ⇒ تست را شل کردی؛ برگرد.
 4. **سه حملهٔ خصمانه به گیت خودت** (هر بسته یک بار): (الف) فایل گیت را از فهرست بیرون ببر ⇒ قرمز می‌شود؟ (ب) اصلاح را برگردان ⇒ قرمز می‌شود؟ (ج) چیز ثبت‌نشدهٔ تازه اضافه کن ⇒ قرمز می‌شود؟
 5. **skip را بشمار:** `SKIPPED: <n>` + یک خط دلیل برای هر کدام.
-6. **متریک‌ها قفل‌اند.** `STAFF_GATED` = تست HTTP 403 با نقش غیرمجاز؛ `SEC_GATED` = سلول (route×role) با پاسخ واقعی. تعریف را وسط بسته عوض نکن.
+6. **متریک‌ها قفل‌اند و با هم جمع نمی‌شوند.** `STAFF_GATED` = تست HTTP 403 با نقش غیرمجاز؛
+   `SEC_GATED` = سلول (route×role) که **یک پاسخ HTTP واقعی** گرفت؛ `CONTENT_SCANNED` = پاسخی که
+   **بدنه‌اش** بازرسی شد. سه عدد جدا در گزارش؛ «۹۷۸ محتوا سنجیده شد» دروغ است.
 7. **کل مجموعه یک بار**، در مرز بسته (backend + studio). وسط کار هدفمند.
 8. **`LINT_LOCAL` قبل از commit**، نه بعد.
 
@@ -85,7 +87,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 BATCH: <A|B|C|D|E> — <دور> … <دور>
 ITEMS: <n> تیک‌خورده / <n> کل در این بسته
 SHA: <tip>
-SEC_GATED: <http>/<policy>/<content>     STAFF_GATED=66
+SEC_GATED: <http>/<policy>   CONTENT_SCANNED: <n>   STAFF_GATED=66
 NEW_GATES: <n>   GATE_COVERAGE: <n>/<n>   DYNAMIC=yes
 STAFF_PAGES=12  MEMBER_ROUTES=11  MEMBER_SCREENS=11
 TODO_DONE=7     OPEN_TESTIDS=0

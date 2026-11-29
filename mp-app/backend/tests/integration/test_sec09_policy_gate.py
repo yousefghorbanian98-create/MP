@@ -2,7 +2,7 @@
 
 # چرا این گیت
 
-`SEC-09` (`test_sec09_role_matrix.py`) هر سلول را با یک درخواست واقعی می‌سنجد؛ اگر
+`SEC-09` (`test_sec09_role_matrix_gate.py`) هر سلول را با یک درخواست واقعی می‌سنجد؛ اگر
 یک سلول «نه» ۴۰۳ می‌گیرد، دلیلش می‌تواند **سیاست** باشد یا **سرویس** یا هر دو.
 پس هنگام جهش (mutation) روی سیاست، گیت قرمز نمی‌شود چون لایهٔ دوم هنوز می‌بندد —
 این را در دور ۱۰ با M28 دیدم و صادقانه ثبت کردم. این فایل همان لایه را مستقیم
@@ -35,7 +35,7 @@ import re
 from pathlib import Path
 
 from security import rbac
-from tests.integration.test_sec09_role_matrix import ALLOWED_STATUS
+from tests.integration.test_sec09_role_matrix_gate import ALLOWED_STATUS
 
 _BACKEND = Path(__file__).resolve().parents[2]
 _ARTIFACT = _BACKEND / "api" / "routes.json"

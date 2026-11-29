@@ -2,6 +2,21 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## ROUND 13 — بستهٔ A/۳: کشف دو-ریشه، تست دقیق، جداسازی متریک
+
+- **G11 دو-ریشه شد.** `gateIndexGate` حالا هر دو ریشه را می‌کشد:
+  `studio/tests/*Gate.test.ts(x)` (۱۰) و `backend/tests/integration/test_*_gate.py` (۸)،
+  بدون استثنا. پیش‌نیاز: `git mv test_sec09_role_matrix.py → test_sec09_role_matrix_gate.py`.
+  اولین اجرا **سه گیت ثبت‌نشده** را گرفت ⇒ G16 `COVERAGE_THRESHOLDS_PINNED`,
+  G17 `SAFETY_SCREEN_GATE`, G18 `FACE_SELF_ENROLL` با جهش تازهٔ M35/M36/M37 (هر سه قرمز).
+  رگرسیون خودِ گیت در هر دو ریشه (`zzNewGate.test.tsx`, `test_zz_new_gate.py`).
+- **assert تست M59 دقیق شد:** «مجاز نیست» عمومی حذف؛ فقط `super_admin`/`مالک` یا
+  `نقش admin برای POST /api/v1/shop/products` پذیرفته می‌شود (نقش + operation).
+- **`CONTENT_SCANNED` از `SEC_GATED` جدا شد:** ثابت `CONTENT_SCANNED = 340` در G15، و دو جدول
+  تعریف در `AUTOPILOT.md`/`STATE-AUTOPILOT.md`؛ سه متریک هرگز جمع نمی‌شوند.
+- `GATE_COVERAGE=18/18` · backend 2418 passed | 3 skipped · studio 517 passed | 15 skipped.
+- شاهد: `evidence/2026-11-27/GATE-INDEX-TWOROOT/`.
+
 ## ROUND 12 — بستهٔ A/۲: G15 `SENSITIVE_FIELD_SCOPING` (محتوای پاسخ)
 
 - گیت تازه: `mp-app/backend/tests/integration/test_sensitive_field_gate.py` — ۴ تست، ۳۴۰ درخواست GET
