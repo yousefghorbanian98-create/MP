@@ -1,0 +1,4 @@
+# ROUND 12 — بازتولید crosswalk عضو (rbac.py در دور ۱۱ عوض شد)
+evidence/2026-11-27/INV-02/member-capability-crosswalk.json
+evidence/2026-11-27/INV-02/member-capability-crosswalk.md
+scripts/allowlists/ROUND-12-cw1.txt
