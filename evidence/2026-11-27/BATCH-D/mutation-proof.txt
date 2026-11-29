@@ -1,0 +1,26 @@
+# BATCH D — mutation proof (QA/OPS)
+
+هر جهش: فایل اصلی خوانده شد، تغییر اعمال شد، تست اجرا شد، فایل با sha256 بررسی و بازگردانده شد.
+
+```
+M58-drop-BackupTooOld    : exit=1  restore=OK  :: 1 failed, 1 passed
+M59-drop-runbook         : exit=1  restore=OK  :: 1 failed, 9 passed
+M60-unwire-payment-check : exit=1  restore=OK  :: 1 failed, 12 passed
+M61-keep-phones          : exit=1  restore=OK  :: 1 failed, 4 passed
+```
+
+## چه چیزی حذف شد و چرا باید قرمز می‌شد
+
+| جهش | تغییر | چرا قرمز شدن اجباری است |
+|---|---|---|
+| M58 | rule `BackupTooOld` از `alerts.yml` حذف شد | OPS-10: RPO بدون هشدار = بازیابی دیر؛ گیت باید سیگنال backup_age را گم‌شده ببیند |
+| M59 | `annotations.runbook` از `ValkeyDown` حذف شد | alert بدون runbook در ساعت ۳ بامداد بی‌فایده است |
+| M60 | `self._payment_problems` از زنجیرهٔ `validate_production_configuration` برداشته شد | OPS-03: اگر یک خانواده از اعتبارسنجی بیرون بیفتد، `payment_gateway=mock` بی‌صدا به production می‌رسد |
+| M61 | الگوی پالایش شمارهٔ کامل (`09\d{9}`) از `evidence_bundle.redact` حذف شد | QA-09: شمارهٔ عضو نباید در بستهٔ شاهد بماند |
+
+## چیزهایی که جهش ندارند (و چرا)
+
+- `test_prometheus_actually_loads_the_rule_file` — «فایل rule نوشته شد ولی scrape/rule-load نشد»
+  همان اشتباهی است که rule را تزئینی می‌کند؛ بررسی رشته‌ای کافی و بدون جهش جداگانه است.
+- `test_pending_never_claims_review_or_device_done` — ادعای انجام review مستقل، جهش‌پذیر نیست
+  (خودش ضدِ ادعاست)؛ در `pending[]` سنجیده می‌شود.

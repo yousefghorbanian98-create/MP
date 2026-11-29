@@ -34,6 +34,9 @@
 | G27 | `DEEP_LINK_AND_RETURN` | `mp-app/studio/tests/deepLinkReturnGate.test.ts` | ۴ | M55 |
 | G28 | `PRIVACY_NO_SECRET_LOGGING` | `mp-app/studio/tests/privacyNoSecretLoggingGate.test.ts` | ۴ | M56 |
 | G25 | `INV_CROSSWALK_ACCEPTANCE` | `mp-app/backend/tests/integration/test_inv_acceptance_gate.py` | ۱۱ | M43…M50 |
+| G29 | `OPS_ALERT_COVERAGE` | `mp-app/backend/tests/integration/test_ops_alert_gate.py` | ۱۱ | M58, M59 |
+| G30 | `PRODUCTION_CONFIG_VALIDATOR` | `mp-app/backend/tests/integration/test_production_config_gate.py` | ۱۶ | M60 |
+| G31 | `EVIDENCE_BUNDLE_MANIFEST` | `mp-app/backend/tests/integration/test_evidence_bundle_gate.py` | ۸ | M61 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:
