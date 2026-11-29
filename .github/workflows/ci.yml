@@ -782,3 +782,8 @@ jobs:
           path: /tmp/client-pinned/
           if-no-files-found: ignore
           retention-days: 14
+
+  # دور ۲۲: استک واقعی (docker compose) روی همان runner. تعریف در staging.yml است
+  # و این‌جا فقط صدا زده می‌شود تا دوباره‌کاری نشود و YAML دوم نگه‌داری نشود.
+  staging:
+    uses: ./.github/workflows/staging.yml

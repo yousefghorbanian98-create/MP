@@ -21,6 +21,10 @@
 name: mp-staging
 
 on:
+  # `workflow_call` یعنی همین تعریف را می‌توان از `ci.yml` صدا زد. لازم است چون
+  # GitHub یک workflow تازه را تا وقتی روی `main` نباشد برای رویداد `pull_request`
+  # شاخه‌ها اجرا نمی‌کند؛ دور ۲۲ دقیقاً همین را دید (هیچ run‌ای با نام mp-staging ساخته نشد).
+  workflow_call:
   workflow_dispatch:
   schedule:
     - cron: "0 3 * * *"
