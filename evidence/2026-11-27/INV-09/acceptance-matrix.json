@@ -3,8 +3,8 @@
     "API_ONLY": 26,
     "NATIVE": 6,
     "OPS": 5,
-    "PAGE": 67,
-    "STUDIO": 62
+    "PAGE": 68,
+    "STUDIO": 61
   },
   "operations": [
     {
@@ -1457,10 +1457,10 @@
         "member"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "checkins",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:checkin",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
