@@ -1,12 +1,12 @@
 {
   "meta": {
     "kind": "member",
-    "sha": "7fcc4df642d6c7a4f88dae7878a69d4cf3450842",
+    "sha": "cd0bd9059a293a1bea363d142109a4f1b2f549db",
     "branch": "arena/3c08bfbd-mp",
     "tracked_dirty": false,
-    "untracked": 84,
+    "untracked": 140,
     "sources": {
-      "backend/api/routes.json": "sha256_b64:qsmTXzYfXbR8jDEr3GKIYIL7dxQ8hIAA3N_KbhV8cDU",
+      "backend/api/routes.json": "sha256_b64:7X94nsLOXNzRzLnoyNO9zU8WZhH4QCFlCRSLuF3UCPA",
       "backend/security/rbac.py": "sha256_b64:c1mNlVwW9soGNCSK8fQLGg3_6L33KdqaDHwLq2k48t8",
       "studio/src/lib/roleNav.ts": "sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw",
       "studio/src/lib/api.ts": "sha256_b64:Gdy-1hogjqEYtf7FsiRBbP5e-ZLUEbXdBcvAlHdtCWQ",
