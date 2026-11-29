@@ -115,14 +115,18 @@ jobs:
           echo
           names=$(grep -oE '^[a-z_]+' /tmp/metrics.txt | sort -u | tr '\n' ' ')
           echo "series: $names"
+          # `PROMETHEUS_MULTIPROC_DIR` یعنی exposition با لیبل `pid` می‌آید:
+          # mp_ready{pid="17"} 1.0 — پس `^mp_ready ` غلط است و همیشه قرمز می‌شود.
+          # (دور ۲۲: staging دقیقاً همین را ثابت کرد.)
+          present() { grep -qE "^$1(\{[^}]*\})? " /tmp/metrics.txt; }
           for m in mp_ready mp_db_up mp_jobs_pending mp_jobs_processed_total; do
-            if ! grep -qE "^${m} " /tmp/metrics.txt; then
+            if ! present "$m"; then
               echo "::error title=metrics::${m} در scrape نیست · bytes=$(wc -c < /tmp/metrics.txt) · series=${names}"
               exit 1
             fi
           done
-          if ! grep -qE '^mp_ready 1' /tmp/metrics.txt; then
-            echo "::error::mp_ready باید ۱ باشد"
+          if ! grep -qE '^mp_ready(\{[^}]*\})? 1(\.0)?$' /tmp/metrics.txt; then
+            echo "::error title=metrics::mp_ready باید ۱ باشد"
             exit 1
           fi
           echo "چهار سری تأیید شد"
