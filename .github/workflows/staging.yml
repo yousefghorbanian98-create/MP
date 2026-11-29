@@ -28,13 +28,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 3 * * *"
-  pull_request:
-    branches: [main]
-    paths:
-      - "mp-app/infra/**"
-      - "mp-app/backend/**"
-      - "mp-app/studio/**"
-      - ".github/workflows/staging.yml"
+  # `pull_request` عمداً این‌جا نیست: تعریف از `ci.yml` با `workflow_call` اجرا می‌شود.
+  # با هر دو، یک اجرای دوم با همان `concurrency.group` ساخته می‌شد و **cancel** می‌خورد
+  # (دور ۲۲: چک `استک واقعی + drill ها` به‌خاطر همین «fail» دیده شد، نه به‌خاطر باگ).
 
 concurrency:
   group: staging-${{ github.ref }}
