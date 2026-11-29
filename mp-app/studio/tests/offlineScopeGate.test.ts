@@ -191,6 +191,14 @@ describe("G42 — مرز کش سرویس‌ورکر", () => {
     ]) {
       expect(worker.dispatchFetch({ url, method: "GET", mode: "cors" }).intercepted).toBe(false);
     }
+    // و در حالت navigate هم: کاربری که روی لینک API کلیک می‌کند نباید پاسخش از
+    // کش بیاید. این حالت همان چیزی است که **بدون** گارد `isApiPath` می‌شکست
+    // (جهش M84 فقط با همین دو خط قرمز شد) — mode=cors با گاردهای دیگر هم رد می‌شد.
+    for (const url of ["https://pwa.example/api/v1/members/me", "https://pwa.example/api"]) {
+      expect(worker.dispatchFetch({ url, method: "GET", mode: "navigate" }).intercepted).toBe(
+        false,
+      );
+    }
     expect(worker.fetchMock).not.toHaveBeenCalled();
 
     const asset = "https://pwa.example/assets/index-AbCdef12.js";

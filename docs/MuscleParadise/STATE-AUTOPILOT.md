@@ -9,7 +9,9 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 ```
 
 بندها از [`TODO-PWA-RELEASE-2026-11-23.fa.md`](TODO-PWA-RELEASE-2026-11-23.fa.md) خوانده می‌شوند؛ این‌جا فقط ترتیب و وضعیت است.
-`BUILD-SATURATED: no` · `RELEASE: NO-GO` (تصمیم مالک)
+> **دور ۲۴ — یک خط برای وضعیت:** `BUILD-SATURATED`/`RELEASE` فقط **یک بار** در این سند
+> نوشته میشوند و آن هم در بخش پایانی («بستن مسیر ساخت — دور ۲۴»). نسخهٔ قبلی پنج بار
+> تکرار شده بود (`no` و `yes` با هم)؛ سریع‌خوان گمراه می‌شد.
 
 ---
 
@@ -18,9 +20,9 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 | متریک | تعریف | امروز |
 |---|---|---|
 | `STAFF_GATED` | تست HTTP با نقش غیرمجاز روی مسیر staff-only که ۴۰۳ می‌گیرد | ۶۶ (ثابت) |
-| `SEC_GATED` | سلول (route × role) با **پاسخ HTTP واقعی** | ۹۷۸ |
+| `SEC_GATED` | سلول (route × role) با **پاسخ HTTP واقعی** — از `routes.json` (۱۶۶ × ۶) | ۹۹۶ |
 | `CONTENT_SCANNED` | پاسخی که **بدنهٔ JSON آن** بازرسی شد | ۳۴۰ |
-| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۴۰/۴۰ (+۰ رزرو) |
+| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۴۲/۴۲ (+۰ رزرو) |
 
 ---
 
@@ -107,7 +109,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
       `OWNER_DECISION=5` (دور ۱۹ — `evidence/2026-11-27/BATCH-E/status-matrix.md`)
 - [x] `STAGING_REQUIRED` به‌عنوان دستهٔ چهارم رسمی در `AUTOPILOT.md` §③٫۵ ثبت شد
 - [x] `PARTIAL`ها یک‌جا بسته شدند (G34–G38؛ M67–M71)
-- [ ] STATE نهایی + `BUILD-SATURATED`: **سنجیده شد = no** — ۹۲ تیک باز در TODO و حسابرسی
+- [ ] ~~STATE نهایی + `BUILD-SATURATED` = no~~ (دور ۱۸ — کهنه شد؛ دور ۲۴ جایش را گرفت) — ۹۲ تیک باز در TODO و حسابرسی
       MEM/STAFF/INV باقی است (گام بعد)
 - [x] release = **NO-GO** (تصمیم مالک)
 
@@ -149,7 +151,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - `INV-09` → `PARTIAL_SINCE=20`: باقی‌مانده ماتریس پذیرش ماشین‌ساز از `routes.json`.
 - `G37` همهٔ `src/**/*.{ts,tsx}` را با توکن می‌گردد (اثبات: الگوی قدیمی هر دو شکل را رد می‌کرد).
 - `G36` ۶ تست (قبلاً ۵ نوشته شده بود) · `G37` ۷ تست · `G39` ۹ تست ⇒ `GATE_COVERAGE=39/39`.
-- `BUILD-SATURATED = no` (یک بند ساختنی: INV-09) · `RELEASE = NO-GO`.
+- ~~`BUILD-SATURATED = no`~~ (دور ۲۰ — کهنه شد؛ دور ۲۴ جایش را گرفت) · `RELEASE = NO-GO`.
 
 ### دور ۲۱ — INV-09 + RELEASE-READINESS (گروه‌بندی عملی)
 
@@ -166,7 +168,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - **گروه ۱:** `OPS-06` بسته شد (drill مهاجرت روی SQLite: ۶۵ جدول، integrity=ok، head=a7c3d9e1f2b4؛
   محدودیت: DB منبع خالی بود). `OPS-14` نیمه‌بسته: `pip-audit` **اجرا شد** (صفر آسیب‌پذیری) ولی
   `gitleaks`/`syft` نصب نشدند (asset میزبان دیگر). `QA-06` بسته نشد (docker نیست).
-- **`BUILD-SATURATED = no`** طبق تعریف مالک: G40 سبز است ولی گروه ۱ خالی نیست؛ مانع، محیط است نه کد.
+- ~~**`BUILD-SATURATED = no`**~~ (دور ۲۱ — کهنه شد؛ دور ۲۴ جایش را گرفت): G40 سبز بود ولی گروه ۱ خالی نبود؛ مانع، محیط بود نه کد.
   `RELEASE = NO-GO`.
 
 ### دور ۲۲ — بستن گروه ۱ با staging واقعی
@@ -180,24 +182,95 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
   Pillow فقط در extras.[dev] بود ولی receipts.py در import می‌خواهدش · `--config.expand-env`
   وجود ندارد · assert گیت `^mp_ready ` با لیبل `pid` می‌شکست · probe فیلد `query` را نمی‌خواند.
 - `MATRIX_ROUND=22`: `DONE=18 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=5`.
-- `READINESS_COUNTS: total=23 group1=3 group2=6 group3=14 closed=4 group1_open=0` ⇒ **BUILD-SATURATED=yes**.
+- ~~`READINESS_COUNTS: total=23 group1=3 group2=6 group3=14 closed=4 group1_open=0` ⇒ `BUILD-SATURATED=yes`~~ (دور ۲۲ — کهنه شد؛ ورودی تازه دارد).
 - `OWNER_DECISION: CI-CVE-01/02` باز: `pip-audit`/`gitleaks` فعلاً `|| true` — تصمیم مالک.
 
 ---
 
-## بستن مسیر ساخت (دور ۲۳)
+## بستن مسیر ساخت (دور ۲۳ — کهنه شد؛ دور ۲۴ جایش را گرفت)
 
 ```
-BUILD-SATURATED: yes
-CLOSED_AT: e75f069 (commit خودِ همین سند؛ tip نهایی بعد از آن یکی جلوتر است)
-OPEN: 20 بند بیرونی — همه در RELEASE-READINESS.md با سؤال دقیق
-NEXT_OWNER: مالک
-RELEASE: NO-GO
+~~BUILD-SATURATED: yes~~ → کهنه شد در دور ۲۴ (تصمیم‌های مالک دو قرارداد ساختنی تازه باز کردند)
+CLOSED_AT: e75f069 (دور ۲۳)
+OPEN: 20 بند بیرونی (دور ۲۳)
 ```
 
 **کار ساختنی در این فضا تمام شد.** از این پس هر commit تازه یعنی یا یک بند در
 `RELEASE-READINESS.md` ثبت شده، یا یک باگ واقعی رفع شده — نه گیت تازه. هر گیت تازه از
 این به بعد بدهی است، نه دارایی (فایل + ردیف + جهش + نگهدارندهٔ آینده).
 
-راهنمای تحویل: `docs/MuscleParadise/HANDOVER.md` (بخش الف: چه ساخته شد · بخش ب: سؤال
-دقیقِ ۲۰ بند بیرونی · بخش ج: سه تلهٔ مسیر).
+---
+
+## دور ۲۴ — VAPID + دامنهٔ آفلاین (پنج تصمیم مالک)
+
+### ① درِ عقبِ `--sync` بسته شد
+
+دور ۲۳ `--sync` را برای حذف عدد دستی اضافه کرد، ولی پیاده‌سازی پیش از `check()`
+بی‌قید `return 0` می‌داد: یک دستور «بی‌خطر» می‌توانست گیت را خاموش کند. هر سه
+verifier حالا بعد از همگام‌سازی **همان** مسیر اعتبارسنجی را طی می‌کنند و یک تست
+رگرسیون دارند:
+
+```
+--sync روی ماتریس شکسته (PARTIAL بدون پیش‌نیاز)  ⇒ EXIT=1
+--sync روی حسابرسی شکسته (وضعیت ناشناس)          ⇒ EXIT=1
+--sync روی آمادگی شکسته (گروه۱ بدون بسته/دلیل)   ⇒ EXIT=1
+```
+
+جهش `M85` (بازگرداندن `return 0`) همین تست‌ها را قرمز کرد. شاهد:
+`evidence/2026-11-27/BATCH-H/mutation-proof.txt`.
+
+### ② پنج تصمیم مالک — ثبت شد، دو تایشان کار ساختنی باز کرد
+
+`OPS-01` (ابر خارج از ایران، دامنهٔ `.com`؛ سه نام هنوز نیامده) · `OPS-04` (کلید
+**بازنشسته** با رمز عمومی‌شده، `NEVER_REUSE`، کاربری آسیب ندیده) · `OPS-12` (مسؤول=مالک،
+ادمین‌ها پشتیبان، SLA همان روز کاری) · `OPS-13` (VAPID، بدون FCM/Firebase) ·
+`MEM-16` (آفلاین فقط برنامهٔ تمرین + تاریخچهٔ حضور، رمزشده، پاک پس از logout).
+
+### ③ `G41 PUSH_VAPID_BINDING`
+
+`MP_VAPID_PUBLIC_KEY`/`MP_VAPID_PRIVATE_KEY` از env؛ نبودشان ⇒ **۵۰۳** نه crash.
+سه endpoint: `GET /push/public-key` (عمومی) · `POST /push/subscribe` · `POST /push/unsubscribe`.
+`member_id` همیشه از نشست (بدنهٔ درخواست حتی اگر `member_id` بفرستد، نادیده گرفته
+می‌شود)؛ ابطال اشتراک عضو دیگر ۴۰۴. مدل `push_subscriptions` + مهاجرت `b8d4e0f2a3c5`.
+شش تست؛ جهش `M83` (کلید خصوصی در پاسخ کلید عمومی) قرمز شد.
+
+### ④ `G42 OFFLINE_SCOPE_HONOURED`
+
+- **نشست از `localStorage` بیرون رفت** (`session.ts`: `sessionStorage` + مهاجرت یک‌بارهٔ
+  نشست قدیمی). این کار «دادهٔ رمزشده» نیست؛ فقط **ماندگاری** را حذف می‌کند و در برابر
+  XSS همان لحظه دفاعی نمی‌کند — همین در سند گیت نوشته شده.
+- **فهرست مجاز آفلاین** (`offlinePolicy.ts`): فقط `mp-offline-program` و
+  `mp-offline-attendance`؛ هر کلید `mp-*` تازه در `src/**` بدون ثبت در رجیستری = قرمز.
+- **مرز کش سرویس‌ورکر**: `/api/` در هیچ حالتی (حتی `mode=navigate`) از کش نمی‌آید؛
+  جهش `M84` (حذف گارد `isApiPath`) قرمز شد.
+- **logout** همهٔ کلیدهای `mp-*` را در هر دو انبار پاک می‌کند.
+
+### ⑤ عددهای دستی که با سه مسیر تازه کهنه شدند
+
+`routes.json` از ۱۶۳ به **۱۶۶** operation رسید (۱۴۴ مسیر، ۹۹۶ سلول). سه جا عدد دستی
+داشت و هر سه به منبع وصل شد: `test_sec09_policy_gate` (۱۶۳/۹۷۸/۲۴۸)،
+`test_wp06_deprecations_and_counts` (۱۴۱/۱۶۳) و جدول شمارش `HANDOVER.md`.
+گیت `G12` هم یک بررسی تازگی artifact↔اپ زنده گرفت.
+
+## بستن مسیر ساخت — دور ۲۴
+
+```
+BUILD-SATURATED: no
+CLOSED_AT: <sha>
+OPEN: 16 بند بیرونی + 1 بند ساختنی (MEM-16: خودِ کش آفلاین)
+NEXT_OWNER: مالک (۴ سؤال گروه ۲) / عامل ساخت (کش آفلاین)
+RELEASE: NO-GO
+```
+
+**شاهد `no`:** `READINESS_COUNTS: total=23 group1=4 group2=5 group3=14 closed=7 group1_open=1`
+— تنها ردیف بازِ گروه ۱ همان باقی‌ماندهٔ `MEM-16` است (کش آفلاین + چرخهٔ کلید). عدد از
+`python3 scripts/verify_release_readiness.py --sync` می‌آید، نه از حافظه.
+
+**چه چیزی `yes` را برمی‌گرداند:** بستن `MEM-16` — نه یک خط در سند.
+
+از این پس هر commit تازه یعنی یا همان یک بند، یا یک بند در `RELEASE-READINESS.md`، یا یک
+باگ واقعی — نه گیت تازه. و هر ابزار تازه باید اول جواب بدهد: **آیا می‌تواند گیت را دور
+بزند؟** (`--sync` دور ۲۳ دقیقاً همین دام بود.)
+
+راهنمای تحویل: `docs/MuscleParadise/HANDOVER.md` (بخش الف: ۴۲ گیت · بخش ب: چهار سؤال
+باز + یک بند ساختنی · بخش ج: سه تلهٔ مسیر).

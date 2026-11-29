@@ -17,7 +17,7 @@
 | G9 | `MONEY_SERVER_SOURCE` | `mp-app/studio/tests/moneySourceGate.test.tsx` | ۵ | M21, M22 |
 | G10 | `A11Y_KEYBOARD_AND_RTL` | `mp-app/studio/tests/a11yKeyboardGate.test.tsx` | ۴ | M23, M24 |
 | G11 | `GATE_INDEX_COMPLETE` | `mp-app/studio/tests/gateIndexGate.test.tsx` | ۷ | M25, M26, M27 |
-| G12 | `SEC09_ROLE_MATRIX` | `mp-app/backend/tests/integration/test_sec09_role_matrix_gate.py` | ۹۷۹ | M28 |
+| G12 | `SEC09_ROLE_MATRIX` | `mp-app/backend/tests/integration/test_sec09_role_matrix_gate.py` | ۹۹۷ | M28 |
 | G13 | `RETENTION_POLICY_HONOURED` | `mp-app/backend/tests/integration/test_retention_gate.py` | ۳ | M29 |
 | G14 | `SEC09_POLICY_DENIED` | `mp-app/backend/tests/integration/test_sec09_policy_gate.py` | ۶ | M31, M32 |
 | G15 | `SENSITIVE_FIELD_SCOPING` | `mp-app/backend/tests/integration/test_sensitive_field_gate.py` | ۴ | M33, M34 |
