@@ -60,7 +60,14 @@ def _rows(text: str) -> list[dict[str, str]]:
             continue
         if not re.fullmatch(rf"(?:{'|'.join(PREFIXES)})-\d{{2}}", cells[0]):
             continue
-        rows.append({"id": cells[0], "status": cells[1], "evidence": cells[2], "prereq": cells[3]})
+        rows.append(
+            {
+                "id": cells[0],
+                "status": cells[1],
+                "evidence": cells[2],
+                "prereq": cells[3],
+            }
+        )
     return rows
 
 
@@ -74,7 +81,11 @@ def _counts_line(text: str) -> str:
     return match.group(1).strip() if match else ""
 
 
-def check(matrix: Path = DEFAULT_MATRIX, todo: Path = DEFAULT_TODO, gates: Path = DEFAULT_GATES):
+def check(
+    matrix: Path = DEFAULT_MATRIX,
+    todo: Path = DEFAULT_TODO,
+    gates: Path = DEFAULT_GATES,
+):
     """فهرست مشکلات؛ لیست خالی = سالم."""
     problems: list[str] = []
     if not matrix.is_file():
@@ -98,7 +109,9 @@ def check(matrix: Path = DEFAULT_MATRIX, todo: Path = DEFAULT_TODO, gates: Path 
         if status != "DONE" and row["prereq"] in DASH:
             problems.append(f"{ident}: {status} بدون پیش‌نیاز نام‌دار")
         if status == "DONE" and row["prereq"] not in DASH:
-            problems.append(f"{ident}: DONE است ولی پیش‌نیاز باز دارد — باید PARTIAL باشد")
+            problems.append(
+                f"{ident}: DONE است ولی پیش‌نیاز باز دارد — باید PARTIAL باشد"
+            )
 
     # PARTIAL: فقط در همان دور، با بند ساختنیِ نام‌دار
     matrix_round = _round(text)
@@ -116,7 +129,9 @@ def check(matrix: Path = DEFAULT_MATRIX, todo: Path = DEFAULT_TODO, gates: Path 
                 f"{row['id']}: PARTIAL از دور {since.group(1)} مانده (دور جاری {matrix_round}) — "
                 "یا ببندش یا به دستهٔ چهارگانه منتقلش کن"
             )
-        remaining = re.search(r"باقی‌مانده:\s*(\S.{5,})", row["evidence"] + " " + row["prereq"])
+        remaining = re.search(
+            r"باقی‌مانده:\s*(\S.{5,})", row["evidence"] + " " + row["prereq"]
+        )
         if not remaining:
             problems.append(f"{row['id']}: PARTIAL بدون «باقی‌مانده: …» نام‌دار")
 
@@ -131,14 +146,18 @@ def check(matrix: Path = DEFAULT_MATRIX, todo: Path = DEFAULT_TODO, gates: Path 
                 computed[row["status"]] += 1
         expected = " ".join(f"{status}={computed[status]}" for status in STATUSES)
         if declared != expected:
-            problems.append(f"MATRIX_COUNTS اعلامی «{declared}» با واقعیت «{expected}» نمی‌خواند")
+            problems.append(
+                f"MATRIX_COUNTS اعلامی «{declared}» با واقعیت «{expected}» نمی‌خواند"
+            )
 
     # دو-طرفه با TODO
     if todo.is_file():
         todo_text = todo.read_text(encoding="utf-8")
         todo_ids = {
             ident
-            for ident in re.findall(rf"\*\*((?:{'|'.join(PREFIXES)})-\d{{2}})", todo_text)
+            for ident in re.findall(
+                rf"\*\*((?:{'|'.join(PREFIXES)})-\d{{2}})", todo_text
+            )
         }
         missing = sorted(todo_ids - seen)
         extra = sorted(seen - todo_ids)
@@ -149,7 +168,11 @@ def check(matrix: Path = DEFAULT_MATRIX, todo: Path = DEFAULT_TODO, gates: Path 
 
     # ارجاع گیت‌ها
     if gates.is_file():
-        indexed = set(re.findall(r"^\| (G\d+) \|", gates.read_text(encoding="utf-8"), re.MULTILINE))
+        indexed = set(
+            re.findall(
+                r"^\| (G\d+) \|", gates.read_text(encoding="utf-8"), re.MULTILINE
+            )
+        )
         for row in rows:
             for gate in set(re.findall(r"\bG\d+\b", row["evidence"])):
                 if gate not in indexed:
@@ -160,12 +183,39 @@ def check(matrix: Path = DEFAULT_MATRIX, todo: Path = DEFAULT_TODO, gates: Path 
     return problems
 
 
+def _sync_counts(path: Path) -> None:
+    """خط شمارش را از ردیف‌ها می‌نویسد؛ عدد دستی در سند ممنوع.
+
+    دلیل وجود این تابع: در ۲۳ دور، سه بار عدد دستی با واقعیت فرق کرد
+    (`30/30→31/31`, `G36 ۵→۶`, `SKIPPED_LINES ۱۱→۱۴`). عددی که از منبع شمرده
+    می‌شود نمی‌تواند کهنه شود.
+    """
+    text = path.read_text(encoding="utf-8")
+    computed = dict.fromkeys(STATUSES, 0)
+    for row in _rows(text):
+        if row["status"] in computed:
+            computed[row["status"]] += 1
+    line = "MATRIX_COUNTS: " + " ".join(f"{k}={v}" for k, v in computed.items())
+    text = re.sub(r"^MATRIX_COUNTS: .+$", line, text, count=1, flags=re.MULTILINE)
+    path.write_text(text, encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="بستهٔ E — اعتبارسنجی ماتریس وضعیت")
     parser.add_argument("--matrix", type=Path, default=DEFAULT_MATRIX)
     parser.add_argument("--todo", type=Path, default=DEFAULT_TODO)
     parser.add_argument("--gates", type=Path, default=DEFAULT_GATES)
+    parser.add_argument(
+        "--sync",
+        action="store_true",
+        help="خط MATRIX_COUNTS را از ردیف‌های همین فایل بازنویسی کن (منبع یکی)",
+    )
     args = parser.parse_args(argv)
+
+    if args.sync:
+        _sync_counts(args.matrix)
+        print(f"MATRIX_COUNTS همگام شد: {args.matrix}")
+        return 0
 
     problems = check(args.matrix, args.todo, args.gates)
     if problems:
@@ -174,7 +224,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - {problem}")
         return 1
     rows = _rows(args.matrix.read_text(encoding="utf-8"))
-    print(f"STATUS MATRIX OK: {len(rows)} ردیف، همه با وضعیت معتبر، شاهد و پیش‌نیاز سازگار.")
+    print(
+        f"STATUS MATRIX OK: {len(rows)} ردیف، همه با وضعیت معتبر، شاهد و پیش‌نیاز سازگار."
+    )
     return 0
 
 

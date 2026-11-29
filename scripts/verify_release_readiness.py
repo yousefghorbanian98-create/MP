@@ -26,6 +26,7 @@
 
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -171,7 +172,36 @@ def check(readiness: Path = READINESS) -> list[str]:
     return problems
 
 
-def main() -> int:
+def _sync_counts(path: Path = READINESS) -> None:
+    """`READINESS_COUNTS` را از ردیف‌ها می‌نویسد — عدد دستی ممنوع."""
+    text = path.read_text(encoding="utf-8")
+    rows = _rows(text)
+    computed = {
+        "total": len(rows),
+        "group1": sum(1 for r in rows if r["group"] == "۱"),
+        "group2": sum(1 for r in rows if r["group"] == "۲"),
+        "group3": sum(1 for r in rows if r["group"] == "۳"),
+        "closed": sum(1 for r in rows if "بسته شد" in r["status"]),
+        "group1_open": sum(
+            1 for r in rows if r["group"] == "۱" and "بسته شد" not in r["status"]
+        ),
+    }
+    line = "READINESS_COUNTS: " + " ".join(f"{k}={v}" for k, v in computed.items())
+    text = re.sub(r"^READINESS_COUNTS: .+$", line, text, count=1, flags=re.MULTILINE)
+    path.write_text(text, encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="G40 release readiness")
+    parser.add_argument(
+        "--sync", action="store_true", help="READINESS_COUNTS را از ردیف‌ها بنویس"
+    )
+    args = parser.parse_args(argv)
+    if args.sync:
+        _sync_counts()
+        print(f"READINESS_COUNTS همگام شد: {READINESS}")
+        return 0
+
     problems = check()
     if problems:
         print(f"READINESS FAILED ({len(problems)} مشکل):")

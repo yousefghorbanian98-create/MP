@@ -86,6 +86,9 @@ CORE_MARKDOWN_FILES = (
     # دور ۲۱: تنها سندی که «فاصله تا انتشار» را به هزینهٔ هر بند ترجمه می‌کند؛
     # شاهدهای داخلش (evidence/...) باید وجودشان و لینک‌هایشان سنجیده شود.
     Path("docs/MuscleParadise/RELEASE-READINESS.md"),
+    # دور ۲۳: سند تحویل. تنها جایی که «فردا چه کار کنم» و سه تلهٔ مسیر ثبت شده؛
+    # لینک‌هایش (evidence، گیت‌ها، فایل‌های منبع) نباید بمیرند.
+    Path("docs/MuscleParadise/HANDOVER.md"),
 )
 MARKDOWN_FILES = (*CORE_MARKDOWN_FILES, *_module_docs())
 SVG_FILES = (

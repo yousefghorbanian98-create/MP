@@ -1,0 +1,216 @@
+# HANDOVER — تحویل Muscle Paradise
+
+> این فایل برای کسی است که **فردا** می‌آید. سه بخش دارد: چه ساخته شد، چه ساخته نشد و
+> چرا، و سه تله‌ای که در این مسیر خوردیم.
+>
+> **کار ساختنیِ داخل این فضا تمام است.** از این پس هر commit تازه یعنی یا یک بند در
+> `RELEASE-READINESS.md` ثبت شده، یا یک باگ واقعی رفع شده — نه گیت تازه. هر گیت تازه
+> از این به بعد بدهی است، نه دارایی: هر کدام یک فایل، یک ردیف در فهرست، یک جهش و یک
+> نگهدارندهٔ آینده می‌خواهد.
+
+- **وضعیت:** `BUILD-SATURATED = yes` · `RELEASE = NO-GO` (تصمیم مالک)
+- **ماتریس:** `DONE=18 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=5`
+- **گیت‌ها:** ۴۰/۴۰، بدون شکاف، `RESERVED = 0`
+- **بیرونیِ باز:** ۲۰ بند — همه در `RELEASE-READINESS.md` با «چه / چقدر / کی»
+
+---
+
+## بخش الف — چه ساخته شد
+
+### ۱. چهل گیت
+
+هر گیت یک فایل، یک ردیف در `docs/MuscleParadise/GATES-INDEX.md`، و یک ستون جهش دارد.
+ستون «تست» در فهرست با **شمارش واقعی فایل** مقایسه می‌شود (G11) — عدد دستی در آن ستون
+جایز نیست.
+| گیت | نام | چه چیزی را می‌گیرد | فایل | تست |
+|---|---|---|---|---|
+| G1 | `STAFF_WRITES_403` | STAFF-01(ب) — گیتِ اجراییِ نقش/مالکیت روی همان ماتریس SEC-01. | `mp-app/backend/tests/integration/test_staff_ownership_gate.py` | ۷۰ |
+| G2 | `STAFF_ROUTE_COMPLETENESS` | STAFF-01 (الف) — گیت کامل‌بودن نقشهٔ مسیر کارکنان. | `mp-app/studio/tests/staffRouteCompletenessGate.test.ts` | ۴ |
+| G3 | `UI_LIBRARY_BUDGET` | Q11 — «هیچ کنترل تعاملی از صفر کد نمی‌شود». | `mp-app/studio/tests/uiLibraryGate.test.ts` | ۵ |
+| G4 | `MEMBER_CHAT_NO_OPTIMISTIC` | MEM-14 / PWA-3D — چت عضو. | `mp-app/studio/tests/memberChatGate.test.tsx` | ۷ |
+| G5 | `PAYMENT_NO_APPROVE` | PAYMENT_NO_APPROVE — دروازهٔ برداری «رسید هرگز ادعای پرداخت نیست» (ROUND 4/9). | `mp-app/studio/tests/paymentNoApproveGate.test.tsx` | ۳ |
+| G6 | `BOOKING_STATUS_FROM_SERVER` | STAFF-04 (PWA-43) — کلاس/حضور برای کارکنان: اعداد و وضعیت از سرور. | `mp-app/studio/tests/staffClassesGate.test.tsx` | ۹ |
+| G7 | `RECEIPT_REVIEW_CONTRACT` | RECEIPT_REVIEW_CONTRACT (دور ۵/۹، STAFF-05/PWA-44) — دروازهٔ برداری. | `mp-app/studio/tests/receiptReviewGate.test.tsx` | ۴ |
+| G8 | `PROGRAM_REVIEW_SERVER_TRUTH` | PROGRAM_REVIEW_SERVER_TRUTH — G10 (دور ۶/۹، STAFF-03 / PWA-42). | `mp-app/studio/tests/programReviewGate.test.tsx` | ۴ |
+| G9 | `MONEY_SERVER_SOURCE` | MONEY_SERVER_SOURCE — G11 (دور ۷/۹، STAFF-06 / PWA-45). | `mp-app/studio/tests/moneySourceGate.test.tsx` | ۵ |
+| G10 | `A11Y_KEYBOARD_AND_RTL` | A11Y_KEYBOARD_AND_RTL — G12 (دور ۸/۹، STAFF-08 / PWA-47). | `mp-app/studio/tests/a11yKeyboardGate.test.tsx` | ۴ |
+| G11 | `GATE_INDEX_COMPLETE` | GATE_INDEX_COMPLETE — G11 (دور ۹) + بازنویسی P0 دور ۱۰. | `mp-app/studio/tests/gateIndexGate.test.tsx` | ۷ |
+| G12 | `SEC09_ROLE_MATRIX` | SEC-09 — منفی‌تست اجراییِ همهٔ سلول‌های (route × role) روی ماتریس SEC-01. | `mp-app/backend/tests/integration/test_sec09_role_matrix_gate.py` | ۹۷۹ |
+| G13 | `RETENTION_POLICY_HONOURED` | RETENTION_POLICY_HONOURED — G13 (دور ۱۰/۹، PRIV). | `mp-app/backend/tests/integration/test_retention_gate.py` | ۳ |
+| G14 | `SEC09_POLICY_DENIED` | G14 — SEC09_POLICY_DENIED: لایهٔ سیاست برای همهٔ ۹۷۸ سلول، بدون HTTP. | `mp-app/backend/tests/integration/test_sec09_policy_gate.py` | ۶ |
+| G15 | `SENSITIVE_FIELD_SCOPING` | G15 — SENSITIVE_FIELD_SCOPING: نشت محتوا در پاسخ ۲۰۰ (نه فقط کد وضعیت). | `mp-app/backend/tests/integration/test_sensitive_field_gate.py` | ۴ |
+| G16 | `COVERAGE_THRESHOLDS_PINNED` | WP 0.4 / F‑07 — آستانه‌های پوشش هر دایرکتوری (scripts/coverage_gate.py). | `mp-app/backend/tests/integration/test_coverage_gate.py` | ۶ |
+| G17 | `SAFETY_SCREEN_GATE` | Q7 — دروازهٔ ایمنی هنگام ساخت برنامه. | `mp-app/backend/tests/integration/test_m56_safety_gate.py` | ۸ |
+| G18 | `FACE_SELF_ENROLL` | M61/D1 — «ثبت چهره» در اپ عضو همیشه ۴۰۳ می‌گرفت. | `mp-app/backend/tests/integration/test_m61_face_member_gate.py` | ۵ |
+| G19 | `FINANCE_GRANT_MATRIX` | G19 — FINANCE_GRANT_MATRIX (SEC-02) + OWNER_ONLY_ROLES (SEC-03). | `mp-app/backend/tests/integration/test_sec02_grants_gate.py` | ۲۲ |
+| G20 | `SESSION_POLICY_AND_REVOCATION` | G20 — SESSION_POLICY_AND_REVOCATION (SEC-04 + SEC-06). | `mp-app/backend/tests/integration/test_sec04_session_gate.py` | ۶ |
+| G21 | `OTP_LOGIN_CONTRACT` | G21 — OTP_LOGIN_CONTRACT (SEC-05). | `mp-app/backend/tests/integration/test_sec05_otp_gate.py` | ۸ |
+| G22 | `IDENTITY_FROM_SERVER` | G22 — IDENTITY_FROM_SERVER (SEC-07). | `mp-app/backend/tests/integration/test_sec07_identity_gate.py` | ۵ |
+| G23 | `STUDIO_ROUTE_GUARD` | G23 — STUDIO_ROUTE_GUARD (SEC-08 · PWA-23). | `mp-app/studio/tests/staffAuthGuardGate.test.ts` | ۵ |
+| G24 | `VERIFY_AUDIT_COMPLETENESS` | G24 VERIFY_AUDIT_COMPLETENESS — هر عمل پولی باید actor واقعی داشته باشد. | `mp-app/backend/tests/integration/test_audit_actor_gate.py` | ۳ |
+| G26 | `WEB_RUNTIME_BOUNDARY` | G26 WEB_RUNTIME_BOUNDARY — WEB-01: مرز اجرای کلاینت. | `mp-app/studio/tests/webRuntimeBoundaryGate.test.ts` | ۴ |
+| G27 | `DEEP_LINK_AND_RETURN` | G27 DEEP_LINK_AND_RETURN — WEB-02: deep link، returnTo و مسیر ناشناخته. | `mp-app/studio/tests/deepLinkReturnGate.test.ts` | ۴ |
+| G28 | `PRIVACY_NO_SECRET_LOGGING` | G28 PRIVACY_NO_SECRET_LOGGING — PRIV-02 (گیت‌فقط) + WEB-09. | `mp-app/studio/tests/privacyNoSecretLoggingGate.test.ts` | ۴ |
+| G25 | `INV_CROSSWALK_ACCEPTANCE` | G25 INV_CROSSWALK_ACCEPTANCE — بستهٔ B: پذیرش ادعاهای INV-01…08. | `mp-app/backend/tests/integration/test_inv_acceptance_gate.py` | ۱۴ |
+| G29 | `OPS_ALERT_COVERAGE` | G29 OPS_ALERT_COVERAGE — OPS-10: هر سیگنال لازم هشدار و runbook دارد. | `mp-app/backend/tests/integration/test_ops_alert_gate.py` | ۱۱ |
+| G30 | `PRODUCTION_CONFIG_VALIDATOR` | G30 PRODUCTION_CONFIG_VALIDATOR — OPS-03: تنظیمات production باید خودش را رد کند. | `mp-app/backend/tests/integration/test_production_config_gate.py` | ۱۶ |
+| G31 | `EVIDENCE_BUNDLE_MANIFEST` | G31 EVIDENCE_BUNDLE_MANIFEST — QA-09: بستهٔ شاهد، ماشین‌ساخته و پالایش‌شده. | `mp-app/backend/tests/integration/test_evidence_bundle_gate.py` | ۸ |
+| G32 | `ALERT_METRICS_EXPORTED` | G32 ALERT_METRICS_EXPORTED — OPS-10: هر rule روی متریکِ موجود سوار باشد. | `mp-app/backend/tests/integration/test_alert_metrics_gate.py` | ۱۰ |
+| G33 | `STATUS_MATRIX_HONEST` | G33 STATUS_MATRIX_HONEST — بستهٔ E: گزارش پایانی از حافظه نوشته نمی‌شود. | `mp-app/backend/tests/integration/test_status_matrix_gate.py` | ۸ |
+| G34 | `PARTIAL_HONESTY` | G34 PARTIAL_HONESTY — «PARTIAL» وضعیت نیست، بدهی است. | `mp-app/backend/tests/integration/test_partial_honesty_gate.py` | ۷ |
+| G35 | `WEB_SHELL_CONTRACT` | G35 WEB_SHELL_CONTRACT — پوستهٔ PWA: manifest، SW، مسیر آفلاین و ثبت. | `mp-app/studio/tests/webShellContractGate.test.ts` | ۹ |
+| G36 | `RECEIPT_PRIVACY` | G36 RECEIPT_PRIVACY — OPS-07: فیش عضو، فایل خصوصی است نه دارایی عمومی. | `mp-app/backend/tests/integration/test_receipt_privacy_gate.py` | ۶ |
+| G37 | `CARD_TO_CARD_ONLY` | G37 CARD_TO_CARD_ONLY — OPS-05: پول فقط کارت‌به‌کارت، و «درگاه» فقط یک کلمه نباشد. | `mp-app/backend/tests/integration/test_card_to_card_gate.py` | ۷ |
+| G38 | `TELEMETRY_MINIMUM` | G38 TELEMETRY_MINIMUM — PRIV-02: حداقل‌سازی، نه «بی‌نهایت داده». | `mp-app/backend/tests/integration/test_telemetry_minimum_gate.py` | ۴ |
+| G39 | `FAMILY_AUDIT_COMPLETE` | G39 FAMILY_AUDIT_COMPLETE — MEM/STAFF/INV هم باید شاهدِ روی دیسک داشته باشند. | `mp-app/backend/tests/integration/test_family_audit_gate.py` | ۹ |
+| G40 | `RELEASE_READINESS_HONEST` | G40 RELEASE_READINESS_HONEST — آمادگی انتشار باید بگوید «چه، چقدر، کی». | `mp-app/backend/tests/integration/test_release_readiness_gate.py` | ۱۱ |
+
+### ۲. سطح API و پذیرش
+
+| عدد | معنی | از کجا خوانده می‌شود |
+|---|---|---|
+| **۱۶۳** | operation (متد × مسیر) در بک‌اند | `mp-app/backend/api/routes.json` |
+| **PAGE=67 · STUDIO=62 · NATIVE=6 · OPS=5 · API_ONLY=23** | سبدهای INV-09 برای همان ۱۶۳ | `python3 scripts/inv09_acceptance.py` |
+| **۵۲** | مسیر API که crosswalkها ادعا می‌کنند | `evidence/2026-11-27/INV-02|INV-03/*.json` |
+| **۳۰** | ردیف crosswalk (۱۷ عضو + ۱۳ کارکنان) | همان دو فایل |
+| **۹۷۸** | سلول (route × role) با پاسخ HTTP واقعی | `G14` + `evidence/…/SEC-09-POLICY` |
+| **۲۳** | ردیف `API_ONLY` — endpoint بدون هیچ صفحه/کلاینت | `evidence/2026-11-27/INV-09/api-only.json` |
+
+> تصحیح یک عدد رایج: «۲۳ crosswalk» درست نیست؛ **۳۰ ردیف crosswalk** داریم که ۵۲ مسیر را
+> ادعا می‌کنند. عدد ۲۳ مربوط به سبد `API_ONLY` است. این‌ها را از منبع بشمارید، نه از حافظه:
+> `python3 scripts/inv09_acceptance.py`.
+
+### ۳. متریک‌ها — تعریف یخ‌زده
+
+یک scrape زندهٔ staging (run `46305704265`) این ۱۷ خانواده را برگرداند؛ هر خانواده
+قرارداد ثابت دارد و تغییرش یعنی تغییر rule و runbook:
+
+| متریک | معنی |
+|---|---|
+| `mp_ready` | ۱ اگر `/health/ready` همین لحظه ۲۰۰ می‌دهد — از **همان** `readiness_snapshot()` |
+| `mp_db_up` | ۱ اگر پرس‌وجوی واقعی DB موفق شد |
+| `mp_db_pool_size` / `_checkedout` / `_overflow` | وضعیت pool |
+| `mp_db_connection_held_seconds_*` | هیستوگرام زمان نگه‌داشتن اتصال |
+| `mp_http_requests_total` / `mp_http_request_duration_seconds_*` | ترافیک و تأخیر |
+| `mp_jobs_pending` / `mp_jobs_processed_total` | عمق صف و شمار پردازش |
+| `mp_outbox_pending` / `_sending` / `_dead` / `_dead_letters` | وضعیت outbox |
+| `mp_outbox_oldest_pending_seconds` / `_worker_stale` | کهنگی و سلامت worker |
+| `mp_storage_bytes_total` | حجم فایل‌های رسید |
+| `mp_last_backup_timestamp_seconds` | آخرین backup موفق (job جدا) |
+
+سه دستور بازتولید:
+
+```
+curl -fsS -H "Authorization: Bearer $MP_METRICS_TOKEN" localhost:8000/api/v1/metrics
+curl -fsS localhost:9090/api/v1/rules            # ۱۱ rule بار شده
+python3 mp-app/infra/staging_probe.py rules /tmp/rules.json
+```
+
+**نکتهٔ حیاتی:** در حالت چندفرآیندی، نمونه‌ها لیبل `pid` دارند:
+`mp_ready{pid="17"} 1.0`. هر assertی که `^mp_ready ` بنویسد همیشه قرمز می‌شود.
+
+### ۴. چهار فایلِ «منبع حقیقت»
+
+| فایل | چه چیزی را تعیین می‌کند | دستور سنجش |
+|---|---|---|
+| `docs/MuscleParadise/GATES-INDEX.md` | کدام گیت‌ها وجود دارند و چه چیزی را می‌گیرند | `npx vitest run tests/gateIndexGate.test.tsx` |
+| `docs/MuscleParadise/STATE-AUTOPILOT.md` | وضعیت فعلی، تصمیم‌ها، شمارش‌های یخ‌زده | `G32`/`G33` + همین فایل |
+| `docs/MuscleParadise/RELEASE-READINESS.md` | هر بند بیرونی: چه، چقدر، کی | `python3 scripts/verify_release_readiness.py` |
+| `evidence/2026-11-27/BATCH-E/status-matrix.md` | وضعیت هر بند TODO | `MATRIX_ROUND=22 python3 scripts/verify_status_matrix.py` |
+
+شمارش‌ها **دستی نوشته نمی‌شوند**؛ هر سه verifier فلگ `--sync` دارند:
+
+```
+python3 scripts/verify_status_matrix.py --sync
+python3 scripts/verify_family_audit.py  --sync
+python3 scripts/verify_release_readiness.py --sync
+```
+
+### ۵. اجرا در یک نگاه
+
+```
+# بک‌اند
+python3 -m pytest mp-app/backend/tests -q          # 2573 passed / 3 skipped
+# استودیو
+cd mp-app/studio && ./node_modules/.bin/tsc -b && ./node_modules/.bin/vitest run
+# گیت‌های سند و ماتریس
+python3 scripts/docs_gate.py && python3 scripts/verify_inv_crosswalks.py
+python3 scripts/verify_release_readiness.py && python3 scripts/inv09_acceptance.py
+# استک واقعی (روی Actions؛ محلی docker ندارد)
+gh workflow run staging.yml      # یا: از ci.yml با workflow_call
+```
+
+---
+
+## بخش ب — چه چیزی ساخته نشد، و **سؤال دقیقِ** هر بند
+
+جدول کامل با ستون‌های «لازم است / هزینه / مالک» در `RELEASE-READINESS.md` است؛ این‌جا
+تکرار نمی‌شود. آن‌چه آن جدول ندارد، **سؤال دقیق** است: «تصمیم مالک» یک برچسب است، نه
+چیزی که کسی بتواند جوابش را بدهد. هر سؤالِ زیر باید جواب بگیرد تا بندش بسته شود.
+
+### گروه ۲ — تصمیم مکتوب (بدون هیچ ابزاری)
+
+| بند | سؤال دقیق |
+|---|---|
+| `OPS-01` | دامنهٔ تولید چه باشد؟ DNS روی کدام provider؟ TLS با Let's Encrypt یا گواهی سازمانی؟ حساب سرور به نام چه کسی/چه سازمانی باشد؟ |
+| `OPS-04` | کلید امضای Android افشاشده: rotate الان یا بعد از انتشار اول؟ اثرش روی کاربران نصب‌کرده (بازنصب؟) چیست؟ چه کسی کلید تازه را نگه می‌دارد و کجا؟ |
+| `OPS-12` | on-call: چه کسی؟ کدام severity‌ها؟ SLA پاسخ برای Sev-1 چند دقیقه است؟ مسیر تشدید (escalation) بعد از ۱۵ دقیقهٔ بی‌پاسخ چیست؟ |
+| `OPS-13` | پوش: کدام provider (FCM/APNs/وب‌پوش)؟ permission از کجا گرفته می‌شود؟ سیاست «چه چیزی پوش شود» در برابر inbox درون‌برنامه‌ای چیست؟ |
+| `PRIV-01` | ADR-008 (`Proposed`): دادهٔ نگه‌داری‌شده چند روز بماند و چه کسی حذفش می‌کند؟ چه کسی بازبینی حقوقی مستقل انجام می‌دهد؟ |
+| `MEM-16` | آفلاین: چه داده‌ای مجاز است روی دستگاه رمز شود (برنامه؟ فیش؟)? پس از logout چه چیزی باید پاک شود و اگر دستگاه گم شد چه؟ |
+| `CI-CVE-01` | هر CVE تازه باید CI را قرمز کند، یا allowlist با دلیل و بازبینی دوره‌ای؟ اگر allowlist: تا چند روز مجاز است؟ |
+| `CI-CVE-02` | آستانهٔ شکست `gitleaks`: تعداد finding؟ نوع secret؟ فقط تاریخچهٔ تازه؟ و اگر finding در تاریخچهٔ قدیمی بود چه؟ |
+
+### گروه ۳ — سخت‌افزار/حساب واقعی
+
+| بند | دقیقاً چه چیزی لازم است |
+|---|---|
+| `WEB-03` · `WEB-10` | یک مرورگر هدف (کدام؟) + نصب PWA + دو نسخهٔ متوالی برای دیدن چرخهٔ SW |
+| `WEB-11` | پس از `OPS-01`: استقرار `reverse proxy` واقعی و تست TLS/redirect |
+| `QA-01` | دادهٔ مصنوعی روی staging + اجرای سفرهای E2E خارج از pytest |
+| `QA-02` · `QA-03` · `QA-04` · `QA-07` | دستگاه/OS pin‌شده، screen reader واقعی، toolchain Android و کلید امضای جدا |
+| `QA-05` | بازبین امنیتی **مستقل** برای سه حملهٔ `evidence/2026-11-27/BATCH-C/adversarial.txt` |
+| `OPS-02` | workload/همزمانی واقعی برای benchmark (SQLite جواب این سؤال نیست) |
+| `OPS-08` · `OPS-09` | مقصد رمزگذاری‌شده خارج از host + زمان واقعی restore برای تصویب RPO/RTO |
+| `OPS-10` | receiver واقعی (Slack/webhook) + شاهد actor/time؛ قاعده‌ها در staging بار می‌شوند ولی کسی alert را تحویل نمی‌گیرد |
+
+---
+
+## بخش ج — سه تله‌ای که در این مسیر خوردیم
+
+### ۱. تست را شل نکن تا سبز شود — گیت/کد را اصلاح کن
+
+سه بار وسوسه شد و سه بار غلط بود:
+
+- **`M59`**: تست شکست، ساده‌ترین راه «assert را نرم کن» بود؛ راه درست این بود که رفتار
+  واقعی را در `security/rbac.py` درست کنیم.
+- **`M38`**: به‌جای اصلاح مسیر تجویز، تست را روی خروجی فعلی قفل می‌کردیم — یعنی باگ را
+  «قرارداد» می‌کردیم.
+- **`_FakeDB`** در `test_attach_exercise_media.py`: دیتابیس تقلبی کاری را آسان می‌کرد ولی
+  رفتار واقعی SQLAlchemy را پنهان می‌کرد؛ نتیجه: تست سبز و مسیر واقعی شکسته.
+
+قاعده: **اگر تست به‌خاطر رفتار برنامه شکست، رفتار را درست کن.** شل‌کردن assert فقط
+باگ را از «قرمز» به «سبزِ دروغ» تبدیل می‌کند.
+
+### ۲. هشدار سبز + کاربر ۵۰۳ = دو منبع حقیقت
+
+`mp_ready` و `/health/ready` باید از **یک** تابع بیایند (`readiness_snapshot()`). اگر
+هشدار از یک مسیر محاسبه شود و بازتاب به کاربر از مسیر دیگر، روزی می‌رسد که داشبورد سبز
+است و کاربر ۵۰۳ می‌گیرد. این دقیقاً همان چیزی است که در `publish_service_gauges()` قفل شد.
+
+### ۳. `?? 0` روی عددِ سرور = دروغ روی صفحه
+
+هرجا عدد نامعلوم است، باید «نامعلوم» بماند. `?? 0` نامعلوم را به صفر تبدیل می‌کند و
+صفر یک **ادعا** است: «موجودی صفر است»، «برنامه ندارید»، «یادآوری ندارید». سه جا این را
+گرفتیم: `MemberWallet`، `ReadinessPanel`، `RemindersPanel`. قاعده: عدد سرور یا می‌آید،
+یا حالت خطا/نامعلوم نشان داده می‌شود؛ حدسِ صفر ممنوع.
+
+---
+
+## اگر فردا یک کار انجام می‌دهید
+
+1. `RELEASE-READINESS.md` را باز کنید و یکی از هشت سؤالِ گروه ۲ را جواب دهید؛ سند را
+   با همان جواب به‌روز کنید و `--sync` را اجرا کنید.
+2. یا یک بند گروه ۳ را با دستگاه/حساب واقعی ببندید — و شاهدش را در `evidence/` بگذارید.
+3. هیچ گیت تازه‌ای نسازید. اگر مجبور شدید، اول بگویید کدام باگ واقعی را می‌گیرد که ۴۰
+   گیتِ موجود نمی‌گیرند.
