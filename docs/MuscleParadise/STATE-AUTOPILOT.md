@@ -20,7 +20,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 | `STAFF_GATED` | تست HTTP با نقش غیرمجاز روی مسیر staff-only که ۴۰۳ می‌گیرد | ۶۶ (ثابت) |
 | `SEC_GATED` | سلول (route × role) با **پاسخ HTTP واقعی** | ۹۷۸ |
 | `CONTENT_SCANNED` | پاسخی که **بدنهٔ JSON آن** بازرسی شد | ۳۴۰ |
-| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۳۳/۳۳ (+۰ رزرو) |
+| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۳۹/۳۹ (+۰ رزرو) |
 
 ---
 
@@ -71,7 +71,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - [x] INV-06 — نقشهٔ actor و داده
 - [x] INV-07 — baseline CI (`PWA-04`)
 - [x] INV-08 — حفاظت از مسیر native (`PWA-05`)
-- [ ] INV-09 — acceptance matrix
+- [~] INV-09 — acceptance matrix (`PARTIAL_SINCE=20`؛ باقی‌مانده: ماتریس ماشین‌ساز از routes.json)
 
 > **دامنهٔ تیک‌ها:** تیک یعنی «ادعا ماشینی و واگرایی‌پذیر شد»، نه «inventory کامل شد». crosswalk هم‌چنان ۵۲ مسیر از ۱۴۱ مسیر را می‌پوشاند؛ کامل‌کردن پوشش کار `PWA-01`/بستهٔ D است.
 
@@ -103,9 +103,13 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 
 - [x] ماتریس وضعیت ماشین‌خوان: `evidence/2026-11-27/BATCH-E/status-matrix.md` (۳۶ ردیف) +
       اعتبارسنج `scripts/verify_status_matrix.py` + گیت G33 (M65/M66)
-- [ ] جدول کامل: BUILDABLE-DONE / PARTIAL(<دلیل>) / DEVICE_REQUIRED / OWNER_DECISION / BLOCKED(<file:line>)
-- [ ] STATE نهایی + `BUILD-SATURATED=yes`
-- [ ] release = **NO-GO** (تصمیم مالک)
+- [x] جدول کامل: `DONE=14` / `PARTIAL=0` / `DEVICE_REQUIRED=12` / `STAGING_REQUIRED=5` /
+      `OWNER_DECISION=5` (دور ۱۹ — `evidence/2026-11-27/BATCH-E/status-matrix.md`)
+- [x] `STAGING_REQUIRED` به‌عنوان دستهٔ چهارم رسمی در `AUTOPILOT.md` §③٫۵ ثبت شد
+- [x] `PARTIAL`ها یک‌جا بسته شدند (G34–G38؛ M67–M71)
+- [ ] STATE نهایی + `BUILD-SATURATED`: **سنجیده شد = no** — ۹۲ تیک باز در TODO و حسابرسی
+      MEM/STAFF/INV باقی است (گام بعد)
+- [x] release = **NO-GO** (تصمیم مالک)
 
 ---
 
@@ -118,6 +122,13 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - `OWNER_DECISION: OPS-01` — topology مصوب (host/شبکه، DNS/دامنه، TLS، پروکسی معتمد،
   CORS، مالک حساب، اپراتور، ساعات پاسخ). **ثبت‌شده ۲۰۲۶-۱۱-۲۷ دور ۱۸**، بدون توقف لوپ.
   تا تصمیم: `mp-app/infra` فعلی محلی/نمونه فرض می‌شود و هیچ deploy واقعی ادعا نمی‌شود.
+- `OWNER_DECISION: PRIV-02 telemetry allowlist` — چه دسته‌ای از telemetry مجاز است (فقط شمارش/سن
+  یا بیشتر)؟ **ثبت‌شده ۲۰۲۶-۱۱-۲۷ دور ۱۹.** تا پاسخ: حداقل‌سازی با گیت G38 قفل است.
+- `DEVICE_REQUIRED: OPS-07 (فایل)` — retention واقعی رسیدها و backup/restore فایل روی host.
+  **ثبت‌شده دور ۱۹**؛ گیت G36 سمت کد را بسته است.
+- `OWNER_DECISION: payment_sandbox default` — `payment_sandbox=True` پیش‌فرض توسعه در حالی که
+  `payment_gateway=manual` است (production اعتبارسنج این ترکیب را رد می‌کند). **دور ۱۹.**
+- `OWNER_DECISION: WEB-07 design review` — بازبینی طراحی/کنترل‌ها با چشم مالک؛ قرارداد خودکار در G3 است.
 - `OWNER_DECISION: OPS-12` — on-call، راه تماس، severity، توقف feature، حفظ شواهد و
   روند رویداد مالی/حریم. **ثبت‌شده ۲۰۲۶-۱۱-۲۷ دور ۱۸.** تا تصمیم: runbookها
   (`docs/MuscleParadise/runbooks/*`) وجود دارند ولی **مانور و تعهد انسانی** ادعا نمی‌شود.
@@ -129,3 +140,13 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - `BLOCKED: MEM-16` — outbox آفلاین مشروط به policy نشست/offline.
 - `GAP: SEC-09/G14` فقط کد وضعیت و تصمیم سیاست را می‌سنجند، نه محتوای پاسخ (⇒ G15 در دور ۱۲).
 - `PREEXISTING_CONFIRMED: no` — تنها قرمزیِ ادعاشدهٔ دور ۹ روی `main` سبز بود (نقشهٔ تعامل کهنه).
+
+### دور ۲۰ — حسابرسی MEM/STAFF/INV (تصحیح‌های مالک ① ②)
+
+- `AUDIT_ROUND: 20` · `AUDIT_COUNTS: DONE=31 PARTIAL=1 BLOCKED=0 DEVICE_REQUIRED=0 STAGING_REQUIRED=0 OWNER_DECISION=1`
+  (`evidence/2026-11-27/BATCH-E/mem-staff-inv-audit.md`، اعتبارسنج `scripts/verify_family_audit.py`).
+- `MEM-16` → `OWNER_DECISION`: policy نشست/آفلاین؛ تصمیم به مالک سپرده شد و **باز** است.
+- `INV-09` → `PARTIAL_SINCE=20`: باقی‌مانده ماتریس پذیرش ماشین‌ساز از `routes.json`.
+- `G37` همهٔ `src/**/*.{ts,tsx}` را با توکن می‌گردد (اثبات: الگوی قدیمی هر دو شکل را رد می‌کرد).
+- `G36` ۶ تست (قبلاً ۵ نوشته شده بود) · `G37` ۷ تست · `G39` ۹ تست ⇒ `GATE_COVERAGE=39/39`.
+- `BUILD-SATURATED = no` (یک بند ساختنی: INV-09) · `RELEASE = NO-GO`.

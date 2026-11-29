@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-29T14:38:58+00:00",
-  "sha": "f4d464e5fcdd9afa9fd743d3c1c76b36497579a2",
+  "generated_at": "2026-11-29T16:42:41+00:00",
+  "sha": "a494051b06473c50d8ad04f2430787043fa641ed",
   "branch": "arena/3c08bfbd-mp",
   "tree_dirty": true,
   "toolchain": {
@@ -14,8 +14,8 @@
       "name": "backend pytest",
       "command": "/home/user/MP/.venv/bin/python -m pytest -q",
       "exit_code": 0,
-      "output_tail": "2528 passed, 3 skipped in 218.61s",
-      "passed": 2528,
+      "output_tail": "2551 passed, 3 skipped in 243.24s",
+      "passed": 2551,
       "failed": 0,
       "skipped": 3
     },
@@ -23,8 +23,8 @@
       "name": "studio vitest",
       "command": "npx vitest run",
       "exit_code": 0,
-      "output_tail": "Tests 538 passed | 15 skipped (553)",
-      "passed": 538,
+      "output_tail": "Test Files 81 passed | 4 skipped (85) · Tests 547 passed | 15 skipped",
+      "passed": 547,
       "failed": 0,
       "skipped": 15
     },
@@ -32,17 +32,8 @@
       "name": "gate index",
       "command": "npx vitest run tests/gateIndexGate.test.tsx",
       "exit_code": 0,
-      "output_tail": "5 passed — GATE_COVERAGE 33/33",
+      "output_tail": "5 passed — GATE_COVERAGE 38/38",
       "passed": 5,
-      "failed": 0,
-      "skipped": 0
-    },
-    {
-      "name": "docs gate",
-      "command": "python scripts/docs_gate.py",
-      "exit_code": 0,
-      "output_tail": "38 Markdown files, 635 links, 15 Mermaid blocks",
-      "passed": 1,
       "failed": 0,
       "skipped": 0
     },
@@ -50,32 +41,41 @@
       "name": "status matrix",
       "command": "python scripts/verify_status_matrix.py",
       "exit_code": 0,
-      "output_tail": "STATUS MATRIX OK: 36 rows",
+      "output_tail": "STATUS MATRIX OK: 36 rows, PARTIAL=0",
       "passed": 1,
       "failed": 0,
       "skipped": 0
     },
     {
-      "name": "inv crosswalks",
-      "command": "python scripts/verify_inv_crosswalks.py",
+      "name": "docs gate",
+      "command": "python scripts/docs_gate.py",
       "exit_code": 0,
-      "output_tail": "8 crosswalk/claim",
-      "passed": 8,
+      "output_tail": "38 Markdown files, 635 links",
+      "passed": 1,
       "failed": 0,
       "skipped": 0
     },
     {
-      "name": "ruff format",
-      "command": "ruff format --check .",
+      "name": "eslint",
+      "command": "npx eslint .",
       "exit_code": 0,
-      "output_tail": "439 files already formatted",
+      "output_tail": "eslint exit=0",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "ruff",
+      "command": "ruff format --check . && ruff check --select ...",
+      "exit_code": 0,
+      "output_tail": "443 files already formatted; All checks passed",
       "passed": 1,
       "failed": 0,
       "skipped": 0
     }
   ],
   "counts": {
-    "passed": 3082,
+    "passed": 3107,
     "failed": 0,
     "skipped": 18
   },

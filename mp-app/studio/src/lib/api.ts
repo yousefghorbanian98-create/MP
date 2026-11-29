@@ -1805,7 +1805,8 @@ export interface ShopOrder {
 
 export interface ShopGateway {
   id: number;
-  kind: "zarinpal" | "idpay" | "card_to_card" | "cash";
+  // OPS-05: درگاه اینترنتی از محصول حذف شده (G37)؛ فقط کارت‌به‌کارت و نقدی.
+  kind: "card_to_card" | "cash";
   title: string;
   is_enabled: boolean;
   card_number_masked: string;
@@ -1889,7 +1890,7 @@ export const updateCartItem = (itemId: number, qty: number, token = getToken()) 
 export const removeCartItem = (itemId: number, token = getToken()) =>
   sendJson<ShopCart>("DELETE", `/shop/cart/${itemId}`, undefined, token);
 
-export const checkoutCart = (method: "wallet" | "zarinpal" | "card" | "cash" = "wallet", token = getToken()) =>
+export const checkoutCart = (method: "wallet" | "card" | "cash" = "wallet", token = getToken()) =>
   sendJson<{ order_id: number; status: string; total_rial: number; payment_id: number | null }>(
     "POST",
     "/shop/checkout",

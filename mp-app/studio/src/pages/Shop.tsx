@@ -729,8 +729,6 @@ function OwnerConsole({
             aria-label="نوع درگاه"
             options={[
               { value: "card_to_card", label: "کارت به کارت" },
-              { value: "zarinpal", label: "زرین‌پال" },
-              { value: "idpay", label: "آیدی‌پی" },
               { value: "cash", label: "نقدی" },
             ]}
             value={cardKind}

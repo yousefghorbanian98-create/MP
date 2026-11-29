@@ -1,0 +1,15 @@
+.finn/state/STATE.md
+docs/MuscleParadise/GATES-INDEX.md
+docs/MuscleParadise/STATE-AUTOPILOT.md
+evidence/2026-11-27/BATCH-E/mem-staff-inv-audit.md
+evidence/2026-11-27/BATCH-E/result.md
+evidence/2026-11-27/BATCH-E/round-20-audit/mutation-proof.txt
+evidence/2026-11-27/BATCH-E/round-20-audit/result.md
+mp-app/backend/tests/integration/test_card_to_card_gate.py
+mp-app/backend/tests/integration/test_family_audit_gate.py
+mp-app/studio/src/lib/api.ts
+scripts/allowlists/ROUND-20.txt
+scripts/verify_family_audit.py
+evidence/2026-11-27/log.txt
+evidence/2026-11-27/INV-03/staff-page-crosswalk.json
+evidence/2026-11-27/INV-03/staff-page-crosswalk.md

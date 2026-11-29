@@ -1,0 +1,22 @@
+# دور ۲۰ — جهش‌ها
+
+```
+M72-option-value-equals : exit=1 restore=OK :: 1 failed, 1 passed
+M73-union-back          : exit=1 restore=OK :: 1 failed, 1 passed
+M74-vanished-evidence   : exit=1 restore=OK :: 1 failed
+M75-staff-done-with-prereq: exit=1 restore=OK :: 1 failed
+```
+
+اثباتِ حفرهٔ الگوی قبلی (همان اسکریپت، قبل از تغییر):
+
+```
+old-pattern matches '<option value="zarinpal">': False
+old-pattern matches 'kind: "zarinpal" | "card_to_card"': False
+```
+
+| جهش | تغییر | قرمزی مورد انتظار |
+|---|---|---|
+| M72 | `<option value="zarinpal">` در `Shop.tsx` | G37 — توکن ممنوع در `src/**/*.{ts,tsx}` |
+| M73 | برگرداندن `"zarinpal"` به unionِ `ShopGateway.kind` | G37 — همان |
+| M74 | شاهد `MEM-06` به مسیر ناموجود | G39 — شاهد باید روی دیسک باشد |
+| M75 | `STAFF-02` = `DONE` با پیش‌نیاز باز | G39 — DONE با پیش‌نیاز = PARTIAL |

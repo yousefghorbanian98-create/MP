@@ -2,6 +2,24 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## ROUND 19 — بستهٔ E: PARTIALها یک‌جا بسته شدند + دستهٔ چهارم رسمی
+
+- **① `STAGING_REQUIRED` رسمی شد:** `AUTOPILOT.md` §«③٫۵ دسته‌بندی وضعیت» — چهار برچسب با
+  معنا/لازم/قاعده. ضمناً نوشته شد: «PARTIAL وضعیت نیست، بدهی است».
+- **② G34 `PARTIAL_HONESTY`:** `MATRIX_ROUND` + `PARTIAL_SINCE=<دور جاری>` + «باقی‌مانده: …»؛
+  PARTIAL از دور قبل قرمز. جهش M67.
+- **③ ده ردیف در یک دور:** WEB-04/05/06/07/08 و OPS-05/07 و PRIV-02 ⇒ `DONE`؛ OPS-10 و QA-05 ⇒
+  `DEVICE_REQUIRED`. یافتهٔ واقعی: UI استودیو دو گزینهٔ درگاه اینترنتی نشان می‌داد که API با
+  آن‌ها ۴۲۲ می‌داد — هر دو لایه بسته شد (G37).
+  - **G35 `WEB_SHELL_CONTRACT`:** `src/lib/format.ts` — پنج نسخهٔ `Intl.DateTimeFormat("fa-IR")`
+    و یک `toLocaleDateString` یکی شد؛ manifest/آیکن/reduce-motion.
+  - **G36 `RECEIPT_PRIVACY`:** نام تصادفی، `0600`، بیرون static، بدون مسیر در پاسخ/لاگ.
+  - **G37 `CARD_TO_CARD_ONLY`:** ۴۲۲ در schema و ۴۰۹ در سرویس؛ UI خالص کارت‌به‌کارت/نقدی.
+  - **G38 `TELEMETRY_MINIMUM`:** بدون تصویر بدن، برچسب متریک بسته، لاگ بدون PII، `/metrics` پاک.
+- **④ `BUILD-SATURATED` سنجیده شد = no:** ماتریس `PARTIAL=0/BLOCKED=0` ولی ۹۲ تیک باز TODO و
+  حسابرسی MEM/STAFF/INV مانده. `RELEASE=NO-GO`.
+- اجرا: backend **2532 passed / 3 skipped** · studio **547 passed / 15 skipped** · `GATE_COVERAGE=38/38`.
+
 ## ROUND 18 — بستهٔ E آغاز + سه اصلاح مالک (متریک واقعی، شمارش گیت، ثبت تصمیم)
 
 - **① متریک‌های واقعی (OPS-10):** `mp_ready`، `mp_db_up`، `mp_jobs_pending`،
@@ -826,3 +844,23 @@ backend ۳۵۱ · ruff پاک · bandit ۰H/۰M · tsc ۰ · vitest ۳۰ · semg
 - M113-1: policy مستقل و ۵۴ تست محلی؛ **به API، فایل، پرداخت یا ledger متصل نیست**. M113-2 تا M113-12 انجام نشده‌اند و کارت‌به‌کارت آمادهٔ استفاده نیست.
 - شواهد محلی workspace: کل backend **943 passed / 2 skipped**؛ Studio **220 passed / 9 skipped**؛ docs gate موفق. هیچ گیت CI تازه، تست دستگاه یا refresh واقعی Repowise برای این کار اجرا نشده است.
 - انتشار: remote همین شاخه در بررسی `ls-remote` روی `8e72de9` بود اما HEAD محلی `5482930` است و workspace شامل تغییرات پیشین است؛ بدون pull/reset/force push هیچ تغییری روی GitHub در این نوبت منتشر نشده. ادامه با حفظ این تغییرات و حل امن اختلاف تاریخچه ضروری است.
+
+## دور ۲۰ (۲۰۲۶-۱۱-۲۷) — حسابرسی MEM/STAFF/INV + دو تصحیح مالک
+
+- **① G37 باز شد:** به‌جای `value:\s*"zarinpal"`، همهٔ `src/**/*.{ts,tsx}` با توکن
+  `zarinpal|idpay` اسکن می‌شود. اثبات حفره: الگوی قبلی `<option value="zarinpal">` و
+  `kind: "zarinpal" | …` را **هیچ‌کدام** نمی‌گرفت. دو جای واقعی در
+  `mp-app/studio/src/lib/api.ts` (`ShopGateway.kind`, `checkoutCart`) اصلاح شد.
+  جهش: M72 `<option value="zarinpal">`، M73 برگشت union ⇒ هر دو قرمز، restore=OK. **G37 = ۷ تست**.
+- **② شمارش G36:** ۵ ⇒ **۶** (تصحیح ادعای کهنه).
+- **③ حسابرسی سه خانواده:** `evidence/2026-11-27/BATCH-E/mem-staff-inv-audit.md` — ۳۳ ردیف،
+  `DONE=31 PARTIAL=1 OWNER_DECISION=1`؛ `MEM-16` = `OWNER_DECISION` (policy نشست/آفلاین)،
+  `INV-09` = `PARTIAL_SINCE=20` (ماتریس پذیرش ماشین‌ساز).
+- **گیت تازه G39 `FAMILY_AUDIT_COMPLETE`** (۹ تست) روی `scripts/verify_family_audit.py`:
+  شاهد باید روی دیسک باشد، `G##` باید در فهرست باشد، `/api` باید در `routes.json` باشد،
+  `DONE` با پیش‌نیاز ممنوع، دو-طرفه با TODO. جهش M74/M75 ⇒ قرمز، restore=OK.
+  `GATE_COVERAGE=39/39`.
+- **`BUILD-SATURATED`: هنوز no** — ولی فقط یک بند ساختنی مانده (INV-09). «۹۲ تیک باز» توهم
+  عددی بود: ۳۱ بند شاهد دارند و تیک‌ها به‌روز نشده‌اند. `RELEASE=NO-GO`.
+- اجرا: backend **2561 passed / 3 skipped** (پس از بازتولید crosswalk)، Studio **547 passed /
+  15 skipped (85 files)**، `tsc -b` و `eslint .` صفر، docs gate موفق، ماتریس دور ۱۹ تأیید شد.
