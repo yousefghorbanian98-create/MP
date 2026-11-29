@@ -293,13 +293,23 @@ from fastapi.responses import PlainTextResponse  # noqa: E402
 from modules.payments.finance import coach_commission, finance_summary, payments_csv  # noqa: E402
 
 
-@router.get("/finance/summary", summary="خلاصهٔ مالی (M27)")
+# SEC-02 (G19): «دسترسی مالی پیش‌فرض باز نباشد». این سه مسیر تا دور ۱۴ فقط با
+# نقش باز بودند؛ manager/admin بدون ردیف مجوز، کل درآمد باشگاه را می‌دیدند یا
+# کمیسیون می‌ساختند (یافتهٔ G19: ۲۰۰ برای manager بدون `finance.write`).
+@router.get(
+    "/finance/summary",
+    summary="خلاصهٔ مالی (M27)",
+    dependencies=[Depends(require_grant("finance.read"))],
+)
 def _finance_summary(db: DbSession):
     return finance_summary(db)
 
 
 @router.get(
-    "/finance/export.csv", summary="خروجی CSV پرداخت‌ها (حسابداری)", response_class=PlainTextResponse
+    "/finance/export.csv",
+    summary="خروجی CSV پرداخت‌ها (حسابداری)",
+    response_class=PlainTextResponse,
+    dependencies=[Depends(require_grant("finance.read"))],
 )
 def _finance_csv(db: DbSession):
     return PlainTextResponse(payments_csv(db), media_type="text/csv; charset=utf-8")
@@ -310,7 +320,11 @@ class CommissionIn(BaseModel):
     rate: float | None = Field(default=None, ge=0, le=100)
 
 
-@router.post("/finance/commission", summary="کمیسیون مربی (M27)")
+@router.post(
+    "/finance/commission",
+    summary="کمیسیون مربی (M27)",
+    dependencies=[Depends(require_grant("finance.write"))],
+)
 def _commission(payload: CommissionIn, db: DbSession):
     return coach_commission(db, payload.coach_id, payload.rate)
 

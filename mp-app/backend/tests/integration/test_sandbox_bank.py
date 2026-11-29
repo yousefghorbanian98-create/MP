@@ -320,15 +320,19 @@ def manager_without_grant(client):
 
 @pytest.fixture()
 def admin_headers(client):
-    """خلاصهٔ مالی عمداً برای پذیرش ۴۰۳ است (M59/R3) — این تست با admin می‌خواندش."""
+    """خلاصهٔ مالی عمداً برای پذیرش ۴۰۳ است (M59/R3) — این تست با adminِ دارای
+    `finance.read` می‌خواندش (SEC-02/G19)."""
     from app.security.jwt import create_access_token
     from db.base import get_session_factory
-    from db.models import User
+    from db.models import AdminPermission, User
 
     n = next(_counter)
     with get_session_factory()() as s:
         u = User(phone=f"09{n:09d}", full_name=f"a{n}", role="admin")
         s.add(u)
+        s.commit()
+        # SEC-02 (G19): خواندن گزارش مالی نیازمند ردیف `finance.read` است.
+        s.add(AdminPermission(user_id=u.id, permission="finance.read", note="sandbox fixture"))
         s.commit()
         return {"Authorization": f"Bearer {create_access_token(u.id, u.role)}"}
 

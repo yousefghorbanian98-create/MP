@@ -20,7 +20,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 | `STAFF_GATED` | تست HTTP با نقش غیرمجاز روی مسیر staff-only که ۴۰۳ می‌گیرد | ۶۶ (ثابت) |
 | `SEC_GATED` | سلول (route × role) با **پاسخ HTTP واقعی** | ۹۷۸ |
 | `CONTENT_SCANNED` | پاسخی که **بدنهٔ JSON آن** بازرسی شد | ۳۴۰ |
-| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۱۸/۱۸ |
+| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۲۳/۲۳ |
 
 ---
 
@@ -41,14 +41,14 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 ### دور ۱۲ — G15 `SENSITIVE_FIELD_SCOPING` + SEC-02…08
 
 - [x] G15: نشت محتوای پاسخ ۲۰۰ — ۳۴۰ GET، `FORBIDDEN_KEYS` + `PII_SCOPE` (`test_sensitive_field_gate.py`)
-- [ ] SEC-02 — ماتریس grant مالی و حساس (تست: grant نبود ⇒ ۴۰۳، با fixture)
-- [ ] SEC-03 — owner-only نقش/grant (`/admin/permissions`, `/admin/users/*/role`)
-- [ ] SEC-04 — policy نشست (چرخه، ابطال، `ver`)
-- [ ] SEC-05 — OTP مشترک (نرخ، مصرف یک‌بار)
-- [ ] SEC-06 — چرخهٔ نشست (refresh/reuse detection)
-- [ ] SEC-07 — هویت از سرور (`/members/me` منبع واحد)
-- [ ] SEC-08 — route guard سمت PWA
-- [ ] SEC-10 — بازبین مستقل ⇒ `DEVICE_REQUIRED` (بسته شد، ادعا نمی‌شود)
+- [x] SEC-02 — ماتریس grant مالی و حساس (تست: grant نبود ⇒ ۴۰۳، با fixture)
+- [x] SEC-03 — owner-only نقش/grant (`/admin/permissions`, `/admin/users/*/role`)
+- [x] SEC-04 — policy نشست (چرخه، ابطال، `ver`)
+- [x] SEC-05 — OTP مشترک (نرخ، مصرف یک‌بار)
+- [x] SEC-06 — چرخهٔ نشست (refresh/reuse detection)
+- [x] SEC-07 — هویت از سرور (`/members/me` منبع واحد)
+- [x] SEC-08 — route guard سمت PWA
+- [x] SEC-10 — بازبین مستقل ⇒ `DEVICE_REQUIRED` (بسته شد، ادعا نمی‌شود)
 
 ## درس‌های همین نشست (برای دور بعد)
 
@@ -61,7 +61,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - **`vite`/`vitest` سبز محلی کافی نیست:** استودیو ۵۱۷ تست در ۲۷۸ ثانیه؛ کل backend ۲۴۱۸ تست در ۲۳۶ ثانیه.
   این دو را فقط در مرز بسته اجرا کن.
 
-## بستهٔ B — INV (دور ۱۳)
+## بستهٔ A — تمام شد (`BATCH-A: DONE`) · بستهٔ B — INV (دور ۱۳)
 
 - [ ] INV-01 — snapshot غیرمخرب + شاهد baseline
 - [ ] INV-02 — پذیرش crosswalk عضو (تست رانش)

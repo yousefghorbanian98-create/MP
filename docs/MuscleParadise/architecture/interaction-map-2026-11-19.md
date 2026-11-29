@@ -139,8 +139,8 @@ python3 scripts/interaction_map.py --check
 | POST | `/api/v1/payments/*/verify` | grant:finance.write, permission | reception, manager, admin, super_admin | بله |
 | GET | `/api/v1/payments/coupons` | grant:finance.write, permission | member, reception, manager, admin, super_admin | بله |
 | POST | `/api/v1/payments/coupons` | grant:finance.write, permission | reception, manager, admin, super_admin | بله |
-| POST | `/api/v1/payments/finance/commission` | permission | manager, admin, super_admin | بله |
-| GET | `/api/v1/payments/finance/summary` | permission | manager, admin, super_admin | بله |
+| POST | `/api/v1/payments/finance/commission` | grant:finance.write, permission | manager, admin, super_admin | بله |
+| GET | `/api/v1/payments/finance/summary` | grant:finance.read, permission | manager, admin, super_admin | بله |
 | GET | `/api/v1/payments/ledger/*` | permission | member, reception, manager, admin, super_admin | بله |
 
 تست: `mp-app/studio/tests/financePage.test.tsx`

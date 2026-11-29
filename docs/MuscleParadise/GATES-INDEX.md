@@ -24,6 +24,11 @@
 | G16 | `COVERAGE_THRESHOLDS_PINNED` | `mp-app/backend/tests/integration/test_coverage_gate.py` | ۶ | M35 |
 | G17 | `SAFETY_SCREEN_GATE` | `mp-app/backend/tests/integration/test_m56_safety_gate.py` | ۸ | M36 |
 | G18 | `FACE_SELF_ENROLL` | `mp-app/backend/tests/integration/test_m61_face_member_gate.py` | ۵ | M37 |
+| G19 | `FINANCE_GRANT_MATRIX` | `mp-app/backend/tests/integration/test_sec02_grants_gate.py` | ۲۲ | M38 |
+| G20 | `SESSION_POLICY_AND_REVOCATION` | `mp-app/backend/tests/integration/test_sec04_session_gate.py` | ۶ | M39 |
+| G21 | `OTP_LOGIN_CONTRACT` | `mp-app/backend/tests/integration/test_sec05_otp_gate.py` | ۸ | M40 |
+| G22 | `IDENTITY_FROM_SERVER` | `mp-app/backend/tests/integration/test_sec07_identity_gate.py` | ۵ | M41 |
+| G23 | `STUDIO_ROUTE_GUARD` | `mp-app/studio/tests/staffAuthGuardGate.test.ts` | ۵ | M42 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:

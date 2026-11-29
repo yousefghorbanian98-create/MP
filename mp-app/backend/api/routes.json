@@ -2751,6 +2751,7 @@
     "payments"
    ],
    "guards": [
+    "grant:finance.write",
     "permission"
    ],
    "scopes": [],
@@ -2760,8 +2761,6 @@
     "super_admin"
    ],
    "always_roles": [
-    "manager",
-    "admin",
     "super_admin"
    ],
    "anonymous": "never"
@@ -2774,6 +2773,7 @@
     "payments"
    ],
    "guards": [
+    "grant:finance.read",
     "permission"
    ],
    "scopes": [],
@@ -2783,8 +2783,6 @@
     "super_admin"
    ],
    "always_roles": [
-    "manager",
-    "admin",
     "super_admin"
    ],
    "anonymous": "never"
@@ -2797,6 +2795,7 @@
     "payments"
    ],
    "guards": [
+    "grant:finance.read",
     "permission"
    ],
    "scopes": [],
@@ -2806,8 +2805,6 @@
     "super_admin"
    ],
    "always_roles": [
-    "manager",
-    "admin",
     "super_admin"
    ],
    "anonymous": "never"

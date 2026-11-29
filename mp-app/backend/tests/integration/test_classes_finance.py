@@ -90,7 +90,8 @@ def test_booking_capacity_waitlist_promotion(client, auth):
 
 
 def test_finance_summary_csv_commission(client, auth):
-    h = auth("manager", grants=["finance.write"])
+    # SEC-02 (G19): خلاصه/CSV با `finance.read` و کمیسیون با `finance.write` باز می‌شوند.
+    h = auth("manager", grants=["finance.write", "finance.read"])
     m = _member(client, h, "09129990001")
     auth("coach")  # ایجاد کاربر مربی برای انتساب کمیسیون
     # پرداخت با انتساب مربی

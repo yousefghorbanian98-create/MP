@@ -695,6 +695,7 @@
           "path": "/api/v1/payments/finance/commission",
           "in_contract": true,
           "guards": [
+            "grant:finance.write",
             "permission"
           ],
           "roles": [
@@ -709,6 +710,7 @@
           "path": "/api/v1/payments/finance/summary",
           "in_contract": true,
           "guards": [
+            "grant:finance.read",
             "permission"
           ],
           "roles": [
