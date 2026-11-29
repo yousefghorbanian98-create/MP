@@ -1,0 +1,3 @@
+# ROUND 9/9 — شاهد CI پایانی در سطح PR و push
+evidence/2026-11-27/ROUND-9/ci-proof.txt
+scripts/allowlists/ROUND-9-ci.txt

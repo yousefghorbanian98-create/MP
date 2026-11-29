@@ -1,15 +1,15 @@
 {
   "meta": {
     "kind": "staff",
-    "sha": "d629a1f15810ad094d826a7f0d2d9ebe83c3660b",
+    "sha": "64861301aa5f031e7161f994570b10a66d605c79",
     "branch": "arena/3c08bfbd-mp",
     "tracked_dirty": false,
-    "untracked": 14,
+    "untracked": 56,
     "sources": {
-      "backend/api/routes.json": "sha256_b64:fwMz37kqW7VlFLfgA8x4Nw_H6Pq-OpqLU0LMqrmoTPg",
-      "backend/security/rbac.py": "sha256_b64:qHQPdbM-hk4aOZD0134vp4HwwhBcEz2YkqQc5j_fnSw",
+      "backend/api/routes.json": "sha256_b64:qsmTXzYfXbR8jDEr3GKIYIL7dxQ8hIAA3N_KbhV8cDU",
+      "backend/security/rbac.py": "sha256_b64:RIFhWq9SptT4bLpygTWBxQdGW53D5sXdo61o4ciG-XY",
       "studio/src/lib/roleNav.ts": "sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw",
-      "studio/src/lib/api.ts": "sha256_b64:NGmG9-qxoSBRy7_bC8IqI2-H4Py6qwJLgz7-JD6-Be8",
+      "studio/src/lib/api.ts": "sha256_b64:Gdy-1hogjqEYtf7FsiRBbP5e-ZLUEbXdBcvAlHdtCWQ",
       "studio/src/lib/adminApi.ts": "sha256_b64:YSy9HomngwFUX2fIgmRRmnxJLRSO9Ed5BQ9QzBMn8s4",
       "studio/src/lib/navigation.ts": "sha256_b64:jK8O-3bBVXFSK8npGcVssNEmheE1f94OgCModv8nwF4"
     },
@@ -310,7 +310,7 @@
       ],
       "tests": [
         "a11y.test.tsx",
-        "memberChat.test.tsx",
+        "memberChatGate.test.tsx",
         "test_e2e_adaptive_loop.py",
         "test_m51_chat.py"
       ],
@@ -344,7 +344,7 @@
         "a11y.test.tsx",
         "locustfile_full.py",
         "memberCheckin.test.tsx",
-        "staffClasses.test.tsx",
+        "staffClassesGate.test.tsx",
         "test_m45_checkin_feed.py",
         "test_m46_security_matrix.py"
       ],
@@ -395,12 +395,12 @@
         "api.ts"
       ],
       "tests": [
+        "a11yKeyboardGate.test.tsx",
         "locustfile_full.py",
         "memberPayments.test.tsx",
         "paymentPanel.test.tsx",
         "receiptQueue.test.tsx",
-        "test_api_contract.py",
-        "test_battle.py"
+        "receiptReviewGate.test.tsx"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",

@@ -202,6 +202,20 @@ ROLE_INHERITANCE: list[tuple[str, str]] = [
 # - گزارش محرمانه فقط admin/coach (body-comp طبق قاعدهٔ کاربر فقط admin — manager هم رد)
 # - بازبینی ارزیابی فقط manager/admin (coach نباید تأیید/رد کند)
 DENIES: list[tuple[str, str, str]] = [
+    # ── SEC-09 (دور ۱۰) — یافتهٔ اجراییِ ۹۷۸ سلولی ──
+    # `("coach", "/api/v1/members/*", "*")` و همتایش برای reception، مسیر
+    # **شخصیِ** `/members/me/checkins` را هم به کارکنان می‌داد، در حالی که سرویس
+    # (`service.my_checkin_history`) صریحاً می‌گوید «این مسیر فقط برای حساب عضو
+    # است» ⇒ policy «بله»، HTTP ۴۰۳ (۵ سلول در SEC-09). policy به قصدِ کد
+    # نزدیک شد.
+    # توجه: خودِ `/members/me` **باز می‌ماند** — `test_m46_whoami` نشان داد
+    # پوستهٔ کارکنان برای هویت (نام/نقش) همین مسیر را می‌خواند؛ بستنش رگرسیون
+    # واقعی بود (اجرای اول همین دور، ۲ تست whoami قرمز شد).
+    ("coach", "/api/v1/members/me/checkins", "*"),
+    ("reception", "/api/v1/members/me/checkins", "*"),
+    ("manager", "/api/v1/members/me/checkins", "*"),
+    ("admin", "/api/v1/members/me/checkins", "*"),
+    ("super_admin", "/api/v1/members/me/checkins", "*"),
     ("manager", "/api/v1/reports/*", "*"),
     # QF-03: مجوز شخصی فقط با مالک سیستم؛ ادمین/مدیر حتی برای دیدن آن مجاز نیست.
     ("admin", "/api/v1/admin/permissions", "*"),

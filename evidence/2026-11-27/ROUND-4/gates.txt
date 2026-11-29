@@ -1,0 +1,27 @@
+ROUND 4/9 — دروازه‌های برداری (NEW_GATES=3 + یک گسترش)
+=======================================================
+G6 · CHAT_NO_OPTIMISTIC
+  فایل: mp-app/studio/tests/memberChat.test.tsx
+  قفل: هر POST پیام باید یک GET بازخوانی بعد از خودش داشته باشد و متن نمایش‌داده‌شده
+        باید متنِ سرور باشد (نرمال‌سازی سرور در سناریو).
+  جهش: M12b (حذف بازخوانی + افزودن خوش‌بینانه) ⇒ 2 failed / 5 passed
+  یادداشت: M12 (خوش‌بینانه **همراه** بازخوانی) قرمز نشد — paint نمی‌شود؛ صادقانه ثبت شد.
+
+G7 · PAYMENT_NO_APPROVE
+  فایل: mp-app/studio/tests/paymentNoApproveGate.test.ts
+  قفل: (۱) هیچ متن UI‌ای ادعای «پرداخت/رسید تأیید شد» ندارد، (۲) هر فایل با
+        verify/refund/approve در همان فایل بازخوانی سرور دارد، (۳) گیت ورودی واقعی دارد.
+  جهش: M13a (متن ادعا) ⇒ 1 failed · M13b (نوشتن بدون بازخوانی) ⇒ 1 failed
+
+G8 · BOOKING_STATUS_FROM_SERVER
+  فایل: mp-app/studio/tests/staffClasses.test.tsx
+  قفل: وضعیت رزرو/لغو از پاسخ سرور (confirmed|waitlisted|cancelled) نمایش داده می‌شود،
+        شمارش ظرفیت دستی +/- نمی‌شود، خطای ظرفیت از پیام سرور می‌آید، و بدون
+        شناسهٔ معتبر هیچ درخواستی نمی‌رود.
+  جهش: M14 (وضعیت ثابت «تأیید شد») ⇒ 1 failed · M15b (نمایش +۱ خوش‌بینانه) ⇒ 1 failed
+
+گسترش G1 · STAFF_WRITES_403
+  sweep از ۲۳ GET + ۳۴ POST به **۶۶ مسیر** رسید: + ۴ PATCH + ۲ PUT + ۳ DELETE.
+  حدِ پایین هر متد در تست قفل شده است (GET≥۲۰، POST≥۲۰، PATCH/PUT/DELETE≥۱).
+  جهش: M16 (allow برای member روی PATCH /members/*) ⇒ test_live_selection_matches_artifact قرمز
+  متریک: STAFF_GATED 57 → 66

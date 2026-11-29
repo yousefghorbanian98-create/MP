@@ -1,0 +1,4 @@
+# ROUND 10 — بازتولید crosswalk روی درخت تمیز (routes.json عوض شد)
+evidence/2026-11-27/INV-02/member-capability-crosswalk.json
+evidence/2026-11-27/INV-02/member-capability-crosswalk.md
+scripts/allowlists/ROUND-10-regen.txt

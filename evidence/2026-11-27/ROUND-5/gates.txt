@@ -1,0 +1,9 @@
+ROUND 5/9 — دروازهٔ برداری (NEW_GATES=1)
+========================================
+G9 · RECEIPT_REVIEW_CONTRACT
+  فایل: mp-app/studio/tests/receiptReviewGate.test.tsx (۴ تست)
+  قفل: بررسی فیش فقط approve/reject (نه verify) · بازخوانی صف بعد از هر نوشتن ·
+        دلیل رد ≥۳ در بدنه · متن نتیجه از status سرور.
+  جهش: M17 ⇒ 1 failed/3 passed · M18b ⇒ 1 failed/3 passed (M18 بی‌اثر، ثبت شد)
+  محصول: نمایش «وضعیت سرور» بعد از تأیید/رد در ReceiptQueue.
+  متریک: NEW_GATES=1 · MUTATIONS_PROVEN=2 · STAFF_PAGES=12 (بدون تغییر)

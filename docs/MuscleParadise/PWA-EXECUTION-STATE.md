@@ -18,6 +18,85 @@ LAST_KNOWN_EVIDENCE=evidence/2026-11-27/MEM-03/current-run.md و فایل‌ها
 
 در تعارض، تصمیم scope با ADR/تصمیم مالک، متن acceptance با کارت canonical، رفتار با کد و تست همان مسیر، و status اجرایی با آخرین شاهد پالایش‌شده تعیین می‌شود. Snapshotهای تاریخی، دیاگرام‌ها، screenshotها، artifact package، mock، skipped test و CI روی SHA دیگر acceptance محصول را ثابت نمی‌کنند.
 
+## ROUND 10 — فاز C: کشف پویا (P0) · SEC-09 ۹۷۸ سلول · گیت PRIV
+
+```text
+SEC_GATED=978 · NEW_GATES=2 (G12, G13) · GATE_COVERAGE=13/13 · DYNAMIC=yes
+backend 2408 passed | 3 skipped | 0 failed · studio 517 passed | 15 skipped
+```
+
+- `gateIndexGate` بازنویسی شد: کشف پویا، دو طرفه، با رگرسیون سنتتیک (`zzNewGate`).
+- `SEC-09`: هر ۱۶۳ operation × ۶ نقش با درخواست واقعی؛ یافتهٔ واقعی: policy و کد روی
+  `/members/me/checkins` نمی‌خواندند ⇒ DENY برای پنج نقش کارکنان.
+- `RETENTION_POLICY_HONOURED`: ADR-008 همچنان `Proposed`؛ سیاست ساخته نشد، گیت دوطرفه
+  + تست قرارداد `SKIP` آمادهٔ روز تصویب.
+- تصحیح مهم: «خطای از پیش موجود» دور ۹ واقعی نبود؛ interaction-map کهنه بود و اکنون ۰ خطا.
+- شاهد: `evidence/2026-11-29/{GATE-INDEX-DYNAMIC,SEC-09,PRIV-RETENTION,ROUND-10}`.
+
+## STAGE 9 CLOSED — دور ۹/۹: GATE_INDEX_COMPLETE + گزارش پایان
+
+```text
+NEW_GATES=11 (G1…G11) · MUTATIONS_PROVEN=26 · STAFF_GATED=66 · STAFF_PAGES=12 · RELEASE=NO-GO
+studio 76 files / 516 passed | 15 skipped · backend 1426 passed | 1 pre-existing failure
+```
+
+- `GATES-INDEX.md` فهرست یکتای ۱۱ دروازه؛ `gateIndexGate.test.tsx` آن را به کد وصل می‌کند.
+- گزارش کامل پایان استیج: [`STAGE-9-RELEASE-REPORT.md`](./STAGE-9-RELEASE-REPORT.md).
+- باز/ادعانشده: MEM-16 (policy آفلاین)، تأیید حضور مربی، roster نام‌دار، ADR-008، audit `verify`.
+
+## ROUND 8/9 — گیت کیبورد/RTL (STAFF-08)
+
+```text
+NEW_GATES=1 (A11Y_KEYBOARD_AND_RTL) · MUTATIONS_PROVEN=2
+```
+
+- `lang=fa`/`dir=rtl` قفل شد؛ Esc دیالوگ‌های رد برنامه/رد فیش را می‌بندد؛ دکمه‌ها نام دارند.
+- `DEVICE_REQUIRED`: screen reader، zoom، focus-visible روی دستگاه.
+- شاهد: `evidence/2026-11-27/{A11Y-KEYBOARD,ROUND-8}`.
+
+## ROUND 7/9 — گیت منبع سروری عدد مالی (STAFF-06)
+
+```text
+NEW_GATES=1 (MONEY_SERVER_SOURCE) · MUTATIONS_PROVEN=2
+```
+
+- صفر `reduce`/جمع دستی مبلغ در Expenses/Finance/Analytics/PeriodReport/Ledger.
+- نامعلوم «—» نه صفر؛ سود فقط با `complete=true` و عدد سرور.
+- شاهد: `evidence/2026-11-27/{MONEY-SOURCE,ROUND-7}`.
+
+## ROUND 6/9 — گیت حقیقت سرور در بازبینی برنامه (STAFF-03)
+
+```text
+NEW_GATES=1 (PROGRAM_REVIEW_SERVER_TRUTH) · MUTATIONS_PROVEN=2 · STAFF_GATED=66 · STAFF_PAGES=12
+```
+
+- `ProgramReviewActions`: تأیید/رد با Modal/Popconfirm کتابخانه‌ای، متن از `status`/`approved_by`/`reject_reason`.
+- صفر `window.prompt|confirm|alert` در `src/` (PaymentPanel.refund هم Popconfirm شد).
+- شاهد: `evidence/2026-11-27/{PROGRAM-REVIEW,ROUND-6}`.
+
+## ROUND 5/9 — گیت بررسی فیش (STAFF-05)
+
+```text
+NEW_GATES=1 (RECEIPT_REVIEW_CONTRACT) · MUTATIONS_PROVEN=2 · STAFF_GATED=66 · STAFF_PAGES=12
+```
+
+- بررسی فیش فقط از `approve`/`reject` می‌گذرد؛ `verify` (بی‌actor/بی‌دلیل) ممنوع.
+- بازخوانی صف بعد از هر نوشتن؛ دلیل رد ≥۳؛ متن نتیجه از `status` سرور.
+- شاهد: `evidence/2026-11-27/RECEIPT-REVIEW/` و `evidence/2026-11-27/ROUND-5/gates.txt`.
+
+## Latest continuation — ROUND 4/9: gate چت، gate مالی، رزرو کلاس
+
+```text
+MEMBER_ROUTES=11 · MEMBER_SCREENS=11 · STAFF_GATED=66 · STAFF_PAGES=12 · TODO_DONE=7 · OPEN_TESTIDS=0
+NEW_GATES=3 (CHAT_NO_OPTIMISTIC · PAYMENT_NO_APPROVE · BOOKING_STATUS_FROM_SERVER) + گسترش sweep
+MUTATIONS_PROVEN=5 · NEW_ENDPOINTS=0 · TESTS_ADDED=9 · RELEASE=NO-GO
+```
+
+- چت: هر POST پیام با بازخوانی GET همراه است و متن نمایشی متن سرور است (`M12b` قرمز).
+- مالی: «رسید تأیید شد/پرداخت شد» در UI ممنوع؛ نوشتن مالی بدون بازخوانی ممنوع (`M13a/M13b` قرمز).
+- کلاس: رزرو/لغو با `POST /classes/book|cancel` و وضعیت از پاسخ سرور (`confirmed|waitlisted|cancelled`)؛ شمارش‌ها فقط بازخوانی سرور (`M14/M15b` قرمز).
+- گیت‌ها: `evidence/2026-11-27/ROUND-4/gates.txt` · جمع‌بندی: `evidence/2026-11-27/MEM-CLOSE/round-4.md`.
+
 ## Latest continuation — ROUND 3/9 (phase B): STAFF-02 detail/edit · STAFF-04 classes
 
 ```text
@@ -78,7 +157,7 @@ RELEASE=NO-GO
 ```
 
 - **MEM-15:** `MemberInbox` روی `/member/inbox`؛ `GET /notifications/member/{id}` با `id desc` و `ensure_member_scope`، خواندن با `POST /notifications/{id}/read` (ایدمپوتنت) و بازخوانی اجباری. `channel` پیش‌فرض `inapp` است و صفحه می‌گوید این «push/SMS تحویل شد» نیست؛ هیچ `POST /notifications` صدا زده نمی‌شود.
-- **STAFF-01 (الف):** `tests/staffRouteMap.test.ts` برای هر `PAGE_IDS` سه چیز می‌سنجد: مسیر `/staff/<page>`، کلید نقشهٔ `pages` در `App.tsx` با import واقعی، و تست اختصاصی. بدهی موجود (`members`, `analytics`) در `tests/staffRouteMapBaseline.json` ثبت و ratchet شده است.
+- **STAFF-01 (الف):** `tests/staffRouteCompletenessGate.test.ts` برای هر `PAGE_IDS` سه چیز می‌سنجد: مسیر `/staff/<page>`، کلید نقشهٔ `pages` در `App.tsx` با import واقعی، و تست اختصاصی. بدهی موجود (`members`, `analytics`) در `tests/staffRouteMapBaseline.json` ثبت و ratchet شده است.
 - **CHECKIN_CONTRACT:** replay=yes (`test_m65_qr_security.py:144/:156` + ایندکس یکتا `qr_jti_hash`) · expiry=yes (`:160`) · other-member=yes (`:131`).
 - **BLOCKED:** MEM-16 (outbox آفلاین) تا policy مصوب؛ تأیید فیش و فعال‌سازی اشتراک (مالی)؛ تأیید حضور توسط مربی (ایمنی).
 - **شاهد:** [`MEM-15`](../../evidence/2026-11-27/MEM-15/current-run.md) · [`STAFF-01`](../../evidence/2026-11-27/STAFF-01/current-run.md) · [`CHECKIN`](../../evidence/2026-11-27/MEM-10/checkin-contract.txt).

@@ -1,0 +1,14 @@
+ROUND 9/9 — بستن استیج (NEW_GATES=1 + بازتولید کل شواهد)
+========================================================
+G11 · GATE_INDEX_COMPLETE
+  فایل: mp-app/studio/tests/gateIndexGate.test.tsx (۳ تست)
+  قفل: فهرست ۱۱ گیت ↔ فایل واقعی ↔ ≥۲ تست ↔ ستون جهش غیرخالی
+  جهش: M25 (حذف ردیف) ⇒ 2 failed · M26 (مسیر ناموجود) ⇒ 2 failed
+
+Suite (راستی‌آزمایی نهایی روی همین شاخه):
+  studio: tsc + eslint PASS · 76 files / 516 passed | 15 skipped (531)
+  backend: 1426 passed | 1 failed (مشکل از پیش موجود test_gate_codes::test_green_check_json_is_empty_array_and_exit_0) | 2 skipped
+  ruff check PASS · ruff format --check 424 files
+  docs_gate: 38 MD / 635 links PASS
+  interaction_map: 33 سطح / 163 مسیر / رانش ۰ PASS
+  crosswalk: member 15 PARTIAL_REVIEW + 2 GAP · staff 12 PARTIAL_REVIEW + 1 BLOCKED (digest: 2 STALE تاریخی)

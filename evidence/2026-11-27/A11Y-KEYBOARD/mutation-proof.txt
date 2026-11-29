@@ -1,0 +1,18 @@
+# A11Y_KEYBOARD_AND_RTL — اثبات جهش (ROUND 8)
+branch: arena/3c08bfbd-mp · base_sha: 3d88424
+gate: mp-app/studio/tests/a11yKeyboardGate.test.tsx
+
+== baseline ==
+      Tests  4 passed (4)
+
+== MUTATION M23 — بستن با Esc غیرفعال (keyboardClosable=false) ==
+   × A11Y_KEYBOARD_AND_RTL > دیالوگ رد برنامه با Esc بسته می‌شود 1416ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 passed (4)
+
+== MUTATION M24 — حذف dir=rtl از پوسته ==
+   × A11Y_KEYBOARD_AND_RTL > سند فارسی و RTL است و پوسته هم dir=rtl دارد 20ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 passed (4)
+
+restore: src/components/ProgramReviewActions.tsx: OK · App.tsx: 0 خط diff

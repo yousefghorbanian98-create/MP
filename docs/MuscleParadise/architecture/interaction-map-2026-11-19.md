@@ -19,7 +19,7 @@ python3 scripts/interaction_map.py --check
 | مسیر قرارداد API | 163 |
 | صفحهٔ استودیو | 15 |
 | ویژگی کلاینت | 18 |
-| endpoint یکتای استفاده‌شده | 95 |
+| endpoint یکتای استفاده‌شده | 97 |
 | سطح بی‌تست | 5 |
 
 ## گپ‌های قرارداد
@@ -86,14 +86,16 @@ python3 scripts/interaction_map.py --check
 
 ### Classes
 
-دکمه 0 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 0 · ورودی 1 · عدد 0 · انتخاب 0 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
 | GET | `/api/v1/admin/checkins` | permission | coach, reception, manager, admin, super_admin | بله |
 | GET | `/api/v1/classes` | permission | member, coach, reception, manager, admin, super_admin | بله |
+| POST | `/api/v1/classes/book` | permission | member, coach, manager, admin, super_admin | بله |
+| POST | `/api/v1/classes/cancel` | permission | member, coach, manager, admin, super_admin | بله |
 
-تست: `mp-app/studio/tests/staffClasses.test.tsx`
+تست: `mp-app/studio/tests/staffClassesGate.test.tsx`
 
 ### Dashboard
 
@@ -118,7 +120,7 @@ python3 scripts/interaction_map.py --check
 | GET | `/api/v1/expenses/*/receipt` | grant:finance.read, permission | manager, admin, super_admin | بله |
 | POST | `/api/v1/expenses/*/receipt` | grant:finance.write, permission | manager, admin, super_admin | بله |
 
-تست: `mp-app/studio/tests/expenseReceipt.test.tsx`، `mp-app/studio/tests/expensesPage.test.tsx`
+تست: `mp-app/studio/tests/expenseReceipt.test.tsx`، `mp-app/studio/tests/expensesPage.test.tsx`، `mp-app/studio/tests/moneySourceGate.test.tsx`
 
 ### Finance
 
@@ -192,7 +194,7 @@ python3 scripts/interaction_map.py --check
 
 ### Programs
 
-دکمه 9 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 7 · ورودی 1 · عدد 0 · انتخاب 0 · دیالوگ 1
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -249,7 +251,7 @@ python3 scripts/interaction_map.py --check
 | chat | `POST /api/v1/chat/conversations/*/read` | permission | member, coach, manager, admin, super_admin | بله | 1 فایل |
 | checkin | `GET /api/v1/face/privacy-notice` | permission | member, coach, reception, manager, admin, super_admin | بله | 3 فایل |
 | checkin | `GET /api/v1/face/qr-token` | permission | member, coach, manager, admin, super_admin | بله | 3 فایل |
-| checkin | `GET /api/v1/members/me/checkins` | permission | member, coach, reception, manager, admin, super_admin | بله | 3 فایل |
+| checkin | `GET /api/v1/members/me/checkins` | permission | member | بله | 3 فایل |
 | checkin | `GET /api/v1/members/me/face-consent` | permission | member, coach, reception, manager, admin, super_admin | بله | 3 فایل |
 | checkin | `POST /api/v1/face/consent` | permission | member, coach, reception, manager, admin, super_admin | بله | 3 فایل |
 | classes | — | — | — | — | دارد |
@@ -298,12 +300,12 @@ python3 scripts/interaction_map.py --check
 
 | نقش | تعداد endpoint | نمونهٔ سطح‌ها |
 |---|---|---|
-| admin | 107 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
-| coach | 77 | Assessment، Chat، CheckIn، Classes، Dashboard، MemberAccount |
-| manager | 107 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
-| member | 79 | Assessment، Chat، Classes، Finance، MemberAccount، Members |
-| reception | 53 | Assessment، CheckIn، Classes، Dashboard، Finance، MemberAccount |
-| super_admin | 114 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| admin | 108 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| coach | 78 | Assessment، Chat، CheckIn، Classes، Dashboard، MemberAccount |
+| manager | 108 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| member | 81 | Assessment، Chat، Classes، Finance، MemberAccount، Members |
+| reception | 52 | Assessment، CheckIn، Classes، Dashboard، Finance، MemberAccount |
+| super_admin | 115 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
 
 ## محدودیت صریح
 

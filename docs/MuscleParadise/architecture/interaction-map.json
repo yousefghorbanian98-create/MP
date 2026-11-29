@@ -270,7 +270,7 @@
       "components": [],
       "controls": {
         "buttons": 0,
-        "inputs": 0,
+        "inputs": 1,
         "numbers": 0,
         "selects": 0,
         "modals": 0
@@ -308,10 +308,42 @@
             "admin",
             "super_admin"
           ]
+        },
+        {
+          "function": "bookClass",
+          "method": "POST",
+          "path": "/api/v1/classes/book",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "member",
+            "coach",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "cancelClassBooking",
+          "method": "POST",
+          "path": "/api/v1/classes/cancel",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "member",
+            "coach",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
         }
       ],
       "tests": [
-        "mp-app/studio/tests/staffClasses.test.tsx"
+        "mp-app/studio/tests/staffClassesGate.test.tsx"
       ]
     },
     {
@@ -459,7 +491,8 @@
       ],
       "tests": [
         "mp-app/studio/tests/expenseReceipt.test.tsx",
-        "mp-app/studio/tests/expensesPage.test.tsx"
+        "mp-app/studio/tests/expensesPage.test.tsx",
+        "mp-app/studio/tests/moneySourceGate.test.tsx"
       ]
     },
     {
@@ -987,16 +1020,17 @@
       "components": [
         "mp-app/studio/src/components/AutoregPanel.tsx",
         "mp-app/studio/src/components/ExerciseLibrary.tsx",
+        "mp-app/studio/src/components/ProgramReviewActions.tsx",
         "mp-app/studio/src/components/ReadinessPanel.tsx",
         "mp-app/studio/src/components/SafetyBadge.tsx",
         "mp-app/studio/src/components/VolumePanel.tsx"
       ],
       "controls": {
-        "buttons": 9,
-        "inputs": 0,
+        "buttons": 7,
+        "inputs": 1,
         "numbers": 0,
         "selects": 0,
-        "modals": 0
+        "modals": 1
       },
       "endpoints": [
         {
@@ -1553,12 +1587,7 @@
             "permission"
           ],
           "roles": [
-            "member",
-            "coach",
-            "reception",
-            "manager",
-            "admin",
-            "super_admin"
+            "member"
           ]
         },
         {

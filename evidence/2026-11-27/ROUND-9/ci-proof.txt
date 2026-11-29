@@ -1,0 +1,33 @@
+# ROUND 5–9 / STAGE 9 — CI proof (PR #38, head c060aac)
+branch: arena/3c08bfbd-mp · head_full: c060aacc6a56e25816e58a2dc633123f777dc488 · base: main
+نکته: PR #38 هنوز توسط مالک merge نشده است، پس دورهای ۵ تا ۹ روی همان PR انباشته شدند
+
+== gh pr checks 38 ==
+Client — pinned SDK · format gate · Android debug compile	pass	3m25s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46197168239/job/141140880739
+Documentation links and handoff	pass	15s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46197168239/job/141140880777
+PWA-00 patch applies cleanly and matches source docs	pass	11s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46197168354/job/141140881233
+Reviewdog (Markdown findings as check annotations)	pass	21s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46197168354/job/141140881219
+Super-Linter (PWA-00 Markdown only)	pass	1m22s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46197168354/job/141140881030
+backend	pass	5m20s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46197168239/job/141140880622
+client-flutter	pass	1m23s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46197168239/job/141140880782
+e2e-api	pass	2m33s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46197168239/job/141142304251
+live-contract	pass	39s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46197168239/job/141140880758
+markdownlint	pass	1s	https://github.com/yousefghorbanian98-create/MP/runs/141140980233
+secret-scan	pass	15s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46197168239/job/141140880815
+studio	pass	2m5s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46197168239/job/141140880762
+
+== mergeStateStatus ==
+mergeStateStatus=CLEAN mergeable=MERGEABLE
+
+== CODERABBIT ==
+CODERABBIT=absent (0 check-runs matching /CodeRabbit/i)
+
+== push runs ==
+pwa00-doc-quality: completed/success @c060aac
+mp-ci: completed/success @c060aac
+pwa00-doc-quality: completed/success @c060aac
+mp-ci: completed/success @c060aac
+
+== branch vs main ==
+BRANCH_VS_MAIN: ahead=61 behind=0
+files_changed_vs_main: 61

@@ -70,7 +70,7 @@ def _artifact_operations() -> list[dict]:
     return json.loads(_ARTIFACT.read_text(encoding="utf-8"))["operations"]
 
 
-SWEPT_METHODS = ("GET", "POST")
+SWEPT_METHODS = ("GET", "POST", "PATCH", "PUT", "DELETE")
 
 
 def _artifact_staff_cases() -> list[tuple[str, str]]:
@@ -91,11 +91,13 @@ _STAFF_CASES = _artifact_staff_cases()
 
 def test_selection_is_not_empty():
     """گیت نباید بی‌صدا خالی شود؛ خالی‌بودن یعنی تست هیچ‌چیز را نمی‌سنجد."""
-    gets = sum(1 for method, _path in _STAFF_CASES if method == "GET")
-    posts = sum(1 for method, _path in _STAFF_CASES if method == "POST")
-    assert gets >= 20 and posts >= 20, (
-        f"فقط {gets} GET و {posts} POST مسیر staff در artifact — الگو را بررسی کنید"
-    )
+    counts = {
+        method: sum(1 for m, _path in _STAFF_CASES if m == method) for method in SWEPT_METHODS
+    }
+    # حدِ پایین هر متد: اگر کسی الگوی انتخاب را بی‌صدا بشکند، گیت نباید «سبک» شود.
+    floors = {"GET": 20, "POST": 20, "PATCH": 1, "PUT": 1, "DELETE": 1}
+    thin = {m: counts[m] for m, floor in floors.items() if counts[m] < floor}
+    assert not thin, f"مسیرهای staff کمتر از حدِ پایین در artifact: {thin} (همه: {counts})"
 
 
 def test_live_selection_matches_artifact(matrix_cache):
@@ -154,7 +156,8 @@ def matrix_cache() -> dict[tuple[str, str], dict]:
 def test_member_gets_403_on_staff_route(client, auth, method, path):
     """نقش غیرمجاز روی مسیر staff باید ۴۰۳ بگیرد — نه ۲۰۰، نه ۵۰۰، نه ۴۲۲."""
     url = re.sub(r"\{[^}]+\}", "1", path)
-    kwargs = {"json": {}} if method == "POST" else {}
+    # برای متدهای نوشتنی بدنهٔ خالی: guard پیش از اعتبارسنجی بدنه اجرا می‌شود.
+    kwargs = {"json": {}} if method in ("POST", "PATCH", "PUT") else {}
     response = client.request(method, url, headers=auth("member"), **kwargs)
     assert response.status_code == 403, (
         f"{method} {path} با نقش member باید ۴۰۳ بدهد، داد {response.status_code}: "

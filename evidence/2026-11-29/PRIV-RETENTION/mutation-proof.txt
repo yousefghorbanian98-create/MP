@@ -1,0 +1,16 @@
+# RETENTION_POLICY_HONOURED — اثبات جهش (ROUND 10 · PRIV)
+branch: arena/3c08bfbd-mp · base_sha: ec9bf14
+gate: mp-app/backend/tests/integration/test_retention_gate.py (۲ اجرا + ۱ SKIP)
+
+== baseline ==
+2 passed, 1 skipped, 1 warning in 0.32s
+
+== MUTATION M29 — افزودن سیاست جدول challenge در حالی که ADR-008 هنوز Proposed است ==
+FAILED tests/integration/test_retention_gate.py::test_adr_status_matches_retention_code
+1 failed, 1 passed, 1 skipped, 1 warning in 0.30s
+
+== MUTATION M30 — سیاست موجود اجرا نشود (run هیچ‌چیز حذف نکند) ==
+FAILED tests/integration/test_retention_gate.py::test_existing_retention_policy_is_honoured
+1 failed, 1 passed, 1 skipped, 1 warning in 0.31s
+
+restore: security/rbac.py: OK modules/privacy/retention.py: OK 

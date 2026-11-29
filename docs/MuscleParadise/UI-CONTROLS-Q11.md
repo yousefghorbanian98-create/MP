@@ -16,7 +16,7 @@
 4. تاریخ جلالی واقعی برای کاربر ایرانی.
 5. سازگار با React 18 و Tailwind v3 موجود (بدون بازنویسی پوسته).
 
-گیت اجرایی: `mp-app/studio/tests/uiLibrary.test.ts` — پنج تست، شامل «بودجهٔ ratchet» که
+گیت اجرایی: `mp-app/studio/tests/uiLibraryGate.test.ts` — پنج تست، شامل «بودجهٔ ratchet» که
 نمی‌گذارد تعداد کنترل دست‌ساز در هیچ فایلی بالا برود.
 
 ## ۲. انتخاب‌شده‌ها (نصب‌شده، با نسخهٔ قفل‌شده)
@@ -87,7 +87,7 @@ Tailwind v3 ترکیب شناخته‌شده است و locale فارسی‌اش 
 
 ```
 cd mp-app/studio
-npx vitest run tests/uiLibrary.test.ts tests/jalaliDate.test.tsx   # ۹ تست، سبز
+npx vitest run tests/uiLibraryGate.test.ts tests/jalaliDate.test.tsx   # ۹ تست، سبز
 npx vitest run                                                     # ۲۳۴ passed | ۹ skipped
 npm run build                                                      # بدون هشدار اندازه
 ```

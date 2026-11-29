@@ -183,7 +183,6 @@ describe("PaymentPanel — شکست و رسید", () => {
 describe("PaymentPanel — refund", () => {
   it("loads an existing payment, confirms refund and displays its server receipt", async () => {
     localStorage.setItem("mp_token", "t");
-    vi.spyOn(window, "confirm").mockReturnValue(true);
     const paidGateway = { ...paid, gateway_authority: "AUTH-1" };
     const refunded = { ...paidGateway, status: "refunded", refund_reference: "REFUND-1" };
     vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
@@ -201,6 +200,8 @@ describe("PaymentPanel — refund", () => {
     await user.type(screen.getByLabelText("شناسهٔ پرداخت موجود"), "7");
     await user.click(screen.getByRole("button", { name: "بارگذاری پرداخت" }));
     await user.click(await screen.findByRole("button", { name: "بازگشت وجه" }));
+    // G10/Q11 — تأیید با Popconfirm کتابخانه‌ای است، نه window.confirm.
+    await user.click(await screen.findByRole("button", { name: "بازگشت بده" }));
     expect(await screen.findByText("refunded")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "بازگشت وجه" })).toBeNull();
     await user.click(screen.getByRole("button", { name: "نمایش رسید" }));

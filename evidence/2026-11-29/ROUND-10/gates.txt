@@ -1,0 +1,27 @@
+ROUND 10/9+ — فاز C (NEW_GATES=2 · اصلاح P0)
+=============================================
+
+G11 · GATE_INDEX_COMPLETE (بازنویسی P0 — کشف پویا، دو طرفه)
+  فایل: mp-app/studio/tests/gateIndexGate.test.tsx + tests/helpers/gateIndex.ts (۴ تست)
+  قفل: هر `tests/*Gate.test.ts(x)` باید در GATES-INDEX باشد؛ هر ردیف فایل موجود و ≥۲ تست؛
+        ردیف Studio با نام غیرالگو ممنوع؛ رگرسیون سنتتیک `zzNewGate.test.tsx`.
+  جهش: M27 (ساخت فایل تازه روی دیسک) ⇒ 2 failed / 2 passed · حذف ⇒ ۴ سبز.
+  یکدستی نام: ۵ فایل با git mv (staffRouteMap→staffRouteCompletenessGate، memberChat→memberChatGate،
+        staffClasses→staffClassesGate، uiLibrary→uiLibraryGate، paymentNoApproveGate .ts→.tsx).
+
+G12 · SEC09_ROLE_MATRIX (تازه)
+  فایل: mp-app/backend/tests/integration/test_sec09_role_matrix.py (۹۷۹ تست = ۹۷۸ سلول + ۱ ساختاری)
+  قفل: هر (route × role) با درخواست واقعی؛ «نه» ⇒ ۴۰۱/۴۰۳؛ «بله» ⇒ نه ۴۰۱ و ۴۰۳ فقط با ratchet دلیل‌دار.
+  جهش: M28b (حذف DENY reception روی finance) ⇒ 3 failed / 39 passed
+        M28 (حذف DENY تازهٔ /me/checkins) ⇒ بی‌اثر، چون سرویس دولایه محافظت می‌کند (ثبت شد).
+  یافتهٔ واقعی و اصلاح: policy برای `/members/me/checkins` با کد نمی‌خواند ⇒ DENY پنج نقش کارکنان.
+
+G13 · RETENTION_POLICY_HONOURED (تازه · SKIPPED برای ADR-008)
+  فایل: mp-app/backend/tests/integration/test_retention_gate.py (۲ pass + ۱ skip)
+  قفل: ADR Proposed ⇒ سیاست جدول challenge نباشد (و برعکس) · سیاست QF-28 واقعاً اجرا شود.
+  جهش: M29 ⇒ 1 failed · M30 ⇒ 1 failed.
+
+SUITE (این شاخه):
+  backend: 2408 passed | 3 skipped | 0 failed  ← «۱ خطای از پیش موجود» دور ۹ واقعی نبود
+  studio: 76 files / 517 passed | 15 skipped (532) · tsc+eslint پاک
+  interaction_map: 33 سطح / 163 مسیر / رانش ۰ (پس از renameها بازتولید شد)

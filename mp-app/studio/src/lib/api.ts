@@ -426,6 +426,8 @@ export interface ProgramSummaryRow {
   reject_reason: string;
   approved_at: string | null;
   created_at: string | null;
+  /** M46-c4 — تأییدکننده از سرور (`ProgramOut.approved_by`)؛ null یعنی سرور نداده است. */
+  approved_by?: number | null;
   /** Q7 — JSON غربالگری ایمنی؛ «{}» یعنی غربالگری نشده، نه بی‌خطر. */
   safety_flags?: string;
 }

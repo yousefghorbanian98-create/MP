@@ -1,0 +1,20 @@
+# GATE_INDEX_COMPLETE — اثبات جهش (ROUND 9)
+branch: arena/3c08bfbd-mp · base_sha: e73d910
+gate: mp-app/studio/tests/gateIndexGate.test.tsx
+
+== baseline ==
+      Tests  3 passed (3)
+
+== MUTATION M25 — حذف ردیف یک گیت از فهرست (حذف در سکوت) ==
+   × GATE_INDEX_COMPLETE > فهرست کامل است و ردیف تکراری ندارد 8ms
+   × GATE_INDEX_COMPLETE > هر گیت ستون جهش دارد (اثبات قرمز) و ستون خالی نیست 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 1 passed (3)
+
+== MUTATION M26 — مسیر ناموجود در یک ردیف ==
+   × GATE_INDEX_COMPLETE > هر ردیف فهرست به فایل موجود و ≥۲ تست اشاره می‌کند 9ms
+   × GATE_INDEX_COMPLETE > فهرست کامل است و ردیف تکراری ندارد 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 1 passed (3)
+
+restore: docs/MuscleParadise/GATES-INDEX.md: OK

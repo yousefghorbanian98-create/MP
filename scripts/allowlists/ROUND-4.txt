@@ -1,0 +1,20 @@
+# ROUND 4/9 — سه دروازهٔ تازه + رزرو کلاس با وضعیت سرور
+mp-app/backend/tests/integration/test_staff_ownership_gate.py
+mp-app/studio/src/pages/Classes.tsx
+mp-app/studio/tests/memberChat.test.tsx
+mp-app/studio/tests/paymentNoApproveGate.test.ts
+mp-app/studio/tests/staffClasses.test.tsx
+evidence/2026-11-27/CHAT-NO-OPTIMISTIC/result.md
+evidence/2026-11-27/CHAT-NO-OPTIMISTIC/mutation-proof.txt
+evidence/2026-11-27/PAYMENT-NO-APPROVE/result.md
+evidence/2026-11-27/PAYMENT-NO-APPROVE/mutation-proof.txt
+evidence/2026-11-27/STAFF-04/round-4.md
+evidence/2026-11-27/STAFF-04/round-4-mutation-proof.txt
+evidence/2026-11-27/ROUND-4/gates.txt
+evidence/2026-11-27/MEM-CLOSE/round-4.md
+.finn/state/STATE.md
+docs/MuscleParadise/PWA-EXECUTION-STATE.md
+docs/MuscleParadise/SESSION_HANDOFF.md
+docs/MuscleParadise/architecture/interaction-map.json
+docs/MuscleParadise/architecture/interaction-map-2026-11-19.md
+scripts/allowlists/ROUND-4.txt
