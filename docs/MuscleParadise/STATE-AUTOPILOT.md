@@ -1,0 +1,108 @@
+# STATE-AUTOPILOT — صف زندهٔ Muscle Paradise
+
+آخرین به‌روزرسانی: ۲۰۲۶-۱۱-۲۷ · شاخهٔ کار: `arena/3c08bfbd-mp` · مرجع قاعده: [`AUTOPILOT.md`](AUTOPILOT.md)
+
+مالک فقط این یک خط را می‌فرستد:
+
+```text
+CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
+```
+
+بندها از [`TODO-PWA-RELEASE-2026-11-23.fa.md`](TODO-PWA-RELEASE-2026-11-23.fa.md) خوانده می‌شوند؛ این‌جا فقط ترتیب و وضعیت است.
+`BUILD-SATURATED: no` · `RELEASE: NO-GO` (تصمیم مالک)
+
+---
+
+## تعریف قفل‌شدهٔ متریک‌ها (سه عدد، هرگز جمع نمی‌شوند)
+
+| متریک | تعریف | امروز |
+|---|---|---|
+| `STAFF_GATED` | تست HTTP با نقش غیرمجاز روی مسیر staff-only که ۴۰۳ می‌گیرد | ۶۶ (ثابت) |
+| `SEC_GATED` | سلول (route × role) با **پاسخ HTTP واقعی** | ۹۷۸ |
+| `CONTENT_SCANNED` | پاسخی که **بدنهٔ JSON آن** بازرسی شد | ۳۴۰ |
+| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۱۸/۱۸ |
+
+---
+
+## بستهٔ A — بستن لایهٔ سیاست (دور ۱۱–۱۳)
+
+### دور ۱۱ — G14 `SEC09_POLICY_DENIED`
+
+- [x] گیت سیاست روی هر ۹۷۸ سلول: `rbac.enforce(role, path, method)` بدون HTTP
+      (`mp-app/backend/tests/integration/test_sec09_policy_gate.py`)
+- [x] رگرسیون: ۵ ردیف `DENIES` روی `/members/me/checkins` قفل شد
+- [x] `ALLOWED_STATUS = {200, 201, 204, 400, 404, 409, 422}` در `SEC-09` + قفل تعریف در G14
+- [x] یافتهٔ G14: ۴۳ واگرایی سیاست↔artifact ⇒ ۲۸ سلول `super_admin_only` با `DENIES` بسته شد، ۱۵ سلول تنگ‌تر با allow هم‌داستان شد
+- [x] mutation: M31 (حذف DENY عضو‌محور) و M32 (حذف بلوک `_DENY_TAIL`) قرمز
+- [x] G11 دو-ریشه: کشف `backend/tests/integration/test_*_gate.py` + سه گیت تازه ثبت‌شده (G16–G18، M35–M37)
+- [x] تست M59 دقیق شد (نام نقش + operation، نه «مجاز نیست» عمومی)
+- [x] evidence: `evidence/2026-11-27/SEC-09-POLICY/`
+
+### دور ۱۲ — G15 `SENSITIVE_FIELD_SCOPING` + SEC-02…08
+
+- [x] G15: نشت محتوای پاسخ ۲۰۰ — ۳۴۰ GET، `FORBIDDEN_KEYS` + `PII_SCOPE` (`test_sensitive_field_gate.py`)
+- [ ] SEC-02 — ماتریس grant مالی و حساس (تست: grant نبود ⇒ ۴۰۳، با fixture)
+- [ ] SEC-03 — owner-only نقش/grant (`/admin/permissions`, `/admin/users/*/role`)
+- [ ] SEC-04 — policy نشست (چرخه، ابطال، `ver`)
+- [ ] SEC-05 — OTP مشترک (نرخ، مصرف یک‌بار)
+- [ ] SEC-06 — چرخهٔ نشست (refresh/reuse detection)
+- [ ] SEC-07 — هویت از سرور (`/members/me` منبع واحد)
+- [ ] SEC-08 — route guard سمت PWA
+- [ ] SEC-10 — بازبین مستقل ⇒ `DEVICE_REQUIRED` (بسته شد، ادعا نمی‌شود)
+
+## درس‌های همین نشست (برای دور بعد)
+
+- **خروجی را نپوشان:** `python script.py | tail -1; echo $?` خروجی `tail` را می‌دهد، نه اسکریپت را.
+  crosswalk digest روی CI قرمز شد در حالی که اجرای محلی «exit=0» نشان می‌داد — دقیقاً همین اشتباه.
+- **crosswalk را فقط روی درخت تمیز بساز:** اول commit، بعد regen، بعد commit دوم
+  (`scripts/crosswalk_v2.py` روی درخت کثیف کار نمی‌کند). تغییر `security/rbac.py` هم digest را کهنه می‌کند.
+- **قرمزِ تست را طبقه‌بندی کن:** `test_m59_shop` قرمز شد چون پیام ۴۰۳ را به لایهٔ روت گره زده بود؛
+  ۴۰۳ برقرار بود ⇒ تست غلط بود، نه کد.
+- **`vite`/`vitest` سبز محلی کافی نیست:** استودیو ۵۱۷ تست در ۲۷۸ ثانیه؛ کل backend ۲۴۱۸ تست در ۲۳۶ ثانیه.
+  این دو را فقط در مرز بسته اجرا کن.
+
+## بستهٔ B — INV (دور ۱۳)
+
+- [ ] INV-01 — snapshot غیرمخرب + شاهد baseline
+- [ ] INV-02 — پذیرش crosswalk عضو (تست رانش)
+- [ ] INV-03 — پذیرش crosswalk کارکنان (تست رانش)
+- [ ] INV-04 — وضعیت چهارگانه در crosswalk
+- [ ] INV-05 — mock/خروجی ساختگی (اسکن ایستا)
+- [ ] INV-06 — نقشهٔ actor و داده
+- [ ] INV-07 — baseline CI (`PWA-04`)
+- [ ] INV-08 — حفاظت از مسیر native (`PWA-05`)
+- [ ] INV-09 — acceptance matrix
+
+## بستهٔ C — WEB + PRIV (دور ۱۴–۱۵)
+
+- [ ] WEB-01 runtime واحد · [ ] WEB-02 URL/deep link · [ ] WEB-03 shell نقش‌محور
+- [ ] WEB-04 زبان/RTL/a11y · [ ] WEB-05 تقویم و عدد · [ ] WEB-06 motion
+- [ ] WEB-07 کنترل‌ها/Q11 · [ ] WEB-08 manifest · [ ] WEB-09 SW امن
+- [ ] WEB-10 چرخهٔ update · [ ] WEB-11 reverse proxy/SPA
+- [ ] PRIV-01 — `PARTIAL`: متن سیاست بدون reviewer مستقل (`OWNER_DECISION`)
+- [ ] PRIV-02 — redaction در log/metrics (گیت؛ ADR-008 Proposed ⇒ پیاده‌سازی نه)
+
+## بستهٔ D — QA + OPS (دور ۱۶–۱۷)
+
+- [ ] QA-01…QA-09 سه‌دسته: BUILDABLE / `DEVICE_REQUIRED` / `OWNER_DECISION`
+- [ ] OPS-01…OPS-06 (تصمیم/سند/config؛ staging/TLS = `DEVICE_REQUIRED`)
+- [ ] OPS-07…OPS-09 (receipt خصوصی قابل تست؛ backup/restore drill = `DEVICE_REQUIRED`)
+- [ ] OPS-10…OPS-14 (alert rules + runbook؛ receiver/image = `DEVICE_REQUIRED`)
+
+## بستهٔ E — بستن (دور ۱۸)
+
+- [ ] جدول کامل: BUILDABLE-DONE / PARTIAL(<دلیل>) / DEVICE_REQUIRED / OWNER_DECISION / BLOCKED(<file:line>)
+- [ ] STATE نهایی + `BUILD-SATURATED=yes`
+- [ ] release = **NO-GO** (تصمیم مالک)
+
+---
+
+## ثبت تصمیم‌ها و مسدودها
+
+- `OWNER_DECISION: PII scope` — آیا مربی باید تلفن اعضا را در `admin/members-summary` ببیند؟ (فعلاً می‌بیند و قفل شده)
+- `OWNER_DECISION: ADR-008` — retention برای `phone_change_challenges` تا تصویب ADR پیاده نمی‌شود (گیت `RETENTION_POLICY_HONOURED` فعال است).
+- `OWNER_DECISION: POST /payments/{id}/verify` — ثبت actor/reason و برنامهٔ cross-branch.
+- `DEVICE_REQUIRED: SEC-10` بازبین امنیتی مستقل.
+- `BLOCKED: MEM-16` — outbox آفلاین مشروط به policy نشست/offline.
+- `GAP: SEC-09/G14` فقط کد وضعیت و تصمیم سیاست را می‌سنجند، نه محتوای پاسخ (⇒ G15 در دور ۱۲).
+- `PREEXISTING_CONFIRMED: no` — تنها قرمزیِ ادعاشدهٔ دور ۹ روی `main` سبز بود (نقشهٔ تعامل کهنه).

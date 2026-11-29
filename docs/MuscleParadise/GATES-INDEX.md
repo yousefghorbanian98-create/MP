@@ -17,12 +17,28 @@
 | G9 | `MONEY_SERVER_SOURCE` | `mp-app/studio/tests/moneySourceGate.test.tsx` | ۵ | M21, M22 |
 | G10 | `A11Y_KEYBOARD_AND_RTL` | `mp-app/studio/tests/a11yKeyboardGate.test.tsx` | ۴ | M23, M24 |
 | G11 | `GATE_INDEX_COMPLETE` | `mp-app/studio/tests/gateIndexGate.test.tsx` | ۴ | M25, M26, M27 |
-| G12 | `SEC09_ROLE_MATRIX` | `mp-app/backend/tests/integration/test_sec09_role_matrix.py` | ۹۷۹ | M28 |
+| G12 | `SEC09_ROLE_MATRIX` | `mp-app/backend/tests/integration/test_sec09_role_matrix_gate.py` | ۹۷۹ | M28 |
 | G13 | `RETENTION_POLICY_HONOURED` | `mp-app/backend/tests/integration/test_retention_gate.py` | ۳ | M29 |
+| G14 | `SEC09_POLICY_DENIED` | `mp-app/backend/tests/integration/test_sec09_policy_gate.py` | ۶ | M31, M32 |
+| G15 | `SENSITIVE_FIELD_SCOPING` | `mp-app/backend/tests/integration/test_sensitive_field_gate.py` | ۴ | M33, M34 |
+| G16 | `COVERAGE_THRESHOLDS_PINNED` | `mp-app/backend/tests/integration/test_coverage_gate.py` | ۶ | M35 |
+| G17 | `SAFETY_SCREEN_GATE` | `mp-app/backend/tests/integration/test_m56_safety_gate.py` | ۸ | M36 |
+| G18 | `FACE_SELF_ENROLL` | `mp-app/backend/tests/integration/test_m61_face_member_gate.py` | ۵ | M37 |
 
-> **کشف پویا (دور ۱۰):** `tests/gateIndexGate.test.tsx` فهرست دستی ندارد؛ همهٔ
-> فایل‌های `tests/*Gate.test.ts(x)` را می‌کشد و **دو طرفه** می‌سنجد (کشف‌شده⊆فهرست و
-> فهرست⇒فایل موجود). رگرسیونش با ورودی سنتتیک `zzNewGate.test.tsx` تست می‌شود.
+> **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
+> دستی ندارد و **هر دو ریشه** را می‌کشد:
+>
+> - `mp-app/studio/tests/*Gate.test.ts(x)`
+> - `mp-app/backend/tests/integration/test_*_gate.py`
+>
+> و **دو طرفه** می‌سنجد (کشف‌شده⊆فهرست، و هر ردیف ⇒ فایل موجود + ≥۲ تست + ستون جهش).
+> رگرسیونش با ورودی سنتتیک در **هر دو ریشه** تست می‌شود (`zzNewGate.test.tsx` و
+> `test_zz_new_gate.py`).
+>
+> **چه چیزی را گرفت:** ریشهٔ Backend در همان اولین اجرا سه گیت ثبت‌نشده را پیدا کرد
+> (`test_coverage_gate.py`, `test_m56_safety_gate.py`, `test_m61_face_member_gate.py`) ⇒
+> G16–G18 با جهش تازهٔ M35–M37. همچنین `test_sec09_role_matrix.py` به `_gate.py` تغییر نام
+> یافت تا الگوی نام‌گذاری backend یکدست شود (بدون استثنا در کشف).
 >
 > شمارش «تست» از خودِ فایل‌ها در `tests/gateIndexGate.test.tsx` بازخوانی و با این جدول
 > تطبیق داده می‌شود (حدِ پایین، نه سقف)؛ اگر فایلی برود یا خالی شود، گیت قرمز می‌شود.

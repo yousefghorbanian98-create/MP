@@ -4,9 +4,9 @@
 > رفع می‌کند (تمپلیت `${base}`, alias نقش‌ها, مسیرهای پویا) — طبق یافته‌های
 > `review.md` خودِ اجرای قبلی. هیچ ردیفی CURRENT نمی‌شود.
 
-- SHA: `838ba71e341243f4da2a714aa1776089c5394baa` · branch: `arena/3c08bfbd-mp` · tracked-dirty: `False` · untracked: `56`
+- SHA: `7fcc4df642d6c7a4f88dae7878a69d4cf3450842` · branch: `arena/3c08bfbd-mp` · tracked-dirty: `False` · untracked: `84`
 - `backend/api/routes.json` → `sha256_b64:qsmTXzYfXbR8jDEr3GKIYIL7dxQ8hIAA3N_KbhV8cDU`
-- `backend/security/rbac.py` → `sha256_b64:RIFhWq9SptT4bLpygTWBxQdGW53D5sXdo61o4ciG-XY`
+- `backend/security/rbac.py` → `sha256_b64:c1mNlVwW9soGNCSK8fQLGg3_6L33KdqaDHwLq2k48t8`
 - `studio/src/lib/roleNav.ts` → `sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw`
 - `studio/src/lib/api.ts` → `sha256_b64:Gdy-1hogjqEYtf7FsiRBbP5e-ZLUEbXdBcvAlHdtCWQ`
 - `studio/src/lib/adminApi.ts` → `sha256_b64:YSy9HomngwFUX2fIgmRRmnxJLRSO9Ed5BQ9QzBMn8s4`

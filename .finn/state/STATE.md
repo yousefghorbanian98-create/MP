@@ -2,6 +2,49 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## ROUND 13 — بستهٔ A/۳: کشف دو-ریشه، تست دقیق، جداسازی متریک
+
+- **G11 دو-ریشه شد.** `gateIndexGate` حالا هر دو ریشه را می‌کشد:
+  `studio/tests/*Gate.test.ts(x)` (۱۰) و `backend/tests/integration/test_*_gate.py` (۸)،
+  بدون استثنا. پیش‌نیاز: `git mv test_sec09_role_matrix.py → test_sec09_role_matrix_gate.py`.
+  اولین اجرا **سه گیت ثبت‌نشده** را گرفت ⇒ G16 `COVERAGE_THRESHOLDS_PINNED`,
+  G17 `SAFETY_SCREEN_GATE`, G18 `FACE_SELF_ENROLL` با جهش تازهٔ M35/M36/M37 (هر سه قرمز).
+  رگرسیون خودِ گیت در هر دو ریشه (`zzNewGate.test.tsx`, `test_zz_new_gate.py`).
+- **assert تست M59 دقیق شد:** «مجاز نیست» عمومی حذف؛ فقط `super_admin`/`مالک` یا
+  `نقش admin برای POST /api/v1/shop/products` پذیرفته می‌شود (نقش + operation).
+- **`CONTENT_SCANNED` از `SEC_GATED` جدا شد:** ثابت `CONTENT_SCANNED = 340` در G15، و دو جدول
+  تعریف در `AUTOPILOT.md`/`STATE-AUTOPILOT.md`؛ سه متریک هرگز جمع نمی‌شوند.
+- `GATE_COVERAGE=18/18` · backend 2418 passed | 3 skipped · studio 517 passed | 15 skipped.
+- شاهد: `evidence/2026-11-27/GATE-INDEX-TWOROOT/`.
+
+## ROUND 12 — بستهٔ A/۲: G15 `SENSITIVE_FIELD_SCOPING` (محتوای پاسخ)
+
+- گیت تازه: `mp-app/backend/tests/integration/test_sensitive_field_gate.py` — ۴ تست، ۳۴۰ درخواست GET
+  (۹۹ operation × نقش مجاز). `FORBIDDEN_KEYS` (رمز/OTP/هش نشست/کارت) و `PII_SCOPE` قفل شدند.
+- صفر کلید ممنوع در کل sweep؛ PII فقط در چهار مسیر اعلام‌شده (`members/me`, `auth/me`,
+  `admin/members-summary`→phone، `admin/users`→phone، `reports/confidential`→phone/birth_date).
+- مالکیت افقی: عضو A روی رکورد عضو B ⇒ ۴۰۳ (تست مثبت هم دارد تا گیت با بستن همه سبز نشود).
+- mutation: M33 (`emergency_contact` در خلاصهٔ اعضا) قرمز · M34 (`password_hash`) قرمز · بازگردانی OK.
+- `OWNER_DECISION`: دامنهٔ نقش برای دیدن تلفن اعضا در `admin/members-summary` (فعلاً coach هم می‌بیند؛
+  رفتار امروز قفل شده نه رفتار حدسی). `GATE_COVERAGE=15/15`.
+- شاهد: `evidence/2026-11-27/SENSITIVE-FIELDS/`.
+- **تصمیم تست↔کد (ثبت‌شده):** `test_m59_shop.py::test_admin_cannot_create_product` قرمز شد چون
+  متن ۴۰۳ را به لایهٔ روت گره زده بود («super_admin/مالک»)؛ اکنون DENY سیاست G14 زودتر پاسخ می‌دهد
+  («نقش admin ... مجاز نیست»). رفتار امنیتی عوض نشد (۴۰۳ پابرجاست) ⇒ **تست غلط بود، نه کد**؛
+  assert به پیام هر دو لایه گسترش یافت و ۴۰۳ قفل ماند. (backend: 2418 passed | 3 skipped | 0 failed)
+
+## ROUND 11 — بستهٔ A/۱: G14 `SEC09_POLICY_DENIED` (لایهٔ سیاست)
+
+- گیت تازه: `mp-app/backend/tests/integration/test_sec09_policy_gate.py` — ۶ تست، ۹۷۸ سلول
+  (`rbac.enforce` مستقیم، بدون HTTP). `ALLOWED_STATUS = {200,201,204,400,404,409,422}` قفل شد.
+- اولین اجرا ۴۳ واگرایی سیاست↔artifact نشان داد:
+  - ۲۸ سلول `super_admin_only` با wildcard سیاست باز بود ⇒ `_SUPER_ADMIN_ONLY` + `DENIES += _DENY_TAIL`
+    (مدیر/ادمین و برای فروشگاه پذیرش). HTTP تغییری نکرد؛ لایهٔ دوم بسته شد.
+  - ۱۵ سلول (نشست/تغییر شماره) سیاست تنگ‌تر از کد بود ⇒ ۱۵ ردیف allow صریح.
+- mutation: M31 (حذف DENY کوچ) ۳ failed · M32 (خنثی‌کردن `_DENY_TAIL`) ۲ failed · بازگردانی sha256 OK.
+- `SEC-09` پس از تغییر: ۹۷۹ passed. `GATE_COVERAGE=14/14`.
+- شاهد: `evidence/2026-11-27/SEC-09-POLICY/`.
+
 ## ROUND 10 — فاز C: کشف پویای گیت‌ها (P0) + SEC-09 (۹۷۸ سلول) + گیت PRIV (2026-11-29 UTC)
 
 ROUND=10 (فاز C)

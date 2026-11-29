@@ -1,0 +1,4 @@
+# ROUND 12 — اصلاح تست پیام ۴۰۳ پس از DENY سیاست
+mp-app/backend/tests/integration/test_m59_shop.py
+.finn/state/STATE.md
+scripts/allowlists/ROUND-12-fix.txt

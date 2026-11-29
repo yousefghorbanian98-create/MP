@@ -167,8 +167,17 @@ def test_admin_cannot_create_product(client: TestClient) -> None:
         },
         headers=admin["headers"],
     )
-    assert r.status_code == 403
-    assert "super_admin" in r.text or "مالک" in r.text
+    assert r.status_code == 403, f"admin روی ساخت محصول ۴۰۳ نگرفت: {r.status_code}"
+    # پیام از دو لایه می‌تواند بیاید و **هر دو دقیق** سنجیده می‌شوند:
+    #   • روت (`ensure_owner`) ⇒ «فقط مالک/super_admin»
+    #   • سیاست G14 (DENY روی مسیرهای super_admin_only) ⇒ نام نقش + **همین operation**
+    # «مجاز نیست» به‌تنهایی پذیرفته نمی‌شود: پیام عمومی می‌تواند از هر رد دیگری بیاید
+    # و تست را بی‌اثر کند (نقد مالک، دور ۱۳).
+    layer_owner = "super_admin" in r.text or "مالک" in r.text
+    layer_policy = "نقش admin برای POST /api/v1/shop/products" in r.text
+    assert layer_owner or layer_policy, (
+        f"۴۰۳ بی‌دلیل مشخص: هیچ‌کدام از دو پیام دقیق نبود — {r.text[:200]}"
+    )
 
 
 def test_owner_can_create_product_with_image(client: TestClient) -> None:
