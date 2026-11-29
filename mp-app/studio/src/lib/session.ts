@@ -1,8 +1,16 @@
 /**
  * Browser session for Studio: OTP, rotating refresh token, one 401 retry, and logout.
- * Tokens stay in the existing browser storage contract; this is not an HttpOnly-cookie
- * boundary and must not be described as XSS-proof.
+ *
+ * MEM-16 / G42 (تصمیم مالک ۲۰۲۶-۱۱-۲۹): توکن‌ها در `sessionStorage` می‌نشینند، نه
+ * `localStorage`. تفاوت عملی: بستن تب/پنجره نشست را پایان می‌دهد به‌جای این‌که
+ * توکن روزها روی دیسک بماند و هر اسکریپتی در همین origin بخواندش.
+ *
+ * صداقت دربارهٔ مرز: این هنوز HttpOnly-cookie نیست و در برابر XSSِ همان لحظه
+ * محافظت نمی‌کند؛ فقط **ماندگاری** را حذف می‌کند. نشستِ قدیمی که در
+ * `localStorage` مانده، در اولین خواندن به `sessionStorage` منتقل و از
+ * `localStorage` حذف می‌شود (مهاجرت یک‌بارهٔ بی‌قطع‌شدن کاربر).
  */
+import { clearOfflineData } from "./offlinePolicy";
 export const API_BASE = "/api/v1";
 export const ACCESS_TOKEN_KEY = "mp_token";
 export const REFRESH_TOKEN_KEY = "mp_refresh";
@@ -52,18 +60,77 @@ interface RefreshFlight {
 let sessionGeneration = 0;
 let refreshInFlight: RefreshFlight | null = null;
 
+function sessionStore(): Storage | undefined {
+  try {
+    return globalThis.sessionStorage ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function legacyStore(): Storage | undefined {
+  try {
+    return globalThis.localStorage ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * خواندن توکن از sessionStorage؛ اگر نبود، از نشست قدیمیِ localStorage و
+ * **مهاجرت یک‌باره** (نوشتن در sessionStorage + حذف از localStorage).
+ *
+ * چرا مهاجرت: بدون آن، هر کاربری که از قبل وارد شده بود بی‌دلیل logout می‌شد.
+ * چرا حذف: همان دلیل وجود G42 — توکن نباید روی دیسک بماند.
+ */
+const TOKEN_KEYS = [ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY] as const;
+
+function migrateLegacySession(): void {
+  const session = sessionStore();
+  const legacy = legacyStore();
+  if (!legacy) return;
+  for (const key of TOKEN_KEYS) {
+    if (session?.getItem(key) ?? null) {
+      // نسخهٔ تازه‌تر در sessionStorage است؛ نسخهٔ قدیمی روی دیسک باید برود.
+      legacy.removeItem(key);
+      continue;
+    }
+    const stored = legacy.getItem(key);
+    if (!stored) continue;
+    try {
+      session?.setItem(key, stored);
+    } catch {
+      // storage پر/مسدود — توکن فقط در حافظهٔ همین صفحه استفاده می‌شود.
+    }
+    legacy.removeItem(key);
+  }
+}
+
+function readToken(key: string): string | null {
+  // هر دو کلید با هم مهاجرت می‌کنند: جریان «نشست را نگه دار ولی سرور در دسترس
+  // نیست» فقط توکن دسترسی را می‌خواند؛ اگر refresh جا بماند، نشست نیمه‌مهاجرت
+  // می‌شود و با بستن تب کاربر نشستش را از دست می‌دهد.
+  migrateLegacySession();
+  return sessionStore()?.getItem(key) ?? null;
+}
+
 export function getAccessToken(): string | null {
-  return typeof localStorage === "undefined" ? null : localStorage.getItem(ACCESS_TOKEN_KEY);
+  return readToken(ACCESS_TOKEN_KEY);
 }
 
 export function getRefreshToken(): string | null {
-  return typeof localStorage === "undefined" ? null : localStorage.getItem(REFRESH_TOKEN_KEY);
+  return readToken(REFRESH_TOKEN_KEY);
 }
 
 function persistTokenPair(pair: TokenPair): void {
-  if (typeof localStorage === "undefined") throw new Error("ذخیرهٔ نشست در این محیط ممکن نیست");
-  localStorage.setItem(ACCESS_TOKEN_KEY, pair.access_token);
-  localStorage.setItem(REFRESH_TOKEN_KEY, pair.refresh_token);
+  const storage = sessionStore();
+  if (!storage) throw new Error("ذخیرهٔ نشست در این محیط ممکن نیست");
+  storage.setItem(ACCESS_TOKEN_KEY, pair.access_token);
+  storage.setItem(REFRESH_TOKEN_KEY, pair.refresh_token);
+  // اگر نشستی از قرارداد قبلی مانده، حالا که نسخهٔ تازه نوشته شد حذف می‌شود.
+  const legacy = legacyStore();
+  legacy?.removeItem(ACCESS_TOKEN_KEY);
+  legacy?.removeItem(REFRESH_TOKEN_KEY);
 }
 
 export function storeTokenPair(pair: TokenPair): void {
@@ -78,9 +145,11 @@ export function storeTokenPair(pair: TokenPair): void {
 export function clearSession(): void {
   // Invalidate refresh work before clearing storage so a late response cannot restore it.
   sessionGeneration += 1;
-  if (typeof localStorage === "undefined") return;
-  localStorage.removeItem(ACCESS_TOKEN_KEY);
-  localStorage.removeItem(REFRESH_TOKEN_KEY);
+  sessionStore()?.removeItem(ACCESS_TOKEN_KEY);
+  sessionStore()?.removeItem(REFRESH_TOKEN_KEY);
+  // نشست قدیمی هم پاک می‌شود تا پس از logout چیزی برای خواندن نماند.
+  legacyStore()?.removeItem(ACCESS_TOKEN_KEY);
+  legacyStore()?.removeItem(REFRESH_TOKEN_KEY);
 }
 
 /** شناسهٔ حساب (`sub`) از payload توکن — فقط تفکیک نشست؛ مجوز همیشه سمت سرور است. */
@@ -374,11 +443,18 @@ export async function sessionFetch(
   return retried;
 }
 
-/** Always clears the local session; the result tells the UI whether server revocation was confirmed. */
+/**
+ * Always clears the local session **and** every `mp-*` key on this device;
+ * the result tells the UI whether server revocation was confirmed.
+ *
+ * MEM-16: «پس از logout پاک» — پس پاک‌سازی فقط توکن نیست. دلیلش ساده است:
+ * برنامهٔ تمرین و تاریخچهٔ حضور دادهٔ شخصی‌اند و روی دستگاه مشترک نباید بمانند.
+ */
 export async function logoutSession(refreshTokenOverride?: string): Promise<boolean> {
   const refreshToken = refreshTokenOverride ?? getRefreshToken();
   // Remove browser credentials synchronously; server revocation may be slow or fail.
   clearSession();
+  clearOfflineData();
   if (!refreshToken) return false;
   try {
     const response = await fetch(`${API_BASE}/auth/logout`, {

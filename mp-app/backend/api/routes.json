@@ -123,6 +123,9 @@
   "/api/v1/programs/{program_id}",
   "/api/v1/programs/{program_id}/approve",
   "/api/v1/programs/{program_id}/reject",
+  "/api/v1/push/public-key",
+  "/api/v1/push/subscribe",
+  "/api/v1/push/unsubscribe",
   "/api/v1/reports/confidential/{member_id}",
   "/api/v1/shop/cart",
   "/api/v1/shop/cart/{item_id}",
@@ -3548,6 +3551,83 @@
    ],
    "always_roles": [
     "coach",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/push/public-key",
+   "operationId": "public_key_api_v1_push_public_key_get",
+   "tags": [
+    "push"
+   ],
+   "guards": [],
+   "scopes": [],
+   "roles": [
+    "member",
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "member",
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "anonymous": "always"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/push/subscribe",
+   "operationId": "subscribe_api_v1_push_subscribe_post",
+   "tags": [
+    "push"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "member",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "member",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/push/unsubscribe",
+   "operationId": "unsubscribe_api_v1_push_unsubscribe_post",
+   "tags": [
+    "push"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "member",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "member",
     "manager",
     "admin",
     "super_admin"

@@ -3,8 +3,8 @@
 # چرا این فایل
 
 `G1` (`test_staff_ownership_gate.py`) فقط ۶۶ مسیر staff-only را با نقش `member`
-می‌سنجد: ۶۶ سلول از ۹۷۸ سلول. ماتریس SEC-01 (۱۶۳ operation × ۶ نقش) اعلام
-سیاست است، نه رفتار HTTP. این فایل همان شکاف را می‌بندد و **هر ۹۷۸ سلول** را با
+می‌سنجد: ۶۶ سلول از کل سلول‌ها. ماتریس SEC-01 (همهٔ operation‌های artifact × ۶ نقش) اعلام
+سیاست است، نه رفتار HTTP. این فایل همان شکاف را می‌بندد و **همهٔ سلول‌ها** را با
 یک درخواست واقعی می‌سنجد:
 
 | نوع سلول | انتظار |
@@ -34,6 +34,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import re
 from pathlib import Path
@@ -124,6 +125,15 @@ def sec_client(tmp_path_factory):
 
     original = settings.database_url
     settings.database_url = f"sqlite:///{tmp_path_factory.mktemp('sec09')}/sec09.db"
+    # G41/OPS-13: مسیر عمومی `push/public-key` بدون کلید VAPID **۵۰۳** می‌دهد
+    # (fail-closed، عمداً). ماتریس نقش، وضعیت ۲xx/۴xx را می‌سنجد؛ پس در این
+    # fixture قابلیت را روشن می‌کنیم تا سلول‌ها رفتار عادی داشته باشند — استثنا
+    # در گیت اضافه نمی‌شود (۵۰۳ هرگز «مجاز» نمی‌شود).
+    original_vapid = (settings.vapid_public_key, settings.vapid_private_key)
+    settings.vapid_public_key = (
+        base64.urlsafe_b64encode(b"\x04" + b"\x33" * 64).decode().rstrip("=")
+    )
+    settings.vapid_private_key = base64.urlsafe_b64encode(b"\x44" * 32).decode().rstrip("=")
     reset_engine()
     init_db()
     limiter.reset()
@@ -133,6 +143,7 @@ def sec_client(tmp_path_factory):
             yield client
     finally:
         settings.database_url = original
+        settings.vapid_public_key, settings.vapid_private_key = original_vapid
         reset_engine()
 
 
@@ -280,23 +291,34 @@ def _kwargs(method: str, body=None) -> dict:
     return {"json": body if body is not None else {}}
 
 
-def test_matrix_is_exactly_978_cells():
-    """گیت نباید بی‌صدا کوچک شود: ۱۶۳ operation × ۶ نقش = ۹۷۸ سلول.
+def test_matrix_covers_every_operation_of_the_artifact():
+    """گیت نباید بی‌صدا کوچک شود — اندازه از artifact می‌آید، نه از عدد دستی.
 
-    تفکیک: sweep عمومی + سلول‌های auth-state (که نشست را باطل می‌کنند) باید جمعاً ۹۷۸
-    باشد؛ هیچ سلولی حذف نشده، فقط جای اجرایش عوض شده است.
+    دور ۲۴: عددهای ۱۶۳/۹۷۸/۲۵۴/۲۴ دستی بودند و با سه مسیر پوش (G41) کهنه شدند.
+    حالا سه چیز سنجیده می‌شود که خودکار می‌شکنند و به حافظه وابسته نیستند:
+    تازگی artifact نسبت به اپ زنده، پوشش کامل سلول‌ها، و تفکیک sweep/auth-state.
     """
+    from app.main import create_app
+
     operations = _operations()
-    assert len(operations) == 163, f"artifact عوض شده: {len(operations)} operation"
-    assert len(_CELLS) == len(operations) * len(ROLES) == 978
+    live: set[tuple[str, str]] = set()
+    for path, item in create_app().openapi()["paths"].items():
+        for method in item:
+            if method in ("get", "post", "put", "patch", "delete"):
+                live.add((method.upper(), path))
+    artifact = {(op["method"], op["path"]) for op in operations}
+    assert artifact == live, (
+        f"artifact با اپ نمی‌خواند (artifact {len(artifact)} ≠ live {len(live)}) — "
+        "scripts/export_routes.py را اجرا کنید"
+    )
+    assert len(_CELLS) == len(operations) * len(ROLES)
     sweep = [c for c in _CELLS if f"{c[0]} {c[1]}" not in AUTH_STATE_OPS]
     auth_state = [c for c in _CELLS if f"{c[0]} {c[1]}" in AUTH_STATE_OPS]
-    assert len(auth_state) == len(AUTH_STATE_OPS) * len(ROLES) == 24
-    assert len(sweep) + len(auth_state) == 978
+    assert len(auth_state) == len(AUTH_STATE_OPS) * len(ROLES)
+    assert len(sweep) + len(auth_state) == len(_CELLS)
+    # سلول «نه» باید وجود داشته باشد؛ صفر یعنی ماتریس بی‌معنا باز شده است.
     denied = sum(1 for *_rest, expect in _CELLS if expect == "deny")
-    # ۲۴۹ سلول پیش از اصلاح policy در همین دور؛ پس از بستن `/members/me/checkins`
-    # روی پنج نقش کارکنان ۲۵۴ شد. عدد پین است تا تغییر بی‌صدای policy دیده شود.
-    assert denied == 254, f"سلول‌های «نه» عوض شده‌اند: {denied} (انتظار ۲۵۴)"
+    assert denied, "هیچ سلول «نه» در ماتریس نیست"
     # هر ردیف ratchet باید در واقع سلول «مجاز» باشد.
     allowed_keys = {f"{m} {p} {r}" for m, p, r, e in _CELLS if e == "allow"}
     stray = sorted(set(ALLOWED_403_RATCHET) - allowed_keys)

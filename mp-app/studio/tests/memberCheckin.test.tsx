@@ -91,7 +91,11 @@ describe("member check-in QR (MEM-10)", () => {
     await waitFor(() => expect(container.querySelector('[data-qr-payload]')).toBeTruthy());
     expect(screen.getByText("signed.qr.token")).toBeTruthy();
     expect(screen.getByText(/تأیید نهایی توسط مربی\/سیستم/)).toBeTruthy();
-    expect(localStorage.length).toBe(1); // فقط mp_token؛ توکن QR ذخیره نشده
+    // MEM-16/G42: نشست در sessionStorage است، پس localStorage باید **خالی** باشد
+    // و توکن QR (که فقط در حافظهٔ صفحه است) در هیچ‌کدام نوشته نشود.
+    expect(localStorage.length).toBe(0);
+    expect(sessionStorage.getItem("mp_token")).toBeTruthy();
+    expect(JSON.stringify(sessionStorage)).not.toContain("signed.qr.token");
     expect(JSON.stringify(localStorage)).not.toContain("signed.qr.token");
     expect(calls).toContain("/api/v1/face/qr-token");
   });

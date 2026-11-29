@@ -78,6 +78,14 @@ class Settings(BaseSettings):
     metrics_token: str = ""
     # QF-27: اگر true، readiness بدون heartbeat تازهٔ worker ⇒ ۵۰۳ (استقرار با worker).
     require_worker: bool = False
+    # OPS-13 (تصمیم مالک ۲۰۲۶-۱۱-۲۹): پوش وب استاندارد (VAPID)، بدون FCM/Firebase.
+    # کلیدها از env و فقط base64url؛ خالی/نامعتبر ⇒ پوش خاموش و مسیرها ۵۰۳
+    # (fail-closed)، نه crash. همان الگوی `metrics_token`. کلید خصوصی هرگز در
+    # هیچ پاسخ HTTP نمی‌آید — گیت G41 این را با جهش قرمز می‌سنجد.
+    vapid_public_key: str = ""
+    vapid_private_key: str = ""
+    # موضوع تماس VAPID (mailto: یا https:) — فقط برای هدر Authorization هنگام ارسال.
+    vapid_subject: str = "mailto:ops@muscle-paradise.invalid"
     shop_open_hour: int = 7
     shop_close_hour: int = 23
     # روزهای تعطیل هفتگی با کاما؛ ۰=دوشنبه … ۶=یکشنبه. خالی = بدون تعطیلی.

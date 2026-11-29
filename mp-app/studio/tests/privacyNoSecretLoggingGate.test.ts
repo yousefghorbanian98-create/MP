@@ -38,18 +38,27 @@ const FILES = sourceFiles().map((file) => ({
   text: readFileSync(file, "utf8"),
 }));
 
+/**
+ * ذخیرهٔ توکن — MEM-16 / G42 (تصمیم مالک ۲۰۲۶-۱۱-۲۹).
+ *
+ * تا دور ۲۳ این فهرست دو ردیف داشت: ذخیرهٔ توکن دسترسی و refresh در `localStorage`.
+ * تصمیم مالک گفت دادهٔ آفلاین «رمز شده و پس از logout پاک» است؛ نشستِ ماندگار روی
+ * دیسک با آن تصمیم جمع نمی‌شد. حالا:
+ *
+ *   • **هیچ** فایلی توکن را در `localStorage` نمی‌نویسد (فهرست مجاز خالی است)،
+ *   • تنها جای نوشتن `src/lib/session.ts` است و آن هم `sessionStorage`،
+ *   • و همان یک مورد با `reason` مستند است تا حذفِ ناخواسته‌اش قرمز شود.
+ */
 const TOKEN_STORAGE_ALLOWLIST: { file: string; fragment: string; why: string }[] = [
   {
     file: "mp-app/studio/src/lib/session.ts",
-    fragment: "localStorage.setItem(ACCESS_TOKEN_KEY, pair.access_token);",
-    why: "ذخیرهٔ توکن دسترسی برای زنده‌ماندن نشست؛ تاریخ انقضا کوتاه دارد.",
-  },
-  {
-    file: "mp-app/studio/src/lib/session.ts",
-    fragment: "localStorage.setItem(REFRESH_TOKEN_KEY, pair.refresh_token);",
-    why: "OWNER_DECISION (WEB-05/PRIV-02): مرورگر بسته/بازپخش باید نشست را نگه دارد؛ هزینه‌اش XSS است — تصمیم مالک، نه فرض مهندس.",
+    fragment: "storage.setItem(ACCESS_TOKEN_KEY, pair.access_token);",
+    why: "تنها نویسندهٔ توکن: sessionStorage، عمرِ یک تب؛ پس از بستن تب و پس از logout پاک می‌شود (MEM-16).",
   },
 ];
+
+/** نویسندهٔ توکن در localStorage — هیچ‌کس مجاز نیست. */
+const LOCALSTORAGE_TOKEN_WRITER = /localStorage\.setItem\([^)]*token/i;
 
 describe("PRIVACY_NO_SECRET_LOGGING", () => {
   it("هیچ console.* در src نیست", () => {
@@ -59,15 +68,13 @@ describe("PRIVACY_NO_SECRET_LOGGING", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("ذخیرهٔ توکن فقط در allowlist دلیل‌دار است", () => {
-    const offenders = FILES.filter(
-      (file) =>
-        /localStorage\.setItem\([^)]*token/i.test(file.text) &&
-        !TOKEN_STORAGE_ALLOWLIST.some(
-          (allowed) => allowed.file === file.rel && file.text.includes(allowed.fragment),
-        ),
-    ).map((file) => file.rel);
+  it("توکن هرگز در localStorage ذخیره نمی‌شود و نویسنده‌اش مستند است", () => {
+    // ۱) هیچ فایلی توکن را روی دیسک نمی‌نویسد — فهرست مجاز برای localStorage خالی است.
+    const offenders = FILES.filter((file) => LOCALSTORAGE_TOKEN_WRITER.test(file.text)).map(
+      (file) => file.rel,
+    );
     expect(offenders).toEqual([]);
+    // ۲) نویسندهٔ مجاز (sessionStorage) واقعاً وجود دارد و دلیلش مکتوب است.
     for (const entry of TOKEN_STORAGE_ALLOWLIST) {
       const file = FILES.find((candidate) => candidate.rel === entry.file);
       expect(file, entry.file).toBeTruthy();

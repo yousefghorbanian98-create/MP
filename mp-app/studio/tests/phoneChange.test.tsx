@@ -107,7 +107,7 @@ describe("M82 phone-change dialog", () => {
     expect(calls.every((call) => call.authorization === `Bearer ${MEMBER_TOKEN}`)).toBe(true);
     expect(fetchMock).toHaveBeenCalledTimes(4);
     // The dialog itself never touches storage; only the shell decides what the outcome means.
-    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe(MEMBER_TOKEN);
+    expect(sessionStorage.getItem(ACCESS_TOKEN_KEY)).toBe(MEMBER_TOKEN);
   });
 
   it("reports the guard of the account that sent confirm even when the reply arrives late", async () => {
@@ -150,7 +150,7 @@ describe("M82 phone-change dialog", () => {
 
     // The callback must describe the session that started the step, not the current one.
     await waitFor(() => expect(completed).toHaveBeenCalledWith("09123456789", { account: "41" }));
-    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe(OTHER_TOKEN);
-    expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe("other-52-refresh");
+    expect(sessionStorage.getItem(ACCESS_TOKEN_KEY)).toBe(OTHER_TOKEN);
+    expect(sessionStorage.getItem(REFRESH_TOKEN_KEY)).toBe("other-52-refresh");
   });
 });

@@ -1,4 +1,4 @@
-"""G14 — `SEC09_POLICY_DENIED`: لایهٔ **سیاست** برای همهٔ ۹۷۸ سلول، بدون HTTP.
+"""G14 — `SEC09_POLICY_DENIED`: لایهٔ **سیاست** برای همهٔ سلول‌های artifact، بدون HTTP.
 
 # چرا این گیت
 
@@ -25,7 +25,9 @@ cd mp-app/backend && python -m pytest tests/integration/test_sec09_policy_gate.p
 - ترتیب اجرای guard نسبت به validation (۴۲۲ پیش از ۴۰۳) — آن در `SEC-09` است.
 - مرزهای مالکیت/ABAC و محتوای پاسخ — G15.
 
-شمارش: ۱۶۳ operation × ۶ نقش = ۹۷۸ سلول سیاست.
+شمارش از خودِ artifact می‌آید (`operations × ۶ نقش`) — عدد دستی ممنوع. دور ۲۴ سه
+مسیر پوش اضافه شد و معلوم شد عددهای ۱۶۳/۹۷۸/۲۴۸ دستی بودند: همان کلاس باگی که
+مالک نام‌گذاری کرد. حالا کاردینالیتی و «سلول‌های نه» از داده محاسبه می‌شوند.
 """
 
 from __future__ import annotations
@@ -85,10 +87,17 @@ _CELLS = _role_cells()
 
 
 def test_artifact_and_matrix_cardinality():
-    """۹۷۸ سلول = ۱۶۳ operation × ۶ نقش؛ همان کاردینالیتی SEC-09."""
+    """سلول‌ها = operation‌های artifact × ۶ نقش؛ کاردینالیتی از منبع، نه از حافظه.
+
+    دور ۲۴: عددهای دستی (۱۶۳/۹۷۸/۲۴۸) با سه مسیر تازه کهنه شدند. حالا خودِ
+    artifact منبع است و تست فقط ناسازگاری ساختاری را می‌گیرد (operation تکراری،
+    تعداد نقش‌ها، و هم‌خوانی اندازهٔ ماتریس با حاصل‌ضرب).
+    """
     ops = _operations()
-    assert len(ops) == 163, f"عملیات: {len(ops)}"
-    assert len(_CELLS) == 978, f"سلول: {len(_CELLS)}"
+    keys = [(op["method"], op["path"]) for op in ops]
+    assert len(keys) == len(set(keys)), "operation تکراری در artifact"
+    assert len(ROLES) == 6, "ماتریس SEC-09 شش نقش دارد"
+    assert len(_CELLS) == len(ops) * len(ROLES), f"سلول: {len(_CELLS)} ≠ {len(ops)}×{len(ROLES)}"
 
 
 def test_allowed_status_definition_is_pinned():
@@ -126,7 +135,7 @@ def test_policy_matches_artifact_for_every_cell():
 
 
 def test_denied_cells_are_denied_by_policy():
-    """حداقل ۲۵۰ سلول «نه» باید در لایهٔ سیاست رد شوند؛ صفر استثنا."""
+    """هر سلول «نه» در لایهٔ سیاست هم رد می‌شود، و هیچ مسیر محافظت‌شده‌ای بی‌نقش نیست."""
     denied = [
         (op, role)
         for op, role in _CELLS
@@ -134,9 +143,18 @@ def test_denied_cells_are_denied_by_policy():
         and f"{op['method']} {op['path']}" not in MACHINE_TOKEN_ONLY
         and not _expected(op, role)
     ]
-    # عدد قفل است: ۹۷۸ − ۷۲۴ «بله» − ۶ مسیر token-only = ۲۴۸. کم‌شدنش یعنی
-    # چیزی در artifact باز شده؛ زیادشدنش یعنی کسی مسیری را بسته.
-    assert len(denied) == 248, f"سلول‌های «نه»: {len(denied)} (انتظار ۲۴۸)"
+    # عدد از artifact محاسبه می‌شود؛ ادعای «۲۴۸» دستی بود و با اولین مسیر تازه شکست.
+    assert denied, "هیچ سلول «نه» نیست — artifact مشکوک است"
+    # و برعکسش: هیچ operation محافظت‌شده‌ای نیست که هیچ نقشی مجاز نداشته باشد
+    # (مسیر مرده = کسی نمی‌تواند از آن استفاده کند، یا گیت اشتباه بسته است).
+    roleless = [
+        op
+        for op in _operations()
+        if op["anonymous"] == "never"
+        and not op["roles"]
+        and f"{op['method']} {op['path']}" not in MACHINE_TOKEN_ONLY
+    ]
+    assert not roleless, f"مسیر محافظت‌شدهٔ بدون نقش مجاز: {roleless[:3]}"
     for op, role in denied:
         assert not rbac.enforce(role, _runtime_path(op["path"]), op["method"]), (
             f"{op['method']} {op['path']} با نقش {role}: سیاست مجاز می‌داند، artifact نه"

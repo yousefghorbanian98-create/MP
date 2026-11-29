@@ -106,3 +106,22 @@ def test_wrong_counts_are_rejected(tmp_path: Path):
         VA.ROUTES,
     )
     assert any("AUDIT_COUNTS" in problem for problem in problems), problems
+
+
+def test_sync_cannot_bypass_the_gate(tmp_path: Path):
+    """`--sync` گیت را خاموش نمی‌کند — همان درِ عقبی که در `verify_status_matrix` بسته شد.
+
+    سناریو: یک ردیف `DONE` به وضعیت ناشناس تغییر می‌کند. `--sync` باید خط شمارش
+    را بنویسد و بعد **همان** مسیر اعتبارسنجی را طی کند ⇒ خروج ۱.
+    """
+    broken = AUDIT.read_text(encoding="utf-8").replace("| DONE |", "| FINISHED |", 1)
+    path = tmp_path / "audit.md"
+    path.write_text(broken, encoding="utf-8")
+
+    assert VA.main(["--audit", str(path), "--sync"]) == 1
+
+    synced_rows = VA._rows(path.read_text(encoding="utf-8"))
+    expected = " ".join(
+        f"{status}={sum(1 for r in synced_rows if r['status'] == status)}" for status in VA.STATUSES
+    )
+    assert VA._header(path.read_text(encoding="utf-8"), "AUDIT_COUNTS") == expected

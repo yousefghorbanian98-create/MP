@@ -1,0 +1,193 @@
+{
+ "generated_at": "2026-11-29T22:09:04Z",
+ "source_sha": "8d02b59c86116d8f98285bc055564e5735dc8d74",
+ "environment": "development",
+ "records": 18,
+ "targets": [
+  "GET /api/v1/push/public-key",
+  "POST /api/v1/push/subscribe",
+  "POST /api/v1/push/unsubscribe"
+ ],
+ "rows": [
+  {
+   "pass_": "g41-denied-proof",
+   "method": "GET",
+   "path": "/api/v1/push/public-key",
+   "url": "/api/v1/push/public-key",
+   "role": "member",
+   "status": 503,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"push_disabled\",\"message\":\"پوش وب روی این سرور فعال نیست (کلید VAPID تنظیم نشده است)\",\"details\":[]}}"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "GET",
+   "path": "/api/v1/push/public-key",
+   "url": "/api/v1/push/public-key",
+   "role": "coach",
+   "status": 503,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"push_disabled\",\"message\":\"پوش وب روی این سرور فعال نیست (کلید VAPID تنظیم نشده است)\",\"details\":[]}}"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "GET",
+   "path": "/api/v1/push/public-key",
+   "url": "/api/v1/push/public-key",
+   "role": "reception",
+   "status": 503,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"push_disabled\",\"message\":\"پوش وب روی این سرور فعال نیست (کلید VAPID تنظیم نشده است)\",\"details\":[]}}"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "GET",
+   "path": "/api/v1/push/public-key",
+   "url": "/api/v1/push/public-key",
+   "role": "manager",
+   "status": 503,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"push_disabled\",\"message\":\"پوش وب روی این سرور فعال نیست (کلید VAPID تنظیم نشده است)\",\"details\":[]}}"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "GET",
+   "path": "/api/v1/push/public-key",
+   "url": "/api/v1/push/public-key",
+   "role": "admin",
+   "status": 503,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"push_disabled\",\"message\":\"پوش وب روی این سرور فعال نیست (کلید VAPID تنظیم نشده است)\",\"details\":[]}}"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "GET",
+   "path": "/api/v1/push/public-key",
+   "url": "/api/v1/push/public-key",
+   "role": "super_admin",
+   "status": 503,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"push_disabled\",\"message\":\"پوش وب روی این سرور فعال نیست (کلید VAPID تنظیم نشده است)\",\"details\":[]}}"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "POST",
+   "path": "/api/v1/push/subscribe",
+   "url": "/api/v1/push/subscribe",
+   "role": "member",
+   "status": 422,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"validation_error\",\"message\":\"داده‌های ورودی معتبر نیستند\",\"details\":[{\"loc\":[\"body\",\"endpoint\"],\"msg\":"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "POST",
+   "path": "/api/v1/push/subscribe",
+   "url": "/api/v1/push/subscribe",
+   "role": "coach",
+   "status": 403,
+   "classification": "denied",
+   "body_head": "{\"error\":{\"code\":\"forbidden\",\"message\":\"نقش coach برای POST /api/v1/push/subscribe مجاز نیست\",\"details\":[]}}"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "POST",
+   "path": "/api/v1/push/subscribe",
+   "url": "/api/v1/push/subscribe",
+   "role": "reception",
+   "status": 403,
+   "classification": "denied",
+   "body_head": "{\"error\":{\"code\":\"forbidden\",\"message\":\"نقش reception برای POST /api/v1/push/subscribe مجاز نیست\",\"details\":[]}}"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "POST",
+   "path": "/api/v1/push/subscribe",
+   "url": "/api/v1/push/subscribe",
+   "role": "manager",
+   "status": 422,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"validation_error\",\"message\":\"داده‌های ورودی معتبر نیستند\",\"details\":[{\"loc\":[\"body\",\"endpoint\"],\"msg\":"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "POST",
+   "path": "/api/v1/push/subscribe",
+   "url": "/api/v1/push/subscribe",
+   "role": "admin",
+   "status": 422,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"validation_error\",\"message\":\"داده‌های ورودی معتبر نیستند\",\"details\":[{\"loc\":[\"body\",\"endpoint\"],\"msg\":"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "POST",
+   "path": "/api/v1/push/subscribe",
+   "url": "/api/v1/push/subscribe",
+   "role": "super_admin",
+   "status": 422,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"validation_error\",\"message\":\"داده‌های ورودی معتبر نیستند\",\"details\":[{\"loc\":[\"body\",\"endpoint\"],\"msg\":"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "POST",
+   "path": "/api/v1/push/unsubscribe",
+   "url": "/api/v1/push/unsubscribe",
+   "role": "member",
+   "status": 422,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"validation_error\",\"message\":\"داده‌های ورودی معتبر نیستند\",\"details\":[{\"loc\":[\"body\",\"endpoint\"],\"msg\":"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "POST",
+   "path": "/api/v1/push/unsubscribe",
+   "url": "/api/v1/push/unsubscribe",
+   "role": "coach",
+   "status": 403,
+   "classification": "denied",
+   "body_head": "{\"error\":{\"code\":\"forbidden\",\"message\":\"نقش coach برای POST /api/v1/push/unsubscribe مجاز نیست\",\"details\":[]}}"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "POST",
+   "path": "/api/v1/push/unsubscribe",
+   "url": "/api/v1/push/unsubscribe",
+   "role": "reception",
+   "status": 403,
+   "classification": "denied",
+   "body_head": "{\"error\":{\"code\":\"forbidden\",\"message\":\"نقش reception برای POST /api/v1/push/unsubscribe مجاز نیست\",\"details\":[]}}"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "POST",
+   "path": "/api/v1/push/unsubscribe",
+   "url": "/api/v1/push/unsubscribe",
+   "role": "manager",
+   "status": 422,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"validation_error\",\"message\":\"داده‌های ورودی معتبر نیستند\",\"details\":[{\"loc\":[\"body\",\"endpoint\"],\"msg\":"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "POST",
+   "path": "/api/v1/push/unsubscribe",
+   "url": "/api/v1/push/unsubscribe",
+   "role": "admin",
+   "status": 422,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"validation_error\",\"message\":\"داده‌های ورودی معتبر نیستند\",\"details\":[{\"loc\":[\"body\",\"endpoint\"],\"msg\":"
+  },
+  {
+   "pass_": "g41-denied-proof",
+   "method": "POST",
+   "path": "/api/v1/push/unsubscribe",
+   "url": "/api/v1/push/unsubscribe",
+   "role": "super_admin",
+   "status": 422,
+   "classification": "reached",
+   "body_head": "{\"error\":{\"code\":\"validation_error\",\"message\":\"داده‌های ورودی معتبر نیستند\",\"details\":[{\"loc\":[\"body\",\"endpoint\"],\"msg\":"
+  }
+ ]
+}

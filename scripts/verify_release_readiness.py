@@ -172,8 +172,9 @@ def check(readiness: Path = READINESS) -> list[str]:
     return problems
 
 
-def _sync_counts(path: Path = READINESS) -> None:
+def _sync_counts(path: Path | None = None) -> None:
     """`READINESS_COUNTS` را از ردیف‌ها می‌نویسد — عدد دستی ممنوع."""
+    path = path or READINESS
     text = path.read_text(encoding="utf-8")
     rows = _rows(text)
     computed = {
@@ -193,22 +194,23 @@ def _sync_counts(path: Path = READINESS) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="G40 release readiness")
+    parser.add_argument("--readiness", type=Path, default=READINESS)
     parser.add_argument(
         "--sync", action="store_true", help="READINESS_COUNTS را از ردیف‌ها بنویس"
     )
     args = parser.parse_args(argv)
     if args.sync:
-        _sync_counts()
-        print(f"READINESS_COUNTS همگام شد: {READINESS}")
-        return 0
+        _sync_counts(args.readiness)
+        print(f"READINESS_COUNTS همگام شد: {args.readiness}")
+        # سپس همان مسیر عادی — `--sync` فقط شمارش را می‌نویسد، گیت را خاموش نمی‌کند.
 
-    problems = check()
+    problems = check(args.readiness)
     if problems:
         print(f"READINESS FAILED ({len(problems)} مشکل):")
         for problem in problems:
             print(f"  - {problem}")
         return 1
-    rows = _rows(READINESS.read_text(encoding="utf-8"))
+    rows = _rows(args.readiness.read_text(encoding="utf-8"))
     groups = {g: sum(1 for r in rows if r["group"] == g) for g in GROUPS}
     print(
         "READINESS OK: "

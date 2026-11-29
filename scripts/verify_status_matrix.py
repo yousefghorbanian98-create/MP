@@ -215,7 +215,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.sync:
         _sync_counts(args.matrix)
         print(f"MATRIX_COUNTS همگام شد: {args.matrix}")
-        return 0
+        # سپس همان مسیر عادی — `--sync` فقط شمارش را می‌نویسد، گیت را خاموش نمی‌کند.
 
     problems = check(args.matrix, args.todo, args.gates)
     if problems:

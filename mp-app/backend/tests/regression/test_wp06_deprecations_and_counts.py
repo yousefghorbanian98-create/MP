@@ -1,7 +1,9 @@
 """WP 0.6 / F‑24 — ثابت منسوخ و شمارش مسیرها از OpenAPI.
 
 ۱) `status.HTTP_422_UNPROCESSABLE_ENTITY` منسوخ است؛ در `app/` و `scripts/` نباید باشد (عدد ۴۲۲ مستقیم).
-۲) شمارش مسیرها از OpenAPI: ۱۴۱ مسیر و ۱۶۳ عملیات، و پیمایشگر `route_guard_gate` باید دقیقاً همان مجموعه را ببیند.
+۲) شمارش مسیرها از OpenAPI با artifact (`api/routes.json`) یکی باشد، و پیمایشگر
+   `route_guard_gate` باید دقیقاً همان مجموعه را ببیند. عدد دستی نوشته نمی‌شود
+   (دور ۲۴: عددهای ۱۴۱/۱۶۳ با سه مسیر پوش کهنه شدند).
 """
 
 from __future__ import annotations
@@ -57,10 +59,20 @@ def openapi_ops():
     return len(spec["paths"]), ops
 
 
-def test_openapi_counts_are_141_paths_163_ops(openapi_ops) -> None:
+def test_openapi_counts_match_the_artifact(openapi_ops) -> None:
+    """تعداد path/operation از artifact خوانده می‌شود، نه از حافظه.
+
+    قبلاً عددها پین بودند (۱۴۱/۱۶۳)؛ با اولین مسیر تازه کهنه شدند — همان کلاس
+    باگی که مالک «عدد دستی که ادعای شمارش دارد» نامید. منبع، `api/routes.json`
+    است و تازگی‌اش را `test_routes_artifact.py` می‌سنجد.
+    """
+    import json
+
     n_paths, ops = openapi_ops
-    assert n_paths == 141
-    assert len(ops) == 163
+    artifact = json.loads((BACKEND / "api" / "routes.json").read_text(encoding="utf-8"))
+    artifact_ops = {(op["method"], op["path"]) for op in artifact["operations"]}
+    assert len(ops) == len(artifact_ops), f"OpenAPI {len(ops)} ≠ artifact {len(artifact_ops)}"
+    assert n_paths == len({path for _, path in artifact_ops})
 
 
 def test_route_walker_matches_openapi(openapi_ops) -> None:

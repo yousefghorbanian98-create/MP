@@ -1,6 +1,6 @@
 {
   "counts": {
-    "API_ONLY": 23,
+    "API_ONLY": 26,
     "NATIVE": 6,
     "OPS": 5,
     "PAGE": 67,
@@ -2562,6 +2562,60 @@
       ],
       "method": "POST",
       "path": "/api/v1/programs/{program_id}/reject"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "always",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [],
+      "method": "GET",
+      "path": "/api/v1/push/public-key"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "coach:403",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/push/subscribe"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "coach:403",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/push/unsubscribe"
     },
     {
       "allowed_roles": [

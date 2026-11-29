@@ -71,8 +71,8 @@ describe("Studio session transport (M67)", () => {
     );
     expect(authorization(fetchMock.mock.calls[1])).toBeNull();
     expect(authorization(fetchMock.mock.calls[2])).toBe("Bearer fresh-access");
-    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe("fresh-access");
-    expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe("refresh-2");
+    expect(sessionStorage.getItem(ACCESS_TOKEN_KEY)).toBe("fresh-access");
+    expect(sessionStorage.getItem(REFRESH_TOKEN_KEY)).toBe("refresh-2");
   });
 
   it("shares one refresh between concurrent 401s and retries both requests", async () => {
@@ -107,7 +107,7 @@ describe("Studio session transport (M67)", () => {
     expect(refreshCalls).toBe(1);
     expect(calls.filter((call) => call.url.startsWith("/api/v1/protected"))).toHaveLength(4);
     expect(calls.filter((call) => call.authorization === "Bearer fresh-access")).toHaveLength(2);
-    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe("fresh-access");
+    expect(sessionStorage.getItem(ACCESS_TOKEN_KEY)).toBe("fresh-access");
   });
 
   it.each(["/api/v1/auth/otp/verify", "/api/v1/auth/refresh", "/api/v1/auth/logout"])(
@@ -122,7 +122,7 @@ describe("Studio session transport (M67)", () => {
       expect(response.status).toBe(401);
       expect(fetchMock).toHaveBeenCalledTimes(1);
       expect(urlFor(fetchMock.mock.calls[0])).toBe(path);
-      expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe("refresh");
+      expect(sessionStorage.getItem(REFRESH_TOKEN_KEY)).toBe("refresh");
     },
   );
 
@@ -152,7 +152,7 @@ describe("Studio session transport (M67)", () => {
     expect(response.status).toBe(400);
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(urlFor(fetchMock.mock.calls[1])).toBe("/api/v1/auth/refresh");
-    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe("fresh-access");
+    expect(sessionStorage.getItem(ACCESS_TOKEN_KEY)).toBe("fresh-access");
   });
 
   it("does not refresh a 403; authorization failure is not an expired session", async () => {
@@ -164,8 +164,8 @@ describe("Studio session transport (M67)", () => {
 
     expect(response.status).toBe(403);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe("access");
-    expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe("refresh");
+    expect(sessionStorage.getItem(ACCESS_TOKEN_KEY)).toBe("access");
+    expect(sessionStorage.getItem(REFRESH_TOKEN_KEY)).toBe("refresh");
   });
 
   it("clears the session and signals the app when refresh is rejected", async () => {
@@ -188,7 +188,7 @@ describe("Studio session transport (M67)", () => {
     window.removeEventListener(SESSION_EXPIRED_EVENT, expired);
   });
 
-  it("does not clear a newer cross-tab token pair when the old refresh request fails", async () => {
+  it("does not clear a token pair rotated while an older refresh request is failing", async () => {
     storeTokenPair({ access_token: "old-access", refresh_token: "refresh-1" });
     let resolveRefresh!: (response: Response) => void;
     const pendingRefresh = new Promise<Response>((resolve) => {
@@ -210,19 +210,21 @@ describe("Studio session transport (M67)", () => {
 
     const protectedRequest = sessionFetch("/api/v1/protected");
     await vi.waitFor(() => expect(refreshCalls).toBe(1));
-    // Simulate a successful refresh in another tab, which shares localStorage.
-    localStorage.setItem(ACCESS_TOKEN_KEY, "new-access");
-    localStorage.setItem(REFRESH_TOKEN_KEY, "new-refresh");
+    // MEM-16/G42: نشست در sessionStorage است (هر تب جدا)، پس «تب دیگر» دیگر
+    // هم‌انبار نیست. سناریوی باقی‌مانده همان چیزی است که واقعاً رخ می‌دهد: یک
+    // جریان تازه‌تر در همین تب (مثلاً ورود مجدد) جفت تازه را نوشته است.
+    sessionStorage.setItem(ACCESS_TOKEN_KEY, "new-access");
+    sessionStorage.setItem(REFRESH_TOKEN_KEY, "new-refresh");
     resolveRefresh(reply(401, { error: { message: "old refresh already rotated" } }));
 
     const response = await protectedRequest;
 
     expect(response.status).toBe(401);
-    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe("new-access");
-    expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe("new-refresh");
+    expect(sessionStorage.getItem(ACCESS_TOKEN_KEY)).toBe("new-access");
+    expect(sessionStorage.getItem(REFRESH_TOKEN_KEY)).toBe("new-refresh");
   });
 
-  it("does not clear a token pair rotated in another tab while retry is pending", async () => {
+  it("does not clear a token pair rotated while a retry is pending", async () => {
     storeTokenPair({ access_token: "old-access", refresh_token: "refresh-1" });
     let resolveRetry!: (response: Response) => void;
     const pendingRetry = new Promise<Response>((resolve) => {
@@ -248,16 +250,16 @@ describe("Studio session transport (M67)", () => {
 
     const protectedRequest = sessionFetch("/api/v1/protected");
     await vi.waitFor(() => expect(protectedCalls).toBe(2));
-    // A newer session in another tab shares localStorage with this request.
-    localStorage.setItem(ACCESS_TOKEN_KEY, "new-access");
-    localStorage.setItem(REFRESH_TOKEN_KEY, "new-refresh");
+    // جریان تازه‌تری در همین تب جفت را چرخانده است؛ پاسخ دیررس نباید پاکش کند.
+    sessionStorage.setItem(ACCESS_TOKEN_KEY, "new-access");
+    sessionStorage.setItem(REFRESH_TOKEN_KEY, "new-refresh");
     resolveRetry(reply(401, { error: { message: "stale retry" } }));
 
     const response = await protectedRequest;
 
     expect(response.status).toBe(401);
-    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe("new-access");
-    expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe("new-refresh");
+    expect(sessionStorage.getItem(ACCESS_TOKEN_KEY)).toBe("new-access");
+    expect(sessionStorage.getItem(REFRESH_TOKEN_KEY)).toBe("new-refresh");
   });
 
   it("does not loop if the post-refresh retry is still 401", async () => {
@@ -371,8 +373,8 @@ describe("Studio session transport (M67)", () => {
     resolveLogout(reply(200, { status: "logged_out" }));
 
     await expect(logout).resolves.toBe(true);
-    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe("new-access");
-    expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe("new-refresh");
+    expect(sessionStorage.getItem(ACCESS_TOKEN_KEY)).toBe("new-access");
+    expect(sessionStorage.getItem(REFRESH_TOKEN_KEY)).toBe("new-refresh");
   });
 
   it("makes a protected request after local logout without reusing the former bearer token", async () => {
@@ -411,8 +413,8 @@ describe("phone-change session guard (MEM-03)", () => {
     storeTokenPair({ access_token: jwtFor(52), refresh_token: "other-52-refresh" });
 
     expect(clearSessionForAccount(guard)).toBe("different-account");
-    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe(jwtFor(52));
-    expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe("other-52-refresh");
+    expect(sessionStorage.getItem(ACCESS_TOKEN_KEY)).toBe(jwtFor(52));
+    expect(sessionStorage.getItem(REFRESH_TOKEN_KEY)).toBe("other-52-refresh");
   });
 
   it("ends the guarded session when the same account is still signed in", () => {
@@ -436,10 +438,11 @@ describe("phone-change session guard (MEM-03)", () => {
     const guard = captureSessionGuard();
 
     // A tampered/opaque token must not be treated as "the same account".
-    localStorage.setItem(ACCESS_TOKEN_KEY, "opaque-access");
+    // MEM-16/G42: نشست در sessionStorage است، پس دست‌کاری همان‌جا شبیه‌سازی می‌شود.
+    sessionStorage.setItem(ACCESS_TOKEN_KEY, "opaque-access");
 
     expect(clearSessionForAccount(guard)).toBe("different-account");
-    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe("opaque-access");
+    expect(sessionStorage.getItem(ACCESS_TOKEN_KEY)).toBe("opaque-access");
   });
 });
 
@@ -484,8 +487,8 @@ describe("AuthContext.finishPhoneChange decision point (MEM-03)", () => {
     });
 
     expect(outcome).toBe("different-account");
-    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe(jwtFor(52));
-    expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe("other-52-refresh");
+    expect(sessionStorage.getItem(ACCESS_TOKEN_KEY)).toBe(jwtFor(52));
+    expect(sessionStorage.getItem(REFRESH_TOKEN_KEY)).toBe("other-52-refresh");
     // The order of the guard and the revocation call is the invariant: moving
     // logoutSession above the guard would revoke account 52's token server-side.
     expect(calls.some((call) => call.path === "/api/v1/auth/logout")).toBe(false);
