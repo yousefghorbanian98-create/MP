@@ -4,11 +4,11 @@
 > رفع می‌کند (تمپلیت `${base}`, alias نقش‌ها, مسیرهای پویا) — طبق یافته‌های
 > `review.md` خودِ اجرای قبلی. هیچ ردیفی CURRENT نمی‌شود.
 
-- SHA: `cd0bd9059a293a1bea363d142109a4f1b2f549db` · branch: `arena/3c08bfbd-mp` · tracked-dirty: `False` · untracked: `140`
+- SHA: `2e9d3dc3cb6a37fb2e8e07dad0bd47abc930e0a9` · branch: `arena/3c08bfbd-mp` · tracked-dirty: `False` · untracked: `0`
 - `backend/api/routes.json` → `sha256_b64:7X94nsLOXNzRzLnoyNO9zU8WZhH4QCFlCRSLuF3UCPA`
 - `backend/security/rbac.py` → `sha256_b64:c1mNlVwW9soGNCSK8fQLGg3_6L33KdqaDHwLq2k48t8`
 - `studio/src/lib/roleNav.ts` → `sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw`
-- `studio/src/lib/api.ts` → `sha256_b64:Gdy-1hogjqEYtf7FsiRBbP5e-ZLUEbXdBcvAlHdtCWQ`
+- `studio/src/lib/api.ts` → `sha256_b64:91ISKtcycGLHLjifxr6pj-Wp0cEGol4_5PN_XonlkJo`
 - `studio/src/lib/adminApi.ts` → `sha256_b64:YSy9HomngwFUX2fIgmRRmnxJLRSO9Ed5BQ9QzBMn8s4`
 - `studio/src/lib/navigation.ts` → `sha256_b64:jK8O-3bBVXFSK8npGcVssNEmheE1f94OgCModv8nwF4`
 - call-site: `{'template-base': 29, 'helper': 73, 'literal': 0}` · پویا: **0**
@@ -39,7 +39,7 @@
 | 12 | `profile` | 2 فایل | — | — | 4 / 10 | `AuthContext.tsx`<br>`api.ts`<br>`session.ts` | — | `a11y.test.tsx`<br>`api.test.ts`<br>`authFlow.test.tsx`<br>`liveContractMember.test.ts` | **PARTIAL_REVIEW** |
 | 13 | `progress` | 1 فایل | — | — | 2 / 7 | `api.ts` | — | `apiCoverage.test.ts`<br>`test_api_contract.py`<br>`test_battle.py`<br>`test_e2e_adaptive_loop.py` | **PARTIAL_REVIEW** |
 | 14 | `shell` | 1 فایل | — | — | 8 / 10 | `api.ts`<br>`session.ts` | — | `a11y.test.tsx`<br>`apiCoverage.test.ts`<br>`authFlow.test.tsx`<br>`deviceSessions.test.tsx` | **PARTIAL_REVIEW** |
-| 15 | `shop` | 3 فایل | — | super_admin, admin, manager, coach, reception, member | 8 / 15 | `api.ts` | — | `apiCoverage.test.ts`<br>`memberShop.test.tsx`<br>`test_m59_shop.py`<br>`test_phase2_shop_display.py` | **PARTIAL_REVIEW** |
+| 15 | `shop` | 3 فایل | — | super_admin, admin, manager, coach, reception, member | 8 / 15 | `api.ts` | — | `apiCoverage.test.ts`<br>`memberShop.test.tsx`<br>`test_card_to_card_gate.py`<br>`test_m59_shop.py` | **PARTIAL_REVIEW** |
 | 16 | `today` | 4 فایل | — | — | 0 / 4 | — | — | — | **GAP** |
 |  |  |  |  |  |  |  |  |  | ↳ هیچ call-site استاتیکی برای مسیرهای این دامنه نیست |
 | 17 | `wallet` | 2 فایل | — | — | 4 / 25 | `api.ts` | — | `a11yKeyboardGate.test.tsx`<br>`locustfile_full.py`<br>`memberPayments.test.tsx`<br>`paymentPanel.test.tsx` | **PARTIAL_REVIEW** |
