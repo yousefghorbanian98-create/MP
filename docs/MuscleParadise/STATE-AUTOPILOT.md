@@ -256,7 +256,7 @@ verifier حالا بعد از همگام‌سازی **همان** مسیر اعت
 
 ```
 BUILD-SATURATED: no
-CLOSED_AT: <sha>
+CLOSED_AT: 39fb00d (commit همین سند؛ tip نهایی یکی جلوتر است)
 OPEN: 16 بند بیرونی + 1 بند ساختنی (MEM-16: خودِ کش آفلاین)
 NEXT_OWNER: مالک (۴ سؤال گروه ۲) / عامل ساخت (کش آفلاین)
 RELEASE: NO-GO
