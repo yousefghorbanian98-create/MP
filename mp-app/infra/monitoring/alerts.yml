@@ -53,7 +53,7 @@ groups:
           summary: "DB در دسترس نیست — نوشتن/خواندن مالی متوقف است"
           runbook: "docs/MuscleParadise/runbooks/incident.md"
       - alert: StorageGrowthHigh
-        expr: rate(mp_storage_bytes_total[1h]) > 5 * 1024 * 1024
+        expr: delta(mp_storage_bytes_total[1h]) > 5 * 1024 * 1024
         for: 30m
         labels: {severity: warn}
         annotations:
@@ -74,7 +74,12 @@ groups:
           summary: "کمتر از ۱۰٪ فضای دیسک مانده"
           runbook: "docs/MuscleParadise/runbooks/incident.md"
       - alert: WorkerQueueStalled
-        expr: increase(mp_jobs_processed_total[15m]) == 0 and mp_jobs_pending > 0
+        # `mp_jobs_processed_total` در این معماری gauge است (worker فرآیند جداست و مقدار
+        # از DB مشتق می‌شود)؛ پس `increase()` روی آن معنا ندارد و از تفاضل offset استفاده می‌شود.
+        # در ۱۵ دقیقهٔ اولِ یک نمونهٔ تازه، سری offset وجود ندارد ⇒ هشدار ساکت است.
+        expr: |
+          (mp_jobs_processed_total - (mp_jobs_processed_total offset 15m)) == 0
+          and mp_jobs_pending > 0
         for: 15m
         labels: {severity: warn}
         annotations:

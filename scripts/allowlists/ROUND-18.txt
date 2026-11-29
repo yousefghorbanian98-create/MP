@@ -1,0 +1,17 @@
+.finn/state/STATE.md
+docs/MuscleParadise/GATES-INDEX.md
+docs/MuscleParadise/STATE-AUTOPILOT.md
+docs/MuscleParadise/TODO-PWA-RELEASE-2026-11-23.fa.md
+evidence/2026-11-27/BATCH-D/result.md
+evidence/2026-11-27/BATCH-E/manifest.json
+evidence/2026-11-27/BATCH-E/mutation-proof.txt
+evidence/2026-11-27/BATCH-E/result.md
+evidence/2026-11-27/BATCH-E/status-matrix.md
+evidence/2026-11-27/log.txt
+mp-app/backend/api/v1/monitoring.py
+mp-app/backend/modules/outbox/health.py
+mp-app/backend/tests/integration/test_alert_metrics_gate.py
+mp-app/backend/tests/integration/test_status_matrix_gate.py
+mp-app/infra/monitoring/alerts.yml
+scripts/allowlists/ROUND-18.txt
+scripts/verify_status_matrix.py

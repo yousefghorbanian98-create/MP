@@ -2,6 +2,31 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## ROUND 18 — بستهٔ E آغاز + سه اصلاح مالک (متریک واقعی، شمارش گیت، ثبت تصمیم)
+
+- **① متریک‌های واقعی (OPS-10):** `mp_ready`، `mp_db_up`، `mp_jobs_pending`،
+  `mp_jobs_processed_total`، `mp_storage_bytes_total` حالا در scrape زنده‌اند.
+  سه تصمیم مهندسی: (الف) `mp_ready` از **همان** `readiness_snapshot()` می‌آید که
+  `/health/ready` — دو محاسبهٔ جدا یعنی هشدار سبز و کاربر ۵۰۳. (ب) worker فرآیند جداست،
+  پس شمارندهٔ درون‌فرآندی گم می‌شد ⇒ هر دو عدد صف در لحظهٔ scrape از DB مشتق می‌شوند.
+  (ج) `mp_storage_bytes_total` gauge است؛ `rate()` روی آن بی‌معنا بود ⇒ `delta()`.
+- **G32 `ALERT_METRICS_EXPORTED`:** هر `mp_*` در `alerts.yml` باید در کد صریحاً تولید شود
+  یا در allowlist خارجی با صاحب باشد؛ پنج متریک باید در scrape زنده دیده شوند؛
+  `mp_ready` با `/health/ready` هم‌خوان باشد؛ صفِ پر و خالی عدد متفاوت بدهند؛ و هیچ gauge
+  داخل `rate()/increase()` نباشد. جهش M62/M63/M64 قرمز.
+- **② شمارش:** تصحیح مالک درست بود — ۳۱ ردیف/۳۱ فایل. عدد قبلی (۳۰/۳۰) غلط بود و در
+  `GATES-INDEX`/`STATE`/`BATCH-D/result.md` تصحیح شد؛ با G32/G33 امروز: **۳۳/۳۳**.
+- **③ `OWNER_DECISION` ثبت و عبور:** OPS-01 (topology) و OPS-12 (on-call) در
+  `STATE-AUTOPILOT.md` §ثبت تصمیم‌ها با تاریخ ثبت شدند؛ قاعدهٔ «ثبت کن و برو بند بعد»
+  نوشته شد. هیچ بندی لوپ را متوقف نکرد.
+- **بستهٔ E آغاز شد:** `evidence/2026-11-27/BATCH-E/status-matrix.md` — ۳۶ ردیف
+  (WEB-01…11، QA-01…09، OPS-01…14، PRIV-01/02) با واژه‌نامهٔ بسته، شاهد و پیش‌نیاز،
+  و خط `MATRIX_COUNTS` ماشین‌خوان؛ اعتبارسنج `scripts/verify_status_matrix.py` +
+  گیت **G33 `STATUS_MATRIX_HONEST`** (ارجاع دو-طرفه به TODO، ارجاع گیت‌ها به فهرست،
+  رد `DONE` با پیش‌نیاز باز). جهش M65/M66 قرمز.
+- اجرا: backend **2528 passed / 3 skipped** · studio **538 passed / 15 skipped** ·
+  `GATE_COVERAGE=33/33` · docs_gate ۳۸ فایل/۶۳۵ لینک · `ruff format --check` ۴۳۹ فایل پاک.
+
 ## ROUND 17 — بستهٔ D (ساختنی): OPS-10/03 + QA-09 با سه گیت تازه
 
 - **G29 `OPS_ALERT_COVERAGE`:** `alerts.yml` از ۴ → **۱۱ rule**؛ هشت سیگنال OPS-10 الزام شد

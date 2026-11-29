@@ -20,7 +20,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 | `STAFF_GATED` | تست HTTP با نقش غیرمجاز روی مسیر staff-only که ۴۰۳ می‌گیرد | ۶۶ (ثابت) |
 | `SEC_GATED` | سلول (route × role) با **پاسخ HTTP واقعی** | ۹۷۸ |
 | `CONTENT_SCANNED` | پاسخی که **بدنهٔ JSON آن** بازرسی شد | ۳۴۰ |
-| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۳۰/۳۰ (+۰ رزرو) |
+| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۳۳/۳۳ (+۰ رزرو) |
 
 ---
 
@@ -96,10 +96,13 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - [ ] QA-01…QA-09 سه‌دسته: BUILDABLE / `DEVICE_REQUIRED` / `OWNER_DECISION`
 - [ ] OPS-01…OPS-06 (تصمیم/سند/config؛ staging/TLS = `DEVICE_REQUIRED`)
 - [ ] OPS-07…OPS-09 (receipt خصوصی قابل تست؛ backup/restore drill = `DEVICE_REQUIRED`)
-- [ ] OPS-10…OPS-14 (alert rules + runbook؛ receiver/image = `DEVICE_REQUIRED`)
+- [x] OPS-10 config+gate (G29/G32، ۵ متریک زنده در scrape) · receiver = `DEVICE_REQUIRED`
+- [ ] OPS-01/12 → `OWNER_DECISION` ثبت‌شده (دور ۱۸) · OPS-13 `OWNER_DECISION` · OPS-14 `STAGING_REQUIRED`
 
 ## بستهٔ E — بستن (دور ۱۸)
 
+- [x] ماتریس وضعیت ماشین‌خوان: `evidence/2026-11-27/BATCH-E/status-matrix.md` (۳۶ ردیف) +
+      اعتبارسنج `scripts/verify_status_matrix.py` + گیت G33 (M65/M66)
 - [ ] جدول کامل: BUILDABLE-DONE / PARTIAL(<دلیل>) / DEVICE_REQUIRED / OWNER_DECISION / BLOCKED(<file:line>)
 - [ ] STATE نهایی + `BUILD-SATURATED=yes`
 - [ ] release = **NO-GO** (تصمیم مالک)
@@ -107,6 +110,17 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 ---
 
 ## ثبت تصمیم‌ها و مسدودها
+
+> **قاعدهٔ ①AUTOPILOT (دور ۱۸، تصمیم مالک):** «مالک تصمیم می‌خواهد؟ ثبت کن و برو بند بعد.»
+> هیچ بندی لوپ را متوقف نمی‌کند؛ فقط برچسب `OWNER_DECISION` می‌گیرد و در همین جدول
+> با آنچه لازم است ثبت می‌شود.
+
+- `OWNER_DECISION: OPS-01` — topology مصوب (host/شبکه، DNS/دامنه، TLS، پروکسی معتمد،
+  CORS، مالک حساب، اپراتور، ساعات پاسخ). **ثبت‌شده ۲۰۲۶-۱۱-۲۷ دور ۱۸**، بدون توقف لوپ.
+  تا تصمیم: `mp-app/infra` فعلی محلی/نمونه فرض می‌شود و هیچ deploy واقعی ادعا نمی‌شود.
+- `OWNER_DECISION: OPS-12` — on-call، راه تماس، severity، توقف feature، حفظ شواهد و
+  روند رویداد مالی/حریم. **ثبت‌شده ۲۰۲۶-۱۱-۲۷ دور ۱۸.** تا تصمیم: runbookها
+  (`docs/MuscleParadise/runbooks/*`) وجود دارند ولی **مانور و تعهد انسانی** ادعا نمی‌شود.
 
 - `OWNER_DECISION: PII scope` — آیا مربی باید تلفن اعضا را در `admin/members-summary` ببیند؟ (فعلاً می‌بیند و قفل شده)
 - `OWNER_DECISION: ADR-008` — retention برای `phone_change_challenges` تا تصویب ADR پیاده نمی‌شود (گیت `RETENTION_POLICY_HONOURED` فعال است).

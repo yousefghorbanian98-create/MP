@@ -1,0 +1,19 @@
+# BATCH E — mutation proof (دور ۱۸)
+
+```
+M62-rename-jobs-gauge    : exit=1 restore=OK :: 1 failed
+M63-rate-on-gauge        : exit=1 restore=OK :: 1 failed, 9 passed
+M64-freeze-queue-depth   : exit=1 restore=OK :: 1 failed, 8 passed
+M65-done-with-open-prereq: exit=1 restore=OK :: 1 failed
+M66-drop-a-row           : exit=1 restore=OK :: 1 failed
+```
+
+| جهش | تغییر | چرا باید قرمز شود |
+|---|---|---|
+| M62 | `mp_jobs_pending` در `modules/outbox/health.py` به `mp_jobs_waiting` تغییر نام یافت | rule روی متریکی سوار است که کسی صادر نمی‌کند ⇒ هم اسکن منبع هم scrape زنده |
+| M63 | `delta(mp_storage_bytes_total[1h])` به `rate(...)` برگشت | gauge با `rate()` بی‌معناست؛ همان باگی که در این دور اصلاح شد |
+| M64 | `mp_jobs_pending` به ثابت `0` قفل شد | gaugeِ ثابت صفر یعنی هشدار صف هرگز شلیک نمی‌کند |
+| M65 | ردیف `OPS-10` در ماتریس از `PARTIAL` به `DONE` با پیش‌نیاز باز تغییر کرد | ادعای تمام‌شدن با پیش‌نیاز باز = گزارش دروغ |
+| M66 | ردیف `QA-08` از ماتریس حذف شد | حذف بی‌صدای یک بندِ TODO از گزارش |
+
+جهش‌های M58–M61 (دور ۱۷) هم همچنان معتبرند: `evidence/2026-11-27/BATCH-D/mutation-proof.txt`.

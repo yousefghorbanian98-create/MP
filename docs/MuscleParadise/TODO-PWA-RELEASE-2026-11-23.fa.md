@@ -290,7 +290,8 @@
 
 این کارها می‌توانند برای طراحی/آماده‌سازی با fixture موازی شوند، اما staging واقعی و production فقط پس از مجوز جدا اجرا می‌شوند.
 
-- [ ] **OPS-01 — topology مصوب.** سرور محلی باشگاه + ورودی HTTPS را در یک طرح مشخص کنید: host/شبکه، روش دسترسی بیرونی، DNS/domain، TLS، firewall، proxy/trusted headers، CORS، مسیرهای public/private، مالک حساب، اپراتور، بودجه و ساعات پاسخ. Full Cloud یا خرید زیرساخت را بدون ADR/مجوز وارد نکنید.
+- [~] **OPS-01 — topology مصوب.** سرور محلی باشگاه + ورودی HTTPS را در یک طرح مشخص کنید: host/شبکه، روش دسترسی بیرونی، DNS/domain، TLS، firewall، proxy/trusted headers، CORS، مسیرهای public/private، مالک حساب، اپراتور، بودجه و ساعات پاسخ. Full Cloud یا خرید زیرساخت را بدون ADR/مجوز وارد نکنید.
+   ↳ **دور ۱۸:** `OWNER_DECISION` ثبت شد (STATE-AUTOPILOT، بخش «ثبت تصمیم‌ها»)؛ لوپ متوقف نشد و بند بعد رفت.
 - [ ] **OPS-02 — انتخاب DB بر پایهٔ شواهد.** SQLite baseline را با workload/همزمانی/مالی مورد انتظار و readiness/backup واقعی benchmark کنید؛ trigger/آستانه و صاحب تصمیم ثبت شود. فقط اگر معیارها fail شد، برنامهٔ PostgreSQL، driver، migration، SQL parity، backup/restore و CI جدا تدوین و تصویب شود؛ صرفاً URL را عوض نکنید.
 - [~] **OPS-03 — production config/secrets.** secretهای مجزا و تصادفی، CORS/TLS، storage rate-limit/Valkey در صورت الزام runtime، مجوز فایل‌ها و secret manager را بررسی کنید؛ مقادیر واقعی چاپ/commit نشوند. `dev_code`, mock gateway و debug در production نباشد.
    ↳ **دور ۱۷:** هفت خانوادهٔ `validate_production_configuration` با گیت `G30` قفل شد (حذف یک خانواده = قرمز)؛ مقادیر واقعی/secret manager = `DEVICE_REQUIRED`.
@@ -303,7 +304,8 @@
 - [~] **OPS-10 — مانیتورینگ و هشدار.** readiness, backend, DB/storage, backup age, disk, worker/queue, TLS expiry و error rate پایش شوند؛ Prometheus rules به‌تنهایی notification نیستند. receiver بیرونی واقعی تنظیم/تست و دریافت هشدار با actor/time evidence ثبت شود.
    ↳ **دور ۱۷:** ۱۱ rule با `for`/severity/runbook و گیت `G29` ✅؛ متریک‌های تازه (`mp_ready`/`mp_db_up`/`mp_storage_bytes_total`/`mp_last_backup_timestamp_seconds`/`mp_jobs_*`) هنوز صادر نمی‌شوند ⇒ rule آماده، شلیک نه؛ receiver/دریافت = `DEVICE_REQUIRED`.
 - [ ] **OPS-11 — deploy/rollback روی staging.** artifact همان SHA/digest، migration، smoke، tag قبلی، data-compatibility و rollback دستی را با دادهٔ ساختگی تمرین کنید. rollback نباید نوشتهٔ جدید مالی/عضویت را بی‌بررسی با restore کور حذف کند؛ هیچ auto-deploy از این شاخه مفروض نیست.
-- [ ] **OPS-12 — incident/support.** مسئول on-call، راه تماس، severity، توقف feature، حفظ شواهد، اطلاع‌رسانی، restore/rollback و روند رویداد مالی/حریم تعیین و runbook تمرین شود. نام/تعهد مالک را حدس نزنید.
+- [~] **OPS-12 — incident/support.** مسئول on-call، راه تماس، severity، توقف feature، حفظ شواهد، اطلاع‌رسانی، restore/rollback و روند رویداد مالی/حریم تعیین و runbook تمرین شود. نام/تعهد مالک را حدس نزنید.
+   ↳ **دور ۱۸:** `OWNER_DECISION` ثبت شد؛ runbook هست، تعهد/مانور انسانی ادعا نمی‌شود.
 - [ ] **PRIV-01 — اطلاع‌رسانی/نگهداری/حذف.** نوع داده، purpose، role، محل ذخیره، retention/deletion، backup retention و پاسخ به درخواست عضو را با متن سیاست و review حقوقیِ لازم تطبیق دهید؛ تا reviewer مستقل در دسترس نیست گیت نیازمند او `UNKNOWN/BLOCKED` بماند.
 - [ ] **PRIV-02 — حداقل‌سازی و telemetry.** هیچ عکس پیشرفت بدن جمع نشود؛ receipt خصوصی بماند؛ اطلاعات health/finance/identity در log/metrics/analytics/prompt وارد نشود مگر مجاز و مستند؛ تست redaction و دسترسی به logها اجرا شود.
 - [ ] **OPS-13 — اعلان‌ها.** نیاز inbox درون‌برنامه‌ای را از push/SMS جدا کنید؛ provider، permission، foreground/background، دستگاه/network واقعی، payload غیرحساس، retry و failure mode را تصویب و تست کنید. تا آن زمان قول تحویل push ندهید.

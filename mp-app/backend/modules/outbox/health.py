@@ -10,6 +10,19 @@
 
 `/metrics` بی‌احراز هویت می‌تواند خونده شود؛ پس payload رویداد، متن خطا و
 شناسهٔ مالی هرگز آن‌جا نمی‌آید. فقط شمارش و سن.
+
+# چرا `mp_jobs_*` از DB مشتق می‌شوند، نه شمارندهٔ درون‌فرآیندی
+
+worker یک **فرآیند جدا** است (`python -m jobs.outbox_relay`). شمارنده‌ای که در آن
+فرآیند بالا برود در فرآیند API دیده نمی‌شود، پس هشدار `WorkerQueueStalled` همیشه
+«۰ پردازش در ۱۵ دقیقه» می‌دید و کورکورانه صفحه می‌داد. بنابراین هر دو عدد در
+لحظهٔ scrape از DB خوانده می‌شوند:
+
+- `mp_jobs_pending` = رویدادهای `pending` + `sending` (عمق واقعی صف)
+- `mp_jobs_processed_total` = رویدادهای `sent` (یکنوا تا وقتی retention ردیف‌ها را
+  پاک نکند؛ اگر پاک شد، `increase()` یک reset می‌بیند و فقط همان پنجره از دست می‌رود)
+
+نام‌ها مطابق ruleهای `alerts.yml` است؛ در این محصول «job» همان رویداد outbox است.
 """
 
 from __future__ import annotations
@@ -111,6 +124,8 @@ def queue_stats(db: Session, *, now: datetime | None = None) -> dict:
         "oldest_pending_age_seconds": max(0, int((moment - oldest_aware).total_seconds()))
         if oldest_aware
         else 0,
+        # لایوِنس پردازش (OPS-10): `increase()` روی این عدد می‌گوید worker کار کرده یا نه.
+        "processed_total": int(counts.get("sent", 0)),
     }
 
 
@@ -124,6 +139,9 @@ def refresh_metrics(db: Session, *, now: datetime | None = None) -> dict:
     metrics.set_gauge("mp_outbox_dead", stats["dead"])
     metrics.set_gauge("mp_outbox_dead_letters", stats["dead_letters"])
     metrics.set_gauge("mp_outbox_oldest_pending_seconds", stats["oldest_pending_age_seconds"])
+    # OPS-10 → `WorkerQueueStalled`: عمق صف + لایوِنس پردازش.
+    metrics.set_gauge("mp_jobs_pending", stats["pending"] + stats["sending"])
+    metrics.set_gauge("mp_jobs_processed_total", stats["processed_total"])
     status = worker_status(db, now=now)
     metrics.set_gauge("mp_outbox_worker_stale", 0 if status["ok"] else 1)
     return stats

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hmac
 import logging
 import threading
+from pathlib import Path
 
 from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import JSONResponse
@@ -36,6 +37,43 @@ def scrape_error_count() -> int:
 
 
 router = APIRouter(tags=["health"])
+
+
+def receipts_dir_bytes() -> int | None:
+    """اندازهٔ کل فایل‌های رسید (`mp_storage_bytes_total`).
+
+    `None` یعنی «خواندن ممکن نشد» — در آن حالت مقدار قبلی gauge دست‌نخورده می‌ماند؛
+    صفرِ جعلی اینجا یعنی «هیچ رسیدی نداریم» که می‌تواند هشدارِ رشد را برای همیشه
+    خاموش کند. پوشهٔ ناموجود صفر واقعی است (نه خطا).
+    """
+    from app.config import settings
+
+    root = Path(settings.receipts_dir)
+    if not root.exists():
+        return 0
+    total = 0
+    try:
+        for path in root.rglob("*"):
+            if path.is_file():
+                total += path.stat().st_size
+    except OSError:
+        return None
+    return total
+
+
+def publish_service_gauges() -> bool:
+    """`mp_ready` / `mp_db_up` / `mp_storage_bytes_total` را از وضعیت واقعی می‌نویسد.
+
+    `mp_ready` از **همان** تابعی می‌آید که `/health/ready` استفاده می‌کند؛ دو
+    محاسبهٔ جدا یعنی هشدار می‌تواند سبز باشد و کاربر ۵۰۳ بگیرد.
+    """
+    ok, payload = readiness_snapshot()
+    metrics.set_gauge("mp_ready", 1 if ok else 0)
+    metrics.set_gauge("mp_db_up", 1 if payload.get("database_ok") else 0)
+    size = receipts_dir_bytes()
+    if size is not None:
+        metrics.set_gauge("mp_storage_bytes_total", size)
+    return ok
 
 
 def require_metrics_token(request: Request) -> None:
@@ -82,11 +120,16 @@ def prometheus_metrics() -> Response:
         publish_pool_gauges(get_engine(), metrics)
     except Exception:  # noqa: BLE001 - scrape نباید بشکند (WP 2.2)
         _log_scrape_failure()
+    # OPS-10: readiness/DB/storage — سه rule از alerts.yml روی همین سه عدد سوارند.
+    try:
+        publish_service_gauges()
+    except Exception:  # noqa: BLE001 - scrape نباید بشکند
+        _log_scrape_failure()
     return Response(content=metrics.render(), media_type=CONTENT_TYPE_LATEST)
 
 
-@router.get("/health/ready", summary="آمادگی سرویس (readiness)")
-def ready() -> Response:
+def readiness_snapshot() -> tuple[bool, dict]:
+    """محاسبهٔ واحد readiness — هم `/health/ready` و هم `mp_ready` از این می‌آیند."""
     from sqlalchemy import text
 
     from db.base import get_engine
@@ -132,6 +175,12 @@ def ready() -> Response:
             payload["outbox"] = {"error": "unavailable"}
 
     ready_ok = db_ok and rate_limit_storage_ok and worker_ok and not pool_sat
+    return ready_ok, payload
+
+
+@router.get("/health/ready", summary="آمادگی سرویس (readiness)")
+def ready() -> Response:
+    ready_ok, payload = readiness_snapshot()
     return JSONResponse(
         status_code=200 if ready_ok else 503,
         content={"ready": ready_ok, **payload},
