@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -38,11 +39,30 @@ def check_rules(path: Path) -> int:
     # هر rule باید کوئری داشته باشد. توجه: API v1 پروتکل Prometheus فیلد را
     # `query` برمی‌گرداند (نه `expr` که در فایل YAML است) — دور ۲۲ همین را
     # ثابت کرد: با `expr` هر ۱۱ rule «بدون expr» گزارش می‌شدند.
-    empty = [rule.get("name") for rule in rules if not (rule.get("expr") or rule.get("query"))]
+    empty = [
+        rule.get("name")
+        for rule in rules
+        if not (rule.get("expr") or rule.get("query"))
+    ]
     if empty:
         print(f"::error::rule بدون expr: {empty}", file=sys.stderr)
         return 1
     return 0
+
+
+_IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+
+def _quote_ident(name: str) -> str:
+    """شناسهٔ جدول را نقل‌قول می‌کند و اگر شکلِ شناسهٔ معتبر نبود، می‌ترکد.
+
+    نام‌ها از `sqlite_master` می‌آیند (کاربر نمی‌تواند تزریق کند) اما semgrep پروژه
+    هر SQL ساخته‌شده با f-string را مسدود می‌کند — و درست هم می‌کند. برای شناسه
+    نمی‌توان پارامتر bind کرد، پس: **اعتبارسنجی + نقل‌قول + الحاق** به‌جای f-string.
+    """
+    if not _IDENT.match(name):
+        raise ValueError(f"نام جدول غیرمنتظره: {name!r}")
+    return '"' + name + '"'
 
 
 def _tables(conn: sqlite3.Connection) -> list[str]:
@@ -60,13 +80,16 @@ def check_restore(live_path: Path, restored_path: Path) -> int:
     if live_tables != restored_tables:
         missing = set(live_tables) - set(restored_tables)
         extra = set(restored_tables) - set(live_tables)
-        print(f"::error::جدول‌ها نمی‌خوانند — کم: {missing} زیاده: {extra}", file=sys.stderr)
+        print(
+            f"::error::جدول‌ها نمی‌خوانند — کم: {missing} زیاده: {extra}", file=sys.stderr
+        )
         return 1
 
     drift: list[str] = []
     for table in live_tables:
-        before = live.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
-        after = restored.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+        count_query = "SELECT count(*) FROM " + _quote_ident(table)
+        before = live.execute(count_query).fetchone()[0]
+        after = restored.execute(count_query).fetchone()[0]
         if before != after:
             drift.append(f"{table}: {before} ≠ {after}")
 
