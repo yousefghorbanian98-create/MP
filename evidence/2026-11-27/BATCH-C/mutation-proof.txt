@@ -1,0 +1,65 @@
+# بستهٔ C — جهش‌های G24، G26، G27، G28 و رزرو G11
+
+===== M53 — G24 — actor از audit حذف شود (همان رفتار قبل از اصلاح) =====
+# فایل: mp-app/backend/modules/payments/service.py · sha256 قبل: a93fd0c8260dfb4774277d363bd9c5aeb65c3a97031b9e0c35138e7a7a652af0
+$ /home/user/MP/.venv/bin/python -m pytest tests/integration/test_audit_actor_gate.py -q
+FAILED tests/integration/test_audit_actor_gate.py::test_money_actions_record_the_session_actor
+1 failed, 2 passed, 1 warning in 0.74s
+# exit=1 ⇒ قرمز ✔
+# بازگردانی: OK (a93fd0c8260dfb4774277d363bd9c5aeb65c3a97031b9e0c35138e7a7a652af0)
+
+===== M54 — G26 — یک URL مطلق بدون دلیل در src =====
+# فایل: mp-app/studio/src/lib/api.ts · sha256 قبل: 19dcbed61a208ea118b5fec5b224416cfe5ef992d411b5dd05cbc094776d0964
+$ npx vitest run tests/webRuntimeBoundaryGate.test.ts
+ ❯ tests/webRuntimeBoundaryGate.test.ts (4 tests | 1 failed) 12ms
+   × WEB_RUNTIME_BOUNDARY > هیچ URL مطلق بی‌دلیل در src نیست 8ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+# exit=1 ⇒ قرمز ✔
+# بازگردانی: OK (19dcbed61a208ea118b5fec5b224416cfe5ef992d411b5dd05cbc094776d0964)
+
+===== M55 — G27 — سنجش نقش در deep link حذف شود (open redirect) =====
+# فایل: mp-app/studio/src/lib/navigation.ts · sha256 قبل: 8caf0efb76c15571522bc9e919c56cb0d12685e1357fde0e80232876ff27c05e
+$ npx vitest run tests/deepLinkReturnGate.test.ts
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+# exit=0 ⇒ سبز ✘
+# بازگردانی: OK (8caf0efb76c15571522bc9e919c56cb0d12685e1357fde0e80232876ff27c05e)
+
+===== M56 — G28 — افزودن console.log با توکن =====
+# فایل: mp-app/studio/src/lib/session.ts · sha256 قبل: 1f796084de10eea67c4965658a204f4e5042032112af60e2a041910efba65cf5
+$ npx vitest run tests/privacyNoSecretLoggingGate.test.ts
+ ❯ tests/privacyNoSecretLoggingGate.test.ts (4 tests | 1 failed) 15ms
+   × PRIVACY_NO_SECRET_LOGGING > هیچ console.* در src نیست 9ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+# exit=1 ⇒ قرمز ✔
+# بازگردانی: OK (1f796084de10eea67c4965658a204f4e5042032112af60e2a041910efba65cf5)
+
+===== M57 — G11 — ردیف RESERVED بدون دلیل =====
+# فایل: docs/MuscleParadise/GATES-INDEX.md · sha256 قبل: da2995d98bf9dffcdd147f31272f396ce2353f0e753d19d7b1bec7ad53d87b9f
+$ npx vitest run tests/gateIndexGate.test.tsx
+ ❯ tests/gateIndexGate.test.tsx (5 tests | 1 failed) 14ms
+   × GATE_INDEX_COMPLETE > ردیف RESERVED مستند است، تست ادعا نمی‌کند و پوشش فعال را بزرگ نمی‌کند 7ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+# exit=1 ⇒ قرمز ✔
+# بازگردانی: OK (da2995d98bf9dffcdd147f31272f396ce2353f0e753d19d7b1bec7ad53d87b9f)
+
+
+===== M55b — G27 — حذف «فقط لایهٔ origin» در normalizeReturnTo =====
+$ npx vitest run tests/deepLinkReturnGate.test.ts
+4 passed (4)   # exit=0 ⇒ سبز
+# طبقه‌بندی: کد **دو-گارد** است. `//evil…` بعد از حذف سنجش origin هم توسط
+# `startsWith("//")` و هم توسط routeForPath (ناشناخته) رد می‌شود؛ پس سبز بودن این
+# جهش ضعف گیت نیست، نشانهٔ لایهٔ دوم است. اگر هر دو گارد حذف شوند، گیت باید قرمز شود.
+
+===== M55c — G27 — حذف هر دو گارد («//» و origin) =====
+$ npx vitest run tests/deepLinkReturnGate.test.ts
+× DEEP_LINK_AND_RETURN > هر returnTo بیرونی یا مخدوش رد می‌شود
+1 failed | 3 passed
+# exit=1 ⇒ قرمز ✔  (بازگردانی sha256: OK)
+# و نمونهٔ «//evil.example/staff/members» اضافه شد: بدون گارد، مرز به مسیر داخلی تبدیل می‌شد.

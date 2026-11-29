@@ -362,6 +362,33 @@ def check_inv04() -> list[str]:
     return problems
 
 
+# ── INV-05: قاعدهٔ معکوس‌شده (تصحیح مالک، دور ۱۶) ─────────────────────────────
+# قاعدهٔ اول «فقط کلیدهای پولی/امتیازی» بود و همین باعث شد `data.readiness?.value ?? 0`
+# سبز رد شود. حالا **هر** `?? 0` در `src` ممنوع است، مگر این‌که (فایل، قطعه‌کد) با دلیل
+# صریح این‌جا باشد. قطعه‌کد عیناً باید در همان خط باشد؛ اگر کسی عبارت را عوض کند،
+# دیگر allowlist نیست و گیت قرمز می‌شود تا دوباره داوری شود.
+ALLOWED_ZERO_DEFAULTS: dict[tuple[str, str], str] = {
+    (
+        "mp-app/studio/src/components/ExerciseLibrary.tsx",
+        "(map.get(r.muscle_group) ?? 0) + 1",
+    ): "شمارندهٔ محلیِ گروه‌بندی فهرست است، نه عدد سرور؛ صفر یعنی «اولین عضو گروه».",
+    (
+        "mp-app/studio/src/components/FoodLibrary.tsx",
+        "(map.get(r.category) ?? 0) + 1",
+    ): "شمارندهٔ محلیِ گروه‌بندی فهرست است، نه عدد سرور؛ صفر یعنی «اولین عضو گروه».",
+    (
+        "mp-app/studio/src/components/SetFeedbackForm.tsx",
+        'update("weight", numberFrom(next) ?? 0)',
+    ): "ورودی کاربر است؛ فیلد خالی یعنی «وزن صفر ثبت شد»، نه نبودِ دادهٔ سرور.",
+    (
+        "mp-app/studio/src/components/SetFeedbackForm.tsx",
+        'update("repsDone", numberFrom(next) ?? 0)',
+    ): "ورودی کاربر است؛ فیلد خالی یعنی «تکرار صفر»، نه نبودِ دادهٔ سرور.",
+}
+
+ZERO_DEFAULT = re.compile(r"\?\?\s*0\b")
+
+
 def check_inv05() -> list[str]:
     problems: list[str] = []
     src = STUDIO / "src"
@@ -373,16 +400,18 @@ def check_inv05() -> list[str]:
             continue
         text = path.read_text(encoding="utf-8")
         for number, line in enumerate(text.splitlines(), start=1):
-            if not re.search(r"\?\?\s*0\b", line):
+            if not ZERO_DEFAULT.search(line):
                 continue
-            # فقط «عددِ سرور» ملاک است: پول، امتیاز، KPI، حضور. ورودی فرم و طول فهرست نه.
-            if not re.search(
-                r"(rial|amount|price|balance|score|kpi|attendance|commission|revenue)",
-                line,
-                re.I,
+            snippet = " ".join(line.split())
+            if any(
+                rel_path == str(rel) and text_fragment in snippet
+                for (rel_path, text_fragment) in ALLOWED_ZERO_DEFAULTS
             ):
                 continue
-            problems.append(f"INV-05: {rel}:{number} نبودِ عدد سرور را صفر می‌کند (?? 0)")
+            problems.append(
+                f"INV-05: {rel}:{number} با ?? 0 نبودِ داده را صفر می‌کند و در "
+                f"ALLOWED_ZERO_DEFAULTS نیست: {snippet[:90]}"
+            )
         if re.search(r"Math\.random\(", text) and (
             "pages" in path.parts or "components" in path.parts
         ):

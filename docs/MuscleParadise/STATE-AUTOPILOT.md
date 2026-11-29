@@ -20,7 +20,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 | `STAFF_GATED` | تست HTTP با نقش غیرمجاز روی مسیر staff-only که ۴۰۳ می‌گیرد | ۶۶ (ثابت) |
 | `SEC_GATED` | سلول (route × role) با **پاسخ HTTP واقعی** | ۹۷۸ |
 | `CONTENT_SCANNED` | پاسخی که **بدنهٔ JSON آن** بازرسی شد | ۳۴۰ |
-| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۲۳/۲۳ |
+| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۲۷/۲۷ (+۰ رزرو) |
 
 ---
 
@@ -79,12 +79,12 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 
 **افزودهٔ مالک (دور ۱۵):**
 
-- [ ] **G24 `VERIFY_AUDIT_COMPLETENESS`** — برای هر endpoint پولی، `audit_log` باید actor واقعی
+- [x] **G24 `VERIFY_AUDIT_COMPLETENESS`** — برای هر endpoint پولی، `audit_log` باید actor واقعی
       (user_id از نشست، نه از بدنه) را ثبت کند؛ جهش: حذف actor یا پذیرش actor از payload.
-- [ ] گزارش‌ها دو بلوک جدا دارند: `CARRIED:` (بازسنجی‌نشده، با دور مبدأ) و `FRESH:` (با فرمان).
+- [x] گزارش‌ها دو بلوک جدا دارند: `CARRIED:` (بازسنجی‌نشده، با دور مبدأ) و `FRESH:` (با فرمان).
       هیچ عددی بین این دو جابه‌جا نمی‌شود.
 
-- [ ] WEB-01 runtime واحد · [ ] WEB-02 URL/deep link · [ ] WEB-03 shell نقش‌محور
+- [x] WEB-01 runtime واحد · [ ] WEB-02 URL/deep link · [ ] WEB-03 shell نقش‌محور
 - [ ] WEB-04 زبان/RTL/a11y · [ ] WEB-05 تقویم و عدد · [ ] WEB-06 motion
 - [ ] WEB-07 کنترل‌ها/Q11 · [ ] WEB-08 manifest · [ ] WEB-09 SW امن
 - [ ] WEB-10 چرخهٔ update · [ ] WEB-11 reverse proxy/SPA

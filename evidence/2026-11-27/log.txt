@@ -4,3 +4,4 @@
 2026-11-27 · ROUND 14 (بستهٔ A/۴) · SEC-02…08: G19–G23، یافتهٔ واقعی finance (۳ guard)، ابزار تست revocation اصلاح شد، M38–M42 قرمز، routes.json بازتولید.
 
 2026-11-27 · ROUND 15 (بستهٔ B) · G25 INV_CROSSWALK_ACCEPTANCE: ۸ ادعا، ۸ بررسی، M43–M50 قرمز؛ دو حفرهٔ INV-05 (۰ ریال / نوار ۰٪) اصلاح شد؛ CI step تازه.
+2026-11-27 · ROUND 16 (بستهٔ C) · G24 audit-actor (یافتهٔ واقعی) + G26/G27/G28 · INV-05 معکوس با ALLOWED_ZERO_DEFAULTS · RESERVED در فهرست · M53–M57.

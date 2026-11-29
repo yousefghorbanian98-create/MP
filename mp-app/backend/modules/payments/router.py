@@ -110,9 +110,10 @@ def gateway_callback(payment_id: int, payload: GatewayCallbackIn, db: DbSession)
     summary="تأیید دستی پرداخت نقدی/کارت‌خوان (پذیرش)",
     dependencies=[Depends(require_grant("finance.write"))],
 )
-def verify_payment(payment_id: int, payload: PaymentVerify, db: DbSession):
+def verify_payment(payment_id: int, payload: PaymentVerify, db: DbSession, user: CurrentUser):
     # manual=True فقط برای نقدی و کارت‌خوان؛ پرداخت درگاهی مسیر امضاشده دارد.
-    return service.verify_payment(db, payment_id, payload.reference_id, manual=True)
+    # G24: actor از نشست — audit باید بگوید «چه کسی تأیید کرد».
+    return service.verify_payment(db, payment_id, payload.reference_id, manual=True, actor=user)
 
 
 @router.post(
@@ -325,8 +326,8 @@ class CommissionIn(BaseModel):
     summary="کمیسیون مربی (M27)",
     dependencies=[Depends(require_grant("finance.write"))],
 )
-def _commission(payload: CommissionIn, db: DbSession):
-    return coach_commission(db, payload.coach_id, payload.rate)
+def _commission(payload: CommissionIn, db: DbSession, user: CurrentUser):
+    return coach_commission(db, payload.coach_id, payload.rate, actor=user)
 
 
 # ── بازگشت مرورگر از بانک (M110) ───────────────────────────────────────────────

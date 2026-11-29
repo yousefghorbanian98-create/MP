@@ -282,7 +282,8 @@ function isAuthEndpoint(input: RequestInfo | URL): boolean {
   try {
     const pathname = new URL(
       raw,
-      typeof window === "undefined" ? "http://localhost" : window.location.href,
+      // WEB-01: پایهٔ تجزیه همیشه یک origin ساختگی است — هیچ میزبان شبکه‌ای در کلاینت نیست.
+      typeof window === "undefined" ? "https://studio.invalid" : window.location.href,
     ).pathname;
     return AUTH_PATHS_WITHOUT_REFRESH.has(pathname);
   } catch {

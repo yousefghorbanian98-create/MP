@@ -26,6 +26,7 @@ import {
   discoverAllGateFiles,
   discoverGateFiles,
   parseIndex,
+  reservedProblems,
 } from "./helpers/gateIndex";
 
 const ROOT = join(process.cwd(), "..", "..");
@@ -79,11 +80,51 @@ describe("GATE_INDEX_COMPLETE", () => {
     const thin: string[] = [];
     const mutationless: string[] = [];
     for (const row of rows) {
+      if (row.reserved) continue; // رزرو تست/جهش ندارد و ادعا نمی‌کند
       if (testCount(row.file) < 2) thin.push(`${row.id}: ${row.file}`);
       if (!row.mutations) mutationless.push(row.id);
     }
     expect(thin).toEqual([]);
     expect(mutationless).toEqual([]);
+  });
+
+  it("ردیف RESERVED مستند است، تست ادعا نمی‌کند و پوشش فعال را بزرگ نمی‌کند", () => {
+    expect(reservedProblems(discovered, rows)).toEqual([]);
+    // پوشش فعال = کشف‌شده‌ها؛ ردیف رزرو نباید آن را جعل کند.
+    const active = rows.filter((row) => !row.reserved);
+    expect(active.length).toBe(discovered.length);
+    // رگرسیون: رزرو بدون دلیل باید قرمز شود.
+    const synthetic = [
+      ...rows,
+      {
+        id: "G99",
+        gate: "ZZ",
+        file: "",
+        tests: "—",
+        mutations: "—",
+        reserved: true,
+        reservedReason: "",
+      },
+    ];
+    expect(reservedProblems(discovered, synthetic).some((p) => p.includes("G99"))).toBe(true);
+    // و رزروی که فایلش کشف می‌شود = پنهان‌کردن گیت ⇒ قرمز.
+    const hidden = [
+      ...rows,
+      {
+        id: "G98",
+        gate: "ZZ",
+        file: "",
+        tests: "—",
+        mutations: "—",
+        reserved: true,
+        reservedReason: "دلیل ساختگی برای آزمون",
+      },
+    ];
+    expect(
+      reservedProblems([...discovered, "mp-app/studio/tests/G98Gate.test.tsx"], hidden).some((p) =>
+        p.includes("G98"),
+      ),
+    ).toBe(true);
   });
 
   it("رگرسیون خودِ گیت: فایل تازهٔ ثبت‌نشده باید قرمز شود (هر دو ریشه)", () => {

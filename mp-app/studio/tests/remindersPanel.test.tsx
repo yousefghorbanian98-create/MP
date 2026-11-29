@@ -144,4 +144,11 @@ describe("RemindersPanel — مقاومت به پاسخ ناقص", () => {
     render(<RemindersPanel />);
     await waitFor(() => expect(screen.getByText(/آستانه‌ها/)).toBeTruthy());
   });
+
+  it("says the thresholds are unknown instead of showing 0 days (INV-05)", async () => {
+    stub({ member_id: 1, reminders: [], skipped: [] });
+    render(<RemindersPanel />);
+    await waitFor(() => expect(screen.getByText(/نامعلوم/)).toBeTruthy());
+    expect(screen.queryByText(/۰ روز/)).toBeNull();
+  });
 });

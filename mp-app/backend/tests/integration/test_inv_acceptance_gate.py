@@ -69,3 +69,37 @@ def test_script_is_self_describing():
     doc = (SCRIPT.read_text(encoding="utf-8").split('"""')[1]) if SCRIPT.is_file() else ""
     for marker in ("INV-01", "INV-05", "INV-07", "INV-08"):
         assert marker in doc
+
+def test_inv05_flags_a_server_field_zero_default():
+    """اثبات معکوس‌شدن قاعده (تصحیح مالک): `?? 0` روی فیلد سرور باید قرمز شود.
+
+    نسخهٔ اول INV-05 فقط کلیدهای پولی/امتیازی را می‌دید، پس
+    `{data.readiness?.value ?? 0}` سبز رد می‌شد. این تست همان نمونه را واقعاً
+    روی دیسک می‌سازد، اجرا می‌کند و پاک می‌کند تا قاعده بی‌سروصدا برنگردد.
+    """
+    probe = REPO / "mp-app" / "studio" / "src" / "components" / "ZzServerFieldProbe.tsx"
+    probe.write_text(
+        'export function ZzServerFieldProbe({ data }: { data?: { readiness?: { value?: number } } }) {\n'
+        "  return <span>{data.readiness?.value ?? 0}</span>;\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    try:
+        problems = INV.check_inv05()
+        assert any("ZzServerFieldProbe.tsx" in line for line in problems), problems
+        assert any("ALLOWED_ZERO_DEFAULTS" in line for line in problems), problems
+    finally:
+        probe.unlink()
+
+
+def test_inv05_allowlist_entries_carry_a_reason():
+    """allowlist بدون دلیل = تسلیم بی‌صدا؛ هر مدخل باید جملهٔ دلیل داشته باشد."""
+    for key, reason in INV.ALLOWED_ZERO_DEFAULTS.items():
+        path, snippet = key
+        assert (REPO / path).is_file(), f"{path} وجود ندارد"
+        assert "?? 0" in snippet, snippet
+        assert len(reason.strip()) >= 20, f"دلیل «{reason}» کوتاه است"
+        source = (REPO / path).read_text(encoding="utf-8")
+        assert snippet in " ".join(source.split()) or snippet in source, (
+            f"قطعه‌کد allowlist در {path} پیدا نشد: {snippet}"
+        )

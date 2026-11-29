@@ -79,7 +79,7 @@ def payments_csv(db: Session) -> str:
 COMMISSION_RATE_DEFAULT = 0.10  # نرخ پیش‌فرض — قابل تغییر با ورودی (ثبت در گزارش)
 
 
-def coach_commission(db: Session, coach_id: int, rate: float | None = None) -> dict:
+def coach_commission(db: Session, coach_id: int, rate: float | None = None, *, actor=None) -> dict:
     rate = COMMISSION_RATE_DEFAULT if rate is None else rate
     if not (0 <= rate <= 1):
         from app.errors import ApiError
@@ -95,6 +95,17 @@ def coach_commission(db: Session, coach_id: int, rate: float | None = None) -> d
             Payment.status == "paid", Payment.coach_id == coach_id
         )
     ).scalar()
+    from modules.admin.service import audit
+
+    # G24: محاسبهٔ کمیسیون تصمیم مالی است؛ «چه کسی، با چه نرخی» باید در audit بماند.
+    audit(
+        db,
+        getattr(actor, "id", None),
+        "commission_computed",
+        "user",
+        coach_id,
+        {"rate": rate},
+    )
     return {
         "coach_id": coach_id,
         "coach_name": coach.full_name,
