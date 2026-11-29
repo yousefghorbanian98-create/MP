@@ -36,6 +36,9 @@ from db.models import (
     User,
 )
 
+# درگاه‌های اینترنتی (حذف‌شده از محصول — OPS-05)
+ONLINE_GATEWAY_KINDS = frozenset({"zarinpal", "idpay"})
+
 MAX_QTY_PER_ITEM = 20
 ONLINE_PURCHASE_CLOSED = "shop_online_closed"
 
@@ -571,6 +574,16 @@ def upsert_gateway(
 ) -> dict:
     ensure_owner(actor.role, "افزودن/ویرایش درگاه و شمارهٔ کارت")
     kind = payload["kind"]
+    # OPS-05: تصمیم مالک «پرداخت حضوری/کارت‌به‌کارت» است. ثبتِ درگاه اینترنتی
+    # (زرین‌پال/آیدی‌پی) با کلید و «فعال» فقط آماده‌نمایی است: پول از آن مسیر
+    # نمی‌رود (`get_gateway` با `manual` خطا می‌دهد) ولی داشبورد «درگاه فعال»
+    # نشان می‌دهد. مرز را همین‌جا می‌بندیم، نه فقط در UI.
+    if kind in ONLINE_GATEWAY_KINDS and _shop_settings().payment_gateway == "manual":
+        raise ApiError(
+            "درگاه پرداخت اینترنتی حذف شده است؛ فقط کارت‌به‌کارت و نقدی قابل ثبت است",
+            status_code=409,
+            code="online_gateway_removed",
+        )
     config: PaymentGatewayConfig | None
     if gateway_id is not None:
         config = db.get(PaymentGatewayConfig, gateway_id)

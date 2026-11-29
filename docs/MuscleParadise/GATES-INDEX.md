@@ -39,6 +39,11 @@
 | G31 | `EVIDENCE_BUNDLE_MANIFEST` | `mp-app/backend/tests/integration/test_evidence_bundle_gate.py` | ۸ | M61 |
 | G32 | `ALERT_METRICS_EXPORTED` | `mp-app/backend/tests/integration/test_alert_metrics_gate.py` | ۱۰ | M62, M63, M64 |
 | G33 | `STATUS_MATRIX_HONEST` | `mp-app/backend/tests/integration/test_status_matrix_gate.py` | ۸ | M65, M66 |
+| G34 | `PARTIAL_HONESTY` | `mp-app/backend/tests/integration/test_partial_honesty_gate.py` | ۷ | M67 |
+| G35 | `WEB_SHELL_CONTRACT` | `mp-app/studio/tests/webShellContractGate.test.ts` | ۹ | M68 |
+| G36 | `RECEIPT_PRIVACY` | `mp-app/backend/tests/integration/test_receipt_privacy_gate.py` | ۵ | M69 |
+| G37 | `CARD_TO_CARD_ONLY` | `mp-app/backend/tests/integration/test_card_to_card_gate.py` | ۶ | M70 |
+| G38 | `TELEMETRY_MINIMUM` | `mp-app/backend/tests/integration/test_telemetry_minimum_gate.py` | ۴ | M71 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:

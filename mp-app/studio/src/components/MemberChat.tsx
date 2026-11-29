@@ -26,7 +26,7 @@
  */
 import { Button, Empty, Input, Spin, Tag } from "antd";
 import { useCallback, useEffect, useState } from "react";
-import { toDate } from "../lib/clock";
+import { formatShopDateTimeOr } from "../lib/format";
 import {
   ApiError,
   ForbiddenError,
@@ -41,10 +41,7 @@ import {
 const SOURCE = "منبع: GET /api/v1/chat/conversations";
 
 function stamp(iso: string | null): string {
-  if (!iso) return "بدون زمان";
-  const date = toDate(iso);
-  if (Number.isNaN(date.getTime())) return "زمان نامعتبر";
-  return new Intl.DateTimeFormat("fa-IR", { dateStyle: "short", timeStyle: "short" }).format(date);
+  return formatShopDateTimeOr(iso, "بدون زمان");
 }
 
 function failureMessage(error: unknown): string {

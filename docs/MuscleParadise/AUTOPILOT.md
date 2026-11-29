@@ -49,9 +49,30 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 | B | ۱۳ | INV-01…09 — پذیرش crosswalkها: هر crosswalk یک تست رانش + step CI (الگوی `verify_crosswalk_digests.py`) |
 | C | ۱۴–۱۵ | WEB-01…11 (runtime، deep link، offline، back، restore؛ سپس manifest/SW/update) + PRIV-01/02 — PRIV بدون پیاده‌سازی ADR-008 (Proposed) |
 | D | ۱۶–۱۷ | QA-01…09 سه‌دسته (BUILDABLE / DEVICE_REQUIRED / OWNER_DECISION)؛ OPS-01…14 (script/CI/gate بساز؛ staging/TLS/restore = `DEVICE_REQUIRED`) |
-| E | ۱۸ | جدول کامل ردیف‌ها: BUILDABLE-DONE / PARTIAL(<دلیل>) / DEVICE_REQUIRED / OWNER_DECISION / BLOCKED(<file:line>) · `BUILD-SATURATED=yes` · **release = NO-GO** |
+| E | ۱۸–۱۹ | جدول کامل ردیف‌ها: DONE / DEVICE_REQUIRED / **STAGING_REQUIRED** / OWNER_DECISION / BLOCKED(<file:line>) · `BUILD-SATURATED=yes` · **release = NO-GO** |
 
 بستهٔ تمام‌شده و وقت باقی ⇒ همان نشست بستهٔ بعد را شروع کن.
+
+## ③٫۵ دسته‌بندی وضعیت — چهار دستهٔ رسمی
+
+هر بند در گزارش/ماتریس **فقط** یکی از این چهار برچسب را می‌گیرد. برچسب پنجم وجود ندارد
+(«تقریباً انجام شد»، «در حال انجام»، «PARTIAL طولانی» همه ممنوع).
+
+| دسته | معنا | چه چیزی لازم دارد | قاعده |
+|---|---|---|---|
+| `DEVICE_REQUIRED` | کارِ کد تمام است، **اجرا** به دستگاه/مرورگر/شبکهٔ واقعی یا بازبین انسانی نیاز دارد | `DEVICE_REQUIRED: <چه>` + شاهد کد/گیت | ثبت کن و برو بند بعد |
+| `STAGING_REQUIRED` | کارِ کد تمام است، **اثبات** به محیط staging/registry/host دوم نیاز دارد (build، digest، rollback، migration روی clone، backup/restore) | `STAGING_REQUIRED: <کدام محیط و چه چیزی>` + شاهد کد/گیت | ثبت کن و برو بند بعد؛ «build شد» ≠ «staging دیده شد» |
+| `OWNER_DECISION` | پاسخ یک سؤال محصولی/حقوقی/عملیاتی است، نه کد | سؤال دقیق + گزینه‌ها + اثرِ هر گزینه | در §«ثبت تصمیم‌ها» ثبت کن و برو بند بعد |
+| `BLOCKED(<file:line>)` | پیش‌نیاز درون‌مخزنی هنوز نساخته‌اند | مسیر و خط دقیق قدم قبل | همان دور یا دور بعد بساز؛ بیش از یک دور نه |
+
+`STAGING_REQUIRED` **دستهٔ چهارم رسمی** است (افزودهٔ ۲۰۲۶-۱۱-۲۷): پیش‌تر build/rollback
+زیر `DEVICE_REQUIRED` گم می‌شد و نتیجه‌اش این بود که «بدون داکر» و «بدون مرورگر» یک
+برچسب می‌گرفتند — دو پیش‌نیاز کاملاً متفاوت با دو صاحب متفاوت.
+
+**PARTIAL وضعیت نیست، بدهی است.** اگر بندی هم کد دارد هم اجرا، آن را **دو ردیف** کن:
+کد ⇒ `DONE` با شاهد گیت، اجرا ⇒ `DEVICE_REQUIRED`/`STAGING_REQUIRED` با پیش‌نیاز نام‌دار.
+هر `PARTIAL` که در ماتریس بماند باید `PARTIAL_SINCE=<دور>` و «باقی‌مانده: …» داشته باشد و
+**در دور بعد بسته شود** — گیت `PARTIAL_HONESTY` همین را می‌سنجد.
 
 ## ④ خودحسابرسی — قبل از هر گزارش، اجباری
 

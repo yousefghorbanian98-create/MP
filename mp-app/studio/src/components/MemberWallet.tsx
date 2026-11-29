@@ -24,7 +24,7 @@
  *   `reverses_entry_id` مشخص می‌شود.
  */
 import { useEffect, useState } from "react";
-import { toDate } from "../lib/clock";
+import { formatShopDateTime } from "../lib/format";
 import {
   ApiError,
   ForbiddenError,
@@ -57,10 +57,7 @@ function rial(value: number): string {
 
 function stamp(iso: string | null): string {
   if (!iso) return "زمان ثبت نشده";
-  // `toDate` از lib/clock است (قاعدهٔ no-restricted-syntax: بدون ساخت مستقیم Date).
-  const date = toDate(iso);
-  if (Number.isNaN(date.getTime())) return "زمان نامعتبر";
-  return new Intl.DateTimeFormat("fa-IR", { dateStyle: "short", timeStyle: "short" }).format(date);
+  return formatShopDateTime(iso);
 }
 
 function failureMessage(error: unknown): string {

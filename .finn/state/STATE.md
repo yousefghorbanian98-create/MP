@@ -2,6 +2,24 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## ROUND 19 — بستهٔ E: PARTIALها یک‌جا بسته شدند + دستهٔ چهارم رسمی
+
+- **① `STAGING_REQUIRED` رسمی شد:** `AUTOPILOT.md` §«③٫۵ دسته‌بندی وضعیت» — چهار برچسب با
+  معنا/لازم/قاعده. ضمناً نوشته شد: «PARTIAL وضعیت نیست، بدهی است».
+- **② G34 `PARTIAL_HONESTY`:** `MATRIX_ROUND` + `PARTIAL_SINCE=<دور جاری>` + «باقی‌مانده: …»؛
+  PARTIAL از دور قبل قرمز. جهش M67.
+- **③ ده ردیف در یک دور:** WEB-04/05/06/07/08 و OPS-05/07 و PRIV-02 ⇒ `DONE`؛ OPS-10 و QA-05 ⇒
+  `DEVICE_REQUIRED`. یافتهٔ واقعی: UI استودیو دو گزینهٔ درگاه اینترنتی نشان می‌داد که API با
+  آن‌ها ۴۲۲ می‌داد — هر دو لایه بسته شد (G37).
+  - **G35 `WEB_SHELL_CONTRACT`:** `src/lib/format.ts` — پنج نسخهٔ `Intl.DateTimeFormat("fa-IR")`
+    و یک `toLocaleDateString` یکی شد؛ manifest/آیکن/reduce-motion.
+  - **G36 `RECEIPT_PRIVACY`:** نام تصادفی، `0600`، بیرون static، بدون مسیر در پاسخ/لاگ.
+  - **G37 `CARD_TO_CARD_ONLY`:** ۴۲۲ در schema و ۴۰۹ در سرویس؛ UI خالص کارت‌به‌کارت/نقدی.
+  - **G38 `TELEMETRY_MINIMUM`:** بدون تصویر بدن، برچسب متریک بسته، لاگ بدون PII، `/metrics` پاک.
+- **④ `BUILD-SATURATED` سنجیده شد = no:** ماتریس `PARTIAL=0/BLOCKED=0` ولی ۹۲ تیک باز TODO و
+  حسابرسی MEM/STAFF/INV مانده. `RELEASE=NO-GO`.
+- اجرا: backend **2532 passed / 3 skipped** · studio **547 passed / 15 skipped** · `GATE_COVERAGE=38/38`.
+
 ## ROUND 18 — بستهٔ E آغاز + سه اصلاح مالک (متریک واقعی، شمارش گیت، ثبت تصمیم)
 
 - **① متریک‌های واقعی (OPS-10):** `mp_ready`، `mp_db_up`، `mp_jobs_pending`،

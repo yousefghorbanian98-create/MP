@@ -1,0 +1,19 @@
+# دور ۱۹ — بستن یک‌جای PARTIALها (۹+۱ ردیف)
+
+```
+M67-partial-from-old-round : exit=1 restore=OK :: 1 failed
+M68-uncentralised-date     : exit=1 restore=OK :: Tests 1 failed | 8 passed (9)
+M69-predictable-receipt-name: exit=1 restore=OK :: 1 failed
+M70-online-gateway-back    : exit=1 restore=OK :: 1 failed, 2 passed
+M71-pii-metric-label       : exit=1 restore=OK :: 1 failed, 1 passed
+```
+
+| جهش | تغییر | چه گیتی باید قرمز شود |
+|---|---|---|
+| M67 | `PARTIAL_SINCE=18` (دور قبل) در ماتریس | G34 — PARTIAL از دور قبل مانده |
+| M68 | یک `Intl.DateTimeFormat("fa-IR")` تازه در `MemberChat.tsx` | G35 — قالب تاریخ باید فقط در `src/lib` باشد |
+| M69 | نام فایل رسید از `token_hex(16)` به `{payment.id}.png` | G36 — نام قابل‌حدس = افشای رسید |
+| M70 | خنثی‌سازی نگهبان درگاه اینترنتی در `shop/service.py` | G37 — «درگاه فعال» بدون پرداخت |
+| M71 | افزودن برچسب `phone=` به یک متریک | G38 — PII در برچسب متریک |
+
+هر جهش با `sha256sum` بررسی و بازگردانده شد (`restore=OK`).

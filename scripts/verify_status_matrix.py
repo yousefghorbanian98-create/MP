@@ -11,6 +11,13 @@
 - هر `G##` که در ستون شاهد آمده باید در `GATES-INDEX.md` وجود داشته باشد (ارجاع به
   گیتِ ناموجود = ادعای بی‌پشتوانه).
 
+# `PARTIAL` بدهی است، نه وضعیت
+
+دور ۱۹: هر ردیف `PARTIAL` باید `PARTIAL_SINCE=<n>` داشته باشد که با `MATRIX_ROUND`
+یکی است، و «باقی‌مانده: …» با بندِ ساختنیِ نام‌دار. یعنی `PARTIAL` فقط در همان دوری
+که ساخته می‌شود مجاز است؛ دور بعد یا `DONE` است یا به
+`DEVICE_REQUIRED`/`STAGING_REQUIRED`/`OWNER_DECISION` تبدیل شده.
+
 # چه چیزی را نمی‌سنجد
 
 درستیِ نفسِ شاهد: اگر کسی شاهد را «سبز است» بنویسد، این ابزار نمی‌فهمد. به همین دلیل
@@ -57,6 +64,11 @@ def _rows(text: str) -> list[dict[str, str]]:
     return rows
 
 
+def _round(text: str) -> str:
+    match = re.search(r"^MATRIX_ROUND:\s*(\d+)$", text, re.MULTILINE)
+    return match.group(1) if match else ""
+
+
 def _counts_line(text: str) -> str:
     match = re.search(r"^MATRIX_COUNTS: (.+)$", text, re.MULTILINE)
     return match.group(1).strip() if match else ""
@@ -87,6 +99,26 @@ def check(matrix: Path = DEFAULT_MATRIX, todo: Path = DEFAULT_TODO, gates: Path 
             problems.append(f"{ident}: {status} بدون پیش‌نیاز نام‌دار")
         if status == "DONE" and row["prereq"] not in DASH:
             problems.append(f"{ident}: DONE است ولی پیش‌نیاز باز دارد — باید PARTIAL باشد")
+
+    # PARTIAL: فقط در همان دور، با بند ساختنیِ نام‌دار
+    matrix_round = _round(text)
+    if not matrix_round:
+        problems.append("خط MATRIX_ROUND وجود ندارد")
+    for row in rows:
+        if row["status"] != "PARTIAL":
+            continue
+        cells = row["evidence"] + " " + row["prereq"]
+        since = re.search(r"PARTIAL_SINCE=(\d+)", cells)
+        if not since:
+            problems.append(f"{row['id']}: PARTIAL بدون PARTIAL_SINCE")
+        elif matrix_round and since.group(1) != matrix_round:
+            problems.append(
+                f"{row['id']}: PARTIAL از دور {since.group(1)} مانده (دور جاری {matrix_round}) — "
+                "یا ببندش یا به دستهٔ چهارگانه منتقلش کن"
+            )
+        remaining = re.search(r"باقی‌مانده:\s*(\S.{5,})", row["evidence"] + " " + row["prereq"])
+        if not remaining:
+            problems.append(f"{row['id']}: PARTIAL بدون «باقی‌مانده: …» نام‌دار")
 
     # شمارش اعلام‌شده
     declared = _counts_line(text)

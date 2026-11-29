@@ -26,7 +26,7 @@
 import { UploadOutlined } from "@ant-design/icons";
 import { Upload } from "antd";
 import { useEffect, useState } from "react";
-import { toDate } from "../lib/clock";
+import { formatShopDateTimeOr } from "../lib/format";
 import {
   ApiError,
   ForbiddenError,
@@ -70,10 +70,7 @@ function rial(value: number): string {
 }
 
 function stamp(iso: string | null): string {
-  if (!iso) return "زمان ثبت نشده";
-  const date = toDate(iso);
-  if (Number.isNaN(date.getTime())) return "زمان نامعتبر";
-  return new Intl.DateTimeFormat("fa-IR", { dateStyle: "short", timeStyle: "short" }).format(date);
+  return formatShopDateTimeOr(iso, "زمان ثبت نشده");
 }
 
 function megabytes(bytes: number): string {

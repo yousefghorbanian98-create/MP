@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
+import { formatShopDate } from "../lib/format";
 import { useState } from "react";
 import { fetchProgramsSummary } from "../lib/api";
 import { ProgramReviewActions } from "../components/ProgramReviewActions";
@@ -10,7 +11,6 @@ import { ExerciseLibrary } from "../components/ExerciseLibrary";
 import { AutoregPanel } from "../components/AutoregPanel";
 import { fa, useApi } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
-import { toDate } from "../lib/clock";
 
 /**
  * برنامه‌ها (M45-c2) — از `GET /programs` واقعی، نه mock.
@@ -156,7 +156,7 @@ export function Programs() {
             <div className="mt-4 flex items-center justify-between text-[11px] text-ink-dim">
               <span>
                 {p.approved_at
-                  ? `تأیید: ${toDate(p.approved_at).toLocaleDateString("fa-IR")}`
+                  ? `تأیید: ${formatShopDate(p.approved_at)}`
                   : "تأیید نشده"}
               </span>
               {p.status === "draft" && (

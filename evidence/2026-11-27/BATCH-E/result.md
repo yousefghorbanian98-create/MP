@@ -43,6 +43,21 @@ BackendReadinessFailing · DatabaseUnavailable · StorageGrowthHigh · WorkerQue
 این‌ها در ماتریس `OWNER_DECISION` می‌مانند تا پاسخ برسد — «ثبت شد» یعنی تصمیم معلوم
 است، نه این‌که کار انجام شده.
 
+## دور ۱۹ — PARTIALها بسته شدند (به‌روزرسانی همین فایل)
+
+| بند | وضعیت | شاهد |
+|---|---|---|
+| ماتریس | ✅ `PARTIAL=0` | `DONE=14 / DEVICE_REQUIRED=12 / STAGING_REQUIRED=5 / OWNER_DECISION=5` |
+| `STAGING_REQUIRED` دستهٔ چهارم | ✅ | `AUTOPILOT.md` §③٫۵ |
+| G34 `PARTIAL_HONESTY` | ✅ | `test_partial_honesty_gate.py` (M67) |
+| G35 `WEB_SHELL_CONTRACT` | ✅ | `tests/webShellContractGate.test.ts` (M68) + `src/lib/format.ts` |
+| G36 `RECEIPT_PRIVACY` | ✅ | `test_receipt_privacy_gate.py` (M69) |
+| G37 `CARD_TO_CARD_ONLY` | ✅ | `test_card_to_card_gate.py` (M70) — یافتهٔ UI/API |
+| G38 `TELEMETRY_MINIMUM` | ✅ | `test_telemetry_minimum_gate.py` (M71) |
+| `BUILD-SATURATED` | **no** | ۹۲ تیک باز در TODO؛ حسابرسی MEM/STAFF/INV مانده |
+
+جزئیات: `evidence/2026-11-27/BATCH-E/round-19-partials/{result.md,mutation-proof.txt}`.
+
 ## بستهٔ E — وضعیت امروز
 
 | بند | وضعیت | شاهد |
@@ -53,7 +68,7 @@ BackendReadinessFailing · DatabaseUnavailable · StorageGrowthHigh · WorkerQue
 | `BUILD-SATURATED` | ⏳ نه هنوز | گیت‌سازی ادامه دارد: `PARTIAL`ها (`WEB-04/05/06/07/08`، `OPS-05/07/10`، `PRIV-02`) هنوز بند ساختنی دارند |
 | release | **NO-GO** | تصمیم مالک؛ هیچ شاهد جدیدی این را تغییر نداد |
 
-`MATRIX_COUNTS` امروز: `DONE=6 PARTIAL=10 BLOCKED=0 DEVICE_REQUIRED=10 STAGING_REQUIRED=5 OWNER_DECISION=5`.
+`MATRIX_COUNTS` (دور ۱۹): `DONE=14 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=5 OWNER_DECISION=5`.
 
 ## اجرا
 
