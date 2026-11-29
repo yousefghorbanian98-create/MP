@@ -57,6 +57,12 @@ MACHINE_TOKEN_ONLY = {
     "GET /api/v1/metrics",
 }
 
+# G14 (دور ۱۱) — کدهای وضعیتی که یک سلول **مجاز** می‌تواند برگرداند.
+# ۵xx هرگز «مجاز» نیست (یعنی crash/باگ) و ۴۰۱ هم نه (یعنی نشست/نقش رد شده)؛
+# ۴۰۳ فقط از مسیر ratchet بالا می‌آید. هر کد تازه این‌جا باید با دلیل اضافه شود،
+# وگرنه گیت G14 قرمز می‌شود (تعریف قفل‌شده است).
+ALLOWED_STATUS = frozenset({200, 201, 204, 400, 404, 409, 422})
+
 # این operationها **وضعیت نشست را عوض می‌کنند** (logout/logout-all/refresh/revoke).
 # اگر داخل sweep عمومی اجرا شوند، نشست همان نقش باطل و بقیهٔ سلول‌ها کاذب ۴۰۱ می‌شوند
 # (این را در اجرای اول دیدم: ۵۸۲ سلول کاذب ۴۰۱). جدا و **آخر** سنجیده می‌شوند.
@@ -100,11 +106,11 @@ def _expectation(op: dict, role: str) -> str:
 
 
 def _cells() -> list[tuple[str, str, str, str]]:
-    cells = []
-    for op in _operations():
-        for role in ROLES:
-            cells.append((op["method"], op["path"], role, _expectation(op, role)))
-    return cells
+    return [
+        (op["method"], op["path"], role, _expectation(op, role))
+        for op in _operations()
+        for role in ROLES
+    ]
 
 
 _CELLS = _cells()
@@ -180,14 +186,13 @@ def _url(path: str) -> str:
 # این خودش یک یافتهٔ ثبت‌شده است: ترتیب «اعتبارسنجی قبل از guard» برای نقش
 # غیرمجاز ۴۲۲ می‌دهد، نه ۴۰۳ — نشت اطلاعاتی کوچک، بدون اجرای عملیات.
 
-_OPENAPI: dict | None = None
+_OPENAPI: dict = {}
 _BODY_CACHE: dict[str, dict] = {}
 
 
 def _spec(sec_client) -> dict:
-    global _OPENAPI
-    if _OPENAPI is None:
-        _OPENAPI = sec_client.get("/openapi.json").json()
+    if not _OPENAPI:
+        _OPENAPI.update(sec_client.get("/openapi.json").json())
     return _OPENAPI
 
 
@@ -198,7 +203,7 @@ def _resolve(schema: dict, spec: dict, depth: int = 0) -> dict:
         name = schema["$ref"].split("/")[-1]
         return spec.get("components", {}).get("schemas", {}).get(name, {})
     for key in ("allOf", "anyOf", "oneOf"):
-        if key in schema and schema[key]:
+        if schema.get(key):
             return _resolve(schema[key][0], spec, depth + 1)
     return schema
 
@@ -206,7 +211,7 @@ def _resolve(schema: dict, spec: dict, depth: int = 0) -> dict:
 _PATTERN_FIRST = re.compile(r"\^\(([^)]*)\)\$")
 
 
-def _synth(schema: dict, spec: dict, depth: int = 0):
+def _synth(schema: dict, spec: dict, depth: int = 0):  # noqa: C901 — شاخه‌بندی ذاتیِ ساخت بدنه از JSON Schema
     """بدنهٔ حداقلی ولی **معتبر**؛ همهٔ propertyها پر می‌شوند تا guard نقش صدا زده شود.
 
     چرا همه و نه فقط `required`: در Pydantic نسخهٔ این پروژه، برخی مدل‌ها در OpenAPI
@@ -214,7 +219,7 @@ def _synth(schema: dict, spec: dict, depth: int = 0):
     با ۴۲۲ به‌جای ۴۰۳). پرکردن همهٔ فیلدها این ابهام را دور می‌زند.
     """
     schema = _resolve(schema, spec, depth)
-    if "enum" in schema and schema["enum"]:
+    if schema.get("enum"):
         return schema["enum"][0]
     kind = schema.get("type")
     if kind == "object" or "properties" in schema:
@@ -246,7 +251,7 @@ def _synth(schema: dict, spec: dict, depth: int = 0):
         max_length = schema.get("maxLength")
         min_length = schema.get("minLength") or 3
         return "x" * min(min_length, max_length or min_length)
-    if "anyOf" in schema and schema["anyOf"]:
+    if schema.get("anyOf"):
         return _synth(schema["anyOf"][0], spec, depth + 1)
     return {}
 
@@ -333,6 +338,12 @@ def test_allowed_cell_is_not_authentication_error(
     assert response.status_code != 401, (
         f"{method} {path} با نقش {role}: توکن معتبر رد شد (۴۰۱) — {response.text[:200]}"
     )
+    if response.status_code != 403:
+        # ۵xx یعنی crash؛ «۲۰۰ نبودن» مجوز نیست.
+        assert response.status_code in ALLOWED_STATUS, (
+            f"{method} {path} با نقش {role}: policy مجاز می‌داند ولی HTTP داد "
+            f"{response.status_code} (مجاز: {sorted(ALLOWED_STATUS)}) — {response.text[:200]}"
+        )
     if response.status_code == 403:
         assert cell_key in ALLOWED_403_RATCHET, (
             f"{method} {path} با نقش {role}: policy مجاز می‌داند ولی HTTP ۴۰۳ داد "

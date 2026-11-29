@@ -1,0 +1,47 @@
+# G14 mutation proofs — head 01f1cb2
+# فایل جهش‌داده: mp-app/backend/security/rbac.py
+# sha256 قبل: 73598d955c16f6ca0634248af1f40b1a0dffe8bdf729da9a0c7c0bab6938f2df
+
+===== M31 — حذف ردیف DENY کوچ روی /members/me/checkins =====
+$ python3 -c '<replace '("coach", "/api/v1/members/me/checkins", "*"),' -> '(delete)'>'
+$ python -m pytest tests/integration/test_sec09_policy_gate.py -q
+E       AssertionError: 1 سلول سیاست با artifact نمی‌خواند:
+E           GET /api/v1/members/me/checkins [coach] artifact=deny policy=allow
+E       assert not ['GET /api/v1/members/me/checkins [coach] artifact=deny policy=allow']
+E           AssertionError: GET /api/v1/members/me/checkins با نقش coach: سیاست مجاز می‌داند، artifact نه
+E           assert not True
+E            +  where True = <function enforce at 0x7f9181769f80>('coach', '/api/v1/members/me/checkins', 'GET')
+E            +    where <function enforce at 0x7f9181769f80> = rbac.enforce
+E            +    and   '/api/v1/members/me/checkins' = _runtime_path('/api/v1/members/me/checkins')
+E           AssertionError: سیاست به coach اجازهٔ GET /api/v1/members/me/checkins می‌دهد — دادهٔ حضور شخصی
+E           assert not True
+E            +  where True = <function enforce at 0x7f9181769f80>('coach', '/api/v1/members/me/checkins', 'GET')
+E            +    where <function enforce at 0x7f9181769f80> = rbac.enforce
+FAILED tests/integration/test_sec09_policy_gate.py::test_policy_matches_artifact_for_every_cell
+FAILED tests/integration/test_sec09_policy_gate.py::test_denied_cells_are_denied_by_policy
+# exit=1 ⇒ قرمز ✔
+
+===== M32 — خنثی‌کردن بلوک _DENY_TAIL (۲۸ سلول super_admin_only) =====
+$ python3 -c '<replace 'DENIES += _DENY_TAIL' -> '# MUTATION: DENIES += _DENY_TAIL'>'
+$ python -m pytest tests/integration/test_sec09_policy_gate.py -q
+E       AssertionError: 28 سلول سیاست با artifact نمی‌خواند:
+E           GET /api/v1/admin/retention [manager] artifact=deny policy=allow
+E           GET /api/v1/admin/retention [admin] artifact=deny policy=allow
+E           POST /api/v1/admin/retention/run [manager] artifact=deny policy=allow
+E           POST /api/v1/admin/retention/run [admin] artifact=deny policy=allow
+E           GET /api/v1/admin/users [manager] artifact=deny policy=allow
+E           GET /api/v1/admin/users [admin] artifact=deny policy=allow
+E           DELETE /api/v1/admin/users/{user_id}/role [manager] artifact=deny policy=allow
+E           DELETE /api/v1/admin/users/{user_id}/role [admin] artifact=deny policy=allow
+E           POST /api/v1/admin/users/{user_id}/role [manager] artifact=deny policy=allow
+E           POST /api/v1/admin/users/{user_id}/role [admin] artifact=deny policy=allow
+E           POST /api/v1/shop/change-requests/{request_id}/review [reception] artifact=deny policy=allow
+E           POST /api/v1/shop/change-requests/{request_id}/review [manager] artifact=deny policy=allow
+E           POST /api/v1/shop/change-requests/{request_id}/review [admin] artifact=deny policy=allow
+# exit=1 ⇒ قرمز ✔
+
+===== بازگردانی =====
+$ cp /tmp/rbac.bak security/rbac.py && sha256sum
+security/rbac.py: OK (73598d955c16f6ca0634248af1f40b1a0dffe8bdf729da9a0c7c0bab6938f2df)
+$ python -m pytest tests/integration/test_sec09_policy_gate.py -q
+6 passed, 1 warning in 0.80s

@@ -186,6 +186,27 @@ POLICIES: list[tuple[str, str, str]] = [
     ("manager", "/api/v1/shop/*", "GET"),
     ("admin", "/api/v1/shop/*", "*"),
     ("super_admin", "/api/v1/shop/*", "*"),
+    # ── G14 (دور ۱۱) — ۱۵ سلولی که سیاست از artifact تنگ‌تر بود. این مسیرها با
+    # dependency نقش (نه با casbin) محافظت می‌شدند: HTTP برای هر سه نقش مجاز
+    # بود ولی `enforce` «نه» می‌گفت؛ یعنی اگر روزی guard سراسری policy روشن
+    # شود، نشست/تغییر شمارهٔ همین نقش‌ها می‌شکست. رفتار HTTP عوض نمی‌شود
+    # (سرویس صاحبِ رکورد را از توکن می‌گیرد)؛ فقط دو لایه هم‌داستان می‌شوند.
+    ("member", "/api/v1/auth/sessions", "GET"),
+    ("coach", "/api/v1/auth/sessions", "GET"),
+    ("reception", "/api/v1/auth/sessions", "GET"),
+    ("coach", "/api/v1/auth/sessions/*", "DELETE"),
+    ("reception", "/api/v1/auth/sessions/*", "DELETE"),
+    ("coach", "/api/v1/auth/logout-all", "POST"),
+    ("reception", "/api/v1/auth/logout-all", "POST"),
+    ("member", "/api/v1/auth/phone-change/request", "POST"),
+    ("coach", "/api/v1/auth/phone-change/request", "POST"),
+    ("reception", "/api/v1/auth/phone-change/request", "POST"),
+    ("member", "/api/v1/auth/phone-change/verify-old", "POST"),
+    ("coach", "/api/v1/auth/phone-change/verify-old", "POST"),
+    ("reception", "/api/v1/auth/phone-change/verify-old", "POST"),
+    ("member", "/api/v1/auth/phone-change/confirm", "POST"),
+    ("coach", "/api/v1/auth/phone-change/confirm", "POST"),
+    ("reception", "/api/v1/auth/phone-change/confirm", "POST"),
 ]
 
 # ── M59: سلسله‌مراتب و مسیرهای ارتقای نقش ──
@@ -196,6 +217,28 @@ ROLE_INHERITANCE: list[tuple[str, str]] = [
     ("admin", "manager"),
     ("manager", "coach"),
     ("manager", "reception"),
+]
+
+# ── G14 (دور ۱۱) — مسیرهای `super_admin_only` که policy با wildcard «/*» به
+# کارکنان می‌داد (۲۸ سلول). رفتار HTTP عوض نمی‌شود (روت با require_roles بسته
+# است)؛ لایهٔ سیاست هم بسته می‌شود تا حذف guard روت به ارتقای دسترسی تبدیل نشود.
+_SUPER_ADMIN_ONLY: tuple[tuple[str, str], ...] = (
+    ("/api/v1/admin/retention", "*"),
+    ("/api/v1/admin/retention/*", "*"),
+    ("/api/v1/admin/users", "*"),
+    ("/api/v1/admin/users/*", "*"),
+    ("/api/v1/shop/products", "POST"),
+    ("/api/v1/shop/products/*", "PATCH"),
+    ("/api/v1/shop/gateways", "POST"),
+    ("/api/v1/shop/gateways/*", "PUT"),
+    ("/api/v1/shop/prices", "POST"),
+    ("/api/v1/shop/change-requests/*/review", "*"),
+)
+_DENY_TAIL: list[tuple[str, str, str]] = [
+    (role, obj, act) for role in ("manager", "admin") for obj, act in _SUPER_ADMIN_ONLY
+]
+_DENY_TAIL += [
+    ("reception", obj, act) for obj, act in _SUPER_ADMIN_ONLY if obj.startswith("/api/v1/shop")
 ]
 
 # ردِ صریح (D-004) — بر allow مقدم است؛ برای حفظ معنای قدیمیِ guardهای ترکیبی:
@@ -249,6 +292,7 @@ DENIES: list[tuple[str, str, str]] = [
     ("member", "/api/v1/shop/change-requests/*", "POST"),
     ("member", "/api/v1/shop/orders/*", "PATCH"),
 ]
+DENIES += _DENY_TAIL
 
 
 def _build_enforcer() -> casbin.Enforcer:

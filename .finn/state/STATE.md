@@ -2,6 +2,18 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## ROUND 11 — بستهٔ A/۱: G14 `SEC09_POLICY_DENIED` (لایهٔ سیاست)
+
+- گیت تازه: `mp-app/backend/tests/integration/test_sec09_policy_gate.py` — ۶ تست، ۹۷۸ سلول
+  (`rbac.enforce` مستقیم، بدون HTTP). `ALLOWED_STATUS = {200,201,204,400,404,409,422}` قفل شد.
+- اولین اجرا ۴۳ واگرایی سیاست↔artifact نشان داد:
+  - ۲۸ سلول `super_admin_only` با wildcard سیاست باز بود ⇒ `_SUPER_ADMIN_ONLY` + `DENIES += _DENY_TAIL`
+    (مدیر/ادمین و برای فروشگاه پذیرش). HTTP تغییری نکرد؛ لایهٔ دوم بسته شد.
+  - ۱۵ سلول (نشست/تغییر شماره) سیاست تنگ‌تر از کد بود ⇒ ۱۵ ردیف allow صریح.
+- mutation: M31 (حذف DENY کوچ) ۳ failed · M32 (خنثی‌کردن `_DENY_TAIL`) ۲ failed · بازگردانی sha256 OK.
+- `SEC-09` پس از تغییر: ۹۷۹ passed. `GATE_COVERAGE=14/14`.
+- شاهد: `evidence/2026-11-27/SEC-09-POLICY/`.
+
 ## ROUND 10 — فاز C: کشف پویای گیت‌ها (P0) + SEC-09 (۹۷۸ سلول) + گیت PRIV (2026-11-29 UTC)
 
 ROUND=10 (فاز C)

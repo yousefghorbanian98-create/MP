@@ -1,0 +1,12 @@
+# ROUND 11 — بستهٔ A/۱: G14 SEC09_POLICY_DENIED + AUTOPILOT
+docs/MuscleParadise/AUTOPILOT.md
+docs/MuscleParadise/STATE-AUTOPILOT.md
+docs/MuscleParadise/GATES-INDEX.md
+.finn/state/STATE.md
+mp-app/backend/security/rbac.py
+mp-app/backend/tests/integration/test_sec09_policy_gate.py
+mp-app/backend/tests/integration/test_sec09_role_matrix.py
+evidence/2026-11-27/SEC-09-POLICY/result.md
+evidence/2026-11-27/SEC-09-POLICY/mutation-proof.txt
+evidence/2026-11-27/log.txt
+scripts/allowlists/ROUND-11.txt
