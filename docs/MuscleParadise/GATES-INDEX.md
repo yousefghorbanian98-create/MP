@@ -20,6 +20,7 @@
 | G12 | `SEC09_ROLE_MATRIX` | `mp-app/backend/tests/integration/test_sec09_role_matrix.py` | ۹۷۹ | M28 |
 | G13 | `RETENTION_POLICY_HONOURED` | `mp-app/backend/tests/integration/test_retention_gate.py` | ۳ | M29 |
 | G14 | `SEC09_POLICY_DENIED` | `mp-app/backend/tests/integration/test_sec09_policy_gate.py` | ۶ | M31, M32 |
+| G15 | `SENSITIVE_FIELD_SCOPING` | `mp-app/backend/tests/integration/test_sensitive_field_gate.py` | ۴ | M33, M34 |
 
 > **کشف پویا (دور ۱۰):** `tests/gateIndexGate.test.tsx` فهرست دستی ندارد؛ همهٔ
 > فایل‌های `tests/*Gate.test.ts(x)` را می‌کشد و **دو طرفه** می‌سنجد (کشف‌شده⊆فهرست و

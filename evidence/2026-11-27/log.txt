@@ -1,1 +1,2 @@
 2026-11-27 · ROUND 11 (بستهٔ A/۱) · G14 SEC09_POLICY_DENIED: 978 سلول در لایهٔ سیاست، 43 واگرایی پیدا و بسته شد (28 DENY super_admin_only + 15 allow نشست/تلفن)، M31/M32 قرمز، SEC-09 979 passed.
+2026-11-27 · ROUND 12 (بستهٔ A/۲) · G15 SENSITIVE_FIELD_SCOPING: 340 GET، صفر کلید ممنوع، PII_SCOPE چهارمسیره، مالکیت افقی 403، M33/M34 قرمز.

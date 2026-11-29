@@ -1,0 +1,39 @@
+# G15 mutation proofs — head 41b2c6e
+# فایل جهش‌داده: mp-app/backend/modules/admin/analytics.py (members_summary)
+# sha256 قبل: 7d03a033ac6e03334465124d6dc8ccaa4cf7465625413ea5eb88bfe40ddb10ff
+
+===== M33 — افزودن emergency_contact به items ⇒ خارج از PII_SCOPE مجاز این مسیر =====
+$ python3 -c '<insert field into members_summary items>'
+$ python -m pytest tests/integration/test_sensitive_field_gate.py -q
+E       AssertionError: 35 نشت PII خارج از قلمرو اعلام‌شده (PII_SCOPE):
+E           GET /api/v1/admin/members-summary [coach] → items[0].emergency_contact
+E           GET /api/v1/admin/members-summary [coach] → items[1].emergency_contact
+E           GET /api/v1/admin/members-summary [coach] → items[2].emergency_contact
+E           GET /api/v1/admin/members-summary [coach] → items[3].emergency_contact
+E           GET /api/v1/admin/members-summary [coach] → items[4].emergency_contact
+E           GET /api/v1/admin/members-summary [coach] → items[5].emergency_contact
+E           GET /api/v1/admin/members-summary [coach] → items[6].emergency_contact
+E           GET /api/v1/admin/members-summary [reception] → items[0].emergency_contact
+E           GET /api/v1/admin/members-summary [reception] → items[1].emergency_contact
+# exit=1 ⇒ قرمز ✔
+
+===== M34 — افزودن کلید ممنوع password_hash به پاسخ ⇒ FORBIDDEN_KEYS باید بگیرد =====
+$ python3 -c '<insert field into members_summary items>'
+$ python -m pytest tests/integration/test_sensitive_field_gate.py -q
+E       AssertionError: 10 کلید ممنوع در پاسخ‌ها:
+E           GET /api/v1/admin/members-summary [coach] → items[0].password_hash
+E           GET /api/v1/admin/members-summary [coach] → items[1].password_hash
+E           GET /api/v1/admin/members-summary [reception] → items[0].password_hash
+E           GET /api/v1/admin/members-summary [reception] → items[1].password_hash
+E           GET /api/v1/admin/members-summary [manager] → items[0].password_hash
+E           GET /api/v1/admin/members-summary [manager] → items[1].password_hash
+E           GET /api/v1/admin/members-summary [admin] → items[0].password_hash
+E           GET /api/v1/admin/members-summary [admin] → items[1].password_hash
+E           GET /api/v1/admin/members-summary [super_admin] → items[0].password_hash
+# exit=1 ⇒ قرمز ✔
+
+===== بازگردانی =====
+$ cp /tmp/analytics.bak modules/admin/analytics.py && sha256sum
+modules/admin/analytics.py: OK (7d03a033ac6e03334465124d6dc8ccaa4cf7465625413ea5eb88bfe40ddb10ff)
+$ python -m pytest tests/integration/test_sensitive_field_gate.py -q
+4 passed, 1 warning in 6.10s

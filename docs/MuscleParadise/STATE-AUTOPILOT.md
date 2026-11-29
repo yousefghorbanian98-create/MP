@@ -27,7 +27,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 
 ### دور ۱۲ — G15 `SENSITIVE_FIELD_SCOPING` + SEC-02…08
 
-- [ ] G15: نشت محتوای پاسخ ۲۰۰ (فیلد حساس فقط برای نقش مجاز، وگرنه حذف/redact)
+- [x] G15: نشت محتوای پاسخ ۲۰۰ — ۳۴۰ GET، `FORBIDDEN_KEYS` + `PII_SCOPE` (`test_sensitive_field_gate.py`)
 - [ ] SEC-02 — ماتریس grant مالی و حساس (تست: grant نبود ⇒ ۴۰۳، با fixture)
 - [ ] SEC-03 — owner-only نقش/grant (`/admin/permissions`, `/admin/users/*/role`)
 - [ ] SEC-04 — policy نشست (چرخه، ابطال، `ver`)
@@ -75,6 +75,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 
 ## ثبت تصمیم‌ها و مسدودها
 
+- `OWNER_DECISION: PII scope` — آیا مربی باید تلفن اعضا را در `admin/members-summary` ببیند؟ (فعلاً می‌بیند و قفل شده)
 - `OWNER_DECISION: ADR-008` — retention برای `phone_change_challenges` تا تصویب ADR پیاده نمی‌شود (گیت `RETENTION_POLICY_HONOURED` فعال است).
 - `OWNER_DECISION: POST /payments/{id}/verify` — ثبت actor/reason و برنامهٔ cross-branch.
 - `DEVICE_REQUIRED: SEC-10` بازبین امنیتی مستقل.

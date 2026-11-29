@@ -2,6 +2,18 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## ROUND 12 — بستهٔ A/۲: G15 `SENSITIVE_FIELD_SCOPING` (محتوای پاسخ)
+
+- گیت تازه: `mp-app/backend/tests/integration/test_sensitive_field_gate.py` — ۴ تست، ۳۴۰ درخواست GET
+  (۹۹ operation × نقش مجاز). `FORBIDDEN_KEYS` (رمز/OTP/هش نشست/کارت) و `PII_SCOPE` قفل شدند.
+- صفر کلید ممنوع در کل sweep؛ PII فقط در چهار مسیر اعلام‌شده (`members/me`, `auth/me`,
+  `admin/members-summary`→phone، `admin/users`→phone، `reports/confidential`→phone/birth_date).
+- مالکیت افقی: عضو A روی رکورد عضو B ⇒ ۴۰۳ (تست مثبت هم دارد تا گیت با بستن همه سبز نشود).
+- mutation: M33 (`emergency_contact` در خلاصهٔ اعضا) قرمز · M34 (`password_hash`) قرمز · بازگردانی OK.
+- `OWNER_DECISION`: دامنهٔ نقش برای دیدن تلفن اعضا در `admin/members-summary` (فعلاً coach هم می‌بیند؛
+  رفتار امروز قفل شده نه رفتار حدسی). `GATE_COVERAGE=15/15`.
+- شاهد: `evidence/2026-11-27/SENSITIVE-FIELDS/`.
+
 ## ROUND 11 — بستهٔ A/۱: G14 `SEC09_POLICY_DENIED` (لایهٔ سیاست)
 
 - گیت تازه: `mp-app/backend/tests/integration/test_sec09_policy_gate.py` — ۶ تست، ۹۷۸ سلول
