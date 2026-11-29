@@ -68,8 +68,23 @@ jobs:
 
       - name: docker compose up (QA-06)
         run: |
-          set -euo pipefail
-          $COMPOSE up -d --wait --wait-timeout 600
+          set -o pipefail
+          # چرا این‌قدر سخت‌گیرانه؟ لاگ این job در محیط ما قابل خواندن نیست
+          # (results-receiver بلاک است)؛ پس خطا باید به **annotation** و **step summary**
+          # تبدیل شود، وگرنه فقط می‌دانیم «قرمز شد» و نه چرا.
+          $COMPOSE config > /tmp/compose-config.txt 2>&1 || true
+          if ! $COMPOSE up -d --wait --wait-timeout 600 2>&1 | tee /tmp/up.log; then
+            tail -25 /tmp/up.log | while IFS= read -r line; do
+              echo "::error title=compose up::${line}"
+            done
+            {
+              echo "### docker compose up failed"
+              echo '```'
+              tail -80 /tmp/up.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           $COMPOSE ps
 
       - name: Health and readiness
@@ -183,6 +198,8 @@ jobs:
         with:
           name: staging-evidence-${{ github.run_id }}
           path: |
+            /tmp/up.log
+            /tmp/compose-config.txt
             /tmp/ready.json
             /tmp/metrics.txt
             /tmp/rules.json
