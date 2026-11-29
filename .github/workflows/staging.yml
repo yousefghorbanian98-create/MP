@@ -113,9 +113,11 @@ jobs:
           # نام‌های واقعی را چاپ کن: اگر یک سری نبود، لاگ باید بگوید چه چیزی بود.
           grep -oE '^mp_[a-z_]+' /tmp/metrics.txt | sort -u | tr '\n' ' ' || true
           echo
+          names=$(grep -oE '^[a-z_]+' /tmp/metrics.txt | sort -u | tr '\n' ' ')
+          echo "series: $names"
           for m in mp_ready mp_db_up mp_jobs_pending mp_jobs_processed_total; do
             if ! grep -qE "^${m} " /tmp/metrics.txt; then
-              echo "::error::$m در scrape نیست"
+              echo "::error title=metrics::${m} در scrape نیست · bytes=$(wc -c < /tmp/metrics.txt) · series=${names}"
               exit 1
             fi
           done
