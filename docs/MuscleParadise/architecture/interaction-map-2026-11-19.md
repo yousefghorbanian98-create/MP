@@ -95,7 +95,7 @@ python3 scripts/interaction_map.py --check
 | POST | `/api/v1/classes/book` | permission | member, coach, manager, admin, super_admin | بله |
 | POST | `/api/v1/classes/cancel` | permission | member, coach, manager, admin, super_admin | بله |
 
-تست: `mp-app/studio/tests/staffClasses.test.tsx`
+تست: `mp-app/studio/tests/staffClassesGate.test.tsx`
 
 ### Dashboard
 
@@ -251,7 +251,7 @@ python3 scripts/interaction_map.py --check
 | chat | `POST /api/v1/chat/conversations/*/read` | permission | member, coach, manager, admin, super_admin | بله | 1 فایل |
 | checkin | `GET /api/v1/face/privacy-notice` | permission | member, coach, reception, manager, admin, super_admin | بله | 3 فایل |
 | checkin | `GET /api/v1/face/qr-token` | permission | member, coach, manager, admin, super_admin | بله | 3 فایل |
-| checkin | `GET /api/v1/members/me/checkins` | permission | member, coach, reception, manager, admin, super_admin | بله | 3 فایل |
+| checkin | `GET /api/v1/members/me/checkins` | permission | member | بله | 3 فایل |
 | checkin | `GET /api/v1/members/me/face-consent` | permission | member, coach, reception, manager, admin, super_admin | بله | 3 فایل |
 | checkin | `POST /api/v1/face/consent` | permission | member, coach, reception, manager, admin, super_admin | بله | 3 فایل |
 | classes | — | — | — | — | دارد |
@@ -300,12 +300,12 @@ python3 scripts/interaction_map.py --check
 
 | نقش | تعداد endpoint | نمونهٔ سطح‌ها |
 |---|---|---|
-| admin | 109 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
-| coach | 79 | Assessment، Chat، CheckIn، Classes، Dashboard، MemberAccount |
-| manager | 109 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| admin | 108 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| coach | 78 | Assessment، Chat، CheckIn، Classes، Dashboard، MemberAccount |
+| manager | 108 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
 | member | 81 | Assessment، Chat، Classes، Finance، MemberAccount، Members |
-| reception | 53 | Assessment، CheckIn، Classes، Dashboard، Finance، MemberAccount |
-| super_admin | 116 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| reception | 52 | Assessment، CheckIn، Classes، Dashboard، Finance، MemberAccount |
+| super_admin | 115 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
 
 ## محدودیت صریح
 

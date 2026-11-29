@@ -2121,12 +2121,7 @@
     "owner_scope"
    ],
    "roles": [
-    "member",
-    "coach",
-    "reception",
-    "manager",
-    "admin",
-    "super_admin"
+    "member"
    ],
    "always_roles": [],
    "anonymous": "never"

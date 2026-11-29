@@ -1,0 +1,18 @@
+# GATE_INDEX_COMPLETE (کشف پویا) — اثبات جهش (ROUND 10 · P0)
+branch: arena/3c08bfbd-mp · base_sha: ec9bf14
+gate: mp-app/studio/tests/gateIndexGate.test.tsx (+ tests/helpers/gateIndex.ts)
+
+== baseline ==
+      Tests  4 passed (4)
+
+== MUTATION M27 — همان آزمایش دستی داور: فایل تازهٔ gیت بدون ثبت در فهرست ==
+   × GATE_INDEX_COMPLETE > رگرسیون خودِ گیت: فایل تازهٔ ثبت‌نشده باید قرمز شود 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+[31m+   "گیت کشف‌شده در فهرست نیست: mp-app/studio/tests/zzNewGate.test.tsx",[39m
+     70|     expect(problems.some((p) => p.includes("zzNewGate.test.tsx"))).toB…
+     72|     expect(discovered.some((file) => file.includes("zzNewGate"))).toBe…
+      Tests  2 failed | 2 passed (4)
+
+== بازگشت: فایل حذف شد و گیت سبز ==
+      Tests  4 passed (4)
+restore: tests/gateIndexGate.test.tsx: OK

@@ -343,7 +343,7 @@
         }
       ],
       "tests": [
-        "mp-app/studio/tests/staffClasses.test.tsx"
+        "mp-app/studio/tests/staffClassesGate.test.tsx"
       ]
     },
     {
@@ -1587,12 +1587,7 @@
             "permission"
           ],
           "roles": [
-            "member",
-            "coach",
-            "reception",
-            "manager",
-            "admin",
-            "super_admin"
+            "member"
           ]
         },
         {

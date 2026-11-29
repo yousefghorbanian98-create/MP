@@ -1,95 +1,75 @@
 /**
- * GATE_INDEX_COMPLETE — G13 (دور ۹/۹، بستن استیج).
+ * GATE_INDEX_COMPLETE — G11 (دور ۹) + بازنویسی P0 دور ۱۰.
  *
- * کلاس خطا: دروازهٔ برداری در سکوت حذف/خالی شود. فهرست `docs/MuscleParadise/GATES-INDEX.md`
- * مرجع است؛ این گیت هر ردیف را به فایل واقعی و شمار تست واقعی وصل می‌کند.
+ * # شکافی که داور پیدا کرد (دور ۹)
  *
- * قفل‌ها:
- *   ۱. هر فایل فهرست‌شده موجود است و ≥۲ تست (`it(`) دارد.
- *   ۲. فهرست کامل است: ۱۱ گیت و همهٔ فایل‌های جهش‌دار در جدول هستند.
- *   ۳. فهرست تکراری/مسیر ناموجود ندارد.
- *   ۴. فایل‌های جهش (evidence) برای هر گیت نام‌برده شده‌اند.
+ * نسخهٔ اول یک فهرست دستی داشت: `EXPECTED_GATE_TEST_FILES = [...۱۱ مسیر...]`.
+ * پس فقط می‌سنجید «این ۱۱ نام در جدول هستند»، نه «هر گیت موجود در مخزن در جدول
+ * ثبت شده». اثبات داور: ساخت `zzNewGate.test.tsx` ⇒ گیت **سبز** ماند.
+ *
+ * # قفل تازه (دو طرفه، پویا)
+ *
+ *   ۱. کشف: هر `tests/*Gate.test.ts(x)` باید در `GATES-INDEX.md` باشد.
+ *   ۲. هر ردیف فهرست باید فایل موجود و ≥۲ تست داشته باشد.
+ *   ۳. هر ردیف Studio باید نامش الگوی `*Gate.test.ts(x)` را رعایت کند (یکدستی).
+ *   ۴. پوشش نباید بی‌صدا کوچک شود: تعداد فایل‌های کشف‌شده ≥ ۱۰.
+ *   ۵. رگرسیون خودِ گیت: با ورودی سنتتیک (`zzNewGate.test.tsx`) باید قرمز شود.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { coverageProblems, discoverGateFiles, parseIndex } from "./helpers/gateIndex";
 
 const ROOT = join(process.cwd(), "..", "..");
+const TESTS_DIR = join(process.cwd(), "tests");
 const INDEX = join(ROOT, "docs", "MuscleParadise", "GATES-INDEX.md");
+const BACKEND_GATE = "mp-app/backend/tests/integration/test_staff_ownership_gate.py";
 
-interface Row {
-  id: string;
-  gate: string;
-  file: string;
+const discovered = discoverGateFiles(TESTS_DIR, "mp-app/studio/tests");
+const rows = parseIndex(readFileSync(INDEX, "utf8"));
+const exists = (path: string) => existsSync(join(ROOT, path));
+
+function testCount(file: string): number {
+  const source = readFileSync(join(ROOT, file), "utf8");
+  // TS: `it(` — Python: `def test_`.
+  return file.endsWith(".py")
+    ? (source.match(/^def test_/gm) ?? []).length
+    : (source.match(/\bit\(/g) ?? []).length;
 }
-
-function parseIndex(): Row[] {
-  const text = readFileSync(INDEX, "utf8");
-  const rows: Row[] = [];
-  for (const line of text.split("\n")) {
-    const cells = line.split("|").map((c) => c.trim());
-    // | G1 | `GATE` | `path` | n | mutations |
-    if (cells.length >= 6 && /^G\d+$/.test(cells[1])) {
-      rows.push({ id: cells[1], gate: cells[2].replace(/`/g, ""), file: cells[3].replace(/`/g, "") });
-    }
-  }
-  return rows;
-}
-
-/** فایل‌های تست گیت که باید در فهرست باشند (ratchet صریح، نه کشف پویا). */
-const EXPECTED_GATE_TEST_FILES = [
-  "mp-app/backend/tests/integration/test_staff_ownership_gate.py",
-  "mp-app/studio/tests/staffRouteMap.test.ts",
-  "mp-app/studio/tests/uiLibrary.test.ts",
-  "mp-app/studio/tests/memberChat.test.tsx",
-  "mp-app/studio/tests/paymentNoApproveGate.test.ts",
-  "mp-app/studio/tests/staffClasses.test.tsx",
-  "mp-app/studio/tests/receiptReviewGate.test.tsx",
-  "mp-app/studio/tests/programReviewGate.test.tsx",
-  "mp-app/studio/tests/moneySourceGate.test.tsx",
-  "mp-app/studio/tests/a11yKeyboardGate.test.tsx",
-  "mp-app/studio/tests/gateIndexGate.test.tsx",
-];
 
 describe("GATE_INDEX_COMPLETE", () => {
-  const rows = parseIndex();
-
-  it("هر ردیف فهرست به فایل موجود و ≥۲ تست اشاره می‌کند", () => {
-    const problems: string[] = [];
-    for (const row of rows) {
-      const abs = join(ROOT, row.file);
-      if (!existsSync(abs)) {
-        problems.push(`${row.id}: فایل ناموجود ${row.file}`);
-        continue;
-      }
-      const source = readFileSync(abs, "utf8");
-      // TS: `it(` — Python: `def test_`.
-      const tests = row.file.endsWith(".py")
-        ? (source.match(/^def test_/gm) ?? []).length
-        : (source.match(/\bit\(/g) ?? []).length;
-      if (tests < 2) problems.push(`${row.id}: فقط ${tests} تست در ${row.file}`);
-    }
-    expect(problems).toEqual([]);
+  it("هر گیت کشف‌شده در فهرست است و هر ردیف فایل موجود دارد (دو طرفه)", () => {
+    expect(coverageProblems(discovered, rows, exists)).toEqual([]);
   });
 
-  it("فهرست کامل است و ردیف تکراری ندارد", () => {
+  it("پوشش کوچک نمی‌شود: حداقل ۱۰ فایل گیت و ۱۱ ردیف، بدون شناسهٔ تکراری", () => {
+    expect(discovered.length).toBeGreaterThanOrEqual(10);
     expect(rows.length).toBeGreaterThanOrEqual(11);
-    const ids = rows.map((r) => r.id);
+    const ids = rows.map((row) => row.id);
     expect(new Set(ids).size).toBe(ids.length);
-    const files = rows.map((r) => r.file);
-    for (const expected of EXPECTED_GATE_TEST_FILES) {
-      expect(files).toContain(expected);
-    }
+    // گیت بک‌اند (pytest) در پوشهٔ Studio نیست ولی باید ثبت و موجود باشد.
+    expect(rows.map((row) => row.file)).toContain(BACKEND_GATE);
+    expect(exists(BACKEND_GATE)).toBe(true);
   });
 
-  it("هر گیت ستون جهش دارد (اثبات قرمز) و ستون خالی نیست", () => {
-    const text = readFileSync(INDEX, "utf8");
-    const mutationRows = text.split("\n").filter((l) => /^\|\s*G\d+\s*\|/.test(l));
-    expect(mutationRows.length).toBeGreaterThanOrEqual(11);
-    for (const line of mutationRows) {
-      const cells = line.split("|").map((c) => c.trim());
-      const mutations = cells[5] ?? "";
-      expect(mutations.length).toBeGreaterThan(0);
+  it("هر ردیف ≥۲ تست واقعی و ستون جهش غیرخالی دارد", () => {
+    const thin: string[] = [];
+    const mutationless: string[] = [];
+    for (const row of rows) {
+      if (testCount(row.file) < 2) thin.push(`${row.id}: ${row.file}`);
+      if (!row.mutations) mutationless.push(row.id);
     }
+    expect(thin).toEqual([]);
+    expect(mutationless).toEqual([]);
+  });
+
+  it("رگرسیون خودِ گیت: فایل تازهٔ ثبت‌نشده باید قرمز شود", () => {
+    // همان آزمایش دستیِ داور، خودکار و بدون نوشتن فایل روی دیسک.
+    const synthetic = [...discovered, "mp-app/studio/tests/zzNewGate.test.tsx"];
+    const problems = coverageProblems(synthetic, rows, exists);
+    expect(problems.some((p) => p.includes("zzNewGate.test.tsx"))).toBe(true);
+    // و کشف واقعی نباید همچین فایلی ببیند.
+    expect(discovered.some((file) => file.includes("zzNewGate"))).toBe(false);
+    expect(readdirSync(TESTS_DIR).some((name) => name.startsWith("zzNewGate"))).toBe(false);
   });
 });

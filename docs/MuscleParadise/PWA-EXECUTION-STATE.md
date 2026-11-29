@@ -18,6 +18,21 @@ LAST_KNOWN_EVIDENCE=evidence/2026-11-27/MEM-03/current-run.md و فایل‌ها
 
 در تعارض، تصمیم scope با ADR/تصمیم مالک، متن acceptance با کارت canonical، رفتار با کد و تست همان مسیر، و status اجرایی با آخرین شاهد پالایش‌شده تعیین می‌شود. Snapshotهای تاریخی، دیاگرام‌ها، screenshotها، artifact package، mock، skipped test و CI روی SHA دیگر acceptance محصول را ثابت نمی‌کنند.
 
+## ROUND 10 — فاز C: کشف پویا (P0) · SEC-09 ۹۷۸ سلول · گیت PRIV
+
+```text
+SEC_GATED=978 · NEW_GATES=2 (G12, G13) · GATE_COVERAGE=13/13 · DYNAMIC=yes
+backend 2408 passed | 3 skipped | 0 failed · studio 517 passed | 15 skipped
+```
+
+- `gateIndexGate` بازنویسی شد: کشف پویا، دو طرفه، با رگرسیون سنتتیک (`zzNewGate`).
+- `SEC-09`: هر ۱۶۳ operation × ۶ نقش با درخواست واقعی؛ یافتهٔ واقعی: policy و کد روی
+  `/members/me/checkins` نمی‌خواندند ⇒ DENY برای پنج نقش کارکنان.
+- `RETENTION_POLICY_HONOURED`: ADR-008 همچنان `Proposed`؛ سیاست ساخته نشد، گیت دوطرفه
+  + تست قرارداد `SKIP` آمادهٔ روز تصویب.
+- تصحیح مهم: «خطای از پیش موجود» دور ۹ واقعی نبود؛ interaction-map کهنه بود و اکنون ۰ خطا.
+- شاهد: `evidence/2026-11-29/{GATE-INDEX-DYNAMIC,SEC-09,PRIV-RETENTION,ROUND-10}`.
+
 ## STAGE 9 CLOSED — دور ۹/۹: GATE_INDEX_COMPLETE + گزارش پایان
 
 ```text
@@ -142,7 +157,7 @@ RELEASE=NO-GO
 ```
 
 - **MEM-15:** `MemberInbox` روی `/member/inbox`؛ `GET /notifications/member/{id}` با `id desc` و `ensure_member_scope`، خواندن با `POST /notifications/{id}/read` (ایدمپوتنت) و بازخوانی اجباری. `channel` پیش‌فرض `inapp` است و صفحه می‌گوید این «push/SMS تحویل شد» نیست؛ هیچ `POST /notifications` صدا زده نمی‌شود.
-- **STAFF-01 (الف):** `tests/staffRouteMap.test.ts` برای هر `PAGE_IDS` سه چیز می‌سنجد: مسیر `/staff/<page>`، کلید نقشهٔ `pages` در `App.tsx` با import واقعی، و تست اختصاصی. بدهی موجود (`members`, `analytics`) در `tests/staffRouteMapBaseline.json` ثبت و ratchet شده است.
+- **STAFF-01 (الف):** `tests/staffRouteCompletenessGate.test.ts` برای هر `PAGE_IDS` سه چیز می‌سنجد: مسیر `/staff/<page>`، کلید نقشهٔ `pages` در `App.tsx` با import واقعی، و تست اختصاصی. بدهی موجود (`members`, `analytics`) در `tests/staffRouteMapBaseline.json` ثبت و ratchet شده است.
 - **CHECKIN_CONTRACT:** replay=yes (`test_m65_qr_security.py:144/:156` + ایندکس یکتا `qr_jti_hash`) · expiry=yes (`:160`) · other-member=yes (`:131`).
 - **BLOCKED:** MEM-16 (outbox آفلاین) تا policy مصوب؛ تأیید فیش و فعال‌سازی اشتراک (مالی)؛ تأیید حضور توسط مربی (ایمنی).
 - **شاهد:** [`MEM-15`](../../evidence/2026-11-27/MEM-15/current-run.md) · [`STAFF-01`](../../evidence/2026-11-27/STAFF-01/current-run.md) · [`CHECKIN`](../../evidence/2026-11-27/MEM-10/checkin-contract.txt).

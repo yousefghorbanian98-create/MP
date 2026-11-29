@@ -2,6 +2,17 @@
 
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
 
+## دور ۱۰ — فاز C
+
+```text
+SEC_GATED=978 · NEW_GATES=2 · GATE_COVERAGE=13/13 (پویا) · backend 0 failed
+```
+
+- P0 بسته شد: `gateIndexGate` فهرست دستی ندارد؛ گیت تازهٔ ثبت‌نشده قرمز می‌شود.
+- `SEC-09`: ۹۷۸ سلول با HTTP واقعی؛ یک ناهم‌خوانی policy/کد پیدا و اصلاح شد.
+- PRIV: ADR-008 `Proposed` ⇒ سیاست نساختیم، گیت دوطرفه ساختیم.
+- شاهد: `evidence/2026-11-29/`.
+
 ## پایان استیج ۹ — دور ۹/۹
 
 ```text
@@ -112,7 +123,7 @@ RELEASE=NO-GO
 ```
 
 - `MemberInbox` روی `/member/inbox`: کانال `inapp` صریح، «خوانده شد» فقط پس از تأیید سرور و بازخوانی، صفر ارسال اعلان، ۴۰۳ fail-closed.
-- `tests/staffRouteMap.test.ts`: برای هر `PAGE_IDS` مسیر + رندر + تست اختصاصی؛ بدهی `members`/`analytics` در baseline ratchet ثبت شده.
+- `tests/staffRouteCompletenessGate.test.ts`: برای هر `PAGE_IDS` مسیر + رندر + تست اختصاصی؛ بدهی `members`/`analytics` در baseline ratchet ثبت شده.
 - مسیرهای عضو: `home` · `today` · `progress` · `nutrition` · `classes` · `checkin` · `payments` · `inbox` · `wallet` · `shop`.
 - شاهد: [`MEM-15`](../../evidence/2026-11-27/MEM-15/current-run.md) · [`STAFF-01`](../../evidence/2026-11-27/STAFF-01/current-run.md).
 
@@ -407,7 +418,7 @@ NEXT=شروع بررسی scope کارت MEM-03؛ پیاده‌سازی OTP اد�
 - **وضعیت:** همچنان `IN PROGRESS / GATE BLOCKED`: نگاشت سطح **interaction** (دکمه/فرم/منو → نقش/API/DB/test) و بازبینی نقش‌های کادر/admin کامل نیست و QA مستقل انجام نشده. QF-01 شروع نشده است.
 - **CI checkpoint:** run نخست `44551275122` روی `6f236a8` به‌علت یک match redacted از metadata opaque REA fail کرد؛ فقط fingerprint دقیق commit/path/rule/line به `.gitleaksignore` اضافه شد، بدون استثنای rule/path/global یا rewrite تاریخچه. commit `259a621` در run `44553561916` با هر ۸ job سبز شد؛ checkpoint سندی `ae95830` نیز در run `44555108377` با هر ۸ job (از جمله full-history Gitleaks) پاس شد؛ checkpoint سندی `9fb1ea5` در run `44557157005` و برش کد `cbd161b` (ماتریس دسترسی + رفع F1/F2) در run `44562283502` نیز هر دو با هر ۸ job سبز شدند؛ checkpoint سندی `d8e8a9b` هم در run `44564422284` هر ۸ job را موفق کرد. هر commit بعدی تا بررسی run خودش تأییدنشده است. جزئیات در گزارش QF-00 است.
 - **تصمیم‌های محصول ۲۰۲۶-۱۱-۱۹ (ثبت‌شده، بدون تغییر کد):** اپ عضو بیرون از باشگاه در دسترس است (سرور محلی + ورودی HTTPS ارزان). فروشگاه **نمایش‌محور** می‌شود: محصول/قیمت/موجودی قابل مشاهده، خرید حضوری؛ سبد و checkout در UI عضو غیرفعال و API fail-closed. کارت‌به‌کارت فقط در ساعات لایو بودن سرور؛ خارج از آن آیکون خاکستری و پیام «خارج از تایم کاری». گیت تازهٔ **Q11**: هیچ کنترل تعاملی UI از صفر کد نمی‌شود و همه از کتابخانهٔ رایگان OSS می‌آیند (نمونهٔ صریح: کلیدهای اعطای قابلیت به ادمین در QF-03/QF-04). جزئیات در [TODO بخش J](TODO-CLOUD-FINANCE-ACCESS.md) و [برنامهٔ QF](PLAN-FINN-ECC-MICROLOOPS-QA.md).
-- **Q11 انجام‌شده (۲۰۲۶-۱۱-۱۹):** `antd@5.29.3` + `@ant-design/cssinjs@1.24.0` + `@ant-design/icons@5.6.1` + `react-multi-date-picker@4.5.2` نصب شدند (همه MIT، بدون تلمتری). ریشهٔ Studio با `StyleProvider layer` و `ConfigProvider direction="rtl" locale={faIR}` بسته شد؛ ۸ `<select>`، ۳ دیالوگ دست‌ساز و ۲ `<input type="date">` به کامپوننت کتابخانه مهاجرت کردند و شمارش دست‌ساز در `src/` به صفر رسید (بودجهٔ ratchet: `tests/uiControlBudget.json`). گیت `tests/uiLibrary.test.ts` و شاهد جلالی `tests/jalaliDate.test.tsx` اضافه شدند؛ ۲۳۴ تست سبز. جدول کامل انتخاب/رد: [UI-CONTROLS-Q11](UI-CONTROLS-Q11.md). کامیت‌ها: `781219a` و `19fd9e6`؛ CI اجرای `44600653345` ۸/۸ سبز.
+- **Q11 انجام‌شده (۲۰۲۶-۱۱-۱۹):** `antd@5.29.3` + `@ant-design/cssinjs@1.24.0` + `@ant-design/icons@5.6.1` + `react-multi-date-picker@4.5.2` نصب شدند (همه MIT، بدون تلمتری). ریشهٔ Studio با `StyleProvider layer` و `ConfigProvider direction="rtl" locale={faIR}` بسته شد؛ ۸ `<select>`، ۳ دیالوگ دست‌ساز و ۲ `<input type="date">` به کامپوننت کتابخانه مهاجرت کردند و شمارش دست‌ساز در `src/` به صفر رسید (بودجهٔ ratchet: `tests/uiControlBudget.json`). گیت `tests/uiLibraryGate.test.ts` و شاهد جلالی `tests/jalaliDate.test.tsx` اضافه شدند؛ ۲۳۴ تست سبز. جدول کامل انتخاب/رد: [UI-CONTROLS-Q11](UI-CONTROLS-Q11.md). کامیت‌ها: `781219a` و `19fd9e6`؛ CI اجرای `44600653345` ۸/۸ سبز.
 - **بررسی ابزار (۲۰۲۶-۱۱-۱۹):** چهار مخزن ارسالی مالک بررسی و رد شد (به‌جز یک فهرست CC0 به‌عنوان مرجع خواندنی). نتیجه، دلیل و سه الگوی بر‌داشتنی: [AGENT-TOOLING-REVIEWS](AGENT-TOOLING-REVIEWS.md). هیچ dependency تازه‌ای وارد نشد. مخزن `davidondrej/cloudroom` (Apache-2.0) بعداً فرستاده شد: به‌عنوان پلتفرم رد شد، ولی دو مهارتش به گیت پروژه تبدیل شد — **۲.۲ ریسک‌چک پرداخت/قیمت** و **فهرست تصمیم‌های کم‌اطمینان در پایان هر حلقه**.
 - **تلهٔ HEAD قدیمی (۲۰۲۶-۱۱-۱۹):** اگر checkout محلی روی commit قدیمی‌تر از شاخهٔ دوردست باشد، کارِ از قبل commit‌شده به‌شکل تغییر commit‌نشده دیده می‌شود — مثلاً ۹۳۱ فایل `.claude` حذف‌شده در `184ed41` و رفع مالکیت پرداخت در `cbd161b` روی HEAD قدیمی «dirty» نشان داده شدند. پیش از هر `git checkout --`/`restore`/`clean`، اول `git rev-parse HEAD refs/remotes/origin/<branch>` را مقایسه کن و فقط اگر HEAD با دوردست یکی بود، دورریختن معنا دارد؛ در غیر این صورت بازگردانی، کار جدیدتر را برمی‌گرداند و حذف‌های عمدی را زنده می‌کند.
 - **نقشهٔ کار پیش‌رو (۲۰۲۶-۱۱-۱۹):** ترتیب نهایی فازها، فایل‌های هر فاز، معیار پذیرش، و این‌که هر ایستگاه میکرو‌لوپ با چه کتابخانه/ابزاری حمل می‌شود در [ROADMAP-NEXT-2026-11-19](ROADMAP-NEXT-2026-11-19.md). دو تصمیم تازهٔ مالک در آن ثبت شده: ترتیب اجرا (فرم فروشگاه → گیت QF-00 → فروشگاه نمایش‌محور → هویت → مجوز → پول) و **حذف کامل درگاه پرداخت اینترنتی** از UI و API با حفظ دادهٔ تاریخی.

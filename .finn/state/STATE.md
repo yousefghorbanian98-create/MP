@@ -2,6 +2,22 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## ROUND 10 — فاز C: کشف پویای گیت‌ها (P0) + SEC-09 (۹۷۸ سلول) + گیت PRIV (2026-11-29 UTC)
+
+ROUND=10 (فاز C)
+SHA_BASE=ec9bf14 · BRANCH=arena/3c08bfbd-mp
+SEC_GATED=978 (۹۷۹ تست = ۹۷۸ سلول route×role + ۱ ساختاری) — هدف محقق شد
+STAFF_GATED=66 · STAFF_PAGES=12 · MEMBER_ROUTES=11 · MEMBER_SCREENS=11 · TODO_DONE=7 · OPEN_TESTIDS=0
+NEW_GATES=2 (G12 SEC09_ROLE_MATRIX · G13 RETENTION_POLICY_HONOURED) · G11 بازنویسی شد (P0)
+GATE_COVERAGE=13/13 · DYNAMIC=yes (کشف پویا + رگرسیون سنتتیک zzNewGate)
+MUTATIONS_PROVEN=4 (M27 · M28b · M29 · M30) + M28 بی‌اثر (دولایه‌بودن /me/checkins) ثبت شد
+POLICY_FIX=DENY پنج نقش کارکنان روی `/members/me/checkins` (policy با کد نمی‌خواند) — evidence/2026-11-29/SEC-09
+PREEXISTING_CONFIRMED=no — «۱ خطای از پیش موجود» دور ۹ روی origin/main **سبز** بود؛ ریشه: interaction-map کهنه
+  روی شاخه؛ بازتولید شد ⇒ backend اکنون ۰ خطا (2408 passed | 3 skipped)
+PRIV=ADR-008 همچنان Proposed؛ سیاست ساخته نشد؛ گیت دوطرفه + تست قرارداد skip
+BLOCKED: MEM-16 (policy آفلاین) · ADR-008 (OWNER_DECISION) · تأیید حضور مربی · roster نام‌دار
+RELEASE=NO-GO
+
 ## STAGE 9 CLOSED — ROUND 9/9: GATE_INDEX_COMPLETE + گزارش پایان استیج (2026-11-28 UTC)
 
 ROUND=9/9 (پایان استیج)

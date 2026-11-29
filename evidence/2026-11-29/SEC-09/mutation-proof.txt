@@ -1,0 +1,24 @@
+# SEC09_ROLE_MATRIX — اثبات جهش (ROUND 10)
+branch: arena/3c08bfbd-mp · base_sha: ec9bf14
+gate: mp-app/backend/tests/integration/test_sec09_role_matrix.py (۹۷۹ تست ساختاری/سلولی)
+
+== baseline ==
+979 passed, 1 warning in 9.46s
+
+== MUTATION M28 (اجرای اول: بی‌اثر — ثبت صادقانه) ==
+   DENY تازهٔ `/members/me/checkins` حذف شد ولی سلول همچنان ۴۰۳ ماند، چون **سرویس**
+   (`my_checkin_history`) هم مستقل نقش را چک می‌کند. یعنی این مسیر دو لایه دارد و
+   جهش تک‌لایه دیده نمی‌شود. جهش به مسیری رفت که فقط policy نگهبانش است ⇒ M28b.
+   (این خودش یافتهٔ مثبت است: دفاع دولایه در `/me/checkins`.)
+
+== MUTATION M28 — حذف DENY تازهٔ /members/me/checkins برای coach (بازکردن مسیر) ==
+3 passed, 976 deselected, 1 warning in 1.03s
+
+restore: security/rbac.py: OK modules/privacy/retention.py: OK 
+
+== MUTATION M28b — حذف DENY «reception روی گزارش مالی» (policy تنها نگهبان) ==
+FAILED tests/integration/test_sec09_role_matrix.py::test_denied_cell_gets_403[POST-api-v1-payments-finance-commission-reception-deny]
+FAILED tests/integration/test_sec09_role_matrix.py::test_denied_cell_gets_403[GET-api-v1-payments-finance-export-csv-reception-deny]
+FAILED tests/integration/test_sec09_role_matrix.py::test_denied_cell_gets_403[GET-api-v1-payments-finance-summary-reception-deny]
+3 failed, 39 passed, 937 deselected, 1 warning in 1.62s
+restore: security/rbac.py: OK modules/privacy/retention.py: OK 
