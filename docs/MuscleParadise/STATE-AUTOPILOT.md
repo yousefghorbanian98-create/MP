@@ -20,7 +20,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 | `STAFF_GATED` | تست HTTP با نقش غیرمجاز روی مسیر staff-only که ۴۰۳ می‌گیرد | ۶۶ (ثابت) |
 | `SEC_GATED` | سلول (route × role) با **پاسخ HTTP واقعی** | ۹۷۸ |
 | `CONTENT_SCANNED` | پاسخی که **بدنهٔ JSON آن** بازرسی شد | ۳۴۰ |
-| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۳۸/۳۸ (+۰ رزرو) |
+| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۳۹/۳۹ (+۰ رزرو) |
 
 ---
 
@@ -71,7 +71,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - [x] INV-06 — نقشهٔ actor و داده
 - [x] INV-07 — baseline CI (`PWA-04`)
 - [x] INV-08 — حفاظت از مسیر native (`PWA-05`)
-- [ ] INV-09 — acceptance matrix
+- [~] INV-09 — acceptance matrix (`PARTIAL_SINCE=20`؛ باقی‌مانده: ماتریس ماشین‌ساز از routes.json)
 
 > **دامنهٔ تیک‌ها:** تیک یعنی «ادعا ماشینی و واگرایی‌پذیر شد»، نه «inventory کامل شد». crosswalk هم‌چنان ۵۲ مسیر از ۱۴۱ مسیر را می‌پوشاند؛ کامل‌کردن پوشش کار `PWA-01`/بستهٔ D است.
 
@@ -140,3 +140,13 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - `BLOCKED: MEM-16` — outbox آفلاین مشروط به policy نشست/offline.
 - `GAP: SEC-09/G14` فقط کد وضعیت و تصمیم سیاست را می‌سنجند، نه محتوای پاسخ (⇒ G15 در دور ۱۲).
 - `PREEXISTING_CONFIRMED: no` — تنها قرمزیِ ادعاشدهٔ دور ۹ روی `main` سبز بود (نقشهٔ تعامل کهنه).
+
+### دور ۲۰ — حسابرسی MEM/STAFF/INV (تصحیح‌های مالک ① ②)
+
+- `AUDIT_ROUND: 20` · `AUDIT_COUNTS: DONE=31 PARTIAL=1 BLOCKED=0 DEVICE_REQUIRED=0 STAGING_REQUIRED=0 OWNER_DECISION=1`
+  (`evidence/2026-11-27/BATCH-E/mem-staff-inv-audit.md`، اعتبارسنج `scripts/verify_family_audit.py`).
+- `MEM-16` → `OWNER_DECISION`: policy نشست/آفلاین؛ تصمیم به مالک سپرده شد و **باز** است.
+- `INV-09` → `PARTIAL_SINCE=20`: باقی‌مانده ماتریس پذیرش ماشین‌ساز از `routes.json`.
+- `G37` همهٔ `src/**/*.{ts,tsx}` را با توکن می‌گردد (اثبات: الگوی قدیمی هر دو شکل را رد می‌کرد).
+- `G36` ۶ تست (قبلاً ۵ نوشته شده بود) · `G37` ۷ تست · `G39` ۹ تست ⇒ `GATE_COVERAGE=39/39`.
+- `BUILD-SATURATED = no` (یک بند ساختنی: INV-09) · `RELEASE = NO-GO`.

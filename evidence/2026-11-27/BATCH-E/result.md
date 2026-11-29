@@ -86,3 +86,12 @@ manifest  : evidence/2026-11-27/BATCH-E/manifest.json (sha=f4d464e، pending[] �
 
 `M62` (تغییر نام gauge صف) · `M63` (`rate()` روی gauge) · `M64` (قفل صف روی صفر) ·
 `M65` (`DONE` با پیش‌نیاز باز) · `M66` (حذف ردیف از ماتریس) — همه قرمز، restore با sha256 OK.
+
+## دور ۲۰ — پیوست
+
+- تصحیح ①: G37 به اسکن توکنی تمام `src/**/*.{ts,tsx}` باز شد؛ `api.ts` (دو union) پاک شد؛
+  M72/M73 قرمز با restore=OK. اثبات: الگوی قبلی `<option value="zarinpal">` و `kind:"zarinpal"` را
+  **هیچ‌کدام** نمی‌گرفت.
+- تصحیح ②: G36 = ۶ تست (نه ۵).
+- حسابرسی: `mem-staff-inv-audit.md` (۳۳ ردیف) + گیت G39 (۹ تست) + `round-20-audit/`.
+- `BUILD-SATURATED = no` — تنها بند ساختنی باقی‌مانده INV-09 است.

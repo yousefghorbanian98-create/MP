@@ -34,14 +34,37 @@ def test_defaults_are_card_to_card_and_purchase_is_closed():
     assert settings.shop_online_purchase_enabled is False
 
 
-def test_online_gateway_kinds_are_not_offered_in_the_studio():
+def test_no_online_gateway_token_survives_anywhere_in_the_studio():
+    r"""صفرِ مطلق: هیچ `zarinpal`/`idpay` در `src/**/*.{ts,tsx}` — نه فقط `value:`.
+
+    نسخهٔ اول این گیت فقط `value:\s*"zarinpal"` را می‌گرفت: `<option value="zarinpal">`
+    (بدون `:`) و نوعِ `kind: "zarinpal" | …` در `lib/api.ts` از آن رد می‌شدند. حالا کل
+    توکن ممنوع است، در هر دو پسوند و با هر شکل (`value:`, `value=`, `kind:`, union،
+    مقایسه، پیش‌فرض پارامتر).
+    """
     offenders: list[str] = []
-    for path in STUDIO_SRC.rglob("*.tsx"):
-        text = path.read_text(encoding="utf-8")
-        for kind in ("zarinpal", "idpay"):
-            if re.search(rf'value:\s*"{kind}"', text):
-                offenders.append(f"{path.relative_to(REPO)}: {kind}")
+    for path in STUDIO_SRC.rglob("*"):
+        if path.suffix not in {".ts", ".tsx"}:
+            continue
+        for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            if re.search(r"zarinpal|idpay", line, re.IGNORECASE):
+                offenders.append(f"{path.relative_to(REPO)}:{line_no}: {line.strip()[:80]}")
     assert offenders == [], offenders
+
+
+def test_the_missing_shapes_are_really_detected(tmp_path):
+    """اثباتِ خودِ الگو: سه شکلی که نسخهٔ قبلی نمی‌گرفت، حالا گرفته می‌شوند."""
+    pattern = re.compile(r"zarinpal|idpay", re.IGNORECASE)
+    samples = [
+        '<option value="zarinpal">زرین‌پال</option>',
+        'const x = { value: "zarinpal" };',
+        'kind: "zarinpal" | "idpay" | "card_to_card"',
+        'checkout("idpay")',
+    ]
+    for sample in samples:
+        assert pattern.search(sample), sample
+    tmp_path.joinpath("probe.tsx").write_text(samples[0], encoding="utf-8")
+    assert pattern.search(tmp_path.joinpath("probe.tsx").read_text(encoding="utf-8"))
 
 
 def test_online_gateway_kinds_are_rejected_at_both_layers(client, monkeypatch):
