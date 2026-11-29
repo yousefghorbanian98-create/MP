@@ -259,6 +259,14 @@ def check_inv01() -> list[str]:
         sha = head.group(1)
         if snapshot != current:
             continue  # ثبت تاریخی: فقط شکل و کلیدها
+        if sh("git", "rev-parse", "--is-shallow-repository") == "true":
+            # CI با fetch-depth کم اجرا می‌شود؛ نبودِ commit در clone کم‌عمق «رانش» نیست.
+            # اعلام می‌شود، نه پنهان.
+            print(
+                f"NOTE INV-01: clone کم‌عمق است؛ ancestor بودن {sha[:12]} قابل‌سنجش نیست "
+                "(در checkout کامل سنجیده می‌شود)"
+            )
+            continue
         if sh("git", "cat-file", "-e", f"{sha}^{{commit}}") is None:
             problems.append(f"INV-01: HEAD ثبت‌شده {sha[:12]} در این مخزن نیست")
         elif sh("git", "merge-base", "--is-ancestor", sha, "HEAD") is None:
