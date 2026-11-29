@@ -74,9 +74,13 @@ jobs:
           # تبدیل شود، وگرنه فقط می‌دانیم «قرمز شد» و نه چرا.
           $COMPOSE config > /tmp/compose-config.txt 2>&1 || true
           if ! $COMPOSE up -d --wait --wait-timeout 600 2>&1 | tee /tmp/up.log; then
-            tail -25 /tmp/up.log | while IFS= read -r line; do
-              echo "::error title=compose up::${line}"
-            done
+            $COMPOSE ps -a > /tmp/ps.txt 2>&1 || true
+            $COMPOSE logs --no-color --tail=40 > /tmp/logs.txt 2>&1 || true
+            grep -hiE "error|failed|unhealthy|timeout|exited|denied|pull access|not found" \
+              /tmp/up.log /tmp/ps.txt /tmp/logs.txt | head -12 \
+              | while IFS= read -r line; do
+                  echo "::error title=compose up::${line}"
+                done
             {
               echo "### docker compose up failed"
               echo '```'
@@ -199,6 +203,8 @@ jobs:
           name: staging-evidence-${{ github.run_id }}
           path: |
             /tmp/up.log
+            /tmp/ps.txt
+            /tmp/logs.txt
             /tmp/compose-config.txt
             /tmp/ready.json
             /tmp/metrics.txt
