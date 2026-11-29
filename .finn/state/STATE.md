@@ -13,6 +13,10 @@
 - `OWNER_DECISION`: دامنهٔ نقش برای دیدن تلفن اعضا در `admin/members-summary` (فعلاً coach هم می‌بیند؛
   رفتار امروز قفل شده نه رفتار حدسی). `GATE_COVERAGE=15/15`.
 - شاهد: `evidence/2026-11-27/SENSITIVE-FIELDS/`.
+- **تصمیم تست↔کد (ثبت‌شده):** `test_m59_shop.py::test_admin_cannot_create_product` قرمز شد چون
+  متن ۴۰۳ را به لایهٔ روت گره زده بود («super_admin/مالک»)؛ اکنون DENY سیاست G14 زودتر پاسخ می‌دهد
+  («نقش admin ... مجاز نیست»). رفتار امنیتی عوض نشد (۴۰۳ پابرجاست) ⇒ **تست غلط بود، نه کد**؛
+  assert به پیام هر دو لایه گسترش یافت و ۴۰۳ قفل ماند. (backend: 2418 passed | 3 skipped | 0 failed)
 
 ## ROUND 11 — بستهٔ A/۱: G14 `SEC09_POLICY_DENIED` (لایهٔ سیاست)
 

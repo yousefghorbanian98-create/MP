@@ -168,7 +168,10 @@ def test_admin_cannot_create_product(client: TestClient) -> None:
         headers=admin["headers"],
     )
     assert r.status_code == 403
-    assert "super_admin" in r.text or "مالک" in r.text
+    # پیام ممکن است از دو لایه بیاید: روت (`ensure_owner` ⇒ «مالک/super_admin») یا
+    # سیاست G14 (DENY روی مسیرهای super_admin_only ⇒ «نقش admin ... مجاز نیست»).
+    # هر دو درست‌اند؛ آن‌چه قفل است، ۴۰۳ بودن و نام‌بردن از مرز دسترسی است.
+    assert "super_admin" in r.text or "مالک" in r.text or "مجاز نیست" in r.text
 
 
 def test_owner_can_create_product_with_image(client: TestClient) -> None:
