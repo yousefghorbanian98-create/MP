@@ -37,6 +37,8 @@
 | G29 | `OPS_ALERT_COVERAGE` | `mp-app/backend/tests/integration/test_ops_alert_gate.py` | ۱۱ | M58, M59 |
 | G30 | `PRODUCTION_CONFIG_VALIDATOR` | `mp-app/backend/tests/integration/test_production_config_gate.py` | ۱۶ | M60 |
 | G31 | `EVIDENCE_BUNDLE_MANIFEST` | `mp-app/backend/tests/integration/test_evidence_bundle_gate.py` | ۸ | M61 |
+| G32 | `ALERT_METRICS_EXPORTED` | `mp-app/backend/tests/integration/test_alert_metrics_gate.py` | ۱۰ | M62, M63, M64 |
+| G33 | `STATUS_MATRIX_HONEST` | `mp-app/backend/tests/integration/test_status_matrix_gate.py` | ۸ | M65, M66 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:

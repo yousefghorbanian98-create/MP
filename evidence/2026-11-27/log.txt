@@ -6,3 +6,4 @@
 2026-11-27 · ROUND 15 (بستهٔ B) · G25 INV_CROSSWALK_ACCEPTANCE: ۸ ادعا، ۸ بررسی، M43–M50 قرمز؛ دو حفرهٔ INV-05 (۰ ریال / نوار ۰٪) اصلاح شد؛ CI step تازه.
 2026-11-27 · ROUND 16 (بستهٔ C) · G24 audit-actor (یافتهٔ واقعی) + G26/G27/G28 · INV-05 معکوس با ALLOWED_ZERO_DEFAULTS · RESERVED در فهرست · M53–M57.
 2026-11-27 · ROUND 17 (بستهٔ D/ساختنی) · G29 OPS_ALERT_COVERAGE (۱۱ rule، ۸ سیگنال) + G30 PRODUCTION_CONFIG_VALIDATOR (۷ خانواده) + G31 EVIDENCE_BUNDLE_MANIFEST · M58–M61 قرمز · GATE_COVERAGE=30/30 · بقیهٔ بسته BLOCKED با پیش‌نیاز نام‌دار.
+2026-11-27 · ROUND 18 (بستهٔ E آغاز) · ۵ متریک واقعی (mp_ready/mp_db_up/mp_jobs_*) + G32 ALERT_METRICS_EXPORTED + G33 STATUS_MATRIX_HONEST · شمارش تصحیح‌شده ۳۳/۳۳ · OPS-01/12 = OWNER_DECISION ثبت‌شده · M62–M66 قرمز.

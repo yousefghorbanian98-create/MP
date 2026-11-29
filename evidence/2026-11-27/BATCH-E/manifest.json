@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-11-29T14:38:58+00:00",
+  "sha": "f4d464e5fcdd9afa9fd743d3c1c76b36497579a2",
+  "branch": "arena/3c08bfbd-mp",
+  "tree_dirty": true,
+  "toolchain": {
+    "python": "3.11.2",
+    "node": "v22.22.3",
+    "npm": "10.9.8",
+    "git": "git version 2.39.5"
+  },
+  "results": [
+    {
+      "name": "backend pytest",
+      "command": "/home/user/MP/.venv/bin/python -m pytest -q",
+      "exit_code": 0,
+      "output_tail": "2528 passed, 3 skipped in 218.61s",
+      "passed": 2528,
+      "failed": 0,
+      "skipped": 3
+    },
+    {
+      "name": "studio vitest",
+      "command": "npx vitest run",
+      "exit_code": 0,
+      "output_tail": "Tests 538 passed | 15 skipped (553)",
+      "passed": 538,
+      "failed": 0,
+      "skipped": 15
+    },
+    {
+      "name": "gate index",
+      "command": "npx vitest run tests/gateIndexGate.test.tsx",
+      "exit_code": 0,
+      "output_tail": "5 passed — GATE_COVERAGE 33/33",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "docs gate",
+      "command": "python scripts/docs_gate.py",
+      "exit_code": 0,
+      "output_tail": "38 Markdown files, 635 links, 15 Mermaid blocks",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "status matrix",
+      "command": "python scripts/verify_status_matrix.py",
+      "exit_code": 0,
+      "output_tail": "STATUS MATRIX OK: 36 rows",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "inv crosswalks",
+      "command": "python scripts/verify_inv_crosswalks.py",
+      "exit_code": 0,
+      "output_tail": "8 crosswalk/claim",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "ruff format",
+      "command": "ruff format --check .",
+      "exit_code": 0,
+      "output_tail": "439 files already formatted",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "counts": {
+    "passed": 3082,
+    "failed": 0,
+    "skipped": 18
+  },
+  "redactions": 0,
+  "pending": [
+    "independent_review",
+    "device_verification",
+    "production_secrets"
+  ]
+}
