@@ -186,6 +186,54 @@ def job_block(text: str, job: str) -> str | None:
     return match.group(1) if match else None
 
 
+def step_blocks(text: str) -> list[tuple[str, list[str]]]:
+    """گام‌های `ci.yml` را به (نام، خطوط) می‌شکند — برای بررسی ساختار، نه grep.
+
+    یک بار همین‌جا خطا شد: درج «name» تازه بالای یک `run:` موجود، آن run را داخل گام
+    اشتباهی انداخت؛ YAML خطا نداد (کلید تکراری ⇒ آخری برنده) و job سبزِ بی‌اثر شد.
+    """
+    blocks: list[tuple[str, list[str]]] = []
+    current: list[str] = []
+    name = ""
+    for line in text.splitlines():
+        if line.startswith("      - "):
+            if current:
+                blocks.append((name, current))
+            current = [line]
+            name = line[8:].strip()
+            name = name.removeprefix("name:").strip()
+        elif current:
+            current.append(line)
+    if current:
+        blocks.append((name, current))
+    return blocks
+
+
+def step_block(text: str, prefix: str) -> str | None:
+    for name, lines in step_blocks(text):
+        wanted = prefix.removeprefix("- name: ").strip()
+        if name.startswith(wanted):
+            return "\n".join(lines)
+    return None
+
+
+def step_structure_problems(text: str) -> list[str]:
+    """هیچ گامی نباید کلید تکراری در سطح خودش داشته باشد (run دوبار = گام بی‌اثر)."""
+    problems: list[str] = []
+    for name, lines in step_blocks(text):
+        keys = [
+            match.group(1)
+            for line in lines
+            if (match := re.match(r"^        ([a-z][a-z-]*):", line))
+        ]
+        duplicates = sorted({key for key in keys if keys.count(key) > 1})
+        if duplicates:
+            problems.append(
+                f"INV-07: گام «{name[:50]}» کلید تکراری دارد {duplicates} — یکی از آن‌ها بی‌اثر است"
+            )
+    return problems
+
+
 def check_inv01() -> list[str]:
     """snapshot جاری باید قابل‌حل باشد؛ snapshot تاریخی فقط ساختاری سنجیده می‌شود.
 
@@ -380,6 +428,16 @@ def check_inv07() -> list[str]:
         # فقط «سطح job» ملاک است؛ step غیرمسدودکننده (ruff کامل) عمدی و مجاز است.
         if re.search(r"^    continue-on-error:\s*true", block, re.M):
             problems.append(f"INV-07: job «{job}» با continue-on-error:true بی‌اثر شده")
+    # اتصال گیت باید یک step سالم باشد. یک بار همین‌جا خطا شد: درج «name» تازه،
+    # خط `run:` گام قبلی را جابه‌جا کرد و job docs سبزِ بی‌اثر شد.
+    problems += step_structure_problems(text)
+    inv_step = step_block(text, "- name: INV crosswalk acceptance gate")
+    if inv_step is None:
+        problems.append("INV-07: گام «INV crosswalk acceptance gate» در ci.yml نیست")
+    elif "scripts/verify_inv_crosswalks.py" not in inv_step:
+        problems.append(
+            "INV-07: گام INV به اسکریپت verify_inv_crosswalks.py اشاره نمی‌کند"
+        )
     for job, needle in {
         "backend": "coverage_run.sh",
         "studio": "npm test",

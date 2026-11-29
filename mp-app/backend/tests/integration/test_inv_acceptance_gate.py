@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 from pathlib import Path
 
@@ -55,7 +56,12 @@ def test_all_eight_claims_are_covered():
 def test_script_is_wired_into_ci():
     """«یک تست محلی» کافی نیست: همین اسکریپت باید در CI هم اجرا شود."""
     ci = (REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    assert "scripts/verify_inv_crosswalks.py" in ci
+    # grep ساده کافی نیست: یک بار نام گام تازه، خط run گام قبلی را بلعید و این تست
+    # سبز ماند در حالی که گیت در CI هرگز اجرا نمی‌شد. پس «step سالم» assert می‌شود.
+    assert re.search(
+        r"- name: INV crosswalk acceptance gate[^\n]*\n\s+run: python3 scripts/verify_inv_crosswalks\.py\n",
+        ci,
+    ), "گام INV crosswalk acceptance در ci.yml سالم وصل نیست"
 
 
 def test_script_is_self_describing():
