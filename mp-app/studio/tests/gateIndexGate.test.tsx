@@ -50,6 +50,15 @@ const discovered = discoverAllGateFiles({
 const rows = parseIndex(readFileSync(INDEX, "utf8"));
 const exists = (path: string) => existsSync(join(ROOT, path));
 
+/** ۰۱۲۳… → 0..9 — ستون «تست» در فهرست با ارقام فارسی نوشته می‌شود. */
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+function toNumber(value: string): number {
+  const ascii = [...value.trim()]
+    .map((char) => (FA_DIGITS.includes(char) ? String(FA_DIGITS.indexOf(char)) : char))
+    .join("");
+  return Number(ascii);
+}
+
 function testCount(file: string): number {
   const source = readFileSync(join(ROOT, file), "utf8");
   // TS: `it(` — Python: `def test_`.
@@ -74,6 +83,28 @@ describe("GATE_INDEX_COMPLETE", () => {
     // گیت بک‌اند (pytest) در پوشهٔ Studio نیست ولی باید ثبت و موجود باشد.
     expect(rows.map((row) => row.file)).toContain(BACKEND_GATE);
     expect(exists(BACKEND_GATE)).toBe(true);
+  });
+
+  it("ستون «تست» با شمارش واقعی فایل می‌خواند (کم‌گویی/بیش‌گویی = قرمز)", () => {
+    // دور ۲۲: G36 در فهرست ۵ نوشته شده بود و واقعیت ۶ بود؛ هیچ‌چیز قرمز نشد.
+    // عددی که «شمارش» را ادعا می‌کند باید از فایل شمرده شود، نه از حافظه.
+    const drift: string[] = [];
+    for (const row of rows) {
+      if (row.reserved) continue;
+      const declared = toNumber(row.tests);
+      const actual = testCount(row.file);
+      const source = readFileSync(join(ROOT, row.file), "utf8");
+      const parametrized = /parametrize|it\.each/.test(source);
+      if (!Number.isFinite(declared) || declared <= 0) {
+        drift.push(`${row.id}: عدد نامعتبر «${row.tests}»`);
+        continue;
+      }
+      if (declared < actual) drift.push(`${row.id}: declared ${declared} < actual ${actual}`);
+      if (declared > actual && !parametrized) {
+        drift.push(`${row.id}: declared ${declared} > actual ${actual} بدون parametrize`);
+      }
+    }
+    expect(drift).toEqual([]);
   });
 
   it("هر ردیف ≥۲ تست واقعی و ستون جهش غیرخالی دارد", () => {

@@ -1,0 +1,222 @@
+# Muscle Paradise — staging واقعی روی GitHub Actions (رایگان)
+#
+# منبع کیت: `docs/mp-inv-redo/staging-kit/` در مخزن Chat2DB (شاخهٔ arena/c1fb460b-chat2db).
+# این نسخه **همهٔ گام‌ها را از ریشهٔ مخزن** اجرا می‌کند. دلیل: کیت اصلی با
+# `working-directory: mp-app/infra` و مسیرهای `../../docs/mp-inv-redo/...` نوشته شده بود؛
+# با سه sed دستور مالک، آن مسیرها به `staging_probe.py` تبدیل می‌شد که فقط وقتی درست است
+# که cwd همان `mp-app/infra` باشد — و دو گام (Prometheus rules و Backup restore) از ریشه
+# اجرا می‌شوند. یک cwd واحد، یک کلاس کامل از خطا را حذف می‌کند.
+#
+# چه بندهایی را می‌بندد؟ (فقط اگر واقعاً سبز اجرا شود)
+#   QA-06 (docker compose up) · OPS-11 (down/up + سلامت) · OPS-14 (pip-audit/gitleaks/syft)
+#   OPS-06 (alembic دو بار) · OPS-07 (backup→verify→restore) · بخشی از QA-01 (health/metrics)
+#
+# چه بندهایی را نمی‌بندد؟
+#   WEB-03/10 · QA-02/03/04/07 · OPS-08/09 · OPS-10 receiver واقعی — runner نه مرورگر
+#   دارد، نه دیسک پایدار، نه receiver.
+#
+# تصمیم مالک (ثبت‌شده در RELEASE-READINESS.md): `pip-audit` و `gitleaks` فعلاً CI را
+# قرمز نمی‌کنند (`|| true`). سؤال باز: آیا هر CVE تازه باید CI را قرمز کند؟
+
+name: mp-staging
+
+on:
+  # `workflow_call` یعنی همین تعریف را می‌توان از `ci.yml` صدا زد. لازم است چون
+  # GitHub یک workflow تازه را تا وقتی روی `main` نباشد برای رویداد `pull_request`
+  # شاخه‌ها اجرا نمی‌کند؛ دور ۲۲ دقیقاً همین را دید (هیچ run‌ای با نام mp-staging ساخته نشد).
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
+  # `pull_request` عمداً این‌جا نیست: تعریف از `ci.yml` با `workflow_call` اجرا می‌شود.
+  # با هر دو، یک اجرای دوم با همان `concurrency.group` ساخته می‌شد و **cancel** می‌خورد
+  # (دور ۲۲: چک `استک واقعی + drill ها` به‌خاطر همین «fail» دیده شد، نه به‌خاطر باگ).
+
+concurrency:
+  group: staging-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  COMPOSE_FILE: mp-app/infra/docker-compose.staging.yml
+  ENV_FILE: mp-app/infra/.env.staging
+  METRICS_TOKEN: staging-metrics-token-not-secret
+  COMPOSE: docker compose -f mp-app/infra/docker-compose.staging.yml --env-file mp-app/infra/.env.staging
+
+permissions:
+  contents: read
+
+jobs:
+  stack:
+    name: استک واقعی + drill ها
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Build stage env (no real secrets)
+        run: |
+          set -euo pipefail
+          cp mp-app/infra/.env.staging.example "$ENV_FILE"
+          echo "MP_METRICS_TOKEN=$METRICS_TOKEN" >> "$ENV_FILE"
+          docker version
+          docker compose version
+
+      - name: docker compose up (QA-06)
+        run: |
+          set -o pipefail
+          # چرا این‌قدر سخت‌گیرانه؟ لاگ این job در محیط ما قابل خواندن نیست
+          # (results-receiver بلاک است)؛ پس خطا باید به **annotation** و **step summary**
+          # تبدیل شود، وگرنه فقط می‌دانیم «قرمز شد» و نه چرا.
+          $COMPOSE config > /tmp/compose-config.txt 2>&1 || true
+          if ! $COMPOSE up -d --wait --wait-timeout 600 2>&1 | tee /tmp/up.log; then
+            $COMPOSE ps -a > /tmp/ps.txt 2>&1 || true
+            $COMPOSE logs --no-color --tail=40 > /tmp/logs.txt 2>&1 || true
+            grep -hiE "error|failed|unhealthy|timeout|exited|denied|pull access|not found" \
+              /tmp/up.log /tmp/ps.txt /tmp/logs.txt | head -12 \
+              | while IFS= read -r line; do
+                  echo "::error title=compose up::${line}"
+                done
+            {
+              echo "### docker compose up failed"
+              echo '```'
+              tail -80 /tmp/up.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          $COMPOSE ps
+
+      - name: Health and readiness
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/api/v1/health/ready > /tmp/ready.json; then
+              cat /tmp/ready.json
+              exit 0
+            fi
+            echo "attempt $i — not ready"
+            sleep 5
+          done
+          echo "::error::/health/ready never became 200"
+          exit 1
+
+      - name: Metrics scrape (OPS-10)
+        run: |
+          set -euo pipefail
+          curl -fsS -H "Authorization: Bearer $METRICS_TOKEN" \
+            http://localhost:8000/api/v1/metrics > /tmp/metrics.txt
+          # نام‌های واقعی را چاپ کن: اگر یک سری نبود، لاگ باید بگوید چه چیزی بود.
+          grep -oE '^mp_[a-z_]+' /tmp/metrics.txt | sort -u | tr '\n' ' ' || true
+          echo
+          names=$(grep -oE '^[a-z_]+' /tmp/metrics.txt | sort -u | tr '\n' ' ')
+          echo "series: $names"
+          # `PROMETHEUS_MULTIPROC_DIR` یعنی exposition با لیبل `pid` می‌آید:
+          # mp_ready{pid="17"} 1.0 — پس `^mp_ready ` غلط است و همیشه قرمز می‌شود.
+          # (دور ۲۲: staging دقیقاً همین را ثابت کرد.)
+          present() { grep -qE "^$1(\{[^}]*\})? " /tmp/metrics.txt; }
+          for m in mp_ready mp_db_up mp_jobs_pending mp_jobs_processed_total; do
+            if ! present "$m"; then
+              echo "::error title=metrics::${m} در scrape نیست · bytes=$(wc -c < /tmp/metrics.txt) · series=${names}"
+              exit 1
+            fi
+          done
+          if ! grep -qE '^mp_ready(\{[^}]*\})? 1(\.0)?$' /tmp/metrics.txt; then
+            echo "::error title=metrics::mp_ready باید ۱ باشد"
+            exit 1
+          fi
+          echo "چهار سری تأیید شد"
+
+      - name: Prometheus loaded the alert rules (OPS-10)
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 20); do
+            if curl -fsS 'http://localhost:9090/api/v1/rules' > /tmp/rules.json; then break; fi
+            sleep 5
+          done
+          $COMPOSE cp mp-app/infra/staging_probe.py backend:/tmp/staging_probe.py
+          $COMPOSE cp /tmp/rules.json backend:/tmp/rules.json
+          $COMPOSE exec -T backend python /tmp/staging_probe.py rules /tmp/rules.json
+
+      - name: Migration drill (OPS-06)
+        run: |
+          set -euo pipefail
+          $COMPOSE exec -T backend alembic current
+          $COMPOSE exec -T backend alembic upgrade head
+          $COMPOSE exec -T backend alembic upgrade head
+          $COMPOSE exec -T backend alembic current
+
+      - name: Backup → verify → restore drill (OPS-07)
+        run: |
+          set -euo pipefail
+          $COMPOSE exec -T backend python scripts/backup.py backup \
+            --db /data/mp.db --out /backups
+          ARCHIVE=$($COMPOSE exec -T backend sh -c 'ls -1t /backups/*.tar.gz | head -1' | tr -d '\r')
+          echo "archive: $ARCHIVE"
+          $COMPOSE exec -T backend python scripts/backup.py verify "$ARCHIVE"
+          $COMPOSE exec -T backend python scripts/backup.py restore "$ARCHIVE" --db /tmp/restored.db
+          $COMPOSE cp mp-app/infra/staging_probe.py backend:/tmp/staging_probe.py
+          $COMPOSE exec -T backend python /tmp/staging_probe.py restore /data/mp.db /tmp/restored.db
+
+      - name: Rollback drill (OPS-11)
+        run: |
+          set -euo pipefail
+          $COMPOSE down
+          $COMPOSE up -d --wait --wait-timeout 600
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/api/v1/health/ready; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::استک پس از rollback بالا نیامد"
+          exit 1
+
+      - name: Dependency audit (OPS-14)
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pip-audit
+          # `|| true` عمدی است و در RELEASE-READINESS به‌عنوان OWNER_DECISION ثبت شده.
+          pip-audit -r mp-app/backend/requirements.txt -f json -o /tmp/pip-audit.json || true
+          python3 -c "import json;d=json.load(open('/tmp/pip-audit.json'));print('vulns:',len(d.get('vulnerabilities',[])))"
+
+      - name: Secret scan (OPS-14)
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest \
+            detect --source=/repo --no-git --redact -v || echo "::warning::gitleaks found something"
+
+      - name: SBOM (OPS-14)
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh \
+            | sh -s -- -b /usr/local/bin
+          syft mp-app/backend -o json > /tmp/backend-sbom.json
+          python3 -c "import json;d=json.load(open('/tmp/backend-sbom.json'));print('packages:',len(d.get('artifacts',[])))"
+
+      - name: Dump logs on failure
+        if: failure()
+        run: |
+          $COMPOSE logs --no-color > /tmp/staging-logs.txt 2>&1 || true
+          tail -200 /tmp/staging-logs.txt
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: staging-evidence-${{ github.run_id }}
+          path: |
+            /tmp/up.log
+            /tmp/ps.txt
+            /tmp/logs.txt
+            /tmp/compose-config.txt
+            /tmp/ready.json
+            /tmp/metrics.txt
+            /tmp/rules.json
+            /tmp/pip-audit.json
+            /tmp/backend-sbom.json
+            /tmp/staging-logs.txt
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Tear down
+        if: always()
+        run: $COMPOSE down -v || true

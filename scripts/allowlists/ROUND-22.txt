@@ -1,0 +1,13 @@
+.finn/state/STATE.md
+.github/workflows/staging.yml
+docs/MuscleParadise/GATES-INDEX.md
+docs/MuscleParadise/RELEASE-READINESS.md
+docs/MuscleParadise/STATE-AUTOPILOT.md
+evidence/2026-11-27/BATCH-E/status-matrix.md
+evidence/2026-11-27/BATCH-G/mutation-proof.txt
+evidence/2026-11-27/BATCH-G/result.md
+evidence/2026-11-27/BATCH-G/staging-run.txt
+mp-app/backend/tests/integration/test_release_readiness_gate.py
+mp-app/studio/tests/gateIndexGate.test.tsx
+scripts/allowlists/ROUND-22.txt
+scripts/verify_release_readiness.py
