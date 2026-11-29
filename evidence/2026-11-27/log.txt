@@ -2,3 +2,4 @@
 2026-11-27 · ROUND 12 (بستهٔ A/۲) · G15 SENSITIVE_FIELD_SCOPING: 340 GET، صفر کلید ممنوع، PII_SCOPE چهارمسیره، مالکیت افقی 403، M33/M34 قرمز.
 2026-11-27 · ROUND 13 (بستهٔ A/۳) · G11 دو-ریشه (۱۰ Studio + ۸ Backend) · G16–G18 ثبت و M35–M37 قرمز · M59 دقیق · CONTENT_SCANNED=340 جدا از SEC_GATED=978.
 2026-11-27 · ROUND 14 (بستهٔ A/۴) · SEC-02…08: G19–G23، یافتهٔ واقعی finance (۳ guard)، ابزار تست revocation اصلاح شد، M38–M42 قرمز، routes.json بازتولید.
+
