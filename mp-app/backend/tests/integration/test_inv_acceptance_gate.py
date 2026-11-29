@@ -70,6 +70,7 @@ def test_script_is_self_describing():
     for marker in ("INV-01", "INV-05", "INV-07", "INV-08"):
         assert marker in doc
 
+
 def test_inv05_flags_a_server_field_zero_default():
     """اثبات معکوس‌شدن قاعده (تصحیح مالک): `?? 0` روی فیلد سرور باید قرمز شود.
 
@@ -79,7 +80,7 @@ def test_inv05_flags_a_server_field_zero_default():
     """
     probe = REPO / "mp-app" / "studio" / "src" / "components" / "ZzServerFieldProbe.tsx"
     probe.write_text(
-        'export function ZzServerFieldProbe({ data }: { data?: { readiness?: { value?: number } } }) {\n'
+        "export function ZzServerFieldProbe({ data }: { data?: { readiness?: { value?: number } } }) {\n"
         "  return <span>{data.readiness?.value ?? 0}</span>;\n"
         "}\n",
         encoding="utf-8",
