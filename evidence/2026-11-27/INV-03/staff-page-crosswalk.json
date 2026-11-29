@@ -1,12 +1,12 @@
 {
   "meta": {
     "kind": "staff",
-    "sha": "3d80eb1dd75ee45642fcc60cf26a9855c54d4419",
+    "sha": "9f14c816f818ea936338af7ddcce6e9bdaaec095",
     "branch": "arena/3c08bfbd-mp",
     "tracked_dirty": false,
-    "untracked": 84,
+    "untracked": 141,
     "sources": {
-      "backend/api/routes.json": "sha256_b64:qsmTXzYfXbR8jDEr3GKIYIL7dxQ8hIAA3N_KbhV8cDU",
+      "backend/api/routes.json": "sha256_b64:7X94nsLOXNzRzLnoyNO9zU8WZhH4QCFlCRSLuF3UCPA",
       "backend/security/rbac.py": "sha256_b64:c1mNlVwW9soGNCSK8fQLGg3_6L33KdqaDHwLq2k48t8",
       "studio/src/lib/roleNav.ts": "sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw",
       "studio/src/lib/api.ts": "sha256_b64:Gdy-1hogjqEYtf7FsiRBbP5e-ZLUEbXdBcvAlHdtCWQ",
@@ -429,6 +429,7 @@
         "test_phase8_release_sweep.py",
         "test_qf06_expense_receipt.py",
         "test_routes_effective_guards.py",
+        "test_sec02_grants_gate.py",
         "test_wp24_rbac_decision_cache.py"
       ],
       "uncovered_dynamic": [],
