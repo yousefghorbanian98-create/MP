@@ -20,7 +20,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 | `STAFF_GATED` | تست HTTP با نقش غیرمجاز روی مسیر staff-only که ۴۰۳ می‌گیرد | ۶۶ (ثابت) |
 | `SEC_GATED` | سلول (route × role) با **پاسخ HTTP واقعی** | ۹۷۸ |
 | `CONTENT_SCANNED` | پاسخی که **بدنهٔ JSON آن** بازرسی شد | ۳۴۰ |
-| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۳۹/۳۹ (+۰ رزرو) |
+| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۴۰/۴۰ (+۰ رزرو) |
 
 ---
 
@@ -71,7 +71,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - [x] INV-06 — نقشهٔ actor و داده
 - [x] INV-07 — baseline CI (`PWA-04`)
 - [x] INV-08 — حفاظت از مسیر native (`PWA-05`)
-- [~] INV-09 — acceptance matrix (`PARTIAL_SINCE=20`؛ باقی‌مانده: ماتریس ماشین‌ساز از routes.json)
+- [x] INV-09 — acceptance matrix (`scripts/inv09_acceptance.py`، ۱۶۳ operation / ۵ سبد، گیت G25)
 
 > **دامنهٔ تیک‌ها:** تیک یعنی «ادعا ماشینی و واگرایی‌پذیر شد»، نه «inventory کامل شد». crosswalk هم‌چنان ۵۲ مسیر از ۱۴۱ مسیر را می‌پوشاند؛ کامل‌کردن پوشش کار `PWA-01`/بستهٔ D است.
 
@@ -150,3 +150,21 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - `G37` همهٔ `src/**/*.{ts,tsx}` را با توکن می‌گردد (اثبات: الگوی قدیمی هر دو شکل را رد می‌کرد).
 - `G36` ۶ تست (قبلاً ۵ نوشته شده بود) · `G37` ۷ تست · `G39` ۹ تست ⇒ `GATE_COVERAGE=39/39`.
 - `BUILD-SATURATED = no` (یک بند ساختنی: INV-09) · `RELEASE = NO-GO`.
+
+### دور ۲۱ — INV-09 + RELEASE-READINESS (گروه‌بندی عملی)
+
+- **INV-09 بسته شد:** `scripts/inv09_acceptance.py` هر ۱۶۳ operation را در پنج سبد می‌گذارد و
+  شاهد هر سبد را از خود مخزن دوباره می‌سنجد:
+  `PAGE=67` (crosswalk) · `STUDIO=62` (`src/lib/api.ts`) · `NATIVE=6` (Dart) · `OPS=5` · `API_ONLY=23`
+  (هر ۲۳ ردیف با دستهٔ بسته و دلیل ≥۲۰ نویسه در `evidence/2026-11-27/INV-09/api-only.json`).
+  گیتِ آن داخل **G25** است (۹ ادعا، ۱۴ تست) — جهش M76 (حذف توجیه) و M77 (دستکاری سبد) قرمز.
+- **`RELEASE-READINESS.md`:** ۲۳ بند بیرونی (۲۲ ماتریس + `MEM-16`) با «لازم است / هزینه / مالک»
+  و سه گروه عملی: **گروه۱=۳ · گروه۲=۶ · گروه۳=۱۴**؛ یک بند گروه ۱ **بسته شد**.
+- **G40 `RELEASE_READINESS_HONEST`** (۱۱ تست): دو-طرفه با ماتریس+حسابرسی، ستون‌های اجباری،
+  واژگان هزینه، و قاعدهٔ «گروه ۱ = بسته یا دلیل». جهش M78/M79 قرمز، restore=OK.
+  `GATE_COVERAGE=40/40`.
+- **گروه ۱:** `OPS-06` بسته شد (drill مهاجرت روی SQLite: ۶۵ جدول، integrity=ok، head=a7c3d9e1f2b4؛
+  محدودیت: DB منبع خالی بود). `OPS-14` نیمه‌بسته: `pip-audit` **اجرا شد** (صفر آسیب‌پذیری) ولی
+  `gitleaks`/`syft` نصب نشدند (asset میزبان دیگر). `QA-06` بسته نشد (docker نیست).
+- **`BUILD-SATURATED = no`** طبق تعریف مالک: G40 سبز است ولی گروه ۱ خالی نیست؛ مانع، محیط است نه کد.
+  `RELEASE = NO-GO`.

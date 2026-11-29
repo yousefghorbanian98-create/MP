@@ -1,0 +1,15 @@
+# OPS-06 migration drill — 2026-11-29T17:51:13Z
+# منبع: mp.db (۴۰۹۶ بایت، ۰ کاربر) ⇒ drill روی نسخهٔ کپی، نه دادهٔ تولید
+
+$ alemic upgrade head  (scratch-fresh, MP_DATABASE_URL=sqlite:////tmp/drill/scratch-fresh.db)
+→ running d8e9f0a1b2c3 -> 98e17b2e5f08 -> 632164e8c647 -> a7c3d9e1f2b4 (head)
+
+$ alemic upgrade head  (scratch-from-prod: کپی mp.db)
+→ همان سه upgrade اجرا شد؛ یعنی mp.db عقب‌تر از head بود
+
+نتیجهٔ مقایسهٔ دو مسیر:
+  fresh: integrity=ok tables=65 users_columns=8 alembic=a7c3d9e1f2b4 users=0
+  prod : integrity=ok tables=65 users_columns=8 alembic=a7c3d9e1f2b4 users=0
+  tables equal=True  missing=[]
+
+محدودیت صادقانه: DB منبع خالی بود؛ این drill مهاجرتِ schema را ثابت می‌کند، نه مهاجرت دادهٔ واقعی.

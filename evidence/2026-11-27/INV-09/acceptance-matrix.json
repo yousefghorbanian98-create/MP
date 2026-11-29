@@ -1,0 +1,3023 @@
+{
+  "counts": {
+    "API_ONLY": 23,
+    "NATIVE": 6,
+    "OPS": 5,
+    "PAGE": 67,
+    "STUDIO": 62
+  },
+  "operations": [
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:analytics",
+      "denied_proof": "coach:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/analytics/churn-risk"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:analytics",
+      "denied_proof": "coach:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/analytics/leaderboards"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:dashboard",
+      "denied_proof": "member:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/attendance"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
+      "denied_proof": "coach:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/audit"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:checkin",
+      "denied_proof": "member:403",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/checkins"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
+      "denied_proof": "coach:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/flags"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
+      "denied_proof": "coach:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "PUT",
+      "path": "/api/v1/admin/flags"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "flags",
+      "denied_proof": "coach:403",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/flags/{key}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:dashboard",
+      "denied_proof": "coach:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/kpis"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:dashboard",
+      "denied_proof": "member:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/members-summary"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
+      "denied_proof": "admin:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/permissions"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
+      "denied_proof": "admin:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/admin/permissions"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
+      "denied_proof": "admin:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/permissions/known"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
+      "denied_proof": "admin:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "DELETE",
+      "path": "/api/v1/admin/permissions/{grant_id}"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:403",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/retention"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:403",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/admin/retention/run"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
+      "denied_proof": "admin:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/users"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:403",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "DELETE",
+      "path": "/api/v1/admin/users/{user_id}/role"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:403",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/role"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "generate",
+      "denied_proof": "reception:403",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/ai/nutrition/generate"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "generate",
+      "denied_proof": "reception:403",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/ai/program/generate"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:assessment",
+      "denied_proof": "reception:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/ai/suggest-weight"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "assessments",
+      "denied_proof": "member:403",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/assessments"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "jp7",
+      "denied_proof": "member:403",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/assessments/jp7"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "trend",
+      "denied_proof": "member:403",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/assessments/jp7/member/{member_id}/trend"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:assessment14",
+      "denied_proof": "reception:403",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/assessments/limb"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "report",
+      "denied_proof": "member:403",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/assessments/limb/member/{member_id}/report"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "member",
+      "denied_proof": "member:403",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/assessments/member/{member_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:assessment14",
+      "denied_proof": "reception:403",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/assessments/{assessment_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "always",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:auth",
+      "denied_proof": "",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [],
+      "method": "POST",
+      "path": "/api/v1/auth/logout"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "OPS",
+      "claim_key": "auth",
+      "denied_proof": "anonymous:401",
+      "evidence": "mp-app/backend/api/routes.json",
+      "guards": [
+        "authenticated"
+      ],
+      "method": "POST",
+      "path": "/api/v1/auth/logout-all"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "always",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:auth",
+      "denied_proof": "",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [],
+      "method": "POST",
+      "path": "/api/v1/auth/otp/request"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "always",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:auth",
+      "denied_proof": "",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [],
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:auth",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "authenticated"
+      ],
+      "method": "POST",
+      "path": "/api/v1/auth/phone-change/confirm"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:auth",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "authenticated"
+      ],
+      "method": "POST",
+      "path": "/api/v1/auth/phone-change/request"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:auth",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "authenticated"
+      ],
+      "method": "POST",
+      "path": "/api/v1/auth/phone-change/verify-old"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "may",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:auth",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [],
+      "method": "POST",
+      "path": "/api/v1/auth/refresh"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:auth",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "authenticated"
+      ],
+      "method": "GET",
+      "path": "/api/v1/auth/sessions"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "OPS",
+      "claim_key": "auth",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/backend/api/routes.json",
+      "guards": [
+        "authenticated"
+      ],
+      "method": "DELETE",
+      "path": "/api/v1/auth/sessions/{session_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "axis-assessments",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/axis-assessments"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "member",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/axis-assessments/member/{member_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "matrix",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/axis-assessments/{assessment_id}/matrix"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "review",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/axis-assessments/{assessment_id}/review"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:chat",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/chat/conversations"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:chat",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/chat/conversations"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "messages",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/chat/conversations/{conversation_id}/messages"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "messages",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{conversation_id}/messages"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "read",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{conversation_id}/read"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:classes",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/classes"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:classes",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/classes"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:classes",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/classes/book"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:classes",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/classes/cancel"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:expenses",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/expenses"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:expenses",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/expenses"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "expenses",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "method": "DELETE",
+      "path": "/api/v1/expenses/{expense_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "expenses",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "method": "PATCH",
+      "path": "/api/v1/expenses/{expense_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "receipt",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/expenses/{expense_id}/receipt"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "receipt",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/expenses/{expense_id}/receipt"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "checkin",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/face/checkin"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/face/checkin-qr"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/face/checkins/{checkin_id}/exit"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "NATIVE",
+      "claim_key": "consent",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/client/lib/features/checkin/checkin_page.dart",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/face/consent"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/face/consent/revoke"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/face/deep-status"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/face/enroll"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "DELETE",
+      "path": "/api/v1/face/enroll/{member_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "NATIVE",
+      "claim_key": "privacy-notice",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/client/lib/features/checkin/checkin_page.dart",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/face/privacy-notice"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:checkin",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/face/qr-token"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "daily",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/finance/reports/daily/{run_date}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "period",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/finance/reports/period"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/finance/reports/schedule"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/finance/reports/schedule/{job_key}/run"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "always",
+      "claim": "OPS",
+      "claim_key": "health",
+      "denied_proof": "",
+      "evidence": "mp-app/backend/api/routes.json",
+      "guards": [],
+      "method": "GET",
+      "path": "/api/v1/health/ready"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "exercises",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/library/exercises"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "exercises",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/library/exercises/{exercise_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:members",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/members"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:members",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/members"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:home",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/members/me"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:home",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "PUT",
+      "path": "/api/v1/members/me"
+    },
+    {
+      "allowed_roles": [
+        "member"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "checkins",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/members/me/checkins"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "NATIVE",
+      "claim_key": "face-consent",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/client/lib/features/checkin/checkin_page.dart",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/members/me/face-consent"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "memberships",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/members/memberships"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/members/memberships/from-plan"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "plans",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/members/memberships/plans"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/members/memberships/{membership_id}/invoice"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:members",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/members/{member_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:members",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "PATCH",
+      "path": "/api/v1/members/{member_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "memberships",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/members/{member_id}/memberships"
+    },
+    {
+      "allowed_roles": [],
+      "anonymous": "never",
+      "claim": "OPS",
+      "claim_key": "metrics",
+      "denied_proof": "admin:403",
+      "evidence": "mp-app/backend/api/routes.json",
+      "guards": [
+        "metrics_token"
+      ],
+      "method": "GET",
+      "path": "/api/v1/metrics"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:notifications",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/notifications"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "member",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/notifications/member/{member_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "member",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/notifications/reminders/member/{member_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "read",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/notifications/{notification_id}/read"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:nutrition",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/nutrition/food-logs"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "daily",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/nutrition/food-logs/member/{member_id}/daily"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:nutrition",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/nutrition/foods"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "adaptive",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/nutrition/member/{member_id}/adaptive"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "plans",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/nutrition/plans"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "member",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/nutrition/plans/member/{member_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "approve",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/nutrition/plans/{plan_id}/approve"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:nutrition",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/nutrition/weight-logs"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/payments"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/payments/coupons"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments/coupons"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments/finance/commission"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "export.csv",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/payments/finance/export.csv"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/payments/finance/summary"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/payments/invoice/{member_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "reverse",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments/ledger/{entry_id}/reverse"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "ledger",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/payments/ledger/{member_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments/wallet/charge"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "pay",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments/wallet/pay"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "NATIVE",
+      "claim_key": "wallet",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/client/lib/core/app_state.dart",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/payments/wallet/{member_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "NATIVE",
+      "claim_key": "transactions",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/client/lib/features/wallet/wallet_ledger.dart",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/payments/wallet/{member_id}/transactions"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "approve",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/approve"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/callback"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "fail",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/fail"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "always",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [],
+      "method": "GET",
+      "path": "/api/v1/payments/{payment_id}/gateway-return"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "receipt",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/payments/{payment_id}/receipt"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "receipt",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/receipt"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "refund",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "grant:finance.write",
+        "permission",
+        "roles"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/refund"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "reject",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/reject"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/start"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "verify",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/verify"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "NATIVE",
+      "claim_key": "gate-check",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/client/lib/features/intake/intake_page.dart",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/population/gate-check"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/population/intake/next"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/population/paths"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:feedback",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/programs"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/programs/from-engine"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "member",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/programs/member/{member_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "readiness",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/programs/member/{member_id}/readiness"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "volume",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/programs/member/{member_id}/volume"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "set-feedback",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/programs/set-feedback"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:feedback",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/programs/sync/set-feedback"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:feedback",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/programs/{program_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "approve",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/programs/{program_id}/approve"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "reject",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/programs/{program_id}/reject"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "grant:reports.confidential",
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/reports/confidential/{member_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/shop/cart"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/shop/cart"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "cart",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "DELETE",
+      "path": "/api/v1/shop/cart/{item_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "cart",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "PATCH",
+      "path": "/api/v1/shop/cart/{item_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/shop/categories"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/shop/change-requests"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/shop/change-requests"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "review",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/shop/change-requests/{request_id}/review"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "checkout",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/shop/checkout"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/shop/gateways"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/shop/gateways"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "gateways",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "PUT",
+      "path": "/api/v1/shop/gateways/{gateway_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/shop/orders"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "orders",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "PATCH",
+      "path": "/api/v1/shop/orders/{order_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "receipt",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/shop/orders/{order_id}/receipt"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/shop/prices"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/shop/prices"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/shop/products"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/shop/products"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "products",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/shop/products/{product_id}"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "products",
+      "denied_proof": "admin:401",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "PATCH",
+      "path": "/api/v1/shop/products/{product_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
+      "denied_proof": "admin:401",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/shop/status"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "always",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
+      "denied_proof": "",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [],
+      "method": "GET",
+      "path": "/api/v1/updates/manifest"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "always",
+      "claim": "OPS",
+      "claim_key": "/health",
+      "denied_proof": "",
+      "evidence": "mp-app/backend/api/routes.json",
+      "guards": [],
+      "method": "GET",
+      "path": "/health"
+    }
+  ]
+}

@@ -48,9 +48,22 @@ def test_inv_claim_holds(check):
     assert problems == [], "\n".join(problems)
 
 
-def test_all_eight_claims_are_covered():
-    """هیچ ادعای INV بی‌بررسی نمی‌ماند و هیچ بررسیِ زائد/حذف‌شده‌ای در سکوت رد نمی‌شود."""
-    assert sorted(INV.CHECKS) == [f"INV-0{i}" for i in range(1, 9)]
+def test_all_claims_are_covered():
+    """هیچ ادعای INV بی‌بررسی نمی‌ماند و هیچ بررسیِ زائد/حذف‌شده‌ای در سکوت رد نمی‌شود.
+
+    دور ۲۱: INV-09 (ماتریس پذیرش operation‌ها) اضافه شد ⇒ ۹ ادعا.
+    """
+    assert sorted(INV.CHECKS) == [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06",
+        "INV-07",
+        "INV-08",
+        "INV-09",
+    ]
 
 
 def test_script_is_wired_into_ci():

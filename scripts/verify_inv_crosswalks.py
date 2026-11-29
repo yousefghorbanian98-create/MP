@@ -47,6 +47,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import importlib.util
 import json
 import re
 import subprocess
@@ -523,7 +524,20 @@ def check_inv08() -> list[str]:
     return problems
 
 
+def check_inv09() -> list[str]:
+    """INV-09 — ماتریس پذیرش: هر operation در routes.json دقیقاً یک سبد و یک شاهد دارد."""
+    spec = importlib.util.spec_from_file_location(
+        "inv09_acceptance", ROOT / "scripts" / "inv09_acceptance.py"
+    )
+    if spec is None or spec.loader is None:  # pragma: no cover - فایل همیشه هست
+        return ["INV-09: scripts/inv09_acceptance.py بارگذاری نشد"]
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return [f"INV-09: {problem}" for problem in module.check()]
+
+
 CHECKS = {
+    "INV-09": check_inv09,
     "INV-01": check_inv01,
     "INV-02": check_inv02,
     "INV-03": check_inv03,

@@ -9,3 +9,4 @@
 2026-11-27 · ROUND 18 (بستهٔ E آغاز) · ۵ متریک واقعی (mp_ready/mp_db_up/mp_jobs_*) + G32 ALERT_METRICS_EXPORTED + G33 STATUS_MATRIX_HONEST · شمارش تصحیح‌شده ۳۳/۳۳ · OPS-01/12 = OWNER_DECISION ثبت‌شده · M62–M66 قرمز.
 2026-11-27 · ROUND 19 (بستهٔ E/۲) · STAGING_REQUIRED دستهٔ چهارم رسمی · G34 PARTIAL_HONESTY (PARTIAL_SINCE=دور جاری) · ده ردیف بسته شد: G35 WEB_SHELL_CONTRACT، G36 RECEIPT_PRIVACY، G37 CARD_TO_CARD_ONLY (یافتهٔ UI/API)، G38 TELEMETRY_MINIMUM · M67–M71 قرمز · BUILD-SATURATED=no.
 دور ۲۰: G37 توکنی (M72/M73)، G36=۶، حسابرسی MEM/STAFF/INV + G39 (M74/M75)، BUILD-SATURATED=no
+دور ۲۱: INV-09 (۱۶۳ operation/۵ سبد) + RELEASE-READINESS (۲۳ بند، گروه۱=۳) + G40؛ OPS-06 drill بسته شد

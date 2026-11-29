@@ -1,0 +1,124 @@
+"""G40 `RELEASE_READINESS_HONEST` — آمادگی انتشار باید بگوید «چه، چقدر، کی».
+
+# چرا این گیت
+
+ماتریس بستهٔ E ۲۲ بند بیرونی داشت و حسابرسی خانواده‌ها یک بند دیگر؛ همه با برچسب.
+برچسب برنامه نیست: `DEVICE_REQUIRED` نمی‌گوید یک ساعت کار است یا یک هفته. این گیت
+`docs/MuscleParadise/RELEASE-READINESS.md` را می‌سنجد و تلهٔ «همه را گروه ۳ کن» را
+می‌بندد: بندِ گروه ۱ یا باید **بسته** شده باشد (با شاهد موجود) یا **دلیل** بسته‌نشدن.
+
+# آنچه ادعا نمی‌کند
+
+درستی تخمین هزینه؛ آن عدد انسانی است.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[4]
+SCRIPT = REPO / "scripts" / "verify_release_readiness.py"
+READINESS = REPO / "docs" / "MuscleParadise" / "RELEASE-READINESS.md"
+
+HEADER = """| بند | وضعیت | گروه | لازم است | هزینه | مالک |
+|---|---|---|---|---|---|
+"""
+
+
+def _validator():
+    spec = importlib.util.spec_from_file_location("verify_release_readiness", SCRIPT)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+VR = _validator()
+
+
+def _write(
+    tmp_path: Path, body: str, counts: str = "total=1 group1=0 group2=1 group3=0 closed=0"
+) -> Path:
+    path = tmp_path / "readiness.md"
+    path.write_text(
+        f"READINESS_ROUND: 21\nREADINESS_COUNTS: {counts}\n" + HEADER + body, encoding="utf-8"
+    )
+    return path
+
+
+def test_the_repo_readiness_document_is_honest():
+    assert VR.check(READINESS) == []
+
+
+def test_every_external_row_is_covered_two_ways():
+    expected = VR._matrix_external() | VR._audit_external()
+    rows = VR._rows(READINESS.read_text(encoding="utf-8"))
+    assert {row["id"] for row in rows} == expected
+    assert len(expected) == 23
+
+
+@pytest.mark.parametrize(
+    ("body", "needle"),
+    [
+        (
+            "| OPS-01 | باز | ۴ | تصمیم مکتوب دربارهٔ host و TLS تولید | ۳۰ دقیقه | مالک |\n",
+            "از واژگان نیست",
+        ),
+        ("| OPS-01 | باز | ۲ | کوتاه | ۳۰ دقیقه | مالک |\n", "کوتاه‌تر از ۱۵"),
+        (
+            "| OPS-01 | باز | ۲ | تصمیم مکتوب دربارهٔ host و TLS تولید | خیلی زود | مالک |\n",
+            "واحد ندارد",
+        ),
+        (
+            "| OPS-01 | باز | ۲ | تصمیم مکتوب دربارهٔ host و TLS تولید | ۳۰ دقیقه |  |\n",
+            "«مالک» خالی",
+        ),
+        (
+            "| OPS-01 | باز | ۲ | تصمیم مکتوب دربارهٔ host و TLS تولید | ۳۰ دقیقه | مالک |\n| OPS-01 | باز | ۲ | تکرار همان ردیف تصمیم تولید | ۳۰ دقیقه | مالک |\n",
+            "تکراری",
+        ),
+    ],
+)
+def test_broken_rows_are_rejected(tmp_path: Path, body: str, needle: str):
+    counts = (
+        "total=2 group1=0 group2=2 group3=0 closed=0"
+        if body.count("| OPS-01 |") == 2
+        else "total=1 group1=0 group2=1 group3=0 closed=0"
+    )
+    problems = VR.check(_write(tmp_path, body, counts))
+    assert any(needle in problem for problem in problems), problems
+
+
+def test_group_one_without_closure_or_reason_is_rejected(tmp_path: Path):
+    body = "| QA-06 | باز | ۱ | اجرای E2E روی staging با docker compose | ۲ ساعت | محیط CI |\n"
+    problems = VR.check(_write(tmp_path, body, "total=1 group1=1 group2=0 group3=0 closed=0"))
+    assert any("گروه ۱ بدون" in problem for problem in problems), problems
+
+
+def test_group_one_closure_needs_an_existing_evidence_file(tmp_path: Path):
+    body = "| QA-06 | بسته شد | ۱ | اجرای E2E روی staging با docker compose + evidence/2026-11-27/BATCH-F/ghost.txt | ۲ ساعت | محیط CI |\n"
+    problems = VR.check(_write(tmp_path, body, "total=1 group1=1 group2=0 group3=0 closed=1"))
+    assert any("شاهد موجود" in problem for problem in problems), problems
+
+
+def test_wrong_counts_are_rejected(tmp_path: Path):
+    body = "| OPS-01 | باز | ۲ | تصمیم مکتوب دربارهٔ host و TLS تولید | ۳۰ دقیقه | مالک |\n"
+    problems = VR.check(_write(tmp_path, body, "total=9 group1=0 group2=9 group3=0 closed=0"))
+    assert any("READINESS_COUNTS" in problem for problem in problems), problems
+
+
+def test_a_row_missing_from_the_document_is_rejected(tmp_path: Path):
+    text = READINESS.read_text(encoding="utf-8")
+    rows = [line for line in text.splitlines() if line.startswith("| ") and "| QA-07 |" not in line]
+    body = "\n".join(line for line in rows if line.startswith("| ")) + "\n"
+    path = tmp_path / "readiness.md"
+    path.write_text(
+        "READINESS_ROUND: 21\nREADINESS_COUNTS: total=22 group1=3 group2=6 group3=13 closed=1\n"
+        + body,
+        encoding="utf-8",
+    )
+    problems = VR.check(path)
+    assert any("QA-07" in problem and "نیست" in problem for problem in problems), problems
