@@ -11,3 +11,5 @@ mp-app/studio/src/lib/api.ts
 scripts/allowlists/ROUND-20.txt
 scripts/verify_family_audit.py
 evidence/2026-11-27/log.txt
+evidence/2026-11-27/INV-03/staff-page-crosswalk.json
+evidence/2026-11-27/INV-03/staff-page-crosswalk.md

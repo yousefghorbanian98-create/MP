@@ -1,15 +1,15 @@
 {
   "meta": {
     "kind": "staff",
-    "sha": "9f14c816f818ea936338af7ddcce6e9bdaaec095",
+    "sha": "a8d95bf71e7022af13bf12496d45c74eaaa1567e",
     "branch": "arena/3c08bfbd-mp",
     "tracked_dirty": false,
-    "untracked": 141,
+    "untracked": 0,
     "sources": {
       "backend/api/routes.json": "sha256_b64:7X94nsLOXNzRzLnoyNO9zU8WZhH4QCFlCRSLuF3UCPA",
       "backend/security/rbac.py": "sha256_b64:c1mNlVwW9soGNCSK8fQLGg3_6L33KdqaDHwLq2k48t8",
       "studio/src/lib/roleNav.ts": "sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw",
-      "studio/src/lib/api.ts": "sha256_b64:Gdy-1hogjqEYtf7FsiRBbP5e-ZLUEbXdBcvAlHdtCWQ",
+      "studio/src/lib/api.ts": "sha256_b64:91ISKtcycGLHLjifxr6pj-Wp0cEGol4_5PN_XonlkJo",
       "studio/src/lib/adminApi.ts": "sha256_b64:YSy9HomngwFUX2fIgmRRmnxJLRSO9Ed5BQ9QzBMn8s4",
       "studio/src/lib/navigation.ts": "sha256_b64:jK8O-3bBVXFSK8npGcVssNEmheE1f94OgCModv8nwF4"
     },
@@ -539,10 +539,10 @@
       "tests": [
         "apiCoverage.test.ts",
         "memberShop.test.tsx",
+        "test_card_to_card_gate.py",
         "test_m59_shop.py",
         "test_phase2_shop_display.py",
-        "test_phase3_no_online_gateway.py",
-        "test_role_nav_parity.py"
+        "test_phase3_no_online_gateway.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
