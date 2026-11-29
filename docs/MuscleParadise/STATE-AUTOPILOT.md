@@ -20,7 +20,7 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 | `STAFF_GATED` | تست HTTP با نقش غیرمجاز روی مسیر staff-only که ۴۰۳ می‌گیرد | ۶۶ (ثابت) |
 | `SEC_GATED` | سلول (route × role) با **پاسخ HTTP واقعی** | ۹۷۸ |
 | `CONTENT_SCANNED` | پاسخی که **بدنهٔ JSON آن** بازرسی شد | ۳۴۰ |
-| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۲۷/۲۷ (+۰ رزرو) |
+| `GATE_COVERAGE` | ردیف فهرست در هر دو ریشه با فایل موجود، ≥۲ تست و ستون جهش | ۳۰/۳۰ (+۰ رزرو) |
 
 ---
 

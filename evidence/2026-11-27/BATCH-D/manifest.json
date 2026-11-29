@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-11-29T13:08:39+00:00",
+  "sha": "2a3109e54a1b19d61d7c157f08e108965bc337af",
+  "branch": "arena/3c08bfbd-mp",
+  "tree_dirty": true,
+  "toolchain": {
+    "python": "3.11.2",
+    "node": "v22.22.3",
+    "npm": "10.9.8",
+    "git": "git version 2.39.5"
+  },
+  "results": [
+    {
+      "name": "backend pytest",
+      "command": "/home/user/MP/.venv/bin/python -m pytest -q",
+      "exit_code": 0,
+      "output_tail": "2510 passed, 3 skipped, 2 warnings in 216.23s",
+      "passed": 2510,
+      "failed": 0,
+      "skipped": 3
+    },
+    {
+      "name": "studio vitest",
+      "command": "npx vitest run",
+      "exit_code": 0,
+      "output_tail": "Tests 538 passed | 15 skipped (553)",
+      "passed": 538,
+      "failed": 0,
+      "skipped": 15
+    },
+    {
+      "name": "gate index",
+      "command": "npx vitest run tests/gateIndexGate.test.tsx",
+      "exit_code": 0,
+      "output_tail": "Tests 5 passed (30/30 active, 0 reserved)",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "docs gate",
+      "command": "python scripts/docs_gate.py",
+      "exit_code": 0,
+      "output_tail": "38 Markdown files, 635 local links, 15 Mermaid blocks",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "ruff format",
+      "command": "ruff format --check .",
+      "exit_code": 0,
+      "output_tail": "437 files already formatted",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "counts": {
+    "passed": 3055,
+    "failed": 0,
+    "skipped": 18
+  },
+  "redactions": 0,
+  "pending": [
+    "independent_review",
+    "device_verification",
+    "production_secrets"
+  ]
+}

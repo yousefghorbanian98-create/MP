@@ -79,3 +79,6 @@ _ref/
 !/.repowise/
 /.repowise/*
 !/.repowise/decisions.yaml
+
+# رسیدهای آپلودی تست/اجرا: دادهٔ runtime است، نه منبع (OPS-07 — ذخیرهٔ خصوصی، نه مخزن)
+mp-app/backend/var/

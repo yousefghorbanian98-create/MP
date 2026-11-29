@@ -19,6 +19,7 @@ groups:
         labels: {severity: page}
         annotations:
           summary: "بک‌اند پاسخ نمی‌دهد"
+          runbook: "docs/MuscleParadise/runbooks/incident.md"
       - alert: High5xxRate
         expr: |
           sum(rate(mp_http_requests_total{status=~"5.."}[5m]))
@@ -27,9 +28,62 @@ groups:
         labels: {severity: warn}
         annotations:
           summary: "نرخ خطای 5xx بالای ۵٪"
+          runbook: "docs/MuscleParadise/runbooks/incident.md"
       - alert: ValkeyDown
         expr: up{job="valkey"} == 0
         for: 2m
         labels: {severity: warn}
         annotations:
           summary: "Valkey قطع — کش fallback (NFR-6 نقض)"
+          runbook: "docs/MuscleParadise/runbooks/incident.md"
+      # OPS-10 — سیگنال‌هایی که تا این دور هیچ هشداری نداشتند. قاعده: هر alert باید
+      # expr + for + severity + runbook داشته باشد (گیت OPS_ALERT_COVERAGE می‌سنجد).
+      - alert: BackendReadinessFailing
+        expr: mp_ready == 0
+        for: 2m
+        labels: {severity: page}
+        annotations:
+          summary: "readiness بک‌اند صفر است — سرویس آمادهٔ ترافیک نیست"
+          runbook: "docs/MuscleParadise/runbooks/incident.md"
+      - alert: DatabaseUnavailable
+        expr: up{job="mp-backend"} == 0 or mp_db_up == 0
+        for: 2m
+        labels: {severity: page}
+        annotations:
+          summary: "DB در دسترس نیست — نوشتن/خواندن مالی متوقف است"
+          runbook: "docs/MuscleParadise/runbooks/incident.md"
+      - alert: StorageGrowthHigh
+        expr: rate(mp_storage_bytes_total[1h]) > 5 * 1024 * 1024
+        for: 30m
+        labels: {severity: warn}
+        annotations:
+          summary: "رشد ذخیره‌سازی رسیدها بالای ۵MiB/h — سهمیه/retention را بازبینی کنید"
+          runbook: "docs/MuscleParadise/runbooks/incident.md"
+      - alert: BackupTooOld
+        expr: time() - mp_last_backup_timestamp_seconds > 36 * 3600
+        for: 15m
+        labels: {severity: page}
+        annotations:
+          summary: "آخرین backup بیش از ۳۶ ساعت پیش بوده — RPO در خطر است"
+          runbook: "docs/MuscleParadise/runbooks/incident.md"
+      - alert: DiskSpaceLow
+        expr: node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.10
+        for: 10m
+        labels: {severity: page}
+        annotations:
+          summary: "کمتر از ۱۰٪ فضای دیسک مانده"
+          runbook: "docs/MuscleParadise/runbooks/incident.md"
+      - alert: WorkerQueueStalled
+        expr: increase(mp_jobs_processed_total[15m]) == 0 and mp_jobs_pending > 0
+        for: 15m
+        labels: {severity: warn}
+        annotations:
+          summary: "صف کارها ۱۵ دقیقه پیشرفت نداشته — worker/queue را بررسی کنید"
+          runbook: "docs/MuscleParadise/runbooks/incident.md"
+      - alert: TLSCertExpiringSoon
+        expr: probe_ssl_earliest_cert_expiry - time() < 14 * 24 * 3600
+        for: 1h
+        labels: {severity: warn}
+        annotations:
+          summary: "گواهی TLS کمتر از ۱۴ روز اعتبار دارد"
+          runbook: "docs/MuscleParadise/runbooks/provisioning.md"

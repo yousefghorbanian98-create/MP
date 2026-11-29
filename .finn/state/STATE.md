@@ -2,6 +2,29 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## ROUND 17 — بستهٔ D (ساختنی): OPS-10/03 + QA-09 با سه گیت تازه
+
+- **G29 `OPS_ALERT_COVERAGE`:** `alerts.yml` از ۴ → **۱۱ rule**؛ هشت سیگنال OPS-10 الزام شد
+  (readiness/backend/DB/storage/backup-age/disk/worker-queue/TLS). گیت: `expr`+`for`+severity+runbook
+  موجود روی دیسک، بدون rule تکراری، و `prometheus.yml` همان فایل را بار می‌کند.
+  **صادقانه:** exprهای تازه به متریک‌هایی اشاره می‌کنند که app صادر نمی‌کند ⇒ rule آماده، شلیک نه
+  (receiver = `DEVICE_REQUIRED`).
+- **G30 `PRODUCTION_CONFIG_VALIDATOR`:** هفت خانوادهٔ `validate_production_configuration` (secret،
+  biometric، SMS، proxy، Valkey، CORS، پرداخت) هر یک با fixture ساختگیِ بدبخت قرمز می‌شوند، یک
+  پیکربندی **خوب** باید قبول شود (ضد «همه را رد کن»)، و حذف هر خانواده از زنجیره قرمز می‌کند.
+  یافته: اعتبارسنجی وجود داشت ولی هیچ گیتی حذف یک خانواده را نمی‌گرفت.
+- **G31 `EVIDENCE_BUNDLE_MANIFEST`:** `scripts/evidence_bundle.py` با `sha` از git، toolchain،
+  pass/fail/skip، پالایش secret/Bearer/هکس/شمارهٔ کامل و `pending[]` (review/device هرگز «انجام‌شده»).
+  خودِ بستهٔ D با همین اسکریپت ساخته شد: `evidence/2026-11-27/BATCH-D/manifest.json`.
+- جهش: M58 (حذف rule backup) · M59 (حذف runbook) · M60 (حذف خانوادهٔ پرداخت) · M61 (حذف پالایش شماره)
+  — هر چهار قرمز، restore با sha256 OK.
+- **طبقه‌بندی بی‌رحمانهٔ بقیهٔ بستهٔ D:** OPS-01/02/04/06/08/09/11/12/13/14 و QA-01…04/06/07
+  با پیش‌نیاز نام‌دار BLOCKED (بدون `docker`/`pip-audit`/`gitleaks`/`syft`/staging/دستگاه)؛
+  OPS-05/OPS-07/QA-05/QA-08/PRIV-02 PARTIAL؛ PRIV-01 OWNER_DECISION. جدول کامل:
+  `evidence/2026-11-27/BATCH-D/result.md`.
+- اجرا: backend **2510 passed / 3 skipped** · studio **538 passed / 15 skipped** ·
+  `GATE_COVERAGE=30/30 (+0 reserved)` · docs_gate ۳۸ فایل/۶۳۵ لینک · `ruff format --check` پاک.
+
 ## ROUND 16 — بستهٔ C: G24 + سه گیت WEB/PRIV + دو تصحیح مالک
 
 - **تصحیح ①:** INV-05 معکوس شد — هر `?? 0` ممنوع مگر در `ALLOWED_ZERO_DEFAULTS` با دلیل
