@@ -1,13 +1,13 @@
 {
   "meta": {
     "kind": "member",
-    "sha": "9bcb2dbb6b17c9a06d168048d9402a7d16ded829",
+    "sha": "838ba71e341243f4da2a714aa1776089c5394baa",
     "branch": "arena/3c08bfbd-mp",
     "tracked_dirty": false,
-    "untracked": 28,
+    "untracked": 56,
     "sources": {
-      "backend/api/routes.json": "sha256_b64:fwMz37kqW7VlFLfgA8x4Nw_H6Pq-OpqLU0LMqrmoTPg",
-      "backend/security/rbac.py": "sha256_b64:qHQPdbM-hk4aOZD0134vp4HwwhBcEz2YkqQc5j_fnSw",
+      "backend/api/routes.json": "sha256_b64:qsmTXzYfXbR8jDEr3GKIYIL7dxQ8hIAA3N_KbhV8cDU",
+      "backend/security/rbac.py": "sha256_b64:RIFhWq9SptT4bLpygTWBxQdGW53D5sXdo61o4ciG-XY",
       "studio/src/lib/roleNav.ts": "sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw",
       "studio/src/lib/api.ts": "sha256_b64:Gdy-1hogjqEYtf7FsiRBbP5e-ZLUEbXdBcvAlHdtCWQ",
       "studio/src/lib/adminApi.ts": "sha256_b64:YSy9HomngwFUX2fIgmRRmnxJLRSO9Ed5BQ9QzBMn8s4",
@@ -228,7 +228,7 @@
       ],
       "tests": [
         "a11y.test.tsx",
-        "memberChat.test.tsx",
+        "memberChatGate.test.tsx",
         "test_e2e_adaptive_loop.py",
         "test_m51_chat.py"
       ],
@@ -263,7 +263,7 @@
         "a11y.test.tsx",
         "locustfile_full.py",
         "memberCheckin.test.tsx",
-        "staffClasses.test.tsx",
+        "staffClassesGate.test.tsx",
         "test_m45_checkin_feed.py",
         "test_m46_security_matrix.py"
       ],
@@ -299,7 +299,7 @@
         "apiCoverage.test.ts",
         "authFlow.test.tsx",
         "memberClasses.test.tsx",
-        "staffClasses.test.tsx",
+        "staffClassesGate.test.tsx",
         "test_classes_finance.py"
       ],
       "uncovered_dynamic": [],
