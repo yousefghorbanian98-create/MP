@@ -1,0 +1,30 @@
+# ROUND 10 — CI proof (PR #38, head a88ce70)
+branch: arena/3c08bfbd-mp · head_full: a88ce700044c917b95c7e70522b50858f19d7d28 · base: main
+
+== gh pr checks 38 ==
+Client — pinned SDK · format gate · Android debug compile	pass	3m33s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46230142758/job/141243907371
+Documentation links and handoff	pass	11s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46230142758/job/141243907430
+PWA-00 patch applies cleanly and matches source docs	pass	6s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46230142752/job/141243907017
+Reviewdog (Markdown findings as check annotations)	pass	21s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46230142752/job/141243907059
+Super-Linter (PWA-00 Markdown only)	pass	1m15s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46230137352/job/141243891508
+backend	pass	5m26s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46230142758/job/141243907370
+client-flutter	pass	1m23s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46230137286/job/141243891594
+e2e-api	pass	3m48s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46230142758/job/141245305361
+live-contract	pass	38s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46230137286/job/141243891627
+markdownlint	pass	0	https://github.com/yousefghorbanian98-create/MP/runs/141244108854
+secret-scan	pass	18s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46230137286/job/141243891610
+studio	pass	1m47s	https://github.com/yousefghorbanian98-create/MP/actions/runs/46230137286/job/141243891547
+
+== mergeStateStatus ==
+mergeStateStatus=CLEAN mergeable=MERGEABLE
+
+== CODERABBIT ==
+CODERABBIT=absent (0 check-runs matching /CodeRabbit/i)
+
+== push runs ==
+pwa00-doc-quality: completed/success @a88ce70
+mp-ci: completed/success @a88ce70
+pwa00-doc-quality: completed/success @a88ce70
+
+== branch vs main (API، نه rev-list) ==
+BRANCH_VS_MAIN: ahead=58 behind=0 files=82
