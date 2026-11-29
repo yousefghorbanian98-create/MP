@@ -1,6 +1,7 @@
 .github/workflows/ci.yml
 .github/workflows/staging.yml
 .gitignore
+mp-app/backend/pyproject.toml
 mp-app/infra/.env.staging.example
 mp-app/infra/docker-compose.staging.yml
 mp-app/infra/staging_probe.py
