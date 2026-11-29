@@ -61,19 +61,28 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
 - **`vite`/`vitest` سبز محلی کافی نیست:** استودیو ۵۱۷ تست در ۲۷۸ ثانیه؛ کل backend ۲۴۱۸ تست در ۲۳۶ ثانیه.
   این دو را فقط در مرز بسته اجرا کن.
 
-## بستهٔ A — تمام شد (`BATCH-A: DONE`) · بستهٔ B — INV (دور ۱۳)
+## بستهٔ A — تمام شد (`BATCH-A: DONE`) · بستهٔ B — تمام شد (`BATCH-B: DONE`، دور ۱۵)
 
-- [ ] INV-01 — snapshot غیرمخرب + شاهد baseline
-- [ ] INV-02 — پذیرش crosswalk عضو (تست رانش)
-- [ ] INV-03 — پذیرش crosswalk کارکنان (تست رانش)
-- [ ] INV-04 — وضعیت چهارگانه در crosswalk
-- [ ] INV-05 — mock/خروجی ساختگی (اسکن ایستا)
-- [ ] INV-06 — نقشهٔ actor و داده
-- [ ] INV-07 — baseline CI (`PWA-04`)
-- [ ] INV-08 — حفاظت از مسیر native (`PWA-05`)
+- [x] INV-01 — snapshot غیرمخرب + شاهد baseline
+- [x] INV-02 — پذیرش crosswalk عضو (تست رانش)
+- [x] INV-03 — پذیرش crosswalk کارکنان (تست رانش)
+- [x] INV-04 — وضعیت چهارگانه در crosswalk
+- [x] INV-05 — mock/خروجی ساختگی (اسکن ایستا)
+- [x] INV-06 — نقشهٔ actor و داده
+- [x] INV-07 — baseline CI (`PWA-04`)
+- [x] INV-08 — حفاظت از مسیر native (`PWA-05`)
 - [ ] INV-09 — acceptance matrix
 
+> **دامنهٔ تیک‌ها:** تیک یعنی «ادعا ماشینی و واگرایی‌پذیر شد»، نه «inventory کامل شد». crosswalk هم‌چنان ۵۲ مسیر از ۱۴۱ مسیر را می‌پوشاند؛ کامل‌کردن پوشش کار `PWA-01`/بستهٔ D است.
+
 ## بستهٔ C — WEB + PRIV (دور ۱۴–۱۵)
+
+**افزودهٔ مالک (دور ۱۵):**
+
+- [ ] **G24 `VERIFY_AUDIT_COMPLETENESS`** — برای هر endpoint پولی، `audit_log` باید actor واقعی
+      (user_id از نشست، نه از بدنه) را ثبت کند؛ جهش: حذف actor یا پذیرش actor از payload.
+- [ ] گزارش‌ها دو بلوک جدا دارند: `CARRIED:` (بازسنجی‌نشده، با دور مبدأ) و `FRESH:` (با فرمان).
+      هیچ عددی بین این دو جابه‌جا نمی‌شود.
 
 - [ ] WEB-01 runtime واحد · [ ] WEB-02 URL/deep link · [ ] WEB-03 shell نقش‌محور
 - [ ] WEB-04 زبان/RTL/a11y · [ ] WEB-05 تقویم و عدد · [ ] WEB-06 motion

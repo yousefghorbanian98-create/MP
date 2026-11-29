@@ -165,8 +165,9 @@ export function MemberWallet({ memberId: memberIdProp }: { memberId?: number } =
         <p className="text-xs text-ink-dim">موجودی (از سرور)</p>
         <p className="mt-1 text-lg font-bold">{rial(data.balance_rial)}</p>
         <p className="mt-1 text-[11px] text-ink-dim">
-          کیف پول: {rial(data.reconcile?.wallet_balance_rial ?? 0)} · دفتر:{" "}
-          {rial(data.reconcile?.ledger_balance_rial ?? 0)}
+          {/* INV-05: نبودِ تطبیق یعنی «نامعلوم»، نه صفر ریال — عدد ساختگی ممنوع. */}
+          کیف پول: {data.reconcile ? rial(data.reconcile.wallet_balance_rial) : "نامعلوم"} · دفتر:{" "}
+          {data.reconcile ? rial(data.reconcile.ledger_balance_rial) : "نامعلوم"}
         </p>
         <p className="text-[11px] text-ink-dim">{SOURCE}</p>
       </div>

@@ -88,6 +88,8 @@ BATCH: <A|B|C|D|E> — <دور> … <دور>
 ITEMS: <n> تیک‌خورده / <n> کل در این بسته
 SHA: <tip>
 SEC_GATED: <http>/<policy>   CONTENT_SCANNED: <n>   STAFF_GATED=66
+CARRIED: <هر متریکی که این دور بازسنجی نشده، با «carried از دور N» — نه عدد تازه>
+FRESH: <هر متریکی که این دور با فرمان خودش اندازه‌گیری شده، با فرمان>
 NEW_GATES: <n>   GATE_COVERAGE: <n>/<n>   DYNAMIC=yes
 STAFF_PAGES=12  MEMBER_ROUTES=11  MEMBER_SCREENS=11
 TODO_DONE=7     OPEN_TESTIDS=0

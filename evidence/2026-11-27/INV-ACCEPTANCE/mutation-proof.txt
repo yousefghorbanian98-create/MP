@@ -1,0 +1,106 @@
+# بستهٔ B — جهش‌های گیت G25 (INV_CROSSWALK_ACCEPTANCE)
+
+===== M43 — INV-01 — HEAD جعلی در snapshot =====
+# فایل: evidence/2026-11-27/INV-01/current-snapshot.txt · sha256 قبل: 48de1f4f0d2adfe5bdb747c53515d412120aa76d15dca27c61b22e1239a303d3
+$ pytest tests/integration/test_inv_acceptance_gate.py -q -k 'inv_claim_holds[INV-01]'
+E       AssertionError: INV-01: current-snapshot.txt HEAD کامل ۴۰-نویسه‌ای ندارد
+E       assert ['INV-01: cur...200cای ندارد'] == []
+E         
+E         Left contains one more item: 'INV-01: current-snapshot.txt HEAD کامل ۴۰-نویسه\u200cای ندارد'
+E         Use -v to get more diff
+FAILED tests/integration/test_inv_acceptance_gate.py::test_inv_claim_holds[INV-01]
+1 failed, 10 deselected, 1 warning in 0.16s
+# exit=1 ⇒ قرمز ✔
+# بازگردانی: OK (48de1f4f0d2adfe5bdb747c53515d412120aa76d15dca27c61b22e1239a303d3)
+
+===== M44 — INV-02 — endpoint ناموجود در crosswalk عضو =====
+# فایل: evidence/2026-11-27/INV-02/member-capability-crosswalk.json · sha256 قبل: ff4cfb2d05653be3987237776b122ad9fa847efc3d7880d53b5b03ea771720c3
+$ pytest tests/integration/test_inv_acceptance_gate.py -q -k 'inv_claim_holds[INV-02]'
+E       AssertionError: INV-02: «assessment14» endpoint ناموجود در routes.json: /api/v1/ghost/endpoint
+E       assert ['INV-02: «as...ost/endpoint'] == []
+E         
+E         Left contains one more item: 'INV-02: «assessment14» endpoint ناموجود در routes.json: /api/v1/ghost/endpoint'
+E         Use -v to get more diff
+FAILED tests/integration/test_inv_acceptance_gate.py::test_inv_claim_holds[INV-02]
+1 failed, 10 deselected, 1 warning in 0.18s
+# exit=1 ⇒ قرمز ✔
+# بازگردانی: OK (ff4cfb2d05653be3987237776b122ad9fa847efc3d7880d53b5b03ea771720c3)
+
+===== M45 — INV-03 — route جعلی در crosswalk کارکنان =====
+# فایل: evidence/2026-11-27/INV-03/staff-page-crosswalk.json · sha256 قبل: ed56e4983e6054ec25daff46afaba0504867a36b1b6fe7ac5b3d50192bf59799
+$ pytest tests/integration/test_inv_acceptance_gate.py -q -k 'inv_claim_holds[INV-03]'
+E       AssertionError: INV-03: «dashboard» route باید /staff/dashboard باشد، هست /staff/ghost
+E       assert ['INV-03: «da.../staff/ghost'] == []
+E         
+E         Left contains one more item: 'INV-03: «dashboard» route باید /staff/dashboard باشد، هست /staff/ghost'
+E         Use -v to get more diff
+FAILED tests/integration/test_inv_acceptance_gate.py::test_inv_claim_holds[INV-03]
+1 failed, 10 deselected, 1 warning in 0.17s
+# exit=1 ⇒ قرمز ✔
+# بازگردانی: OK (ed56e4983e6054ec25daff46afaba0504867a36b1b6fe7ac5b3d50192bf59799)
+
+===== M46 — INV-04 — status خارج از واژگان =====
+# فایل: evidence/2026-11-27/INV-02/member-capability-crosswalk.json · sha256 قبل: ff4cfb2d05653be3987237776b122ad9fa847efc3d7880d53b5b03ea771720c3
+$ pytest tests/integration/test_inv_acceptance_gate.py -q -k 'inv_claim_holds[INV-04]'
+E       AssertionError: INV-04/member: «assessment14» status خارج از واژگان: DONE
+E       assert ['INV-04/memb...واژگان: DONE'] == []
+E         
+E         Left contains one more item: 'INV-04/member: «assessment14» status خارج از واژگان: DONE'
+E         Use -v to get more diff
+FAILED tests/integration/test_inv_acceptance_gate.py::test_inv_claim_holds[INV-04]
+1 failed, 10 deselected, 1 warning in 0.16s
+# exit=1 ⇒ قرمز ✔
+# بازگردانی: OK (ff4cfb2d05653be3987237776b122ad9fa847efc3d7880d53b5b03ea771720c3)
+
+===== M47 — INV-05 — بازگرداندن صفر ریال ساختگی =====
+# فایل: mp-app/studio/src/components/MemberWallet.tsx · sha256 قبل: 20c19b10536a3fc266b4625387c5d0c09570f6dcfbffa20f562a3d57ca211558
+$ pytest tests/integration/test_inv_acceptance_gate.py -q -k 'inv_claim_holds[INV-05]'
+E       AssertionError: INV-05: mp-app/studio/src/components/MemberWallet.tsx:169 نبودِ عدد سرور را صفر می‌کند (?? 0)
+E       assert ['INV-05: mp-...0cکند (?? 0)'] == []
+E         
+E         Left contains one more item: 'INV-05: mp-app/studio/src/components/MemberWallet.tsx:169 نبودِ عدد سرور را صفر می\u200cکند (?? 0)'
+E         Use -v to get more diff
+FAILED tests/integration/test_inv_acceptance_gate.py::test_inv_claim_holds[INV-05]
+1 failed, 10 deselected, 1 warning in 0.18s
+# exit=1 ⇒ قرمز ✔
+# بازگردانی: OK (20c19b10536a3fc266b4625387c5d0c09570f6dcfbffa20f562a3d57ca211558)
+
+===== M48 — INV-06 — تغییر نقش یک صفحه بدون بازتولید crosswalk =====
+# فایل: evidence/2026-11-27/INV-03/staff-page-crosswalk.json · sha256 قبل: ed56e4983e6054ec25daff46afaba0504867a36b1b6fe7ac5b3d50192bf59799
+$ pytest tests/integration/test_inv_acceptance_gate.py -q -k 'inv_claim_holds[INV-06]'
+E       AssertionError: INV-06: «members» roles با roleNav نمی‌خواند (crosswalk=['super_admin'] roleNav=['admin', 'coach', 'manager', 'reception', 'super_admin'])
+E       assert ["INV-06: «me...per_admin'])"] == []
+E         
+E         Left contains one more item: "INV-06: «members» roles با roleNav نمی\u200cخواند (crosswalk=['super_admin'] roleNav=['admin', 'coach', 'manager', 'reception', 'super_admin'])"
+E         Use -v to get more diff
+FAILED tests/integration/test_inv_acceptance_gate.py::test_inv_claim_holds[INV-06]
+1 failed, 10 deselected, 1 warning in 0.17s
+# exit=1 ⇒ قرمز ✔
+# بازگردانی: OK (ed56e4983e6054ec25daff46afaba0504867a36b1b6fe7ac5b3d50192bf59799)
+
+===== M49 — INV-07 — خاموش‌کردن job با if: false =====
+# فایل: .github/workflows/ci.yml · sha256 قبل: 8a2d28acc528ab3aa2aebcc2b96957cb22162c67714ff52214c3767c2812a91e
+$ pytest tests/integration/test_inv_acceptance_gate.py -q -k 'inv_claim_holds[INV-07]'
+E       AssertionError: INV-07: job «backend» با if: false خاموش شده
+E       assert ['INV-07: job...se خاموش شده'] == []
+E         
+E         Left contains one more item: 'INV-07: job «backend» با if: false خاموش شده'
+E         Use -v to get more diff
+FAILED tests/integration/test_inv_acceptance_gate.py::test_inv_claim_holds[INV-07]
+1 failed, 10 deselected, 1 warning in 0.17s
+# exit=1 ⇒ قرمز ✔
+# بازگردانی: OK (8a2d28acc528ab3aa2aebcc2b96957cb22162c67714ff52214c3767c2812a91e)
+
+===== M50 — INV-08 — حذف گام flutter test از job فلاتر =====
+# فایل: .github/workflows/ci.yml · sha256 قبل: 8a2d28acc528ab3aa2aebcc2b96957cb22162c67714ff52214c3767c2812a91e
+$ pytest tests/integration/test_inv_acceptance_gate.py -q -k 'inv_claim_holds[INV-08]'
+E       AssertionError: INV-08: job «client-flutter» گام «flutter test» را ندارد
+E       assert ['INV-08: job...st» را ندارد'] == []
+E         
+E         Left contains one more item: 'INV-08: job «client-flutter» گام «flutter test» را ندارد'
+E         Use -v to get more diff
+FAILED tests/integration/test_inv_acceptance_gate.py::test_inv_claim_holds[INV-08]
+1 failed, 10 deselected, 1 warning in 0.17s
+# exit=1 ⇒ قرمز ✔
+# بازگردانی: OK (8a2d28acc528ab3aa2aebcc2b96957cb22162c67714ff52214c3767c2812a91e)
+

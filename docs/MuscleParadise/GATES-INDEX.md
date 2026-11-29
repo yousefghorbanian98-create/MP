@@ -29,6 +29,7 @@
 | G21 | `OTP_LOGIN_CONTRACT` | `mp-app/backend/tests/integration/test_sec05_otp_gate.py` | ۸ | M40 |
 | G22 | `IDENTITY_FROM_SERVER` | `mp-app/backend/tests/integration/test_sec07_identity_gate.py` | ۵ | M41 |
 | G23 | `STUDIO_ROUTE_GUARD` | `mp-app/studio/tests/staffAuthGuardGate.test.ts` | ۵ | M42 |
+| G25 | `INV_CROSSWALK_ACCEPTANCE` | `mp-app/backend/tests/integration/test_inv_acceptance_gate.py` | ۱۱ | M43…M50 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:

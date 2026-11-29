@@ -8,7 +8,7 @@
  * - صفحه‌بندی جعلی ساخته نمی‌شود (سرور offset ندارد).
  * - ۴۰۳ ⇒ fail-closed.
  */
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemberWallet } from "../src/components/MemberWallet";
 
@@ -133,6 +133,21 @@ describe("member wallet (MEM-11)", () => {
     const alert = await screen.findByRole("alert");
     expect(alert.textContent).toContain("کیف پول و دفتر مالی نمی‌خوانند");
     expect(alert.textContent).toContain("۲٬۵۰۰٬۰۰۰ ریال");
+  });
+
+  it("shows «نامعلوم» when the server sends no reconciliation, never zero rials", async () => {
+    installApi((path) => {
+      if (path === "/api/v1/payments/ledger/17") return reply(200, ledger({ reconcile: null }));
+      throw new Error(`unexpected API path: ${path}`);
+    });
+
+    const { container } = render(<MemberWallet memberId={17} />);
+
+    await waitFor(() =>
+      expect(screen.getAllByText(/کیف پول: نامعلوم · دفتر: نامعلوم/).length).toBeGreaterThan(0),
+    );
+    // صفر ریال ساختگی نمی‌سازیم (INV-05)
+    expect(container.textContent).not.toContain("کیف پول: ۰ ریال");
   });
 
   it("states that the server has no pagination instead of inventing pages", async () => {

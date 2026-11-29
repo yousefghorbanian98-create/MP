@@ -1,0 +1,19 @@
+# سه حملهٔ خصمانه — بستهٔ B (G25)
+
+## ① حذف ردیف G25 از فهرست
+   × GATE_INDEX_COMPLETE > هر گیت کشف‌شده در فهرست است و هر ردیف فایل موجود دارد (دو طرفه) 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 passed (4)
+
+## ② بازگرداندن اصلاح INV-05 (صفر ریال ساختگی) — معادل M47
+   وضعیت فعلی (اصلاح‌شده) exit=0
+   شاهد قرمز: mutation-proof.txt · M47 → 1 failed
+
+## ③ افزودن ردیف ناقص به crosswalk (بدون بازتولید)
+FAILED tests/integration/test_inv_acceptance_gate.py::test_inv_claim_holds[INV-03]
+FAILED tests/integration/test_inv_acceptance_gate.py::test_inv_claim_holds[INV-06]
+2 failed, 9 passed, 1 warning in 0.21s
+
+## بازآزمون پس از بازگردانی
+11 passed, 1 warning in 0.16s
+      Tests  4 passed (4)

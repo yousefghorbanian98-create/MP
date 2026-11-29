@@ -2,6 +2,27 @@
 
 > هشدار انتقال ۲۰۲۶-۱۱-۱۸: بخش‌های بعدی قدیمی snapshot هستند و branch/toolchain/status آن‌ها جاری فرض نشود. وضعیت تازهٔ Motion/PWA در این بخش و [handoff](../../docs/MuscleParadise/SESSION_HANDOFF.md) آمده؛ کارهای قدیمی M63–M99، M100–M106 و M107+ فقط پس از تطبیق با TODO و گیت‌های جاری ادامه یابند.
 
+## ROUND 15 — بستهٔ B/پایان: پذیرش INV-01…08 (G25) + دو حفرهٔ INV-05
+
+- **G25 `INV_CROSSWALK_ACCEPTANCE`** (`test_inv_acceptance_gate.py`, ۱۱ تست) روی اسکریپت تازهٔ
+  `scripts/verify_inv_crosswalks.py`: هشت ادعا، هر کدام یک بررسی مستقل و یک تست جدا.
+  ① INV-01 snapshot: `HEAD` تازه باید در مخزن باشد و ancestor این HEAD (snapshot جعلی = قرمز).
+  ② INV-02/03: هر `files[]` موجود، هر `apis_used[]` واقعاً در `routes.json`، `route` هر صفحه =
+  `staffPath(key)`، کلیدها دو-طرفه با `PAGE_IDS`، digestها با فایل‌ها.
+  ③ INV-04: واژگان چهارگانه + «CURRENT بدون roles/tests» ممنوع.
+  ④ INV-05: هیچ عدد سروری (پول/امتیاز/KPI/حضور) با `?? 0` به صفر تبدیل نمی‌شود؛ فایل mock/fake ممنوع.
+  ⑤ INV-06: `roles` هر صفحه باید با `PAGE_RULES` (با resolve کردن alias `ALL_STAFF`) برابر باشد.
+  ⑥ INV-07: هفت job لازم در `ci.yml`، بدون `if:false`/`continue-on-error` در سطح job، + artifact baseline.
+  ⑦ INV-08: `pubspec.yaml`، ≥۴۰ فایل Dart، `web.yml`، و گام‌های `flutter analyze/test/build`.
+- **دو حفرهٔ واقعی INV-05 (کد اصلاح شد، نه گیت):**
+  `MemberWallet` می‌گفت «کیف پول: ۰ ریال» وقتی سرور `reconcile` نمی‌فرستاد (پول ساختگی روی صفحه) و
+  `ReadinessPanel` برای امتیاز نامعلوم نوار **۰٪** (بدترین حالت) می‌کشید. حالا «نامعلوم» و خط‌چین.
+  دو تست رفتاری تازه در `memberWallet`/`readinessPanel`.
+- جهش: M43…M50، هر هشت قرمز، بازگردانی sha256 OK. سه حملهٔ خصمانه در
+  `evidence/2026-11-27/INV-ACCEPTANCE/adversarial.txt` (حذف ردیف فهرست، بازگرداندن اصلاح،
+  افزودن ردیف ناقص ⇒ دو تست قرمز).
+- شاهد: `evidence/2026-11-27/{INV-ACCEPTANCE,BASELINE-CI,INV-01}/`.
+
 ## ROUND 14 — بستهٔ A/۴: SEC-02…08 (پنج گیت تازه، یک یافتهٔ واقعی)
 
 - **G19 `FINANCE_GRANT_MATRIX` (SEC-02/SEC-03):** ۲۲ تست. یافته: `GET /payments/finance/summary`،

@@ -1,0 +1,19 @@
+# ROUND 15 — بستهٔ B: پذیرش INV-01…08
+.github/workflows/ci.yml
+docs/MuscleParadise/GATES-INDEX.md
+docs/MuscleParadise/AUTOPILOT.md
+docs/MuscleParadise/STATE-AUTOPILOT.md
+.finn/state/STATE.md
+mp-app/studio/src/components/MemberWallet.tsx
+mp-app/studio/src/components/ReadinessPanel.tsx
+mp-app/studio/tests/memberWallet.test.tsx
+mp-app/studio/tests/readinessPanel.test.tsx
+mp-app/backend/tests/integration/test_inv_acceptance_gate.py
+scripts/verify_inv_crosswalks.py
+evidence/2026-11-27/INV-ACCEPTANCE/result.md
+evidence/2026-11-27/INV-ACCEPTANCE/mutation-proof.txt
+evidence/2026-11-27/INV-ACCEPTANCE/adversarial.txt
+evidence/2026-11-27/BASELINE-CI/ci-baseline.md
+evidence/2026-11-27/INV-01/current-snapshot.txt
+evidence/2026-11-27/log.txt
+scripts/allowlists/ROUND-15.txt
