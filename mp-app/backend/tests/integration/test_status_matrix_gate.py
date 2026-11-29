@@ -123,4 +123,4 @@ def test_sync_cannot_bypass_the_gate(tmp_path: Path):
     expected = " ".join(
         f"{status}={sum(1 for r in rows if r['status'] == status)}" for status in VS.STATUSES
     )
-    assert VS._counts_line(synced) == expected, "‏--sync باید خط شمارش را بازنویسی کند"
+    assert VS._counts_line(synced) == expected, "--sync باید خط شمارش را بازنویسی کند"
