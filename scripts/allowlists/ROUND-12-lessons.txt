@@ -1,0 +1,3 @@
+# ROUND 12 — درس‌های نشست در STATE-AUTOPILOT
+docs/MuscleParadise/STATE-AUTOPILOT.md
+scripts/allowlists/ROUND-12-lessons.txt
