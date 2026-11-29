@@ -87,7 +87,9 @@ def check_restore(live_path: Path, restored_path: Path) -> int:
 
     drift: list[str] = []
     for table in live_tables:
-        count_query = "SELECT count(*) FROM " + _quote_ident(table)
+        # noqa: S608 — شناسه از sqlite_master می‌آید و `_quote_ident` آن را
+        # اعتبارسنجی و نقل‌قول می‌کند؛ برای شناسه پارامتر bind وجود ندارد.
+        count_query = "SELECT count(*) FROM " + _quote_ident(table)  # noqa: S608
         before = live.execute(count_query).fetchone()[0]
         after = restored.execute(count_query).fetchone()[0]
         if before != after:
