@@ -35,8 +35,10 @@ def check_rules(path: Path) -> int:
             file=sys.stderr,
         )
         return 1
-    # هر rule باید expr داشته باشد؛ rule بدون expr بی‌معناست
-    empty = [rule.get("name") for rule in rules if not rule.get("expr")]
+    # هر rule باید کوئری داشته باشد. توجه: API v1 پروتکل Prometheus فیلد را
+    # `query` برمی‌گرداند (نه `expr` که در فایل YAML است) — دور ۲۲ همین را
+    # ثابت کرد: با `expr` هر ۱۱ rule «بدون expr» گزارش می‌شدند.
+    empty = [rule.get("name") for rule in rules if not (rule.get("expr") or rule.get("query"))]
     if empty:
         print(f"::error::rule بدون expr: {empty}", file=sys.stderr)
         return 1
