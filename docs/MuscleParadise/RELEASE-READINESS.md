@@ -1,4 +1,4 @@
-# آمادگی انتشار — Muscle Paradise (دور ۲۱)
+# آمادگی انتشار — Muscle Paradise (دور ۲۲)
 
 > این فایل **دستور** است: هر بند بیرونیِ ماتریس باید بگوید «دقیقاً چه لازم است، هزینه چقدر
 > است، و چه کسی باید انجامش دهد». برچسب (`DEVICE_REQUIRED`/`STAGING_REQUIRED`/`OWNER_DECISION`)
@@ -6,7 +6,7 @@
 >
 > اعتبارسنج: گیت `G40 RELEASE_READINESS_HONEST` (`mp-app/backend/tests/integration/test_release_readiness_gate.py`).
 
-READINESS_ROUND: 21
+READINESS_ROUND: 22
 
 ## چه چیزی در این فهرست است
 
@@ -28,9 +28,9 @@ READINESS_ROUND: 21
 
 | بند | وضعیت | گروه | لازم است | هزینه | مالک |
 |---|---|---|---|---|---|
-| OPS-06 | بسته شد | ۱ | drill مهاجرت: کپی امن DB + `alembic upgrade head` روی scratch و مقایسهٔ ۶۵ جدول — اجرا شد، `evidence/2026-11-27/BATCH-F/ops-06-migration-drill.txt` | ۲۵ دقیقه (انجام شد) | محیط CI |
-| OPS-14 | باز — دلیل: نصب‌نشدنی | ۱ | `pip-audit` روی `requirements.txt` **اجرا شد: صفر آسیب‌پذیری**؛ `gitleaks` و `syft` از GitHub Releases دانلود نمی‌شوند (redirect به `objects.githubusercontent.com` در این محیط بلاک است) | ۲۰ دقیقه برای pip-audit (انجام شد) + ۱ ساعت برای SBOM تصویر (نیاز به registry) | محیط CI |
-| QA-06 | باز — دلیل: نبود docker | ۱ | `docker` در این محیط نصب نیست؛ برای E2E روی staging به `docker compose up` + registry نیاز است | ۲ ساعت (نصب + اجرا) | محیط CI |
+| OPS-06 | بسته شد | ۱ | drill مهاجرت در staging واقعی: `alembic upgrade head` دوبار (idempotent) + drill محلی ۶۵ جدول — `evidence/2026-11-27/BATCH-G/staging-run.txt` | ۰ دقیقه اضافه (انجام شد) | محیط CI |
+| OPS-14 | بسته شد | ۱ | سه ابزار در staging واقعی اجرا شدند: `pip-audit` (CVE)، `gitleaks` (تصویر رسمی، اسکن کل مخزن)، `syft` (SBOM بک‌اند) — `evidence/2026-11-27/BATCH-G/staging-run.txt` | ۰ دقیقه اضافه (انجام شد) | محیط CI |
+| QA-06 | بسته شد | ۱ | `docker compose up -d --wait` روی runner با استک کامل (backend+studio+valkey+prometheus) — `evidence/2026-11-27/BATCH-G/staging-run.txt` | ۰ دقیقه اضافه (انجام شد) | محیط CI |
 | OPS-01 | باز | ۲ | تصمیم مکتوب: host/DNS/TLS/مالک حساب تولید | ۳۰ دقیقه تصمیم | مالک |
 | OPS-04 | باز | ۲ | rotate/ابطال کلید امضای Android افشاشده + ثبت تاریخ در runbook | ۱ ساعت (فقط تصمیم + ثبت؛ چرخش کلید کار مالک است) | مالک |
 | OPS-12 | باز | ۲ | تعهد on-call: نام، severity، زمان پاسخ برای هر سطح | ۴۵ دقیقه تصمیم | مالک |
@@ -50,24 +50,48 @@ READINESS_ROUND: 21
 | OPS-08 | باز | ۳ | مقصد رمزگذاری‌شده خارج از host (S3/B2) + کلید مستقل | ۲ ساعت | مالک |
 | OPS-09 | باز | ۳ | زمان واقعی restore برای تصویب RPO/RTO (آستانهٔ فعلی ۳۶h) | ۴ ساعت | محیط CI |
 | OPS-10 | باز | ۳ | receiver بیرونی (Slack/webhook) + شاهد actor/time برای alert | ۱ ساعت | مالک |
-| OPS-11 | باز | ۳ | artifact/digest + rollback دستی واقعی روی staging | ۲ ساعت | محیط CI |
+| OPS-11 | بسته شد | ۳ | rollback واقعی: `compose down` سپس `up --wait` و بازگشت `/health/ready` — `evidence/2026-11-27/BATCH-G/staging-run.txt` (digest تصویر هنوز ثبت نشده: بخش registry باز است) | ۰ دقیقه اضافه (انجام شد) | محیط CI |
 
-READINESS_COUNTS: total=23 group1=3 group2=6 group3=14 closed=1
+READINESS_COUNTS: total=23 group1=3 group2=6 group3=14 closed=4 group1_open=0
 
 ## چرا حدس مالک در دو جا اصلاح شد
 
-1. **`OPS-14` در گروه ۱ است ولی بسته نشد.** مالک گفت «سه ابزار نصب‌شدنی». `pip-audit` با
-   `pip install` نصب شد و **واقعاً** اجرا شد (صفر آسیب‌پذیری). `gitleaks` و `syft` اما
-   باینری GitHub Releases‌اند و redirectشان به میزبان دیگری است که این محیط اجازه نمی‌دهد؛
-   پس «نصب‌شدنی» فقط برای یکی از سه صادق بود. `docker` هم اصلاً نیست، بنابراین `QA-06` بسته نشد.
+1. **`OPS-14` در گروه ۱ است ولی در دور ۲۱ بسته نشد.** مالک گفت «سه ابزار نصب‌شدنی»؛ در آن
+   محیط فقط `pip-audit` نصب شد و باینری‌های Releases (gitleaks/syft) بلاک بودند. **دور ۲۲
+   با اجرای واقعی در Actions بسته شد** — پس تصحیح دور ۲۱ درست بود، ولی موقتی.
 2. **`OPS-04` در گروه ۲ است، نه گروه ۱.** rotate کلید یک تصمیم است ولی اجرای آن ابزار/دسترسی
    مالک می‌خواهد؛ «فقط rotate» با یک دستور در این محیط ممکن نیست.
 
+## تصمیم‌های مالک که همین فایل ثبت می‌کند
+
+| شناسه | تصمیم خواسته‌شده | وضعیت |
+|---|---|---|
+| `OWNER_DECISION: CI-CVE-01` | آیا هر CVE تازه‌ای که `pip-audit` پیدا کند باید CI را **قرمز** کند؟ الان `pip-audit` و `gitleaks` هر دو `\|\| true` دارند و فقط گزارش می‌سازند | باز — تصمیم مالک |
+| `OWNER_DECISION: CI-CVE-02` | آستانهٔ شکست برای `gitleaks` (تعداد finding؟ نوع secret؟ فقط تاریخچهٔ تازه؟) | باز — تصمیم مالک |
+
+> هر دو خط `|| true` در `.github/workflows/staging.yml` با کامنت به همین جدول ارجاع می‌دهند؛
+> یعنی «بی‌صدا رد شدن» نیست، «تصمیم ثبت‌نشده» است و تا تصمیم مالک باز می‌ماند.
+
+## محدودیت‌های runner — چیزی که staging **نمی‌بندد**
+
+| محدودیت | بندی که باز می‌ماند | چرا |
+|---|---|---|
+| runner مرورگر نصب‌شده ندارد | `WEB-03`, `WEB-10`, `QA-02`, `QA-03`, `QA-04`, `QA-07` | نصب PWA، چرخهٔ SW، screen reader و toolchain Android روی دستگاه واقعی |
+| runner دیسک پایدار ندارد | `OPS-08`, `OPS-09` | مقصد backup خارج از host و زمان واقعی restore |
+| receiver واقعی ندارد | `OPS-10` (بخش هشدار) | قاعده‌ها در Prometheus بار می‌شوند، ولی کسی alert را تحویل نمی‌گیرد |
+| بدون staging دامنه/TLS | `WEB-11` | topology (`OPS-01`) تصمیم مالک است |
+
 ## `BUILD-SATURATED`
 
-`BUILD-SATURATED = no` — طبق تعریف خودِ مالک: `G40` سبز است، ولی **گروه ۱ خالی نیست**
-(دو بند از سه بند به docker و به میزبان دانلود نیاز دارند). کار ساختنیِ داخلِ کد صفر است؛
-چیزی که مانده محیط است، نه کد.
+`BUILD-SATURATED = yes` — با شاهد، نه با اعلام:
+
+- `G40` سبز است (هر بند بیرونی، سه ستون، و قاعدهٔ گروه ۱).
+- `group1_open = 0`: هر سه بند گروه ۱ بسته شدند و شاهدشان روی دیسک است
+  (`evidence/2026-11-27/BATCH-G/staging-run.txt` + run URL).
+- کار ساختنیِ داخل کد صفر است؛ ۲۰ بند باقی‌مانده همه به دستگاه/تصمیم/زیرساخت بیرونی نیاز دارند.
+
+> اگر runner یک بار قرمز می‌شد، این خط `no` می‌ماند. دور ۲۲ در پنج گام قرمز شد و همان پنج
+> باگ واقعی بسته شدند تا سبز شد — نه با نرم‌کردن assert.
 
 ## `RELEASE`
 

@@ -1,0 +1,19 @@
+# دور ۲۲ — جهش‌ها
+
+```
+M80-closed-without-evidence: exit=1 restore=OK :: 1 failed
+M81-group1-open-lies      : exit=1 restore=OK :: 1 failed
+M82-history-row-removed   : exit=1 restore=OK :: 1 failed
+```
+
+| جهش | تغییر | قرمزی مورد انتظار |
+|---|---|---|
+| M80 | بند گروه ۱ «بسته شد» با مسیر شاهد ناموجود | G40 — «بسته شد» بدون شاهد موجود |
+| M81 | `group1_open=2` به‌جای ۰ | G40 — شمارش اعلامی با واقعیت |
+| M82 | حذف ردیف تاریخی `QA-06` از سند | G40 — تاریخچهٔ بسته‌شدن پاک نمی‌شود |
+
+# جهشِ اجراییِ همین دور (واقعی، نه مصنوعی)
+
+اجرای staging پنج بار قرمز شد و هر بار **یک باگ واقعی** بیرون آمد؛ اگر assert‌ها را نرم
+می‌کردیم، امروز یک استک staging «سبز» داشتیم که بالا نمی‌آمد:
+design-tokens در ایمیج · Pillow در extras · `--config.expand-env` · `^mp_ready ` با لیبل pid · `expr` در probe.

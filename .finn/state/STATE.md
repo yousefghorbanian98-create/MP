@@ -876,3 +876,17 @@ backend ۳۵۱ · ruff پاک · bandit ۰H/۰M · tsc ۰ · vitest ۳۰ · semg
 - `OPS-06` واقعاً بسته شد (drill مهاجرت؛ ۶۵ جدول در هر دو مسیر، integrity=ok). `OPS-14` نیمه:
   `pip-audit` صفر آسیب‌پذیری، اما `gitleaks`/`syft` از GitHub Releases قابل دانلود نبودند.
 - `BUILD-SATURATED = no` (گروه ۱ خالی نیست: docker + میزبان دانلود). `RELEASE = NO-GO`.
+
+## دور ۲۲ (۲۰۲۶-۱۱-۲۷) — بستن گروه ۱ با staging واقعی
+
+- کیت staging از مخزن Chat2DB گرفته و به `mp-app/infra/` منتقل شد (compose + env + probe)،
+  workflow در `.github/workflows/staging.yml` و از `ci.yml` با `workflow_call` صدا زده می‌شود
+  (workflow تازه تا روی `main` نباشد برای PR اجرا نمی‌شود — این را همین دور کشف کرد).
+- **اولین اجرای سبز:** run `46305704265` روی `335154e`؛ ۱۳ گام: compose up (QA-06)، health،
+  metrics، ۱۱ alert rule، alembic دوبار (OPS-06)، backup→verify→restore (OPS-07)،
+  rollback (OPS-11)، pip-audit + gitleaks + syft (OPS-14).
+- پنج باگ واقعی محصول که همین اجرا پیدا کرد: (۱) ایمیج استودیو design-tokens را نداشت،
+  (۲) Pillow وابستهٔ زمان اجراست نه dev، (۳) `--config.expand-env` وجود ندارد،
+  (۴) assert متریک با لیبل `pid` می‌شکست، (۵) probe به `expr` نگاه می‌کرد نه `query`.
+- `MATRIX_ROUND=22` ⇒ `DONE=18 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=5`.
+- `group1_open=0` ⇒ **`BUILD-SATURATED=yes`** با شاهد CI، نه با اعلام. `RELEASE = NO-GO`.

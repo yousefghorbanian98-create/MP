@@ -1,0 +1,33 @@
+# staging واقعی روی GitHub Actions — اجرای سبز
+# commit: 335154e1 (branch arena/3c08bfbd-mp)
+# run:    https://github.com/yousefghorbanian98-create/MP/actions/runs/46305704265
+# job:    141480425674 — «استک واقعی + drill ها»
+
+ 1 Set up job                          success
+ 2 Run actions/checkout@v4             success
+ 3 Build stage env (no real secrets)   success
+ 4 docker compose up (QA-06)           success
+ 5 Health and readiness                success
+ 6 Metrics scrape (OPS-10)             success
+ 7 Prometheus loaded the alert rules   success   (۱۱ rule، هر کدام query غیرخالی)
+ 8 Migration drill (OPS-06)            success   (alembic upgrade head دوبار، idempotent)
+ 9 Backup → verify → restore (OPS-07)  success   (tar.gz → verify → restore → شمارش هر جدول)
+10 Rollback drill (OPS-11)             success   (down سپس up + /health/ready دوباره)
+11 Dependency audit (OPS-14)           success   (pip-audit)
+12 Secret scan (OPS-14)                success   (gitleaks، تصویر رسمی)
+13 SBOM (OPS-14)                       success   (syft → artifacts)
+14 Dump logs on failure                skipped   (چون گامی شکست نخورد)
+15 Upload evidence                     success
+16 Tear down                          success
+
+# پنج باگ واقعی که همین اجرا پیدا کرد و در همین دور بسته شدند:
+# ۱. استودیو در ایمیج build نمی‌شد: TS2307 برای ../../../shared/design-tokens.json
+# ۲. Pillow فقط در extras.[dev] بود ولی receipts.py در بارگذاری ماژول PIL می‌خواهد
+#    ⇒ ایمیج با ModuleNotFoundError: No module named 'PIL' می‌مرد
+# ۳. prometheus: --config.expand-env وجود ندارد (باید --enable-feature=expand-external-labels)
+# ۴. اسکریپت گیت `^mp_ready ` را می‌گشت ولی exposition با لیبل pid می‌آید
+# ۵. staging_probe.py فیلد `expr` را می‌خواند؛ API پاسخی `query` می‌دهد
+#
+# محدودیت‌هایی که این اجرا **نمی‌بندد** (در RELEASE-READINESS ثبت شده):
+# runner مرورگر ندارد (WEB-03/10 · QA-02/03/04/07)، دیسک پایدار ندارد (OPS-08/09)،
+# و receiver واقعی ندارد (OPS-10 بخش هشدار).

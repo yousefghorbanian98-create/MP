@@ -7,8 +7,8 @@
 > واژه‌نامه (بسته): `DONE` · `PARTIAL` · `BLOCKED` · `DEVICE_REQUIRED` ·
 > `STAGING_REQUIRED` · `OWNER_DECISION`
 >
-MATRIX_ROUND: 19
-MATRIX_COUNTS: DONE=14 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=5 OWNER_DECISION=5
+MATRIX_ROUND: 22
+MATRIX_COUNTS: DONE=18 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=5
 
 | شناسه | وضعیت | شاهد (فایل/فرمان) | پیش‌نیاز |
 |---|---|---|---|
@@ -28,7 +28,7 @@ MATRIX_COUNTS: DONE=14 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=5
 | QA-03 | DEVICE_REQUIRED | دستگاه/OS هدف pin نشده؛ emulation پذیرش نیست | انتخاب/pin نسخهٔ دستگاه و OS |
 | QA-04 | DEVICE_REQUIRED | G10 خودکار است، پذیرش a11y نیست | keyboard-only + screen reader هدف |
 | QA-05 | DEVICE_REQUIRED | G19/G20 + `evidence/2026-11-27/BATCH-C/adversarial.txt` (سه حمله؛ M53–M66) | بازبین امنیتی مستقل (`DEVICE_REQUIRED: SEC-10`) |
-| QA-06 | STAGING_REQUIRED | `docker` در محیط نیست | محیط staging + registry |
+| QA-06 | DONE | staging واقعی: `docker compose up -d --wait` روی Actions · `evidence/2026-11-27/BATCH-G/staging-run.txt` | — |
 | QA-07 | DEVICE_REQUIRED | وابسته به toolchain Android (در این محیط نیست) | toolchain Android + signing جدا |
 | QA-08 | DONE | `evidence/2026-11-27/BATCH-E/manifest.json` (backend/studio/docs/gate-index روی یک SHA) | — |
 | QA-09 | DONE | G31 `test_evidence_bundle_gate.py` + `scripts/evidence_bundle.py` | — |
@@ -37,14 +37,14 @@ MATRIX_COUNTS: DONE=14 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=5
 | OPS-03 | DONE | G30 `test_production_config_gate.py` (M60) — ۷ خانواده | — |
 | OPS-04 | OWNER_DECISION | کلید امضای Android افشاشده در گزارش قبلی | گردش/ابطال کلید توسط مالک؛ `gitleaks` نصب نیست |
 | OPS-05 | DONE | G37 `mp-app/backend/tests/integration/test_card_to_card_gate.py` + G30 — ثبت درگاه اینترنتی در دو لایه (۴۲۲/۴۰۹) بسته شد | — |
-| OPS-06 | STAGING_REQUIRED | migration در `db/`؛ drill انجام نشده | clone امن backup + scratch DB |
+| OPS-06 | DONE | drill مهاجرت: محلی (۶۵ جدول) + staging (`alembic upgrade head` دوبار) · `evidence/2026-11-27/BATCH-G/staging-run.txt` | — |
 | OPS-07 | DONE | G36 `mp-app/backend/tests/integration/test_receipt_privacy_gate.py` — نام تصادفی، `0600`، بیرون static، بدون مسیر در پاسخ/لاگ | — |
 | OPS-08 | DEVICE_REQUIRED | جایی برای نگه‌داری نسخهٔ رمزگذاری‌شده خارج از host وجود ندارد | مقصد مستقل خارج از host + رمزگذاری |
 | OPS-09 | DEVICE_REQUIRED | آستانهٔ `BackupTooOld` ۳۶h | زمان واقعی restore برای تصویب RPO/RTO |
 | OPS-10 | DEVICE_REQUIRED | G29 + G32 `test_alert_metrics_gate.py`؛ ۱۱ rule، ۵ متریک در scrape زنده | receiver بیرونی + شاهد actor/time (OPS-10 دوم) |
-| OPS-11 | STAGING_REQUIRED | `docker` نصب نیست؛ rollback واقعی بدون staging ادعا نمی‌شود | artifact/digest + rollback دستی روی staging |
+| OPS-11 | DONE | rollback واقعی (down → up → `/health/ready`) در staging · `evidence/2026-11-27/BATCH-G/staging-run.txt` | — |
 | OPS-12 | OWNER_DECISION | runbookها در `docs/MuscleParadise/runbooks/` | تعهد on-call/severity توسط مالک |
 | OPS-13 | OWNER_DECISION | inbox درون‌برنامه‌ای جدا از push است | انتخاب provider/permission توسط مالک |
-| OPS-14 | STAGING_REQUIRED | `pip-audit`/`gitleaks`/`syft` نصب نیستند | registry + ابزار SBOM + digest تصویر |
+| OPS-14 | DONE | سه ابزار در staging اجرا شد: pip-audit + gitleaks + syft · `evidence/2026-11-27/BATCH-G/staging-run.txt` | — |
 | PRIV-01 | OWNER_DECISION | سیاست در `docs/MuscleParadise/`؛ ADR-008 Proposed | بازبین حقوقی مستقل |
 | PRIV-02 | DONE | G38 `mp-app/backend/tests/integration/test_telemetry_minimum_gate.py` + G28 + G31 | — |

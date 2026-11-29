@@ -40,7 +40,9 @@ VR = _validator()
 
 
 def _write(
-    tmp_path: Path, body: str, counts: str = "total=1 group1=0 group2=1 group3=0 closed=0"
+    tmp_path: Path,
+    body: str,
+    counts: str = "total=1 group1=0 group2=1 group3=0 closed=0 group1_open=0",
 ) -> Path:
     path = tmp_path / "readiness.md"
     path.write_text(
@@ -54,10 +56,20 @@ def test_the_repo_readiness_document_is_honest():
 
 
 def test_every_external_row_is_covered_two_ways():
+    """هر بندِ **باز** باید در سند باشد و هر ردیف اضافیِ سند باید بسته‌شده باشد.
+
+    دور ۲۲: چهار بند گروه ۱ در همین دور بسته شدند، پس دیگر «بیرونی» نیستند؛
+    سند آن‌ها را به‌عنوان تاریخچه نگه می‌دارد. حذفشان یعنی پنهان‌کردن شاهدِ بسته‌شدن.
+    """
     expected = VR._matrix_external() | VR._audit_external()
     rows = VR._rows(READINESS.read_text(encoding="utf-8"))
-    assert {row["id"] for row in rows} == expected
-    assert len(expected) == 23
+    ids = {row["id"] for row in rows}
+    assert expected <= ids, f"بند بیرونی گم‌شده: {sorted(expected - ids)}"
+    extra = ids - expected
+    assert extra, "دور ۲۲ باید حداقل یک ردیف بسته‌شده (تاریخی) داشته باشد"
+    for row in rows:
+        if row["id"] in extra:
+            assert "بسته شد" in row["status"], f"{row['id']}: ردیف اضافیِ باز ممنوع"
 
 
 @pytest.mark.parametrize(
@@ -94,19 +106,25 @@ def test_broken_rows_are_rejected(tmp_path: Path, body: str, needle: str):
 
 def test_group_one_without_closure_or_reason_is_rejected(tmp_path: Path):
     body = "| QA-06 | باز | ۱ | اجرای E2E روی staging با docker compose | ۲ ساعت | محیط CI |\n"
-    problems = VR.check(_write(tmp_path, body, "total=1 group1=1 group2=0 group3=0 closed=0"))
+    problems = VR.check(
+        _write(tmp_path, body, "total=1 group1=1 group2=0 group3=0 closed=0 group1_open=1")
+    )
     assert any("گروه ۱ بدون" in problem for problem in problems), problems
 
 
 def test_group_one_closure_needs_an_existing_evidence_file(tmp_path: Path):
     body = "| QA-06 | بسته شد | ۱ | اجرای E2E روی staging با docker compose + evidence/2026-11-27/BATCH-F/ghost.txt | ۲ ساعت | محیط CI |\n"
-    problems = VR.check(_write(tmp_path, body, "total=1 group1=1 group2=0 group3=0 closed=1"))
+    problems = VR.check(
+        _write(tmp_path, body, "total=1 group1=1 group2=0 group3=0 closed=1 group1_open=0")
+    )
     assert any("شاهد موجود" in problem for problem in problems), problems
 
 
 def test_wrong_counts_are_rejected(tmp_path: Path):
     body = "| OPS-01 | باز | ۲ | تصمیم مکتوب دربارهٔ host و TLS تولید | ۳۰ دقیقه | مالک |\n"
-    problems = VR.check(_write(tmp_path, body, "total=9 group1=0 group2=9 group3=0 closed=0"))
+    problems = VR.check(
+        _write(tmp_path, body, "total=9 group1=0 group2=9 group3=0 closed=9 group1_open=0")
+    )
     assert any("READINESS_COUNTS" in problem for problem in problems), problems
 
 

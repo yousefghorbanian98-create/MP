@@ -16,7 +16,7 @@
 | G8 | `PROGRAM_REVIEW_SERVER_TRUTH` | `mp-app/studio/tests/programReviewGate.test.tsx` | ۴ | M19, M20 |
 | G9 | `MONEY_SERVER_SOURCE` | `mp-app/studio/tests/moneySourceGate.test.tsx` | ۵ | M21, M22 |
 | G10 | `A11Y_KEYBOARD_AND_RTL` | `mp-app/studio/tests/a11yKeyboardGate.test.tsx` | ۴ | M23, M24 |
-| G11 | `GATE_INDEX_COMPLETE` | `mp-app/studio/tests/gateIndexGate.test.tsx` | ۴ | M25, M26, M27 |
+| G11 | `GATE_INDEX_COMPLETE` | `mp-app/studio/tests/gateIndexGate.test.tsx` | ۷ | M25, M26, M27 |
 | G12 | `SEC09_ROLE_MATRIX` | `mp-app/backend/tests/integration/test_sec09_role_matrix_gate.py` | ۹۷۹ | M28 |
 | G13 | `RETENTION_POLICY_HONOURED` | `mp-app/backend/tests/integration/test_retention_gate.py` | ۳ | M29 |
 | G14 | `SEC09_POLICY_DENIED` | `mp-app/backend/tests/integration/test_sec09_policy_gate.py` | ۶ | M31, M32 |
@@ -45,7 +45,7 @@
 | G37 | `CARD_TO_CARD_ONLY` | `mp-app/backend/tests/integration/test_card_to_card_gate.py` | ۷ | M70, M72, M73 |
 | G38 | `TELEMETRY_MINIMUM` | `mp-app/backend/tests/integration/test_telemetry_minimum_gate.py` | ۴ | M71 |
 | G39 | `FAMILY_AUDIT_COMPLETE` | `mp-app/backend/tests/integration/test_family_audit_gate.py` | ۹ | M74, M75 |
-| G40 | `RELEASE_READINESS_HONEST` | `mp-app/backend/tests/integration/test_release_readiness_gate.py` | ۱۱ | M78, M79 |
+| G40 | `RELEASE_READINESS_HONEST` | `mp-app/backend/tests/integration/test_release_readiness_gate.py` | ۱۱ | M78…M82 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:

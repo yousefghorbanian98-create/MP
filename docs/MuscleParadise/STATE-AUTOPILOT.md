@@ -168,3 +168,17 @@ CONTINUE(MP): از docs/MuscleParadise/STATE-AUTOPILOT.md ادامه بده
   `gitleaks`/`syft` نصب نشدند (asset میزبان دیگر). `QA-06` بسته نشد (docker نیست).
 - **`BUILD-SATURATED = no`** طبق تعریف مالک: G40 سبز است ولی گروه ۱ خالی نیست؛ مانع، محیط است نه کد.
   `RELEASE = NO-GO`.
+
+### دور ۲۲ — بستن گروه ۱ با staging واقعی
+
+- `mp-app/infra/{docker-compose.staging.yml,.env.staging.example,staging_probe.py}` +
+  `.github/workflows/staging.yml`؛ چون GitHub یک workflow تازه را تا روی `main` نباشد برای
+  PR شاخه‌ها اجرا نمی‌کند، تعریف با `workflow_call` از `mp-app:ci.yml` صدا زده می‌شود.
+- اجرای سبز: run `46305704265` روی `335154e` — ۱۳ گام (compose up · health · metrics · ۱۱ rule ·
+  alembic×۲ · backup→verify→restore · rollback · pip-audit · gitleaks · syft).
+- **پنج باگ واقعی که staging پیدا کرد و بسته شد:** design-tokens در ایمیج استودیو (TS2307) ·
+  Pillow فقط در extras.[dev] بود ولی receipts.py در import می‌خواهدش · `--config.expand-env`
+  وجود ندارد · assert گیت `^mp_ready ` با لیبل `pid` می‌شکست · probe فیلد `query` را نمی‌خواند.
+- `MATRIX_ROUND=22`: `DONE=18 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=5`.
+- `READINESS_COUNTS: total=23 group1=3 group2=6 group3=14 closed=4 group1_open=0` ⇒ **BUILD-SATURATED=yes**.
+- `OWNER_DECISION: CI-CVE-01/02` باز: `pip-audit`/`gitleaks` فعلاً `|| true` — تصمیم مالک.

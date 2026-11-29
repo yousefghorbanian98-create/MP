@@ -110,9 +110,13 @@ def check(readiness: Path = READINESS) -> list[str]:
             f"{missing}: در ماتریس/حسابرسی بیرونی است ولی در RELEASE-READINESS نیست"
         )
     for extra in sorted(seen - expected):
-        problems.append(
-            f"{extra}: در RELEASE-READINESS هست ولی در ماتریس/حسابرسی بیرونی نیست"
-        )
+        # ردیفِ بسته‌شده تاریخی است: بند از ماتریس بیرون رفته چون DONE شده، ولی سند
+        # باید نشان دهد **چطور** بسته شد. فقط ردیفِ بازِ اضافی خطاست.
+        row = next(r for r in rows if r["id"] == extra)
+        if "بسته شد" not in row["status"]:
+            problems.append(
+                f"{extra}: در RELEASE-READINESS هست ولی در ماتریس/حسابرسی بیرونی نیست"
+            )
 
     # ۲. ستون‌ها
     for row in rows:
@@ -152,6 +156,11 @@ def check(readiness: Path = READINESS) -> list[str]:
             "group2": sum(1 for r in rows if r["group"] == "۲"),
             "group3": sum(1 for r in rows if r["group"] == "۳"),
             "closed": sum(1 for r in rows if "بسته شد" in r["status"]),
+            # گروه ۱ فقط وقتی «خالی» است که هیچ ردیف بازی در آن نماند؛ عدد بسته‌ها
+            # به‌تنهایی گمراه‌کننده است (سه بند بسته ≠ گروه خالی).
+            "group1_open": sum(
+                1 for r in rows if r["group"] == "۱" and "بسته شد" not in r["status"]
+            ),
         }
         expected_line = " ".join(f"{key}={value}" for key, value in computed.items())
         if declared.group(1).strip() != expected_line:
