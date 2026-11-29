@@ -65,11 +65,33 @@ def test_commission_is_exact_for_large_totals() -> None:
     """کمیسیون با float خطا دارد؛ با Decimal و گرد به پایین دقیق است."""
 
     class _FakeDB:
+        """دابل تست که رفتار لازمِ Session را دارد.
+
+        G24 اضافه کرد که محاسبهٔ کمیسیون audit شود؛ پس دابل باید مثل Session واقعی
+        `add/flush/commit/refresh` را داشته باشد. رفتار *تجاری* تست عوض نشده است.
+        """
+
+        def __init__(self) -> None:
+            self.rows: list[object] = []
+
         def get(self, _model, _id):
-            return SimpleNamespace(full_name="مربی")
+            # `User` برای کمیسیون، `AuditLog` برای بازخوانی ردیف audit.
+            return SimpleNamespace(full_name="مربی", id=1)
 
         def execute(self, _stmt):
             return SimpleNamespace(scalar=lambda: 10**18 + 7)
+
+        def add(self, row) -> None:
+            self.rows.append(row)
+
+        def flush(self) -> None:
+            return None
+
+        def commit(self) -> None:
+            return None
+
+        def refresh(self, _row) -> None:
+            return None
 
     result = coach_commission(_FakeDB(), coach_id=1, rate=0.3)
     expected = int(

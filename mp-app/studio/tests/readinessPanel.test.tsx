@@ -92,6 +92,15 @@ describe("ReadinessPanel (G13)", () => {
     await waitFor(() => expect(screen.getByText(/RIR هدف در برنامه ذخیره نمی‌شود/)).toBeTruthy());
   });
 
+  it("does not draw a 0% bar when the score is unknown (INV-05)", async () => {
+    vi.stubGlobal("fetch", mockFetch(payload()));
+    const { container } = render(<ReadinessPanel />);
+
+    await waitFor(() => expect(screen.getByText("خسته")).toBeTruthy());
+    // امتیاز معلوم است: نوار واقعی رندر می‌شود و پلیس‌هولدر نامعلوم دیده نمی‌شود.
+    expect(container.querySelector('[data-score-unknown="true"]')).toBeNull();
+  });
+
   it("shows the raw data counts behind the score", async () => {
     vi.stubGlobal("fetch", mockFetch(payload()));
     render(<ReadinessPanel />);

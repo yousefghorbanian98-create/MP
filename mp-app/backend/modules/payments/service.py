@@ -69,6 +69,18 @@ def create_payment(
     if commit:
         db.commit()
         db.refresh(payment)
+    # G24: ایجاد موجودیت پولی هم audit می‌خواهد (پیش‌تر هیچ ردی نداشت).
+    from modules.admin.service import audit as _audit
+
+    _audit(
+        db,
+        getattr(user, "id", None),
+        "payment_created",
+        "payment",
+        payment.id,
+        {"amount_rial": payment.amount_rial, "method": payment.method},
+        commit=commit,
+    )
     return payment
 
 
@@ -155,7 +167,12 @@ def list_coupons(db: Session) -> list[Coupon]:
 
 
 def verify_payment(
-    db: Session, payment_id: int, reference_id: str = "", *, manual: bool = False
+    db: Session,
+    payment_id: int,
+    reference_id: str = "",
+    *,
+    manual: bool = False,
+    actor=None,
 ) -> Payment:
     """تأیید پرداخت (callback درگاه یا تأیید پذیرش). فقط pending قابل تأیید است.
 
@@ -180,12 +197,21 @@ def verify_payment(
     payment.paid_at = datetime.now(UTC)
     payment.reference_id = reference_id or f"ref-{secrets.token_hex(6)}"
     # M60/R4 — تسویهٔ سفارشِ فروشگاه در همان تراکنش
-    _settle_shop_order(db, payment.id)
+    _settle_shop_order(db, payment.id, actor=actor)
     db.commit()
     db.refresh(payment)
     from modules.admin.service import audit
 
-    audit(db, None, "payment_verified", "payment", payment.id, {"amount_rial": payment.amount_rial})
+    # G24 (SEC-08/audit): actor واقعی؛ پیش‌تر همیشه `None` بود و «چه کسی تأیید کرد»
+    # از audit قابل پاسخ نبود. actor از نشست می‌آید، نه از payload.
+    audit(
+        db,
+        getattr(actor, "id", None),
+        "payment_verified",
+        "payment",
+        payment.id,
+        {"amount_rial": payment.amount_rial, "manual": manual},
+    )
     return payment
 
 
@@ -239,7 +265,14 @@ def start_payment(db: Session, payment_id: int, callback_url: str = "", user=Non
     db.refresh(payment)
     from modules.admin.service import audit
 
-    audit(db, None, "payment_started", "payment", payment.id, {"amount_rial": payment.amount_rial})
+    audit(
+        db,
+        getattr(user, "id", None),
+        "payment_started",
+        "payment",
+        payment.id,
+        {"amount_rial": payment.amount_rial},
+    )
     return {
         "payment_id": payment.id,
         "authority": started.authority,
@@ -293,7 +326,7 @@ def verify_with_gateway(
     return verify_payment(db, payment_id, reference_id=result.reference_id, manual=True)
 
 
-def _settle_shop_order(db: Session, payment_id: int) -> None:
+def _settle_shop_order(db: Session, payment_id: int, actor=None) -> None:
     """سفارش فروشگاهِ وصل به این پرداخت را «پرداخت‌شده» کن.
 
     # باگ واقعی (M60/R4)
@@ -323,7 +356,7 @@ def _settle_shop_order(db: Session, payment_id: int) -> None:
 
         audit(
             db,
-            None,
+            getattr(actor, "id", None),
             "order_paid_but_not_pending",
             "order",
             order.id,
@@ -333,7 +366,14 @@ def _settle_shop_order(db: Session, payment_id: int) -> None:
     order.status = "paid"
     from modules.admin.service import audit
 
-    audit(db, None, "order_settled_by_payment", "order", order.id, {"payment_id": payment_id})
+    audit(
+        db,
+        getattr(actor, "id", None),
+        "order_settled_by_payment",
+        "order",
+        order.id,
+        {"payment_id": payment_id},
+    )
 
 
 def fail_payment(db: Session, payment_id: int) -> Payment:
@@ -605,11 +645,18 @@ def wallet_pay(
     if commit:
         db.commit()
         db.refresh(payment)
-        audit(db, None, "wallet_spent", "payment", payment.id, {"amount_rial": amount_rial})
+        audit(
+            db,
+            getattr(user, "id", None),
+            "wallet_spent",
+            "payment",
+            payment.id,
+            {"amount_rial": amount_rial},
+        )
     else:
         audit(
             db,
-            None,
+            getattr(user, "id", None),
             "wallet_spent",
             "payment",
             payment.id,

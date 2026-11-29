@@ -64,16 +64,19 @@ def _money_engine_enabled(monkeypatch):
     monkeypatch.setattr(settings, "shop_online_purchase_enabled", True)
 
 
-def _user(role: str) -> dict:
+def _user(role: str, grants: list[str] | None = None) -> dict:
     """کاربر با نقش دلخواه + توکن؛ عضو هم پروندهٔ Member دارد."""
     from app.security.jwt import create_access_token
     from db.base import get_session_factory
-    from db.models import Member, User
+    from db.models import AdminPermission, Member, User
 
     n = next(_counter)
     with get_session_factory()() as s:
         u = User(phone=f"09{n:09d}", full_name=f"{role}-{n}", role=role)
         s.add(u)
+        s.commit()
+        for permission in grants or []:
+            s.add(AdminPermission(user_id=u.id, permission=permission, note="test fixture"))
         s.commit()
         if role == "member":
             s.add(Member(user_id=u.id, branch_id=1))
@@ -147,8 +150,12 @@ def test_member_cannot_export_payments_csv(client: TestClient) -> None:
 
 
 def test_staff_can_see_finance_summary(client: TestClient) -> None:
-    """۴۰۳ دادن به عضو نباید مدیر را هم ببندد (رگرسیون معکوس)."""
-    admin = _user("admin")
+    """۴۰۳ دادن به عضو نباید مدیر را هم ببندد (رگرسیون معکوس).
+
+    از دور ۱۴ (SEC-02/G19) خواندن گزارش مالی برای admin/manager نیازمند ردیف
+    شخصی `finance.read` است؛ این تست لایهٔ **نقش** را می‌سنجد، پس مجوز را می‌دهد.
+    """
+    admin = _user("admin", grants=["finance.read"])
     assert (
         client.get("/api/v1/payments/finance/summary", headers=admin["headers"]).status_code == 200
     )
@@ -744,7 +751,7 @@ def test_reception_cannot_read_finance(client: TestClient) -> None:
 
 def test_manager_and_admin_keep_finance_access(client: TestClient) -> None:
     for role in ("manager", "admin"):
-        h = _user(role)["headers"]
+        h = _user(role, grants=["finance.read"])["headers"]
         assert client.get("/api/v1/payments/finance/summary", headers=h).status_code == 200, role
 
 

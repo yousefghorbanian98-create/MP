@@ -1,0 +1,19 @@
+# سه حملهٔ خصمانه — بستهٔ A (پایان)
+
+## ① حذف ردیف گیت از فهرست (G23)
+   × GATE_INDEX_COMPLETE > هر گیت کشف‌شده در فهرست است و هر ردیف فایل موجود دارد (دو طرفه) 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 passed (4)
+exit_red=yes
+
+## ② افزودن گیت ثبت‌نشده در هر دو ریشه
+   × GATE_INDEX_COMPLETE > هر گیت کشف‌شده در فهرست است و هر ردیف فایل موجود دارد (دو طرفه) 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 3 passed (4)
+
+## ③ بازگرداندن کد به رفتار ناامن (finance بدون guard) — معادل M38
+   (شاهد: mutation-proof.txt · M38: 1 failed · sha256 restore OK)
+
+## بازآزمون پس از بازگردانی
+      Tests  4 passed (4)
+22 passed, 1 warning in 5.37s

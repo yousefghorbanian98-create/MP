@@ -1,0 +1,22 @@
+# ROUND 14 — بستهٔ A/۴: SEC-02…08
+mp-app/backend/modules/payments/router.py
+mp-app/backend/tests/integration/_actors.py
+mp-app/backend/tests/integration/test_sec02_grants_gate.py
+mp-app/backend/tests/integration/test_sec04_session_gate.py
+mp-app/backend/tests/integration/test_sec05_otp_gate.py
+mp-app/backend/tests/integration/test_sec07_identity_gate.py
+mp-app/backend/tests/integration/test_m59_shop.py
+mp-app/backend/tests/integration/test_classes_finance.py
+mp-app/backend/tests/integration/test_sandbox_bank.py
+mp-app/backend/tests/integration/test_e2e_dataflow.py
+mp-app/studio/tests/staffAuthGuardGate.test.ts
+mp-app/backend/api/routes.json
+docs/MuscleParadise/architecture/interaction-map.json
+docs/MuscleParadise/architecture/interaction-map-2026-11-19.md
+docs/MuscleParadise/GATES-INDEX.md
+docs/MuscleParadise/STATE-AUTOPILOT.md
+.finn/state/STATE.md
+evidence/2026-11-27/SEC-02-08/result.md
+evidence/2026-11-27/SEC-02-08/mutation-proof.txt
+evidence/2026-11-27/log.txt
+scripts/allowlists/ROUND-14.txt

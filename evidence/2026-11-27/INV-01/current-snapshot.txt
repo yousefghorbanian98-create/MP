@@ -1,0 +1,12 @@
+INV-01 — sanitized workspace snapshot (round 15)
+Snapshot date: 2026-11-27 UTC
+Command: git status --porcelain=v1 (counts only; no path or content printed)
+branch=arena/3c08bfbd-mp
+HEAD=6557ed26265764eee8ab1f86f11e0c18b67dc7c9
+origin_main=4710e4728770294da25a905147d5aa8e6258e369
+tracked_changed_records=79
+untracked_records=3
+staged_records=0
+git_version=git version 2.39.5
+python_version=Python 3.11.2
+node_version=v22.22.3

@@ -83,18 +83,26 @@ export function ReadinessPanel() {
               <p className="text-[10px] text-ink-dim">از ۱۰۰</p>
             </div>
             <div className="flex-1">
-              <div className="relative h-2.5 overflow-hidden rounded-full bg-surface/70">
+              {/* INV-05: امتیاز نامعلوم نباید نوار ۰٪ (بدترین حالت) بسازد. */}
+              {r.score === null ? (
                 <div
-                  className={`absolute inset-y-0 left-0 ${band.color}`}
-                  style={{ width: `${r.score ?? 0}%` }}
+                  className="h-2.5 rounded-full border border-dashed border-primary/25"
+                  data-score-unknown="true"
                 />
-                {/* آستانهٔ کاهش حجم روی نوار، تا عدد در بستر خودش دیده شود */}
-                <div
-                  className="absolute inset-y-0 w-0.5 bg-white/50"
-                  style={{ left: `${r.thresholds.deload_below}%` }}
-                  title={`آستانهٔ کاهش حجم: ${r.thresholds.deload_below}`}
-                />
-              </div>
+              ) : (
+                <div className="relative h-2.5 overflow-hidden rounded-full bg-surface/70">
+                  <div
+                    className={`absolute inset-y-0 left-0 ${band.color}`}
+                    style={{ width: `${r.score}%` }}
+                  />
+                  {/* آستانهٔ کاهش حجم روی نوار، تا عدد در بستر خودش دیده شود */}
+                  <div
+                    className="absolute inset-y-0 w-0.5 bg-white/50"
+                    style={{ left: `${r.thresholds.deload_below}%` }}
+                    title={`آستانهٔ کاهش حجم: ${r.thresholds.deload_below}`}
+                  />
+                </div>
+              )}
               <p className="mt-1 text-[11px] text-ink-dim">
                 زیر {fa(r.thresholds.deload_below)} ⇒ کاهش خودکار حجم
               </p>

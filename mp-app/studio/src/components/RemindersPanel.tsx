@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { fetchReminders, type RemindersReport } from "../lib/api";
+
+/** نمای محلی: آستانه‌ها ممکن است از سرور نیایند — «نامعلوم» بهتر از صفر ساختگی است. */
+type RemindersView = Omit<RemindersReport, "thresholds"> & {
+  thresholds: RemindersReport["thresholds"] | null;
+};
 import { fa } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
 
@@ -18,7 +23,7 @@ const PRIORITY_FA: Record<string, string> = {
 
 export function RemindersPanel() {
   const selectedMemberId = useAppStore((s) => s.selectedMemberId);
-  const [report, setReport] = useState<RemindersReport | null>(null);
+  const [report, setReport] = useState<RemindersView | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -38,11 +43,8 @@ export function RemindersPanel() {
         ...data,
         reminders: data.reminders ?? [],
         skipped: data.skipped ?? [],
-        thresholds: {
-          renewal_lead_days: data.thresholds?.renewal_lead_days ?? 0,
-          inactivity_days: data.thresholds?.inactivity_days ?? 0,
-          reassess_days: data.thresholds?.reassess_days ?? 0,
-        },
+        // INV-05: نبودِ آستانه را با ۰ روز پر نمی‌کنیم؛ «نامعلوم» نمایش داده می‌شود.
+        thresholds: data.thresholds ?? null,
       });
     } catch (e) {
       setError((e as Error).message);
@@ -130,9 +132,15 @@ export function RemindersPanel() {
           )}
 
           <p className="text-[10px] text-ink-dim/70">
-            آستانه‌ها: تمدید {fa(report.thresholds.renewal_lead_days)} روز قبل ·
-            بی‌تحرکی {fa(report.thresholds.inactivity_days)} روز · ارزیابی{" "}
-            {fa(report.thresholds.reassess_days)} روز
+            {report.thresholds ? (
+              <>
+                آستانه‌ها: تمدید {fa(report.thresholds.renewal_lead_days)} روز قبل ·
+                بی‌تحرکی {fa(report.thresholds.inactivity_days)} روز · ارزیابی{" "}
+                {fa(report.thresholds.reassess_days)} روز
+              </>
+            ) : (
+              <>آستانه‌ها: نامعلوم — سرور این مقادیر را نفرستاد (صفر ساختگی نشان نمی‌دهیم)</>
+            )}
           </p>
         </>
       )}

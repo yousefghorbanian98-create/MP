@@ -46,7 +46,8 @@ def auth():
 
 
 def test_full_dataflow_inputs_computed_and_visible_in_outputs(client, auth):
-    h = auth("admin", grants=["finance.write", "reports.confidential"])  # casbin + مجوز شخصی فاز ۵
+    # SEC-02 (G19): CSV/خلاصهٔ مالی `finance.read` و کمیسیون `finance.write` می‌خواهد.
+    h = auth("admin", grants=["finance.write", "finance.read", "reports.confidential"])
 
     # ۱) ورودی اسم/عدد عضو
     member = client.post(

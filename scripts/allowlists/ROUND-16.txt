@@ -1,0 +1,24 @@
+# ROUND 16 — بستهٔ C: G24 + G26/G27/G28 + تصحیح‌های INV-05 و RESERVED
+.finn/state/STATE.md
+docs/MuscleParadise/GATES-INDEX.md
+docs/MuscleParadise/STATE-AUTOPILOT.md
+evidence/2026-11-27/BATCH-C/adversarial.txt
+evidence/2026-11-27/BATCH-C/mutation-proof.txt
+evidence/2026-11-27/BATCH-C/result.md
+evidence/2026-11-27/log.txt
+mp-app/backend/modules/payments/finance.py
+mp-app/backend/modules/payments/router.py
+mp-app/backend/modules/payments/service.py
+mp-app/backend/tests/integration/test_audit_actor_gate.py
+mp-app/backend/tests/integration/test_inv_acceptance_gate.py
+mp-app/backend/tests/regression/test_wp15_rial_strict.py
+mp-app/studio/src/components/RemindersPanel.tsx
+mp-app/studio/src/lib/session.ts
+mp-app/studio/tests/deepLinkReturnGate.test.ts
+mp-app/studio/tests/gateIndexGate.test.tsx
+mp-app/studio/tests/helpers/gateIndex.ts
+mp-app/studio/tests/privacyNoSecretLoggingGate.test.ts
+mp-app/studio/tests/remindersPanel.test.tsx
+mp-app/studio/tests/webRuntimeBoundaryGate.test.ts
+scripts/allowlists/ROUND-16.txt
+scripts/verify_inv_crosswalks.py

@@ -21,6 +21,10 @@ export interface IndexRow {
   file: string;
   tests: string;
   mutations: string;
+  /** ردیف رزرو‌شده: شناسه و نام قفل شده‌اند ولی فایل گیت هنوز نوشته نشده است. */
+  reserved: boolean;
+  /** دلیل رزرو (بعد از `RESERVED:`)، برای ردیف‌های عادی رشتهٔ خالی. */
+  reservedReason: string;
 }
 
 /** ریشهٔ Studio — الگوی نام. */
@@ -61,12 +65,16 @@ export function parseIndex(markdown: string): IndexRow[] {
     const cells = line.split("|").map((cell) => cell.trim());
     // | G1 | `GATE` | `path` | n | mutations |
     if (cells.length >= 6 && /^G\d+$/.test(cells[1])) {
+      const fileCell = cells[3].replace(/`/g, "").trim();
+      const reserved = /^RESERVED\b/i.test(fileCell);
       rows.push({
         id: cells[1],
         gate: cells[2].replace(/`/g, ""),
-        file: cells[3].replace(/`/g, ""),
+        file: reserved ? "" : fileCell,
         tests: cells[4],
         mutations: cells[5] ?? "",
+        reserved,
+        reservedReason: reserved ? fileCell.replace(/^RESERVED:?\s*/i, "").trim() : "",
       });
     }
   }
@@ -86,11 +94,12 @@ export function coverageProblems(
   exists: (repoRelativePath: string) => boolean,
 ): string[] {
   const problems: string[] = [];
-  const listed = new Set(rows.map((row) => row.file));
+  const listed = new Set(rows.filter((row) => !row.reserved).map((row) => row.file));
   for (const file of discovered) {
     if (!listed.has(file)) problems.push(`گیت کشف‌شده در فهرست نیست: ${file}`);
   }
   for (const row of rows) {
+    if (row.reserved) continue; // جدا سنجیده می‌شود: reservedProblems
     if (!exists(row.file)) problems.push(`${row.id}: فایل ناموجود ${row.file}`);
     if (row.file.startsWith(`${STUDIO_PREFIX}/`)) {
       if (!STUDIO_GATE_FILE.test(row.file)) {
@@ -102,6 +111,42 @@ export function coverageProblems(
       }
     } else {
       problems.push(`${row.id}: مسیر خارج از دو ریشهٔ گیت است: ${row.file}`);
+    }
+  }
+  return problems;
+}
+
+/**
+ * ردیف‌های `RESERVED` — شناسه و نام قفل‌شده، فایل نه.
+ *
+ * # چرا لازم شد
+ *
+ * `G24` را مالک برای بستهٔ C رزرو کرد. دو راه بود: شماره را عقب بیندازیم (شناسهٔ مالک
+ * جابه‌جا می‌شود) یا `GATE_COVERAGE` را ۲۳/۲۳ بنویسیم و G24 را ساکت رها کنیم (پوشش
+ * دروغ می‌شود، چون ۲۴ گیت واقعی هست). راه سوم: ردیف رزرو با دلیل، جدا از پوشش فعال.
+ *
+ * قواعد:
+ *   • هر ردیف reserved باید دلیل غیرخالی داشته باشد (بعد از `RESERVED:`).
+ *   • ردیف reserved نباید فایلی داشته باشد که کشف می‌شود (وگرنه «رزرو» پنهان‌کردن گیت است).
+ *   • تعداد رزروها ≤ ۳؛ رزرو بی‌سقف یعنی فهرست آرزوها، نه فهرست گیت‌ها.
+ */
+export function reservedProblems(
+  discovered: string[],
+  rows: IndexRow[],
+  maxReserved = 3,
+): string[] {
+  const problems: string[] = [];
+  const reserved = rows.filter((row) => row.reserved);
+  if (reserved.length > maxReserved) {
+    problems.push(`ردیف RESERVED بیش از حد: ${reserved.length} > ${maxReserved}`);
+  }
+  for (const row of reserved) {
+    if (!row.reservedReason) problems.push(`${row.id}: ردیف RESERVED بدون دلیل`);
+    if (row.tests.trim() !== "—" || row.mutations.trim() !== "—") {
+      problems.push(`${row.id}: ردیف RESERVED نباید تست/جهش ادعا کند`);
+    }
+    if (discovered.some((file) => file.includes(row.id))) {
+      problems.push(`${row.id}: رزرو شده ولی فایل گیتش کشف می‌شود`);
     }
   }
   return problems;

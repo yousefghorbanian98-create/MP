@@ -1,0 +1,73 @@
+# SEC-02…08 mutation proofs — head 292243a
+
+===== M38 — G19 SEC-02 — حذف guard مجوز finance.read از خلاصهٔ مالی =====
+# فایل: mp-app/backend/modules/payments/router.py · sha256 قبل: d4a12a5853e946a10adda1eb47c79b73af29176126ec5052d723e9fb1f3f9f73
+$ /home/user/MP/.venv/bin/python -m pytest tests/integration/test_sec02_grants_gate.py -q   (cwd=mp-app/backend)
+E       AssertionError: /api/v1/payments/finance/summary: 200 — {"total_paid_rial":0,"total_refunded_rial":0,"refunded_count":0,"total_pending_rial":0,"paid_count":0,"generated_at":"2026-11-29T09:41:08.648291+00:00
+E       assert 200 == 403
+E        +  where 200 = <Response [200 OK]>.status_code
+FAILED tests/integration/test_sec02_grants_gate.py::test_manager_without_read_grant_cannot_see_finance[/api/v1/payments/finance/summary]
+1 failed, 21 passed, 1 warning in 5.31s
+# exit=1 ⇒ قرمز ✔
+
+# بازگردانی: OK (d4a12a5853e946a10adda1eb47c79b73af29176126ec5052d723e9fb1f3f9f73)
+
+===== M39 — G20 SEC-06 — نادیده‌گرفتن revoked_at در وابستگی احراز هویت =====
+# فایل: mp-app/backend/app/deps.py · sha256 قبل: 4232a5d9fa860e67fe0ad75786703600c359ea5a4b06354b05b4783d448c99c7
+$ /home/user/MP/.venv/bin/python -m pytest tests/integration/test_sec04_session_gate.py -q   (cwd=mp-app/backend)
+E           AssertionError: /api/v1/members/me بعد از logout: 200
+E           assert 200 == 401
+E            +  where 200 = <Response [200 OK]>.status_code
+E       AssertionError: {"id":1,"user_id":1,"full_name":"admin-10003","phone":"09000010003","role":"admin","goal":"","gender":"unknown","height_cm":null,"constraints":"[]"}
+E       assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+FAILED tests/integration/test_sec04_session_gate.py::test_logout_kills_access_token
+FAILED tests/integration/test_sec04_session_gate.py::test_revoked_session_row_blocks_the_token
+2 failed, 4 passed, 1 warning in 1.06s
+# exit=1 ⇒ قرمز ✔
+
+# بازگردانی: OK (4232a5d9fa860e67fe0ad75786703600c359ea5a4b06354b05b4783d448c99c7)
+
+===== M40 — G21 SEC-05 — روشن‌کردن همیشگی echo کد توسعه =====
+# فایل: mp-app/backend/modules/auth/service.py · sha256 قبل: c1e1a395b6c02326122eccb62e8bd9d3321f3b8ee3c164aff2b7dd1dfb3098b6
+$ /home/user/MP/.venv/bin/python -m pytest tests/integration/test_sec05_otp_gate.py -q   (cwd=mp-app/backend)
+E       AssertionError: {'phone': '09121110000', 'expires_in': 120, 'dev_code': '902332'}
+E       assert 'dev_code' not in {'phone': '09121110000', 'expires_in': 120, 'dev_code': '902332'}
+E       AssertionError: {'phone': '09121110001', 'expires_in': 120, 'dev_code': '206281'}
+E       assert 'dev_code' not in {'phone': '09121110001', 'expires_in': 120, 'dev_code': '206281'}
+FAILED tests/integration/test_sec05_otp_gate.py::test_dev_code_is_absent_unless_explicitly_enabled
+FAILED tests/integration/test_sec05_otp_gate.py::test_response_never_contains_a_predictable_code
+2 failed, 6 passed, 1 warning in 2.67s
+# exit=1 ⇒ قرمز ✔
+
+# بازگردانی: OK (c1e1a395b6c02326122eccb62e8bd9d3321f3b8ee3c164aff2b7dd1dfb3098b6)
+
+===== M41 — G22 SEC-07 — پذیرفتن نقش از ادعای توکن به‌جای DB =====
+# فایل: mp-app/backend/app/deps.py · sha256 قبل: 4232a5d9fa860e67fe0ad75786703600c359ea5a4b06354b05b4783d448c99c7
+$ /home/user/MP/.venv/bin/python -m pytest tests/integration/test_sec07_identity_gate.py -q   (cwd=mp-app/backend)
+E       AssertionError: ادعای نقش توکن پذیرفته شد: 200 — {"items":[],"rule_version":"admin-members-summary-1.0","generated_at":"2026-11-29T09:41:21.509538+00:00"}
+E       assert 200 == 403
+E        +  where 200 = <Response [200 OK]>.status_code
+E       AssertionError: {"id":1,"user_id":1,"full_name":"refresh-member-super_admin","phone":"09067224296","role":"super_admin","goal":"","gender":"unknown","height_cm":null,"constraints":"[]"}
+E       assert 'super_admin' == 'member'
+E         
+E         - member
+E         + super_admin
+FAILED tests/integration/test_sec07_identity_gate.py::test_token_role_claim_cannot_exceed_database_role
+FAILED tests/integration/test_sec07_identity_gate.py::test_me_reports_role_from_database
+# exit=1 ⇒ قرمز ✔
+
+# بازگردانی: OK (4232a5d9fa860e67fe0ad75786703600c359ea5a4b06354b05b4783d448c99c7)
+
+===== M42 — G23 SEC-08 — حذف اعتبارسنجی نقش در roleFromToken (allow-by-default) =====
+# فایل: mp-app/studio/src/lib/roleNav.ts · sha256 قبل: c1dadcc9a6bf717ced0204d7b5275ea7a8148bde78f8420f2546c58418e47cfc
+$ npx vitest run tests/staffAuthGuardGate.test.ts   (cwd=mp-app/studio)
+ ❯ tests/staffAuthGuardGate.test.ts (5 tests | 1 failed) 14ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/staffAuthGuardGate.test.ts > STUDIO_ROUTE_GUARD > نقش ناشناخته در توکن ⇒ guest، نه یک نقش تازه
+# exit=1 ⇒ قرمز ✔
+
+# بازگردانی: OK (c1dadcc9a6bf717ced0204d7b5275ea7a8148bde78f8420f2546c58418e47cfc)
+

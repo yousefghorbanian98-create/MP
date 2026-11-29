@@ -544,3 +544,14 @@ Statusهای product-parent از tracker تغییر نمی‌کنند مگر evi
 ## گیت‌های بیرونی باز
 
 Browser/OS/device فیزیکی، screen reader، نسخه/مدل دقیق، reviewer مستقل حقوقی/پزشکی/مالی، SMS/provider واقعی، تطبیق بانکی، میزبان/staging، backup خارج‌میزبان و آزمون restore/RPO/RTO، secret/key عملیاتی، deploy/rollback و release همچنان `UNKNOWN/BLOCKED/NOT_RUN` تا ثبت شاهد مجاز همان موردند. این فایل مجوز دسترسی، ایجاد secret، استفاده از دادهٔ واقعی، deploy، release یا merge نیست.
+
+## دور ۱۴ — پایان بستهٔ A (SEC-02…08)
+
+BATCH=A · NEW_GATES=5 (G19…G23) · MUTATIONS_PROVEN=5 · GATE_COVERAGE=23/23 · SEC_GATED=978/978 ·
+CONTENT_SCANNED=340 · RELEASE=NO-GO · PR #40
+
+- **حفرهٔ واقعی بسته شد:** سه مسیر مالی (`finance/summary`, `finance/export.csv`, `finance/commission`)
+  guard مجوز نداشتند ⇒ manager بدون grant روی پول باشگاه ۲۰۰ می‌گرفت. سه `require_grant` اضافه شد.
+- **ابزار تست ابطال نشست خراب بود:** auth-state با بدنهٔ خالی ۴۲۲ می‌گرفت و probe ابطال هرگز اجرا
+  نمی‌شد؛ G20 آن را با نشست واقعی (`hash_token(refresh)`) جایگزین کرد.
+- `SEC-10` = `DEVICE_REQUIRED`. · backend 2459 passed / 3 skipped · studio 522 passed / 15 skipped.
