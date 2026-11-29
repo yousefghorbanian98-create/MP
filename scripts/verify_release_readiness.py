@@ -182,7 +182,9 @@ def _sync_counts(path: Path = READINESS) -> None:
         "group2": sum(1 for r in rows if r["group"] == "۲"),
         "group3": sum(1 for r in rows if r["group"] == "۳"),
         "closed": sum(1 for r in rows if "بسته شد" in r["status"]),
-        "group1_open": sum(1 for r in rows if r["group"] == "۱" and "بسته شد" not in r["status"]),
+        "group1_open": sum(
+            1 for r in rows if r["group"] == "۱" and "بسته شد" not in r["status"]
+        ),
     }
     line = "READINESS_COUNTS: " + " ".join(f"{k}={v}" for k, v in computed.items())
     text = re.sub(r"^READINESS_COUNTS: .+$", line, text, count=1, flags=re.MULTILINE)
@@ -191,7 +193,9 @@ def _sync_counts(path: Path = READINESS) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="G40 release readiness")
-    parser.add_argument("--sync", action="store_true", help="READINESS_COUNTS را از ردیف‌ها بنویس")
+    parser.add_argument(
+        "--sync", action="store_true", help="READINESS_COUNTS را از ردیف‌ها بنویس"
+    )
     args = parser.parse_args(argv)
     if args.sync:
         _sync_counts()

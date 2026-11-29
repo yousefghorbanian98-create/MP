@@ -207,7 +207,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--todo", type=Path, default=DEFAULT_TODO)
     parser.add_argument("--gates", type=Path, default=DEFAULT_GATES)
     parser.add_argument("--routes", type=Path, default=ROUTES)
-    parser.add_argument("--sync", action="store_true", help="AUDIT_COUNTS را از ردیف‌ها بنویس")
+    parser.add_argument(
+        "--sync", action="store_true", help="AUDIT_COUNTS را از ردیف‌ها بنویس"
+    )
     args = parser.parse_args(argv)
 
     if args.sync:
