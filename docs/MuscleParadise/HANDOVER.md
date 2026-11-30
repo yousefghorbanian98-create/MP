@@ -11,14 +11,14 @@
 - **وضعیت:** `BUILD-SATURATED = no` (باقی‌مانده: سیم‌کشی کش آفلاین) · `RELEASE = NO-GO` (تصمیم مالک)
 - **ماتریس:** `DONE=22 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=1`
 - **حسابرسی خانواده:** `DONE=32 DEVICE_REQUIRED=1 OWNER_DECISION=0`
-- **گیت‌ها:** ۴۴/۴۴، بدون شکاف، `RESERVED = 0` · **هیچ گیت اسکیپ‌شده‌ای نمانده** (`G13` فعال شد)
+- **گیت‌ها:** ۴۹/۴۹، بدون شکاف، `RESERVED = 0` · **هیچ گیت اسکیپ‌شده‌ای نمانده** (`G13` فعال شد)
 - **بیرونیِ باز:** ۱۶ بند (۲۳ ردیف سند، ۷ ردیف بسته‌شدهٔ تاریخی) — همه با «چه / چقدر / کی»
 
 ---
 
 ## بخش الف — چه ساخته شد
 
-### ۱. چهل‌و‌چهار گیت
+### ۱. چهل‌و‌نُه گیت
 
 هر گیت یک فایل، یک ردیف در `docs/MuscleParadise/GATES-INDEX.md`، و یک ستون جهش دارد.
 ستون «تست» در فهرست با **شمارش واقعی فایل** مقایسه می‌شود (G11) — عدد دستی در آن ستون
@@ -71,8 +71,36 @@
 | G44 | `SECURITY_SIGNALS_VISIBLE` | CI-CVE-01/02 — CVE گزارش می‌شود نه پنهان؛ ورودیِ >۹۰ روز باز قرمز؛ گیتلکس تاریخچه را از baseline می‌پیماید. | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۶ |
 | G45 | `GITLEAKS_IGNORE_WELL_FORMED` | CI-CVE-02 — هر خط `.gitleaksignore` دقیقاً `<40-hex>:<path>:<rule>:<line>` است؛ یک خط ناقص کل اسکن را می‌شکند، نه یک finding را خاموش می‌کند. | `mp-app/backend/tests/integration/test_gitleaks_ignore_gate.py` | ۳ |
 | G46 | `TREE_SCAN_SEPARATE_FROM_HISTORY` | CI-CVE-02 — هر اسکنی که می‌تواند قرمز کند بازهٔ `baseline..HEAD` دارد؛ اسکن درخت جدا و فقط گزارش؛ ابزارِ `workflow_dispatch` اجازهٔ اسکن نامحدود دارد ولی هرگز نمی‌تواند قرمز کند. | `mp-app/backend/tests/integration/test_gitleaks_scan_topology_gate.py` | ۴ |
-| G47 | `BACKUP_ENCRYPTED_AT_REST` | OPS-08 معوق شد ⇒ بکاپ روی همان هاست رمز می‌شود: PBKDF2-HMAC-SHA256 ۶۰۰k + SecretBox؛ بدون `MP_BACKUP_PASSPHRASE` بکاپ ساخته نمی‌شود؛ plaintext حذف. | `mp-app/backend/tests/integration/test_backup_encryption_gate.py` | ۶ |
+| G47 | `BACKUP_ENCRYPTED_AT_REST` | OPS-08 معوق شد ⇒ بکاپ روی همان هاست رمز می‌شود: PBKDF2-HMAC-SHA256 ۶۰۰k + SecretBox؛ بدون `MP_BACKUP_PASSPHRASE` بکاپ ساخته نمی‌شود؛ plaintext حذف؛ بازیابی محتوای دقیق و کف تکرار KDF. | `mp-app/backend/tests/integration/test_backup_encryption_gate.py` | ۸ |
 | G48 | `DEPLOYMENT_PROFILE` | «گوشهٔ برنامه»: `small`/`chain` از پرچم `chain_mode`؛ `small` شعبهٔ ۲ را ۴۰۳ می‌کند؛ `chain` سه بند آپشنال را اجباری می‌کند و `ready=false` می‌دهد. | `mp-app/backend/tests/integration/test_deployment_profile_gate.py` | ۵ |
+| G49 | `MUTATION_SCORE_READER_IS_HONEST` | عدد جهش از SQLite خوانده می‌شود نه از خروجی متنی؛ `untested` در مخرج نیست؛ آستانه واقعاً `exit 1` می‌دهد. | `mp-app/backend/tests/integration/test_mutation_score_gate.py` | ۵ |
+
+### ۱-ب. نمرهٔ جهش — اولین اندازه‌گیری، و چرا خودِ ابزار هم گیت شد
+
+در ۲۶ دور، ۲۸۳ فایل تست ساخته شد و **هیچ‌کس نپرسید چند تایشان چیزی را قرمز می‌کنند**.
+اولین اندازه‌گیری (mutmut روی چهار ماژول پرریسک) این را پرسید و جواب داد: **۲۰۵ کشته از ۴۱۰
+(۵۰٪)**.
+
+| ماژول | کشته / کل | نمره |
+|---|---|---|
+| `readiness.py` | ۱۱۰ / ۲۰۷ | ۵۳٪ |
+| `manual_transfer_policy.py` | ۴۷ / ۹۲ | ۵۱٪ |
+| `membership/service.py` | ۱۰ / ۲۱ | ۴۷٪ |
+| `ledger.py` | ۳۸ / ۹۰ | ۴۲٪ |
+
+سه قاعده که از همین عدد بیرون آمد:
+
+1. **عدد از SQLite، نه از خروجی متنی.** قرائت اول از متن `mutmut results` عدد را «۰ از ۳۲۰»
+   خواند. حالا `scripts/mutation_score.py` جدول `Mutant` را مستقیم می‌خواند (`G49`).
+2. **`untested` در مخرج نمی‌آید** و `bad_timeout`/`ok_suspicious` جدا چاپ می‌شوند — وگرنه یک
+   timeout با یک تستِ نجیب یکی حساب می‌شود.
+3. **آستانه ۶۰٪، نه ۱۰۰٪.** `return None` جهش‌پذیر نیست؛ ۱۰۰٪ یعنی حذف جهش‌ها (تقلب).
+   هدف جلوگیری از **افت** است، و اجرا **شبانه** است — نه روی هر PR.
+
+> **صداقتِ این جدول:** این اعداد در `3f6fa2f` اندازه‌گیری شدند. در محیط این دور
+> (`.mutmut-cache` موجود نیست و اجرای کامل ۴۱۰ جهش ساعت‌ها طول می‌کشد) **بازتولید نشدند**؛
+> بازتولیدشان کار اجرای شبانه است. تنها ادعای این دور این است که *خواننده* درست می‌خواند
+> (با cacheی به همان schema، ۲۰۵/۲۰۵ ⇒ ۵۰٪ و `exit 1`) — نه اینکه عدد امروز همان ۵۰٪ است.
 
 ### ۲. سطح API و پذیرش
 

@@ -108,6 +108,59 @@ def test_round_trip_is_byte_identical(populated_db: Path, tmp_path: Path):
     assert len(manifest["files"]["mp.db"]) == 64
 
 
+def test_round_trip_restores_the_exact_same_bytes(populated_db: Path, tmp_path: Path):
+    """۶) بازیابی باید **همان محتوا** را برگرداند — نه فقط همان نام فایل.
+
+    ثبت صادقانه (دور ۲۶-ج): تست قبلی «round_trip_is_byte_identical» نامش بیش از
+    ادعایش بود؛ فقط وجود `mp.db` در manifest و شمارش ردیف‌ها را می‌سنجید. یک جهش که
+    **یک ردیف میانی** را عوض کند از آن رد می‌شد (شمارش ۵۰۰ می‌ماند، ردیف اول هم).
+    این‌جا کل محتوای منطقی دیتابیس (schema + rows، با `iterdump`) مقایسه می‌شود.
+
+    جهشِ هدف: `UPDATE` روی یک ردیف میانی در snapshot ⇒ قرمز.
+    """
+    out = tmp_path / "out"
+    archive = BACKUP_MODULE.backup(out, populated_db, passphrase=PASSPHRASE)
+
+    restored_db = tmp_path / "exact" / "mp.db"
+    BACKUP_MODULE.restore(
+        archive, restored_db, extras_dir=tmp_path / "exact" / "extras", passphrase=PASSPHRASE
+    )
+
+    def dump(path: Path) -> list[str]:
+        con = sqlite3.connect(path)
+        try:
+            return list(con.iterdump())
+        finally:
+            con.close()
+
+    original, restored = dump(populated_db), dump(restored_db)
+    assert len(restored) == len(original), (
+        f"تعداد دستورهای SQL یکی نیست: {len(restored)} ≠ {len(original)}"
+    )
+    for index, (left, right) in enumerate(zip(original, restored, strict=True)):
+        assert left == right, (
+            f"محتوا در دستور #{index} یکسان نیست — رمزگذاری/بازیابی داده را عوض کرده:\n"
+            f"  اصلی:    {left[:120]}\n  بازیابی: {right[:120]}"
+        )
+
+
+def test_kdf_iterations_are_strong_enough():
+    """۷) تعداد تکرار KDF باید در سطح OWASP بماند — نه فقط «round-trip کار کند».
+
+    چرا این تست لازم است: `_derive_key` هم در `encrypt` و هم در `decrypt` صدا زده
+    می‌شود، پس کم‌کردن تکرارها **هر دو طرف را یکسان** ضعیف می‌کند و round-trip سبز
+    می‌مانَد. یعنی بدون این تست، سقوط از ۶۰۰٬۰۰۰ به ۳۱ هیچ تستی را قرمز نمی‌کرد
+    (دور ۲۶-ج این را با اجرا نشان داد).
+
+    جهشِ هدف: `KDF_ITERATIONS = 31` ⇒ قرمز.
+    """
+    assert BACKUP_MODULE.KDF_ITERATIONS >= 600_000, (
+        f"KDF_ITERATIONS={BACKUP_MODULE.KDF_ITERATIONS} زیر حداقل OWASP 2023 "
+        "(۶۰۰٬۰۰۰ برای PBKDF2-HMAC-SHA256) است"
+    )
+    assert BACKUP_MODULE.KEY_SIZE == 32, "SecretBox کلید ۳۲ بایتی می‌خواهد"
+
+
 def test_missing_passphrase_fails_instead_of_writing_plaintext(
     populated_db: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ):

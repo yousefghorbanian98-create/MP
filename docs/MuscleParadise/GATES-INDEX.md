@@ -52,8 +52,9 @@
 | G44 | `SECURITY_SIGNALS_VISIBLE` | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۶ | M89, M90 |
 | G45 | `GITLEAKS_IGNORE_WELL_FORMED` | `mp-app/backend/tests/integration/test_gitleaks_ignore_gate.py` | ۳ | M91, M92, M93 (M94 عمداً سبز) |
 | G46 | `TREE_SCAN_SEPARATE_FROM_HISTORY` | `mp-app/backend/tests/integration/test_gitleaks_scan_topology_gate.py` | ۴ | M95, M96, M97, M98 (+M99 کنترلی) |
-| G47 | `BACKUP_ENCRYPTED_AT_REST` | `mp-app/backend/tests/integration/test_backup_encryption_gate.py` | ۶ | M100, M101, M102, M103 |
+| G47 | `BACKUP_ENCRYPTED_AT_REST` | `mp-app/backend/tests/integration/test_backup_encryption_gate.py` | ۸ | M100…M103, M112b, M113 |
 | G48 | `DEPLOYMENT_PROFILE` | `mp-app/backend/tests/integration/test_deployment_profile_gate.py` | ۵ | M104, M105, M106 |
+| G49 | `MUTATION_SCORE_READER_IS_HONEST` | `mp-app/backend/tests/integration/test_mutation_score_gate.py` | ۵ | M109, M110, M111 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:
