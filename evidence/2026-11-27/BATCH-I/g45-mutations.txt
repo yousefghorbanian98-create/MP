@@ -1,0 +1,47 @@
+date_utc=2026-11-30T03:01:07Z
+sha_before=5ef5927
+
+== M91  یک خط بدون ۴۰-hex (ناقص)  ⇒ باید قرمز شود
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_gitleaks_ignore_gate.py::test_every_entry_is_an_exact_fingerprint
+1 failed, 2 passed, 1 warning in 0.18s
+M91 exit=1
+
+== M92  یک خط تکراری  ⇒ باید قرمز شود
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_gitleaks_ignore_gate.py::test_no_duplicate_entries
+1 failed, 2 passed, 1 warning in 0.19s
+M92 exit=1
+
+== M93  حذف ۵۰ خط از انتهای فهرست  ⇒ باید قرمز شود (کاهش بی‌دلیل)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_gitleaks_ignore_gate.py::test_entry_count_is_at_least_the_reviewed_baseline
+1 failed, 2 passed, 1 warning in 0.18s
+M93 exit=1
+
+== M94  [1-9] → [0-9] (خط ۰ مجاز)  ⇒ باید **سبز بماند** (جهشِ بی‌اثر، عمداً)
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 1 warning in 0.15s
+M94 exit=0
+
+== بازگردانی: اجرای سبز
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 1 warning in 0.14s
+dirty_after=6
+
+یادداشت بازبینی (مهم):
+- M91/M92/M93 هر سه قرمز شدند و پیام خطا خودِ خط/تعداد را می‌گوید (نه یک assert
+  رمزی). جهش‌ها روی `.gitleaksignore` واقعی انجام و از `/tmp/gl.backup` بازگردانده شد؛
+  انتهای فایل `entries=501 invalid=0` است.
+- **M94 عمداً سبز می‌ماند**: تغییر `[1-9]` به `[0-9]` هیچ ورودی مجازِ تازه‌ای نمی‌سازد
+  (شمارهٔ خط ۰ در گیتلکس وجود ندارد) پس فقط یک جهشِ بی‌اثر است و «سبز ماندن»ش درست است.
+  این را نوشتیم تا بعداً کسی فکر نکند گیت ناقص است. (بازگردانی M94 دستی بود چون فایل
+  تازه است و `git checkout --` روی فایل untracked کار نمی‌کند؛ بعد از بازگردانی
+  `3 passed` و الگوی `[1-9][0-9]*$` تأیید شد.)

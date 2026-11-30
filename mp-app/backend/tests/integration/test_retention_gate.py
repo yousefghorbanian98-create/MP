@@ -1,11 +1,13 @@
-"""RETENTION_POLICY_HONOURED — G13 (دور ۱۰/۹، PRIV).
+"""RETENTION_POLICY_HONOURED — G13 (دور ۱۰/۹، PRIV) — **ACTIVE از دور ۲۵**.
 
-# وضعیت: اجرا برای QF-28 · **SKIPPED (OWNER_DECISION)** برای ADR-008
+# وضعیت: هیچ skip باقی نمانده · ADR-008 `Accepted` (تصمیم مالک ۲۰۲۶-۱۱-۲۹)
 
-`ADR-008` (نگهداری دادهٔ challenge تغییر شماره) هنوز **Proposed** است. قاعدهٔ
-پروژه: تا `Proposed` است policy واقعی ساخته **نمی‌شود**. اما سکوت هم مجاز نیست:
-اگر فردا (الف) policy اضافه شود در حالی که ADR هنوز Proposed است، یا (ب) ADR
-به Accepted برود و policy نباشد، هیچ‌کس نمی‌فهمد. این گیت هر دو جهت را می‌بندد:
+تا دور ۲۴ این گیت یک تست `SKIPPED (OWNER_DECISION)` داشت، چون `ADR-008` هنوز
+**Proposed** بود و قاعدهٔ پروژه این است: تا تصویب، policy واقعی ساخته نمی‌شود.
+مالک در ۲۰۲۶-۱۱-۲۹ گزینهٔ B را با پنجرهٔ ۳۰ روز پذیرفت ⇒ policy اضافه شد،
+redaction پیاده شد و آن skip **برداشته شد** (تست اسکیپ‌شده = گیت خاموش).
+
+این گیت سه جهت را می‌بندد:
 
 1. **هم‌خوانی ADR↔کد (اجرا می‌شود):** وضعیت ADR خوانده می‌شود.
    - `Proposed` ⇒ جدول `phone_change_challenges` نباید در `POLICIES` باشد.
@@ -14,18 +16,22 @@
    ردیف تازه در `audit_logs` ساخته می‌شود؛ `retention.run` باید کهنه را حذف و
    تازه را نگه دارد. یعنی `RETENTION_POLICY_HONOURED` امروز برای policyهای
    *موجود* شاهد دارد.
-3. **قرارداد آیندهٔ ADR-008 (SKIP):** بدنهٔ کاملِ تست نوشته شده ولی skip است؛
-   وقتی مالک تصمیم گرفت: سیاست اضافه شود، این skip برداشته شود و همین بدنه
-   اثبات می‌کند ردیف کهنه redact و ردیف تازه دست‌نخورده می‌ماند.
+3. **قرارداد ADR-008 (اجرا می‌شود):** ردیف کهنه redact، ردیف تازه دست‌نخورده،
+   اجرای دوم idempotent، و audit یک ردیف `retention_run` با شمارش می‌نویسد —
+   بدون شماره و بدون هش.
+
+# جهش‌هایی که این گیت را قرمز می‌کنند (شاهد: evidence/2026-11-27/BATCH-H/)
+
+- `days=9999` ⇒ پنجره به گذشته می‌رود، ردیف کهنه redact **نمی‌شود** ⇒ تست ۲ قرمز.
+- `days=0`  ⇒ پنجره صفر می‌شود، ردیف تازه هم redact می‌شود ⇒ تست ۳ قرمز.
 """
 
 from __future__ import annotations
 
+import json
 import re
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-
-import pytest
 
 _BACKEND = Path(__file__).resolve().parents[2]
 _REPO = _BACKEND.parents[1]
@@ -90,43 +96,128 @@ def test_existing_retention_policy_is_honoured(session):
     assert "retention-fresh" in remaining, "ردیف تازه اشتباهاً حذف شد"
 
 
-@pytest.mark.skip(reason="OWNER_DECISION — ADR-008 Proposed؛ سیاست جدول challenge تعریف نشده")
-def test_phone_change_challenge_retention_contract(session):
-    """قرارداد آیندهٔ ADR-008 — وقتی مالک تصویب کرد، این skip برداشته می‌شود.
+# پنجرهٔ پذیرفته‌شده در ADR-008 (تصمیم مالک): ۳۰ روز. عمداً **عدد ثابت** است، نه
+# مشتق از POLICIES: اگر تست، فیکسچر را از همان سیاستی بسازد که می‌سنجد، جهشِ
+# «پنجره را ۹۹۹۹ روز کن» هم سبز می‌ماند (سن ردیف با پنجره جابه‌جا می‌شود) — همان
+# تست مُرده‌ای که دور ۲۴ در G42 گرفتیم. تغییر این عدد = تغییر ADR، نه تغییر تست.
+ADR_WINDOW_DAYS = 30
+OLD_ROW_ENDED_DAYS_AGO = 120  # هر پنجرهٔ معقولی (≤۹۰) باید این را بگیرد
+FRESH_ROW_ENDED_DAYS_AGO = 2  # و هر پنجرهٔ >۲ باید این را نگه دارد
 
-    انتظار قرارداد: `retention.run(..., days_override=…)` یا سیاست تازه در
-    `POLICIES["phone_change_challenges"]`، ردیف‌های قدیمی‌تر از پنجره را **redact**
-    کند (نه حذف کامل: ممیزی می‌ماند) و ردیف‌های تازه را دست نزند.
-    """
+
+def _challenge(session, *, challenge_id: str, ended_days_ago: int, now: datetime):
+    """یک ردیف challenge با «زمان پایان» مشخص می‌سازد (پایان = completed_at)."""
     from db.models import PhoneChangeChallenge
-    from modules.privacy import retention
 
-    assert _PHONE_CHALLENGE_POLICY in retention.POLICIES, "سیاست ADR-008 اضافه نشده"
-    days = retention.POLICIES[_PHONE_CHALLENGE_POLICY]["days"]
-    now = datetime.now(UTC)
-    old = PhoneChangeChallenge(
+    ended = now - timedelta(days=ended_days_ago)
+    row = PhoneChangeChallenge(
+        challenge_id=challenge_id,
         user_id=1,
         old_phone="09120000001",
         new_phone="09120000002",
         old_code_hash="salt$hash",
         new_code_hash="salt$hash",
-        expires_at=now,
-        created_at=now - timedelta(days=days + 1),
+        expires_at=ended,
+        completed_at=ended,
+        created_at=ended - timedelta(minutes=5),
     )
-    fresh = PhoneChangeChallenge(
-        user_id=1,
-        old_phone="09120000003",
-        new_phone="09120000004",
-        old_code_hash="salt$hash",
-        new_code_hash="salt$hash",
-        expires_at=now,
-        created_at=now,
-    )
-    session.add_all([old, fresh])
+    session.add(row)
     session.commit()
+    return row
+
+
+def test_phone_change_challenge_old_row_is_redacted(session):
+    """ADR-008 Accepted: ردیف قدیمی‌تر از پنجره redact می‌شود — ردیف می‌ماند، داده می‌رود."""
+    from db.models import PhoneChangeChallenge
+    from modules.privacy import retention
+
+    assert _PHONE_CHALLENGE_POLICY in retention.POLICIES, "سیاست ADR-008 اضافه نشده"
+    assert retention.POLICIES[_PHONE_CHALLENGE_POLICY]["days"] == ADR_WINDOW_DAYS, (
+        "پنجرهٔ نگهداری از ADR-008 (۳۰ روز) جدا شد — تغییرش تصمیم مالک است، نه کد"
+    )
+    now = datetime.now(UTC)
+    old = _challenge(session, challenge_id="old-1", ended_days_ago=OLD_ROW_ENDED_DAYS_AGO, now=now)
+
+    result = retention.run(session, now=now, commit=True)
+    session.expire_all()
+
+    assert result["redacted"][_PHONE_CHALLENGE_POLICY] == 1, f"redact نشد: {result['redacted']}"
+    row = session.get(PhoneChangeChallenge, old.challenge_id)
+    assert row is not None, "ردیف حذف شد؛ ADR-008 می‌گوید اسکلت ردیف باید بماند (ممیزی)"
+    assert row.old_phone == retention.REDACTED and row.new_phone == retention.REDACTED
+    assert row.old_code_hash == retention.REDACTED and row.new_code_hash is None
+    # هیچ شماره‌ای در ردیف نمانده (نه فقط فیلدهای شناخته‌شده: کل ردیف)
+    dump = " ".join(str(value) for value in vars(row).values() if isinstance(value, str))
+    assert "0912000000" not in dump, f"شماره در ردیف ماند: {dump}"
+
+
+def test_phone_change_challenge_fresh_row_is_untouched(session):
+    """مهم‌ترین تست: ردیف تازه (و ردیف در جریان) هرگز لمس نمی‌شود."""
+    from modules.privacy import retention
+
+    now = datetime.now(UTC)
+    fresh = _challenge(
+        session, challenge_id="fresh-1", ended_days_ago=FRESH_ROW_ENDED_DAYS_AGO, now=now
+    )
 
     retention.run(session, now=now, commit=True)
     session.expire_all()
 
-    assert old.old_phone == "" and old.new_phone == "", "ردیف کهنه redact نشد"
-    assert fresh.old_phone == "09120000003", "ردیف تازه دست‌کاری شد"
+    row = session.get(type(fresh), fresh.challenge_id)
+    assert row.old_phone == "09120000001" and row.new_phone == "09120000002", (
+        "ردیف تازه دست‌کاری شد — پنجرهٔ نگهداری بیش از حد کوتاه است"
+    )
+    assert row.old_code_hash == "salt$hash"
+
+
+def test_challenge_retention_is_idempotent(session):
+    """اجرای دوم هیچ ردیفی را تغییر نمی‌دهد و صفر گزارش می‌کند."""
+    from modules.privacy import retention
+
+    now = datetime.now(UTC)
+    _challenge(session, challenge_id="old-2", ended_days_ago=OLD_ROW_ENDED_DAYS_AGO, now=now)
+
+    first = retention.run(session, now=now, commit=True)
+    second = retention.run(session, now=now, commit=True)
+
+    assert first["redacted"][_PHONE_CHALLENGE_POLICY] == 1
+    assert second["redacted"][_PHONE_CHALLENGE_POLICY] == 0, f"اجرای دوم باز redact کرد: {second}"
+    assert second["policies"][_PHONE_CHALLENGE_POLICY]["expired"] == 0
+
+
+def test_retention_run_is_audited_with_counts(session):
+    """هر اجرا یک ردیف ممیزی با شمارش دارد — بدون شماره و بدون هش."""
+    from db.models import AuditLog
+    from modules.privacy import retention
+
+    now = datetime.now(UTC)
+    _challenge(session, challenge_id="old-3", ended_days_ago=OLD_ROW_ENDED_DAYS_AGO, now=now)
+
+    retention.run(session, now=now, commit=True)
+
+    rows = (
+        session.query(AuditLog)
+        .filter(AuditLog.action == "retention_run")
+        .order_by(AuditLog.id.desc())
+        .all()
+    )
+    assert rows, "هیچ ردیف ممیزی برای اجرای retention نوشته نشد"
+    detail = json.loads(rows[0].detail)
+    assert "redacted" in detail and detail["redacted"][_PHONE_CHALLENGE_POLICY] == 1, detail
+    assert "deleted" in detail, detail
+    assert "0912000000" not in str(detail), f"شمارهٔ شخصی در ممیزی: {detail}"
+    assert "salt$hash" not in str(detail), f"هش در ممیزی: {detail}"
+
+
+def test_preview_changes_nothing_for_challenges(session):
+    """پیش‌نمایش فقط می‌شمارد؛ هیچ ردیفی redact نمی‌شود."""
+    from modules.privacy import retention
+
+    now = datetime.now(UTC)
+    row = _challenge(session, challenge_id="old-4", ended_days_ago=OLD_ROW_ENDED_DAYS_AGO, now=now)
+
+    snapshot = retention.preview(session, now=now)
+    session.expire_all()
+
+    assert snapshot["policies"][_PHONE_CHALLENGE_POLICY]["expired"] == 1
+    assert session.get(type(row), row.challenge_id).old_phone == "09120000001"

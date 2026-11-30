@@ -18,7 +18,7 @@
 | G10 | `A11Y_KEYBOARD_AND_RTL` | `mp-app/studio/tests/a11yKeyboardGate.test.tsx` | ۴ | M23, M24 |
 | G11 | `GATE_INDEX_COMPLETE` | `mp-app/studio/tests/gateIndexGate.test.tsx` | ۷ | M25, M26, M27 |
 | G12 | `SEC09_ROLE_MATRIX` | `mp-app/backend/tests/integration/test_sec09_role_matrix_gate.py` | ۹۹۷ | M28 |
-| G13 | `RETENTION_POLICY_HONOURED` | `mp-app/backend/tests/integration/test_retention_gate.py` | ۳ | M29 |
+| G13 | `RETENTION_POLICY_HONOURED` | `mp-app/backend/tests/integration/test_retention_gate.py` | ۷ | M29, M86, M87 |
 | G14 | `SEC09_POLICY_DENIED` | `mp-app/backend/tests/integration/test_sec09_policy_gate.py` | ۶ | M31, M32 |
 | G15 | `SENSITIVE_FIELD_SCOPING` | `mp-app/backend/tests/integration/test_sensitive_field_gate.py` | ۴ | M33, M34 |
 | G16 | `COVERAGE_THRESHOLDS_PINNED` | `mp-app/backend/tests/integration/test_coverage_gate.py` | ۶ | M35 |
@@ -48,6 +48,9 @@
 | G40 | `RELEASE_READINESS_HONEST` | `mp-app/backend/tests/integration/test_release_readiness_gate.py` | ۱۲ | M78…M82 |
 | G41 | `PUSH_VAPID_BINDING` | `mp-app/backend/tests/integration/test_push_vapid_gate.py` | ۶ | M83 |
 | G42 | `OFFLINE_SCOPE_HONOURED` | `mp-app/studio/tests/offlineScopeGate.test.ts` | ۷ | M84 |
+| G43 | `OFFLINE_CACHE_ENCRYPTED` | `mp-app/studio/tests/offlineCacheGate.test.ts` | ۵ | M88 |
+| G44 | `SECURITY_SIGNALS_VISIBLE` | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۶ | M89, M90 |
+| G45 | `GITLEAKS_IGNORE_WELL_FORMED` | `mp-app/backend/tests/integration/test_gitleaks_ignore_gate.py` | ۳ | M91, M92, M93 (M94 عمداً سبز) |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:

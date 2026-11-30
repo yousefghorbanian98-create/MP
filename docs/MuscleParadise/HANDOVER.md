@@ -8,17 +8,17 @@
 > خودِ کش آفلاین (برنامه + حضور، رمزشده، با کلید محلیِ قابل‌ابطال) هنوز ساخته نشده و
 > تنها ردیف بازِ گروه ۱ است. از این پس هر commit تازه یعنی یا همان بند، یا یک باگ واقعی.
 
-- **وضعیت:** `BUILD-SATURATED = no` · `RELEASE = NO-GO` (تصمیم مالک)
-- **ماتریس:** `DONE=20 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=3`
+- **وضعیت:** `BUILD-SATURATED = no` (باقی‌مانده: سیم‌کشی کش آفلاین) · `RELEASE = NO-GO` (تصمیم مالک)
+- **ماتریس:** `DONE=22 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=1`
 - **حسابرسی خانواده:** `DONE=32 DEVICE_REQUIRED=1 OWNER_DECISION=0`
-- **گیت‌ها:** ۴۲/۴۲، بدون شکاف، `RESERVED = 0`
+- **گیت‌ها:** ۴۴/۴۴، بدون شکاف، `RESERVED = 0` · **هیچ گیت اسکیپ‌شده‌ای نمانده** (`G13` فعال شد)
 - **بیرونیِ باز:** ۱۶ بند (۲۳ ردیف سند، ۷ ردیف بسته‌شدهٔ تاریخی) — همه با «چه / چقدر / کی»
 
 ---
 
 ## بخش الف — چه ساخته شد
 
-### ۱. چهل‌و‌دو گیت
+### ۱. چهل‌و‌چهار گیت
 
 هر گیت یک فایل، یک ردیف در `docs/MuscleParadise/GATES-INDEX.md`، و یک ستون جهش دارد.
 ستون «تست» در فهرست با **شمارش واقعی فایل** مقایسه می‌شود (G11) — عدد دستی در آن ستون
@@ -37,7 +37,7 @@
 | G10 | `A11Y_KEYBOARD_AND_RTL` | A11Y_KEYBOARD_AND_RTL — G12 (دور ۸/۹، STAFF-08 / PWA-47). | `mp-app/studio/tests/a11yKeyboardGate.test.tsx` | ۴ |
 | G11 | `GATE_INDEX_COMPLETE` | GATE_INDEX_COMPLETE — G11 (دور ۹) + بازنویسی P0 دور ۱۰. | `mp-app/studio/tests/gateIndexGate.test.tsx` | ۷ |
 | G12 | `SEC09_ROLE_MATRIX` | SEC-09 — منفی‌تست اجراییِ همهٔ سلول‌های (route × role) روی ماتریس SEC-01. | `mp-app/backend/tests/integration/test_sec09_role_matrix_gate.py` | ۹۷۹ |
-| G13 | `RETENTION_POLICY_HONOURED` | RETENTION_POLICY_HONOURED — G13 (دور ۱۰/۹، PRIV). | `mp-app/backend/tests/integration/test_retention_gate.py` | ۳ |
+| G13 | `RETENTION_POLICY_HONOURED` (ACTIVE از دور ۲۵) | RETENTION_POLICY_HONOURED — G13 (دور ۱۰/۹، PRIV). | `mp-app/backend/tests/integration/test_retention_gate.py` | ۳ |
 | G14 | `SEC09_POLICY_DENIED` | G14 — SEC09_POLICY_DENIED: لایهٔ سیاست برای همهٔ ۹۷۸ سلول، بدون HTTP. | `mp-app/backend/tests/integration/test_sec09_policy_gate.py` | ۶ |
 | G15 | `SENSITIVE_FIELD_SCOPING` | G15 — SENSITIVE_FIELD_SCOPING: نشت محتوا در پاسخ ۲۰۰ (نه فقط کد وضعیت). | `mp-app/backend/tests/integration/test_sensitive_field_gate.py` | ۴ |
 | G16 | `COVERAGE_THRESHOLDS_PINNED` | WP 0.4 / F‑07 — آستانه‌های پوشش هر دایرکتوری (scripts/coverage_gate.py). | `mp-app/backend/tests/integration/test_coverage_gate.py` | ۶ |
@@ -67,6 +67,9 @@
 | G40 | `RELEASE_READINESS_HONEST` | G40 RELEASE_READINESS_HONEST — آمادگی انتشار باید بگوید «چه، چقدر، کی». | `mp-app/backend/tests/integration/test_release_readiness_gate.py` | ۱۲ |
 | G41 | `PUSH_VAPID_BINDING` | OPS-13 — کلید VAPID از env، سه endpoint، `member_id` از نشست؛ کلید خصوصی در هیچ پاسخی نیست. | `mp-app/backend/tests/integration/test_push_vapid_gate.py` | ۶ |
 | G42 | `OFFLINE_SCOPE_HONOURED` | MEM-16 — نشست فقط در `sessionStorage`، فهرست مجاز آفلاین، مرز کش سرویس‌ورکر. | `mp-app/studio/tests/offlineScopeGate.test.ts` | ۷ |
+| G43 | `OFFLINE_CACHE_ENCRYPTED` | MEM-16 — کش واقعی: کلید از رمز کاربر (PBKDF2) و فقط در حافظه؛ رکورد `{v,kdf,salt,iv,ct}`. | `mp-app/studio/tests/offlineCacheGate.test.ts` | ۵ |
+| G44 | `SECURITY_SIGNALS_VISIBLE` | CI-CVE-01/02 — CVE گزارش می‌شود نه پنهان؛ ورودیِ >۹۰ روز باز قرمز؛ گیتلکس تاریخچه را از baseline می‌پیماید. | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۶ |
+| G45 | `GITLEAKS_IGNORE_WELL_FORMED` | CI-CVE-02 — هر خط `.gitleaksignore` دقیقاً `<40-hex>:<path>:<rule>:<line>` است؛ یک خط ناقص کل اسکن را می‌شکند، نه یک finding را خاموش می‌کند. | `mp-app/backend/tests/integration/test_gitleaks_ignore_gate.py` | ۳ |
 
 ### ۲. سطح API و پذیرش
 
@@ -159,14 +162,17 @@ gh workflow run staging.yml      # یا: از ci.yml با workflow_call
 تکرار نمی‌شود. آن‌چه آن جدول ندارد، **سؤال دقیق** است: «تصمیم مالک» یک برچسب است، نه
 چیزی که کسی بتواند جوابش را بدهد. هر سؤالِ زیر باید جواب بگیرد تا بندش بسته شود.
 
-### گروه ۲ — پنج تصمیم **گرفته شد** (۲۰۲۶-۱۱-۲۹)
+### گروه ۲ — نُه تصمیم **گرفته شد** (۲۰۲۶-۱۱-۲۹)
 
 متن تصمیم عیناً در `RELEASE-READINESS.md` است؛ این‌جا فقط اثرش روی کد/بندها:
 
 | بند | تصمیم | اثر |
 |---|---|---|
 | `OPS-13` | وب‌پوش VAPID، بدون FCM/Firebase | `G41` ساخته شد؛ `member_id` از نشست و کلید خصوصی در هیچ پاسخی نیست. **ارسال به دستگاه** هنوز `DEVICE_REQUIRED` است. |
-| `MEM-16` | آفلاین فقط برنامه + حضور، رمزشده، پاک پس از logout | `G42` ساخته شد: نشست از `localStorage` بیرون رفت، فهرست مجاز و مرز کش SW قفل شد. **خودِ کش** ساخته نشده. |
+| `MEM-16` | آفلاین فقط برنامه + حضور، رمزشده، پاک پس از logout | `G42` + `G43`: مرز، رمزنگاری (کلید مشتق‌شده، هرگز ذخیره‌نشده) و پاک‌سازی ساختند. باقی: **سیم‌کشی صفحه**. |
+| `PRIV-01` | سیاست نگهداری ADR-008 پذیرفته؛ پنجره ۳۰ روز | `G13` از `SKIPPED` به **ACTIVE**: `retention.run` ردیف کهنه را redact می‌کند، ردیف تازه را نه؛ جهش `days=9999`/`days=0` قرمز. بازبین حقوقی مستقل بیرونی باقی است. |
+| `CI-CVE-01` | CVE: گزارش، نه قرمز — ۹۰ روز پادزهر | `G44`: ورودیِ >۹۰ روز باز قرمز می‌کند؛ `scripts/pip_audit_report.py` هشدار و ردیف می‌سازد. |
+| `CI-CVE-02` | گیتلکس فقط کامیت‌های تازه | `G44`: `GITLEAKS_BASELINE_AT` + `--log-opts` + اجرای جدا درخت + `fetch-depth: 0`. `G45`: هر خط `.gitleaksignore` باید fingerprint کامل باشد (خط بی‌کامیت = اسکن نمی‌دود). |
 | `OPS-04` | کلید بازنشسته، `NEVER_REUSE`، کاربری آسیب ندیده | ردیف ماتریس `DONE` شد؛ ادعای «افشا» به «بازنشسته» تصحیح شد. |
 | `OPS-12` | مسؤول=مالک، ادمین‌ها پشتیبان، SLA همان روز کاری | ردیف `DONE` شد؛ فهرست نام‌ها سند ثابت نیست. |
 | `OPS-01` | ابر خارج از ایران، دامنهٔ `.com` | تصمیم ثبت شد ولی **سه نام** هنوز نیامده؛ `WEB-11`/`OPS-09` باز می‌مانند. |
@@ -176,15 +182,15 @@ gh workflow run staging.yml      # یا: از ci.yml با workflow_call
 | بند | سؤال دقیق |
 |---|---|
 | `OPS-01` | نام دقیق دامنهٔ `.com`، provider ابر و نام مالک حساب سرور چیست؟ (بدون این سه، `WEB-11`/`OPS-09` بسته نمی‌شود) |
-| `PRIV-01` | ADR-008 (`Proposed`): دادهٔ نگه‌داری‌شده چند روز بماند و چه کسی حذفش می‌کند؟ چه کسی بازبینی حقوقی مستقل انجام می‌دهد؟ |
-| `CI-CVE-01` | هر CVE تازه باید CI را قرمز کند، یا allowlist با دلیل و بازبینی دوره‌ای؟ اگر allowlist: تا چند روز مجاز است؟ |
-| `CI-CVE-02` | آستانهٔ شکست `gitleaks`: تعداد finding؟ نوع secret؟ فقط تاریخچهٔ تازه؟ و اگر finding در تاریخچهٔ قدیمی بود چه؟ |
+| `PRIV-01` | بازبین حقوقی **مستقل** برای سیاست نگهداری کیست و چه زمانی؟ (سیاست تصمیم‌گیری و پیاده شد؛ تأیید مستقل نه) |
+| `CI-CVE-01` | هیچ سؤالی باز نیست: تصمیم گرفته شد و `G44` اجرایش را قفل کرد (`docs/MuscleParadise/SECURITY-REVIEW-QUEUE.md`) |
+| `CI-CVE-02` | هیچ سؤالی باز نیست: `GITLEAKS_BASELINE_AT` و دو اجرای جدا در `G44` قفل شدند |
 
 ### گروه ۱ — تنها بند ساختنیِ باز
 
 | بند | دقیقاً چه چیزی لازم است |
 |---|---|
-| `MEM-16` (باقی‌مانده) | کش آفلاین برنامهٔ تمرین + تاریخچهٔ حضور: رمزشده، پاک‌شده پس از logout، با کلید محلی که با گم‌شدن دستگاه از کار بیفتد. `G42` فقط **مرز** را قفل کرده (`mp-app/studio/src/lib/offlinePolicy.ts`). |
+| `MEM-16` (باقی‌مانده) | **سیم‌کشی کش به صفحه**: `Programs.tsx` پس از fetch موفق `saveOffline` کند و در حالت آفلاین `loadOffline`؛ ورودی رمز آفلاین یک‌بار در Settings. کتابخانه و گیت آماده‌اند (`mp-app/studio/src/lib/offlineCache.ts` + `G43`) — مصرف‌کننده نه. ≈۲ ساعت. |
 
 ### گروه ۳ — سخت‌افزار/حساب واقعی
 
@@ -202,7 +208,7 @@ gh workflow run staging.yml      # یا: از ci.yml با workflow_call
 
 ---
 
-## بخش ج — سه تله‌ای که در این مسیر خوردیم
+## بخش ج — چهار تله‌ای که در این مسیر خوردیم
 
 ### ۱. تست را شل نکن تا سبز شود — گیت/کد را اصلاح کن
 
@@ -224,7 +230,15 @@ gh workflow run staging.yml      # یا: از ci.yml با workflow_call
 هشدار از یک مسیر محاسبه شود و بازتاب به کاربر از مسیر دیگر، روزی می‌رسد که داشبورد سبز
 است و کاربر ۵۰۳ می‌گیرد. این دقیقاً همان چیزی است که در `publish_service_gauges()` قفل شد.
 
-### ۳. `?? 0` روی عددِ سرور = دروغ روی صفحه
+### ۳. تستی که فیکسچرش را از همان سیاست می‌سازد، مُرده است
+
+دور ۲۵: تست نگهداری، «ردیف کهنه» را `days + 1` روز قبل می‌ساخت و `days` را از همان
+`POLICIES` می‌خواند. نتیجه: جهش «پنجره را ۹۹۹۹ روز کن» **سبز** ماند، چون فیکسچر هم
+با پنجره جابه‌جا شد. راه درست: سنِ فیکسچر **مطلق** (۱۲۰ روز / ۲ روز) و پنجرهٔ ADR هم
+در تست ثابت (`== 30`). سه بار در این پروژه همین کلاس را دیدیم: `mode:"cors"` (G42)،
+`it.skipIf` (شمارش)، و این.
+
+### ۴. `?? 0` روی عددِ سرور = دروغ روی صفحه
 
 هرجا عدد نامعلوم است، باید «نامعلوم» بماند. `?? 0` نامعلوم را به صفر تبدیل می‌کند و
 صفر یک **ادعا** است: «موجودی صفر است»، «برنامه ندارید»، «یادآوری ندارید». سه جا این را

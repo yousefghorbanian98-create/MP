@@ -1,3 +1,5 @@
+import { webcrypto } from "node:crypto";
+
 /**
  * بستر jsdom برای همهٔ تست‌ها.
  *
@@ -6,6 +8,20 @@
  * را رندر کند در CI (با `CI=true`) خطای خارج‌ازتست می‌دهد. این فقط محیط تست است
  * و هیچ گیتی را شُل نمی‌کند.
  */
+/**
+ * MEM-16 / G43 (دور ۲۵): jsdom شیء `crypto` را با `getRandomValues` می‌دهد ولی
+ * `crypto.subtle` را نه. کش آفلاین رمزشده بدون Web Crypto نباید «بی‌صدا سبز»
+ * شود، پس در محیط تست نسخهٔ Node را می‌گذاریم — همان الگوریتمی که مرورگر اجرا
+ * می‌کند (PBKDF2 + AES-GCM)، نه یک stub. این فقط پل محیط تست است.
+ */
+if (!globalThis.crypto?.subtle) {
+  Object.defineProperty(globalThis, "crypto", {
+    value: webcrypto,
+    writable: true,
+    configurable: true,
+  });
+}
+
 if (typeof globalThis.ResizeObserver === "undefined") {
   class ResizeObserverStub {
     observe() {}

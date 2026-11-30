@@ -1,0 +1,73 @@
+date_utc=2026-11-30T01:19:04Z
+sha_before=dd40441
+dirty_before=16
+
+== M86  retention days=9999 (پنجره به گذشته)  (گیت G13)
+=========================== short test summary info ============================
+FAILED tests/integration/test_retention_gate.py::test_phone_change_challenge_old_row_is_redacted
+FAILED tests/integration/test_retention_gate.py::test_challenge_retention_is_idempotent
+FAILED tests/integration/test_retention_gate.py::test_retention_run_is_audited_with_counts
+FAILED tests/integration/test_retention_gate.py::test_preview_changes_nothing_for_challenges
+4 failed, 3 passed, 1 warning in 0.61s
+M86 exit=1
+-- restore:
+../../.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /home/user/MP/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 1 warning in 0.58s
+
+== M87  retention days=0 (پنجره صفر)  (گیت G13)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_retention_gate.py::test_phone_change_challenge_old_row_is_redacted
+FAILED tests/integration/test_retention_gate.py::test_phone_change_challenge_fresh_row_is_untouched
+2 failed, 5 passed, 1 warning in 0.69s
+M87 exit=1
+
+== M88  saveOffline بدون رمز (plaintext)  (گیت G43)
+   × G43 — کش آفلاین رمز می‌شود > round-trips through AES-GCM and rejects the wrong passphrase 52ms
+   × G43 — کش آفلاین رمز می‌شود > never writes plaintext: every record is high-entropy ciphertext 45ms
+ FAIL  tests/offlineCacheGate.test.ts > G43 — کش آفلاین رمز می‌شود > round-trips through AES-GCM and rejects the wrong passphrase
+ FAIL  tests/offlineCacheGate.test.ts > G43 — کش آفلاین رمز می‌شود > never writes plaintext: every record is high-entropy ciphertext
+      Tests  2 failed | 3 passed (5)
+-- restore:
+      Tests  5 passed (5)
+
+== M89  pip_audit_report بی‌هشدار (یافته⇒سکوت)  (گیت G44)
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_security_signals_gate.py::test_report_script_turns_findings_into_warnings_and_rows
+1 failed, 4 passed, 1 warning in 0.28s
+
+== M90  حذف fetch-depth: 0 از staging.yml  (گیت G44)
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_security_signals_gate.py::test_gitleaks_judges_new_commits_only_but_really_walks_history
+1 failed, 4 passed, 1 warning in 0.29s
+
+sha_after=dd40441
+dirty_after=16
+residue_check:
+   M .github/workflows/staging.yml
+   M docs/MuscleParadise/GATES-INDEX.md
+   M docs/MuscleParadise/RELEASE-READINESS.md
+   M docs/MuscleParadise/adr/008-phone-change-challenge-retention.md
+   M evidence/2026-11-27/BATCH-E/status-matrix.md
+   M mp-app/backend/modules/privacy/retention.py
+   M mp-app/backend/tests/integration/test_retention_gate.py
+   M mp-app/studio/src/lib/session.ts
+   M mp-app/studio/tests/vitest.setup.ts
+  ?? docs/MuscleParadise/SECURITY-REVIEW-QUEUE.md
+  ?? evidence/2026-11-27/BATCH-H/mutate-r25.sh
+  ?? evidence/2026-11-27/BATCH-H/mutation-proof-r25.txt
+  ?? mp-app/backend/tests/integration/test_security_signals_gate.py
+  ?? mp-app/studio/src/lib/offlineCache.ts
+  ?? mp-app/studio/tests/offlineCacheGate.test.ts
+  ?? scripts/pip_audit_report.py

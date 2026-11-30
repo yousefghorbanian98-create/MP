@@ -89,6 +89,11 @@ CORE_MARKDOWN_FILES = (
     # دور ۲۳: سند تحویل. تنها جایی که «فردا چه کار کنم» و سه تلهٔ مسیر ثبت شده؛
     # لینک‌هایش (evidence، گیت‌ها، فایل‌های منبع) نباید بمیرند.
     Path("docs/MuscleParadise/HANDOVER.md"),
+    # دور ۲۵: فهرست بازبینی امنیتی. تصمیم `CI-CVE-01` می‌گوید «قرمز نکن، گزارش بده»؛
+    # این سند خودش تنها جای آن گزارش است، پس لینک‌هایش هم باید زنده بمانند.
+    Path("docs/MuscleParadise/SECURITY-REVIEW-QUEUE.md"),
+    # سیاست نگهداری (ADR-008 Accepted در دور ۲۵) — لینک شاهدها باید زنده بماند.
+    Path("docs/MuscleParadise/adr/008-phone-change-challenge-retention.md"),
 )
 MARKDOWN_FILES = (*CORE_MARKDOWN_FILES, *_module_docs())
 SVG_FILES = (

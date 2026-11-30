@@ -15,8 +15,13 @@
 #   WEB-03/10 · QA-02/03/04/07 · OPS-08/09 · OPS-10 receiver واقعی — runner نه مرورگر
 #   دارد، نه دیسک پایدار، نه receiver.
 #
-# تصمیم مالک (ثبت‌شده در RELEASE-READINESS.md): `pip-audit` و `gitleaks` فعلاً CI را
-# قرمز نمی‌کنند (`|| true`). سؤال باز: آیا هر CVE تازه باید CI را قرمز کند؟
+# تصمیم مالک ۲۰۲۶-۱۱-۲۹ (RELEASE-READINESS.md — CI-CVE-01/02):
+#   CI-CVE-01: `pip-audit` قرمز نمی‌کند، ولی artifact + `::warning::` + ردیفِ آماده در
+#              SECURITY-REVIEW-QUEUE.md می‌سازد. پادزهر فراموشی: گیت G44 هر ورودیِ
+#              بیش از ۹۰ روز باز را قرمز می‌کند.
+#   CI-CVE-02: `gitleaks` فقط **کامیت‌های بعد از** `GITLEAKS_BASELINE_AT` را داوری می‌کند؛
+#              finding تازه ⇒ قرمز. تاریخچهٔ قدیمی فقط در `.gitleaksignore` با دلیل.
+#              `--no-git` تاریخچه را **نمی‌بیند** (فقط درخت)، پس جدا و صریح اجرا می‌شود.
 
 name: mp-staging
 
@@ -44,6 +49,10 @@ env:
 
 permissions:
   contents: read
+  # CI-CVE-02: نتیجهٔ اسکن تاریخچه به‌صورت commit status منتشر می‌شود. دلیلش ساده
+  # است: لاگ Actions در این محیط خواندنی نیست (results-receiver بلاک است) و
+  # annotation‌های step به API نمی‌رسند؛ بدون این status، «قرمز شد» فقط یک حدس است.
+  statuses: write
 
 jobs:
   stack:
@@ -53,6 +62,10 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # CI-CVE-02: `--log-opts=<baseline>..HEAD` بدون تاریخچه بی‌معناست؛
+          # checkout پیش‌فرض depth=1 است و gitleaks با «bad revision» می‌شکست.
+          fetch-depth: 0
 
       - name: Build stage env (no real secrets)
         run: |
@@ -170,19 +183,132 @@ jobs:
           echo "::error::استک پس از rollback بالا نیامد"
           exit 1
 
-      - name: Dependency audit (OPS-14)
+      - name: Dependency audit (OPS-14 / CI-CVE-01) — گزارش، نه قرمز
+        # `continue-on-error` در سطح step: شکست ابزار یا یافتهٔ CVE، job را قرمز نمی‌کند
+        # (تصمیم مالک)، اما خروجی در artifact، در step summary و به‌صورت annotation
+        # می‌ماند. «قرمز نکن» با «پنهان کن» یکی نیست.
+        continue-on-error: true
         run: |
-          set -euo pipefail
+          set -uo pipefail
           python3 -m pip install --quiet pip-audit
-          # `|| true` عمدی است و در RELEASE-READINESS به‌عنوان OWNER_DECISION ثبت شده.
-          pip-audit -r mp-app/backend/requirements.txt -f json -o /tmp/pip-audit.json || true
-          python3 -c "import json;d=json.load(open('/tmp/pip-audit.json'));print('vulns:',len(d.get('vulnerabilities',[])))"
+          AUDIT_EXIT=0
+          pip-audit -r mp-app/backend/requirements.txt -f json -o /tmp/pip-audit.json || AUDIT_EXIT=$?
+          echo "pip-audit exit=$AUDIT_EXIT (non-blocking: CI-CVE-01)"
+          python3 scripts/pip_audit_report.py /tmp/pip-audit.json \
+            --rows-out /tmp/pip-audit-rows.md \
+            --step-summary "${GITHUB_STEP_SUMMARY:-/tmp/step-summary.md}" || \
+            echo "::warning::pip_audit_report.py نتوانست گزارش بسازد"
 
-      - name: Secret scan (OPS-14)
+      - name: Secret scan — history since baseline (OPS-14 / CI-CVE-02)
+        # دو اجرای جدا، چون دو سؤال جدا هستند:
+        #   ۱) «آیا از baseline به این‌سو رمزی کامیت شده؟» ⇒ finding تازه **قرمز** می‌کند.
+        #   ۲) «درختِ فعلی چه دارد؟» ⇒ فقط **گزارش** (دلیل: پایین).
+        #
+        # سه درسی که در سه اجرای قرمز دور ۲۵ گرفته شد (لاگ Actions در این محیط
+        # خواندنی نیست، پس هر شکست باید خودتوضیح باشد):
+        #   • نسخهٔ تصویر باید **یکی** باشد با `scripts/test_retired_signing_scan.py`
+        #     (۸.۳۰.۱). تصویر `:latest` شناور بود و CLI قدیمی/جدید فرق می‌کرد.
+        #   • برگهٔ docker در این استک سودی نداشت و سه کلاس خطای تازه می‌ساخت
+        #     (مالکیت `/repo`، `--no-git` حذف‌شده، ignore-path). همان نصبِ بررسی‌شدهٔ
+        #     job «secret-scan» این‌جا استفاده می‌شود (checksum رسمی + CLI).
+        #   • یافتهٔ درخت را با fingerprint نمی‌توان خاموش کرد (کامیت ندارد) و هر خط
+        #     بدون ۴۰-hex کل اسکن را می‌شکند ⇒ درخت فقط گزارش است.
+        env:
+          # تصمیم مالک ۲۰۲۶-۱۱-۲۹: هر finding در کامیت‌های **بعد از** این SHA قرمز است؛
+          # هر finding قبلی فقط با دلیل در `.gitleaksignore` می‌ماند و NOTE است.
+          GITLEAKS_BASELINE_AT: 1fa5c36
+          GITLEAKS_VERSION: 8.30.1
         run: |
-          set -euo pipefail
-          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest \
-            detect --source=/repo --no-git --redact -v || echo "::warning::gitleaks found something"
+          set -uo pipefail
+          SUMMARY="${GITHUB_STEP_SUMMARY:-/tmp/gitleaks-summary.md}"
+          note() { echo "$1" | tee -a "$SUMMARY"; }
+
+          if ! git cat-file -e "${GITLEAKS_BASELINE_AT}^{commit}" 2>/dev/null; then
+            note "::error::baseline ${GITLEAKS_BASELINE_AT} در تاریخچه نیست (fetch-depth را چک کنید)"
+            exit 1
+          fi
+
+          # همان روش نصبِ بررسی‌شدهٔ job «secret-scan»: آرشیو رسمی + بررسی checksum.
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          if ! curl -fsSL "$base/$archive" -o "/tmp/$archive" \
+            || ! curl -fsSL "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt" -o /tmp/gitleaks-checksums.txt \
+            || ! (cd /tmp && grep "  $archive$" gitleaks-checksums.txt | sha256sum --check); then
+            note "::error::نصب گیتلکس ${GITLEAKS_VERSION} نشد (آرشیو/checksum)"
+            exit 1
+          fi
+          mkdir -p /tmp/gitleaks
+          tar -xzf "/tmp/$archive" -C /tmp/gitleaks gitleaks
+          installed="$(/tmp/gitleaks/gitleaks version 2>/dev/null | tr -d 'v\r\n')"
+          if [ "$installed" != "$GITLEAKS_VERSION" ]; then
+            note "::error::نسخهٔ گیتلکس $installed است، نه $GITLEAKS_VERSION"
+            exit 1
+          fi
+          note "### گیتلکس ${GITLEAKS_VERSION} — تاریخچه \`${GITLEAKS_BASELINE_AT}..HEAD\`"
+
+          HISTORY_STATUS=0
+          /tmp/gitleaks/gitleaks git --redact --no-banner --log-level=error \
+            --report-format=json --report-path=/tmp/gitleaks-history.json \
+            --log-opts="${GITLEAKS_BASELINE_AT}..HEAD" . > /tmp/gitleaks-history.txt 2>&1 || HISTORY_STATUS=$?
+          echo "$HISTORY_STATUS" > /tmp/gitleaks-history.exit
+          tail -20 /tmp/gitleaks-history.txt | sed 's/^/    /' | tee -a "$SUMMARY" > /dev/null
+          if [ -f /tmp/gitleaks-history.json ]; then
+            count=$(python3 -c "import json,sys;print(len(json.load(open('/tmp/gitleaks-history.json'))))" 2>/dev/null || echo "?")
+            note "یافته در بازهٔ تازه: ${count}"
+          fi
+          if [ "$HISTORY_STATUS" -ne 0 ]; then
+            note "::error::گیتلکس یک finding **تازه** بعد از baseline دید — artifact: gitleaks-history.json"
+            grep -E "RuleID|File|Commit|StartLine|Description" /tmp/gitleaks-history.txt | head -20 \
+              | while read -r line; do echo "::error::$line"; done
+          else
+            note "تاریخچه: هیچ finding تازه‌ای بعد از baseline نیست."
+          fi
+
+          note "— درخت فعلی (گزارش، نه قرمز) —"
+          TREE_STATUS=0
+          /tmp/gitleaks/gitleaks dir --redact --no-banner --log-level=error \
+            --report-format=json --report-path=/tmp/gitleaks-tree.json . > /tmp/gitleaks-tree.txt 2>&1 || TREE_STATUS=$?
+          echo "$TREE_STATUS" > /tmp/gitleaks-tree.exit
+          if [ -f /tmp/gitleaks-tree.json ]; then
+            tree_count=$(python3 -c "import json;print(len(json.load(open('/tmp/gitleaks-tree.json'))))" 2>/dev/null || echo "?")
+            note "یافتهٔ درخت: ${tree_count} (غیرمسدودکننده؛ همه باید با fingerprint کامل در .gitleaksignore بازبینی شوند)"
+            if [ "$tree_count" != "0" ]; then
+              echo "::warning::گیتلکس در درخت ${tree_count} یافته دید — گزارش در artifact"
+            fi
+          fi
+          exit "$HISTORY_STATUS"
+
+      - name: Publish secret-scan verdict (CI-CVE-02)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          # نتیجهٔ اسکن به‌صورت commit status منتشر می‌شود، چون لاگ Actions در این
+          # محیط خواندنی نیست (results-receiver بلاک است) و بدون این، «قرمز شد» فقط
+          # یک حدس است. متن پیام از **کد خروج** می‌آید، نه از grep روی متن —
+          # نسخهٔ اول «no leaks found» را هم «failure» می‌خواند (دور ۲۵).
+          post() {  # $1=context  $2=exit-file  $3=log-file  $4=label
+            if [ ! -f "$2" ]; then
+              state=failure; desc="$4: did not run"
+            else
+              rc=$(cat "$2")
+              if [ "$rc" = "0" ]; then state=success; desc="$4: clean (exit 0)"; else state=failure; desc="$4: exit $rc"; fi
+              hit=$(grep -m1 -E "RuleID|Finding|fatal|error|ERR|WRN|leaks" "$3" 2>/dev/null | cut -c1-110 || true)
+              if [ -z "$hit" ]; then hit=$(grep -v '^[[:space:]]*$' "$3" 2>/dev/null | tail -n 1 | cut -c1-110 || true); fi
+              if [ -n "$hit" ]; then desc="$desc — $hit"; fi
+            fi
+            gh api -X POST "repos/$REPO/statuses/$SHA" \
+              -f state="$state" -f context="$1" -f description="$desc" >/dev/null \
+              && echo "posted $1: $state — $desc" \
+              || echo "::warning::could not post $1"
+          }
+          # فقط اسکنِ **مسدودکننده** status می‌گیرد. اسکن درخت گزارش است و اگر
+          # status قرمز بگیرد، PR را به‌خاطر یافتهٔ بازبینی‌شده قرمز می‌کند —
+          # همان چیزی که در دور ۲۵ دیدیم (یک SHA-256 در یک گزارش). نتیجهٔ درخت در
+          # step summary، artifact و `::warning::` می‌ماند.
+          post gitleaks/history /tmp/gitleaks-history.exit /tmp/gitleaks-history.txt "history"
 
       - name: SBOM (OPS-14)
         run: |
@@ -212,6 +338,11 @@ jobs:
             /tmp/metrics.txt
             /tmp/rules.json
             /tmp/pip-audit.json
+            /tmp/pip-audit-rows.md
+            /tmp/gitleaks-history.txt
+            /tmp/gitleaks-history.json
+            /tmp/gitleaks-tree.txt
+            /tmp/gitleaks-tree.json
             /tmp/backend-sbom.json
             /tmp/staging-logs.txt
           if-no-files-found: warn

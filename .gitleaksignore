@@ -519,3 +519,15 @@ ebebef3ad153277f0223c2011efc4f9a9c855654:evidence/2026-11-27/INV-02/member-capab
 ebebef3ad153277f0223c2011efc4f9a9c855654:evidence/2026-11-27/INV-02/member-capability-crosswalk.json:generic-api-key:13
 ebebef3ad153277f0223c2011efc4f9a9c855654:evidence/2026-11-27/INV-03/staff-page-crosswalk.json:generic-api-key:12
 ebebef3ad153277f0223c2011efc4f9a9c855654:evidence/2026-11-27/INV-03/staff-page-crosswalk.json:generic-api-key:13
+
+# ⚠️ دور ۲۶-الف — درسی که سه اجرای CI را سوزاند: هر خط این فایل **باید** یک
+# fingerprint کاملِ `<40-hex-commit>:<path>:<rule>:<line>` باشد. یک خط با
+# `path:rule:line` (بدون کامیت) کلِ اسکن را می‌شکند، نه یک finding را خاموش کند:
+# `scripts/test_retired_signing_scan.py` قبل از اجرای اسکنر AssertionError می‌دهد،
+# step «Scan full Git history» هرگز اجرا نمی‌شود و job به دلیل اشتباه قرمز می‌شود.
+# گیت `G45 GITLEAKS_IGNORE_WELL_FORMED` همین را قفل می‌کند.
+#
+# پیامد عملی: یافتهٔ اسکنِ **درخت** (که کامیت ندارد) را نمی‌توان این‌جا خاموش کرد.
+# یافتهٔ درخت در `staging.yml` فقط **گزارش** است (summary + artifact + warning)،
+# و یافتهٔ **تاریخچه** برای همین فایل (خط ۸۱ گزارش QF-00) از قبل با fingerprint
+# کاملِ کامیت `6f236a87...` در بالای همین فایل ثبت شده است.
