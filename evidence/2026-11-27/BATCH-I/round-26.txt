@@ -111,3 +111,32 @@ ruff check+format (انتخاب CI): پاک
 
 درس: شکست CI در این دور «نویز» نبود؛ سه گیتِ متفاوت سه نقصِ واقعی را گرفتند —
 دو تای اول در کد من، سومی در طراحیِ drill. هیچ‌کدام با noqa/|| true بسته نشد.
+
+۷) نتیجهٔ CI — اجرای دوم (سبز)
+--------------------------------
+run=46406090871  sha=5efb87c  mp-ci=completed/success  · non_success_jobs=0 (۹/۹)
+  backend ✓ · studio ✓ · staging (شامل drill بکاپ رمزشده) ✓ · secret-scan ✓
+  live-contract ✓ · client-flutter ✓ · client-pinned ✓ · documentation ✓ · e2e-api ✓
+pwa00-doc-quality=46406090749 → success (۳/۳)
+artifacts: backend-coverage-xml 25661B · staging-evidence 35005B ·
+           gitleaks-findings-metadata 8644B · client-android-build-log 17304B
+status: gitleaks/history -> success «history: clean (exit 0)»
+PR #48: MERGED (توسط مالک) · checks: ۱۴ pass · ۱ skip (CodeRabbit)
+
+۸) وضعیت شاخه در برابر main — یک واقعیت که باید دیده شود
+----------------------------------------------------------
+origin/main   = 3e12992   · ۱ کامیت  (squash-merge از PR #48)
+origin/branch = 5efb87c   · ۱۵۷ کامیت
+merge-base    = هیچ (main تاریخچهٔ مشترک ندارد؛ squash روی یک ریشهٔ تازه)
+⇒ PR تازه باز **نکردم**: با نبودِ merge-base، GitHub کل درخت را «فایل تازه»
+  نشان می‌دهد و diff بی‌فایده می‌شود. کارِ سه دور ۲۶ روی شاخه است و سبز؛
+  ادغام با مالک است. هیچ‌چیزی merge نشد (RELEASE=NO-GO).
+
+۹) جمع‌بندی: چه چیزی «صادق» شد
+------------------------------
+| قبل | بعد |
+|---|---|
+| ۱۵ بند باز | ۸ بسته · ۴ DEFERRED · **۱۱ لازم** (گروه۳: ۹) |
+| بکاپ = tar.gz ساده روی دیسک | بکاپ = [salt][MAC][ciphertext]؛ بدون رمز ساخته نمی‌شود |
+| «اگر زنجیره‌ای شد…» = یادداشت | پرچم `chain_mode` + ۴۰۳ در small + ready=false در chain |
+| شرط بازگشت فقط در سند | همان رشته در کد؛ G48 تساوی‌شان را می‌سنجد |
