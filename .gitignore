@@ -83,3 +83,7 @@ _ref/
 
 # رسیدهای آپلودی تست/اجرا: دادهٔ runtime است، نه منبع (OPS-07 — ذخیرهٔ خصوصی، نه مخزن)
 mp-app/backend/var/
+# mutmut (شبانه؛ cache و کپی جهش‌ها هرگز commit نمی‌شوند)
+mp-app/backend/.mutmut-cache
+mp-app/backend/mutants/
+*.py.bak
