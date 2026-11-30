@@ -94,3 +94,28 @@
    `Emulation.setDeviceMetricsOverride` برای موبایل، `Page.captureScreenshot`.
 
 راهنما و اسکریپت در `/tmp/chrom/cdp.py` و `/tmp/chrom/shoot.py` (موقتی، بیرون مخزن).
+
+---
+
+## ۵. دانلود یک‌جا (زیپ)
+
+همهٔ عکس‌ها + همین سند در یک آرشیو:
+
+```text
+https://github.com/yousefghorbanian98-create/MP/raw/arena/3c08bfbd-mp/evidence/2026-11-30/muscle-paradise-ui-screens-2026-11-30.zip
+```
+
+| مشخصه | مقدار |
+|---|---|
+| حجم | ۷٬۲۶۸٬۹۷۵ بایت (۷٫۲ مگابایت) |
+| محتوا | ۱۹ PNG + `SCREENS.md` (۲۰ فایل) |
+| sha256 فایل زیپ | `4fca32166e247f3fbf5deb110b049d0d57594b8d3a312e926e963bf17a20e20f` |
+
+چرا داخل مخزن و نه Release asset: آپلود asset به `uploads.github.com` از محیط ساخت
+بسته است (EOF)، پس زیپ در همان شاخه commit شد؛ مخزن عمومی است و لینک `raw` برای
+کاربر ناشناس هم مستقیم دانلود می‌شود (GitHub ⇒ `raw.githubusercontent.com`).
+
+**بررسی همین حالا:** `curl -sI` روی همان لینک، `302` با
+`location: https://raw.githubusercontent.com/.../muscle-paradise-ui-screens-2026-11-30.zip`
+می‌دهد و `contents` API همان حجم/هش را تأیید می‌کند. دانلود کامل از داخل سندباکس
+ممکن نشد چون `raw.githubusercontent.com` برای این محیط بسته است — نه چون لینک خراب است.
