@@ -79,3 +79,34 @@ M99 کنترلی: حذف قرمزکنندگی تاریخچه  ⇒ قرمز (گی
 اجرای واقعی گیتلکس در CI هنوز باید دیده شود: `--log-opts` اگر baseline در checkout نباشد
 با «bad revision» می‌شکند؛ گاردِ cat-file این را به پیام صریح تبدیل می‌کند. تأیید نهایی از
 artifact و step summary می‌آید، نه از «job سبز است».
+
+۸) نتیجهٔ CI — اجرای واقعی روی tip
+------------------------------------
+run=46377550948  sha=ed0a5f2  mp-ci=completed/success (هیچ job غیرسبزی نیست)
+steps در job «secret-scan» (از API، چون لاگ خواندنی نیست):
+  3. Install verified Gitleaks CLI ........................ success
+  4. Verify exact signing exceptions with synthetic secrets success   (G45/step ۴)
+  5. Secret scan — history since baseline (CI-CVE-02) ...... success   (بازه، قرمزکننده)
+  6. Scan working tree (report only, never blocking) ....... success   (فقط گزارش)
+  7. Publish redacted finding metadata (artifact) .......... success
+commit status: gitleaks/history -> success: "history: clean (exit 0)"
+artifact: gitleaks-findings-metadata = 8616B  (قبل: 180B)
+  180B = فقط findings.json خالی · 8616B = findings.json + gitleaks-tree.json
+  ⇒ رشد حجم، مدرکِ مکانیکیِ این است که step درخت واقعاً اجرا شد و گزارش تولید کرد.
+
+۹) چرا «درخت فقط گزارش» یک تسلیم نیست — با عدد
+-----------------------------------------------
+اجرای همان اسکنر (۸.۳۰.۱) روی همان درخت به‌صورت `dir`:
+   tree_exit=1 · tree_findings=**485**
+   نمونه: generic-api-key REPORT-QF-00-BASELINE-2026-11-19.md:81 (همان خط دور ۲۶-الف),
+          mp-ui-ux-motion-kit…fa.md:9, audit/evidence/after/detect-secrets.json:136…
+دلیل: در حالت درخت، `Commit` خالی است ⇒ هر ۵۰۱ fingerprint کامیت‌محور بی‌اثر می‌شوند.
+اگر این اسکن مسدودکننده بود، هر اجرا ۴۸۵ یافتهٔ «خاموش‌نکردنی» می‌داشت — یعنی قرمزیِ
+دائمی با پیام «رمز پیدا شد». پس تصمیم درست این است: گزارش + هشدار + artifact، و
+مسدودکنندگی فقط برای تاریخچه که کامیت دارد و fingerprint می‌پذیرد.
+
+۱۰) وضعیت شاخه در برابر main (برای گزارش)
+------------------------------------------
+origin/main = 3e12992 — **یک** کامیت (squash-merge از PR #48) ⇒ merge-base با شاخه ندارد.
+origin/arena/3c08bfbd-mp = ed0a5f2 (۱۵۱ کامیت از ebebef3).
+PR #48 توسط مالک merge شده است؛ PR تازه‌ای باز نمی‌کنم و چیزی merge نمی‌کنم (RELEASE=NO-GO).
