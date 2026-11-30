@@ -106,3 +106,15 @@ run=46346021328  sha=99b555a  conclusion=success  (۹/۹ job سبز، از جم�
   • فایل داده هم گیت شد (G45) — چون داده می‌تواند مثل کد بشکند،
   • گیتِ وضعیت را از **exit code** گرفتیم، نه از متن (درس دور ۲۵)،
   • و مدرکِ اجرا را از **artifact** خواندیم، نه از «job سبز است».
+
+۱۰) تأیید روی آخرین tip کد (نه فقط یک اجرای زودگذر)
+-----------------------------------------------------
+sha=464fe87  mp-ci=46347351411 → success، ۹/۹ job (e2e-api هم سبز)
+             pwa00-doc-quality=46347351429 → success، ۳/۳
+  artifact: gitleaks-findings-metadata=180B · staging-evidence=35072B · backend-coverage-xml
+  status:   gitleaks/history -> success "history: clean (exit 0)"
+  PR #48:   OPEN · MERGEABLE · checks: 22 pass · ۱ skip (CodeRabbit، مثل دورهای قبل)
+            هیچ check قرمزی نیست.
+
+کامیت‌های بعد از این نقطه فقط مدرک/مستندات‌اند (بدون تغییر کد یا workflow)؛ اجرای همان
+tip هم بررسی شد و سبز است. RELEASE همچنان NO-GO است و PR ادغام نمی‌شود.
