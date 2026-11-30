@@ -201,14 +201,14 @@ jobs:
         #   ۲) «درختِ فعلی چه دارد؟» با `--no-git`. این اجرا تاریخچه را نمی‌بیند؛
         #      رمزی که در کامیت قدیمی است ولی در HEAD نیست، این‌جا دیده نمی‌شود.
         #
-        # سه درسی که در اجرای اولِ همین دور گرفتیم (run 46335939510 — step قرمز شد
-        # و لاگ در این محیط خواندنی نیست، پس شکست باید **خودتوضیح** باشد):
-        #   • تصویر `:latest` شناور است؛ به نسخهٔ pin‌شده بستیم تا `detect` ناگهان
-        #     حذف/تغییر نکند.
-        #   • داخل کانتینر، `/repo` مال کاربر دیگری است ⇒ git «dubious ownership»
-        #     می‌دهد و اسکن تاریخچه می‌شکند. `safe.directory` با env داده می‌شود.
-        #   • خروجی در artifact می‌رود و خطا به annotation تبدیل می‌شود؛ وگرنه فقط
-        #     می‌دانیم «قرمز شد» و نه چرا.
+        # چه چیزی در اجرای قبلی شکست (run 46335939510، step ۱۲ — و لاگ در این محیط
+        # خواندنی نیست، پس شکست باید **خودتوضیح** باشد):
+        #   • تصویر `:latest` شناور است ⇒ به نسخهٔ pin‌شده بسته شد.
+        #   • داخل کانتینر cwd=`/` است، پس gitleaks فایل `.gitleaksignore` را
+        #     پیدا نمی‌کرد و findingهای تاریخیِ **ثبت‌شده با دلیل** دوباره قرمز
+        #     می‌شدند ⇒ `-w /repo` + `--gitleaks-ignore-path`.
+        #   • `/repo` مال کاربر دیگری است ⇒ git «dubious ownership» ⇒ `safe.directory`.
+        #   • خروجی در artifact و در step summary می‌رود؛ وگرنه فقط می‌دانیم «قرمز شد».
         env:
           # تصمیم مالک ۲۰۲۶-۱۱-۲۹: هر finding در کامیت‌های **بعد از** این SHA قرمز است؛
           # هر finding قبلی فقط با دلیل در `.gitleaksignore` می‌ماند و NOTE است.
@@ -216,28 +216,37 @@ jobs:
           GITLEAKS_IMAGE: zricethezav/gitleaks:v8.24.0
         run: |
           set -uo pipefail
+          SUMMARY="${GITHUB_STEP_SUMMARY:-/tmp/gitleaks-summary.md}"
+          note() { echo "$1" | tee -a "$SUMMARY"; }
           if ! git cat-file -e "${GITLEAKS_BASELINE_AT}^{commit}" 2>/dev/null; then
-            echo "::error::baseline ${GITLEAKS_BASELINE_AT} در تاریخچه نیست (fetch-depth را چک کنید)"
+            note "::error::baseline ${GITLEAKS_BASELINE_AT} در تاریخچه نیست (fetch-depth را چک کنید)"
             exit 1
           fi
-          echo "داوری تاریخچه: ${GITLEAKS_BASELINE_AT}..HEAD"
+          if ! docker pull -q "$GITLEAKS_IMAGE"; then
+            note "::error::کشیدن تصویر ${GITLEAKS_IMAGE} نشد"
+            exit 1
+          fi
+          note "### گیتلکس — تاریخچه \`${GITLEAKS_BASELINE_AT}..HEAD\`"
           gitleaks_run() {
-            docker run --rm -v "$PWD:/repo" \
+            docker run --rm -w /repo -v "$PWD:/repo" \
               -e GIT_CONFIG_COUNT=1 \
               -e GIT_CONFIG_KEY_0=safe.directory \
               -e GIT_CONFIG_VALUE_0=/repo \
-              "$GITLEAKS_IMAGE" "$@"
+              "$GITLEAKS_IMAGE" "$@" \
+              --gitleaks-ignore-path=/repo/.gitleaksignore
           }
           HISTORY_STATUS=0
           gitleaks_run detect --source=/repo --redact -v \
             --log-opts="${GITLEAKS_BASELINE_AT}..HEAD" > /tmp/gitleaks-history.txt 2>&1 || HISTORY_STATUS=$?
-          cat /tmp/gitleaks-history.txt
+          cat /tmp/gitleaks-history.txt | tail -40 | sed 's/^/    /' | tee -a "$SUMMARY" > /dev/null
           if [ "$HISTORY_STATUS" -ne 0 ]; then
-            echo "::error::gitleaks تاریخچه قرمز شد — جزئیات در artifact (gitleaks-history.txt)"
-            grep -E "Finding|RuleID|File|Commit|error" /tmp/gitleaks-history.txt | head -30 \
-              | sed 's/^/::error::/' || true
+            note "::error::gitleaks تاریخچه قرمز شد — جزئیات در artifact (gitleaks-history.txt)"
+            grep -E "Finding|RuleID|File|Commit|error|fatal" /tmp/gitleaks-history.txt | head -30 \
+              | while read -r line; do echo "::error::$line"; done
+          else
+            note "تاریخچه: هیچ finding تازه‌ای بعد از baseline نیست."
           fi
-          echo "— درخت فعلی جدا (بدون تاریخچه) —"
+          note "— درخت فعلی جدا (بدون تاریخچه) —"
           gitleaks_run detect --source=/repo --no-git --redact -v
           exit "$HISTORY_STATUS"
 

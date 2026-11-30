@@ -43,6 +43,13 @@ WORKFLOW = REPO / ".github" / "workflows" / "staging.yml"
 REPORT_SCRIPT = REPO / "scripts" / "pip_audit_report.py"
 
 MAX_OPEN_DAYS = 90
+
+# مسیرهای artifact همان‌طور که در workflow نوشته شده‌اند؛ فقط برای **مقایسهٔ رشته**.
+# `# nosec B108` چون bandit هر رشتهٔ /tmp را «فایل موقت ناامن» می‌بیند — این‌جا
+# هیچ فایلی ساخته نمی‌شود، فقط YAML خوانده می‌شود.
+AUDIT_JSON = "/tmp/pip-audit.json"  # noqa: S108  # nosec B108
+AUDIT_ROWS = "/tmp/pip-audit-rows.md"  # noqa: S108  # nosec B108
+HISTORY_LOG = "/tmp/gitleaks-history.txt"  # noqa: S108  # nosec B108
 CLOSED_DECISIONS = {"fixed", "false-positive"}
 DECISIONS = {"open", "fix-planned", "accepted-risk", "fixed", "false-positive"}
 SEVERITIES = {"critical", "high", "moderate", "low", "unknown"}
@@ -201,12 +208,12 @@ def test_workflow_keeps_audit_visible():
     )
     script = str(audit.get("run", ""))
     assert "scripts/pip_audit_report.py" in script, "step دیگر هشدار/ردیف آماده نمی‌سازد"
-    assert "/tmp/pip-audit.json" in script  # noqa: S108 — رشتهٔ داخل YAML، نه ساخت فایل
+    assert AUDIT_JSON in script  # رشتهٔ داخل YAML، نه ساخت فایل
 
     upload = next(step for step in steps if "Upload evidence" in str(step.get("name", "")))
     paths = str(upload.get("with", {}).get("path", ""))
-    assert "/tmp/pip-audit.json" in paths, "گزارش JSON در artifact نیست"  # noqa: S108
-    assert "/tmp/pip-audit-rows.md" in paths, "ردیف‌های آماده در artifact نیست"  # noqa: S108
+    assert AUDIT_JSON in paths, "گزارش JSON در artifact نیست"
+    assert AUDIT_ROWS in paths, "ردیف‌های آماده در artifact نیست"
 
 
 def test_gitleaks_judges_new_commits_only_but_really_walks_history():
@@ -239,12 +246,11 @@ def test_gitleaks_judges_new_commits_only_but_really_walks_history():
     assert "safe.directory" in script, (
         "بدون safe.directory، git داخل کانتینر «dubious ownership» می‌دهد"
     )
-    history_log = "/tmp/gitleaks-history.txt"  # noqa: S108 — رشتهٔ داخل YAML
-    assert history_log in script, "خروجی اسکن تاریخچه برای عیب‌یابی ذخیره نمی‌شود"
+    assert HISTORY_LOG in script, "خروجی اسکن تاریخچه برای عیب‌یابی ذخیره نمی‌شود"
 
     upload = next(step for step in steps if "Upload evidence" in str(step.get("name", "")))
     paths = str(upload.get("with", {}).get("path", ""))
-    assert history_log in paths, "لاگ اسکن تاریخچه در artifact نیست"
+    assert HISTORY_LOG in paths, "لاگ اسکن تاریخچه در artifact نیست"
 
     # «آیا baseline در همین checkout هست؟» — در jobهایی که checkout کم‌عمق دارند
     # (مثل `backend` با fetch-depth پیش‌فرض ۱) قابل‌سنجش نیست و **نباید** قرمز کند:
