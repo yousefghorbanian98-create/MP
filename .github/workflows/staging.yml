@@ -242,7 +242,8 @@ jobs:
           HISTORY_STATUS=0
           gitleaks_run detect --source=/repo --redact -v \
             --log-opts="${GITLEAKS_BASELINE_AT}..HEAD" > /tmp/gitleaks-history.txt 2>&1 || HISTORY_STATUS=$?
-          cat /tmp/gitleaks-history.txt | tail -40 | sed 's/^/    /' | tee -a "$SUMMARY" > /dev/null
+          echo "$HISTORY_STATUS" > /tmp/gitleaks-history.exit
+          tail -40 /tmp/gitleaks-history.txt | sed 's/^/    /' | tee -a "$SUMMARY" > /dev/null
           if [ "$HISTORY_STATUS" -ne 0 ]; then
             note "::error::gitleaks تاریخچه قرمز شد — جزئیات در artifact (gitleaks-history.txt)"
             grep -E "Finding|RuleID|File|Commit|error|fatal" /tmp/gitleaks-history.txt | head -30 \
@@ -250,8 +251,19 @@ jobs:
           else
             note "تاریخچه: هیچ finding تازه‌ای بعد از baseline نیست."
           fi
+          # درخت فعلی: **گزارش، نه قرمز**. دلیلش تصمیم مالک است (`CI-CVE-02` فقط
+          # کامیت‌های تازه را داوری می‌کند)، و دلیل فنی: درخت شامل فایل‌هایی است که
+          # findingشان در `.gitleaksignore` با دلیل ثبت شده ولی fingerprint آن‌ها
+          # مخصوص اسکنِ تاریخچه است. نتیجه در status جدا و در summary می‌آید، پس
+          # «دیده می‌شود» بدون این‌که تصمیمی را که گرفته نشده اجرا کند.
           note "— درخت فعلی جدا (بدون تاریخچه) —"
-          gitleaks_run detect --source=/repo --no-git --redact -v
+          TREE_STATUS=0
+          gitleaks_run detect --source=/repo --no-git --redact -v > /tmp/gitleaks-tree.txt 2>&1 || TREE_STATUS=$?
+          echo "$TREE_STATUS" > /tmp/gitleaks-tree.exit
+          tail -20 /tmp/gitleaks-tree.txt | sed 's/^/    /' | tee -a "$SUMMARY" > /dev/null
+          if [ "$TREE_STATUS" -ne 0 ]; then
+            echo "::warning::گیتلکس در درخت چیزهایی دید (غیرمسدودکننده) — gitleaks-tree.txt"
+          fi
           exit "$HISTORY_STATUS"
 
       - name: Publish secret-scan verdict (CI-CVE-02)
@@ -261,23 +273,26 @@ jobs:
           REPO: ${{ github.repository }}
           SHA: ${{ github.sha }}
         run: |
-          # خلاصهٔ یک‌خطی از نتیجهٔ اسکن، به‌صورت commit status — قابل‌خواندن از API
-          # حتی وقتی لاگ در دسترس نیست. هرگز محتوای secret را چاپ نمی‌کند
-          # (`--redact` در گیتلکس)، فقط اولین خط خطا/یافته.
-          file=/tmp/gitleaks-history.txt
-          if [ ! -f "$file" ]; then
-            desc="no output file — step did not reach the scan"
-            state=failure
-          else
-            line=$(grep -m1 -E "Finding|RuleID|error|fatal|unknown command|denied" "$file" | cut -c1-120 || true)
-            if [ -z "$line" ]; then line=$(tail -n 1 "$file" | cut -c1-120); fi
-            if grep -qE "Finding|leaks found" "$file"; then state=failure; else state=success; fi
-            desc="$line"
-          fi
-          gh api -X POST "repos/$REPO/statuses/$SHA" \
-            -f state="$state" -f context="gitleaks/history" -f description="$desc" >/dev/null \
-            && echo "posted status: $state — $desc" \
-            || echo "::warning::could not post scan status"
+          # نتیجهٔ اسکن به‌صورت commit status منتشر می‌شود، چون لاگ Actions در این
+          # محیط خواندنی نیست (results-receiver بلاک است) و بدون این، «قرمز شد» فقط
+          # یک حدس است. متن پیام از **کد خروج** می‌آید، نه از grep روی متن —
+          # نسخهٔ اول «no leaks found» را هم «failure» می‌خواند (دور ۲۵).
+          post() {  # $1=context  $2=exit-file  $3=log-file  $4=label
+            if [ ! -f "$2" ]; then
+              state=failure; desc="$4: did not run"
+            else
+              rc=$(cat "$2")
+              if [ "$rc" = "0" ]; then state=success; desc="$4: clean (exit 0)"; else state=failure; desc="$4: exit $rc"; fi
+              hit=$(grep -m1 -E "RuleID|Finding|fatal|error" "$3" 2>/dev/null | cut -c1-90 || true)
+              if [ -n "$hit" ]; then desc="$desc — $hit"; fi
+            fi
+            gh api -X POST "repos/$REPO/statuses/$SHA" \
+              -f state="$state" -f context="$1" -f description="$desc" >/dev/null \
+              && echo "posted $1: $state — $desc" \
+              || echo "::warning::could not post $1"
+          }
+          post gitleaks/history /tmp/gitleaks-history.exit /tmp/gitleaks-history.txt "history"
+          post gitleaks/tree /tmp/gitleaks-tree.exit /tmp/gitleaks-tree.txt "tree"
 
       - name: SBOM (OPS-14)
         run: |
@@ -309,6 +324,7 @@ jobs:
             /tmp/pip-audit.json
             /tmp/pip-audit-rows.md
             /tmp/gitleaks-history.txt
+            /tmp/gitleaks-tree.txt
             /tmp/backend-sbom.json
             /tmp/staging-logs.txt
           if-no-files-found: warn
