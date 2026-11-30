@@ -38,6 +38,12 @@ m = g(r.sub, p.sub) && keyMatch2(r.obj, p.obj) && (r.act == p.act || p.act == "*
 # guardهای ترکیبی (مثلاً «manager همه‌چیز به‌جز گزارش محرمانه»).
 POLICIES: list[tuple[str, str, str]] = [
     # عضو: فقط دادهٔ خودش (کنترل مالکیت در service — لایهٔ ABAC بعدی)
+    # OPS-13 (تصمیم مالک ۲۰۲۶-۱۱-۲۹): پوش وب استاندارد. عضو می‌تواند اشتراک
+    # دستگاه خودش را ثبت/ابطال کند؛ `member_id` از نشست می‌آید و در service
+    # قفل است (`ensure member from session`)، پس بدنهٔ درخواست نمی‌تواند
+    # اشتراک را به عضو دیگر بچسباند.
+    ("member", "/api/v1/push/subscribe", "POST"),
+    ("member", "/api/v1/push/unsubscribe", "POST"),
     ("member", "/api/v1/auth/logout", "POST"),
     ("member", "/api/v1/auth/logout-all", "POST"),
     ("member", "/api/v1/auth/refresh", "POST"),

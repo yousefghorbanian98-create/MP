@@ -8,7 +8,7 @@
 > قاعده‌ها همان ماتریس بستهٔ E است: واژه‌نامهٔ بسته، DONE بدون پیش‌نیاز، و `PARTIAL`
 > فقط با `PARTIAL_SINCE=<دور جاری>` + «باقی‌مانده: …».
 
-AUDIT_ROUND: 20
+AUDIT_ROUND: 24
 
 | شناسه | وضعیت | شاهد (مسیر موجود/گیت) | پیش‌نیاز |
 |---|---|---|---|
@@ -27,7 +27,7 @@ AUDIT_ROUND: 20
 | MEM-13 | DONE | evidence/2026-11-27/MEM-13/current-run.md | — |
 | MEM-14 | DONE | evidence/2026-11-27/MEM-14/current-run.md | — |
 | MEM-15 | DONE | evidence/2026-11-27/MEM-15/current-run.md | — |
-| MEM-16 | OWNER_DECISION | evidence/2026-11-27/MEM-CLOSE/summary.md | policy نشست/آفلاین: چه داده‌ای مجاز است آفلاین رمز شود و پس از logout پاک؟ |
+| MEM-16 | DEVICE_REQUIRED | DECIDED(2026-11-29) + G42 `mp-app/studio/tests/offlineScopeGate.test.ts` (M84) — مرز آفلاین قفل شد | خودِ کش آفلاین (برنامه+حضور، رمزشده) + کلید محلی که با گم‌شدن دستگاه از کار بیفتد |
 | STAFF-01 | DONE | G2 mp-app/studio/tests/staffRouteCompletenessGate.test.ts | — |
 | STAFF-02 | DONE | mp-app/studio/tests/staffMemberSearch.test.tsx | — |
 | STAFF-03 | DONE | G8 mp-app/studio/tests/programReviewGate.test.tsx | — |
@@ -46,4 +46,4 @@ AUDIT_ROUND: 20
 | INV-08 | DONE | G25 scripts/verify_inv_crosswalks.py | — |
 | INV-09 | DONE | G25 scripts/inv09_acceptance.py + evidence/2026-11-27/INV-09/acceptance-matrix.json | — |
 
-AUDIT_COUNTS: DONE=32 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=0 STAGING_REQUIRED=0 OWNER_DECISION=1
+AUDIT_COUNTS: DONE=32 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=1 STAGING_REQUIRED=0 OWNER_DECISION=0

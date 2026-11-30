@@ -3,21 +3,22 @@
 > این فایل برای کسی است که **فردا** می‌آید. سه بخش دارد: چه ساخته شد، چه ساخته نشد و
 > چرا، و سه تله‌ای که در این مسیر خوردیم.
 >
-> **کار ساختنیِ داخل این فضا تمام است.** از این پس هر commit تازه یعنی یا یک بند در
-> `RELEASE-READINESS.md` ثبت شده، یا یک باگ واقعی رفع شده — نه گیت تازه. هر گیت تازه
-> از این به بعد بدهی است، نه دارایی: هر کدام یک فایل، یک ردیف در فهرست، یک جهش و یک
-> نگهدارندهٔ آینده می‌خواهد.
+> **دور ۲۴:** دو قرارداد ساختنی که تصمیم‌های مالک باز کردند (`OPS-13` پوش، `MEM-16` آفلاین)
+> ساخته و با گیت بسته شدند — `G41` و `G42`. کار ساختنیِ داخل این فضا **تمام نیست**:
+> خودِ کش آفلاین (برنامه + حضور، رمزشده، با کلید محلیِ قابل‌ابطال) هنوز ساخته نشده و
+> تنها ردیف بازِ گروه ۱ است. از این پس هر commit تازه یعنی یا همان بند، یا یک باگ واقعی.
 
-- **وضعیت:** `BUILD-SATURATED = yes` · `RELEASE = NO-GO` (تصمیم مالک)
-- **ماتریس:** `DONE=18 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=5`
-- **گیت‌ها:** ۴۰/۴۰، بدون شکاف، `RESERVED = 0`
-- **بیرونیِ باز:** ۲۰ بند — همه در `RELEASE-READINESS.md` با «چه / چقدر / کی»
+- **وضعیت:** `BUILD-SATURATED = no` · `RELEASE = NO-GO` (تصمیم مالک)
+- **ماتریس:** `DONE=20 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=3`
+- **حسابرسی خانواده:** `DONE=32 DEVICE_REQUIRED=1 OWNER_DECISION=0`
+- **گیت‌ها:** ۴۲/۴۲، بدون شکاف، `RESERVED = 0`
+- **بیرونیِ باز:** ۱۶ بند (۲۳ ردیف سند، ۷ ردیف بسته‌شدهٔ تاریخی) — همه با «چه / چقدر / کی»
 
 ---
 
 ## بخش الف — چه ساخته شد
 
-### ۱. چهل گیت
+### ۱. چهل‌و‌دو گیت
 
 هر گیت یک فایل، یک ردیف در `docs/MuscleParadise/GATES-INDEX.md`، و یک ستون جهش دارد.
 ستون «تست» در فهرست با **شمارش واقعی فایل** مقایسه می‌شود (G11) — عدد دستی در آن ستون
@@ -56,29 +57,34 @@
 | G30 | `PRODUCTION_CONFIG_VALIDATOR` | G30 PRODUCTION_CONFIG_VALIDATOR — OPS-03: تنظیمات production باید خودش را رد کند. | `mp-app/backend/tests/integration/test_production_config_gate.py` | ۱۶ |
 | G31 | `EVIDENCE_BUNDLE_MANIFEST` | G31 EVIDENCE_BUNDLE_MANIFEST — QA-09: بستهٔ شاهد، ماشین‌ساخته و پالایش‌شده. | `mp-app/backend/tests/integration/test_evidence_bundle_gate.py` | ۸ |
 | G32 | `ALERT_METRICS_EXPORTED` | G32 ALERT_METRICS_EXPORTED — OPS-10: هر rule روی متریکِ موجود سوار باشد. | `mp-app/backend/tests/integration/test_alert_metrics_gate.py` | ۱۰ |
-| G33 | `STATUS_MATRIX_HONEST` | G33 STATUS_MATRIX_HONEST — بستهٔ E: گزارش پایانی از حافظه نوشته نمی‌شود. | `mp-app/backend/tests/integration/test_status_matrix_gate.py` | ۸ |
+| G33 | `STATUS_MATRIX_HONEST` | G33 STATUS_MATRIX_HONEST — بستهٔ E: گزارش پایانی از حافظه نوشته نمی‌شود. | `mp-app/backend/tests/integration/test_status_matrix_gate.py` | ۹ |
 | G34 | `PARTIAL_HONESTY` | G34 PARTIAL_HONESTY — «PARTIAL» وضعیت نیست، بدهی است. | `mp-app/backend/tests/integration/test_partial_honesty_gate.py` | ۷ |
 | G35 | `WEB_SHELL_CONTRACT` | G35 WEB_SHELL_CONTRACT — پوستهٔ PWA: manifest، SW، مسیر آفلاین و ثبت. | `mp-app/studio/tests/webShellContractGate.test.ts` | ۹ |
 | G36 | `RECEIPT_PRIVACY` | G36 RECEIPT_PRIVACY — OPS-07: فیش عضو، فایل خصوصی است نه دارایی عمومی. | `mp-app/backend/tests/integration/test_receipt_privacy_gate.py` | ۶ |
 | G37 | `CARD_TO_CARD_ONLY` | G37 CARD_TO_CARD_ONLY — OPS-05: پول فقط کارت‌به‌کارت، و «درگاه» فقط یک کلمه نباشد. | `mp-app/backend/tests/integration/test_card_to_card_gate.py` | ۷ |
 | G38 | `TELEMETRY_MINIMUM` | G38 TELEMETRY_MINIMUM — PRIV-02: حداقل‌سازی، نه «بی‌نهایت داده». | `mp-app/backend/tests/integration/test_telemetry_minimum_gate.py` | ۴ |
-| G39 | `FAMILY_AUDIT_COMPLETE` | G39 FAMILY_AUDIT_COMPLETE — MEM/STAFF/INV هم باید شاهدِ روی دیسک داشته باشند. | `mp-app/backend/tests/integration/test_family_audit_gate.py` | ۹ |
-| G40 | `RELEASE_READINESS_HONEST` | G40 RELEASE_READINESS_HONEST — آمادگی انتشار باید بگوید «چه، چقدر، کی». | `mp-app/backend/tests/integration/test_release_readiness_gate.py` | ۱۱ |
+| G39 | `FAMILY_AUDIT_COMPLETE` | G39 FAMILY_AUDIT_COMPLETE — MEM/STAFF/INV هم باید شاهدِ روی دیسک داشته باشند. | `mp-app/backend/tests/integration/test_family_audit_gate.py` | ۱۰ |
+| G40 | `RELEASE_READINESS_HONEST` | G40 RELEASE_READINESS_HONEST — آمادگی انتشار باید بگوید «چه، چقدر، کی». | `mp-app/backend/tests/integration/test_release_readiness_gate.py` | ۱۲ |
+| G41 | `PUSH_VAPID_BINDING` | OPS-13 — کلید VAPID از env، سه endpoint، `member_id` از نشست؛ کلید خصوصی در هیچ پاسخی نیست. | `mp-app/backend/tests/integration/test_push_vapid_gate.py` | ۶ |
+| G42 | `OFFLINE_SCOPE_HONOURED` | MEM-16 — نشست فقط در `sessionStorage`، فهرست مجاز آفلاین، مرز کش سرویس‌ورکر. | `mp-app/studio/tests/offlineScopeGate.test.ts` | ۷ |
 
 ### ۲. سطح API و پذیرش
 
 | عدد | معنی | از کجا خوانده می‌شود |
 |---|---|---|
-| **۱۶۳** | operation (متد × مسیر) در بک‌اند | `mp-app/backend/api/routes.json` |
-| **PAGE=67 · STUDIO=62 · NATIVE=6 · OPS=5 · API_ONLY=23** | سبدهای INV-09 برای همان ۱۶۳ | `python3 scripts/inv09_acceptance.py` |
-| **۵۲** | مسیر API که crosswalkها ادعا می‌کنند | `evidence/2026-11-27/INV-02|INV-03/*.json` |
+| **۱۶۶** | operation (متد × مسیر) در بک‌اند | `mp-app/backend/api/routes.json` |
+| **PAGE=68 · STUDIO=61 · NATIVE=6 · OPS=5 · API_ONLY=26** | سبدهای INV-09 برای همان ۱۶۶ | `python3 scripts/inv09_acceptance.py` |
+| **۵۳** | مسیر API که crosswalkها ادعا می‌کنند | `evidence/2026-11-27/INV-02|INV-03/*.json` |
 | **۳۰** | ردیف crosswalk (۱۷ عضو + ۱۳ کارکنان) | همان دو فایل |
-| **۹۷۸** | سلول (route × role) با پاسخ HTTP واقعی | `G14` + `evidence/…/SEC-09-POLICY` |
-| **۲۳** | ردیف `API_ONLY` — endpoint بدون هیچ صفحه/کلاینت | `evidence/2026-11-27/INV-09/api-only.json` |
+| **۹۹۶** | سلول (route × role) با پاسخ HTTP واقعی (`G12`) | `۱۰۰۰+` تست `test_sec09_role_matrix_gate.py` |
+| **۲۶** | ردیف `API_ONLY` — endpoint بدون هیچ صفحه/کلاینت | `evidence/2026-11-27/INV-09/api-only.json` |
 
-> تصحیح یک عدد رایج: «۲۳ crosswalk» درست نیست؛ **۳۰ ردیف crosswalk** داریم که ۵۲ مسیر را
-> ادعا می‌کنند. عدد ۲۳ مربوط به سبد `API_ONLY` است. این‌ها را از منبع بشمارید، نه از حافظه:
-> `python3 scripts/inv09_acceptance.py`.
+> **دور ۲۴ — عددهای دستی که کهنه شدند:** با افزودن سه مسیر پوش، «۱۶۳/۹۷۸/۲۳/۵۲» همه غلط
+> شدند و **سه جا** به‌صورت assert یا سند، عدد دستی داشتند (`test_sec09_policy_gate`,
+> `test_wp06_*`, همین جدول). assertها حالا از `routes.json`/اپ زنده محاسبه می‌شوند.
+>
+> تصحیح عدد رایج: «۲۳ crosswalk» درست نیست؛ **۳۰ ردیف crosswalk** داریم. عدد ۲۳/۲۶ مربوط
+> به سبد `API_ONLY` است. این‌ها را از منبع بشمارید، نه از حافظه.
 
 ### ۳. متریک‌ها — تعریف یخ‌زده
 
@@ -116,7 +122,7 @@ python3 mp-app/infra/staging_probe.py rules /tmp/rules.json
 | `docs/MuscleParadise/GATES-INDEX.md` | کدام گیت‌ها وجود دارند و چه چیزی را می‌گیرند | `npx vitest run tests/gateIndexGate.test.tsx` |
 | `docs/MuscleParadise/STATE-AUTOPILOT.md` | وضعیت فعلی، تصمیم‌ها، شمارش‌های یخ‌زده | `G32`/`G33` + همین فایل |
 | `docs/MuscleParadise/RELEASE-READINESS.md` | هر بند بیرونی: چه، چقدر، کی | `python3 scripts/verify_release_readiness.py` |
-| `evidence/2026-11-27/BATCH-E/status-matrix.md` | وضعیت هر بند TODO | `MATRIX_ROUND=22 python3 scripts/verify_status_matrix.py` |
+| `evidence/2026-11-27/BATCH-E/status-matrix.md` | وضعیت هر بند TODO | `MATRIX_ROUND=24 python3 scripts/verify_status_matrix.py` |
 
 شمارش‌ها **دستی نوشته نمی‌شوند**؛ هر سه verifier فلگ `--sync` دارند:
 
@@ -126,11 +132,16 @@ python3 scripts/verify_family_audit.py  --sync
 python3 scripts/verify_release_readiness.py --sync
 ```
 
+> **دور ۲۴ — `--sync` یک درِ عقب بود:** نسخهٔ دور ۲۳ پیش از `check()` بی‌قید `return 0`
+> می‌داد؛ یعنی «عدد را همگام کن» می‌توانست گیت را خاموش کند. حالا `--sync` فقط خط شمارش را
+> می‌نویسد و **همان** مسیر اعتبارسنجی را طی می‌کند؛ هر سه verifier یک تست رگرسیون دارند
+> (`--sync` روی ورودی شکسته ⇒ `EXIT=1`) و جهش `M85` همین را قرمز می‌کند.
+
 ### ۵. اجرا در یک نگاه
 
 ```
 # بک‌اند
-python3 -m pytest mp-app/backend/tests -q          # 2573 passed / 3 skipped
+python3 -m pytest mp-app/backend/tests -q          # 2600 passed / 3 skipped
 # استودیو
 cd mp-app/studio && ./node_modules/.bin/tsc -b && ./node_modules/.bin/vitest run
 # گیت‌های سند و ماتریس
@@ -148,18 +159,32 @@ gh workflow run staging.yml      # یا: از ci.yml با workflow_call
 تکرار نمی‌شود. آن‌چه آن جدول ندارد، **سؤال دقیق** است: «تصمیم مالک» یک برچسب است، نه
 چیزی که کسی بتواند جوابش را بدهد. هر سؤالِ زیر باید جواب بگیرد تا بندش بسته شود.
 
-### گروه ۲ — تصمیم مکتوب (بدون هیچ ابزاری)
+### گروه ۲ — پنج تصمیم **گرفته شد** (۲۰۲۶-۱۱-۲۹)
+
+متن تصمیم عیناً در `RELEASE-READINESS.md` است؛ این‌جا فقط اثرش روی کد/بندها:
+
+| بند | تصمیم | اثر |
+|---|---|---|
+| `OPS-13` | وب‌پوش VAPID، بدون FCM/Firebase | `G41` ساخته شد؛ `member_id` از نشست و کلید خصوصی در هیچ پاسخی نیست. **ارسال به دستگاه** هنوز `DEVICE_REQUIRED` است. |
+| `MEM-16` | آفلاین فقط برنامه + حضور، رمزشده، پاک پس از logout | `G42` ساخته شد: نشست از `localStorage` بیرون رفت، فهرست مجاز و مرز کش SW قفل شد. **خودِ کش** ساخته نشده. |
+| `OPS-04` | کلید بازنشسته، `NEVER_REUSE`، کاربری آسیب ندیده | ردیف ماتریس `DONE` شد؛ ادعای «افشا» به «بازنشسته» تصحیح شد. |
+| `OPS-12` | مسؤول=مالک، ادمین‌ها پشتیبان، SLA همان روز کاری | ردیف `DONE` شد؛ فهرست نام‌ها سند ثابت نیست. |
+| `OPS-01` | ابر خارج از ایران، دامنهٔ `.com` | تصمیم ثبت شد ولی **سه نام** هنوز نیامده؛ `WEB-11`/`OPS-09` باز می‌مانند. |
+
+### گروه ۲ — سؤال‌هایی که هنوز **باز** است
 
 | بند | سؤال دقیق |
 |---|---|
-| `OPS-01` | دامنهٔ تولید چه باشد؟ DNS روی کدام provider؟ TLS با Let's Encrypt یا گواهی سازمانی؟ حساب سرور به نام چه کسی/چه سازمانی باشد؟ |
-| `OPS-04` | کلید امضای Android افشاشده: rotate الان یا بعد از انتشار اول؟ اثرش روی کاربران نصب‌کرده (بازنصب؟) چیست؟ چه کسی کلید تازه را نگه می‌دارد و کجا؟ |
-| `OPS-12` | on-call: چه کسی؟ کدام severity‌ها؟ SLA پاسخ برای Sev-1 چند دقیقه است؟ مسیر تشدید (escalation) بعد از ۱۵ دقیقهٔ بی‌پاسخ چیست؟ |
-| `OPS-13` | پوش: کدام provider (FCM/APNs/وب‌پوش)؟ permission از کجا گرفته می‌شود؟ سیاست «چه چیزی پوش شود» در برابر inbox درون‌برنامه‌ای چیست؟ |
+| `OPS-01` | نام دقیق دامنهٔ `.com`، provider ابر و نام مالک حساب سرور چیست؟ (بدون این سه، `WEB-11`/`OPS-09` بسته نمی‌شود) |
 | `PRIV-01` | ADR-008 (`Proposed`): دادهٔ نگه‌داری‌شده چند روز بماند و چه کسی حذفش می‌کند؟ چه کسی بازبینی حقوقی مستقل انجام می‌دهد؟ |
-| `MEM-16` | آفلاین: چه داده‌ای مجاز است روی دستگاه رمز شود (برنامه؟ فیش؟)? پس از logout چه چیزی باید پاک شود و اگر دستگاه گم شد چه؟ |
 | `CI-CVE-01` | هر CVE تازه باید CI را قرمز کند، یا allowlist با دلیل و بازبینی دوره‌ای؟ اگر allowlist: تا چند روز مجاز است؟ |
 | `CI-CVE-02` | آستانهٔ شکست `gitleaks`: تعداد finding؟ نوع secret؟ فقط تاریخچهٔ تازه؟ و اگر finding در تاریخچهٔ قدیمی بود چه؟ |
+
+### گروه ۱ — تنها بند ساختنیِ باز
+
+| بند | دقیقاً چه چیزی لازم است |
+|---|---|
+| `MEM-16` (باقی‌مانده) | کش آفلاین برنامهٔ تمرین + تاریخچهٔ حضور: رمزشده، پاک‌شده پس از logout، با کلید محلی که با گم‌شدن دستگاه از کار بیفتد. `G42` فقط **مرز** را قفل کرده (`mp-app/studio/src/lib/offlinePolicy.ts`). |
 
 ### گروه ۳ — سخت‌افزار/حساب واقعی
 
@@ -173,6 +198,7 @@ gh workflow run staging.yml      # یا: از ci.yml با workflow_call
 | `OPS-02` | workload/همزمانی واقعی برای benchmark (SQLite جواب این سؤال نیست) |
 | `OPS-08` · `OPS-09` | مقصد رمزگذاری‌شده خارج از host + زمان واقعی restore برای تصویب RPO/RTO |
 | `OPS-10` | receiver واقعی (Slack/webhook) + شاهد actor/time؛ قاعده‌ها در staging بار می‌شوند ولی کسی alert را تحویل نمی‌گیرد |
+| پوش (باقی‌ماندهٔ `OPS-13`) | ارسال واقعی روی دستگاه: کلید VAPID تولیدی، `pywebpush`، تحویل نوتیفیکیشن روی مرورگر/OS واقعی — قرارداد سرور (`G41`) آماده است |
 
 ---
 
@@ -209,8 +235,10 @@ gh workflow run staging.yml      # یا: از ci.yml با workflow_call
 
 ## اگر فردا یک کار انجام می‌دهید
 
-1. `RELEASE-READINESS.md` را باز کنید و یکی از هشت سؤالِ گروه ۲ را جواب دهید؛ سند را
-   با همان جواب به‌روز کنید و `--sync` را اجرا کنید.
-2. یا یک بند گروه ۳ را با دستگاه/حساب واقعی ببندید — و شاهدش را در `evidence/` بگذارید.
-3. هیچ گیت تازه‌ای نسازید. اگر مجبور شدید، اول بگویید کدام باگ واقعی را می‌گیرد که ۴۰
-   گیتِ موجود نمی‌گیرند.
+1. یکی از **چهار** سؤال بازِ گروه ۲ را جواب دهید؛ سند را با همان جواب به‌روز کنید و
+   `--sync` را اجرا کنید.
+2. یا بند ساختنیِ گروه ۱ را ببندید (کش آفلاین `MEM-16`) و شاهدش را در `evidence/` بگذارید.
+3. یا یک بند گروه ۳ را با دستگاه/حساب واقعی ببندید.
+4. هیچ گیت تازه‌ای نسازید. اگر مجبور شدید، اول بگویید کدام باگ واقعی را می‌گیرد که ۴۲
+   گیتِ موجود نمی‌گیرند. **و بعد بپرسید: آیا ابزاری که اضافه می‌کنید می‌تواند خودِ گیت را
+   دور بزند؟** (`--sync` دور ۲۳ همین دام بود.)

@@ -215,7 +215,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.sync:
         _sync_counts(args.audit)
         print(f"AUDIT_COUNTS همگام شد: {args.audit}")
-        return 0
+        # سپس همان مسیر عادی — `--sync` فقط شمارش را می‌نویسد، گیت را خاموش نمی‌کند.
 
     problems = check(args.audit, args.todo, args.gates, args.routes)
     if problems:

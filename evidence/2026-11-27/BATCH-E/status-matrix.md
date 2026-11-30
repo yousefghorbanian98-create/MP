@@ -7,8 +7,8 @@
 > واژه‌نامه (بسته): `DONE` · `PARTIAL` · `BLOCKED` · `DEVICE_REQUIRED` ·
 > `STAGING_REQUIRED` · `OWNER_DECISION`
 >
-MATRIX_ROUND: 22
-MATRIX_COUNTS: DONE=18 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=5
+MATRIX_ROUND: 24
+MATRIX_COUNTS: DONE=20 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=3
 
 | شناسه | وضعیت | شاهد (فایل/فرمان) | پیش‌نیاز |
 |---|---|---|---|
@@ -32,10 +32,10 @@ MATRIX_COUNTS: DONE=18 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1
 | QA-07 | DEVICE_REQUIRED | وابسته به toolchain Android (در این محیط نیست) | toolchain Android + signing جدا |
 | QA-08 | DONE | `evidence/2026-11-27/BATCH-E/manifest.json` (backend/studio/docs/gate-index روی یک SHA) | — |
 | QA-09 | DONE | G31 `test_evidence_bundle_gate.py` + `scripts/evidence_bundle.py` | — |
-| OPS-01 | OWNER_DECISION | ثبت در `STATE-AUTOPILOT.md` §ثبت تصمیم‌ها | تصمیم مالک: host/DNS/TLS/مالک حساب |
+| OPS-01 | OWNER_DECISION | DECIDED(2026-11-29): ابر خارج از ایران، دامنهٔ `.com` — `docs/MuscleParadise/RELEASE-READINESS.md` | نام دقیق دامنه + provider + مالک حساب (پیش از انتشار) |
 | OPS-02 | DEVICE_REQUIRED | baseline SQLite؛ `db/` Alembic دارد | workload/همزمانی واقعی برای benchmark |
 | OPS-03 | DONE | G30 `test_production_config_gate.py` (M60) — ۷ خانواده | — |
-| OPS-04 | OWNER_DECISION | کلید امضای Android افشاشده در گزارش قبلی | گردش/ابطال کلید توسط مالک؛ `gitleaks` نصب نیست |
+| OPS-04 | DONE | DECIDED(2026-11-29): کلید بازنشسته، کاربری آسیب ندیده، `NEVER_REUSE` — `docs/MuscleParadise/RELEASE-READINESS.md` + `.gitleaksignore` | — |
 | OPS-05 | DONE | G37 `mp-app/backend/tests/integration/test_card_to_card_gate.py` + G30 — ثبت درگاه اینترنتی در دو لایه (۴۲۲/۴۰۹) بسته شد | — |
 | OPS-06 | DONE | drill مهاجرت: محلی (۶۵ جدول) + staging (`alembic upgrade head` دوبار) · `evidence/2026-11-27/BATCH-G/staging-run.txt` | — |
 | OPS-07 | DONE | G36 `mp-app/backend/tests/integration/test_receipt_privacy_gate.py` — نام تصادفی، `0600`، بیرون static، بدون مسیر در پاسخ/لاگ | — |
@@ -44,7 +44,7 @@ MATRIX_COUNTS: DONE=18 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1
 | OPS-10 | DEVICE_REQUIRED | G29 + G32 `test_alert_metrics_gate.py`؛ ۱۱ rule، ۵ متریک در scrape زنده | receiver بیرونی + شاهد actor/time (OPS-10 دوم) |
 | OPS-11 | DONE | rollback واقعی (down → up → `/health/ready`) در staging · `evidence/2026-11-27/BATCH-G/staging-run.txt` | — |
 | OPS-12 | OWNER_DECISION | runbookها در `docs/MuscleParadise/runbooks/` | تعهد on-call/severity توسط مالک |
-| OPS-13 | OWNER_DECISION | inbox درون‌برنامه‌ای جدا از push است | انتخاب provider/permission توسط مالک |
+| OPS-13 | DONE | DECIDED(2026-11-29): VAPID بدون FCM/Firebase؛ G41 `mp-app/backend/tests/integration/test_push_vapid_gate.py` (M83) | — |
 | OPS-14 | DONE | سه ابزار در staging اجرا شد: pip-audit + gitleaks + syft · `evidence/2026-11-27/BATCH-G/staging-run.txt` | — |
 | PRIV-01 | OWNER_DECISION | سیاست در `docs/MuscleParadise/`؛ ADR-008 Proposed | بازبین حقوقی مستقل |
 | PRIV-02 | DONE | G38 `mp-app/backend/tests/integration/test_telemetry_minimum_gate.py` + G28 + G31 | — |

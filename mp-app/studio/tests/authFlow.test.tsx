@@ -131,8 +131,8 @@ describe("Studio OTP authentication flow (M67)", () => {
       .toBe(`Bearer ${tokenFor("manager")}`);
     expect(new Headers(memberRequests[1].init?.headers).get("Authorization"))
       .toBe(`Bearer ${tokenFor("manager", "fresh")}`);
-    expect(localStorage.getItem("mp_token")).toBe(tokenFor("manager", "fresh"));
-    expect(localStorage.getItem("mp_refresh")).toBe("refresh-2");
+    expect(sessionStorage.getItem("mp_token")).toBe(tokenFor("manager", "fresh"));
+    expect(sessionStorage.getItem("mp_refresh")).toBe("refresh-2");
 
     fireEvent.click(screen.getByRole("button", { name: "خروج از حساب" }));
     await screen.findByText("از حساب خارج شدید.");
@@ -217,8 +217,8 @@ describe("Studio OTP authentication flow (M67)", () => {
     expect(meCalls).toBe(3); // restore + one retry + TopBar identity lookup
     expect(paths.filter((path) => path === "/api/v1/auth/refresh")).toHaveLength(1);
     expect(paths).not.toContain("/api/v1/admin/flags");
-    expect(localStorage.getItem("mp_token")).toBe(tokenFor("manager", "fresh"));
-    expect(localStorage.getItem("mp_refresh")).toBe("refresh-after-load");
+    expect(sessionStorage.getItem("mp_token")).toBe(tokenFor("manager", "fresh"));
+    expect(sessionStorage.getItem("mp_refresh")).toBe("refresh-after-load");
   });
 
   it("keeps restored member sessions out of staff routes", async () => {
@@ -399,8 +399,8 @@ describe("Studio OTP authentication flow (M67)", () => {
     expect(new URLSearchParams(window.location.search).get("returnTo")).toBe("/member");
     expect(screen.getByRole("status").textContent).toContain("برای بررسی نشست به سرور دسترسی نیست");
     expect(screen.queryByRole("heading", { name: "فضای عضو" })).toBeNull();
-    expect(localStorage.getItem("mp_token")).toBe(tokenFor("member", "offline"));
-    expect(localStorage.getItem("mp_refresh")).toBe("member-refresh");
+    expect(sessionStorage.getItem("mp_token")).toBe(tokenFor("member", "offline"));
+    expect(sessionStorage.getItem("mp_refresh")).toBe("member-refresh");
   });
 
   it("fails closed and revokes a member token when /members/me reports a different role", async () => {
@@ -438,7 +438,7 @@ describe("Studio OTP authentication flow (M67)", () => {
     expect(window.location.pathname).toBe("/login");
     expect(screen.getByRole("status").textContent).toContain("سرور نتوانست نشست را بررسی کند");
     expect(screen.queryByRole("heading", { name: "فضای عضو" })).toBeNull();
-    expect(localStorage.getItem("mp_token")).toBe(tokenFor("member", "server-error"));
-    expect(localStorage.getItem("mp_refresh")).toBe("member-refresh");
+    expect(sessionStorage.getItem("mp_token")).toBe(tokenFor("member", "server-error"));
+    expect(sessionStorage.getItem("mp_refresh")).toBe("member-refresh");
   });
 });

@@ -49,6 +49,14 @@ STAFF_CROSSWALK = (
     ROOT / "evidence" / "2026-11-27" / "INV-03" / "staff-page-crosswalk.json"
 )
 CLIENT_LIB = ROOT / "mp-app" / "client" / "lib"
+# اثبات «نقش غیرمجاز» دو منبع دارد و هر دو خوانده می‌شوند:
+#   ۱) `contract-matrix-raw.json` — سنجش زندهٔ ۲۰۲۶-۱۱-۲۱ (مولدش بیرون مخزن است)؛
+#   ۲) `denied-proof.json` — سنجش زندهٔ operationهایی که بعد از آن تاریخ اضافه
+#      شده‌اند (دور ۲۴: سه مسیر پوش G41). بدون منبع دوم، INV-09 برای مسیر تازه
+#      «اثبات ندارد» می‌داد — و همان پیام درست بود.
+DENIED_PROOF_FILES = [
+    ROOT / "evidence" / "2026-11-27" / "G41" / "denied-proof.json",
+]
 CONTRACT_MATRIX = (
     ROOT
     / "docs"
@@ -102,12 +110,15 @@ def _crosswalk_claims() -> dict[str, str]:
 
 def _contract_index() -> dict[tuple[str, str], list[dict]]:
     index: dict[tuple[str, str], list[dict]] = {}
-    if not CONTRACT_MATRIX.is_file():
-        return index
-    for record in _json(CONTRACT_MATRIX)["rows"]:
-        if "method" not in record:
+    for source in [CONTRACT_MATRIX, *DENIED_PROOF_FILES]:
+        if not source.is_file():
             continue
-        index.setdefault((record["method"].upper(), record["path"]), []).append(record)
+        for record in _json(source)["rows"]:
+            if "method" not in record:
+                continue
+            index.setdefault((record["method"].upper(), record["path"]), []).append(
+                record
+            )
     return index
 
 

@@ -41,6 +41,27 @@ interface Exception {
 }
 
 const ROUTE_EXCEPTIONS: Record<string, Exception> = {
+  // OPS-13 / G41 (دور ۲۴): قرارداد پوش وب سمت سرور ساخته شد؛ wiring کلاینت
+  // (pushManager.subscribe) هنوز نیست — همان بندی که در HANDOVER §B باز است.
+  "/api/v1/push/public-key": {
+    why: "کلید عمومی VAPID که مرورگر پیش از subscribe می‌خواهد؛ کلاینت هنوز صدا نمی‌زند (G41 قرارداد را بست)",
+    evidence: null,
+    external: "TODO: اتصال pushManager.subscribe در PWA عضو (بند باز HANDOVER §B)",
+    fileEvidence: "mp-app/backend/modules/push/router.py",
+  },
+  "/api/v1/push/subscribe": {
+    why: "ثبت اشتراک پوش از نشست عضو؛ قرارداد سرور با G41 ساخته شد، کلاینت نه",
+    evidence: null,
+    external: "TODO: اتصال pushManager.subscribe در PWA عضو",
+    fileEvidence: "mp-app/backend/modules/push/router.py",
+  },
+  "/api/v1/push/unsubscribe": {
+    why: "ابطال اشتراک پوش خودِ عضو؛ ابطال از UI پس از logout به wiring کلاینت نیاز دارد",
+    evidence: null,
+    external: "TODO: ابطال اشتراک در جریان logout کلاینت",
+    fileEvidence: "mp-app/backend/modules/push/router.py",
+  },
+
   // WP 4.4 (B2): updateProduct حذف شد چون هیچ کدام از Studio و Client آن را صدا نمی‌زد.
   // بک‌اند PATCH را نگه می‌دارد؛ UI ویرایش قیمت/محصول هنوز ساخته نشده است.
   "/api/v1/shop/products/{product_id}": {

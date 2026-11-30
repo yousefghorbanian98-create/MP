@@ -24,6 +24,8 @@ from modules.payments.router import router as payments_router
 from modules.population.router import router as population_router
 from modules.privacy.router import router as privacy_router
 from modules.programs.router import router as programs_router
+from modules.push.router import protected_router as push_protected_router
+from modules.push.router import public_router as push_public_router
 from modules.reporting.router import router as reporting_router
 from modules.reports.router import router as reports_router
 from modules.shop.router import router as shop_router
@@ -55,3 +57,5 @@ api_router.include_router(ai_router)
 api_router.include_router(monitoring_router)
 api_router.include_router(ai_engine_router)
 api_router.include_router(updates_router)
+api_router.include_router(push_public_router)
+api_router.include_router(push_protected_router)

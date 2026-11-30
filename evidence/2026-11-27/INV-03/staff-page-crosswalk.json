@@ -1,13 +1,13 @@
 {
   "meta": {
     "kind": "staff",
-    "sha": "a8d95bf71e7022af13bf12496d45c74eaaa1567e",
+    "sha": "6140e2056153d317c9fbe7b16eb8b39548ffd17b",
     "branch": "arena/3c08bfbd-mp",
     "tracked_dirty": false,
     "untracked": 0,
     "sources": {
-      "backend/api/routes.json": "sha256_b64:7X94nsLOXNzRzLnoyNO9zU8WZhH4QCFlCRSLuF3UCPA",
-      "backend/security/rbac.py": "sha256_b64:c1mNlVwW9soGNCSK8fQLGg3_6L33KdqaDHwLq2k48t8",
+      "backend/api/routes.json": "sha256_b64:C7Bk5-iL6gqHVlHqbGKYmKdNjitZTN0N9-Xz7Tvfea4",
+      "backend/security/rbac.py": "sha256_b64:VCqOPKQuMuHJM9LvunPEPWenNc-Ua8CG-vFSC5gFAZI",
       "studio/src/lib/roleNav.ts": "sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw",
       "studio/src/lib/api.ts": "sha256_b64:91ISKtcycGLHLjifxr6pj-Wp0cEGol4_5PN_XonlkJo",
       "studio/src/lib/adminApi.ts": "sha256_b64:YSy9HomngwFUX2fIgmRRmnxJLRSO9Ed5BQ9QzBMn8s4",
@@ -16,7 +16,7 @@
     "site_kinds": {
       "template-base": 29,
       "helper": 73,
-      "literal": 0
+      "literal": 3
     },
     "dynamic_sites": 0,
     "status_counts": {
@@ -167,12 +167,14 @@
         "/api/v1/admin/members-summary",
         "/api/v1/members",
         "/api/v1/members/me",
+        "/api/v1/members/me/checkins",
         "/api/v1/members/{member_id}"
       ],
       "apis_total": 11,
       "consumers": [
         "AuthContext.tsx",
-        "api.ts"
+        "api.ts",
+        "offlinePolicy.ts"
       ],
       "tests": [
         "a11y.test.tsx",
@@ -206,15 +208,16 @@
       ],
       "apis_total": 10,
       "consumers": [
-        "api.ts"
+        "api.ts",
+        "offlinePolicy.ts"
       ],
       "tests": [
         "apiCoverage.test.ts",
         "locustfile_full.py",
+        "offlineScopeGate.test.ts",
         "setFeedback.test.tsx",
         "test_axis_assessment_api.py",
-        "test_battle.py",
-        "test_e2e_adaptive_loop.py"
+        "test_battle.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",

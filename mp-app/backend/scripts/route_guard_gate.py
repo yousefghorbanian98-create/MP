@@ -43,6 +43,9 @@ PUBLIC: dict[tuple[str, str], str] = {
     ("POST", "/api/v1/auth/refresh"): "تعویض refresh token — اعتبار با خود توکن است",
     ("POST", "/api/v1/auth/logout"): "ابطال refresh token — اعتبار با خود توکن است",
     ("GET", "/api/v1/updates/manifest"): "کلاینت پیش از ورود نسخه را می‌پرسد",
+    # OPS-13: مرورگر پیش از ساخت اشتراک فقط کلید **عمومی** VAPID را می‌خواهد؛
+    # هیچ دادهٔ عضوی در این پاسخ نیست و کلید خصوصی هرگز بیرون نمی‌رود (G41).
+    ("GET", "/api/v1/push/public-key"): "کلید عمومی VAPID برای pushManager.subscribe",
     # بازگشت مرورگر از بانک (M110) — احراز هویتِ session اینجا معنا ندارد: بانکِ واقعی
     # کاربرِ بدون توکن را با GET به این آدرس می‌فرستد. اعتبار تسویه از سه چیز می‌آید:
     # tokenِ HMACِ خودِ سرور روی (payment_id, مبلغ)، تطبیق Authority با DB، و verify

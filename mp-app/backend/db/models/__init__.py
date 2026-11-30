@@ -31,7 +31,7 @@ from db.models.content import (
 from db.models.face_id import BiometricConsent, CheckIn, FaceTemplate
 from db.models.finance import Expense, ExpenseReceipt, ExpenseRevision, ReportRun
 from db.models.membership import Member, Membership
-from db.models.notification import Notification
+from db.models.notification import Notification, PushSubscription
 from db.models.nutrition import BodyWeightLog, FoodLog, MealItem, NutritionPlan
 from db.models.outbox import InboxMessage, OutboxDeadLetter, OutboxEvent
 from db.models.payments import Coupon, LedgerEntry, Payment, PaymentReceipt, WalletTransaction
@@ -107,6 +107,7 @@ __all__ = [
     "ProgramWeek",
     "ProgressionLadder",
     "ProgressionStep",
+    "PushSubscription",
     "RefreshToken",
     "ReportRun",
     "RuleRun",

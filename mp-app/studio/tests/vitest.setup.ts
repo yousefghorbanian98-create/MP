@@ -18,3 +18,20 @@ if (typeof globalThis.ResizeObserver === "undefined") {
     configurable: true,
   });
 }
+
+/**
+ * MEM-16 / G42 (دور ۲۴): نشست در `sessionStorage` است، ولی `sessionStorage` هم
+ * مثل `localStorage` بین تست‌های یک فایل باقی می‌ماند. پیش از این هر فایل فقط
+ * `localStorage` را پاک می‌کرد؛ با انتقال نشست، توکن یک تست به تست بعد نشت می‌کرد
+ * و چهار فایل قرمز شدند (نقش «reception» از تست قبلی می‌آمد).
+ *
+ * پاک‌سازی هر دو storage پیش از هر تست، در یک جا — نه ۳۰ فایل جدا.
+ */
+beforeEach(() => {
+  try {
+    localStorage.clear();
+    sessionStorage.clear();
+  } catch {
+    // محیطی که storage ندارد (تست‌های غیر-jsdom) — چیزی برای پاک‌کردن نیست.
+  }
+});

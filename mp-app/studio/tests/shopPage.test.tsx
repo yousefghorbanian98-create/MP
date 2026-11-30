@@ -23,11 +23,15 @@ function stub(role: string, opts: { purchaseOpen?: boolean } = {}) {
   const purchaseOpen = opts.purchaseOpen ?? true;
   const calls: Call[] = [];
   const token = `h.${btoa(JSON.stringify({ role }))}.s`;
-  vi.stubGlobal("localStorage", {
+  // MEM-16/G42: نشست در sessionStorage است. این fixture هر دو انبار را شبیه‌سازی
+  // می‌کند تا رفتار نقش با نشست واقعی سنجیده شود، نه با انبار قدیمی.
+  const memoryStorage = {
     getItem: (k: string) => (k === "mp_token" ? token : null),
     setItem: () => undefined,
     removeItem: () => undefined,
-  });
+  };
+  vi.stubGlobal("localStorage", memoryStorage);
+  vi.stubGlobal("sessionStorage", memoryStorage);
   const products = [
     {
       id: 7,

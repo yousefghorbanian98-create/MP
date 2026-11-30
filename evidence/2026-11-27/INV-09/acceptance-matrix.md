@@ -4,8 +4,8 @@
 > هر operation در `routes.json` دقیقاً یک سبد دارد و شاهد هر سبد از خود مخزن سنجیده می‌شود.
 
 MATRIX_GENERATED_BY: scripts/inv09_acceptance.py
-MATRIX_OPERATIONS: 163
-MATRIX_COUNTS: PAGE=67 STUDIO=62 NATIVE=6 OPS=5 API_ONLY=23
+MATRIX_OPERATIONS: 166
+MATRIX_COUNTS: PAGE=68 STUDIO=61 NATIVE=6 OPS=5 API_ONLY=26
 
 | متد | مسیر | سبد | کلید/صداکننده | نقش مجاز | گارد | نقش غیرمجاز (اثبات) | شاهد |
 |---|---|---|---|---|---|---|---|
@@ -88,7 +88,7 @@ MATRIX_COUNTS: PAGE=67 STUDIO=62 NATIVE=6 OPS=5 API_ONLY=23
 | POST | `/api/v1/members` | PAGE | STAFF:members | admin, coach, manager, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | GET | `/api/v1/members/me` | PAGE | MEMBER:home | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | PUT | `/api/v1/members/me` | PAGE | MEMBER:home | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
-| GET | `/api/v1/members/me/checkins` | STUDIO | checkins | member | permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
+| GET | `/api/v1/members/me/checkins` | PAGE | MEMBER:checkin | member | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | GET | `/api/v1/members/me/face-consent` | NATIVE | face-consent | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `mp-app/client/lib/features/checkin/checkin_page.dart` |
 | POST | `/api/v1/members/memberships` | STUDIO | memberships | admin, coach, manager, reception, super_admin | permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
 | POST | `/api/v1/members/memberships/from-plan` | API_ONLY | — | admin, coach, manager, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-09/api-only.json` |
@@ -147,6 +147,9 @@ MATRIX_COUNTS: PAGE=67 STUDIO=62 NATIVE=6 OPS=5 API_ONLY=23
 | GET | `/api/v1/programs/{program_id}` | PAGE | MEMBER:feedback | admin, coach, manager, member, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | POST | `/api/v1/programs/{program_id}/approve` | STUDIO | approve | admin, coach, manager, super_admin | permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
 | POST | `/api/v1/programs/{program_id}/reject` | STUDIO | reject | admin, coach, manager, super_admin | permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
+| GET | `/api/v1/push/public-key` | API_ONLY | — | admin, coach, manager, member, reception, super_admin | — | — | `evidence/2026-11-27/INV-09/api-only.json` |
+| POST | `/api/v1/push/subscribe` | API_ONLY | — | admin, manager, member, super_admin | permission | coach:403 | `evidence/2026-11-27/INV-09/api-only.json` |
+| POST | `/api/v1/push/unsubscribe` | API_ONLY | — | admin, manager, member, super_admin | permission | coach:403 | `evidence/2026-11-27/INV-09/api-only.json` |
 | GET | `/api/v1/reports/confidential/{member_id}` | API_ONLY | — | admin, coach, super_admin | grant:reports.confidential, permission | admin:401 | `evidence/2026-11-27/INV-09/api-only.json` |
 | GET | `/api/v1/shop/cart` | PAGE | MEMBER:shop | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | POST | `/api/v1/shop/cart` | PAGE | MEMBER:shop | admin, manager, member, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |

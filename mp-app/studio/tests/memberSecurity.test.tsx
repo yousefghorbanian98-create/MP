@@ -158,7 +158,7 @@ describe("امنیت حساب عضو (MEM-03)", () => {
     expect((await screen.findByRole("alert")).textContent).toContain(
       "سرور خروج از همهٔ دستگاه‌ها را تأیید نکرد",
     );
-    expect(localStorage.getItem(ACCESS_TOKEN_KEY)).toBe(TOKEN);
-    expect(localStorage.getItem(REFRESH_TOKEN_KEY)).toBe("member-41-refresh");
+    expect(sessionStorage.getItem(ACCESS_TOKEN_KEY)).toBe(TOKEN);
+    expect(sessionStorage.getItem(REFRESH_TOKEN_KEY)).toBe("member-41-refresh");
   });
 });

@@ -101,3 +101,26 @@ def test_dropping_a_todo_item_is_rejected(tmp_path: Path):
     assert any(
         "در TODO هست و در ماتریس نیست" in problem and "OPS-11" in problem for problem in problems
     ), problems
+
+
+def test_sync_cannot_bypass_the_gate(tmp_path: Path):
+    """`--sync` فقط شمارش را می‌نویسد؛ گیت را خاموش نمی‌کند.
+
+    دور ۲۳ `--sync` را اضافه کرد ولی پیش از `check()` بی‌قید `return 0` می‌داد:
+    یک دستور «بی‌خطر» (عدد را همگام کن) گیت را دور می‌زد. دور ۲۴ آن درِ عقب بسته
+    شد. این تست همان سناریوی مالک را قفل می‌کند — `DONE` بدون پیش‌نیاز که
+    `PARTIAL` شده است — و می‌سنجد که `--sync` هم **قرمز** می‌دهد، در حالی که
+    کار خودش (بازنویسی خط شمارش) را انجام داده است.
+    """
+    broken = MATRIX.read_text(encoding="utf-8").replace("| DONE |", "| PARTIAL |", 1)
+    path = tmp_path / "matrix.md"
+    path.write_text(broken, encoding="utf-8")
+
+    assert VS.main(["--matrix", str(path), "--sync"]) == 1
+
+    synced = path.read_text(encoding="utf-8")
+    rows = VS._rows(synced)
+    expected = " ".join(
+        f"{status}={sum(1 for r in rows if r['status'] == status)}" for status in VS.STATUSES
+    )
+    assert VS._counts_line(synced) == expected, "--sync باید خط شمارش را بازنویسی کند"

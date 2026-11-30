@@ -1,0 +1,48 @@
+ROUND 24 — VAPID + offline scope · 2026-11-29T22:40:14Z · sha=3098038
+
+== ① --sync دیگر درِ عقب نیست (سه verifier، ورودی شکسته ⇒ EXIT=1)
+$ python3 scripts/verify_status_matrix.py --matrix /tmp/broken.md --sync
+MATRIX_COUNTS همگام شد: /tmp/broken.md
+STATUS MATRIX FAILED (3 مشکل):
+  - WEB-01: PARTIAL بدون پیش‌نیاز نام‌دار
+  - WEB-01: PARTIAL بدون PARTIAL_SINCE
+  - WEB-01: PARTIAL بدون «باقی‌مانده: …» نام‌دار
+MATRIX_SYNC_EXIT=1
+$ python3 scripts/verify_status_matrix.py   (فایل واقعی، بعد از sync)
+STATUS MATRIX OK: 36 ردیف، همه با وضعیت معتبر، شاهد و پیش‌نیاز سازگار.
+EXIT=0
+
+== ② BUILD-SATURATED در STATE چند بار ادعا می‌شود؟ (باید ۱)
+1
+
+== ③ شمارش‌ها از منبع
+55:READINESS_COUNTS: total=23 group1=4 group2=5 group3=14 closed=7 group1_open=1
+11:MATRIX_COUNTS: DONE=20 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=3
+49:AUDIT_COUNTS: DONE=32 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=1 STAGING_REQUIRED=0 OWNER_DECISION=0
+INV-09 OK: PAGE=68 STUDIO=61 NATIVE=6 OPS=5 API_ONLY=26
+
+== ④ گیت‌های تازه
+6 passed, 1 warning in 2.58s
+      Tests  7 passed (7)
+
+== ⑤ جهش‌ها
+date_utc=2026-11-29T22:33:36Z
+sha_before=3098038
+== M83  کلید خصوصی در پاسخ /push/public-key  (گیت G41)
+FAILED tests/integration/test_push_vapid_gate.py::test_public_key_is_a_valid_vapid_key
+FAILED tests/integration/test_push_vapid_gate.py::test_private_key_never_appears_in_any_response
+2 failed, 4 passed, 1 warning in 2.64s
+exit=1
+restore: 6 passed, 1 warning in 2.68s restore_exit=0
+
+== M84  حذف گارد isApiPath از سرویس‌ورکر (گیت G42)
+   × G42 — مرز کش سرویس‌ورکر > never caches an /api/ request and caches only hashed assets 13ms
+      Tests  1 failed | 6 passed (7)
+exit=1
+restore:       Tests  7 passed (7) restore_exit=0
+
+== M85  بازگرداندن return 0 پیش از check() در --sync (گیت G33)
+FAILED tests/integration/test_status_matrix_gate.py::test_sync_cannot_bypass_the_gate
+1 failed, 8 passed, 1 warning in 0.20s
+exit=1
+restore: 9 passed, 1 warning in 0.16s restore_exit=0

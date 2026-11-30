@@ -140,3 +140,16 @@ def test_a_row_missing_from_the_document_is_rejected(tmp_path: Path):
     )
     problems = VR.check(path)
     assert any("QA-07" in problem and "نیست" in problem for problem in problems), problems
+
+
+def test_sync_cannot_bypass_the_gate(tmp_path: Path):
+    """`--sync` خط شمارش را می‌نویسد و بعد همان اعتبارسنجی را طی می‌کند.
+
+    دور ۲۴: پیش از این، `--sync` پیش از `check()` بی‌قید `return 0` می‌داد؛ یعنی
+    هر کسی که فقط عدد را همگام می‌کرد، گیت را بی‌آنکه بداند خاموش می‌کرد.
+    """
+    broken = READINESS.read_text(encoding="utf-8").replace("| بسته شد |", "| تقریباً انجام شد |", 1)
+    path = tmp_path / "readiness.md"
+    path.write_text(broken, encoding="utf-8")
+
+    assert VR.main(["--readiness", str(path), "--sync"]) == 1
