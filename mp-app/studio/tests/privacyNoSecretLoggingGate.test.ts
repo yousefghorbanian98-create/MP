@@ -100,11 +100,18 @@ describe("PRIVACY_NO_SECRET_LOGGING", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("ADR-008 همچنان Proposed است (پیاده‌سازی نه، فقط گیت)", () => {
+  it("ADR-008 یک وضعیت واحد دارد، و پیاده‌سازی با آن می‌خواند", () => {
+    // دور ۲۵: این تست پیش‌تر وضعیت را **قفل** می‌کرد («همچنان Proposed») و با
+    // تصویب ADR قرمز شد. قفل‌کردن یک وضعیت، باگ را «قرارداد» می‌کند؛ آن‌چه باید
+    // سنجیده شود **هم‌خوانی ADR و کد** است — همان چیزی که G13 (سمت بک‌اند) می‌سنجد
+    // و این‌جا فقط سمت سند/سطح API تکرار می‌شود.
     const adr = join(ROOT, "docs", "MuscleParadise", "adr", "008-phone-change-challenge-retention.md");
     expect(existsSync(adr)).toBe(true);
     const text = readFileSync(adr, "utf8");
-    expect(text).toContain("**Proposed**");
-    expect(text).not.toContain("**Accepted**");
+    const proposed = text.includes("**Proposed**");
+    const accepted = text.includes("**Accepted**");
+    expect(proposed !== accepted, "ADR باید دقیقاً یکی از Proposed/Accepted باشد").toBe(true);
+    // پذیرش بدون تاریخ، ادعای بی‌تاریخ است.
+    if (accepted) expect(text).toContain("2026-11-29");
   });
 });

@@ -7,6 +7,8 @@
 
 1. **پاک‌شدنی:** لاگ ممیزی، پیام‌های مصرف‌شدهٔ inbox، اعلان‌های خوانده‌شده،
    گزارش‌های قدیمی.
+   **redact‌شدنی:** `phone_change_challenges` — ردیف می‌ماند (ممیزی)، شماره و هش
+   کدها پاک می‌شوند (ADR-008 Accepted، ۲۰۲۶-۱۱-۲۹).
 2. **دست‌نزن:** `payments`, `ledger_entries`, `expenses`, `expense_revisions`,
    `report_runs`, ارزیابی‌های عضو، فایل فیش‌ها. (نگهداری مالی/بالینی قاعدهٔ
    جدا و تأیید حقوقی می‌خواهد → `BLOCKED`.)
@@ -22,10 +24,10 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import and_, delete, func, select, update
 from sqlalchemy.orm import Session
 
-from db.models import AuditLog, InboxMessage, Notification, ReportRun
+from db.models import AuditLog, InboxMessage, Notification, PhoneChangeChallenge, ReportRun
 from modules.admin.service import audit
 
 # روزها محافظه‌کارانه انتخاب شده‌اند؛ تغییرشان تصمیم صاحب داده است، نه کد.
@@ -46,7 +48,22 @@ POLICIES: dict[str, dict] = {
         "days": 730,
         "why": "سابقهٔ گزارش مالی دو سال برای مقایسهٔ سالانه",
     },
+    # ADR-008 (Accepted 2026-11-29 — تصمیم مالک): ردیف challenge تغییر شماره
+    # حذف نمی‌شود (سابقهٔ «چه زمانی شماره عوض شد» می‌ماند)، ولی پس از پنجره
+    # شماره‌ها و هش کدها **redact** می‌شوند: هش کد چهاررقمی با salt داخل همان
+    # ستون قابل بازسازی آفلاین است و پس از پایان challenge هیچ فایدهٔ عملیاتی
+    # ندارد. ۳۰ روز از «زمان پایان» (completed/invalidated/expires) پیشنهاد
+    # مهندسی بود و مالک همان را پذیرفت.
+    "phone_change_challenges": {
+        "days": 30,
+        "why": "ADR-008 Accepted: ۳۰ روز پس از پایان challenge، شماره/هش redact",
+        "mode": "redact",
+    },
 }
+
+# مقدار جای‌گزین redaction. عمداً **نه** رشتهٔ خالی: خالی در گزارش‌ها شبیه
+# «داده از اول نبود» دیده می‌شود، در حالی که این ردیف داده داشت و پاک شد.
+REDACTED = "REDACTED"
 IMMUTABLE_TABLES = (
     "payments",
     "ledger_entries",
@@ -58,6 +75,27 @@ IMMUTABLE_TABLES = (
 
 def _cutoff(days: int, now: datetime) -> datetime:
     return now - timedelta(days=days)
+
+
+def _challenge_end():
+    """زمان پایان challenge: هر سه حالت پایانی، با اولویت completed > invalidated > expires.
+
+    `coalesce` عمدی است: ردیف باز (هیچ‌کدام) `expires_at` آینده دارد و بنابراین
+    هرگز از پنجره بیرون نمی‌افتد — «ردیف در جریان هرگز لمس نمی‌شود» (ADR-008).
+    """
+    return func.coalesce(
+        PhoneChangeChallenge.completed_at,
+        PhoneChangeChallenge.invalidated_at,
+        PhoneChangeChallenge.expires_at,
+    )
+
+
+def _phone_challenge_redactable(cutoff: datetime):
+    """شرط مشترک شمارش و اجرا — یک تعریف، دو مصرف (شمارش و redaction)."""
+    return and_(
+        _challenge_end() < cutoff,
+        PhoneChangeChallenge.old_phone != REDACTED,  # idempotent: بار دوم صفر
+    )
 
 
 def _counts(db: Session, now: datetime) -> dict[str, dict]:
@@ -100,6 +138,17 @@ def _counts(db: Session, now: datetime) -> dict[str, dict]:
         )
         or 0,
     }
+    out["phone_change_challenges"] = {
+        "days": POLICIES["phone_change_challenges"]["days"],
+        "why": POLICIES["phone_change_challenges"]["why"],
+        "mode": "redact",
+        "expired": db.scalar(
+            select(func.count(PhoneChangeChallenge.challenge_id)).where(
+                _phone_challenge_redactable(limits["phone_change_challenges"])
+            )
+        )
+        or 0,
+    }
     return out
 
 
@@ -114,7 +163,12 @@ def preview(db: Session, *, now: datetime | None = None) -> dict:
 
 
 def run(db: Session, *, now: datetime | None = None, commit: bool = False) -> dict:
-    """حذف ردیف‌های منقضی طبق سیاست؛ خروجی: شمارش حذف‌شده‌ها."""
+    """اجرای سیاست: حذف ردیف‌های منقضی + redact ردیف‌های challenge.
+
+    خروجی: شمارش حذف‌شده‌ها (`deleted`) و redact‌شده‌ها (`redacted`) به‌علاوهٔ
+    snapshot سیاست‌ها. اجرای دوم همان ورودی صفر برمی‌گرداند (idempotent) چون
+    شرط redaction ردیفِ redact‌شده را دوباره انتخاب نمی‌کند.
+    """
     moment = now or datetime.now(UTC)
     counts = _counts(db, moment)
     deleted = {
@@ -144,13 +198,34 @@ def run(db: Session, *, now: datetime | None = None, commit: bool = False) -> di
         ).rowcount
         or 0,
     }
+    redacted = {
+        "phone_change_challenges": db.execute(
+            update(PhoneChangeChallenge)
+            .where(
+                _phone_challenge_redactable(
+                    _cutoff(POLICIES["phone_change_challenges"]["days"], moment)
+                )
+            )
+            .values(
+                old_phone=REDACTED,
+                new_phone=REDACTED,
+                old_code_hash=REDACTED,
+                new_code_hash=None,
+            )
+        ).rowcount
+        or 0,
+    }
     audit(
         db,
         None,
         "retention_run",
         "retention",
         None,
-        {"deleted": deleted, "candidates": {k: v["expired"] for k, v in counts.items()}},
+        {
+            "deleted": deleted,
+            "redacted": redacted,
+            "candidates": {k: v["expired"] for k, v in counts.items()},
+        },
         commit=False,
     )
     db.flush()
@@ -159,6 +234,7 @@ def run(db: Session, *, now: datetime | None = None, commit: bool = False) -> di
     return {
         "ran_at": moment.isoformat(),
         "deleted": deleted,
+        "redacted": redacted,
         "policies": counts,
         "immutable": list(IMMUTABLE_TABLES),
     }

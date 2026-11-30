@@ -15,8 +15,13 @@
 #   WEB-03/10 · QA-02/03/04/07 · OPS-08/09 · OPS-10 receiver واقعی — runner نه مرورگر
 #   دارد، نه دیسک پایدار، نه receiver.
 #
-# تصمیم مالک (ثبت‌شده در RELEASE-READINESS.md): `pip-audit` و `gitleaks` فعلاً CI را
-# قرمز نمی‌کنند (`|| true`). سؤال باز: آیا هر CVE تازه باید CI را قرمز کند؟
+# تصمیم مالک ۲۰۲۶-۱۱-۲۹ (RELEASE-READINESS.md — CI-CVE-01/02):
+#   CI-CVE-01: `pip-audit` قرمز نمی‌کند، ولی artifact + `::warning::` + ردیفِ آماده در
+#              SECURITY-REVIEW-QUEUE.md می‌سازد. پادزهر فراموشی: گیت G44 هر ورودیِ
+#              بیش از ۹۰ روز باز را قرمز می‌کند.
+#   CI-CVE-02: `gitleaks` فقط **کامیت‌های بعد از** `GITLEAKS_BASELINE_AT` را داوری می‌کند؛
+#              finding تازه ⇒ قرمز. تاریخچهٔ قدیمی فقط در `.gitleaksignore` با دلیل.
+#              `--no-git` تاریخچه را **نمی‌بیند** (فقط درخت)، پس جدا و صریح اجرا می‌شود.
 
 name: mp-staging
 
@@ -53,6 +58,10 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # CI-CVE-02: `--log-opts=<baseline>..HEAD` بدون تاریخچه بی‌معناست؛
+          # checkout پیش‌فرض depth=1 است و gitleaks با «bad revision» می‌شکست.
+          fetch-depth: 0
 
       - name: Build stage env (no real secrets)
         run: |
@@ -170,19 +179,44 @@ jobs:
           echo "::error::استک پس از rollback بالا نیامد"
           exit 1
 
-      - name: Dependency audit (OPS-14)
+      - name: Dependency audit (OPS-14 / CI-CVE-01) — گزارش، نه قرمز
+        # `continue-on-error` در سطح step: شکست ابزار یا یافتهٔ CVE، job را قرمز نمی‌کند
+        # (تصمیم مالک)، اما خروجی در artifact، در step summary و به‌صورت annotation
+        # می‌ماند. «قرمز نکن» با «پنهان کن» یکی نیست.
+        continue-on-error: true
         run: |
-          set -euo pipefail
+          set -uo pipefail
           python3 -m pip install --quiet pip-audit
-          # `|| true` عمدی است و در RELEASE-READINESS به‌عنوان OWNER_DECISION ثبت شده.
-          pip-audit -r mp-app/backend/requirements.txt -f json -o /tmp/pip-audit.json || true
-          python3 -c "import json;d=json.load(open('/tmp/pip-audit.json'));print('vulns:',len(d.get('vulnerabilities',[])))"
+          AUDIT_EXIT=0
+          pip-audit -r mp-app/backend/requirements.txt -f json -o /tmp/pip-audit.json || AUDIT_EXIT=$?
+          echo "pip-audit exit=$AUDIT_EXIT (non-blocking: CI-CVE-01)"
+          python3 scripts/pip_audit_report.py /tmp/pip-audit.json \
+            --rows-out /tmp/pip-audit-rows.md \
+            --step-summary "${GITHUB_STEP_SUMMARY:-/tmp/step-summary.md}" || \
+            echo "::warning::pip_audit_report.py نتوانست گزارش بسازد"
 
-      - name: Secret scan (OPS-14)
+      - name: Secret scan — history since baseline (OPS-14 / CI-CVE-02)
+        # دو اجرای جدا، چون دو سؤال جدا هستند:
+        #   ۱) «آیا از baseline به این‌سو رمزی کامیت شده؟» ⇒ finding تازه **قرمز** می‌کند.
+        #   ۲) «درختِ فعلی چه دارد؟» با `--no-git`. این اجرا تاریخچه را نمی‌بیند؛
+        #      رمزی که در کامیت قدیمی است ولی در HEAD نیست، این‌جا دیده نمی‌شود.
+        env:
+          # تصمیم مالک ۲۰۲۶-۱۱-۲۹: هر finding در کامیت‌های **بعد از** این SHA قرمز است؛
+          # هر finding قبلی فقط با دلیل در `.gitleaksignore` می‌ماند و NOTE است.
+          GITLEAKS_BASELINE_AT: 1fa5c36
         run: |
           set -euo pipefail
+          if ! git cat-file -e "${GITLEAKS_BASELINE_AT}^{commit}" 2>/dev/null; then
+            echo "::error::baseline ${GITLEAKS_BASELINE_AT} در تاریخچه نیست (fetch-depth را چک کنید)"
+            exit 1
+          fi
+          echo "daوری تاریخچه: ${GITLEAKS_BASELINE_AT}..HEAD"
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest \
-            detect --source=/repo --no-git --redact -v || echo "::warning::gitleaks found something"
+            detect --source=/repo --redact -v \
+            --log-opts="${GITLEAKS_BASELINE_AT}..HEAD"
+          echo "— درخت فعلی جدا (بدون تاریخچه) —"
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest \
+            detect --source=/repo --no-git --redact -v
 
       - name: SBOM (OPS-14)
         run: |
@@ -212,6 +246,7 @@ jobs:
             /tmp/metrics.txt
             /tmp/rules.json
             /tmp/pip-audit.json
+            /tmp/pip-audit-rows.md
             /tmp/backend-sbom.json
             /tmp/staging-logs.txt
           if-no-files-found: warn

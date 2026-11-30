@@ -7,8 +7,8 @@
 > واژه‌نامه (بسته): `DONE` · `PARTIAL` · `BLOCKED` · `DEVICE_REQUIRED` ·
 > `STAGING_REQUIRED` · `OWNER_DECISION`
 >
-MATRIX_ROUND: 24
-MATRIX_COUNTS: DONE=20 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=3
+MATRIX_ROUND: 25
+MATRIX_COUNTS: DONE=22 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=1
 
 | شناسه | وضعیت | شاهد (فایل/فرمان) | پیش‌نیاز |
 |---|---|---|---|
@@ -43,8 +43,8 @@ MATRIX_COUNTS: DONE=20 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1
 | OPS-09 | DEVICE_REQUIRED | آستانهٔ `BackupTooOld` ۳۶h | زمان واقعی restore برای تصویب RPO/RTO |
 | OPS-10 | DEVICE_REQUIRED | G29 + G32 `test_alert_metrics_gate.py`؛ ۱۱ rule، ۵ متریک در scrape زنده | receiver بیرونی + شاهد actor/time (OPS-10 دوم) |
 | OPS-11 | DONE | rollback واقعی (down → up → `/health/ready`) در staging · `evidence/2026-11-27/BATCH-G/staging-run.txt` | — |
-| OPS-12 | OWNER_DECISION | runbookها در `docs/MuscleParadise/runbooks/` | تعهد on-call/severity توسط مالک |
+| OPS-12 | DONE | DECIDED(2026-11-29): مسؤول=مالک، ادمین‌ها پشتیبان، SLA همان روز کاری — `docs/MuscleParadise/runbooks/incident.md` | — |
 | OPS-13 | DONE | DECIDED(2026-11-29): VAPID بدون FCM/Firebase؛ G41 `mp-app/backend/tests/integration/test_push_vapid_gate.py` (M83) | — |
 | OPS-14 | DONE | سه ابزار در staging اجرا شد: pip-audit + gitleaks + syft · `evidence/2026-11-27/BATCH-G/staging-run.txt` | — |
-| PRIV-01 | OWNER_DECISION | سیاست در `docs/MuscleParadise/`؛ ADR-008 Proposed | بازبین حقوقی مستقل |
+| PRIV-01 | DONE | DECIDED(2026-11-29): ADR-008 **Accepted** (۳۰ روز) + G13 `mp-app/backend/tests/integration/test_retention_gate.py` (۷ تست، صفر skip، جهش days=9999/0) | — |
 | PRIV-02 | DONE | G38 `mp-app/backend/tests/integration/test_telemetry_minimum_gate.py` + G28 + G31 | — |

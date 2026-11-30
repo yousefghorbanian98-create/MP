@@ -10,6 +10,7 @@
  * `localStorage` مانده، در اولین خواندن به `sessionStorage` منتقل و از
  * `localStorage` حذف می‌شود (مهاجرت یک‌بارهٔ بی‌قطع‌شدن کاربر).
  */
+import { lockOfflineCache } from "./offlineCache";
 import { clearOfflineData } from "./offlinePolicy";
 export const API_BASE = "/api/v1";
 export const ACCESS_TOKEN_KEY = "mp_token";
@@ -455,6 +456,8 @@ export async function logoutSession(refreshTokenOverride?: string): Promise<bool
   // Remove browser credentials synchronously; server revocation may be slow or fail.
   clearSession();
   clearOfflineData();
+  // MEM-16 (دور ۲۵): کلید رمز کش آفلاین هم از حافظه می‌رود؛ دادهٔ رمزشده هم پاک شد.
+  lockOfflineCache();
   if (!refreshToken) return false;
   try {
     const response = await fetch(`${API_BASE}/auth/logout`, {

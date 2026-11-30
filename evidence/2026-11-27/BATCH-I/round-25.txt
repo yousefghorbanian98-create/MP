@@ -1,0 +1,27 @@
+ROUND 25 — retention active + offline cache encrypted + CVE policy · 2026-11-30T01:20:08Z
+sha_at_run=dd40441
+
+== G13  هفت تست، صفر skip
+7 passed, 1 warning in 0.57s
+skip_lines_in_file=0
+
+== G43  پنج تست
+      Tests  5 passed (5)
+
+== G44  پنج تست
+5 passed, 1 warning in 0.23s
+
+== ADR-008 وضعیت
+> وضعیت: **Accepted** (تصمیم مالک، ۲۰۲۶-۱۱-۲۹) | تاریخ: 2026-11-27 · پذیرش: 2026-11-29
+
+== سیاست نگهداری (منبع: کد)
+phone_change_challenges: {'days': 30, 'why': 'ADR-008 Accepted: ۳۰ روز پس از پایان challenge، شماره/هش redact', 'mode': 'redact'}
+redacted sentinel: REDACTED
+
+== CVE queue
+2
+
+== شمارش‌ها (از منبع)
+57:READINESS_COUNTS: total=23 group1=4 group2=5 group3=14 closed=8 group1_open=1
+11:MATRIX_COUNTS: DONE=22 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=1
+1
