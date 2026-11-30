@@ -216,6 +216,24 @@ def test_workflow_keeps_audit_visible():
     assert AUDIT_ROWS in paths, "ردیف‌های آماده در artifact نیست"
 
 
+def test_called_workflow_permissions_are_granted_by_the_caller():
+    """درس run 46339528487: workflow صدا‌زده‌شده نمی‌تواند بیش از صدا‌زننده اجازه بگیرد.
+
+    `staging.yml` برای انتشار نتیجهٔ اسکن `statuses: write` می‌خواهد؛ اگر `ci.yml`
+    (که آن را با `workflow_call` صدا می‌زند) همان را در job ندهد، GitHub پیش از
+    اجرا `startup_failure` می‌دهد — یعنی «هیچ stepی اجرا نشد» و هیچ لاگی هم نیست.
+    """
+    staging = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    needed = staging.get("permissions") or {}
+    if not needed:
+        return
+    caller = yaml.safe_load((REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
+    staging_job = caller["jobs"]["staging"]
+    granted = staging_job.get("permissions") or {}
+    missing = {scope: level for scope, level in needed.items() if granted.get(scope) != level}
+    assert not missing, f"job صدا‌زننده این دامنه‌ها را نمی‌دهد ⇒ startup_failure: {missing}"
+
+
 def test_gitleaks_judges_new_commits_only_but_really_walks_history():
     workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
     steps = workflow["jobs"]["stack"]["steps"]

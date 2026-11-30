@@ -49,7 +49,7 @@
 | G41 | `PUSH_VAPID_BINDING` | `mp-app/backend/tests/integration/test_push_vapid_gate.py` | ۶ | M83 |
 | G42 | `OFFLINE_SCOPE_HONOURED` | `mp-app/studio/tests/offlineScopeGate.test.ts` | ۷ | M84 |
 | G43 | `OFFLINE_CACHE_ENCRYPTED` | `mp-app/studio/tests/offlineCacheGate.test.ts` | ۵ | M88 |
-| G44 | `SECURITY_SIGNALS_VISIBLE` | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۵ | M89, M90 |
+| G44 | `SECURITY_SIGNALS_VISIBLE` | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۶ | M89, M90 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:

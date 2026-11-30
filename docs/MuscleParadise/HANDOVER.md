@@ -68,7 +68,7 @@
 | G41 | `PUSH_VAPID_BINDING` | OPS-13 — کلید VAPID از env، سه endpoint، `member_id` از نشست؛ کلید خصوصی در هیچ پاسخی نیست. | `mp-app/backend/tests/integration/test_push_vapid_gate.py` | ۶ |
 | G42 | `OFFLINE_SCOPE_HONOURED` | MEM-16 — نشست فقط در `sessionStorage`، فهرست مجاز آفلاین، مرز کش سرویس‌ورکر. | `mp-app/studio/tests/offlineScopeGate.test.ts` | ۷ |
 | G43 | `OFFLINE_CACHE_ENCRYPTED` | MEM-16 — کش واقعی: کلید از رمز کاربر (PBKDF2) و فقط در حافظه؛ رکورد `{v,kdf,salt,iv,ct}`. | `mp-app/studio/tests/offlineCacheGate.test.ts` | ۵ |
-| G44 | `SECURITY_SIGNALS_VISIBLE` | CI-CVE-01/02 — CVE گزارش می‌شود نه پنهان؛ ورودیِ >۹۰ روز باز قرمز؛ گیتلکس تاریخچه را از baseline می‌پیماید. | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۵ |
+| G44 | `SECURITY_SIGNALS_VISIBLE` | CI-CVE-01/02 — CVE گزارش می‌شود نه پنهان؛ ورودیِ >۹۰ روز باز قرمز؛ گیتلکس تاریخچه را از baseline می‌پیماید. | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۶ |
 
 ### ۲. سطح API و پذیرش
 

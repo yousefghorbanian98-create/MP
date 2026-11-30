@@ -787,3 +787,9 @@ jobs:
   # و این‌جا فقط صدا زده می‌شود تا دوباره‌کاری نشود و YAML دوم نگه‌داری نشود.
   staging:
     uses: ./.github/workflows/staging.yml
+    # CI-CVE-02: workflow صدا‌زده‌شده نمی‌تواند بیش از صدا‌زننده اجازه بگیرد؛
+    # بدون این خط، `statuses: write` در staging.yml باعث startup_failure می‌شود
+    # (run 46339528487 — دقیقاً همین شد).
+    permissions:
+      contents: read
+      statuses: write
