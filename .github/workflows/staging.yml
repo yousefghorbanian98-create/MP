@@ -202,72 +202,79 @@ jobs:
       - name: Secret scan — history since baseline (OPS-14 / CI-CVE-02)
         # دو اجرای جدا، چون دو سؤال جدا هستند:
         #   ۱) «آیا از baseline به این‌سو رمزی کامیت شده؟» ⇒ finding تازه **قرمز** می‌کند.
-        #   ۲) «درختِ فعلی چه دارد؟» با `--no-git`. این اجرا تاریخچه را نمی‌بیند؛
-        #      رمزی که در کامیت قدیمی است ولی در HEAD نیست، این‌جا دیده نمی‌شود.
+        #   ۲) «درختِ فعلی چه دارد؟» ⇒ فقط **گزارش** (دلیل: پایین).
         #
-        # چه چیزی در اجرای قبلی شکست (run 46335939510، step ۱۲ — و لاگ در این محیط
-        # خواندنی نیست، پس شکست باید **خودتوضیح** باشد):
-        #   • تصویر `:latest` شناور است ⇒ به نسخهٔ pin‌شده بسته شد.
-        #   • داخل کانتینر cwd=`/` است، پس gitleaks فایل `.gitleaksignore` را
-        #     پیدا نمی‌کرد و findingهای تاریخیِ **ثبت‌شده با دلیل** دوباره قرمز
-        #     می‌شدند ⇒ `-w /repo` + `--gitleaks-ignore-path`.
-        #   • `/repo` مال کاربر دیگری است ⇒ git «dubious ownership» ⇒ `safe.directory`.
-        #   • خروجی در artifact و در step summary می‌رود؛ وگرنه فقط می‌دانیم «قرمز شد».
+        # سه درسی که در سه اجرای قرمز دور ۲۵ گرفته شد (لاگ Actions در این محیط
+        # خواندنی نیست، پس هر شکست باید خودتوضیح باشد):
+        #   • نسخهٔ تصویر باید **یکی** باشد با `scripts/test_retired_signing_scan.py`
+        #     (۸.۳۰.۱). تصویر `:latest` شناور بود و CLI قدیمی/جدید فرق می‌کرد.
+        #   • برگهٔ docker در این استک سودی نداشت و سه کلاس خطای تازه می‌ساخت
+        #     (مالکیت `/repo`، `--no-git` حذف‌شده، ignore-path). همان نصبِ بررسی‌شدهٔ
+        #     job «secret-scan» این‌جا استفاده می‌شود (checksum رسمی + CLI).
+        #   • یافتهٔ درخت را با fingerprint نمی‌توان خاموش کرد (کامیت ندارد) و هر خط
+        #     بدون ۴۰-hex کل اسکن را می‌شکند ⇒ درخت فقط گزارش است.
         env:
           # تصمیم مالک ۲۰۲۶-۱۱-۲۹: هر finding در کامیت‌های **بعد از** این SHA قرمز است؛
           # هر finding قبلی فقط با دلیل در `.gitleaksignore` می‌ماند و NOTE است.
           GITLEAKS_BASELINE_AT: 1fa5c36
-          GITLEAKS_IMAGE: zricethezav/gitleaks:v8.24.0
+          GITLEAKS_VERSION: 8.30.1
         run: |
           set -uo pipefail
           SUMMARY="${GITHUB_STEP_SUMMARY:-/tmp/gitleaks-summary.md}"
           note() { echo "$1" | tee -a "$SUMMARY"; }
+
           if ! git cat-file -e "${GITLEAKS_BASELINE_AT}^{commit}" 2>/dev/null; then
             note "::error::baseline ${GITLEAKS_BASELINE_AT} در تاریخچه نیست (fetch-depth را چک کنید)"
             exit 1
           fi
-          if ! docker pull -q "$GITLEAKS_IMAGE"; then
-            note "::error::کشیدن تصویر ${GITLEAKS_IMAGE} نشد"
+
+          # همان روش نصبِ بررسی‌شدهٔ job «secret-scan»: آرشیو رسمی + بررسی checksum.
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          if ! curl -fsSL "$base/$archive" -o "/tmp/$archive" \
+            || ! curl -fsSL "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt" -o /tmp/gitleaks-checksums.txt \
+            || ! (cd /tmp && grep "  $archive$" gitleaks-checksums.txt | sha256sum --check); then
+            note "::error::نصب گیتلکس ${GITLEAKS_VERSION} نشد (آرشیو/checksum)"
             exit 1
           fi
-          note "### گیتلکس — تاریخچه \`${GITLEAKS_BASELINE_AT}..HEAD\`"
-          gitleaks_run() {
-            docker run --rm -w /repo -v "$PWD:/repo" \
-              -e GIT_CONFIG_COUNT=1 \
-              -e GIT_CONFIG_KEY_0=safe.directory \
-              -e GIT_CONFIG_VALUE_0=/repo \
-              "$GITLEAKS_IMAGE" "$@" \
-              --gitleaks-ignore-path=/repo/.gitleaksignore
-          }
+          mkdir -p /tmp/gitleaks
+          tar -xzf "/tmp/$archive" -C /tmp/gitleaks gitleaks
+          installed="$(/tmp/gitleaks/gitleaks version 2>/dev/null | tr -d 'v\r\n')"
+          if [ "$installed" != "$GITLEAKS_VERSION" ]; then
+            note "::error::نسخهٔ گیتلکس $installed است، نه $GITLEAKS_VERSION"
+            exit 1
+          fi
+          note "### گیتلکس ${GITLEAKS_VERSION} — تاریخچه \`${GITLEAKS_BASELINE_AT}..HEAD\`"
+
           HISTORY_STATUS=0
-          gitleaks_run detect --source=/repo --redact -v \
-            --log-opts="${GITLEAKS_BASELINE_AT}..HEAD" > /tmp/gitleaks-history.txt 2>&1 || HISTORY_STATUS=$?
+          /tmp/gitleaks/gitleaks git --redact --no-banner --log-level=error \
+            --report-format=json --report-path=/tmp/gitleaks-history.json \
+            --log-opts="${GITLEAKS_BASELINE_AT}..HEAD" . > /tmp/gitleaks-history.txt 2>&1 || HISTORY_STATUS=$?
           echo "$HISTORY_STATUS" > /tmp/gitleaks-history.exit
-          tail -40 /tmp/gitleaks-history.txt | sed 's/^/    /' | tee -a "$SUMMARY" > /dev/null
+          tail -20 /tmp/gitleaks-history.txt | sed 's/^/    /' | tee -a "$SUMMARY" > /dev/null
+          if [ -f /tmp/gitleaks-history.json ]; then
+            count=$(python3 -c "import json,sys;print(len(json.load(open('/tmp/gitleaks-history.json'))))" 2>/dev/null || echo "?")
+            note "یافته در بازهٔ تازه: ${count}"
+          fi
           if [ "$HISTORY_STATUS" -ne 0 ]; then
-            note "::error::gitleaks تاریخچه قرمز شد — جزئیات در artifact (gitleaks-history.txt)"
-            grep -E "Finding|RuleID|File|Commit|error|fatal" /tmp/gitleaks-history.txt | head -30 \
+            note "::error::گیتلکس یک finding **تازه** بعد از baseline دید — artifact: gitleaks-history.json"
+            grep -E "RuleID|File|Commit|StartLine|Description" /tmp/gitleaks-history.txt | head -20 \
               | while read -r line; do echo "::error::$line"; done
           else
             note "تاریخچه: هیچ finding تازه‌ای بعد از baseline نیست."
           fi
-          # درخت فعلی: **گزارش، نه قرمز**. دلیلش تصمیم مالک است (`CI-CVE-02` فقط
-          # کامیت‌های تازه را داوری می‌کند)، و دلیل فنی: درخت شامل فایل‌هایی است که
-          # findingشان در `.gitleaksignore` با دلیل ثبت شده ولی fingerprint آن‌ها
-          # مخصوص اسکنِ تاریخچه است. نتیجه در status جدا و در summary می‌آید، پس
-          # «دیده می‌شود» بدون این‌که تصمیمی را که گرفته نشده اجرا کند.
-          note "— درخت فعلی جدا (بدون تاریخچه) —"
-          # عمداً با همان فراخوانیِ اثبات‌شدهٔ دور ۲۲ (بدون `-w` و بدون
-          # ignore-path) اجرا می‌شود: این اجرا فقط **گزارش** است و نباید خودش
-          # منبع خطای ابزار شود (دور ۲۵: با فلگ‌های اضافی، اسکن درخت با کد ۱ و
-          # بدون هیچ یافته‌ای برمی‌گشت).
+
+          note "— درخت فعلی (گزارش، نه قرمز) —"
           TREE_STATUS=0
-          docker run --rm -v "$PWD:/repo" "$GITLEAKS_IMAGE" \
-            detect --source=/repo --no-git --redact -v > /tmp/gitleaks-tree.txt 2>&1 || TREE_STATUS=$?
+          /tmp/gitleaks/gitleaks dir --redact --no-banner --log-level=error \
+            --report-format=json --report-path=/tmp/gitleaks-tree.json . > /tmp/gitleaks-tree.txt 2>&1 || TREE_STATUS=$?
           echo "$TREE_STATUS" > /tmp/gitleaks-tree.exit
-          tail -20 /tmp/gitleaks-tree.txt | sed 's/^/    /' | tee -a "$SUMMARY" > /dev/null
-          if [ "$TREE_STATUS" -ne 0 ]; then
-            echo "::warning::گیتلکس در درخت چیزهایی دید (غیرمسدودکننده) — gitleaks-tree.txt"
+          if [ -f /tmp/gitleaks-tree.json ]; then
+            tree_count=$(python3 -c "import json;print(len(json.load(open('/tmp/gitleaks-tree.json'))))" 2>/dev/null || echo "?")
+            note "یافتهٔ درخت: ${tree_count} (غیرمسدودکننده؛ همه باید با fingerprint کامل در .gitleaksignore بازبینی شوند)"
+            if [ "$tree_count" != "0" ]; then
+              echo "::warning::گیتلکس در درخت ${tree_count} یافته دید — گزارش در artifact"
+            fi
           fi
           exit "$HISTORY_STATUS"
 
@@ -333,7 +340,9 @@ jobs:
             /tmp/pip-audit.json
             /tmp/pip-audit-rows.md
             /tmp/gitleaks-history.txt
+            /tmp/gitleaks-history.json
             /tmp/gitleaks-tree.txt
+            /tmp/gitleaks-tree.json
             /tmp/backend-sbom.json
             /tmp/staging-logs.txt
           if-no-files-found: warn

@@ -1,0 +1,80 @@
+دور ۲۶-الف — «ابزار پنهان، چهرهٔ چهارم»: یک خط ناقص در .gitleaksignore
+=====================================================================
+date_utc=2026-11-30T03:0x  base_sha=5ef5927
+
+۱) یافتهٔ مالک — تأیید محلی (قبل از هر تغییری)
+------------------------------------------------
+$ python3 scripts/test_retired_signing_scan.py
+AssertionError: Every ignore must be an exact commit/path/rule/line fingerprint
+  scripts/test_retired_signing_scan.py:59
+
+حسابرسی فایل: ۵۰۲ خط مؤثر، **۱ نامعتبر**:
+  docs/MuscleParadise/REPORT-QF-00-BASELINE-2026-11-19.md:generic-api-key:81
+  (`path:rule:line` بدون ۴۰-hex — شکل fingerprint اسکن **درخت**، که کامیت ندارد)
+
+چرا این بدترین نوع خطاست: خط ۵۹ پیش از اجرای اسکنر است، پس
+  • step «Scan full Git history» هرگز اجرا نمی‌شود (خودش skipped می‌شود)،
+  • job قرمز می‌شود ولی هیچ finding‌ای گزارش نمی‌شود ⇒ پیام دروغ می‌گوید «رمز پیدا شد»،
+  • و در همان زمان کل بازبینی ۵۰۱ خطی بی‌اثر می‌مانَد.
+این همان «چهرهٔ چهارمِ ابزار پنهان» است: گیت وجود دارد، اجرا نمی‌شود.
+
+۲) گیت G45 — اول قرمز، بعد سبز (ترتیب اثبات‌شده)
+--------------------------------------------------
+mp-app/backend/tests/integration/test_gitleaks_ignore_gate.py (۳ تست، REVIEWED_BASELINE=501)
+  test_every_entry_is_an_exact_fingerprint   ← قبل از اصلاح: FAILED  (سنجید!)
+  test_no_duplicate_entries                  ← PASS
+  test_entry_count_is_at_least_the_reviewed_baseline ← PASS
+
+۳) اصلاح — داده درست شد، قاعده دست‌نخورد
+------------------------------------------
+- خط ناقص **حذف شد** (حذف نشد تا finding خاموش بمانَد؛ حذف شد چون شکلش غلط بود و
+  همان یافتهٔ ۸۱ از قبل با fingerprint کاملِ کامیت در فایل ثبت شده است).
+- به‌جایش یک بلوک توضیح (کامنت) آمد که چرا این شکل جواب نمی‌دهد و چرا یافتهٔ درخت
+  فقط **گزارش** است.
+- `scripts/test_retired_signing_scan.py`:
+    • assert خط ۵۹ **کوتاه نشد**؛ برعکس، پیامش حالا خودِ خطوط خراب را می‌گوید
+      (`(40-hex commit required, got N): [...]`).
+    • پیام تکراری‌ها هم خط تکراری را نام می‌برد.
+    • `MIN_REVIEWED_ENTRIES = 501` + پیام «فهرست بازبینی کوچک شد» اضافه شد.
+- نتیجه: ۵۰۱ خط مؤثر، **۰ نامعتبر**، و اسکریپت از خط ۵۹ عبور می‌کند و فقط به
+  «Gitleaks 8.30.1 is required» می‌رسد (یعنی سیاست سالم است؛ اجرای اسکنر فقط در CI).
+
+۴) staging.yml — از docker شناور به همان CLI بررسی‌شدهٔ ۸.۳۰.۱
+--------------------------------------------------------------
+سه اجرای قرمز دور ۲۵ سه کلاس خطا از تصویر docker ساخت (مالکیت /repo، حذف --no-git،
+ignore-path). اکنون:
+  • نصب رسمی ۸.۳۰.۱ + `sha256sum --check` + بررسی `gitleaks version` ⇒ نسخه **قفل**،
+    همان نسخه‌ای که `scripts/test_retired_signing_scan.py` می‌خواهد (گیت این تساوی را می‌سنجد).
+  • تاریخچه: `gitleaks git --log-opts="1fa5c36..HEAD"` ⇒ finding تازه **قرمز** (`exit "$HISTORY_STATUS"`).
+  • درخت: `gitleaks dir` جدا ⇒ فقط summary + artifact + `::warning::` (بدون قرمز،
+    بدون status) چون fingerprint درخت را نمی‌توان در .gitleaksignore نوشت.
+  • شمارش یافته‌ها در GITHUB_STEP_SUMMARY و در `::error::`/`::warning::` (لاگ Actions
+    در این محیط خواندنی نیست؛ پس نتیجه باید خودش را در annotation و summary بگوید).
+- `test_security_signals_gate.py` بازنویسی و سخت‌تر شد: تساوی نسخهٔ staging با نسخهٔ
+  سیاست، وجود آرشیو+checksum، `gitleaks git`/`gitleaks dir`، `--log-opts=<baseline>..HEAD`،
+  `exit "$HISTORY_STATUS"`، نبودِ `|| true`، وجود `::warning::` و step summary،
+  و `fetch-depth: 0` در checkout همان job.
+
+۵) جهش‌ها (فایل: g45-mutations.txt در همین پوشه)
+------------------------------------------------
+M91 خط بدون ۴۰-hex           ⇒ قرمز ✅ (test_every_entry_is_an_exact_fingerprint)
+M92 خط تکراری                ⇒ قرمز ✅ (test_no_duplicate_entries)
+M93 حذف ۵۰ خط از انتها        ⇒ قرمز ✅ (test_entry_count_is_at_least_the_reviewed_baseline)
+M94 `[1-9]`→`[0-9]`           ⇒ **سبز، عمداً** — شمارهٔ خط ۰ وجود ندارد؛ جهش بی‌اثر.
+                                 نوشته شد تا کسی گیت را ناقص نداند.
+پس از بازگردانی: 3 passed · `.gitleaksignore` = 501 valid / 0 invalid.
+
+۶) آزمون محلی
+--------------
+- backend: **2614 passed, 2 skipped** (۲۶۱۰ قبل + ۳ G45 + ۱ آزمون تازهٔ G44)
+- studio gateIndexGate: ۶ passed (G45 با ستون جهش ثبت شد ⇒ کشف پویا آن را می‌بیند)
+- ruff check/format: پاک
+
+۷) چیزی که فقط CI می‌تواند ثابت کند (صادقانه)
+-----------------------------------------------
+در این sandbox نه `docker` هست نه دسترسی به asset گیت‌هاب، پس **اجرای واقعی گیتلکس
+۸.۳۰.۱ این‌جا ممکن نیست**. بنابراین:
+  • step ۴ (آزمون سیاست+synthetic) و step ۵ (اسکن تاریخچه) و انتشار
+    artifact «gitleaks-findings-metadata» باید در اجرای همین SHA دیده شوند.
+  • CI-CVE-02 (کامیت قبل از baseline = NOTE، بعد از آن = قرمز) هم فقط با همان اجرا
+    قابل اثبات است.

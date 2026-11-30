@@ -18,6 +18,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 POLICY = ROOT / ".gitleaksignore"
+# خطوط مؤثرِ بازبینی‌شده؛ با هر حذف عمدی باید با دلیل به‌روز شود (گیت G45 همین
+# عدد را سمت پایتون‌تست نگه می‌دارد).
+MIN_REVIEWED_ENTRIES = 501
 HISTORICAL_COMMIT = "c6f29449e8a55e0ed1204847357313ca0dd7a9cb"
 SIGNING_PATH = "mp-app/client/android/keystore/keystore.properties"
 EXPECTED = {
@@ -53,12 +56,29 @@ def run(args: list[str], *, env: dict[str, str], data: bytes | None = None) -> b
 def main() -> None:
     lines = [line.strip() for line in POLICY.read_text().splitlines() if line.strip() and not line.lstrip().startswith("#")]
     if len(lines) != len(set(lines)):
-        raise AssertionError("Duplicate ignore entry")
+        duplicates = sorted({line for line in lines if lines.count(line) > 1})
+        raise AssertionError(f"Duplicate ignore entry: {duplicates[:5]}")
     fingerprint = re.compile(r"^[0-9a-f]{40}:[^:]+:[a-zA-Z0-9_-]+:[1-9][0-9]*$")
-    if not all(fingerprint.fullmatch(line) for line in lines):
-        raise AssertionError("Every ignore must be an exact commit/path/rule/line fingerprint")
-    if {line for line in lines if HISTORICAL_COMMIT in line or SIGNING_PATH in line} != EXPECTED:
-        raise AssertionError("Retired-key exceptions differ from the two reviewed findings")
+    malformed = [line for line in lines if not fingerprint.fullmatch(line)]
+    if malformed:
+        # پیام کامل: این assert رمزی در دست ندارد (فقط مسیر/قاعده/خط) و اگر
+        # offending line را نگوید، سه اجرای CI قرمز می‌شود و کسی نمی‌فهمد چرا —
+        # دقیقاً همان اتفاقی که در دور ۲۵ افتاد (assert بی‌جزئیات، step بعدی skipped).
+        raise AssertionError(
+            "Every ignore must be an exact commit/path/rule/line fingerprint "
+            f"(40-hex commit required, got {len(malformed)}): {malformed[:5]}"
+        )
+    if len(lines) < MIN_REVIEWED_ENTRIES:
+        raise AssertionError(
+            f"Reviewed ignore list shrank: {len(lines)} < {MIN_REVIEWED_ENTRIES} — "
+            "removing an exception makes that finding red again; record the reason"
+        )
+    retired = {line for line in lines if HISTORICAL_COMMIT in line or SIGNING_PATH in line}
+    if retired != EXPECTED:
+        raise AssertionError(
+            "Retired-key exceptions differ from the two reviewed findings: "
+            f"missing={sorted(EXPECTED - retired)[:3]} unexpected={sorted(retired - EXPECTED)[:3]}"
+        )
     if lines.count(PUBLIC_INTEGRITY_METADATA) != 1:
         raise AssertionError("Public integrity-metadata exception must remain exact")
     if {line for line in lines if CROSSWALK_EVIDENCE_COMMIT in line} != CROSSWALK_HASH_FINDINGS:

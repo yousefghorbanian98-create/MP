@@ -234,46 +234,53 @@ def test_called_workflow_permissions_are_granted_by_the_caller():
     assert not missing, f"job صدا‌زننده این دامنه‌ها را نمی‌دهد ⇒ startup_failure: {missing}"
 
 
-def test_gitleaks_judges_new_commits_only_but_really_walks_history():
+def test_gitleaks_judges_new_commits_only_and_walks_real_history():
+    """CI-CVE-02: فقط کامیت‌های بعد از baseline داوری می‌شوند — ولی واقعاً داوری می‌شوند.
+
+    درس دور ۲۵/۲۶: این step سه بار قرمز شد و یک بار هم **هرگز اجرا نشد** (step بعدی
+    `skipped`) بدون این‌که کسی بفهمد چرا. پس این گیت فقط «وجود فلگ» را نمی‌سنجد؛
+    سه شرطِ لازم برای این‌که اسکن واقعاً رخ دهد را می‌سنجد: نسخهٔ قفل‌شده (همان که
+    `scripts/test_retired_signing_scan.py` می‌خواهد)، checkout با تاریخچهٔ کامل، و
+    داوریِ تاریخچه که واقعاً step را قرمز می‌کند.
+    """
     workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
     steps = workflow["jobs"]["stack"]["steps"]
 
     checkout = next(step for step in steps if "actions/checkout" in str(step.get("uses", "")))
     assert checkout.get("with", {}).get("fetch-depth") == 0, (
-        "بدون fetch-depth: 0، `--log-opts=<baseline>..HEAD` در CI با «bad revision» می‌شکند"
+        "بدون fetch-depth: 0، `--log-opts=<baseline>..HEAD` با «bad revision» می‌شکند"
     )
 
-    secret = next(
-        (step for step in steps if "Secret scan" in str(step.get("name", ""))),
-        None,
-    )
+    secret = next((step for step in steps if "Secret scan" in str(step.get("name", ""))), None)
     assert secret is not None, "step «Secret scan» حذف شد"
     script = str(secret.get("run", ""))
-    baseline = str(secret.get("env", {}).get("GITLEAKS_BASELINE_AT", ""))
+    env = secret.get("env", {})
+    baseline = str(env.get("GITLEAKS_BASELINE_AT", ""))
+    version = str(env.get("GITLEAKS_VERSION", ""))
     assert re.fullmatch(r"[0-9a-f]{7,40}", baseline), (
         f"GITLEAKS_BASELINE_AT معتبر نیست: {baseline!r}"
     )
-    assert "--log-opts=" in script, "تاریخچه از baseline داوری نمی‌شود"
-    assert "GITLEAKS_BASELINE_AT" in script, "متغیر baseline در فرمان استفاده نمی‌شود"
-    assert "--no-git" in script, "اجرای درخت (بدون تاریخچه) باید صریح و جدا بماند"
 
-    # درس run 46335939510: تصویر شناور (`:latest`) و مالکیت `/repo` داخل کانتینر،
-    # اسکن تاریخچه را بی‌صدا می‌شکنند. هر دو باید در workflow قفل باشند.
-    image = str(secret.get("env", {}).get("GITLEAKS_IMAGE", ""))
-    assert re.search(r":v?\d+\.\d+", image), f"تصویر گیتلکس pin نشده است: {image!r}"
-    assert "safe.directory" in script, (
-        "بدون safe.directory، git داخل کانتینر «dubious ownership» می‌دهد"
+    # نسخه باید **یکی** باشد با نسخه‌ای که اسکریپت سیاست می‌خواهد؛ وگرنه CLI قدیمی
+    # (`detect --no-git`) و جدید (`git`/`dir`) رفتار متفاوت دارند و ignore‌ها جور درنمی‌آیند.
+    policy_script = (REPO / "scripts" / "test_retired_signing_scan.py").read_text(encoding="utf-8")
+    required = re.search(r'!= "([0-9]+\.[0-9]+\.[0-9]+)"', policy_script)
+    assert required, "نسخهٔ لازم گیتلکس در اسکریپت سیاست پیدا نشد"
+    assert version == required.group(1), (
+        f"نسخهٔ گیتلکس staging ({version}) با نسخهٔ سیاست ({required.group(1)}) یکی نیست"
     )
-    assert HISTORY_LOG in script, "خروجی اسکن تاریخچه برای عیب‌یابی ذخیره نمی‌شود"
+    assert "gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" in script, "آرشیو رسمی نصب نمی‌شود"
+    assert "sha256sum --check" in script, "checksum آرشیو بررسی نمی‌شود"
+    assert "gitleaks git" in script, "CLI جدید (`gitleaks git`) استفاده نمی‌شود"
+    assert '--log-opts="${GITLEAKS_BASELINE_AT}..HEAD"' in script, (
+        "تاریخچه از baseline داوری نمی‌شود"
+    )
+    assert "gitleaks dir" in script, "اجرای درخت (جدا از تاریخچه) نیست"
+    assert 'exit "$HISTORY_STATUS"' in script, "داوری تاریخچه دیگر step را قرمز نمی‌کند"
+    assert "|| true" not in script, "`|| true` همان `--exit-code 0` با اسم دیگر است"
+    assert "::warning::" in script, "یافتهٔ درخت باید هشدار بدهد (گزارش، نه سکوت)"
+    assert "GITHUB_STEP_SUMMARY" in script, "نتیجه در step summary ثبت نمی‌شود"
 
-    upload = next(step for step in steps if "Upload evidence" in str(step.get("name", "")))
-    paths = str(upload.get("with", {}).get("path", ""))
-    assert HISTORY_LOG in paths, "لاگ اسکن تاریخچه در artifact نیست"
-
-    # «آیا baseline در همین checkout هست؟» — در jobهایی که checkout کم‌عمق دارند
-    # (مثل `backend` با fetch-depth پیش‌فرض ۱) قابل‌سنجش نیست و **نباید** قرمز کند:
-    # گیتلکس در job دیگری (`stack`) با `fetch-depth: 0` اجرا می‌شود و همان‌جا
-    # گاردِ زمانِ اجرا (`git cat-file -e` داخل step) نبودنش را با `::error::` می‌گیرد.
     exists = subprocess.run(
         ["git", "cat-file", "-e", f"{baseline}^{{commit}}"],
         cwd=REPO,

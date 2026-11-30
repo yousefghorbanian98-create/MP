@@ -50,6 +50,7 @@
 | G42 | `OFFLINE_SCOPE_HONOURED` | `mp-app/studio/tests/offlineScopeGate.test.ts` | ۷ | M84 |
 | G43 | `OFFLINE_CACHE_ENCRYPTED` | `mp-app/studio/tests/offlineCacheGate.test.ts` | ۵ | M88 |
 | G44 | `SECURITY_SIGNALS_VISIBLE` | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۶ | M89, M90 |
+| G45 | `GITLEAKS_IGNORE_WELL_FORMED` | `mp-app/backend/tests/integration/test_gitleaks_ignore_gate.py` | ۳ | M91, M92, M93 (M94 عمداً سبز) |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:

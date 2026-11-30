@@ -69,6 +69,7 @@
 | G42 | `OFFLINE_SCOPE_HONOURED` | MEM-16 — نشست فقط در `sessionStorage`، فهرست مجاز آفلاین، مرز کش سرویس‌ورکر. | `mp-app/studio/tests/offlineScopeGate.test.ts` | ۷ |
 | G43 | `OFFLINE_CACHE_ENCRYPTED` | MEM-16 — کش واقعی: کلید از رمز کاربر (PBKDF2) و فقط در حافظه؛ رکورد `{v,kdf,salt,iv,ct}`. | `mp-app/studio/tests/offlineCacheGate.test.ts` | ۵ |
 | G44 | `SECURITY_SIGNALS_VISIBLE` | CI-CVE-01/02 — CVE گزارش می‌شود نه پنهان؛ ورودیِ >۹۰ روز باز قرمز؛ گیتلکس تاریخچه را از baseline می‌پیماید. | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۶ |
+| G45 | `GITLEAKS_IGNORE_WELL_FORMED` | CI-CVE-02 — هر خط `.gitleaksignore` دقیقاً `<40-hex>:<path>:<rule>:<line>` است؛ یک خط ناقص کل اسکن را می‌شکند، نه یک finding را خاموش می‌کند. | `mp-app/backend/tests/integration/test_gitleaks_ignore_gate.py` | ۳ |
 
 ### ۲. سطح API و پذیرش
 
@@ -171,7 +172,7 @@ gh workflow run staging.yml      # یا: از ci.yml با workflow_call
 | `MEM-16` | آفلاین فقط برنامه + حضور، رمزشده، پاک پس از logout | `G42` + `G43`: مرز، رمزنگاری (کلید مشتق‌شده، هرگز ذخیره‌نشده) و پاک‌سازی ساختند. باقی: **سیم‌کشی صفحه**. |
 | `PRIV-01` | سیاست نگهداری ADR-008 پذیرفته؛ پنجره ۳۰ روز | `G13` از `SKIPPED` به **ACTIVE**: `retention.run` ردیف کهنه را redact می‌کند، ردیف تازه را نه؛ جهش `days=9999`/`days=0` قرمز. بازبین حقوقی مستقل بیرونی باقی است. |
 | `CI-CVE-01` | CVE: گزارش، نه قرمز — ۹۰ روز پادزهر | `G44`: ورودیِ >۹۰ روز باز قرمز می‌کند؛ `scripts/pip_audit_report.py` هشدار و ردیف می‌سازد. |
-| `CI-CVE-02` | گیتلکس فقط کامیت‌های تازه | `G44`: `GITLEAKS_BASELINE_AT` + `--log-opts` + اجرای جدا `--no-git` + `fetch-depth: 0`. |
+| `CI-CVE-02` | گیتلکس فقط کامیت‌های تازه | `G44`: `GITLEAKS_BASELINE_AT` + `--log-opts` + اجرای جدا درخت + `fetch-depth: 0`. `G45`: هر خط `.gitleaksignore` باید fingerprint کامل باشد (خط بی‌کامیت = اسکن نمی‌دود). |
 | `OPS-04` | کلید بازنشسته، `NEVER_REUSE`، کاربری آسیب ندیده | ردیف ماتریس `DONE` شد؛ ادعای «افشا» به «بازنشسته» تصحیح شد. |
 | `OPS-12` | مسؤول=مالک، ادمین‌ها پشتیبان، SLA همان روز کاری | ردیف `DONE` شد؛ فهرست نام‌ها سند ثابت نیست. |
 | `OPS-01` | ابر خارج از ایران، دامنهٔ `.com` | تصمیم ثبت شد ولی **سه نام** هنوز نیامده؛ `WEB-11`/`OPS-09` باز می‌مانند. |
