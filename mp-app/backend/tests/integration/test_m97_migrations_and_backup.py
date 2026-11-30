@@ -31,6 +31,9 @@ from pathlib import Path
 
 import pytest
 
+# دور ۲۶ (`G47`): آرشیو رمزگذاری‌شده است؛ تست رمز می‌دهد، قرارداد را دور نمی‌زند.
+PASSPHRASE = "correct horse battery staple"
+
 BACKEND = Path(__file__).resolve().parents[2]
 VERSIONS = BACKEND / "db" / "migrations" / "versions"
 
@@ -208,10 +211,10 @@ def test_backup_verify_and_scratch_restore(tmp_path, migrated_db) -> None:
 
     live_before = {p: (p.read_bytes() if p.exists() else None) for p in EXTRA_FILES}
 
-    archive = backup(tmp_path / "out", db_path=migrated_db)
+    archive = backup(tmp_path / "out", db_path=migrated_db, passphrase=PASSPHRASE)
     assert archive.exists() and archive.name.startswith("mp_backup_")
 
-    summary = verify(archive)
+    summary = verify(archive, PASSPHRASE)
     assert summary["tables"] == len(_schema(migrated_db))
     assert summary["alembic_revision"] == script_head(), (
         "آرشیو باید نسخهٔ مهاجرت head را حمل کند، وگرنه restore به schema قدیمی می‌برد"
@@ -220,7 +223,7 @@ def test_backup_verify_and_scratch_restore(tmp_path, migrated_db) -> None:
 
     restored = tmp_path / "restored.db"
     extras = tmp_path / "extras"
-    manifest = restore(archive, db_path=restored, extras_dir=extras)
+    manifest = restore(archive, db_path=restored, extras_dir=extras, passphrase=PASSPHRASE)
     assert manifest["files"]["mp.db"] == summary["files"]["mp.db"]
 
     assert _schema(restored) == _schema(migrated_db), "schema پس از restore عوض شده است"
@@ -241,11 +244,16 @@ def test_backup_verify_and_scratch_restore(tmp_path, migrated_db) -> None:
 
 def test_verify_rejects_a_tampered_archive(tmp_path, migrated_db) -> None:
     """آرشیوی که فقط یک بایتش فرق کند، پیش از هر نوشتن رد می‌شود (نه بعد از restore)."""
-    from scripts.backup import backup, verify
+    from scripts.backup import backup, decrypt, verify
 
-    archive = backup(tmp_path / "out", db_path=migrated_db)
+    archive = backup(tmp_path / "out", db_path=migrated_db, passphrase=PASSPHRASE)
+    # دو لایهٔ مستقل: (۱) MAC روی فایل `.enc` — گیت `G47`؛ (۲) SHA256 داخل manifest —
+    # همین تست. برای دیدن لایهٔ دوم باید اول رمزگشایی کرد.
     tampered = tmp_path / "tampered.tar.gz"
-    with tarfile.open(archive, "r:gz") as src, tarfile.open(tampered, "w:gz") as dst:
+    with (
+        tarfile.open(fileobj=io.BytesIO(decrypt(archive, PASSPHRASE))) as src,
+        tarfile.open(tampered, "w:gz") as dst,
+    ):
         for member in src.getmembers():
             handle = src.extractfile(member)
             assert handle is not None

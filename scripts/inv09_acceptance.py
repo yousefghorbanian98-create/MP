@@ -42,12 +42,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = ROOT / "mp-app" / "backend" / "api" / "routes.json"
 STUDIO_API = ROOT / "mp-app" / "studio" / "src" / "lib" / "api.ts"
-MEMBER_CROSSWALK = (
-    ROOT / "evidence" / "2026-11-27" / "INV-02" / "member-capability-crosswalk.json"
-)
-STAFF_CROSSWALK = (
-    ROOT / "evidence" / "2026-11-27" / "INV-03" / "staff-page-crosswalk.json"
-)
+MEMBER_CROSSWALK = ROOT / "evidence" / "2026-11-27" / "INV-02" / "member-capability-crosswalk.json"
+STAFF_CROSSWALK = ROOT / "evidence" / "2026-11-27" / "INV-03" / "staff-page-crosswalk.json"
 CLIENT_LIB = ROOT / "mp-app" / "client" / "lib"
 # اثبات «نقش غیرمجاز» دو منبع دارد و هر دو خوانده می‌شوند:
 #   ۱) `contract-matrix-raw.json` — سنجش زندهٔ ۲۰۲۶-۱۱-۲۱ (مولدش بیرون مخزن است)؛
@@ -57,14 +53,16 @@ CLIENT_LIB = ROOT / "mp-app" / "client" / "lib"
 DENIED_PROOF_FILES = [
     ROOT / "evidence" / "2026-11-27" / "G41" / "denied-proof.json",
 ]
+# مکمل‌های زندهٔ contract-matrix (دور ۲۶): هر دور تازه که operation اضافه می‌کند،
+# یک فایل با **تاریخ خودش** می‌سازد (`scripts/contract_matrix_supplement.py`) تا
+# snapshot ۲۰۲۶-۱۱-۲۱ بازنویسی نشود و «سنجش زنده» به «سنجشِ نوشته‌شده» تبدیل نشود.
+DENIED_PROOF_FILES += sorted(
+    (ROOT / "docs" / "MuscleParadise" / "audit" / "evidence" / "after").glob(
+        "contract-matrix-supplement-*.json"
+    )
+)
 CONTRACT_MATRIX = (
-    ROOT
-    / "docs"
-    / "MuscleParadise"
-    / "audit"
-    / "evidence"
-    / "after"
-    / "contract-matrix-raw.json"
+    ROOT / "docs" / "MuscleParadise" / "audit" / "evidence" / "after" / "contract-matrix-raw.json"
 )
 OUT_DIR = ROOT / "evidence" / "2026-11-27" / "INV-09"
 OUT_JSON = OUT_DIR / "acceptance-matrix.json"
@@ -116,9 +114,7 @@ def _contract_index() -> dict[tuple[str, str], list[dict]]:
         for record in _json(source)["rows"]:
             if "method" not in record:
                 continue
-            index.setdefault((record["method"].upper(), record["path"]), []).append(
-                record
-            )
+            index.setdefault((record["method"].upper(), record["path"]), []).append(record)
     return index
 
 
@@ -162,9 +158,7 @@ def build() -> dict:
         elif path.startswith(OPS_PREFIXES):
             claim, claim_key = (
                 "OPS",
-                path.split("/api/v1/")[-1].split("/")[0]
-                if "/api/v1/" in path
-                else path,
+                path.split("/api/v1/")[-1].split("/")[0] if "/api/v1/" in path else path,
             )
             evidence = "mp-app/backend/api/routes.json"
         elif f"/{_domain(path)}/" in studio and f"/{_tail(path)}" in studio:
@@ -259,14 +253,10 @@ def check() -> list[str]:
     data = build()
     stored = _json(OUT_JSON)
     if stored != data:
-        problems.append(
-            "acceptance-matrix.json با بازتولید نمی‌خواند — `--write` را اجرا کنید"
-        )
+        problems.append("acceptance-matrix.json با بازتولید نمی‌خواند — `--write` را اجرا کنید")
 
     if render(data) != OUT_MD.read_text(encoding="utf-8"):
-        problems.append(
-            "acceptance-matrix.md با بازتولید نمی‌خواند — `--write` را اجرا کنید"
-        )
+        problems.append("acceptance-matrix.md با بازتولید نمی‌خواند — `--write` را اجرا کنید")
 
     operations = _json(ROUTES)["operations"]
     expected = {(o["method"].upper(), o["path"]) for o in operations}
@@ -294,14 +284,12 @@ def check() -> list[str]:
     if api_only_rows - set(spec):
         missing = sorted(api_only_rows - set(spec))
         problems.append(
-            "API_ONLY بدون ورودی در api-only.json: "
-            + ", ".join(p for _, p in missing[:5])
+            "API_ONLY بدون ورودی در api-only.json: " + ", ".join(p for _, p in missing[:5])
         )
     if set(spec) - api_only_rows:
         extra = sorted(set(spec) - api_only_rows)
         problems.append(
-            "api-only.json برای مسیری که API_ONLY نیست: "
-            + ", ".join(p for _, p in extra[:5])
+            "api-only.json برای مسیری که API_ONLY نیست: " + ", ".join(p for _, p in extra[:5])
         )
 
     for row in data["operations"]:
@@ -309,14 +297,8 @@ def check() -> list[str]:
             problems.append(f"{row['path']}: سبد ناشناس {row['claim']}")
         if not row["evidence"] or not (ROOT / row["evidence"]).is_file():
             problems.append(f"{row['path']}: شاهد موجود نیست ({row['evidence']})")
-        token_guard = bool(
-            {"metrics_token", "api_token"} & set(row.get("guards") or [])
-        )
-        if (
-            row["anonymous"] != "always"
-            and not row["allowed_roles"]
-            and not token_guard
-        ):
+        token_guard = bool({"metrics_token", "api_token"} & set(row.get("guards") or []))
+        if row["anonymous"] != "always" and not row["allowed_roles"] and not token_guard:
             problems.append(f"{row['path']}: نقش مجاز خالی است (و گارد توکنی هم ندارد)")
         if row["anonymous"] != "always" and not row["denied_proof"]:
             problems.append(f"{row['path']}: اثبات نقش غیرمجاز ندارد (contract-matrix)")
@@ -343,9 +325,7 @@ def main(argv: list[str] | None = None) -> int:
             encoding="utf-8",
         )
         OUT_MD.write_text(render(data), encoding="utf-8")
-        print(
-            f"WROTE {OUT_JSON.relative_to(ROOT)} ({len(data['operations'])} operations)"
-        )
+        print(f"WROTE {OUT_JSON.relative_to(ROOT)} ({len(data['operations'])} operations)")
         print("COUNTS " + " ".join(f"{k}={v}" for k, v in data["counts"].items()))
         return 0
 

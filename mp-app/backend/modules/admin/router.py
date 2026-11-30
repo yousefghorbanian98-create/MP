@@ -5,12 +5,30 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
+from app import deployment
 from app.deps import CurrentUser, DbSession, require_permission
 from app.errors import ForbiddenError
 from modules.admin import service
 from modules.admin.schemas import AuditOut, FeatureFlagIn, FeatureFlagOut
 
-router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(require_permission())])
+_PERMISSION = Depends(require_permission())
+# هر درخواستِ admin یک شعبه اعلام می‌کند (پیش‌فرض ۱ ⇒ رفتار امروز تغییر نمی‌کند).
+_BRANCH_SCOPE = Depends(deployment.branch_scope)
+router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[_PERMISSION, _BRANCH_SCOPE])
+
+
+@router.get(
+    "/profile",
+    summary="پروفایل استقرار: small امروز، chain وقتی باشگاه زنجیره‌ای شد (دور ۲۶)",
+)
+def get_profile(db: DbSession):
+    """`G48 DEPLOYMENT_PROFILE` — پروفایل را از پرچم می‌خواند و «چه چیزی مانده» را می‌گوید.
+
+    این endpoint همان «گوشهٔ برنامه» است که مالک خواست: امروز `small` و `ready=true`؛
+    روزی که `chain_mode` روشن شود، `required` پر می‌شود و `ready=false` تا سه بند
+    انجام شوند — یعنی آپشنال‌ها با رشد باشگاه **خودشان** اجباری می‌شوند.
+    """
+    return deployment.profile_status(db)
 
 
 @router.get("/audit", response_model=list[AuditOut], summary="لاگ ممیزی (US-406)")

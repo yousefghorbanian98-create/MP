@@ -71,6 +71,8 @@
 | G44 | `SECURITY_SIGNALS_VISIBLE` | CI-CVE-01/02 — CVE گزارش می‌شود نه پنهان؛ ورودیِ >۹۰ روز باز قرمز؛ گیتلکس تاریخچه را از baseline می‌پیماید. | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۶ |
 | G45 | `GITLEAKS_IGNORE_WELL_FORMED` | CI-CVE-02 — هر خط `.gitleaksignore` دقیقاً `<40-hex>:<path>:<rule>:<line>` است؛ یک خط ناقص کل اسکن را می‌شکند، نه یک finding را خاموش می‌کند. | `mp-app/backend/tests/integration/test_gitleaks_ignore_gate.py` | ۳ |
 | G46 | `TREE_SCAN_SEPARATE_FROM_HISTORY` | CI-CVE-02 — هر اسکنی که می‌تواند قرمز کند بازهٔ `baseline..HEAD` دارد؛ اسکن درخت جدا و فقط گزارش؛ ابزارِ `workflow_dispatch` اجازهٔ اسکن نامحدود دارد ولی هرگز نمی‌تواند قرمز کند. | `mp-app/backend/tests/integration/test_gitleaks_scan_topology_gate.py` | ۴ |
+| G47 | `BACKUP_ENCRYPTED_AT_REST` | OPS-08 معوق شد ⇒ بکاپ روی همان هاست رمز می‌شود: PBKDF2-HMAC-SHA256 ۶۰۰k + SecretBox؛ بدون `MP_BACKUP_PASSPHRASE` بکاپ ساخته نمی‌شود؛ plaintext حذف. | `mp-app/backend/tests/integration/test_backup_encryption_gate.py` | ۵ |
+| G48 | `DEPLOYMENT_PROFILE` | «گوشهٔ برنامه»: `small`/`chain` از پرچم `chain_mode`؛ `small` شعبهٔ ۲ را ۴۰۳ می‌کند؛ `chain` سه بند آپشنال را اجباری می‌کند و `ready=false` می‌دهد. | `mp-app/backend/tests/integration/test_deployment_profile_gate.py` | ۵ |
 
 ### ۲. سطح API و پذیرش
 

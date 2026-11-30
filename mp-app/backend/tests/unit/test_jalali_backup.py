@@ -9,6 +9,8 @@ from pathlib import Path
 from app.jalali import format_jalali, to_gregorian, to_jalali
 from scripts.backup import backup, restore
 
+PASSPHRASE = "correct horse battery staple"  # G47: آرشیو رمزگذاری‌شده است
+
 
 def test_jalali_roundtrip_known_dates() -> None:
     # نوروز ۱۴۰۵ = ۲۰۲۶-۰۳-۲۱
@@ -33,11 +35,11 @@ def test_backup_restore_roundtrip(tmp_path: Path) -> None:
     conn.execute("INSERT INTO t VALUES (42)")
     conn.commit()
     conn.close()
-    archive = backup(tmp_path / "out", db)
+    archive = backup(tmp_path / "out", db, passphrase=PASSPHRASE)
     assert archive.exists()
     # خراب‌سازی دیتابیس و بازیابی
     db.write_bytes(b"corrupt")
-    manifest = restore(archive, db)
+    manifest = restore(archive, db, passphrase=PASSPHRASE)
     assert "mp.db" in manifest["files"]
     conn = sqlite3.connect(db)
     assert conn.execute("SELECT x FROM t").fetchone()[0] == 42

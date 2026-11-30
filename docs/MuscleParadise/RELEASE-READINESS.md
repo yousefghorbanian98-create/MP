@@ -47,14 +47,19 @@ READINESS_ROUND: 25
 | QA-03 | باز | ۳ | انتخاب و pin دستگاه/OS هدف (emulation پذیرش نیست) | ۳۰ دقیقه تصمیم + دستگاه | مالک + دستگاه |
 | QA-04 | باز | ۳ | keyboard-only + screen reader واقعی برای G10 | ۲ ساعت | کسی که دستگاه دارد |
 | QA-05 | باز | ۳ | بازبین امنیتی مستقل برای سه حملهٔ BATCH-C | ۱ روز | مالک (بازبین بیرونی) |
-| QA-07 | باز | ۳ | toolchain Android + کلید امضای جدا و build release | ۱ روز | محیط CI |
+| QA-07 | DEFERRED: flavor == "android" | ۳ | toolchain Android + کلید امضای جدا و build release | ۱ روز | محیط CI |
 | OPS-02 | باز | ۳ | workload/همزمانی واقعی برای benchmark به‌جای SQLite | ۱ روز | محیط CI |
-| OPS-08 | باز | ۳ | مقصد رمزگذاری‌شده خارج از host (S3/B2) + کلید مستقل | ۲ ساعت | مالک |
-| OPS-09 | باز | ۳ | زمان واقعی restore برای تصویب RPO/RTO (آستانهٔ فعلی ۳۶h) | ۴ ساعت | محیط CI |
-| OPS-10 | باز | ۳ | receiver بیرونی (Slack/webhook) + شاهد actor/time برای alert | ۱ ساعت | مالک |
+| OPS-08 | DEFERRED: branch_count > 1 or users > 500 | ۳ | مقصد رمزگذاری‌شده خارج از host (S3/B2) + کلید مستقل | ۲ ساعت | مالک |
+| OPS-09 | DEFERRED: branch_count > 1 or users > 500 | ۳ | زمان واقعی restore برای تصویب RPO/RTO (آستانهٔ فعلی ۳۶h) | ۴ ساعت | محیط CI |
+| OPS-10 | DEFERRED: branch_count > 1 or users > 500 | ۳ | receiver بیرونی (Slack/webhook) + شاهد actor/time برای alert | ۱ ساعت | مالک |
 | OPS-11 | بسته شد | ۳ | rollback واقعی: `compose down` سپس `up --wait` و بازگشت `/health/ready` — `evidence/2026-11-27/BATCH-G/staging-run.txt` (digest تصویر هنوز ثبت نشده: بخش registry باز است) | ۰ دقیقه اضافه (انجام شد) | محیط CI |
 
-READINESS_COUNTS: total=23 group1=4 group2=5 group3=14 closed=8 group1_open=1
+<!-- دور ۲۶ — تصمیم مالک (۲۰۲۶-۱۱-۲۹): چهار بندِ وابسته به «زنجیره‌ای شدن» آپشنال‌اند.
+     `DEFERRED: <شرط بازگشت>` در همان ستون «وضعیت» می‌نشیند؛ ستون هفتم اضافه نشد.
+     `open_required` در READINESS_COUNTS عددِ صادق است: بندهای لازم برای انتشار،
+     نه همهٔ بندهای باز. `OPS-08` با `G47` (بکاپ رمزگذاری‌شده روی همان هاست) جبران شد؛
+     ریسک باقی‌مانده در `SECURITY-REVIEW-QUEUE.md` ثبت است. `WEB-11` آپشنال نیست. -->
+READINESS_COUNTS: total=23 group1=4 group2=5 group3=14 closed=8 deferred=4 open_required=11 open_required_group3=9 group1_open=1
 
 ## چرا حدس مالک در دو جا اصلاح شد
 

@@ -1,11 +1,33 @@
 """بکاپ/بازیابی پایگاه‌داده و فایل‌های حیاتی — M23-c2 (E10).
 
 استفاده (از `mp-app/backend/`؛ در کانتینر WORKDIR همان مسیر است):
-    python scripts/backup.py backup  [--out DIR]      → فایل mp_backup_<stamp>.tar.gz
-    python scripts/backup.py verify ARCHIVE.tar.gz    → اعتبارسنجی بدون نوشتن هیچ فایل
-    python scripts/backup.py restore ARCHIVE.tar.gz [--db PATH] [--extras-to DIR]
+    MP_BACKUP_PASSPHRASE='<جملهٔ رمز>' python scripts/backup.py backup [--out DIR]
+        → یک فایل: mp_backup_<stamp>.tar.gz.enc   (هیچ tar.gz خامی نمی‌ماند)
+    python scripts/backup.py verify ARCHIVE[.enc]
+    python scripts/backup.py restore ARCHIVE[.enc] [--db PATH] [--extras-to DIR]
 
 پشتیبان: دیتابیس SQLite، registry.json، design-tokens — با SHA256 داخل manifest.
+
+# رمزنگاری (دور ۲۶ — `G47 BACKUP_ENCRYPTED_AT_REST`)
+
+مالک (۲۰۲۶-۱۱-۲۹): «با رمز عبور» — بدون فایل کلید، بدون `age`، بدون ابر. پس:
+
+  قالب فایل:  [ ۱۶ بایت salt ][ SecretBox payload: 24 nonce + ciphertext + 16 MAC ]
+
+  • `PBKDF2-HMAC-SHA256` با ۶۰۰٬۰۰۰ تکرار و `dklen=32` (OWASP 2023+).
+  • `salt` راز نیست و **دummی فایل** است؛ ثابت‌بودنش یعنی دو بکاپ با یک رمز، یک کلید.
+  • `SecretBox` (libsodium، از `PyNaCl` که از قبل در requirements است) **تصدیق اصالت**
+    دارد؛ یک بایت دست‌کاری ⇒ خطا، نه دادهٔ خراب. `openssl enc` این را ندارد.
+  • بدون `MP_BACKUP_PASSPHRASE` بکاپ **ساخته نمی‌شود** — عمداً. بکاپ plaintext بدتر
+    از «بکاپ امروز ساخته نشد» است، چون کسی نمی‌فهمد.
+  • رمز هرگز نوشته نمی‌شود: نه در فایل، نه در manifest، نه در لاگ.
+
+# آنچه این لایه **نیست**
+
+اگر سرور هک شود **و** env خوانده شود، بکاپ باز می‌شود؛ همچنین کسی که نسخهٔ قدیمی
+backup.py را اجرا کند. یعنی این یک لایهٔ واقعی است، نه سپر کامل. سپر کامل = کلید
+بیرون از سرور، که همان `OPS-08` است و مالک آن را `DEFERRED` کرد. این محدودیت در
+`docs/MuscleParadise/SECURITY-REVIEW-QUEUE.md` ثبت شده است.
 
 چرا `--extras-to` و `verify` (M97): OPS-RUNBOOK ماهانه یک «تمرین restore روی محیط
 scratch» را لازم می‌داند، ولی `restore` فایل‌های الحاقی را همیشه در مسیرهای
@@ -30,6 +52,9 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 
+from nacl.exceptions import CryptoError
+from nacl.secret import SecretBox
+
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DB = BACKEND_DIR / "mp.db"
 _SHARED_TOKENS = BACKEND_DIR.parent / "shared" / "design-tokens.json"
@@ -42,6 +67,63 @@ EXTRA_FILES = [
     _SHARED_TOKENS,
 ]
 _ARCHIVE_FILES = {"manifest.json", "mp.db", *(path.name for path in EXTRA_FILES)}
+
+# --- رمزنگاری در حالت سکون (G47) ---
+SALT_SIZE = 16
+KDF_ITERATIONS = 600_000
+KEY_SIZE = 32  # اندازهٔ کلید SecretBox
+MIN_PASSPHRASE = 12
+ENCRYPTED_SUFFIX = ".enc"
+PASSPHRASE_ENV = "MP_BACKUP_PASSPHRASE"  # noqa: S105 — نام متغیر، نه مقدار رمز
+
+
+class PassphraseError(RuntimeError):
+    """رمز نبود/کوتاه بود — بکاپ plaintext ساخته نمی‌شود."""
+
+
+def passphrase_from_env() -> str:
+    """رمز را از env می‌خواند؛ نبودش **خطا** است، نه بکاپ بدون رمز."""
+    value = os.environ.get(PASSPHRASE_ENV, "")
+    if not value:
+        raise PassphraseError(
+            f"{PASSPHRASE_ENV} تنظیم نشده است. بکاپ رمزگذاری‌نشده ساخته نمی‌شود؛ "
+            "مقدار را در GitHub Secrets / env سرور بگذارید (G47)."
+        )
+    if len(value) < MIN_PASSPHRASE:
+        raise PassphraseError(
+            f"{PASSPHRASE_ENV} کوتاه‌تر از {MIN_PASSPHRASE} نویسه است — یک جملهٔ رمز بلندتر بگذارید."
+        )
+    return value
+
+
+def _derive_key(passphrase: str, salt: bytes) -> bytes:
+    return hashlib.pbkdf2_hmac(
+        "sha256", passphrase.encode("utf-8"), salt, KDF_ITERATIONS, dklen=KEY_SIZE
+    )
+
+
+def encrypt(archive: Path, passphrase: str, destination: Path | None = None) -> Path:
+    """آرشیو را رمز می‌کند و **plaintext را حذف می‌کند** (نه اینکه بماند)."""
+    salt = os.urandom(SALT_SIZE)
+    box = SecretBox(_derive_key(passphrase, salt))
+    out = destination or archive.with_name(archive.name + ENCRYPTED_SUFFIX)
+    out.write_bytes(salt + box.encrypt(archive.read_bytes()))
+    archive.unlink()  # حذف plaintext: `G47` روی همین خط سنجیده می‌شود
+    return out
+
+
+def decrypt(encrypted: Path, passphrase: str) -> bytes:
+    """برمی‌گرداند بایت‌ها؛ دست‌کاری یا رمز غلط ⇒ خطا (MAC)، نه دادهٔ خراب."""
+    raw = encrypted.read_bytes()
+    if len(raw) <= SALT_SIZE:
+        raise ValueError(f"encrypted backup is truncated: {encrypted}")
+    salt, payload = raw[:SALT_SIZE], raw[SALT_SIZE:]
+    try:
+        return SecretBox(_derive_key(passphrase, salt)).decrypt(payload)
+    except CryptoError as exc:
+        raise ValueError(
+            "cannot decrypt backup: wrong passphrase or tampered file (authenticity check failed)"
+        ) from exc
 
 
 def _sha256(path: Path) -> str:
@@ -88,23 +170,52 @@ def _snapshot_sqlite(source_path: Path, snapshot_path: Path) -> None:
             source.close()
 
 
-def backup(out_dir: Path, db_path: Path = DEFAULT_DB) -> Path:
+def backup(out_dir: Path, db_path: Path = DEFAULT_DB, passphrase: str | None = None) -> Path:
+    """بکاپ → **یک** فایل `.enc` در `out_dir`؛ هیچ tar.gz/plaintext باقی نمی‌ماند.
+
+    رمز یا از آرگومان می‌آید یا از `MP_BACKUP_PASSPHRASE`. نبودش خطاست: بکاپِ
+    رمزنشده بدتر از بکاپِ نساخته است، چون دیده نمی‌شود.
+    """
+    secret = passphrase or passphrase_from_env()
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
-    archive = out_dir / f"mp_backup_{stamp}.tar.gz"
     manifest = {"created_at": stamp, "files": {}}
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
-        _snapshot_sqlite(db_path, tmp_path / "mp.db")
-        manifest["files"]["mp.db"] = _sha256(tmp_path / "mp.db")
+        # آرشیوِ خام هرگز داخل out_dir ساخته نمی‌شود؛ همان‌جا (tmp) هم پاک می‌شود.
+        plain = tmp_path / f"mp_backup_{stamp}.tar.gz"
+        work = tmp_path / "stage"
+        work.mkdir()
+        _snapshot_sqlite(db_path, work / "mp.db")
+        manifest["files"]["mp.db"] = _sha256(work / "mp.db")
         for path in EXTRA_FILES:
             if path.is_file():
-                shutil.copy2(path, tmp_path / path.name)
-                manifest["files"][path.name] = _sha256(tmp_path / path.name)
-        (tmp_path / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-        with tarfile.open(archive, "w:gz") as tar:
-            for item in tmp_path.iterdir():
+                shutil.copy2(path, work / path.name)
+                manifest["files"][path.name] = _sha256(work / path.name)
+        (work / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        with tarfile.open(plain, "w:gz") as tar:
+            for item in work.iterdir():
                 tar.add(item, arcname=item.name)
+        # خروجی نهایی در out_dir ساخته می‌شود؛ plaintext در همان لحظه حذف می‌شود.
+        return encrypt(plain, secret, destination=out_dir / (plain.name + ENCRYPTED_SUFFIX))
+
+
+def _plaintext_archive(archive: Path, tmp_path: Path, passphrase: str | None) -> Path:
+    """ورودی می‌تواند `.enc` (جاری) یا `.tar.gz` قدیمی باشد.
+
+    آرشیوهای plain فقط برای سازگاری خوانده می‌شوند؛ **نوشته** نمی‌شوند. اگر رمز
+    داده شود ولی فایل plain باشد، خطا نیست — ولی هشدار روی stderr می‌رود تا کسی
+    فکر نکند این مسیر «رمزگذاری‌شده» است.
+    """
+    if archive.suffix == ENCRYPTED_SUFFIX:
+        secret = passphrase or passphrase_from_env()
+        restored = tmp_path / (archive.name[: -len(ENCRYPTED_SUFFIX)])
+        restored.write_bytes(decrypt(archive, secret))
+        return restored
+    print(
+        f"warning: {archive.name} رمزگذاری نشده است (آرشیو قدیمی) — G47 آرشیو plain نمی‌سازد",
+        file=sys.stderr,
+    )
     return archive
 
 
@@ -185,7 +296,7 @@ def _validated_bundle(archive: Path, tmp_path: Path) -> dict:
     return manifest
 
 
-def verify(archive: Path) -> dict:
+def verify(archive: Path, passphrase: str | None = None) -> dict:
     """آرشیو را می‌خواند و صحت hash/manifest/SQLite را گزارش می‌دهد — بدون هیچ نوشتن.
 
     برای تمرین ماهانهٔ OPS-RUNBOOK و برای «آیا این آرشیو اصلاً قابل restore است؟»
@@ -193,7 +304,7 @@ def verify(archive: Path) -> dict:
     """
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
-        manifest = _validated_bundle(archive, tmp_path)
+        manifest = _validated_bundle(_plaintext_archive(archive, tmp_path, passphrase), tmp_path)
         checked_db = tmp_path / "checked.db"
         _snapshot_sqlite(tmp_path / "mp.db", checked_db)
         with sqlite3.connect(checked_db) as con:
@@ -221,7 +332,12 @@ def verify(archive: Path) -> dict:
     }
 
 
-def restore(archive: Path, db_path: Path = DEFAULT_DB, extras_dir: Path | None = None) -> dict:
+def restore(
+    archive: Path,
+    db_path: Path = DEFAULT_DB,
+    extras_dir: Path | None = None,
+    passphrase: str | None = None,
+) -> dict:
     """بازیابی؛ `extras_dir` مسیر فایل‌های الحاقی را به محل موقت تغییر می‌دهد.
 
     بدون `extras_dir` رفتار تاریخی (نوشتن در مسیرهای اصلی) حفظ می‌شود تا
@@ -229,7 +345,7 @@ def restore(archive: Path, db_path: Path = DEFAULT_DB, extras_dir: Path | None =
     """
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
-        manifest = _validated_bundle(archive, tmp_path)
+        manifest = _validated_bundle(_plaintext_archive(archive, tmp_path, passphrase), tmp_path)
 
         # Re-validate the restored database before replacing the operator's file.
         validated_db = tmp_path / "validated.db"
@@ -263,8 +379,12 @@ def main(argv: list[str] | None = None) -> int:
     verify_parser.add_argument("archive", type=Path)
     args = parser.parse_args(argv)
     if args.cmd == "backup":
-        path = backup(args.out, args.db)
-        print(f"backup created: {path}")
+        try:
+            path = backup(args.out, args.db)
+        except PassphraseError as exc:
+            print(f"::error::{exc}", file=sys.stderr)
+            return 2
+        print(f"backup created (encrypted, AES-256 via SecretBox): {path}")
     elif args.cmd == "verify":
         summary = verify(args.archive)
         print(

@@ -42,7 +42,10 @@ VR = _validator()
 def _write(
     tmp_path: Path,
     body: str,
-    counts: str = "total=1 group1=0 group2=1 group3=0 closed=0 group1_open=0",
+    counts: str = (
+        "total=1 group1=0 group2=1 group3=0 closed=0 deferred=0 "
+        "open_required=1 open_required_group3=0 group1_open=0"
+    ),
 ) -> Path:
     path = tmp_path / "readiness.md"
     path.write_text(
@@ -123,7 +126,12 @@ def test_group_one_closure_needs_an_existing_evidence_file(tmp_path: Path):
 def test_wrong_counts_are_rejected(tmp_path: Path):
     body = "| OPS-01 | باز | ۲ | تصمیم مکتوب دربارهٔ host و TLS تولید | ۳۰ دقیقه | مالک |\n"
     problems = VR.check(
-        _write(tmp_path, body, "total=9 group1=0 group2=9 group3=0 closed=9 group1_open=0")
+        _write(
+            tmp_path,
+            body,
+            "total=9 group1=0 group2=9 group3=0 closed=9 deferred=0 "
+            "open_required=0 open_required_group3=0 group1_open=0",
+        )
     )
     assert any("READINESS_COUNTS" in problem for problem in problems), problems
 
@@ -153,3 +161,46 @@ def test_sync_cannot_bypass_the_gate(tmp_path: Path):
     path.write_text(broken, encoding="utf-8")
 
     assert VR.main(["--readiness", str(path), "--sync"]) == 1
+
+
+def _row(body: str, counts: str) -> list[str]:
+    return VR.check(_write(Path("/tmp"), body, counts))
+
+
+def test_deferred_row_without_a_return_condition_is_rejected(tmp_path: Path):
+    """`DEFERRED` بی‌شرط = حذفِ بند با ظاهر نگه‌داشتنش (همان تلهٔ درس ۸)."""
+    body = "| OPS-09 | DEFERRED: | ۳ | زمان واقعی restore برای تصویب RPO/RTO | ۴ ساعت | مالک |\n"
+    path = _write(
+        tmp_path,
+        body,
+        "total=1 group1=0 group2=0 group3=1 closed=0 deferred=1 "
+        "open_required=0 open_required_group3=0 group1_open=0",
+    )
+    problems = VR.check(path)
+    assert any("DEFERRED بدون شرط بازگشت" in problem for problem in problems), problems
+
+
+def test_deferred_row_with_a_condition_is_counted_not_required():
+    """`DEFERRED` بند را **لازم** نمی‌کند، ولی از سند هم حذف نمی‌کند."""
+    rows = VR._rows(READINESS.read_text(encoding="utf-8"))
+    counts = VR._counts(rows)
+    assert counts["deferred"] >= 4, counts
+    assert counts["open_required"] == counts["total"] - counts["closed"] - counts["deferred"]
+    # بندهای معوقِ همین دور، دقیقاً همان چهار بندی هستند که مالک آپشنال کرد.
+    deferred = {row["id"] for row in rows if VR._is_deferred(row)}
+    assert {"OPS-08", "OPS-09", "OPS-10", "QA-07"} <= deferred, deferred
+    for row in rows:
+        if VR._is_deferred(row):
+            assert len(VR._deferred_condition(row)) >= 10, row
+
+
+def test_a_deferred_row_cannot_be_counted_as_closed(tmp_path: Path):
+    body = "| OPS-09 | DEFERRED: branch_count > 1 · بسته شد | ۳ | زمان واقعی restore | ۴ ساعت | مالک |\n"
+    path = _write(
+        tmp_path,
+        body,
+        "total=1 group1=0 group2=0 group3=1 closed=1 deferred=1 "
+        "open_required=0 open_required_group3=0 group1_open=0",
+    )
+    problems = VR.check(path)
+    assert any("هم «بسته شد» هم «DEFERRED»" in problem for problem in problems), problems

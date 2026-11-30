@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-11-30T10:40:01Z",
+  "measured_by": "scripts/contract_matrix_supplement.py (TestClient، بدون mock)",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/profile"
+    }
+  ],
+  "rows": [
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": "coach",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": "admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": "super_admin",
+      "status": 200,
+      "classification": "allowed"
+    }
+  ]
+}

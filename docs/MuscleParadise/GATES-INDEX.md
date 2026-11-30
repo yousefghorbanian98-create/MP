@@ -45,13 +45,15 @@
 | G37 | `CARD_TO_CARD_ONLY` | `mp-app/backend/tests/integration/test_card_to_card_gate.py` | ۷ | M70, M72, M73 |
 | G38 | `TELEMETRY_MINIMUM` | `mp-app/backend/tests/integration/test_telemetry_minimum_gate.py` | ۴ | M71 |
 | G39 | `FAMILY_AUDIT_COMPLETE` | `mp-app/backend/tests/integration/test_family_audit_gate.py` | ۱۰ | M74, M75 |
-| G40 | `RELEASE_READINESS_HONEST` | `mp-app/backend/tests/integration/test_release_readiness_gate.py` | ۱۲ | M78…M82 |
+| G40 | `RELEASE_READINESS_HONEST` | `mp-app/backend/tests/integration/test_release_readiness_gate.py` | ۱۵ | M78…M82 + M107, M108 |
 | G41 | `PUSH_VAPID_BINDING` | `mp-app/backend/tests/integration/test_push_vapid_gate.py` | ۶ | M83 |
 | G42 | `OFFLINE_SCOPE_HONOURED` | `mp-app/studio/tests/offlineScopeGate.test.ts` | ۷ | M84 |
 | G43 | `OFFLINE_CACHE_ENCRYPTED` | `mp-app/studio/tests/offlineCacheGate.test.ts` | ۵ | M88 |
 | G44 | `SECURITY_SIGNALS_VISIBLE` | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۶ | M89, M90 |
 | G45 | `GITLEAKS_IGNORE_WELL_FORMED` | `mp-app/backend/tests/integration/test_gitleaks_ignore_gate.py` | ۳ | M91, M92, M93 (M94 عمداً سبز) |
 | G46 | `TREE_SCAN_SEPARATE_FROM_HISTORY` | `mp-app/backend/tests/integration/test_gitleaks_scan_topology_gate.py` | ۴ | M95, M96, M97, M98 (+M99 کنترلی) |
+| G47 | `BACKUP_ENCRYPTED_AT_REST` | `mp-app/backend/tests/integration/test_backup_encryption_gate.py` | ۵ | M100, M101, M102, M103 |
+| G48 | `DEPLOYMENT_PROFILE` | `mp-app/backend/tests/integration/test_deployment_profile_gate.py` | ۵ | M104, M105, M106 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:

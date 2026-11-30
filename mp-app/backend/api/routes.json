@@ -12,6 +12,7 @@
   "/api/v1/admin/permissions",
   "/api/v1/admin/permissions/known",
   "/api/v1/admin/permissions/{grant_id}",
+  "/api/v1/admin/profile",
   "/api/v1/admin/retention",
   "/api/v1/admin/retention/run",
   "/api/v1/admin/users",
@@ -468,6 +469,29 @@
     "super_admin"
    ],
    "always_roles": [
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/profile",
+   "operationId": "get_profile_api_v1_admin_profile_get",
+   "tags": [
+    "admin"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "manager",
+    "admin",
     "super_admin"
    ],
    "anonymous": "never"

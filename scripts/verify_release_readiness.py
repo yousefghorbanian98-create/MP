@@ -18,6 +18,20 @@
    می‌شود، ولی ردیفِ گروه ۱ بدون بستن/دلیل قرمز است.
 ۴. `READINESS_COUNTS` اعلامی با شمارش واقعی بخواند.
 
+# واژهٔ `DEFERRED` (دور ۲۶)
+
+مالک (۲۰۲۶-۱۱-۲۹) گفت چهار بندِ وابسته به «زنجیره‌ای شدن» **آپشنال** باشند. سه گزینه
+بود: حذف از خط انتشار (بدترین: بند گم می‌شود)، `DEFERRED` با شرط بازگشت، یا
+`DEFERRED` + گیت. گزینهٔ دوم انتخاب شد: ردیف می‌ماند، ولی با
+`DEFERRED: <شرط بازگشت>` در همان ستون «وضعیت».
+
+چرا در همان ستون و نه ستون هفتم: ۲۳ ردیف باید بازنویسی می‌شد و پارسر شش‌ستونی
+می‌شکست. یک واژه، صفر تغییر ساختاری.
+
+`open_required` = بندهایی که **واقعاً** برای انتشار لازم‌اند (نه بسته، نه DEFERRED).
+این عدد صادق است؛ «۱۵ بند باز» در برابر «۱۱ بند لازم» فرق دارد و تصمیم مالک همین
+تفاوت را می‌خواست.
+
 # چه چیزی را ادعا نمی‌کند
 
 این‌که تخمین هزینه درست است؛ هزینه تخمین انسانی است. آنچه ماشینی سنجیده می‌شود حضور
@@ -92,6 +106,43 @@ def _rows(text: str) -> list[dict[str, str]]:
     return rows
 
 
+DEFERRED_PREFIX = "DEFERRED:"
+DEFERRED_MIN_CONDITION = 10
+
+
+def _is_closed(row: dict[str, str]) -> bool:
+    return "بسته شد" in row["status"]
+
+
+def _is_deferred(row: dict[str, str]) -> bool:
+    return row["status"].strip().startswith(DEFERRED_PREFIX)
+
+
+def _deferred_condition(row: dict[str, str]) -> str:
+    return row["status"].split(DEFERRED_PREFIX, 1)[1].strip() if _is_deferred(row) else ""
+
+
+def _counts(rows: list[dict[str, str]]) -> dict[str, int]:
+    """یک منبع برای `check` و `--sync` — دو پیاده‌سازی، دو حقیقت."""
+    return {
+        "total": len(rows),
+        "group1": sum(1 for r in rows if r["group"] == "۱"),
+        "group2": sum(1 for r in rows if r["group"] == "۲"),
+        "group3": sum(1 for r in rows if r["group"] == "۳"),
+        "closed": sum(1 for r in rows if _is_closed(r)),
+        "deferred": sum(1 for r in rows if _is_deferred(r)),
+        # بندِ لازم = نه بسته، نه معوق. تفاوت این عدد با «باز» همان چیزی است که
+        # دور ۲۶ صادق کرد.
+        "open_required": sum(1 for r in rows if not _is_closed(r) and not _is_deferred(r)),
+        "open_required_group3": sum(
+            1 for r in rows if r["group"] == "۳" and not _is_closed(r) and not _is_deferred(r)
+        ),
+        # گروه ۱ فقط وقتی «خالی» است که هیچ ردیف بازی در آن نماند؛ عدد بسته‌ها
+        # به‌تنهایی گمراه‌کننده است (سه بند بسته ≠ گروه خالی).
+        "group1_open": sum(1 for r in rows if r["group"] == "۱" and not _is_closed(r)),
+    }
+
+
 def check(readiness: Path = READINESS) -> list[str]:
     problems: list[str] = []
     if not readiness.is_file():
@@ -107,19 +158,27 @@ def check(readiness: Path = READINESS) -> list[str]:
     if len(seen) != len(rows):
         problems.append("ردیف تکراری در فایل آمادگی")
     for missing in sorted(expected - seen):
-        problems.append(
-            f"{missing}: در ماتریس/حسابرسی بیرونی است ولی در RELEASE-READINESS نیست"
-        )
+        problems.append(f"{missing}: در ماتریس/حسابرسی بیرونی است ولی در RELEASE-READINESS نیست")
     for extra in sorted(seen - expected):
         # ردیفِ بسته‌شده تاریخی است: بند از ماتریس بیرون رفته چون DONE شده، ولی سند
         # باید نشان دهد **چطور** بسته شد. فقط ردیفِ بازِ اضافی خطاست.
         row = next(r for r in rows if r["id"] == extra)
-        if "بسته شد" not in row["status"]:
-            problems.append(
-                f"{extra}: در RELEASE-READINESS هست ولی در ماتریس/حسابرسی بیرونی نیست"
-            )
+        if not _is_closed(row) and not _is_deferred(row):
+            problems.append(f"{extra}: در RELEASE-READINESS هست ولی در ماتریس/حسابرسی بیرونی نیست")
 
-    # ۲. ستون‌ها
+    # ۲. وضعیت: واژگان بسته + شرط بازگشت اجباری
+    for row in rows:
+        if _is_deferred(row):
+            condition = _deferred_condition(row)
+            if len(condition) < DEFERRED_MIN_CONDITION:
+                problems.append(
+                    f"{row['id']}: DEFERRED بدون شرط بازگشت — «DEFERRED: <شرط>» لازم است، "
+                    "وگرنه بند برای همیشه گم می‌شود"
+                )
+            if _is_closed(row):
+                problems.append(f"{row['id']}: هم «بسته شد» هم «DEFERRED» — یکی را انتخاب کن")
+
+    # ۳. ستون‌ها
     for row in rows:
         if row["group"] not in GROUPS:
             problems.append(f"{row['id']}: گروه «{row['group']}» از واژگان نیست")
@@ -132,11 +191,8 @@ def check(readiness: Path = READINESS) -> list[str]:
 
         # ۳. قاعدهٔ گروه ۱
         if row["group"] == "۱":
-            closed = "بسته شد" in row["status"]
-            reason = (
-                "دلیل:" in row["status"]
-                and len(row["status"].split("دلیل:", 1)[1]) >= 10
-            )
+            closed = _is_closed(row)
+            reason = "دلیل:" in row["status"] and len(row["status"].split("دلیل:", 1)[1]) >= 10
             if not (closed or reason):
                 problems.append(
                     f"{row['id']}: گروه ۱ بدون «بسته شد» یا «دلیل:» — یا ببند یا دلیل بنویس"
@@ -151,18 +207,7 @@ def check(readiness: Path = READINESS) -> list[str]:
     if not declared:
         problems.append("خط READINESS_COUNTS وجود ندارد")
     else:
-        computed = {
-            "total": len(rows),
-            "group1": sum(1 for r in rows if r["group"] == "۱"),
-            "group2": sum(1 for r in rows if r["group"] == "۲"),
-            "group3": sum(1 for r in rows if r["group"] == "۳"),
-            "closed": sum(1 for r in rows if "بسته شد" in r["status"]),
-            # گروه ۱ فقط وقتی «خالی» است که هیچ ردیف بازی در آن نماند؛ عدد بسته‌ها
-            # به‌تنهایی گمراه‌کننده است (سه بند بسته ≠ گروه خالی).
-            "group1_open": sum(
-                1 for r in rows if r["group"] == "۱" and "بسته شد" not in r["status"]
-            ),
-        }
+        computed = _counts(rows)
         expected_line = " ".join(f"{key}={value}" for key, value in computed.items())
         if declared.group(1).strip() != expected_line:
             problems.append(
@@ -177,16 +222,7 @@ def _sync_counts(path: Path | None = None) -> None:
     path = path or READINESS
     text = path.read_text(encoding="utf-8")
     rows = _rows(text)
-    computed = {
-        "total": len(rows),
-        "group1": sum(1 for r in rows if r["group"] == "۱"),
-        "group2": sum(1 for r in rows if r["group"] == "۲"),
-        "group3": sum(1 for r in rows if r["group"] == "۳"),
-        "closed": sum(1 for r in rows if "بسته شد" in r["status"]),
-        "group1_open": sum(
-            1 for r in rows if r["group"] == "۱" and "بسته شد" not in r["status"]
-        ),
-    }
+    computed = _counts(rows)
     line = "READINESS_COUNTS: " + " ".join(f"{k}={v}" for k, v in computed.items())
     text = re.sub(r"^READINESS_COUNTS: .+$", line, text, count=1, flags=re.MULTILINE)
     path.write_text(text, encoding="utf-8")
@@ -195,9 +231,7 @@ def _sync_counts(path: Path | None = None) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="G40 release readiness")
     parser.add_argument("--readiness", type=Path, default=READINESS)
-    parser.add_argument(
-        "--sync", action="store_true", help="READINESS_COUNTS را از ردیف‌ها بنویس"
-    )
+    parser.add_argument("--sync", action="store_true", help="READINESS_COUNTS را از ردیف‌ها بنویس")
     args = parser.parse_args(argv)
     if args.sync:
         _sync_counts(args.readiness)
@@ -212,9 +246,12 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     rows = _rows(args.readiness.read_text(encoding="utf-8"))
     groups = {g: sum(1 for r in rows if r["group"] == g) for g in GROUPS}
+    counts = _counts(rows)
     print(
         "READINESS OK: "
-        f"{len(rows)} بند بیرونی · گروه۱={groups['۱']} گروه۲={groups['۲']} گروه۳={groups['۳']}"
+        f"{counts['total']} بند بیرونی · گروه۱={groups['۱']} گروه۲={groups['۲']} "
+        f"گروه۳={groups['۳']} · بسته={counts['closed']} · DEFERRED={counts['deferred']} · "
+        f"لازم={counts['open_required']} (گروه۳: {counts['open_required_group3']})"
     )
     return 0
 
