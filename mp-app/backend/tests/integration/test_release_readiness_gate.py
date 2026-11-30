@@ -163,10 +163,6 @@ def test_sync_cannot_bypass_the_gate(tmp_path: Path):
     assert VR.main(["--readiness", str(path), "--sync"]) == 1
 
 
-def _row(body: str, counts: str) -> list[str]:
-    return VR.check(_write(Path("/tmp"), body, counts))
-
-
 def test_deferred_row_without_a_return_condition_is_rejected(tmp_path: Path):
     """`DEFERRED` بی‌شرط = حذفِ بند با ظاهر نگه‌داشتنش (همان تلهٔ درس ۸)."""
     body = "| OPS-09 | DEFERRED: | ۳ | زمان واقعی restore برای تصویب RPO/RTO | ۴ ساعت | مالک |\n"

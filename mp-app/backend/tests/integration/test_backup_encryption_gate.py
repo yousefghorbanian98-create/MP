@@ -142,8 +142,8 @@ def test_tampering_is_detected_not_silently_ignored(populated_db: Path, tmp_path
     """
     archive = BACKUP_MODULE.backup(tmp_path / "out", populated_db, passphrase=PASSPHRASE)
     raw = bytearray(archive.read_bytes())
-    raw[SALT_SIZE_MARK := BACKUP_MODULE.SALT_SIZE + 30] ^= 0x01  # داخل nonce/ciphertext
-    assert SALT_SIZE_MARK > 0
+    tamper_offset = BACKUP_MODULE.SALT_SIZE + 30  # داخل nonce/ciphertext، نه در salt
+    raw[tamper_offset] ^= 0x01
     tampered = tmp_path / "tampered.enc"
     tampered.write_bytes(raw)
 
@@ -173,3 +173,36 @@ def test_passphrase_is_never_written_into_the_backup(populated_db: Path, tmp_pat
     assert blob[: BACKUP_MODULE.SALT_SIZE] != second.read_bytes()[: BACKUP_MODULE.SALT_SIZE]
 
     os.environ.pop(BACKUP_MODULE.PASSPHRASE_ENV, None)  # هیچ env ای جا نمی‌ماند
+
+
+def test_every_place_that_runs_backup_supplies_a_passphrase():
+    """۶) هر جا که `backup.py backup` صدا زده می‌شود، رمز دارد — وگرنه حلقهٔ شکست.
+
+    این تست از یک شکست واقعی CI آمد (run 46403695429): drill در `staging.yml`
+    بدون رمز اجرا می‌شد و `G47` عمداً خطا داد. دو حالت درست وجود دارد و هر دو باید
+    صریح باشند:
+
+      • drill (دادهٔ ساختگی) ⇒ رمزِ drill در همان step، نه Secret مالک؛
+      • استقرار واقعی ⇒ `${MP_BACKUP_PASSPHRASE:?…}` در compose، تا `up` بدون رمز
+        بالا نیاید (یک خطای صریح، نه حلقهٔ شبانه).
+    """
+    workflows = REPO / ".github" / "workflows"
+    for path in sorted(workflows.glob("*.yml")):
+        text = path.read_text(encoding="utf-8")
+        if "backup.py backup" not in text:
+            continue
+        assert "MP_BACKUP_PASSPHRASE" in text, (
+            f"{path.name}: `backup.py backup` بدون رمز — بکاپ ساخته نمی‌شود و job شکست می‌خورد"
+        )
+
+    for compose_path in (
+        REPO / "mp-app" / "infra" / "docker-compose.yml",
+        REPO / "mp-app" / "deploy" / "docker-compose.yml",
+    ):
+        text = compose_path.read_text(encoding="utf-8")
+        if "backup.py backup" not in text:
+            continue
+        assert "MP_BACKUP_PASSPHRASE:?" in text, (
+            f"{compose_path.parent.name}/docker-compose.yml: سرویس backup رمز را الزامی نمی‌کند "
+            "⇒ هر شب یک شکستِ بی‌صدا"
+        )

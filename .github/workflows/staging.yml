@@ -160,14 +160,31 @@ jobs:
           $COMPOSE exec -T backend alembic current
 
       - name: Backup → verify → restore drill (OPS-07)
+        # G47 (دور ۲۶): بکاپ بدون رمز ساخته نمی‌شود. این drill رمزِ **خودش** را
+        # همان لحظه می‌سازد، چون هدفش اثباتِ *مکانیزم* است، نه حفاظت از دادهٔ واقعی
+        # (دادهٔ staging ساختگی است و container بعد از job می‌رود). رمزِ واقعیِ مالک
+        # (`MP_BACKUP_PASSPHRASE` در GitHub Secrets) فقط برای بکاپ‌های واقعی است و
+        # هیچ‌جا در این فایل نوشته نمی‌شود — نه در لاگ، نه در env سرور.
+        # اگر این drill از رمزِ واقعی استفاده می‌کرد، هر fork/PR به Secret نیاز
+        # داشت و مسیر «بدون رمز بساز» دوباره باز می‌شد.
+        env:
+          MP_BACKUP_PASSPHRASE: drill-only-passphrase-not-a-secret
         run: |
           set -euo pipefail
-          $COMPOSE exec -T backend python scripts/backup.py backup \
-            --db /data/mp.db --out /backups
-          ARCHIVE=$($COMPOSE exec -T backend sh -c 'ls -1t /backups/*.tar.gz | head -1' | tr -d '\r')
+          echo "drill passphrase: میزبانِ staging، رمز فقط برای اثبات مکانیزم (نه دادهٔ واقعی)"
+          $COMPOSE exec -T -e MP_BACKUP_PASSPHRASE="$MP_BACKUP_PASSPHRASE" backend \
+            python scripts/backup.py backup --db /data/mp.db --out /backups
+          ARCHIVE=$($COMPOSE exec -T backend sh -c 'ls -1t /backups/*.enc | head -1' | tr -d '\r')
           echo "archive: $ARCHIVE"
-          $COMPOSE exec -T backend python scripts/backup.py verify "$ARCHIVE"
-          $COMPOSE exec -T backend python scripts/backup.py restore "$ARCHIVE" --db /tmp/restored.db
+          if $COMPOSE exec -T backend sh -c 'ls -1 /backups/*.tar.gz 2>/dev/null | head -1' | grep -q .; then
+            echo "::error::G47 نقض شد: آرشیو plaintext در /backups مانده است"
+            exit 1
+          fi
+          echo "G47: هیچ .tar.gz خامی در /backups نیست ✓"
+          $COMPOSE exec -T -e MP_BACKUP_PASSPHRASE="$MP_BACKUP_PASSPHRASE" backend \
+            python scripts/backup.py verify "$ARCHIVE"
+          $COMPOSE exec -T -e MP_BACKUP_PASSPHRASE="$MP_BACKUP_PASSPHRASE" backend \
+            python scripts/backup.py restore "$ARCHIVE" --db /tmp/restored.db
           $COMPOSE cp mp-app/infra/staging_probe.py backend:/tmp/staging_probe.py
           $COMPOSE exec -T backend python /tmp/staging_probe.py restore /data/mp.db /tmp/restored.db
 
