@@ -257,8 +257,13 @@ jobs:
           # مخصوص اسکنِ تاریخچه است. نتیجه در status جدا و در summary می‌آید، پس
           # «دیده می‌شود» بدون این‌که تصمیمی را که گرفته نشده اجرا کند.
           note "— درخت فعلی جدا (بدون تاریخچه) —"
+          # عمداً با همان فراخوانیِ اثبات‌شدهٔ دور ۲۲ (بدون `-w` و بدون
+          # ignore-path) اجرا می‌شود: این اجرا فقط **گزارش** است و نباید خودش
+          # منبع خطای ابزار شود (دور ۲۵: با فلگ‌های اضافی، اسکن درخت با کد ۱ و
+          # بدون هیچ یافته‌ای برمی‌گشت).
           TREE_STATUS=0
-          gitleaks_run detect --source=/repo --no-git --redact -v > /tmp/gitleaks-tree.txt 2>&1 || TREE_STATUS=$?
+          docker run --rm -v "$PWD:/repo" "$GITLEAKS_IMAGE" \
+            detect --source=/repo --no-git --redact -v > /tmp/gitleaks-tree.txt 2>&1 || TREE_STATUS=$?
           echo "$TREE_STATUS" > /tmp/gitleaks-tree.exit
           tail -20 /tmp/gitleaks-tree.txt | sed 's/^/    /' | tee -a "$SUMMARY" > /dev/null
           if [ "$TREE_STATUS" -ne 0 ]; then
@@ -292,8 +297,11 @@ jobs:
               && echo "posted $1: $state — $desc" \
               || echo "::warning::could not post $1"
           }
+          # فقط اسکنِ **مسدودکننده** status می‌گیرد. اسکن درخت گزارش است و اگر
+          # status قرمز بگیرد، PR را به‌خاطر یافتهٔ بازبینی‌شده قرمز می‌کند —
+          # همان چیزی که در دور ۲۵ دیدیم (یک SHA-256 در یک گزارش). نتیجهٔ درخت در
+          # step summary، artifact و `::warning::` می‌ماند.
           post gitleaks/history /tmp/gitleaks-history.exit /tmp/gitleaks-history.txt "history"
-          post gitleaks/tree /tmp/gitleaks-tree.exit /tmp/gitleaks-tree.txt "tree"
 
       - name: SBOM (OPS-14)
         run: |
