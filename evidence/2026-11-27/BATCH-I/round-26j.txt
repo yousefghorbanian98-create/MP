@@ -91,3 +91,14 @@ exit=1
   cache تولید نکند، عددی برای خواندن نیست. این یک `GAP` است، نه DONE.
 - **گزارش مالک از staging** هنوز عدد تازه ندارد؛ جدول HANDOVER با برچسب تاریخ `3f6fa2f` مانده.
 - `RELEASE = NO-GO` بدون تغییر.
+
+---
+
+## ۶. CI
+
+| run | sha | نتیجه |
+|---|---|---|
+| `mp-ci` **46433399252** | `06b9eef` | **success 9/9** — backend, studio, staging, secret-scan, live-contract, client-flutter, client-pinned, documentation, e2e-api |
+| `pwa00-doc-quality` **46433399206** | `06b9eef` | success |
+
+`RELEASE` بدون تغییر: **NO-GO** (تصمیم مالک). PR تازه‌ای باز نشد؛ مالک شاخه را خودش ادغام می‌کند.
