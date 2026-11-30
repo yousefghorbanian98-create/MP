@@ -1,12 +1,12 @@
 {
   "meta": {
     "kind": "staff",
-    "sha": "6140e2056153d317c9fbe7b16eb8b39548ffd17b",
+    "sha": "931adf0d8440c92d2479d8faebda6263b45c9fe9",
     "branch": "arena/3c08bfbd-mp",
     "tracked_dirty": false,
     "untracked": 0,
     "sources": {
-      "backend/api/routes.json": "sha256_b64:C7Bk5-iL6gqHVlHqbGKYmKdNjitZTN0N9-Xz7Tvfea4",
+      "backend/api/routes.json": "sha256_b64:MXLyO2v4itesA54rB8u6o8DRPFoMMxEi9ajT_1BgwYA",
       "backend/security/rbac.py": "sha256_b64:VCqOPKQuMuHJM9LvunPEPWenNc-Ua8CG-vFSC5gFAZI",
       "studio/src/lib/roleNav.ts": "sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw",
       "studio/src/lib/api.ts": "sha256_b64:91ISKtcycGLHLjifxr6pj-Wp0cEGol4_5PN_XonlkJo",
@@ -493,7 +493,7 @@
         "/api/v1/admin/users",
         "/api/v1/updates/manifest"
       ],
-      "apis_total": 17,
+      "apis_total": 18,
       "consumers": [
         "adminApi.ts",
         "api.ts",

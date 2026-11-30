@@ -4,8 +4,8 @@
 > رفع می‌کند (تمپلیت `${base}`, alias نقش‌ها, مسیرهای پویا) — طبق یافته‌های
 > `review.md` خودِ اجرای قبلی. هیچ ردیفی CURRENT نمی‌شود.
 
-- SHA: `6140e2056153d317c9fbe7b16eb8b39548ffd17b` · branch: `arena/3c08bfbd-mp` · tracked-dirty: `False` · untracked: `0`
-- `backend/api/routes.json` → `sha256_b64:C7Bk5-iL6gqHVlHqbGKYmKdNjitZTN0N9-Xz7Tvfea4`
+- SHA: `931adf0d8440c92d2479d8faebda6263b45c9fe9` · branch: `arena/3c08bfbd-mp` · tracked-dirty: `False` · untracked: `0`
+- `backend/api/routes.json` → `sha256_b64:MXLyO2v4itesA54rB8u6o8DRPFoMMxEi9ajT_1BgwYA`
 - `backend/security/rbac.py` → `sha256_b64:VCqOPKQuMuHJM9LvunPEPWenNc-Ua8CG-vFSC5gFAZI`
 - `studio/src/lib/roleNav.ts` → `sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw`
 - `studio/src/lib/api.ts` → `sha256_b64:91ISKtcycGLHLjifxr6pj-Wp0cEGol4_5PN_XonlkJo`
@@ -36,7 +36,7 @@
 | 9 | `finance` | 1 فایل | `/staff/finance` | super_admin, admin, manager | 4 / 21 | `api.ts` | — | `a11yKeyboardGate.test.tsx`<br>`locustfile_full.py`<br>`memberPayments.test.tsx`<br>`paymentPanel.test.tsx` | **PARTIAL_REVIEW** |
 | 10 | `expenses` | 1 فایل | `/staff/expenses` | super_admin, admin, manager | 1 / 3 | `api.ts` | — | `test_phase6c_expenses.py`<br>`test_phase8_release_sweep.py`<br>`test_qf06_expense_receipt.py`<br>`test_routes_effective_guards.py` | **PARTIAL_REVIEW** |
 | 11 | `analytics` | 1 فایل | `/staff/analytics` | super_admin, admin, manager, coach | 2 / 4 | `adminApi.ts` | — | `a11y.test.tsx`<br>`locustfile_full.py`<br>`test_admin_analytics.py` | **PARTIAL_REVIEW** |
-| 12 | `settings` | 1 فایل | `/staff/settings` | super_admin, admin | 13 / 17 | `adminApi.ts`<br>`api.ts`<br>`update.ts` | — | `a11y.test.tsx`<br>`adminPermissions.test.tsx`<br>`api.test.ts`<br>`authFlow.test.tsx` | **PARTIAL_REVIEW** |
+| 12 | `settings` | 1 فایل | `/staff/settings` | super_admin, admin | 13 / 18 | `adminApi.ts`<br>`api.ts`<br>`update.ts` | — | `a11y.test.tsx`<br>`adminPermissions.test.tsx`<br>`api.test.ts`<br>`authFlow.test.tsx` | **PARTIAL_REVIEW** |
 | 13 | `shop` | 1 فایل | `/staff/shop` | super_admin, admin, manager, coach, reception, member | 8 / 15 | `api.ts` | — | `apiCoverage.test.ts`<br>`memberShop.test.tsx`<br>`test_card_to_card_gate.py`<br>`test_m59_shop.py` | **PARTIAL_REVIEW** |
 
 ## چه چیزی این نسخه هنوز اثبات نمی‌کند
