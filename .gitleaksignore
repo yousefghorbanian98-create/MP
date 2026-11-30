@@ -519,3 +519,9 @@ ebebef3ad153277f0223c2011efc4f9a9c855654:evidence/2026-11-27/INV-02/member-capab
 ebebef3ad153277f0223c2011efc4f9a9c855654:evidence/2026-11-27/INV-02/member-capability-crosswalk.json:generic-api-key:13
 ebebef3ad153277f0223c2011efc4f9a9c855654:evidence/2026-11-27/INV-03/staff-page-crosswalk.json:generic-api-key:12
 ebebef3ad153277f0223c2011efc4f9a9c855654:evidence/2026-11-27/INV-03/staff-page-crosswalk.json:generic-api-key:13
+
+# CI-CVE-02 (دور ۲۵): همان یافتهٔ `generic-api-key` در خط ۸۱ گزارش QF-00، ولی از نوع
+# **اسکن درخت** (`--no-git`). fingerprint اسکن تاریخچه شامل کامیت است و اسکن درخت
+# کامیت ندارد (file:rule:line)؛ بدون این ردیف، هر اجرای درخت دوباره قرمز می‌شد.
+# محتوا SHA-256 خروجی OpenAPI است (اثر انگشتِ عمومی، نه راز) — بازبینی‌شده.
+docs/MuscleParadise/REPORT-QF-00-BASELINE-2026-11-19.md:generic-api-key:81
