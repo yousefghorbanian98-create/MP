@@ -283,7 +283,8 @@ jobs:
             else
               rc=$(cat "$2")
               if [ "$rc" = "0" ]; then state=success; desc="$4: clean (exit 0)"; else state=failure; desc="$4: exit $rc"; fi
-              hit=$(grep -m1 -E "RuleID|Finding|fatal|error" "$3" 2>/dev/null | cut -c1-90 || true)
+              hit=$(grep -m1 -E "RuleID|Finding|fatal|error|ERR|WRN|leaks" "$3" 2>/dev/null | cut -c1-110 || true)
+              if [ -z "$hit" ]; then hit=$(grep -v '^[[:space:]]*$' "$3" 2>/dev/null | tail -n 1 | cut -c1-110 || true); fi
               if [ -n "$hit" ]; then desc="$desc — $hit"; fi
             fi
             gh api -X POST "repos/$REPO/statuses/$SHA" \
