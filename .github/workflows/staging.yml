@@ -200,23 +200,46 @@ jobs:
         #   ۱) «آیا از baseline به این‌سو رمزی کامیت شده؟» ⇒ finding تازه **قرمز** می‌کند.
         #   ۲) «درختِ فعلی چه دارد؟» با `--no-git`. این اجرا تاریخچه را نمی‌بیند؛
         #      رمزی که در کامیت قدیمی است ولی در HEAD نیست، این‌جا دیده نمی‌شود.
+        #
+        # سه درسی که در اجرای اولِ همین دور گرفتیم (run 46335939510 — step قرمز شد
+        # و لاگ در این محیط خواندنی نیست، پس شکست باید **خودتوضیح** باشد):
+        #   • تصویر `:latest` شناور است؛ به نسخهٔ pin‌شده بستیم تا `detect` ناگهان
+        #     حذف/تغییر نکند.
+        #   • داخل کانتینر، `/repo` مال کاربر دیگری است ⇒ git «dubious ownership»
+        #     می‌دهد و اسکن تاریخچه می‌شکند. `safe.directory` با env داده می‌شود.
+        #   • خروجی در artifact می‌رود و خطا به annotation تبدیل می‌شود؛ وگرنه فقط
+        #     می‌دانیم «قرمز شد» و نه چرا.
         env:
           # تصمیم مالک ۲۰۲۶-۱۱-۲۹: هر finding در کامیت‌های **بعد از** این SHA قرمز است؛
           # هر finding قبلی فقط با دلیل در `.gitleaksignore` می‌ماند و NOTE است.
           GITLEAKS_BASELINE_AT: 1fa5c36
+          GITLEAKS_IMAGE: zricethezav/gitleaks:v8.24.0
         run: |
-          set -euo pipefail
+          set -uo pipefail
           if ! git cat-file -e "${GITLEAKS_BASELINE_AT}^{commit}" 2>/dev/null; then
             echo "::error::baseline ${GITLEAKS_BASELINE_AT} در تاریخچه نیست (fetch-depth را چک کنید)"
             exit 1
           fi
-          echo "daوری تاریخچه: ${GITLEAKS_BASELINE_AT}..HEAD"
-          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest \
-            detect --source=/repo --redact -v \
-            --log-opts="${GITLEAKS_BASELINE_AT}..HEAD"
+          echo "داوری تاریخچه: ${GITLEAKS_BASELINE_AT}..HEAD"
+          gitleaks_run() {
+            docker run --rm -v "$PWD:/repo" \
+              -e GIT_CONFIG_COUNT=1 \
+              -e GIT_CONFIG_KEY_0=safe.directory \
+              -e GIT_CONFIG_VALUE_0=/repo \
+              "$GITLEAKS_IMAGE" "$@"
+          }
+          HISTORY_STATUS=0
+          gitleaks_run detect --source=/repo --redact -v \
+            --log-opts="${GITLEAKS_BASELINE_AT}..HEAD" > /tmp/gitleaks-history.txt 2>&1 || HISTORY_STATUS=$?
+          cat /tmp/gitleaks-history.txt
+          if [ "$HISTORY_STATUS" -ne 0 ]; then
+            echo "::error::gitleaks تاریخچه قرمز شد — جزئیات در artifact (gitleaks-history.txt)"
+            grep -E "Finding|RuleID|File|Commit|error" /tmp/gitleaks-history.txt | head -30 \
+              | sed 's/^/::error::/' || true
+          fi
           echo "— درخت فعلی جدا (بدون تاریخچه) —"
-          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest \
-            detect --source=/repo --no-git --redact -v
+          gitleaks_run detect --source=/repo --no-git --redact -v
+          exit "$HISTORY_STATUS"
 
       - name: SBOM (OPS-14)
         run: |
@@ -247,6 +270,7 @@ jobs:
             /tmp/rules.json
             /tmp/pip-audit.json
             /tmp/pip-audit-rows.md
+            /tmp/gitleaks-history.txt
             /tmp/backend-sbom.json
             /tmp/staging-logs.txt
           if-no-files-found: warn

@@ -232,6 +232,24 @@ def test_gitleaks_judges_new_commits_only_but_really_walks_history():
     assert "GITLEAKS_BASELINE_AT" in script, "متغیر baseline در فرمان استفاده نمی‌شود"
     assert "--no-git" in script, "اجرای درخت (بدون تاریخچه) باید صریح و جدا بماند"
 
+    # درس run 46335939510: تصویر شناور (`:latest`) و مالکیت `/repo` داخل کانتینر،
+    # اسکن تاریخچه را بی‌صدا می‌شکنند. هر دو باید در workflow قفل باشند.
+    image = str(secret.get("env", {}).get("GITLEAKS_IMAGE", ""))
+    assert re.search(r":v?\d+\.\d+", image), f"تصویر گیتلکس pin نشده است: {image!r}"
+    assert "safe.directory" in script, (
+        "بدون safe.directory، git داخل کانتینر «dubious ownership» می‌دهد"
+    )
+    history_log = "/tmp/gitleaks-history.txt"  # noqa: S108 — رشتهٔ داخل YAML
+    assert history_log in script, "خروجی اسکن تاریخچه برای عیب‌یابی ذخیره نمی‌شود"
+
+    upload = next(step for step in steps if "Upload evidence" in str(step.get("name", "")))
+    paths = str(upload.get("with", {}).get("path", ""))
+    assert history_log in paths, "لاگ اسکن تاریخچه در artifact نیست"
+
+    # «آیا baseline در همین checkout هست؟» — در jobهایی که checkout کم‌عمق دارند
+    # (مثل `backend` با fetch-depth پیش‌فرض ۱) قابل‌سنجش نیست و **نباید** قرمز کند:
+    # گیتلکس در job دیگری (`stack`) با `fetch-depth: 0` اجرا می‌شود و همان‌جا
+    # گاردِ زمانِ اجرا (`git cat-file -e` داخل step) نبودنش را با `::error::` می‌گیرد.
     exists = subprocess.run(
         ["git", "cat-file", "-e", f"{baseline}^{{commit}}"],
         cwd=REPO,
@@ -239,6 +257,14 @@ def test_gitleaks_judges_new_commits_only_but_really_walks_history():
         text=True,
         check=False,
     )
-    assert exists.returncode == 0, (
-        f"baseline {baseline} در این checkout نیست — گیتلکس در CI نمی‌تواند تاریخچه را بپیماید"
-    )
+    if exists.returncode != 0:
+        shallow = subprocess.run(
+            ["git", "rev-parse", "--is-shallow-repository"],
+            cwd=REPO,
+            capture_output=True,
+            text=True,
+            check=False,
+        ).stdout.strip()
+        assert shallow == "true", (
+            f"baseline {baseline} در یک checkout کامل نیست — گیتلکس تاریخچه را نمی‌بیند"
+        )
