@@ -1,0 +1,89 @@
+دور ۲۶ — پروفایل استقرار (`G47` + `G48`) و عددِ صادقِ آمادگی
+==============================================================
+date_utc=2026-11-30T10:5xZ   base_sha=3f6fa2f (دور ۲۶-ب)
+
+۰) رزرو شماره — از فایل، نه از حافظه
+--------------------------------------
+$ grep -oE "^\| G[0-9]+ " docs/MuscleParadise/GATES-INDEX.md | grep -oE "[0-9]+" | sort -n | tail -1
+46        ⇒ G47 و G48 آزاد ⇒ همین دور. (G46 = دور ۲۶-ب، دست‌نخورده.)
+
+۱) سه تصمیم مالک، ثبت‌شده — و یک واژهٔ تازه
+--------------------------------------------
+| بند | وضعیت تازه | ACTIVATED_WHEN |
+|---|---|---|
+| OPS-08 | DEFERRED | branch_count > 1 or users > 500 |
+| OPS-09 | DEFERRED | branch_count > 1 or users > 500 |
+| OPS-10 | DEFERRED | branch_count > 1 or users > 500 |
+| QA-07  | DEFERRED | flavor == "android" |
+WEB-11 آپشنال **نشد** (TLS برای هر استقرار اجباری) — در PROFILE.md و در جای خودش.
+
+واژهٔ `DEFERRED: <شرط>` در همان ستون «وضعیت» نشست ⇒ صفر تغییر ساختاری در ۲۳ ردیف.
+اعتبارسنجی: شرط ≥۱۰ نویسه، «DEFERRED» + «بسته شد» با هم ممنوع.
+
+شمارش تازه و مشتق‌شده (`_counts` یک منبع برای check و --sync):
+  total=23 group1=4 group2=5 group3=14 closed=8 deferred=4
+  open_required=11 open_required_group3=9 group1_open=1
+⇒ «۱۵ بند باز» به «۱۱ بند لازم» تبدیل شد؛ همان تفاوتی که مالک می‌خواست.
+
+۲) G47 BACKUP_ENCRYPTED_AT_REST — «با رمز عبور»، بدون ابر
+----------------------------------------------------------
+قالب: [۱۶ بایت salt][SecretBox: 24 nonce + ciphertext + 16 MAC]
+KDF : PBKDF2-HMAC-SHA256 · ۶۰۰٬۰۰۰ تکرار · dklen=32 (OWASP 2023+)
+وابستگی تازه: **هیچ** — `PyNaCl` از قبل در requirements بود؛ `age` حذف شد.
+
+پنج ادعا (۵ تست، همه سبز):
+  ۱. `out_dir` فقط یک `.enc` دارد؛ هیچ `.tar.gz`/`.db` خام نمی‌ماند و `encrypt` ورودی را پاک می‌کند.
+  ۲. رمزگشایی با همان رمز ⇒ همان ۵۰۰ ردیف (بایت‌ها دست‌نخورده).
+  ۳. بدون `MP_BACKUP_PASSPHRASE` (یا کوتاه‌تر از ۱۲) ⇒ PassphraseError، و **هیچ فایلی** نوشته نمی‌شود.
+  ۴. یک بایت دست‌کاری ⇒ «wrong passphrase or tampered» (MAC)، نه دادهٔ خراب؛ رمز غلط هم همان خطا.
+  ۵. رمز در فایل نیست؛ salt تصادفی است ⇒ دو بکاپ هم‌محتوا با یک رمز، بایت‌های متفاوت.
+
+مصرف‌کننده‌ها به قرارداد تازه آپدیت شدند (نه گیت ضعیف): `test_backup_drill`،
+`test_m97_migrations_and_backup`، `unit/test_backup`، `unit/test_jalali_backup` —
+همه رمز می‌دهند و برای خواندن manifest اول رمزگشایی می‌کنند.
+
+۳) G48 DEPLOYMENT_PROFILE — «گوشهٔ برنامه» که واقعاً کار می‌کند
+--------------------------------------------------------------
+`app/deployment.py` + `GET /admin/profile` + dependency `branch_scope` روی روتر admin.
+  ۱. `small` با `X-Branch-Id: 2` ⇒ 403 و پیام شامل `chain_mode` و شرط بازگشت.
+  ۲. `PUT /admin/flags {chain_mode:true}` ⇒ پروفایل `chain` می‌شود؛ خاموش ⇒ `small`.
+     (پرچم از **همان** جدولی خوانده می‌شود که API می‌نویسد ⇒ تزئینی نیست.)
+  ۳. `chain` ⇒ `required = missing = {OPS-08, OPS-09, OPS-10}` و `ready=false`
+     ⇒ آپشنال‌ها با رشد باشگاه **خودشان** اجباری می‌شوند.
+  ۴. شرط بازگشتِ کد == شرطِ `RELEASE-READINESS.md` (از سند خوانده می‌شود، نه از حافظه).
+  ۵. `small` ⇒ `required=[]`, `ready=true`, چهار بند معوق با شرطشان.
+
+۹ جهش، همه قرمز: `M100`…`M108` (جزئیات: round-26-mutations.txt)
+  M100 حذف unlink · M101 dklen=31 · M102 نادیده‌گرفتن env · M103 نادیده‌گرفتن MAC
+  M104 حذف اجرای branch-check · M105 حذف OPS-08 از فهرست اجباری · M106 نخواندن پرچم
+  M107 یک ردیف DEFERRED→باز · M108 شرط بازگشت خالی
+
+۴) چیزی که گیت‌های موجود گرفتند (و ارزشش را داشت)
+--------------------------------------------------
+افزودن یک operation تازه، پنج سطح را بیدار کرد و همه درست قرمز شدند:
+  • `test_routes_artifact_is_fresh` / access-matrix / sec09 ⇒ `api/routes.json` کهنه.
+  • `interaction_map.py --check` ⇒ نقشهٔ تعامل کهنه.
+  • `INV-09` ⇒ «API_ONLY بدون ورودی» + «اثبات نقش غیرمجاز ندارد».
+  • `test_sensitive_field_gate` ⇒ `CONTENT_SCANNED` 340 ≠ 343.
+  • `INV-02/INV-03` ⇒ digest `backend/api/routes.json` در crosswalk.
+
+راه‌حل‌ها، همه صادقانه (بدون دور زدن):
+  • `routes.json` + interaction-map بازتولید شد (۱۴۵ مسیر / ۱۶۷ عملیات).
+  • `api-only.json` یک ردیف با دلیل ≥۲۰ نویسه گرفت (`ops-endpoint`).
+  • **اثبات نقش غیرمجازِ اندازه‌گیری‌شده**: `scripts/contract_matrix_supplement.py`
+    با `TestClient` روی همان اپ، پنج نقش را صدا زد:
+      anonymous=401 · member=403 · coach=403 · admin=200 · super_admin=200
+    و در `docs/.../contract-matrix-supplement-2026-11-30.json` نوشت. snapshot
+    ۲۰۲۶-۱۱-۲۱ بازنویسی **نشد** (تاریخچه دست‌کاری نشد)؛ فایل مکمل، `generated_at`
+    و `measured_by` خودش را دارد و `inv09` آن را می‌خواند.
+  • `CONTENT_SCANNED` 340→343 با دلیل روی همان خط (تلهٔ بازبینی، نه ادعا).
+  • crosswalkها پس از commit بازتولید شدند (اسکریپت روی درخت dirty عمداً کار نمی‌کند).
+
+۵) آزمون محلی
+--------------
+backend: **2638 passed, 2 skipped** (۲۶۳۴ قبل + ۵ G47 + ۵ G48 − ۶ تستِ ادغام‌شده/جابه‌جا)
+readiness: EXIT=0 · `DEFERRED=4 · لازم=11 (گروه۳: 9)`
+status matrix: OK (۳۶ ردیف)
+INV acceptance: «9 crosswalk/claim، همه با این checkout می‌خوانند»
+studio gateIndexGate: ۶ passed (G47/G48 با ستون جهش ثبت شدند)
+ruff check+format (انتخاب CI): پاک
