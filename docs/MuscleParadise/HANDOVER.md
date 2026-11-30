@@ -70,6 +70,7 @@
 | G43 | `OFFLINE_CACHE_ENCRYPTED` | MEM-16 — کش واقعی: کلید از رمز کاربر (PBKDF2) و فقط در حافظه؛ رکورد `{v,kdf,salt,iv,ct}`. | `mp-app/studio/tests/offlineCacheGate.test.ts` | ۵ |
 | G44 | `SECURITY_SIGNALS_VISIBLE` | CI-CVE-01/02 — CVE گزارش می‌شود نه پنهان؛ ورودیِ >۹۰ روز باز قرمز؛ گیتلکس تاریخچه را از baseline می‌پیماید. | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۶ |
 | G45 | `GITLEAKS_IGNORE_WELL_FORMED` | CI-CVE-02 — هر خط `.gitleaksignore` دقیقاً `<40-hex>:<path>:<rule>:<line>` است؛ یک خط ناقص کل اسکن را می‌شکند، نه یک finding را خاموش می‌کند. | `mp-app/backend/tests/integration/test_gitleaks_ignore_gate.py` | ۳ |
+| G46 | `TREE_SCAN_SEPARATE_FROM_HISTORY` | CI-CVE-02 — هر اسکنی که می‌تواند قرمز کند بازهٔ `baseline..HEAD` دارد؛ اسکن درخت جدا و فقط گزارش؛ ابزارِ `workflow_dispatch` اجازهٔ اسکن نامحدود دارد ولی هرگز نمی‌تواند قرمز کند. | `mp-app/backend/tests/integration/test_gitleaks_scan_topology_gate.py` | ۴ |
 
 ### ۲. سطح API و پذیرش
 

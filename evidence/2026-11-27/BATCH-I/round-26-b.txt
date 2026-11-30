@@ -1,0 +1,81 @@
+دور ۲۶-ب — دو قاعده برای یک تصمیم: ci.yml بدون baseline
+=========================================================
+date_utc=2026-11-30T07:5xZ   base_sha=5205b58 (tip دور ۲۶-الف)
+
+۰) رزرو شماره — تأیید شد
+--------------------------
+GATES-INDEX روی 5205b58: G44 SECURITY_SIGNALS_VISIBLE · G45 GITLEAKS_IGNORE_WELL_FORMED.
+G46 آزاد بود ⇒ `TREE_SCAN_SEPARATE_FROM_HISTORY` همین دور. (دور ۲۶ اصلی: G47/G48.)
+⚠️ وضعیت مخزن هنگام شروع: main روی `3e12992` (یک کامیتِ squash-merged برای PR #48،
+   تنها کامیتِ main) و شاخهٔ ما `5205b58`. یعنی main و شاخه **تاریخچهٔ مشترک ندارند**
+   (main فقط ۱ کامیت است). این واقعیت را گزارش می‌کنم، تغییرش نمی‌دهم.
+
+۱) یافته — با کد، نه با حدس
+-----------------------------
+$ grep -c GITLEAKS_BASELINE_AT .github/workflows/ci.yml   →  0
+$ grep -A2 'gitleaks git' .github/workflows/ci.yml
+    /tmp/gitleaks/gitleaks git --redact --no-banner --log-level=error \
+      --report-format=json --report-path=/tmp/gitleaks-report.json .
+    scan_status=$?
+⇒ کل تاریخچه داوری می‌شد. سبزیِ فعلی **شانسی** بود: ۵۰۱ یافتهٔ قدیمی تصادفاً همه در
+  `.gitleaksignore` بودند. اولین حذف/اصلاحِ درستِ یک خط، CI را به‌خاطر چیزی که مالک
+  پذیرفته بود قرمز می‌کرد.
+
+۲) چرا این ≠ دور ۲۶-الف
+------------------------
+۲۶-الف: گیت **اجرا نمی‌شد** (خط ناقص ⇒ step ۵ skipped).
+۲۶-ب:  گیت **اجرا می‌شد، با قاعدهٔ غلط** (بی‌بازه ⇒ کل تاریخچه).
+هر دو از یک خانواده‌اند: ابزاری که خودش را از دیده‌ها پنهان می‌کند.
+
+۳) گیت G46 — اول قرمز
+----------------------
+mp-app/backend/tests/integration/test_gitleaks_scan_topology_gate.py (۴ تست)
+روی درختِ اصلاح‌نشده (HEAD:ci.yml):
+  FAILED test_every_gating_history_scan_uses_the_same_baseline
+  FAILED test_gating_history_scans_are_bounded_and_still_exist
+  2 failed, 2 passed
+پس از اصلاح: 4 passed.
+
+⚠️ گیت هنگام نوشتن **دو اسکن تاریخچهٔ دیگر** را پیدا کرد که در گزارش مالک نبودند:
+  `.github/workflows/gitleaks-fingerprints.yml` و `.github/workflows/client-format-fix.yml`
+  هر دو `workflow_dispatch`-only و کارشان تولید fingerprint برای یافته‌های قدیمی است،
+  پس **باید** کل تاریخچه را ببینند. راه‌حل، استثنا نبود؛ تفکیک مفهوم بود:
+    • «قرمزکننده» = step وضعیت اسکنر را به exit می‌دهد ⇒ **باید** بازهٔ baseline داشته باشد.
+    • «گزارش‌دهنده» = وضعیت اسکنر را هرگز منتشر نمی‌کند ⇒ مجاز به اسکن نامحدود، و
+      به‌طور مکانیکی اثبات می‌شود که نمی‌تواند job را قرمز کند.
+    • و برای بستنِ loophole: `ci.yml` و `staging.yml` **باید** اسکن قرمزکننده داشته باشند —
+      «گزارش‌کردنِ همه‌چیز» خاموش‌کردن گیت با اسم دیگر است (جهش کنترلی M99).
+
+۴) اصلاح ci.yml
+---------------
+  • env: `GITLEAKS_BASELINE_AT: 1fa5c36` (**همان** مقدار staging.yml).
+  • گاردِ `git cat-file -e` با پیام صریح (اگر روزی fetch-depth عوض شود).
+  • `--log-opts="${GITLEAKS_BASELINE_AT}..HEAD"` + گزارش به `/tmp/gitleaks-history.json`.
+  • step مستقل «Scan working tree (report only, never blocking)» با `exit 0` و `::warning::`.
+  • artifact حالا **دو** فایل: `gitleaks-findings.json` + `gitleaks-tree.json`.
+  • خلاصهٔ step: بازه + تعداد کامیت‌های بازه چاپ می‌شود (مدرکِ اجرا، بدون لاگ).
+
+۵) جهش‌ها (هارنس اول دو جهش را «اعمال‌نشده» اجرا کرد ⇒ نتیجه‌اش بی‌ارزش بود؛
+   هارنس اصلاح شد تا هر جهش **assert** کند فایل تغییر کرده: `assert t != before`)
+------------------------------------------------
+M95 حذف --log-opts از ci.yml        ⇒ قرمز (test_gating_history_scans_are_bounded…) ✅
+M96 baseline → abc1234              ⇒ قرمز (test_every_gating_history_scan_uses_the_same_baseline) ✅
+M97 exit 0 درخت → exit "$tree_status" ⇒ قرمز (test_tree_scan_is_never_blocking) ✅
+M98 حذف env baseline                ⇒ قرمز (همان تست baseline) ✅
+M99 کنترلی: حذف قرمزکنندگی تاریخچه  ⇒ قرمز (گیت نمی‌گذارد با «گزارش» خاموشش کنند) ✅
+بازگردانی: identical · 4 passed · grep_count=6
+جزئیات: g46-proof.txt
+
+۶) آزمون محلی
+--------------
+• backend tests/integration: **1971 passed** (۱۹۶۷ قبل + ۴ G46)
+• studio gateIndexGate: ۶ passed (G46 با ستون جهش ثبت شد ⇒ کشف پویا آن را می‌بیند)
+• ruff check + format: پاک
+• عددِ کهنهٔ «۴۴ گیت» در STATE-AUTOPILOT حذف شد (شمارش دستی = کلاس باگ)؛ جدول GATES-INDEX
+  تنها منبع است ⇒ ۴۶ ردیف.
+
+۷) نکتهٔ صداقت
+---------------
+اجرای واقعی گیتلکس در CI هنوز باید دیده شود: `--log-opts` اگر baseline در checkout نباشد
+با «bad revision» می‌شکند؛ گاردِ cat-file این را به پیام صریح تبدیل می‌کند. تأیید نهایی از
+artifact و step summary می‌آید، نه از «job سبز است».
