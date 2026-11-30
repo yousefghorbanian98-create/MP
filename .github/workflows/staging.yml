@@ -49,6 +49,10 @@ env:
 
 permissions:
   contents: read
+  # CI-CVE-02: نتیجهٔ اسکن تاریخچه به‌صورت commit status منتشر می‌شود. دلیلش ساده
+  # است: لاگ Actions در این محیط خواندنی نیست (results-receiver بلاک است) و
+  # annotation‌های step به API نمی‌رسند؛ بدون این status، «قرمز شد» فقط یک حدس است.
+  statuses: write
 
 jobs:
   stack:
@@ -249,6 +253,31 @@ jobs:
           note "— درخت فعلی جدا (بدون تاریخچه) —"
           gitleaks_run detect --source=/repo --no-git --redact -v
           exit "$HISTORY_STATUS"
+
+      - name: Publish secret-scan verdict (CI-CVE-02)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          # خلاصهٔ یک‌خطی از نتیجهٔ اسکن، به‌صورت commit status — قابل‌خواندن از API
+          # حتی وقتی لاگ در دسترس نیست. هرگز محتوای secret را چاپ نمی‌کند
+          # (`--redact` در گیتلکس)، فقط اولین خط خطا/یافته.
+          file=/tmp/gitleaks-history.txt
+          if [ ! -f "$file" ]; then
+            desc="no output file — step did not reach the scan"
+            state=failure
+          else
+            line=$(grep -m1 -E "Finding|RuleID|error|fatal|unknown command|denied" "$file" | cut -c1-120 || true)
+            if [ -z "$line" ]; then line=$(tail -n 1 "$file" | cut -c1-120); fi
+            if grep -qE "Finding|leaks found" "$file"; then state=failure; else state=success; fi
+            desc="$line"
+          fi
+          gh api -X POST "repos/$REPO/statuses/$SHA" \
+            -f state="$state" -f context="gitleaks/history" -f description="$desc" >/dev/null \
+            && echo "posted status: $state — $desc" \
+            || echo "::warning::could not post scan status"
 
       - name: SBOM (OPS-14)
         run: |
