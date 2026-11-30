@@ -319,7 +319,7 @@ ADR ثابت در تست. چهارمین نمونهٔ «ابزاری که خود
 
 ```
 BUILD-SATURATED: no
-CLOSED_AT: <sha>
+CLOSED_AT: eda5d54 (commit همین سند؛ tip نهایی یکی جلوتر است)
 OPEN: 14 بند بیرونی + 1 بند ساختنی (MEM-16: سیم‌کشی کش آفلاین)
 NEXT_OWNER: مالک (۳ سؤال گروه ۲) / عامل ساخت (۲ ساعت سیم‌کشی)
 RELEASE: NO-GO
