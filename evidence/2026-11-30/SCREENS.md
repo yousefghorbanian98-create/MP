@@ -119,3 +119,27 @@ https://github.com/yousefghorbanian98-create/MP/raw/arena/3c08bfbd-mp/evidence/2
 `location: https://raw.githubusercontent.com/.../muscle-paradise-ui-screens-2026-11-30.zip`
 می‌دهد و `contents` API همان حجم/هش را تأیید می‌کند. دانلود کامل از داخل سندباکس
 ممکن نشد چون `raw.githubusercontent.com` برای این محیط بسته است — نه چون لینک خراب است.
+
+---
+
+## ۶. یک رخداد CI که ربطی به کد نداشت (۲۰۲۶-۱۱-۳۰)
+
+دو اجرای `mp-ci` روی `6d326b8` و `a69619a` قرمز شدند، در حالی که هیچ وابستگی‌ای عوض
+نشده بود. علت: **یک advisory تازه** برای `cross-spawn` 7.0.0–7.0.6 منتشر شد
+(`GHSA-ghv9-86vm-4v8m`، Severity: critical) و استپ «Audit (بدون بحرانی)» در job
+`studio` همان را گرفت (`! grep -q "Severity: critical"`).
+
+اصلاح: `npm audit fix` (بدون `--force`) ⇒ `cross-spawn` 7.0.6 → **7.1.2**، سه خط در
+`package-lock.json`، بدون تغییر `package.json`.
+
+بررسی بعد از اصلاح:
+
+```
+npm ci          → 540 packages، بستهٔ سالم
+npx tsc -b      → ۰ خطا
+npx vitest run  → 560 passed | 15 skipped (83 فایل pass، ۴ skip)
+npm audit       → ۴ آسیب (۳ moderate، ۱ high)، **۰ critical**
+```
+
+درس: «CI قرمز شد» همیشه یعنی «کد خراب شد» نیست. اول ببینید **چه چیزی** قرمز شده؛
+اگر استپ `npm audit` است، ممکن است جهان عوض شده باشد، نه شما.
