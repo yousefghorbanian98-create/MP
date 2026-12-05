@@ -5,7 +5,7 @@
 
 MATRIX_GENERATED_BY: scripts/inv09_acceptance.py
 MATRIX_OPERATIONS: 167
-MATRIX_COUNTS: PAGE=68 STUDIO=61 NATIVE=6 OPS=5 API_ONLY=27
+MATRIX_COUNTS: PAGE=69 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=27
 
 | متد | مسیر | سبد | کلید/صداکننده | نقش مجاز | گارد | نقش غیرمجاز (اثبات) | شاهد |
 |---|---|---|---|---|---|---|---|
@@ -116,7 +116,7 @@ MATRIX_COUNTS: PAGE=68 STUDIO=61 NATIVE=6 OPS=5 API_ONLY=27
 | GET | `/api/v1/payments/coupons` | PAGE | MEMBER:wallet | admin, manager, member, reception, super_admin | grant:finance.write, permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | POST | `/api/v1/payments/coupons` | PAGE | MEMBER:wallet | admin, manager, reception, super_admin | grant:finance.write, permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | POST | `/api/v1/payments/finance/commission` | PAGE | MEMBER:wallet | admin, manager, super_admin | grant:finance.write, permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
-| GET | `/api/v1/payments/finance/export.csv` | STUDIO | export.csv | admin, manager, super_admin | grant:finance.read, permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
+| GET | `/api/v1/payments/finance/export.csv` | PAGE | MEMBER:wallet | admin, manager, super_admin | grant:finance.read, permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | GET | `/api/v1/payments/finance/summary` | PAGE | MEMBER:wallet | admin, manager, super_admin | grant:finance.read, permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | GET | `/api/v1/payments/invoice/{member_id}` | API_ONLY | — | admin, manager, member, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-09/api-only.json` |
 | POST | `/api/v1/payments/ledger/{entry_id}/reverse` | STUDIO | reverse | admin, manager, reception, super_admin | grant:finance.write, permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
