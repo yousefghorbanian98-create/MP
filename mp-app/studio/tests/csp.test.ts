@@ -37,6 +37,27 @@ describe("CSP — امنیت محتوا", () => {
     expect(match![1]).toBe(csp.WEB_CSP);
   });
 
+  it("هر جای nginx که CSP می‌دهد، همان رشته است (تکرار با تست قفل می‌شود)", () => {
+    // `add_header` در nginx ارثی نیست: بلوک `/sw.js` مجبور است CSP را تکرار کند.
+    // تکرار بدون تست = drift؛ پس **همهٔ** وقوع‌ها با یک رشته مقایسه می‌شوند.
+    const all = [...nginx.matchAll(/add_header Content-Security-Policy "([^"]+)" always;/g)];
+    expect(all.length).toBeGreaterThanOrEqual(2);
+    for (const occurrence of all) expect(occurrence[1]).toBe(csp.WEB_CSP);
+  });
+
+  it("سرویس‌ورکر از کش HTTP نمی‌آید و به‌کار رفته است", () => {
+    const block = nginx.match(/location = \/sw\.js \{([\s\S]*?)\n {4}\}/);
+    expect(block, "بلوک `location = /sw.js` در nginx.conf نیست").toBeTruthy();
+    expect(block![1]).toMatch(/add_header Cache-Control "[^"]*no-store[^"]*" always;/);
+    expect(block![1]).toContain("try_files $uri =404;");
+    // اگر sw.js سرو نشود، این بلوک کانفیگ مرده است (R-8: ساخته‌شده ولی
+    // وصل‌نشده = ناموجود). پس ثبت واقعی worker هم سنجیده می‌شود.
+    const main = readFileSync(join(ROOT, "src", "main.tsx"), "utf8");
+    expect(main).toContain('navigator.serviceWorker.register("/sw.js")');
+    const sw = readFileSync(join(ROOT, "public", "sw.js"), "utf8");
+    expect(sw).toContain('self.addEventListener("fetch"');
+  });
+
   it("Electron هدر را روی نشست اعمال می‌کند، نه فقط import", () => {
     expect(electronMain).toContain('require("./csp.cjs")');
     expect(electronMain).toMatch(/applyCsp\(session\.defaultSession/);

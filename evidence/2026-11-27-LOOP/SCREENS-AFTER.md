@@ -53,3 +53,11 @@ screens_diff · evidence/2026-11-30/screens ↔ /tmp/shots-new
   [TODO](../../docs/MuscleParadise/TODO-HANDOFF-DELTA-2026-11-27.md) است.
 
 نمونهٔ بصری: [02-dashboard.png](screens-after/02-dashboard.png) · [10-settings.png](screens-after/10-settings.png)
+
+
+## به‌روزرسانی — این مقایسه بازنشسته شد
+
+اعداد بالا با **baseline ناپین** گرفته شده‌اند (`evidence/2026-11-30/screens/`
+بدون `profile.json`)، پس «۱۸ رگرسیون» عمدتاً نویزِ ابزار بود نه تغییر محصول.
+baseline پین‌شده و اندازه‌گیری کف نویز در [SCREENS-PROFILE](SCREENS-PROFILE.md) است.
+از این پس `screens_diff` این مقایسه را بدون `--allow-unpinned` رد می‌کند (کد ۲).

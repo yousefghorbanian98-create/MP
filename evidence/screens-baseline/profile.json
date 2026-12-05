@@ -1,0 +1,216 @@
+{
+  "profile": {
+    "schema": 1,
+    "name": "mp-studio-pinned-v1",
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true
+    },
+    "accounts": {
+      "staff": "09120000001",
+      "member": "09121000001"
+    },
+    "locale": "fa-IR"
+  },
+  "shots": [
+    {
+      "name": "01-login.png",
+      "url": "http://127.0.0.1:5174/login",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 236288
+    },
+    {
+      "name": "02-dashboard.png",
+      "url": "http://127.0.0.1:5174/staff/dashboard",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 561973
+    },
+    {
+      "name": "03-members.png",
+      "url": "http://127.0.0.1:5174/staff/members",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 576655
+    },
+    {
+      "name": "04-classes.png",
+      "url": "http://127.0.0.1:5174/staff/classes",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 550706
+    },
+    {
+      "name": "05-checkin.png",
+      "url": "http://127.0.0.1:5174/staff/checkin",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 632163
+    },
+    {
+      "name": "06-finance.png",
+      "url": "http://127.0.0.1:5174/staff/finance",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 488312
+    },
+    {
+      "name": "07-analytics.png",
+      "url": "http://127.0.0.1:5174/staff/analytics",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 507323
+    },
+    {
+      "name": "08-programs.png",
+      "url": "http://127.0.0.1:5174/staff/programs",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 515835
+    },
+    {
+      "name": "09-nutrition.png",
+      "url": "http://127.0.0.1:5174/staff/nutrition",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 346516
+    },
+    {
+      "name": "10-settings.png",
+      "url": "http://127.0.0.1:5174/staff/settings",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 340147
+    },
+    {
+      "name": "11-shop.png",
+      "url": "http://127.0.0.1:5174/staff/shop",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 438837
+    },
+    {
+      "name": "12a-member-home.png",
+      "url": "http://127.0.0.1:5174/member",
+      "profile": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "full_page": false,
+      "bytes": 28379
+    },
+    {
+      "name": "12b-member-today.png",
+      "url": "http://127.0.0.1:5174/member/today",
+      "profile": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "full_page": false,
+      "bytes": 28379
+    },
+    {
+      "name": "13-member-wallet.png",
+      "url": "http://127.0.0.1:5174/member/wallet",
+      "profile": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "full_page": false,
+      "bytes": 30221
+    },
+    {
+      "name": "14-member-classes.png",
+      "url": "http://127.0.0.1:5174/member/classes",
+      "profile": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "full_page": false,
+      "bytes": 28379
+    },
+    {
+      "name": "15-member-payments.png",
+      "url": "http://127.0.0.1:5174/member/payments",
+      "profile": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "full_page": false,
+      "bytes": 30240
+    },
+    {
+      "name": "16-member-checkin.png",
+      "url": "http://127.0.0.1:5174/member/checkin",
+      "profile": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "full_page": false,
+      "bytes": 28379
+    }
+  ],
+  "run": {
+    "base": "http://127.0.0.1:5174",
+    "studio_commit": "e4d8bdb"
+  }
+}

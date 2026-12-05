@@ -13,6 +13,19 @@
     python3 scripts/quality/screens_diff.py --self-test   # اثبات کارکرد ابزار
 
 خروجی: برای هر تصویر درصد پیکسل‌های تغییرکرده؛ کد خروج ۱ اگر از سقف بگذرد.
+
+# پروفایل پین‌شده (D-4) — چرا مقایسهٔ کورکورانه غلط است
+
+دو اجرا فقط وقتی «همان چیز» هستند که پروفایلشان یکی باشد: عرض پنجره، DPR و
+`mobile` روی چیدمان و رندر فونت اثر می‌گذارند. بدون این قید، اجرای دور قبل ۱۸
+«رگرسیون» داد که تقریباً همه‌اش تغییرِ ابزار بود، نه تغییرِ محصول:
+
+- صفحه‌های عضو `size-mismatch` شدند چون baseline با عرض/DPR دیگری گرفته شده بود؛
+- دو عکس `06b`/`07b` «غایب» شدند چون اسکریپت تازه آن‌ها را نمی‌گرفت.
+
+پس `shoot_screens.py` کنار عکس‌ها `profile.json` می‌نویسد و این ابزار **دو پروفایل
+متفاوت را مقایسه نمی‌کند**: کد خروج ۲ و پیام روشن. `--allow-unpinned` فقط برای
+بازرسی دستیِ یک baseline تاریخی است (و در گزارش هم علامت می‌خورد).
 """
 
 from __future__ import annotations
@@ -28,6 +41,38 @@ try:
 except ImportError:  # pragma: no cover - فقط اگر Pillow نبود
     print("❌ Pillow نصب نیست: .venv/bin/pip install pillow", file=sys.stderr)
     raise SystemExit(2)
+
+
+def load_profile(directory: Path) -> dict | None:
+    """پروفایل پین‌شدهٔ یک مجموعه عکس؛ `None` یعنی baseline قدیمی/بدون‌پروفایل."""
+    path = directory / "profile.json"
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("profile")
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def profile_status(baseline_dir: Path, current_dir: Path) -> dict[str, object]:
+    base = load_profile(baseline_dir)
+    cur = load_profile(current_dir)
+    if base is None or cur is None:
+        return {
+            "status": "unpinned",
+            "baseline": base,
+            "current": cur,
+            "detail": "دست‌کم یکی از دو مجموعه profile.json ندارد (baseline تاریخی)",
+        }
+    if base != cur:
+        differing = sorted(k for k in set(base) | set(cur) if base.get(k) != cur.get(k))
+        return {
+            "status": "mismatch",
+            "baseline": base,
+            "current": cur,
+            "detail": f"پروفایل‌ها یکی نیستند: {differing}",
+        }
+    return {"status": "pinned", "baseline": base, "current": cur, "detail": base.get("name")}
 
 
 def compare_pair(baseline: Path, current: Path, tolerance: int) -> dict[str, object]:
@@ -68,7 +113,12 @@ def run(baseline_dir: Path, current_dir: Path, tolerance: int) -> dict[str, obje
     for name in current:
         if name not in baseline:
             rows.append({"name": name, "status": "new"})
-    return {"baseline": str(baseline_dir), "current": str(current_dir), "rows": rows}
+    return {
+        "baseline": str(baseline_dir),
+        "current": str(current_dir),
+        "profile": profile_status(baseline_dir, current_dir),
+        "rows": rows,
+    }
 
 
 def self_test() -> int:
@@ -105,6 +155,24 @@ def self_test() -> int:
         for title, passed in checks:
             print(f"  {'✅' if passed else '❌'} {title}")
             ok = ok and passed
+        # پروفایل: یکسان ⇒ pinned · متفاوت ⇒ mismatch · بدون فایل ⇒ unpinned
+        def write_profile(directory: Path, payload: dict | None) -> None:
+            if payload is not None:
+                (directory / "profile.json").write_text(json.dumps({"profile": payload}), encoding="utf-8")
+
+        pinned = {"schema": 1, "name": "p", "desktop": {"width": 1440, "height": 900, "dpr": 2, "mobile": False}}
+        write_profile(base, pinned)
+        write_profile(cur, pinned)
+        prof_checks = [
+            ("پروفایل یکسان ⇒ pinned", profile_status(base, cur)["status"] == "pinned"),
+        ]
+        write_profile(cur, {**pinned, "desktop": {"width": 390, "height": 844, "dpr": 2, "mobile": True}})
+        prof_checks.append(("پروفایل متفاوت ⇒ mismatch", profile_status(base, cur)["status"] == "mismatch"))
+        (cur / "profile.json").unlink()
+        prof_checks.append(("بدون profile.json ⇒ unpinned", profile_status(base, cur)["status"] == "unpinned"))
+        for title, passed in prof_checks:
+            print(f"  {'✅' if passed else '❌'} {title}")
+            ok = ok and passed
         print("self-test:", "OK" if ok else "FAILED")
         return 0 if ok else 1
 
@@ -117,6 +185,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-changed", type=float, default=0.0, help="سقف درصد تغییر مجاز")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--allow-unpinned", action="store_true",
+                        help="مقایسهٔ baseline بدون profile.json را مجاز کن (فقط بازرسی دستی)")
     args = parser.parse_args(argv)
 
     if args.self_test:
@@ -125,6 +195,19 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--baseline و --current لازم است (یا --self-test)")
 
     report = run(args.baseline, args.current, args.tolerance)
+    profile = report["profile"]
+    blocked = profile["status"] in {"mismatch", "unpinned"} and not args.allow_unpinned
+    if blocked:
+        print(
+            f"❌ مقایسه انجام نشد — {profile['status']}: {profile['detail']}\n"
+            "   baseline و جاری باید با یک پروفایل پین‌شده گرفته شوند "
+            "(scripts/dev/sandbox/shoot_screens.py → profile.json).\n"
+            "   برای بازرسی دستیِ یک baseline تاریخی: --allow-unpinned",
+            file=sys.stderr,
+        )
+        return 2
+    if profile["status"] != "pinned":
+        print(f"⚠ پروفایل پین‌شده نیست ({profile['status']}: {profile['detail']}) — نتیجهٔ زیر فقط بازرسی است.")
     regressions = [
         row
         for row in report["rows"]

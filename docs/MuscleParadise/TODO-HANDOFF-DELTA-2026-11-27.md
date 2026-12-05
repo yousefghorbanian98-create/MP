@@ -165,7 +165,7 @@ cd /home/user/MP && for c in b8f3785 557937f 0d0b62b 8875164 32b8c4f; do
 | **D-1** | آیا T-01 (axe)، T-18 (stylelint) و T-21 (reduced-motion) به **گیت** تبدیل شوند؟ اگر بله، شماره‌ها از `GATES-INDEX` — اولین آزاد `G50` است | قانون: «گیت تازه فقط وقتی مالک نامش را ببرد» | فقط سنجش؛ هیچ گیت تازه‌ای اضافه نمی‌شود |
 | **D-2** | میوتیشن برای T-03 و T-04 نام‌گذاری شود؟ (سقف فعلی `M113`؛ بسته `M114` را رزرو کرده) | شمارهٔ میوتیشن باید نام‌گذاری شود، نه حدس | تا نام‌گذاری، تغییرات با تست معمولی اثبات می‌شوند |
 | **D-3** | `style-dictionary` → `theme.dart`؟ (T-23) | تولید کد برای کلاینت Flutter، تغییر زنجیرهٔ ساخت | DEFER |
-| **D-4** | baseline بصری با CDP خودمان یا BackstopJS؟ و `sloplint` نصب شود؟ (T-20, T-24) | وابستگی سنگین/شخص ثالث، هزینهٔ نگهداری | CDP؛ sloplint نه |
+| **D-4** | baseline بصری با CDP خودمان یا BackstopJS؟ و `sloplint` نصب شود؟ (T-20, T-24) | وابستگی سنگین/شخص ثالث، هزینهٔ نگهداری | ✅ اجرا شد: CDP + پروفایل پین‌شده؛ sloplint نه (جایگزین: `slop_scan.py`) — [SCREENS-PROFILE](../../evidence/2026-11-27-LOOP/SCREENS-PROFILE.md) |
 | **D-5** | ۱۲ فیچر تعاملی (`P3-1..12`) و `container-queries` (`P2-4`) در دامنه‌اند؟ | تغییر دامنهٔ محصول | خارج از دامنه |
 | **D-6** | منبع طراحی خارجی (پالت `Eminem.zip` در شاخهٔ `main` چت۲دی‌بی، `PRC-1` قیمت) پذیرفته می‌شود؟ | مالکیت برند | هیچ تغییری در پالت |
 
@@ -237,7 +237,7 @@ diff <(cd /tmp/z1/mp-inv-redo/HANDOFF && find . -type f | sort) <(cd /tmp/z2/HAN
 |---|---|---|
 | T-01 | ✅ DONE | `axe-core` نصب شد؛ سنجهٔ ratchet با «تستِ تست» (DOM خراب ⇒ ۳ نقض) |
 | T-02 | ✅ DONE | `scripts/quality/slop_scan.py` (۵ کلاس، کامنت‌آگاه، نمونه‌ها خارج) |
-| T-03 | ✅ DONE | `electron/csp.cjs` + nginx + ۵ تست؛ برابری دو سطح با میوتیشن اثبات شد |
+| T-03 | ✅ DONE | `electron/csp.cjs` + nginx + ۵ تست؛ برابری دو سطح با میوتیشن اثبات شد؛ **باقی‌مانده هم بسته شد:** `location = /sw.js` با `Cache-Control: no-store` (و CSP تکرارشده، چون `add_header` در nginx ارثی نیست) + ۲ تست تازه (حذف no-store ⇒ تست قرمز) |
 | T-04 | ✅ DONE | `ErrorBoundary` در ریشه + ۵ تست + تست اتصال در `main.tsx` |
 | T-05 | ✅ DONE | ۱۲ ایموجی و ۳ کاراکتر آیکون ⇒ SVG؛ شمارش فعلی ۰ |
 | T-06 | ✅ DONE | پرش `h2→h4` در Members رفع شد؛ شمارش ۰ |
@@ -254,11 +254,11 @@ diff <(cd /tmp/z1/mp-inv-redo/HANDOFF && find . -type f | sort) <(cd /tmp/z2/HAN
 | T-17 | ✅ DONE | جدول ۱۹ قاعده در `docs/skills/README.md` |
 | T-18 | ⛔ BLOCKED | گیت/وابستگی تازه ⇒ `D-1` |
 | T-19 | 📄 MEASURED | صفر چرخهٔ import ⇒ افزودن وابستگی توجیه ندارد |
-| T-20 | ✅ DONE (ابزار) | `screens_diff.py` + self-test؛ عکس‌گیری تازه نیاز به استک اجراشده دارد |
+| T-20 | ✅ DONE | پروفایل پین‌شده (`profile.json`) + baseline تازه + اثبات تکرارپذیری: ۱۳/۱۷ عکس بیت‌به‌بیت یکسان، کف نویز ≈۰٫۳۵٪ ([SCREENS-PROFILE](../../evidence/2026-11-27-LOOP/SCREENS-PROFILE.md)) |
 | T-21 | ✅ DONE (تست) | `tests/motionRespect.test.ts` (۴ تست)؛ گیت رسمی ⇒ `D-1` |
 | T-22 | ⛔ BLOCKED | آستانهٔ گیت ⇒ `D-1` |
 | T-23 | ⛔ BLOCKED | `D-3` |
-| T-24 | ⛔ BLOCKED | `D-4`؛ جایگزین محلی (`slop_scan.py`) نوشته شد |
+| T-24 | ⛔ WONTFIX (پیشنهاد) | `D-4` گفت «sloplint نه»؛ جایگزین محلی (`slop_scan.py`) همان ۵ کلاس را می‌سنجد — نصب ابزار شخص ثالث چیزی اضافه نمی‌کند |
 | T-25 | ⏸ DEFER | `D-5` |
 
 **دستاورد جانبی (باگ واقعی):** `ScheduleTimeline` با پاسخ غیرآرایه کل SPA را می‌انداخت
