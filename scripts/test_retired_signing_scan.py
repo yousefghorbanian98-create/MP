@@ -167,4 +167,13 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    # اگر این اسکریپت در CI بشکند، تنها چیزی که از لاگ به بیرون می‌رسد annotation
+    # است؛ traceback در لاگ می‌ماند و در محیط‌های بدون‌دسترسی به لاگ (مثل همین
+    # دور) هیچ سرنخی نمی‌دهد. پس پیام را به‌صورت annotation هم منتشر می‌کنیم، بدون
+    # هیچ مقدار رمزی (پیام‌ها فقط مسیر/قاعده/خط دارند).
+    try:
+        main()
+    except (AssertionError, RuntimeError) as error:
+        message = " ".join(str(error).split()) or error.__class__.__name__
+        print(f"::error::Gitleaks policy verification failed — {message[:900]}")
+        raise SystemExit(1)
