@@ -92,3 +92,26 @@
 - `privacyNoSecretLoggingGate` (G28) یک بار قرمز شد چون `ErrorBoundary` از `console.error`
   استفاده می‌کرد؛ گیت **ضعیف نشد**، کد اصلاح شد (گزارش فقط از راه `onError`).
 - `python3 scripts/docs_gate.py`: سبز (۴۶ فایل، ۶۶۶ لینک).
+
+## ۷) اتفاقِ CI: گیتلکس تستِ من را گرفت (و درست می‌گفت)
+
+در اولین push این دور، jobهای `secret-scan` و `staging` قرمز شدند. علت (از annotation
+check-run، چون لاگ در این محیط قابل‌دانلود نیست):
+
+```text
+mp-app/studio/tests/scheduleTimelineContract.test.tsx:26
+Potential secret match (generic-api-key); value withheld; commit 0b41b47.
+```
+
+خط ۲۶ یک رشتهٔ شبه‌توکن در `localStorage.setItem` بود. **گیت ضعیف نشد و به
+`.gitleaksignore` هم اضافه نشد**؛ خودِ رشته حذف شد چون این تست به توکن نیازی ندارد
+(قرارداد پاسخ مستقل از احراز هویت آزموده می‌شود).
+
+درس تازه برای [MASTER-HANDOFF](../../docs/MuscleParadise/MASTER-HANDOFF.md): تستی که
+«شبیه توکن» است را گیتلکس می‌گیرد؛ راه درست، حذف رشته است نه استثنا.
+
+## ۸) تأیید بصری (اجرای واقعی)
+
+اسکرین‌شات تازه با استک اجراشده گرفته شد و با baseline مقایسه شد:
+[SCREENS-AFTER](SCREENS-AFTER.md). صفحه‌های کادری ۰٫۴۴٪–۳٫۳۱٪ تغییر (همان تغییر عمدی
+آیکون و مرز)، صفحهٔ ورود ۰٪، صفحه‌های عضو size-mismatch به‌خاطر viewport.

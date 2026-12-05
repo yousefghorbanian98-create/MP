@@ -23,7 +23,10 @@ function jsonResponse(body: unknown): Response {
 
 describe("ScheduleTimeline — قرارداد پاسخ", () => {
   beforeEach(() => {
-    localStorage.setItem("mp_token", "header.e30.signature");
+    // هیچ توکنی لازم نیست: کامپوننت بدون توکن هم درخواست را می‌فرستد و
+    // قرارداد پاسخ، مستقل از احراز هویت آزموده می‌شود. (نسخهٔ اول این تست یک
+    // رشتهٔ شبه‌توکن داشت و گیتلکس آن را `generic-api-key` دید — حق داشت؛
+    // همین‌جا حذف شد، نه در `.gitleaksignore`.)
   });
 
   afterEach(() => {
