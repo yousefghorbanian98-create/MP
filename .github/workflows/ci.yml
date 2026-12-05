@@ -307,6 +307,13 @@ jobs:
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2  # v2
         with:
           channel: stable
+      - name: Flutter design tokens are generated (not hand-edited)
+        # تصمیم D-3: رنگ‌ها یک منبع دارند (`mp-app/shared/design-tokens.json`) و
+        # `design_tokens.g.dart` از آن ساخته می‌شود. اگر کسی JSON را عوض کند و
+        # فایل تولیدشده را نه (یا برعکس، فایل تولیدشده را دستی ویرایش کند)،
+        # کلاینت رنگ کهنه نشان می‌دهد و هیچ تستی نمی‌بیند — این step همان را
+        # می‌گیرد. بازتولید: python3 scripts/gen_flutter_theme.py
+        run: python3 scripts/gen_flutter_theme.py --check
       - name: flutter pub get
         working-directory: mp-app/client
         run: flutter pub get

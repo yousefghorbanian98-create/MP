@@ -257,7 +257,7 @@ diff <(cd /tmp/z1/mp-inv-redo/HANDOFF && find . -type f | sort) <(cd /tmp/z2/HAN
 | T-20 | ✅ DONE | پروفایل پین‌شده (`profile.json`) + baseline تازه + اثبات تکرارپذیری: ۱۳/۱۷ عکس بیت‌به‌بیت یکسان، کف نویز ≈۰٫۳۵٪ ([SCREENS-PROFILE](../../evidence/2026-11-27-LOOP/SCREENS-PROFILE.md)) |
 | T-21 | ✅ DONE (تست) | `tests/motionRespect.test.ts` (۴ تست)؛ گیت رسمی ⇒ `D-1` |
 | T-22 | ⛔ BLOCKED | آستانهٔ گیت ⇒ `D-1` |
-| T-23 | ⛔ BLOCKED | `D-3` |
+| T-23 | ✅ DONE | `D-3` اجرا شد: تولید کد فلاتر از توکن‌ها + گیت کهنگی در CI |
 | T-24 | ⛔ WONTFIX (پیشنهاد) | `D-4` گفت «sloplint نه»؛ جایگزین محلی (`slop_scan.py`) همان ۵ کلاس را می‌سنجد — نصب ابزار شخص ثالث چیزی اضافه نمی‌کند |
 | T-25 | ⏸ DEFER | `D-5` |
 
@@ -356,7 +356,7 @@ diff <(cd /tmp/z1/mp-inv-redo/HANDOFF && find . -type f | sort) <(cd /tmp/z2/HAN
 | --- | --- | --- |
 | `D-1` گیت تازه | **هر چهار گیت** | G50–G53 اجرا شد؛ هر کدام میوتیشن نام‌دار دارد ([GATES-50-53](../../evidence/2026-11-27-LOOP/GATES-50-53.md)) |
 | `D-2` میوتیشن | **ادامه از ۱۱۴** | M114 (CSP) · M115 (ratchet دسترس‌پذیری) · M116 (کاهش حرکت) · M117 (baseline بصری) |
-| `D-3` تم فلاتر | **بله، تولید از توکن‌ها** | اسکریپت تولید + گیت `--check` (موج بعدی) |
+| `D-3` تم فلاتر | **بله، تولید از توکن‌ها** | ✅ اجرا شد: `scripts/gen_flutter_theme.py` + `design_tokens.g.dart` + گیت `--check` در CI + ۴ تست Dart ([FLUTTER-TOKENS](../../evidence/2026-11-27-LOOP/FLUTTER-TOKENS.md)) |
 | `D-5` دامنه | **داخل دامنه** | دوازده قابلیت تعاملی + کوئری کانتینر وارد برنامهٔ کار شد |
 | `D-6` ظاهر | **پالت بیرونی پذیرفته شد** | بازنویسی توکن‌ها، سنجش کنتراست، baseline تازه، اسکرین‌شات قبل/بعد |
 
