@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="t d">
+  <title id="t">سیم‌کشی لایه‌های Muscle Paradise</title>
+  <desc id="d">چهار لایه از دکمه تا جدول: رابط کاربری، قرارداد API، دامنه، داده؛ و ریل تست و دروازه در کنار هر لایه.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A855F7"/>
+    </marker>
+    <marker id="arrowDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6B5B86"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="780" fill="#08060D"/>
+
+  <!-- عنوان -->
+  <g font-family="Vazirmatn, Tahoma, sans-serif" direction="rtl" text-anchor="end">
+    <text x="1140" y="58" font-size="30" font-weight="700" fill="#F5F1FF">سیم‌کشی لایه‌ها</text>
+    <text x="1140" y="88" font-size="15" fill="#A9A2BC">هر پله یک فایل دارد، هر پله یک تست. اندازه‌گیری‌شده از کد، نه از حافظه.</text>
+  </g>
+  <rect x="60" y="70" width="86" height="4" rx="2" fill="#FFD700"/>
+
+  <!-- ستون‌ها -->
+  <g font-family="Vazirmatn, Tahoma, sans-serif" direction="rtl" font-size="12" fill="#6B5B86">
+    <text x="1140" y="126" text-anchor="end">لایه</text>
+    <text x="470" y="126" text-anchor="middle">مسیر فایل</text>
+    <text x="120" y="126" text-anchor="middle">تست و دروازه</text>
+  </g>
+  <line x1="60" y1="138" x2="1140" y2="138" stroke="#241C33" stroke-width="1"/>
+
+  <!-- ۱) رابط کاربری -->
+  <g>
+    <rect x="300" y="160" width="840" height="112" rx="16" fill="#15121E" stroke="#5A3A86" stroke-width="1"/>
+    <g font-family="Vazirmatn, Tahoma, sans-serif" direction="rtl" text-anchor="end">
+      <text x="1116" y="196" font-size="19" font-weight="700" fill="#F5F1FF">۱ · رابط کاربری</text>
+      <text x="1116" y="224" font-size="13" fill="#A9A2BC">صفحه‌ها، دکمه‌ها، فرم‌ها، حالت بارگذاری و خطا</text>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#C084FC" direction="ltr" text-anchor="middle">
+      <text x="470" y="252">mp-app/studio/src/pages · components</text>
+      <text x="470" y="232">mp-app/client/lib/features</text>
+    </g>
+  </g>
+
+  <!-- ریل تست ۱ -->
+  <rect x="60" y="176" width="200" height="80" rx="12" fill="#0F0C16" stroke="#3A2C52" stroke-width="1"/>
+  <g font-family="Vazirmatn, Tahoma, sans-serif" direction="rtl" text-anchor="middle">
+    <text x="160" y="206" font-size="13" font-weight="600" fill="#F5F1FF">تست سطح</text>
+    <text x="160" y="230" font-size="11" fill="#A9A2BC">import صفحه ← رندر واقعی</text>
+  </g>
+  <line x1="262" y1="216" x2="298" y2="216" stroke="#6B5B86" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowDim)"/>
+
+  <!-- فلش ۱→۲ -->
+  <line x1="720" y1="274" x2="720" y2="308" stroke="#A855F7" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="734" y="296" font-family="Vazirmatn, Tahoma, sans-serif" font-size="11" fill="#A9A2BC">fetch / api.dart</text>
+
+  <!-- ۲) قرارداد -->
+  <g>
+    <rect x="300" y="312" width="840" height="104" rx="16" fill="#15121E" stroke="#A855F7" stroke-width="1.2"/>
+    <g font-family="Vazirmatn, Tahoma, sans-serif" direction="rtl" text-anchor="end">
+      <text x="1116" y="348" font-size="19" font-weight="700" fill="#F5F1FF">۲ · قرارداد API</text>
+      <text x="1116" y="376" font-size="13" fill="#A9A2BC">مسیر، متد، نگهبان، نقش‌های مجاز — یک منبع ماشین‌خوان</text>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#C084FC" direction="ltr" text-anchor="middle">
+      <text x="470" y="400">mp-app/backend/api/routes.json</text>
+    </g>
+  </g>
+
+  <rect x="60" y="324" width="200" height="80" rx="12" fill="#0F0C16" stroke="#3A2C52" stroke-width="1"/>
+  <g font-family="Vazirmatn, Tahoma, sans-serif" direction="rtl" text-anchor="middle">
+    <text x="160" y="352" font-size="13" font-weight="600" fill="#F5F1FF">دروازهٔ رانش</text>
+    <text x="160" y="376" font-size="11" fill="#A9A2BC">endpoint بی‌قرارداد = قرمز</text>
+  </g>
+  <line x1="262" y1="364" x2="298" y2="364" stroke="#6B5B86" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowDim)"/>
+
+  <!-- فلش ۲→۳ -->
+  <line x1="720" y1="418" x2="720" y2="452" stroke="#A855F7" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ۳) دامنه -->
+  <g>
+    <rect x="300" y="456" width="840" height="112" rx="16" fill="#15121E" stroke="#5A3A86" stroke-width="1"/>
+    <g font-family="Vazirmatn, Tahoma, sans-serif" direction="rtl" text-anchor="end">
+      <text x="1116" y="492" font-size="19" font-weight="700" fill="#F5F1FF">۳ · دامنه</text>
+      <text x="1116" y="520" font-size="13" fill="#A9A2BC">روتر ← سرویس ← مخزن؛ این‌جا قاعدهٔ کسب‌وکار است، نه در UI</text>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#C084FC" direction="ltr" text-anchor="middle">
+      <text x="470" y="548">modules/&lt;name&gt;/router.py · service.py · repository.py</text>
+    </g>
+  </g>
+
+  <rect x="60" y="472" width="200" height="80" rx="12" fill="#0F0C16" stroke="#3A2C52" stroke-width="1"/>
+  <g font-family="Vazirmatn, Tahoma, sans-serif" direction="rtl" text-anchor="middle">
+    <text x="160" y="500" font-size="13" font-weight="600" fill="#F5F1FF">تست یکپارچه</text>
+    <text x="160" y="524" font-size="11" fill="#A9A2BC">پاسخ سرور، نه mock</text>
+  </g>
+  <line x1="262" y1="512" x2="298" y2="512" stroke="#6B5B86" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowDim)"/>
+
+  <!-- فلش ۳→۴ -->
+  <line x1="720" y1="570" x2="720" y2="604" stroke="#A855F7" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ۴) داده -->
+  <g>
+    <rect x="300" y="608" width="840" height="104" rx="16" fill="#15121E" stroke="#5A3A86" stroke-width="1"/>
+    <g font-family="Vazirmatn, Tahoma, sans-serif" direction="rtl" text-anchor="end">
+      <text x="1116" y="644" font-size="19" font-weight="700" fill="#F5F1FF">۴ · داده</text>
+      <text x="1116" y="672" font-size="13" fill="#A9A2BC">جدول‌ها با مهاجرت نسخه‌دار؛ SQLite محلی، پایگاه‌دادهٔ استقرار جدا</text>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#C084FC" direction="ltr" text-anchor="middle">
+      <text x="470" y="696">mp-app/backend/db/models · db/migrations</text>
+    </g>
+  </g>
+
+  <rect x="60" y="624" width="200" height="80" rx="12" fill="#0F0C16" stroke="#3A2C52" stroke-width="1"/>
+  <g font-family="Vazirmatn, Tahoma, sans-serif" direction="rtl" text-anchor="middle">
+    <text x="160" y="652" font-size="13" font-weight="600" fill="#F5F1FF">پایداری داده</text>
+    <text x="160" y="676" font-size="11" fill="#A9A2BC">مهاجرت + پشتیبان</text>
+  </g>
+  <line x1="262" y1="664" x2="298" y2="664" stroke="#6B5B86" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowDim)"/>
+
+  <!-- پانویس -->
+  <g font-family="Vazirmatn, Tahoma, sans-serif" direction="rtl" text-anchor="end" font-size="12" fill="#6B5B86">
+    <text x="1140" y="752">منبع: scripts/knowledge_map.py — گیت G55 کهنگی این نقشه را می‌گیرد · خط‌چین = سنجه، خط پیوسته = جریان داده</text>
+  </g>
+  <circle cx="86" cy="748" r="5" fill="#FFD700"/>
+</svg>

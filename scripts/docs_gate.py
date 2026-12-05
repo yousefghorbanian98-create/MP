@@ -98,6 +98,10 @@ CORE_MARKDOWN_FILES = (
 # ۲۰۲۶-۱۱-۲۷: دو سندی که دلتای بستهٔ handoff و نصب مهارت‌های بیرونی را ثبت می‌کنند
 # هم تحت گیت لینک می‌آیند؛ اگر لینکشان بمیرد، تحلیلِ تصمیم‌گیری هم می‌میرد.
 CORE_MARKDOWN_FILES += (
+    # دور ۲۷: نقشهٔ دانش مهندسی و برنامهٔ کار D-5. اولی از کد ساخته می‌شود و
+    # لینک‌های صدها سطح/جدول/دروازه‌اش اگر بمیرند، صفحهٔ اصلی مخزن دروغ می‌گوید.
+    Path("docs/MuscleParadise/KNOWLEDGE-MAP.fa.md"),
+    Path("docs/MuscleParadise/WORKPLAN-D5-INTERACTIVE-2026-11-27.md"),
     Path("docs/MuscleParadise/MASTER-HANDOFF.md"),
     Path("docs/MuscleParadise/TODO-HANDOFF-DELTA-2026-11-27.md"),
     Path("docs/MuscleParadise/THIRD-PARTY-SKILLS-REVIEW-2026-11-27.md"),
@@ -108,6 +112,9 @@ MARKDOWN_FILES = (*CORE_MARKDOWN_FILES, *_module_docs())
 SVG_FILES = (
     Path("docs/MuscleParadise/assets/knowledge-atlas.svg"),
     Path("docs/MuscleParadise/assets/system-architecture.svg"),
+    # دور ۲۷: دو تصویر صفحهٔ اصلی — بنر برند و نمودار سیم‌کشی لایه‌ها.
+    Path("docs/MuscleParadise/assets/readme-hero.svg"),
+    Path("docs/MuscleParadise/architecture/wiring-layers-2026-11-30.svg"),
 )
 REQUIRED_FILES = (*MARKDOWN_FILES, *SVG_FILES)
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")

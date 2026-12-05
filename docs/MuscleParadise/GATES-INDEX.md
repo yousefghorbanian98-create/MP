@@ -60,6 +60,7 @@
 | G52 | `MOTION_REDUCED_RESPECTED` | `mp-app/studio/tests/motionRespectGate.test.ts` | ۴ | M116 |
 | G53 | `VISUAL_BASELINE_PINNED` | `mp-app/studio/tests/visualBaselineGate.test.ts` | ۵ | M117، M120 |
 | G54 | `RAW_PALETTE_RATCHET` | `mp-app/studio/tests/rawPaletteGate.test.ts` | ۲ | M119 |
+| G55 | `KNOWLEDGE_MAP_CURRENT` | `mp-app/studio/tests/knowledgeMapGate.test.ts` | ۳ | M121 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:
@@ -93,6 +94,13 @@
 > - **G53** — baseline بصری پین‌شده است: `profile.json` با `PROFILE` اسکریپت
 >   عکس‌گیری عدد‌به‌عدد یکی است و `screens_diff` مقایسهٔ دو پروفایل را رد می‌کند
 >   (M117: تغییر عرض دسکتاپ در اسکریپت).
+
+> **G55 (دور ۲۷): نقشهٔ دانش از کد ساخته می‌شود، نه از حافظه.** صفحهٔ اصلی مخزن
+> ادعا می‌کند «هر دکمه، هر endpoint، هر جدول» را نشان می‌دهد؛ چنین ادعایی فقط وقتی
+> راست است که سند از منابع تولید شود: `scripts/interaction_map.py` (سطح/کنترل/تست)،
+> `routes.json` (عملیات/نگهبان/نقش)، `roleNav.ts` (نقش هر صفحه)، `db/models`
+> (جدول‌ها)، `GATES-INDEX` (دروازه‌ها). `--check` سه چیز را می‌سنجد: سند، بلوک
+> README، و JSON. اثبات: **M121** — یک عدد در سند دست‌کاری شود، دروازه قرمز می‌شود.
 
 > **G54 (دور ۲۶، تصمیم `D-6` = پالت بیرونی):** سقف `122` کلاس رنگ خامِ Tailwind در
 > `mp-app/studio/src`. وقتی پالت از سبز به بنفش رفت، بنر به‌روزرسانی هنوز

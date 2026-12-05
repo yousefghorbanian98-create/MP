@@ -114,6 +114,14 @@ CASES = [
         '<nav aria-label="ناوبری عضو" className="glass-card flex gap-2 p-2">',
         "tests/visualBaselineGate.test.ts",
     ),
+    Case(
+        "M121",
+        "G55 نقشهٔ دانش: یک عدد در سند دست‌کاری شود ⇒ دروازهٔ کهنگی قرمز شود",
+        "../../docs/MuscleParadise/KNOWLEDGE-MAP.fa.md",
+        "**۱۵ صفحهٔ استودیو**",
+        "**۱۶ صفحهٔ استودیو**",
+        "tests/knowledgeMapGate.test.ts",
+    ),
 ]
 
 
