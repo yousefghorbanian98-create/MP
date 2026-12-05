@@ -145,22 +145,6 @@
       },
       "endpoints": [
         {
-          "function": "fetchConversations",
-          "method": "GET",
-          "path": "/api/v1/chat/conversations",
-          "in_contract": true,
-          "guards": [
-            "permission"
-          ],
-          "roles": [
-            "member",
-            "coach",
-            "manager",
-            "admin",
-            "super_admin"
-          ]
-        },
-        {
           "function": "openConversation",
           "method": "POST",
           "path": "/api/v1/chat/conversations",
@@ -285,23 +269,6 @@
             "permission"
           ],
           "roles": [
-            "coach",
-            "reception",
-            "manager",
-            "admin",
-            "super_admin"
-          ]
-        },
-        {
-          "function": "fetchClasses",
-          "method": "GET",
-          "path": "/api/v1/classes",
-          "in_contract": true,
-          "guards": [
-            "permission"
-          ],
-          "roles": [
-            "member",
             "coach",
             "reception",
             "manager",
@@ -508,8 +475,8 @@
       ],
       "controls": {
         "buttons": 10,
-        "inputs": 6,
-        "numbers": 1,
+        "inputs": 7,
+        "numbers": 0,
         "selects": 2,
         "modals": 2
       },
@@ -524,22 +491,6 @@
             "permission"
           ],
           "roles": [
-            "manager",
-            "admin",
-            "super_admin"
-          ]
-        },
-        {
-          "function": "fetchReviewQueue",
-          "method": "GET",
-          "path": "/api/v1/payments",
-          "in_contract": true,
-          "guards": [
-            "permission"
-          ],
-          "roles": [
-            "member",
-            "reception",
             "manager",
             "admin",
             "super_admin"
@@ -657,23 +608,6 @@
           ]
         },
         {
-          "function": "listCoupons",
-          "method": "GET",
-          "path": "/api/v1/payments/coupons",
-          "in_contract": true,
-          "guards": [
-            "grant:finance.write",
-            "permission"
-          ],
-          "roles": [
-            "member",
-            "reception",
-            "manager",
-            "admin",
-            "super_admin"
-          ]
-        },
-        {
           "function": "createCoupon",
           "method": "POST",
           "path": "/api/v1/payments/coupons",
@@ -774,23 +708,6 @@
       },
       "endpoints": [
         {
-          "function": "fetchMemberMemberships",
-          "method": "GET",
-          "path": "/api/v1/members/*/memberships",
-          "in_contract": true,
-          "guards": [
-            "permission"
-          ],
-          "roles": [
-            "member",
-            "coach",
-            "reception",
-            "manager",
-            "admin",
-            "super_admin"
-          ]
-        },
-        {
           "function": "fetchMe",
           "method": "GET",
           "path": "/api/v1/members/me",
@@ -876,22 +793,6 @@
           ]
         },
         {
-          "function": "fetchAssessmentHistory",
-          "method": "GET",
-          "path": "/api/v1/axis-assessments/member/*",
-          "in_contract": true,
-          "guards": [
-            "permission"
-          ],
-          "roles": [
-            "member",
-            "coach",
-            "manager",
-            "admin",
-            "super_admin"
-          ]
-        },
-        {
           "function": "fetchMemberDetail",
           "method": "GET",
           "path": "/api/v1/members/*",
@@ -949,22 +850,6 @@
           "function": "fetchDailyNutrition",
           "method": "GET",
           "path": "/api/v1/nutrition/food-logs/member/*/daily",
-          "in_contract": true,
-          "guards": [
-            "permission"
-          ],
-          "roles": [
-            "member",
-            "coach",
-            "manager",
-            "admin",
-            "super_admin"
-          ]
-        },
-        {
-          "function": "browseFoods",
-          "method": "GET",
-          "path": "/api/v1/nutrition/foods",
           "in_contract": true,
           "guards": [
             "permission"
@@ -1039,22 +924,6 @@
           "function": "suggestNextWeight",
           "method": "POST",
           "path": "/api/v1/ai/suggest-weight",
-          "in_contract": true,
-          "guards": [
-            "permission"
-          ],
-          "roles": [
-            "member",
-            "coach",
-            "manager",
-            "admin",
-            "super_admin"
-          ]
-        },
-        {
-          "function": "browseExercises",
-          "method": "GET",
-          "path": "/api/v1/library/exercises",
           "in_contract": true,
           "guards": [
             "permission"
@@ -1182,20 +1051,6 @@
           ]
         },
         {
-          "function": "fetchFlags",
-          "method": "GET",
-          "path": "/api/v1/admin/flags",
-          "in_contract": true,
-          "guards": [
-            "permission"
-          ],
-          "roles": [
-            "manager",
-            "admin",
-            "super_admin"
-          ]
-        },
-        {
           "function": "putFlag",
           "method": "PUT",
           "path": "/api/v1/admin/flags",
@@ -1290,23 +1145,6 @@
             "permission"
           ],
           "roles": [
-            "super_admin"
-          ]
-        },
-        {
-          "function": "fetchSessions",
-          "method": "GET",
-          "path": "/api/v1/auth/sessions",
-          "in_contract": true,
-          "guards": [
-            "authenticated"
-          ],
-          "roles": [
-            "member",
-            "coach",
-            "reception",
-            "manager",
-            "admin",
             "super_admin"
           ]
         }
