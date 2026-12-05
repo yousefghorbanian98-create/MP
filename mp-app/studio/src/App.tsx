@@ -225,7 +225,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
           </button>
         </header>
 
-        <nav aria-label="ناوبری عضو" className="glass-card flex gap-2 p-2">
+        <nav aria-label="ناوبری عضو" className="glass-card flex flex-wrap gap-2 p-2">
           {memberNavigation.map((item) => (
             <a
               key={item.page}

@@ -30,7 +30,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 236288
+      "bytes": 263164,
+      "scroll_width": 1440
     },
     {
       "name": "02-dashboard.png",
@@ -41,7 +42,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 561973
+      "bytes": 569491,
+      "scroll_width": 1432
     },
     {
       "name": "03-members.png",
@@ -52,7 +54,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 576655
+      "bytes": 592315,
+      "scroll_width": 1432
     },
     {
       "name": "04-classes.png",
@@ -63,7 +66,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 550706
+      "bytes": 558637,
+      "scroll_width": 1432
     },
     {
       "name": "05-checkin.png",
@@ -74,7 +78,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 632163
+      "bytes": 645149,
+      "scroll_width": 1432
     },
     {
       "name": "06-finance.png",
@@ -85,7 +90,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 488312
+      "bytes": 496083,
+      "scroll_width": 1432
     },
     {
       "name": "07-analytics.png",
@@ -96,7 +102,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 507323
+      "bytes": 522016,
+      "scroll_width": 1432
     },
     {
       "name": "08-programs.png",
@@ -107,7 +114,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 515835
+      "bytes": 519534,
+      "scroll_width": 1440
     },
     {
       "name": "09-nutrition.png",
@@ -118,7 +126,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 346516
+      "bytes": 362197,
+      "scroll_width": 1440
     },
     {
       "name": "10-settings.png",
@@ -129,7 +138,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 340147
+      "bytes": 357962,
+      "scroll_width": 1440
     },
     {
       "name": "11-shop.png",
@@ -140,7 +150,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 438837
+      "bytes": 454441,
+      "scroll_width": 1440
     },
     {
       "name": "12a-member-home.png",
@@ -151,7 +162,8 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 28379
+      "bytes": 179576,
+      "scroll_width": 382
     },
     {
       "name": "12b-member-today.png",
@@ -162,7 +174,8 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 28379
+      "bytes": 176718,
+      "scroll_width": 390
     },
     {
       "name": "13-member-wallet.png",
@@ -173,7 +186,8 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 30221
+      "bytes": 223569,
+      "scroll_width": 390
     },
     {
       "name": "14-member-classes.png",
@@ -184,7 +198,8 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 28379
+      "bytes": 221988,
+      "scroll_width": 382
     },
     {
       "name": "15-member-payments.png",
@@ -195,7 +210,8 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 30240
+      "bytes": 238193,
+      "scroll_width": 382
     },
     {
       "name": "16-member-checkin.png",
@@ -206,11 +222,13 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 28379
+      "bytes": 190598,
+      "scroll_width": 390
     }
   ],
   "run": {
     "base": "http://127.0.0.1:5174",
-    "studio_commit": "e4d8bdb"
+    "studio_commit": "58ea4d2+dirty(D-6-palette)",
+    "note": "پالت جدید (D-6) + اصلاح سرریز افقی نوار اعضا؛ عکس‌ها از درخت کاریِ همین کامیت. پروفایل موبایل با «پنجرهٔ باریک + hover:none/pointer:coarse» گرفته شده، نه پرچمmobile=true (آن پرچم در این Chromium چیدمان را روی ۸۳۳px نگه می‌داشت)."
   }
 }

@@ -38,12 +38,31 @@ class Page:
                 return message.get("result", {})
 
     def viewport(self, width: int, height: int, mobile: bool = False, scale: int = 2) -> None:
+        """پنجرهٔ باریک + (در حالت موبایل) اشارهٔ لمسی و رسانهٔ coarse.
+
+        چرا `mobile=False` حتی برای پروفایل موبایل: در این Chromium (headless shell)
+        `mobile=True` باعث می‌شود چیدمان واقعی روی ۸۳۳px بمانَد و صفحه از دید خارج
+        شود — اندازه‌گیری‌شده، نه حدس: با `mobile=True` در ۳۹۰px،
+        `innerWidth` = ۸۳۳ و `scrollWidth` = ۸۳۳ بود، درحالی‌که همان صفحه در پنجرهٔ
+        ۳۹۰px (بدون آن پرچم) کامل جا می‌شود. آن عدد، «شبیه‌سازی موبایل» را بی‌اعتبار
+        می‌کند، پس به‌جایش عرضِ واقعی ۳۹۰ + `hover:none/pointer:coarse` را
+        شبیه‌سازی می‌کنیم؛ همان چیزی که کوئری‌های رسانه‌ایِ موبایل می‌بینند.
+        (این ترکیب اولین‌بار همان سرریز افقیِ نوارِ اعضا را آشکار کرد.)
+        """
         self.send(
             "Emulation.setDeviceMetricsOverride",
             width=width,
             height=height,
             deviceScaleFactor=scale,
-            mobile=mobile,
+            mobile=False,
+        )
+        self.send("Emulation.setTouchEmulationEnabled", enabled=mobile, maxTouchPoints=5)
+        self.send(
+            "Emulation.setEmulatedMedia",
+            features=[
+                {"name": "hover", "value": "none" if mobile else "hover"},
+                {"name": "pointer", "value": "coarse" if mobile else "fine"},
+            ],
         )
 
     def goto(self, url: str, settle: float = 2.0) -> None:

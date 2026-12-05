@@ -68,6 +68,7 @@ def capture(page: Page, path: str, url: str, settle: float = 3.0, profile_key: s
     view = PROFILE[profile_key]
     page.viewport(view["width"], view["height"], view["mobile"], view["dpr"])
     page.goto(url, settle=settle)
+    scroll_width = int(page.evaluate("document.documentElement.scrollWidth") or view["width"])
     file = page.shot(path, full_page=full_page)
     SHOTS.append(
         {
@@ -80,9 +81,13 @@ def capture(page: Page, path: str, url: str, settle: float = 3.0, profile_key: s
             "mobile": view["mobile"],
             "full_page": full_page,
             "bytes": Path(file).stat().st_size,
+            # سرریز افقی: عددی که G53 می‌سنجد. بدون این، نوارِ اعضا در ۳۹۰px
+            # به‌اندازهٔ ۸۳۲px پهن می‌شد و عکس «خالی» تحویل می‌داد و هیچ‌کس نمی‌دید.
+            "scroll_width": scroll_width,
         }
     )
-    print(f"  ✓ {Path(path).name}  ← {url}")
+    mark = "" if scroll_width <= view["width"] + 1 else f"  ⚠ سرریز افقی: {scroll_width}px > {view['width']}px"
+    print(f"  ✓ {Path(path).name}  ← {url}{mark}")
 
 
 def main() -> int:
@@ -96,7 +101,8 @@ def main() -> int:
     SHOTS.append({"name": "01-login.png", "url": f"{BASE}/login", "profile": "desktop",
                   "width": desktop["width"], "height": desktop["height"], "dpr": desktop["dpr"],
                   "mobile": desktop["mobile"], "full_page": False,
-                  "bytes": Path(file).stat().st_size})
+                  "bytes": Path(file).stat().st_size,
+                  "scroll_width": int(page.evaluate("document.documentElement.scrollWidth") or 0)})
     print("  ✓ 01-login.png")
 
     result = login(page, "09120000001")

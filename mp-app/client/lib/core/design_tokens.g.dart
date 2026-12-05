@@ -11,21 +11,21 @@ import 'package:flutter/material.dart';
 
 /// رنگ‌های برند — از توکن‌های مشترک.
 abstract final class MpColors {
-  static const background = Color(0xFF0B0F14);
-  static const surface = Color(0xFF111827);
-  static const surfaceGlass = Color(0x8C111827);
-  static const border = Color(0x2E00B86A);
-  static const borderStrong = Color(0x9900B86A);
-  static const primary = Color(0xFF00B86A);
-  static const primaryDark = Color(0xFF00995A);
-  static const primaryLight = Color(0xFF34D399);
+  static const background = Color(0xFF08060D);
+  static const surface = Color(0xFF15121E);
+  static const surfaceGlass = Color(0x8C15121E);
+  static const border = Color(0x33A855F7);
+  static const borderStrong = Color(0x99B98CFF);
+  static const primary = Color(0xFFA855F7);
+  static const primaryDark = Color(0xFF8B3DFF);
+  static const primaryLight = Color(0xFFC084FC);
   static const accent = Color(0xFFFFD700);
   static const accentSoft = Color(0xFFFDE68A);
-  static const textPrimary = Color(0xFFF3F6F8);
-  static const textSecondary = Color(0xFF9CA3AF);
-  static const danger = Color(0xFFF87171);
-  static const warning = Color(0xFFFBBF24);
-  static const info = Color(0xFF38BDF8);
+  static const textPrimary = Color(0xFFF5F1FF);
+  static const textSecondary = Color(0xFFA9A2BC);
+  static const danger = Color(0xFFFF6B9D);
+  static const warning = Color(0xFFFFC857);
+  static const info = Color(0xFF4DE8FF);
 }
 
 /// فاصله‌گذاری — از توکن‌های مشترک.

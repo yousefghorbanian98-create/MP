@@ -58,7 +58,8 @@
 | G50 | `CONTENT_SECURITY_POLICY` | `mp-app/studio/tests/contentSecurityGate.test.ts` | ۷ | M114 |
 | G51 | `A11Y_AXE_RATCHET` | `mp-app/studio/tests/a11yRatchetGate.test.tsx` | ۲ | M115 |
 | G52 | `MOTION_REDUCED_RESPECTED` | `mp-app/studio/tests/motionRespectGate.test.ts` | ۴ | M116 |
-| G53 | `VISUAL_BASELINE_PINNED` | `mp-app/studio/tests/visualBaselineGate.test.ts` | ۳ | M117 |
+| G53 | `VISUAL_BASELINE_PINNED` | `mp-app/studio/tests/visualBaselineGate.test.ts` | ۵ | M117، M120 |
+| G54 | `RAW_PALETTE_RATCHET` | `mp-app/studio/tests/rawPaletteGate.test.ts` | ۲ | M119 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:
@@ -92,4 +93,10 @@
 > - **G53** — baseline بصری پین‌شده است: `profile.json` با `PROFILE` اسکریپت
 >   عکس‌گیری عدد‌به‌عدد یکی است و `screens_diff` مقایسهٔ دو پروفایل را رد می‌کند
 >   (M117: تغییر عرض دسکتاپ در اسکریپت).
+
+> **G54 (دور ۲۶، تصمیم `D-6` = پالت بیرونی):** سقف `122` کلاس رنگ خامِ Tailwind در
+> `mp-app/studio/src`. وقتی پالت از سبز به بنفش رفت، بنر به‌روزرسانی هنوز
+> `emerald-500/30` و `gray-900/90` داشت و هیچ تستی آن را نمی‌دید. قاعده مثل G51 است:
+> سقف فقط پایین می‌آید. به‌همین‌دلیل G54 با هفت رنگِ خام «صفر» شروع نشد؛ مهاجرت
+> دسته‌ای، معنا (سبز = موفقیت در جایی، امتیاز خوب در جای دیگر) را قربانی می‌کرد.
 

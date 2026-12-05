@@ -100,6 +100,29 @@ describe("G53 · baseline بصری پین‌شده", () => {
     }
   });
 
+  it("هیچ عکسی سرریز افقی ندارد (scrollWidth ≤ عرض پروفایل)", () => {
+    const manifest = JSON.parse(readFileSync(join(BASELINE, "profile.json"), "utf8")) as {
+      shots: { name: string; width: number; scroll_width?: number }[];
+    };
+    // چرا: تا دور ۲۶، پنج عکسِ موبایل «خالی» بودند و کسی ندید، چون گیت فقط
+    // وجود فایل را می‌سنجید. علت واقعی سرریز افقی بود: نوارِ ۱۱ آیتمی اعضا در
+    // ۳۹۰px به ۸۳۲px پهن می‌شد و در RTL محتوا از کادر بیرون می‌افتاد.
+    const offenders = manifest.shots.filter(
+      (shot) => typeof shot.scroll_width === "number" && shot.scroll_width > shot.width + 1,
+    );
+    expect(
+      offenders.map((shot) => `${shot.name}: ${shot.scroll_width}px > ${shot.width}px`),
+      "این صفحه‌ها در پروفایل پین‌شده سرریز افقی دارند",
+    ).toEqual([]);
+  });
+
+  it("نوار ناوبری اعضا در عرض باریک می‌شکند، نه سرریز", () => {
+    // سنجهٔ آماری بالا فقط رکوردِ عکس را می‌سنجد؛ این یکی خودِ کد را.
+    const app = readFileSync(join(STUDIO, "src", "App.tsx"), "utf8");
+    const nav = app.slice(app.indexOf('aria-label="ناوبری عضو"'), app.indexOf("memberNavigation.map"));
+    expect(nav, "nav عضو باید flex-wrap داشته باشد").toContain("flex-wrap");
+  });
+
   it("ابزار diff گارد پروفایل دارد و راهِ دور زدنش صریح است", () => {
     const source = readFileSync(DIFF, "utf8");
     expect(source).toContain("def profile_status(");

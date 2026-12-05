@@ -90,6 +90,30 @@ CASES = [
         '"width": 1280, "height": 900, "dpr": 2, "mobile": False',
         "tests/visualBaselineGate.test.ts",
     ),
+    Case(
+        "M118",
+        "هم‌رنگی پالت: theme-color در index.html از توکن جدا شود ⇒ دروازهٔ رانش پالت قرمز شود",
+        "index.html",
+        'content="#08060D"',
+        'content="#0B0F14"',
+        "tests/design-tokens.test.ts",
+    ),
+    Case(
+        "M119",
+        "سقف رنگ خام: یک کلاس emerald به بنر برگردد ⇒ دروازهٔ G54 قرمز شود",
+        "src/components/UpdateBanner.tsx",
+        "border border-primary/30",
+        "border border-emerald-500/30",
+        "tests/rawPaletteGate.test.ts",
+    ),
+    Case(
+        "M120",
+        "سرریز موبایل: flex-wrap از نوار اعضا برداشته شود ⇒ G53 قرمز شود",
+        "src/App.tsx",
+        '<nav aria-label="ناوبری عضو" className="glass-card flex flex-wrap gap-2 p-2">',
+        '<nav aria-label="ناوبری عضو" className="glass-card flex gap-2 p-2">',
+        "tests/visualBaselineGate.test.ts",
+    ),
 ]
 
 
