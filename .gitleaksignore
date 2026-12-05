@@ -531,3 +531,9 @@ ebebef3ad153277f0223c2011efc4f9a9c855654:evidence/2026-11-27/INV-03/staff-page-c
 # یافتهٔ درخت در `staging.yml` فقط **گزارش** است (summary + artifact + warning)،
 # و یافتهٔ **تاریخچه** برای همین فایل (خط ۸۱ گزارش QF-00) از قبل با fingerprint
 # کاملِ کامیت `6f236a87...` در بالای همین فایل ثبت شده است.
+
+# Synthetic fixture (not a credential): a fake "token" string in a UI contract test
+# for ScheduleTimeline. Gitleaks flagged it as generic-api-key on this exact commit;
+# the string was then removed from the file (commit a6ade27), but the scanner judges
+# the whole baseline..HEAD range, so the historical finding needs this exact line.
+0b41b47509679582c4452d41ed662b10267d27b2:mp-app/studio/tests/scheduleTimelineContract.test.tsx:generic-api-key:26
