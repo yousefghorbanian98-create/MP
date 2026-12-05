@@ -20,7 +20,11 @@ import 'package:mp_client/core/theme.dart';
 Map<String, dynamic> _tokens() {
   // `flutter test` از ریشهٔ پکیج اجرا می‌شود (mp-app/client).
   final file = File('../shared/design-tokens.json');
-  expect(file.existsSync(), isTrue, reason: 'design-tokens.json پیدا نشد: ${file.absolute.path}');
+  expect(
+    file.existsSync(),
+    isTrue,
+    reason: 'design-tokens.json پیدا نشد: ${file.absolute.path}',
+  );
   return jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
 }
 
@@ -31,7 +35,11 @@ Map<String, dynamic> _tokens() {
 /// مقایسه می‌شود؛ هم دقیق‌تر است، هم به نسخهٔ SDK وابسته نیست.
 Color _colorFromTokens(Map<String, dynamic> tokens, String key) {
   final value = (tokens['color'] as Map<String, dynamic>)[key] as String;
-  expect(value.startsWith('#'), isTrue, reason: '$key باید hex باشد تا این تست بتواند مقایسه کند');
+  expect(
+    value.startsWith('#'),
+    isTrue,
+    reason: '$key باید hex باشد تا این تست بتواند مقایسه کند',
+  );
   final hex = value.substring(1).toLowerCase();
   expect(hex.length, 6, reason: '$key باید #RRGGBB باشد');
   return Color(0xff000000 | int.parse(hex, radix: 16));
@@ -73,7 +81,8 @@ void main() {
 
     final tokens = _tokens();
     final typography = tokens['typography'] as Map<String, dynamic>;
-    final firstFamily = (typography['fontFamily'] as String).split(',').first.trim();
+    final family = typography['fontFamily'] as String;
+    final firstFamily = family.split(',').first.trim();
     expect(MpType.fontFamily, firstFamily);
   });
 }
