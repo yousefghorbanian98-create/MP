@@ -129,8 +129,9 @@ export function Settings() {
                       ? { duration: 0 }
                       : { type: "spring", stiffness: 500, damping: 32 }
                   }
-                  className="absolute top-1 h-5 w-5 rounded-full bg-white shadow"
-                  style={{ right: f.enabled ? 4 : 34 }}
+                  className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow ${
+                    f.enabled ? "right-1" : "right-[34px]"
+                  }`}
                 />
               </button>
             </motion.div>

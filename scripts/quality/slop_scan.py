@@ -48,6 +48,12 @@ class Findings:
     raw_control: dict[str, int] = field(default_factory=dict)
     heading_jump: dict[str, str] = field(default_factory=dict)
     inline_style: dict[str, int] = field(default_factory=dict)
+    # چرا تفکیک: `style={{ width: `${score}%` }}` رنگ/چیدمانِ داده‌محور است و
+    # راه دیگری ندارد؛ `style={{ right: 4 }}` یک انتخاب ثابت است که باید کلاس
+    # باشد. شمارشِ یکی‌شده، عدد را بی‌معنا می‌کرد (۸ «استایل درون‌خطی» که ۷ تایش
+    # اصلاً قابل‌رفع نیست). این تفکیک از دور ۲۶ اضافه شد.
+    inline_style_static: dict[str, int] = field(default_factory=dict)
+    inline_style_dynamic: dict[str, int] = field(default_factory=dict)
 
     def totals(self) -> dict[str, int]:
         return {
@@ -56,7 +62,42 @@ class Findings:
             "raw_control": sum(self.raw_control.values()),
             "heading_jump": len(self.heading_jump),
             "inline_style": sum(self.inline_style.values()),
+            "inline_style_static": sum(self.inline_style_static.values()),
+            "inline_style_dynamic": sum(self.inline_style_dynamic.values()),
         }
+
+
+def style_bodies(text: str) -> list[str]:
+    """بدنهٔ هر `style={{ ... }}` با شمارش آکولاد (regex روی آکولادِ تودرتو می‌شکند)."""
+    bodies: list[str] = []
+    index = 0
+    while (start := text.find("style={{", index)) != -1:
+        pos = start + len("style={{")
+        depth, body_start = 1, pos
+        while pos < len(text) and depth:
+            char = text[pos]
+            if char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+            pos += 1
+        bodies.append(text[body_start : pos - 1])
+        index = pos
+    return bodies
+
+
+def classify_style(body: str) -> str:
+    """`static` (قابل تبدیل به کلاس) یا `dynamic` (مقدار در زمان اجرا).
+
+    dynamic = درون‌یابی رشتهٔ `${...}`، `calc(`، یا فراخوانی تابع در مقدار.
+    عمداً ساده و قابل‌بازبینی است: هر چیز مبهم ⇒ dynamic، تا شمارش «static» فقط
+    چیزهایی را نشان دهد که واقعاً می‌شود class کرد.
+    """
+    if "${" in body or "calc(" in body:
+        return "dynamic"
+    if re.search(r":\s*[A-Za-z_$][\w$.]*\s*\(", body):  # width: pct(x)
+        return "dynamic"
+    return "static"
 
 
 def heading_jumps(text: str) -> str | None:
@@ -92,8 +133,14 @@ def scan(src: Path, include_samples: bool = False) -> Findings:
             out.emoji[rel] = n
         if n := len(CONTROL_RE.findall(text)):
             out.raw_control[rel] = n
-        if n := len(STYLE_RE.findall(text)):
-            out.inline_style[rel] = n
+        styles = style_bodies(text)
+        if styles:
+            out.inline_style[rel] = len(styles)
+            static = sum(1 for body in styles if classify_style(body) == "static")
+            if static:
+                out.inline_style_static[rel] = static
+            if static < len(styles):
+                out.inline_style_dynamic[rel] = len(styles) - static
         if jump := heading_jumps(text):
             out.heading_jump[rel] = jump
     return out
@@ -108,7 +155,9 @@ def render_table(f: Findings) -> str:
         "heading_jump": "پرش سطح عنوان",
         "inline_style": "استایل درون‌خطی",
     }
-    for key, total in f.totals().items():
+    totals = f.totals()
+    for key in ("inline_hex", "emoji", "raw_control", "heading_jump", "inline_style"):
+        total = totals[key]
         holders = {
             "inline_hex": f.inline_hex,
             "emoji": f.emoji,
@@ -119,22 +168,55 @@ def render_table(f: Findings) -> str:
         lines.append(f"{labels[key]:<24} {total:>4}   ({len(holders)} فایل)")
         for name, value in sorted(holders.items(), key=lambda kv: str(kv[0]))[:8]:
             lines.append(f"    {name:<52} {value}")
+        if key == "inline_style":
+            lines.append(
+                f"    ├ ثابت (قابل تبدیل به کلاس): {totals['inline_style_static']:>3}"
+                f"   · داده‌محور (اجتناب‌ناپذیر): {totals['inline_style_dynamic']:>3}"
+            )
         if len(holders) > 8:
             lines.append(f"    … و {len(holders) - 8} فایل دیگر")
         lines.append("")
     return "\n".join(lines)
 
 
+def self_test() -> int:
+    """اثبات تفکیک: داده‌محور ≠ ثابت. سه نمونهٔ واقعی از همین مخزن."""
+    cases = [
+        ("background: `linear-gradient(135deg, hsl(${hue} 60% 38%))`", "dynamic"),
+        ("width: `calc(${a} - ${b})`", "dynamic"),
+        ("width: pct(row.effective_sets)", "dynamic"),
+        ("right: enabled ? 4 : 34", "static"),
+        ("top: 8", "static"),
+    ]
+    ok = True
+    for body, expected in cases:
+        got = classify_style(body)
+        passed = got == expected
+        print(f"  {'✅' if passed else '❌'} {got:<8} {body[:48]}")
+        ok = ok and passed
+    sample = "const a = 1;\n<div style={{ width: `${x}%` }} />\n<span style={{ top: 4 }} />\n"
+    parsed = [classify_style(body) for body in style_bodies(sample)]
+    counts_ok = parsed == ["dynamic", "static"]
+    print(f"  {'✅' if counts_ok else '❌'} شمارش در متن: {parsed}")
+    ok = ok and counts_ok
+    print("self-test:", "OK" if ok else "FAILED")
+    return 0 if ok else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="شمارش اسلپ در استودیو (فقط گزارش)")
     parser.add_argument("--src", default=None, help="پوشهٔ src (پیش‌فرض: mp-app/studio/src)")
     parser.add_argument("--json", action="store_true", help="خروجی JSON")
+    parser.add_argument("--self-test", action="store_true", help="اثبات تفکیک static/dynamic")
     parser.add_argument(
         "--include-samples",
         action="store_true",
         help="نمونه‌های طراحی (visual-concepts/) را هم بشمار",
     )
     args = parser.parse_args(argv)
+
+    if args.self_test:
+        return self_test()
 
     root = Path(__file__).resolve().parents[2]
     src = Path(args.src) if args.src else root / "mp-app/studio/src"

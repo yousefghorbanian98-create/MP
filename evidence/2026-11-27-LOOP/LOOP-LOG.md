@@ -9,13 +9,13 @@
 
 | سنجه | قبل از این دور | بعد از این دور | فرمان |
 |---|---|---|---|
-| تست‌های Studio (pass) | 560 | **579** | `npx vitest run` |
+| تست‌های Studio (pass) | 560 | **581** | `npx vitest run` |
 | فایل تست | 89 | 92 (۴ skip) | همان |
 | رنگ شش‌رقمی درون‌خطی (محصول) | 24 | **0** | `python3 scripts/quality/slop_scan.py` |
 | ایموجی به‌جای آیکون | 12 | **0** | همان |
 | پرش سطح عنوان | 1 (`Members h2→h4`) | **0** | همان |
-| کنترل خام HTML | 22 | 22 (بدون تغییر؛ بودجهٔ ratchet) | همان |
-| استایل درون‌خطی | 14 | 8 | همان |
+| کنترل خام HTML | 22 | 22 (بدهیِ پذیرفته‌شده با سقف — TODO §۱۱-۲) | همان |
+| استایل درون‌خطی | 14 | **7** (ثابت ۰ · داده‌محور ۷) | همان |
 | شکست کنتراست توکن‌ها | 2 از 13 | **0 از 15** | `python3 scripts/quality/contrast_audit.py` |
 | چرخهٔ import | 0 | 0 | `python3 scripts/quality/import_cycles.py` |
 | هدر CSP | ندارد | nginx + Electron (یک رشته) | `tests/csp.test.ts` |
@@ -135,3 +135,14 @@ Potential secret match (generic-api-key); value withheld; commit 0b41b47.
 آستانهٔ پیشنهادی برای هر گیت آیندهٔ بصری: `--tolerance 8 --max-changed 0.5`.
 جزئیات: [SCREENS-PROFILE](SCREENS-PROFILE.md) · baseline: `evidence/screens-baseline/`
 (`evidence/2026-11-30/screens/` برای diff بازنشسته شد — `profile.json` ندارد).
+
+## ۱۰) دو بدهی دور قبل، این دور تصمیم گرفتند
+
+- **استایل درون‌خطی ۸ ⇒ ۷**: `slop_scan` حالا `static` را از `dynamic` جدا می‌کند
+  (با شمارش آکولاد، نه regex؛ `--self-test` با ۶ نمونه). تنها مورد ثابت
+  (`Settings` سوییچ: `right: 4|34`) با کلاس `right-1`/`right-[34px]` عوض شد ⇒
+  **ثابت = ۰**، «۷ داده‌محور» اجتناب‌ناپذیر است (عرض درصدی/گرادیان از شناسه).
+- **کنترل خام ۲۲**: بدهیِ پذیرفته‌شده با سقف (`tests/uiControlBudget.json`)، نه
+  فراموش‌شده. هر ۲۲ ورودی بومی به‌خاطر `inputMode`/`autocomplete="one-time-code"`/
+  `dir="ltr"` است؛ تبدیل به antd تغییر ظاهر محصول است و به `D-6` گره می‌خورد.
+  جدول کامل در [TODO §۱۱](../../docs/MuscleParadise/TODO-HANDOFF-DELTA-2026-11-27.md).

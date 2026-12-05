@@ -1,7 +1,4 @@
-# ابزار کیفیت — خروجی خام (۲۰۲۶-۱۱-۲۷)
-
-```text
-$ python3 scripts/quality/slop_scan.py
+$ .venv/bin/python scripts/quality/slop_scan.py
 slop_scan · /home/user/MP/mp-app/studio/src · 61 فایل .tsx
 
 رنگ شش‌رقمی درون‌خطی        0   (0 فایل)
@@ -21,14 +18,28 @@ slop_scan · /home/user/MP/mp-app/studio/src · 61 فایل .tsx
 
 پرش سطح عنوان               0   (0 فایل)
 
-استایل درون‌خطی             8   (5 فایل)
+استایل درون‌خطی             7   (4 فایل)
     components/MemberTable.tsx                           1
     components/ReadinessPanel.tsx                        3
     components/VolumePanel.tsx                           2
     pages/Members.tsx                                    1
-    pages/Settings.tsx                                   1
+    ├ ثابت (قابل تبدیل به کلاس):   0   · داده‌محور (اجتناب‌ناپذیر):   7
 
-$ python3 scripts/quality/contrast_audit.py
+
+(exit 0)
+
+$ .venv/bin/python scripts/quality/slop_scan.py --self-test
+  ✅ dynamic  background: `linear-gradient(135deg, hsl(${hue} 
+  ✅ dynamic  width: `calc(${a} - ${b})`
+  ✅ dynamic  width: pct(row.effective_sets)
+  ✅ static   right: enabled ? 4 : 34
+  ✅ static   top: 8
+  ✅ شمارش در متن: ['dynamic', 'static']
+self-test: OK
+
+(exit 0)
+
+$ .venv/bin/python scripts/quality/contrast_audit.py
 contrast_audit · /home/user/MP/mp-app/shared/design-tokens.json
 جفت                                نسبت     حد  نتیجه
 متن اصلی روی پس‌زمینه             17.71    4.5  ✅
@@ -48,34 +59,47 @@ contrast_audit · /home/user/MP/mp-app/shared/design-tokens.json
 مرز کنترل روی سطح                  3.22    3.0  ✅
 
 شکست: 0 از 15
-$ python3 scripts/quality/import_cycles.py
+
+(exit 0)
+
+$ .venv/bin/python scripts/quality/import_cycles.py
 import_cycles · /home/user/MP/mp-app/studio/src
 ماژول: 81 · یال نسبی: 252 · چرخه: 0
-$ python3 scripts/quality/screens_diff.py --self-test
+
+(exit 0)
+
+$ .venv/bin/python scripts/quality/screens_diff.py --self-test
   ✅ a.png برابر است
   ✅ b.png تغییر دیده شد
   ✅ b.png درصد > 0
   ✅ c.png غایب گزارش شد
+  ✅ پروفایل یکسان ⇒ pinned
+  ✅ پروفایل متفاوت ⇒ mismatch
+  ✅ بدون profile.json ⇒ unpinned
 self-test: OK
-$ bash scripts/dev/sandbox/status.sh
-== گیت
-  branch : arena/3c08bfbd-mp
-  tip    : cd62b33 docs(skills): vendor 2 reviewed skill repos + full delta audit of both handoff packs
-  commits: 172
-  dirty  : 34 فایل
-== گیت‌ها
-  count  : 49
-  last   : G49
-  max mut: M113
-== شاهدها
-  dirs   : 76
-  files  : 309
-  screens: 19
-  zip    : 7268975 bytes · sha256 4fca32166e247f3f…
-== کیفیت (اسکن‌های محلی، فقط شمارش)
-  slop   : hex=0 emoji=0 raw-control=22 heading-jump=0
-  cycles : 0 (ماژول 81)
-  contrast: شکست 0 از 15
-== مخزن
-  tracked: 1974 فایل
-```
+
+(exit 0)
+
+$ .venv/bin/python scripts/quality/screens_diff.py --baseline evidence/screens-baseline --current /tmp/shots-pinned2 --tolerance 8 --max-changed 0.5
+screens_diff · evidence/screens-baseline ↔ /tmp/shots-pinned2
+  ✅ 01-login.png                       identical      0.0%
+  ⚠ 02-dashboard.png                   changed        0.052%
+  ✅ 03-members.png                     identical      0.0%
+  ⚠ 04-classes.png                     changed        0.3534%
+  ⚠ 05-checkin.png                     changed        0.011%
+  ✅ 06-finance.png                     identical      0.0%
+  ⚠ 07-analytics.png                   changed        0.0038%
+  ✅ 08-programs.png                    identical      0.0%
+  ✅ 09-nutrition.png                   identical      0.0%
+  ✅ 10-settings.png                    identical      0.0%
+  ✅ 11-shop.png                        identical      0.0%
+  ✅ 12a-member-home.png                identical      0.0%
+  ✅ 12b-member-today.png               identical      0.0%
+  ✅ 13-member-wallet.png               identical      0.0%
+  ✅ 14-member-classes.png              identical      0.0%
+  ✅ 15-member-payments.png             identical      0.0%
+  ✅ 16-member-checkin.png              identical      0.0%
+
+رگرسیون: 0 (سقف 0.5%)
+
+(exit 0)
