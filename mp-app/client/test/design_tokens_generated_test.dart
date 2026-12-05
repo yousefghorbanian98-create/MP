@@ -24,20 +24,26 @@ Map<String, dynamic> _tokens() {
   return jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
 }
 
-String _hexColorFromTokens(Map<String, dynamic> tokens, String key) {
+/// رنگِ واقعیِ همان مقدار JSON — بدون اتکا به `Color.toString()`.
+///
+/// اولین نسخهٔ این تست رشتهٔ `Color.toString()` را مقایسه می‌کرد و در CI شکست
+/// (`Color.toString()` بین نسخه‌های Flutter شکل عوض می‌کند). حالا خودِ `Color`
+/// مقایسه می‌شود؛ هم دقیق‌تر است، هم به نسخهٔ SDK وابسته نیست.
+Color _colorFromTokens(Map<String, dynamic> tokens, String key) {
   final value = (tokens['color'] as Map<String, dynamic>)[key] as String;
   expect(value.startsWith('#'), isTrue, reason: '$key باید hex باشد تا این تست بتواند مقایسه کند');
   final hex = value.substring(1).toLowerCase();
-  return 'Color(0x${'ff$hex'})';
+  expect(hex.length, 6, reason: '$key باید #RRGGBB باشد');
+  return Color(0xff000000 | int.parse(hex, radix: 16));
 }
 
 void main() {
   test('رنگ‌های تولیدشده با design-tokens.json یکی هستند', () {
     final tokens = _tokens();
-    expect(MpColors.background.toString(), _hexColorFromTokens(tokens, 'background'));
-    expect(MpColors.primary.toString(), _hexColorFromTokens(tokens, 'primary'));
-    expect(MpColors.danger.toString(), _hexColorFromTokens(tokens, 'danger'));
-    expect(MpColors.textPrimary.toString(), _hexColorFromTokens(tokens, 'textPrimary'));
+    expect(MpColors.background, _colorFromTokens(tokens, 'background'));
+    expect(MpColors.primary, _colorFromTokens(tokens, 'primary'));
+    expect(MpColors.danger, _colorFromTokens(tokens, 'danger'));
+    expect(MpColors.textPrimary, _colorFromTokens(tokens, 'textPrimary'));
   });
 
   test('فاصله‌ها و شعاع‌ها هم از همان فایل می‌آیند', () {
@@ -52,10 +58,10 @@ void main() {
   test('حرکت: مدت‌ها زیر ۳۰۰ میلی‌ثانیه‌اند (R-3) و از توکن‌ها می‌آیند', () {
     final tokens = _tokens();
     final motion = tokens['motion'] as Map<String, dynamic>;
-    expect(MpMotion.fast.inMilliseconds, motion['fast']);
-    expect(MpMotion.base.inMilliseconds, motion['base']);
-    expect(MpMotion.fast.inMilliseconds, lessThan(300));
-    expect(MpMotion.base.inMilliseconds, lessThan(300));
+    expect(MpDurations.fast.inMilliseconds, motion['fast']);
+    expect(MpDurations.base.inMilliseconds, motion['base']);
+    expect(MpDurations.fast.inMilliseconds, lessThan(300));
+    expect(MpDurations.base.inMilliseconds, lessThan(300));
   });
 
   test('تم واقعاً از همین ثابت‌ها ساخته می‌شود (نه از رنگ تازه)', () {

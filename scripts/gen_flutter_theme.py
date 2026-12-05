@@ -97,7 +97,13 @@ def build(tokens: dict) -> str:
     lines.append("")
 
     lines.append("/// مدت حرکت — از توکن‌های مشترک (همان عددهای وب).")
-    lines.append("abstract final class MpMotion {")
+    lines.append("///")
+    lines.append("/// نام عمداً `MpDurations` است و نه `MpMotion`: کلاسِ `MpMotion` در")
+    lines.append("/// `lib/core/motion.dart` رفتارِ «کاهش حرکت» را نگه می‌دارد")
+    lines.append("/// (`reduced`/`dur`/`target`). اولین نسخهٔ این فایل همان نام را می‌ساخت و")
+    lines.append("/// نتیجه‌اش دو تعریفِ هم‌نام بود: تست‌های کلاینت با «ambiguous import»")
+    lines.append("/// می‌افتادند — دقیقاً چیزی که CI گرفت و محیط بدون SDK نمی‌گرفت.")
+    lines.append("abstract final class MpDurations {")
     for key in ("fast", "base", "slow"):
         if key in motion:
             lines.append(f"  static const {camel(key)} = Duration(milliseconds: {int(motion[key])});")
@@ -116,6 +122,30 @@ def build(tokens: dict) -> str:
     return "\n".join(lines)
 
 
+def colliding_class_names(generated_lines: list[str]) -> list[str]:
+    """نامِ کلاس‌هایی که تولید می‌کنیم نباید جای دیگری در `lib` تعریف شده باشد.
+
+    چرا: یک نامِ تکراری هیچ خطای «تولید» نمی‌دهد؛ فقط وقتی بسته کامپایل شود
+    («ambiguous import») می‌شکند — و آن لحظه، دیر است.
+    """
+    emitted = [
+        line.split("class ", 1)[1].split()[0]
+        for line in generated_lines
+        if line.startswith("abstract final class ")
+    ]
+    package = OUTPUT.parents[2]  # mp-app/client/lib
+    clashes: list[str] = []
+    for name in emitted:
+        for dart in package.rglob("*.dart"):
+            if dart == OUTPUT:
+                continue
+            source = dart.read_text(encoding="utf-8", errors="ignore")
+            if f"class {name} " in source or f"class {name}{{" in source:
+                clashes.append(f"{name} ({dart.relative_to(package)})")
+                break
+    return clashes
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="تولید ثابت‌های Dart از توکن‌های طراحی")
     parser.add_argument("--check", action="store_true", help="فقط سنجش کهنگی؛ چیزی نمی‌نویسد")
@@ -123,6 +153,14 @@ def main(argv: list[str] | None = None) -> int:
 
     tokens = json.loads(TOKENS.read_text(encoding="utf-8"))
     generated = build(tokens)
+
+    collisions = colliding_class_names(generated.splitlines())
+    if collisions:
+        print(
+            "❌ نام کلاسِ تولیدشده در جای دیگری از lib تعریف شده: " + ", ".join(collisions),
+            file=sys.stderr,
+        )
+        return 2
     current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.is_file() else ""
 
     if args.check:

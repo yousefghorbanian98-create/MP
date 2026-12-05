@@ -46,7 +46,13 @@ abstract final class MpRadius {
 }
 
 /// مدت حرکت — از توکن‌های مشترک (همان عددهای وب).
-abstract final class MpMotion {
+///
+/// نام عمداً `MpDurations` است و نه `MpMotion`: کلاسِ `MpMotion` در
+/// `lib/core/motion.dart` رفتارِ «کاهش حرکت» را نگه می‌دارد
+/// (`reduced`/`dur`/`target`). اولین نسخهٔ این فایل همان نام را می‌ساخت و
+/// نتیجه‌اش دو تعریفِ هم‌نام بود: تست‌های کلاینت با «ambiguous import»
+/// می‌افتادند — دقیقاً چیزی که CI گرفت و محیط بدون SDK نمی‌گرفت.
+abstract final class MpDurations {
   static const fast = Duration(milliseconds: 150);
   static const base = Duration(milliseconds: 250);
   static const slow = Duration(milliseconds: 450);
