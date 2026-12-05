@@ -1,0 +1,55 @@
+=== 1) مخازن بیرونی — SHA و لایسنس (لحظهٔ نصب)
+emilkowalski/skills                        stars=62826 license=MIT branch=main size_kb=950
+                                           f2a50de0df80919bea4a498af1c7d2b38bce5ebf  2026-12-02T15:34:16Z
+nextlevelbuilder/ui-ux-pro-max-skill       stars=158881 license=MIT branch=main size_kb=9448
+                                           81926e821c58e2fd2072db285ff21ae68c19d01f  2026-12-05T01:04:30Z
+Flame-Code-VLM/Flame-Code-VLM              stars=563 license=Apache-2.0 branch=master size_kb=7489
+                                           02af2b33e5e1ace916a52899c5e6cce482fbab4b  2026-02-11T05:50:22Z
+
+=== 2) فایل‌های نصب‌شده در همین مخزن (docs/skills)
+docs/skills/emil       files=31   bytes=323186
+docs/skills/uiux       files=44   bytes=231759
+docs/skills/flame      files=1    bytes=2661
+SKILL.md کل          21
+اسکریپت‌های محلی 13
+-- اسکریپت‌هایی که به API ابری اشاره می‌کنند (نباید هیچ‌کدام باشد):
+   none
+
+=== 3) پروب‌های MP — آیا اقلام پکیج در این شاخه وجود دارند؟
+src/audit/AuditMuscleMap.tsx               absent
+src/components/PhoneChangeDialog.tsx       PRESENT
+src/pages/Members.tsx                      PRESENT
+src/pages/Dashboard.tsx                    PRESENT
+electron/main.cjs                          PRESENT
+visual-concepts.html                       PRESENT
+tokens.html                                absent
+backstop.json                              absent
+stylelint.config.js                        absent
+tests/muscleMap.test.tsx                   absent
+Number of studio tests                     89
+Number of gates in GATES-INDEX             49
+Number of evidence dirs                    82
+
+=== 4) وابستگی‌هایی که پکیج پیشنهاد می‌دهد و در studio نیست
+axe-core                           absent
+vitest-axe                         absent
+color2k                            absent
+backstopjs                         absent
+stylelint                          absent
+style-dictionary                   absent
+rollup-plugin-visualizer           absent
+@tailwindcss/container-queries     absent
+
+=== 5) گیت‌های فعلی CI (نام jobها)
+.github/workflows/ci.yml:2:name: mp-ci
+.github/workflows/ci.yml:24:      - name: Install verified Gitleaks CLI
+.github/workflows/ci.yml:36:      - name: Verify exact signing exceptions with synthetic secrets
+.github/workflows/ci.yml:40:      - name: Secret scan — history since baseline (CI-CVE-02 · redacted metadata)
+.github/workflows/ci.yml:133:      - name: Scan working tree (report only, never blocking)
+.github/workflows/ci.yml:157:      - name: Publish redacted finding metadata (artifact)
+.github/workflows/ci.yml:161:          name: gitleaks-findings-metadata
+.github/workflows/ci.yml:169:    name: Documentation links and handoff
+.github/workflows/ci.yml:176:      - name: Check consolidated Persian project guide is current
+.github/workflows/ci.yml:178:      - name: Validate agent docs, diagrams, and local links
+.github/workflows/ci.yml:183:      - name: Interaction map gate (contract drift + stale map)
+.github/workflows/ci.yml:185:      - name: Crosswalk digest gate (artifact claims must match this checkout)

@@ -95,6 +95,15 @@ CORE_MARKDOWN_FILES = (
     # سیاست نگهداری (ADR-008 Accepted در دور ۲۵) — لینک شاهدها باید زنده بماند.
     Path("docs/MuscleParadise/adr/008-phone-change-challenge-retention.md"),
 )
+# ۲۰۲۶-۱۱-۲۷: دو سندی که دلتای بستهٔ handoff و نصب مهارت‌های بیرونی را ثبت می‌کنند
+# هم تحت گیت لینک می‌آیند؛ اگر لینکشان بمیرد، تحلیلِ تصمیم‌گیری هم می‌میرد.
+CORE_MARKDOWN_FILES += (
+    Path("docs/MuscleParadise/MASTER-HANDOFF.md"),
+    Path("docs/MuscleParadise/TODO-HANDOFF-DELTA-2026-11-27.md"),
+    Path("docs/MuscleParadise/THIRD-PARTY-SKILLS-REVIEW-2026-11-27.md"),
+    Path("docs/skills/README.md"),
+)
+
 MARKDOWN_FILES = (*CORE_MARKDOWN_FILES, *_module_docs())
 SVG_FILES = (
     Path("docs/MuscleParadise/assets/knowledge-atlas.svg"),

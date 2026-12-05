@@ -69,6 +69,9 @@
 |---|---|---|
 | — (حذف شد) | MIT | ECC (`affaan-m/ECC`، کامیت `d2ef2680…`) در ۲۰۲۶-۱۱-۱۹ از مخزن حذف شد؛ هیچ فایل ECC در این پروژه توزیع نمی‌شود و attribution آن لازم نیست. سابقه در گزارش‌های تاریخی است. |
 | REA skill | MIT | کپی محلی در `tools/rea-skill/reverse-engineer-anything/`; متن upstream license در `tools/rea-skill/reverse-engineer-anything/LICENSE-REA` (کامیت مجوز: `bb5278c7e2d5b0a423a63858c8b3c9682232e2d2`; نسخهٔ دقیق منبع محتوای محلی ثبت نشده) |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | ۱۹ مهارت متنی (انیمیشن، ژست، پرش چیدمان، a11y، انتخاب کتابخانه) در `docs/skills/emil/`؛ commit `f2a50de0df80919bea4a498af1c7d2b38bce5ebf`، متن مجوز در `docs/skills/emil/LICENSE`. فقط متن — هیچ runtime/plugin و هیچ وابستگی محصول. |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | فقط `design-system` و `brand` در `docs/skills/uiux/`؛ commit `81926e821c58e2fd2072db285ff21ae68c19d01f`، متن مجوز در `docs/skills/uiux/LICENSE`. اسکریپت‌های ابری (`design`) و دادهٔ سنگین (`ui-styling`، `ui-ux-pro-max`) عمداً حذف شدند. |
+| [Flame-Code-VLM](https://github.com/Flame-Code-VLM/Flame-Code-VLM) | Apache-2.0 | **نصب نشد** (چارچوب پژوهشی VLM با نیاز به GPU و DeepSeek API). فقط گزارش بازبینی: `docs/skills/flame/NOT-INSTALLED.md` — هیچ کدی از آن توزیع نمی‌شود. |
 
 ## مدل‌های هوش مصنوعی
 هیچ مدل وزن‌داری در مخزن موجود نیست (سیاست `model_lock` — D-008). پیش از استقرار، مجوز هر مدل جداگانه تأمین و در همین فایل اضافه می‌شود.

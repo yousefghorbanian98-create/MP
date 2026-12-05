@@ -146,6 +146,7 @@ evidence/
 | `…/round-26j-g47-gaps.txt` | M112 (معادل)، M112b، M113 روی گیت قبلی/جدید |
 | `…/lesson-9-equivalent-mutants.txt` | درس ۹ + اجرای مستقل tar.gz/پارچه |
 | `evidence/2026-11-30/SCREENS.md` | اپ اجراشده، حساب‌ها، ادعای هر عکس، ضعف‌ها |
+| `evidence/2026-11-27-SKILLS/` | نصب مهارت‌های بیرونی + تحلیل دلتای دو بستهٔ handoff ([README](../../evidence/2026-11-27-SKILLS/README.md)) |
 
 ---
 
