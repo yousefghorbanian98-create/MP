@@ -132,14 +132,12 @@ def main() -> None:
         first = make_commit(None)
         second = make_commit(first)
         git("update-ref", "refs/fixture/scan", second)
-        first_fingerprint = f"{first}:{SIGNING_PATH}:generic-api-key:2"
-        second_fingerprint = f"{second}:{SIGNING_PATH}:generic-api-key:2"
         fixture_policy = tmp / "policy"
         fixture_policy.mkdir()
         ignore = fixture_policy / ".gitleaksignore"
         report = tmp / "report.json"
 
-        def scan() -> tuple[int, set[str]]:
+        def scan() -> tuple[int, list[dict]]:
             result = subprocess.run(
                 [scanner, "git", str(repo), "--log-opts=--all", "--redact=100", "--no-banner",
                  "--log-level=error", "--ignore-gitleaks-allow", "--gitleaks-ignore-path", str(fixture_policy),
@@ -148,16 +146,32 @@ def main() -> None:
             )
             if not report.is_file():
                 raise RuntimeError(f"Scanner did not write a report (exit {result.returncode})")
-            findings = json.loads(report.read_text())
-            return result.returncode, {entry["Fingerprint"] for entry in findings}
+            return result.returncode, json.loads(report.read_text())
+
+        # شناسایی را با «کجا» می‌سنجیم، نه با نام قاعده. متن fixture هر اجرا با
+        # `secrets.token_hex(32)` ساخته می‌شود؛ اگر گیتلکس آن رشته را یک‌بار
+        # `generic-api-key` و باری دیگر قاعدهٔ دیگری ببیند، مقایسهٔ رشتهٔ کامل
+        # fingerprint بی‌دلیل قرمز می‌شود — همان لرزشی که در دور ۲۶ یک step را
+        # بی‌پیام قرمز کرد و لاگش در دسترس نبود. ادعا همان می‌ماند (دقیقاً دو
+        # finding، همان دو خط) ولی به نامِ قاعده گره نمی‌خورد.
+        def where(entry: dict) -> tuple[str, str, int]:
+            return (entry["Commit"], entry["File"], int(entry["StartLine"]))
+
+        expected_where = {(first, SIGNING_PATH, 2), (second, SIGNING_PATH, 2)}
 
         ignore.write_text(POLICY.read_text())
         code, found = scan()
-        if code != 1 or found != {first_fingerprint, second_fingerprint}:
-            raise AssertionError("Scanner must detect both synthetic findings without fixture exception")
+        if code != 1 or {where(entry) for entry in found} != expected_where:
+            raise AssertionError(
+                "Scanner must detect both synthetic findings without fixture exception "
+                f"(got {sorted(where(e) for e in found)})"
+            )
+        by_where = {where(entry): entry["Fingerprint"] for entry in found}
+        first_fingerprint = by_where[(first, SIGNING_PATH, 2)]
+        second_fingerprint = by_where[(second, SIGNING_PATH, 2)]
         ignore.write_text(POLICY.read_text() + "\n" + first_fingerprint + "\n")
         code, found = scan()
-        if code != 1 or found != {second_fingerprint}:
+        if code != 1 or {entry["Fingerprint"] for entry in found} != {second_fingerprint}:
             raise AssertionError("Exact exception must leave the new same-path/same-line finding visible")
         ignore.write_text(POLICY.read_text() + "\n" + first_fingerprint + "\n" + second_fingerprint + "\n")
         code, found = scan()
