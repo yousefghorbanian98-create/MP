@@ -200,6 +200,7 @@ cd mp-app/backend && ../..//.venv/bin/python -m pytest -q   # تست‌های AP
 | فاصله تا انتشار و هزینهٔ هر بند | [RELEASE-READINESS](docs/MuscleParadise/RELEASE-READINESS.md) · [چک‌لیست](docs/MuscleParadise/RELEASE-CHECKLIST.md) |
 | استقرار و عملیات | [DEPLOYMENT](docs/MuscleParadise/DEPLOYMENT.md) · [OPS-RUNBOOK](docs/MuscleParadise/OPS-RUNBOOK.md) |
 | حریم خصوصی و نگهداری داده | [DATA-RETENTION](docs/MuscleParadise/DATA-RETENTION.md) · [ADR-008](docs/MuscleParadise/adr/008-phone-change-challenge-retention.md) |
+| آمادگی ادغام این شاخه در `main` | [MERGE-PREP](docs/MuscleParadise/MERGE-PREP-2026-11-27.md) — اندازه‌گیری رابطهٔ دو شاخه و چک‌لیست | [PR #49](https://github.com/yousefghorbanian98-create/MP/pull/49) |
 | دستور کار نشست بعد | [SESSION_HANDOFF](docs/MuscleParadise/SESSION_HANDOFF.md) · [HANDOVER](docs/MuscleParadise/HANDOVER.md) |
 | راهنمای مخزن و قواعد کار | [AGENTS.md](AGENTS.md) · [نقشهٔ مستندات](docs/README.md) |
 

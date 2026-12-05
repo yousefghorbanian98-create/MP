@@ -102,6 +102,7 @@ CORE_MARKDOWN_FILES += (
     # لینک‌های صدها سطح/جدول/دروازه‌اش اگر بمیرند، صفحهٔ اصلی مخزن دروغ می‌گوید.
     Path("docs/MuscleParadise/KNOWLEDGE-MAP.fa.md"),
     Path("docs/MuscleParadise/WORKPLAN-D5-INTERACTIVE-2026-11-27.md"),
+    Path("docs/MuscleParadise/MERGE-PREP-2026-11-27.md"),
     Path("docs/MuscleParadise/MASTER-HANDOFF.md"),
     Path("docs/MuscleParadise/TODO-HANDOFF-DELTA-2026-11-27.md"),
     Path("docs/MuscleParadise/THIRD-PARTY-SKILLS-REVIEW-2026-11-27.md"),
