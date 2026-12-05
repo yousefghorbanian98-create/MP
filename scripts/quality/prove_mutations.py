@@ -43,20 +43,20 @@ CASES = [
         "tests/errorBoundary.test.tsx",
     ),
     Case(
-        "CSP-1",
-        "CSP: رشتهٔ nginx از ماژول جدا شود ⇒ تست برابری قرمز شود",
+        "M114",
+        "G50 CSP: مبدأ بیگانه به script-src اضافه شود ⇒ دروازهٔ امنیت محتوا قرمز شود",
         "nginx.conf",
         "script-src 'self';",
         "script-src 'self' https://evil.example;",
-        "tests/csp.test.ts",
+        "tests/contentSecurityGate.test.ts",
     ),
     Case(
-        "AXE-1",
-        "AXE: baseline یک ردیف اضافه بگیرد که واقعیت ندارد ⇒ ratchet قرمز شود",
+        "M115",
+        "G51 ratchet دسترس‌پذیری: یک ردیف دروغ به baseline ⇒ دروازه قرمز شود",
         "tests/a11yAxeBaseline.json",
         '"rules": {}',
         '"rules": { "image-alt": 1 }',
-        "tests/a11yAxe.inventory.test.tsx",
+        "tests/a11yRatchetGate.test.tsx",
     ),
     Case(
         "ST-1",
@@ -75,12 +75,20 @@ CASES = [
         "tests/uiLibraryGate.test.ts",
     ),
     Case(
-        "MOTION-1",
-        "حرکت: فایل تازه framer-motion را بدون پریست import کند ⇒ تست قرمز شود",
+        "M116",
+        "G52 کاهش حرکت: فایل تازه framer-motion را بدون پریست import کند ⇒ دروازه قرمز شود",
         "src/components/__motion_mutation.tsx",
         "",  # فایل تازه
         'import { motion } from "framer-motion";\nexport const M = () => <motion.div />;\n',
-        "tests/motionRespect.test.ts",
+        "tests/motionRespectGate.test.ts",
+    ),
+    Case(
+        "M117",
+        "G53 baseline بصری: عرض دسکتاپ در اسکریپت عکس‌گیری عوض شود ⇒ دروازه قرمز شود",
+        "../../scripts/dev/sandbox/shoot_screens.py",
+        '"width": 1440, "height": 900, "dpr": 2, "mobile": False',
+        '"width": 1280, "height": 900, "dpr": 2, "mobile": False',
+        "tests/visualBaselineGate.test.ts",
     ),
 ]
 

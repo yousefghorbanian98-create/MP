@@ -55,6 +55,10 @@
 | G47 | `BACKUP_ENCRYPTED_AT_REST` | `mp-app/backend/tests/integration/test_backup_encryption_gate.py` | ۸ | M100…M103, M112b, M113 |
 | G48 | `DEPLOYMENT_PROFILE` | `mp-app/backend/tests/integration/test_deployment_profile_gate.py` | ۵ | M104, M105, M106 |
 | G49 | `MUTATION_SCORE_READER_IS_HONEST` | `mp-app/backend/tests/integration/test_mutation_score_gate.py` | ۵ | M109, M110, M111 |
+| G50 | `CONTENT_SECURITY_POLICY` | `mp-app/studio/tests/contentSecurityGate.test.ts` | ۷ | M114 |
+| G51 | `A11Y_AXE_RATCHET` | `mp-app/studio/tests/a11yRatchetGate.test.tsx` | ۲ | M115 |
+| G52 | `MOTION_REDUCED_RESPECTED` | `mp-app/studio/tests/motionRespectGate.test.ts` | ۴ | M116 |
+| G53 | `VISUAL_BASELINE_PINNED` | `mp-app/studio/tests/visualBaselineGate.test.ts` | ۳ | M117 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:
@@ -73,3 +77,19 @@
 >
 > شمارش «تست» از خودِ فایل‌ها در `tests/gateIndexGate.test.tsx` بازخوانی و با این جدول
 > تطبیق داده می‌شود (حدِ پایین، نه سقف)؛ اگر فایلی برود یا خالی شود، گیت قرمز می‌شود.
+
+> **G50–G53 (دور ۲۶، تصمیم مالک `D-1` = «هر چهار گیت»):** این چهار سنجه از قبل
+> تست داشتند ولی دروازه نبودند؛ با نام‌گذاری `*Gate` وارد کشف پویا شدند و هر
+> کدام یک میوتیشن نام‌دار دارد (`M114…M117`) که در `scripts/quality/prove_mutations.py`
+> اجرا و اثبات می‌شود:
+>
+> - **G50** — رشتهٔ CSP در nginx و Electron یکی است، سیاست حداقل‌ها را دارد،
+>   و `/sw.js` با `no-store` سرو می‌شود (M114: افزودن مبدأ بیگانه به `script-src`).
+> - **G51** — ratchet دسترس‌پذیری: baseline فقط می‌تواند بهتر شود (M115: یک ردیف
+>   دروغ به baseline).
+> - **G52** — احترام به «کاهش حرکت»: هیچ فایل تازه‌ای `framer-motion` را بدون
+>   پریست import نمی‌کند (M116: فایل تازه با import خام).
+> - **G53** — baseline بصری پین‌شده است: `profile.json` با `PROFILE` اسکریپت
+>   عکس‌گیری عدد‌به‌عدد یکی است و `screens_diff` مقایسهٔ دو پروفایل را رد می‌کند
+>   (M117: تغییر عرض دسکتاپ در اسکریپت).
+
