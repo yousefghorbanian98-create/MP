@@ -468,7 +468,7 @@ def render_document(data: dict) -> str:
     lines.append('<a id="api-contract"></a>\n\n## ۲) قرارداد API\n')
     lines.append(
         f"منبع: `mp-app/backend/api/routes.json` — {fa(counts['operations'])} عملیات در"
-        f" {fa(counts['modules'])} ماژول. ستون «نگهبان» یعنی چه چیزی درخواست را رد می‌کند"
+        f" {fa(counts['modules'])} روتر. ستون «نگهبان» یعنی چه چیزی درخواست را رد می‌کند"
         " (پنهان‌کردن دکمه در UI امنیت نیست؛ لایهٔ واقعی همین است).\n"
     )
     lines.append("### ۲-الف) گروه‌ها\n")
@@ -664,7 +664,7 @@ def render_document(data: dict) -> str:
     lines.append(f"- سطحِ بی‌تست: **{fa(len(untested))}**")
     for surface in untested:
         lines.append(f"  - `{surface['kind']}:{surface['name']}` ← `{surface['file']}`")
-    lines.append(f"- endpointِ بی‌مصرف در UI (فقط API): **{fa(len(unused))}**")
+    lines.append(f"- endpointِ بدون سطح UI (فقط API/سیستم): **{fa(len(unused))}**")
     for operation in unused[:20]:
         lines.append(f"  - `{operation['method']} {operation['path']}`")
     if len(unused) > 20:
