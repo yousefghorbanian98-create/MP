@@ -4980,6 +4980,7 @@
   "surfaces": [
     {
       "anchor": "surf-studio-page-analytics",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -5033,6 +5034,7 @@
     },
     {
       "anchor": "surf-studio-page-assessment",
+      "buttons": [],
       "control_total": 2,
       "controls": {
         "buttons": 2,
@@ -5126,6 +5128,7 @@
     },
     {
       "anchor": "surf-studio-page-chat",
+      "buttons": [],
       "control_total": 5,
       "controls": {
         "buttons": 5,
@@ -5219,6 +5222,7 @@
     },
     {
       "anchor": "surf-studio-page-checkin",
+      "buttons": [],
       "control_total": 1,
       "controls": {
         "buttons": 1,
@@ -5264,6 +5268,7 @@
     },
     {
       "anchor": "surf-studio-page-classes",
+      "buttons": [],
       "control_total": 1,
       "controls": {
         "buttons": 0,
@@ -5340,6 +5345,9 @@
     },
     {
       "anchor": "surf-studio-page-dashboard",
+      "buttons": [
+        "تلاش دوباره"
+      ],
       "control_total": 1,
       "controls": {
         "buttons": 1,
@@ -5415,6 +5423,7 @@
     },
     {
       "anchor": "surf-studio-page-expenses",
+      "buttons": [],
       "control_total": 9,
       "controls": {
         "buttons": 0,
@@ -5503,6 +5512,13 @@
     },
     {
       "anchor": "surf-studio-page-finance",
+      "buttons": [
+        "خلاصهٔ مالی",
+        "دانلود CSV حسابداری",
+        "محاسبه",
+        "بازگشت وجه",
+        "پاک کردن"
+      ],
       "control_total": 21,
       "controls": {
         "buttons": 10,
@@ -5717,6 +5733,7 @@
     },
     {
       "anchor": "surf-studio-page-login",
+      "buttons": [],
       "control_total": 3,
       "controls": {
         "buttons": 3,
@@ -5738,6 +5755,11 @@
     },
     {
       "anchor": "surf-studio-page-memberaccount",
+      "buttons": [
+        "تلاش دوباره",
+        "شروع دوباره",
+        "انصراف"
+      ],
       "control_total": 9,
       "controls": {
         "buttons": 7,
@@ -5777,6 +5799,9 @@
     },
     {
       "anchor": "surf-studio-page-members",
+      "buttons": [
+        "تلاش دوباره"
+      ],
       "control_total": 9,
       "controls": {
         "buttons": 5,
@@ -5870,6 +5895,7 @@
     },
     {
       "anchor": "surf-studio-page-nutrition",
+      "buttons": [],
       "control_total": 7,
       "controls": {
         "buttons": 6,
@@ -5963,6 +5989,9 @@
     },
     {
       "anchor": "surf-studio-page-programs",
+      "buttons": [
+        "تلاش دوباره"
+      ],
       "control_total": 9,
       "controls": {
         "buttons": 7,
@@ -6085,6 +6114,7 @@
     },
     {
       "anchor": "surf-studio-page-settings",
+      "buttons": [],
       "control_total": 6,
       "controls": {
         "buttons": 2,
@@ -6222,6 +6252,12 @@
     },
     {
       "anchor": "surf-studio-page-shop",
+      "buttons": [
+        "ساخت محصول",
+        "ثبت / به‌روزرسانی قیمت",
+        "ثبت درگاه",
+        "ارسال برای تأیید"
+      ],
       "control_total": 38,
       "controls": {
         "buttons": 17,
@@ -6250,6 +6286,7 @@
     },
     {
       "anchor": "surf-client-feature-assessment14",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6316,6 +6353,7 @@
     },
     {
       "anchor": "surf-client-feature-auth",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6350,6 +6388,7 @@
     },
     {
       "anchor": "surf-client-feature-bodycomp",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6387,6 +6426,7 @@
     },
     {
       "anchor": "surf-client-feature-chat",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6469,6 +6509,7 @@
     },
     {
       "anchor": "surf-client-feature-checkin",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6567,6 +6608,7 @@
     },
     {
       "anchor": "surf-client-feature-classes",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6588,6 +6630,7 @@
     },
     {
       "anchor": "surf-client-feature-feedback",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6626,6 +6669,7 @@
     },
     {
       "anchor": "surf-client-feature-home",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6648,6 +6692,7 @@
     },
     {
       "anchor": "surf-client-feature-intake",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6746,6 +6791,7 @@
     },
     {
       "anchor": "surf-client-feature-notifications",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6767,6 +6813,7 @@
     },
     {
       "anchor": "surf-client-feature-nutrition",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6789,6 +6836,7 @@
     },
     {
       "anchor": "surf-client-feature-profile",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6892,6 +6940,7 @@
     },
     {
       "anchor": "surf-client-feature-progress",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6927,6 +6976,7 @@
     },
     {
       "anchor": "surf-client-feature-shell",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -6946,6 +6996,7 @@
     },
     {
       "anchor": "surf-client-feature-shop",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -7014,6 +7065,7 @@
     },
     {
       "anchor": "surf-client-feature-today",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -7038,6 +7090,7 @@
     },
     {
       "anchor": "surf-client-feature-wallet",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,
@@ -7075,6 +7128,7 @@
     },
     {
       "anchor": "surf-client-feature-core",
+      "buttons": [],
       "control_total": 0,
       "controls": {
         "buttons": 0,

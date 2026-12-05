@@ -51,7 +51,7 @@ git merge --allow-unrelated-histories -s ours origin/main \
 
 | شرط | وضعیت |
 |---|---|
-| تعارض گیت‌هاب | ✅ پس از merge commit: `MERGEABLE` |
+| تعارض گیت‌هاب | ✅ اجرا شد: merge commit `f8a21d8`؛ GitHub حالا `MERGEABLE` می‌دهد (ادغام خودِ PR همچنان به تصمیم مالک است) |
 | CI روی نوک شاخه | ✅ همهٔ چک‌ها سبز (باید روی همان SHA تأیید شود) |
 | دروازه‌های محلی | ✅ ۶۱۹ تست استودیو · `tsc`/`eslint` = ۰ · `docs_gate` · `interaction_map --check` |
 | میوتیشن‌ها | ✅ ۱۱ مورد، همه قرمز-سپس-سبز |

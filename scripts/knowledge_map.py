@@ -220,6 +220,7 @@ class Surface:
     lane: str  # «استودیو» یا «کدام اپ»
     file: str
     roles: list[str] = field(default_factory=list)
+    buttons: list[str] = field(default_factory=list)
     why: str = ""
     controls: dict[str, int] = field(default_factory=dict)
     endpoints: list[dict] = field(default_factory=list)
@@ -232,6 +233,79 @@ class Surface:
     @property
     def control_total(self) -> int:
         return sum(self.controls.values())
+
+
+
+BUTTON = re.compile(r"<button\b([^>]*)>(.*?)</button>", re.S)
+ARIA = re.compile(r"aria-label=[\"']([^\"']+)[\"']")
+TAG = re.compile(r"<[^>]+>")
+JUNK = re.compile(r"[{}()=;<>]")
+
+
+def strip_expressions(text: str) -> str:
+    """حذف `{…}` با شمارشِ عمق — نه regex.
+
+    درسِ اندازه‌گیری‌شده: `\{[^{}]*\}` روی `onClick={() => { void f() }}` نصفه
+    می‌ماند و برچسب‌هایی مثل «void requestCode()} disabled= >» می‌سازد. پرانتزِ
+    بازِ بدون بستن، برچسبِ دروغ است؛ پس عمق‌شمار لازم است.
+    """
+    out: list[str] = []
+    depth = 0
+    for char in text:
+        if char == "{":
+            depth += 1
+            continue
+        if char == "}":
+            depth = max(0, depth - 1)
+            continue
+        if depth == 0:
+            out.append(char)
+    return "".join(out)
+
+
+def human_controls(paths: list[str], limit: int = 14) -> list[str]:
+    """برچسبِ واقعی دکمه‌ها از JSX — «هر دکمه چه می‌گوید»، نه فقط تعدادش.
+
+    چرا لازم بود: شمارشِ کنترل به کسی نمی‌گوید کدام دکمه‌ها وجود دارند. مالک
+    خواسته بود «تک‌تک دکمه‌ها» پیدا شوند؛ پس برچسبِ متن داخل `<button>` و
+    `aria-label` دکمه‌های آیکونی استخراج می‌شود. عبارت‌های `{…}` حذف می‌شوند
+    (متنِ پویا ادعای ثابت نیست) و برچسب لاتین/عددی تنها نگه داشته نمی‌شود.
+    """
+    labels: list[str] = []
+    for path in paths:
+        file = ROOT / path
+        if not file.is_file():
+            continue
+        text = file.read_text(encoding="utf-8")
+        for match in BUTTON.finditer(text):
+            attrs, inner = match.group(1), match.group(2)
+            clean = strip_expressions(TAG.sub(" ", inner))
+            clean = " ".join(clean.split())
+            if not clean:
+                aria = ARIA.search(attrs)
+                clean = aria.group(1).strip() if aria else ""
+            if len(clean) < 2 or len(clean) > 40 or JUNK.search(clean):
+                continue
+            if not re.search(r"[\u0600-\u06FFA-Za-z]", clean):
+                continue
+            if clean not in labels:
+                labels.append(clean)
+    if len(labels) > limit:
+        return labels[:limit] + [f"… و {fa(len(labels) - limit)} دکمهٔ دیگر"]
+    return labels
+
+
+MEMBER_ITEM = re.compile(r"\{\s*page:\s*[\"']\w+[\"'],\s*href:\s*[\"'][^\"']+[\"'],\s*label:\s*[\"']([^\"']+)[\"']")
+
+
+def member_nav_labels() -> list[str]:
+    """برچسب‌های نوار ناوبری عضو از `App.tsx` (همان چیزی که کاربر می‌بیند)."""
+    text = (STUDIO / "src/App.tsx").read_text(encoding="utf-8")
+    seen: list[str] = []
+    for label in MEMBER_ITEM.findall(text):
+        if label not in seen:
+            seen.append(label)
+    return seen
 
 
 def build() -> dict:
@@ -250,6 +324,7 @@ def build() -> dict:
                 roles=rule.get("roles", []),
                 why=rule.get("why", ""),
                 controls=row["controls"],
+                buttons=human_controls([row["file"], *row["components"]]) if studio_page else [],
                 endpoints=row["endpoints"],
                 tests=row["tests"],
             )
@@ -458,6 +533,8 @@ def render_document(data: dict) -> str:
             f"{fa(value)} {labels.get(key, key)}" for key, value in surface["controls"].items() if value
         )
         lines.append(f"- کنترل‌ها: {controls or '— (فقط نمایش)'}")
+        if surface["buttons"]:
+            lines.append("- دکمه‌ها: " + " · ".join(f"«{label}»" for label in surface["buttons"]))
         if surface["endpoints"]:
             lines.append("")
             lines.extend(
@@ -489,6 +566,10 @@ def render_document(data: dict) -> str:
         "مسیرهای عضو از `src/lib/navigation.ts` خوانده می‌شوند؛ پوستهٔ عضو در `src/App.tsx` است"
         " و نوار ناوبری‌اش در عرض باریک می‌شکند (گیت G53 سرریز افقی را می‌سنجد).\n"
     )
+    nav_labels = member_nav_labels()
+    if nav_labels:
+        lines.append("- نوار ناوبری عضو: " + " · ".join(f"«{label}»" for label in nav_labels))
+        lines.append("")
     member_files = sorted((STUDIO / "src/pages").glob("Member*.tsx"))
     lines.extend(
         table(
