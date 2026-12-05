@@ -355,7 +355,7 @@ function sourceFiles(root: string, extension: RegExp): string[] {
 
 const BASE_NAMES = new Set(["API_BASE", "base", "baseUrl", "baseURL", "apiBase"]);
 const QUERY_NAMES = new Set(["q", "qs", "suffix", "queryString", "searchParams"]);
-const REQUEST_FUNCTIONS = new Set(["fetch", "sessionFetch", "getJson", "getBlob", "postJson", "sendJson"]);
+const REQUEST_FUNCTIONS = new Set(["fetch", "sessionFetch", "getJson", "getJsonArray", "getBlob", "postJson", "sendJson"]);
 const API_METHODS = new Set(["get", "post", "put", "patch", "delete", "request"]);
 const API_OBJECTS = new Set(["api", "apiClient", "http", "httpClient"]);
 

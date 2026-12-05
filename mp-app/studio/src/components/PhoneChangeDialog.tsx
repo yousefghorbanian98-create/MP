@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Modal } from "antd";
+import { digitsOnly } from "../lib/digits";
 import {
   captureSessionGuard,
   confirmPhoneChange,
@@ -141,7 +142,7 @@ export function PhoneChangeDialog({
                 dir="ltr"
                 inputMode="tel"
                 maxLength={11}
-                onChange={(event) => setNewPhone(event.target.value)}
+                onChange={(event) => setNewPhone(digitsOnly(event.target.value))}
                 placeholder="09xxxxxxxxx"
                 value={newPhone}
               />
@@ -156,7 +157,7 @@ export function PhoneChangeDialog({
                 dir="ltr"
                 inputMode="numeric"
                 maxLength={6}
-                onChange={(event) => setCode(event.target.value)}
+                onChange={(event) => setCode(digitsOnly(event.target.value))}
                 value={code}
               />
               {devCode && <span className="block text-xs text-amber-300">کد آزمایشی: {devCode}</span>}

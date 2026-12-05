@@ -10,6 +10,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
+import { toLatinDigits } from "../lib/digits";
 import { PhoneChangeDialog } from "./PhoneChangeDialog";
 import { fetchMe, type Me } from "../lib/api";
 import { toast } from "./Feedback";
@@ -88,7 +89,7 @@ export function TopBar() {
           <div className="relative">
             <input
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => setSearch(toLatinDigits(e.target.value))}
               placeholder="جست‌وجوی نام یا شماره…"
               aria-label="جست‌وجوی عضو"
               className="focus-ring w-64 rounded-xl border border-primary/15 bg-surface/60 py-2 pr-9 pl-3 text-sm placeholder:text-ink-dim/70"

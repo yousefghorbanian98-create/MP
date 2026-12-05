@@ -10,6 +10,7 @@ import {
   type Receipt,
 } from "../lib/api";
 import { Input, Popconfirm, Select } from "antd";
+import { toLatinDigits } from "../lib/digits";
 import { parseRial } from "../lib/money";
 import { toDate } from "../lib/clock";
 
@@ -142,7 +143,7 @@ export function PaymentPanel() {
           شناسهٔ عضو
           <input
             value={memberId}
-            onChange={(e) => setMemberId(e.target.value)}
+            onChange={(e) => setMemberId(toLatinDigits(e.target.value))}
             inputMode="numeric"
             className="focus-ring mt-1 block w-28 rounded-lg bg-surface/70 px-3 py-2 text-sm"
           />
@@ -151,7 +152,7 @@ export function PaymentPanel() {
           مبلغ (ریال)
           <input
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            onChange={(e) => setAmount(toLatinDigits(e.target.value))}
             inputMode="numeric"
             className="focus-ring mt-1 block w-36 rounded-lg bg-surface/70 px-3 py-2 text-sm"
           />

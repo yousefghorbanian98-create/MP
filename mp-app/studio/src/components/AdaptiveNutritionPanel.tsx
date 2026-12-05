@@ -1,6 +1,7 @@
 import { WarningOutlined } from "@ant-design/icons";
 import { useState } from "react";
 import { fetchAdaptiveReport, logWeight } from "../lib/api";
+import { latinDecimal } from "../lib/digits";
 import { fa, useApi } from "../lib/useApi";
 import { JalaliDateField } from "./ui/JalaliDateField";
 import { today } from "../lib/clock";
@@ -180,7 +181,7 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
             وزن امروز (کیلوگرم)
             <input
               value={weight}
-              onChange={(e) => setWeight(e.target.value)}
+              onChange={(e) => setWeight(latinDecimal(e.target.value))}
               inputMode="decimal"
               className="focus-ring mt-1 block w-24 rounded-lg bg-surface/70 px-3 py-2 text-sm"
             />

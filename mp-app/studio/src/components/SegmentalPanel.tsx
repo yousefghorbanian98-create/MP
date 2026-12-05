@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { latinDecimal } from "../lib/digits";
 import {
   fetchSegmentalReport,
   recordLimbMeasurement,
@@ -162,7 +163,7 @@ export function SegmentalPanel() {
               aria-label={f.label}
               inputMode="decimal"
               value={form[f.key] ?? ""}
-              onChange={(e) => setForm((p) => ({ ...p, [f.key]: e.target.value }))}
+              onChange={(e) => setForm((p) => ({ ...p, [f.key]: latinDecimal(e.target.value) }))}
               className="focus-ring w-full rounded-lg bg-surface/70 px-2 py-1.5 text-xs"
             />
           </label>

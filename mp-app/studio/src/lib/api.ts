@@ -8,6 +8,7 @@
  */
 
 import { getAccessToken, sessionFetch } from "./session";
+import { expectArray } from "./shape";
 
 export const API_BASE = "/api/v1";
 
@@ -62,7 +63,12 @@ function getToken(): string | null {
   return getAccessToken();
 }
 
-async function getJson<T>(path: string, token: string | null, signal?: AbortSignal): Promise<T> {
+async function getJson<T>(
+  path: string,
+  token: string | null,
+  signal?: AbortSignal,
+  parse?: (value: unknown, where: string) => T,
+): Promise<T> {
   let resp: Response;
   try {
     resp = await sessionFetch(`${API_BASE}${path}`, { headers: authHeaders(token), signal });
@@ -84,7 +90,20 @@ async function getJson<T>(path: string, token: string | null, signal?: AbortSign
     }
     throw new ApiError(detail || `خطای ${resp.status} در ${path}`, resp.status);
   }
-  return (await resp.json()) as T;
+  const body: unknown = await resp.json();
+  // بدون `parse` همان رفتار قبلی است (`as T`) — بدهیِ سنجیده‌شده، نه فراموش‌شده.
+  return parse ? parse(body, path) : (body as T);
+}
+
+/**
+ * همان `getJson`، ولی پاسخ **باید** آرایه باشد.
+ *
+ * ۲۲ endpoint فهرست‌دار از این استفاده می‌کنند (قراردادشان آرایه است). اگر سرور
+ * شیء بدهد، خطا با نام مسیر بالا می‌آید و صفحه پیام فارسی نشان می‌دهد، نه
+ * `undefined.toLocaleString`.
+ */
+function getJsonArray<T>(path: string, token: string | null, signal?: AbortSignal): Promise<T[]> {
+  return getJson<T[]>(path, token, signal, (body, where) => expectArray(body, where) as T[]);
 }
 
 /** دانلود فایل با هدر توکن — `fetch` خام توکن ندارد و ۴۰۱ می‌گیرد. */
@@ -475,7 +494,7 @@ export interface AssessmentHistoryRow {
 }
 
 export function fetchAssessmentHistory(memberId: number, token = getToken(), signal?: AbortSignal) {
-  return getJson<AssessmentHistoryRow[]>(`/axis-assessments/member/${memberId}`, token, signal);
+  return getJsonArray<AssessmentHistoryRow>(`/axis-assessments/member/${memberId}`, token, signal);
 }
 
 export function fetchAssessmentMatrix(
@@ -520,7 +539,7 @@ export interface FeatureFlagRow {
 }
 
 export function fetchFlags(token = getToken(), signal?: AbortSignal) {
-  return getJson<FeatureFlagRow[]>("/admin/flags", token, signal);
+  return getJsonArray<FeatureFlagRow>("/admin/flags", token, signal);
 }
 
 /** ویرایش پرچم — تنها عملیات نوشتنِ استودیو تا امروز. */
@@ -633,7 +652,7 @@ export async function fetchMemberMemberships(memberId: number, token = getToken(
   if (!Number.isSafeInteger(memberId) || memberId <= 0) {
     throw new ApiError("شناسهٔ عضو از سرور معتبر نیست", 400);
   }
-  return getJson<MemberMembership[]>(`/members/${memberId}/memberships`, token, signal);
+  return getJsonArray<MemberMembership>(`/members/${memberId}/memberships`, token, signal);
 }
 
 // ── تولید برنامه از موتور قواعد (POST /ai/program/generate — G8) ──
@@ -821,7 +840,7 @@ export interface CouponInput {
 }
 
 export function listCoupons(token = getToken()) {
-  return getJson<CouponRow[]>("/payments/coupons", token);
+  return getJsonArray<CouponRow>("/payments/coupons", token);
 }
 
 export function createCoupon(input: CouponInput, token = getToken()) {
@@ -844,7 +863,7 @@ export function fetchReceipt(paymentId: number, token = getToken(), signal?: Abo
 }
 
 export function listPayments(token = getToken()) {
-  return getJson<PaymentRow[]>("/payments", token);
+  return getJsonArray<PaymentRow>("/payments", token);
 }
 
 /** MEM-15 — اعلان درون‌برنامه‌ای عضو (`modules/notification/schemas.py:21-31`). */
@@ -867,7 +886,7 @@ export function fetchMyNotifications(
   signal?: AbortSignal,
 ) {
   const query = unreadOnly ? "?unread_only=true" : "";
-  return getJson<MemberNotification[]>(
+  return getJsonArray<MemberNotification>(
     `/notifications/member/${memberId}${query}`,
     token,
     signal,
@@ -889,7 +908,7 @@ export function markNotificationRead(
 
 /** MEM-12 — پرداخت‌های خود عضو (سرور با نقش `member` فقط ردیف‌های خودش را می‌دهد). */
 export function fetchMyPayments(token = getToken(), signal?: AbortSignal) {
-  return getJson<PaymentRow[]>("/payments", token, signal);
+  return getJsonArray<PaymentRow>("/payments", token, signal);
 }
 
 export interface ReceiptUploadResult {
@@ -1011,7 +1030,7 @@ export function browseExercises(
   if (muscleGroup) params.set("muscle_group", muscleGroup);
   if (query) params.set("q", query);
   const qs = params.toString();
-  return getJson<ExerciseRow[]>(`/library/exercises${qs ? `?${qs}` : ""}`, token, signal);
+  return getJsonArray<ExerciseRow>(`/library/exercises${qs ? `?${qs}` : ""}`, token, signal);
 }
 
 export type VolumeLevel = "beginner" | "intermediate" | "advanced";
@@ -1064,7 +1083,7 @@ export interface FoodLogResult {
 }
 
 export function searchFoods(query: string, token = getToken(), signal?: AbortSignal) {
-  return getJson<FoodRow[]>(
+  return getJsonArray<FoodRow>(
     `/nutrition/foods?q=${encodeURIComponent(query)}&limit=25`,
     token,
     signal,
@@ -1257,7 +1276,7 @@ export interface DailyFoodLog {
 }
 
 export function fetchMemberNutritionPlans(memberId: number, token = getToken(), signal?: AbortSignal) {
-  return getJson<NutritionPlan[]>(`/nutrition/plans/member/${memberId}`, token, signal);
+  return getJsonArray<NutritionPlan>(`/nutrition/plans/member/${memberId}`, token, signal);
 }
 
 export function fetchDailyFoodLog(memberId: number, day?: string, token = getToken(), signal?: AbortSignal) {
@@ -1292,7 +1311,7 @@ export interface ClassBookingResult {
 }
 
 export function fetchClasses(token = getToken(), signal?: AbortSignal) {
-  return getJson<GymClassRow[]>("/classes", token, signal);
+  return getJsonArray<GymClassRow>("/classes", token, signal);
 }
 
 export function bookClass(classId: number, memberId: number, token = getToken()) {
@@ -1351,7 +1370,7 @@ export function browseFoods(
   token = getToken(),
   signal?: AbortSignal,
 ) {
-  return getJson<FoodRow[]>(
+  return getJsonArray<FoodRow>(
     `/nutrition/foods?q=${encodeURIComponent(query)}&limit=${limit}`,
     token,
     signal,
@@ -1440,7 +1459,7 @@ export interface MemberProgram {
 }
 
 export function fetchMemberPrograms(memberId: number, token = getToken(), signal?: AbortSignal) {
-  return getJson<MemberProgram[]>(`/programs/member/${memberId}`, token, signal);
+  return getJsonArray<MemberProgram>(`/programs/member/${memberId}`, token, signal);
 }
 
 // ── MEM-05 / PWA-34 — ثبت بازخورد ست با کلید idempotent موجود ──
@@ -1522,7 +1541,7 @@ export interface ChatMessages {
 
 export function fetchConversations(memberId?: number, token = getToken(), signal?: AbortSignal) {
   const q = memberId !== undefined ? `?member_id=${memberId}` : "";
-  return getJson<ChatConversation[]>(`/chat/conversations${q}`, token, signal);
+  return getJsonArray<ChatConversation>(`/chat/conversations${q}`, token, signal);
 }
 
 export function openConversation(
@@ -1868,11 +1887,11 @@ export const fetchShopProducts = (
   if (params.kind) qs.set("kind", params.kind);
   if (params.search) qs.set("search", params.search);
   const suffix = qs.toString() ? `?${qs}` : "";
-  return getJson<ShopProduct[]>(`/shop/products${suffix}`, token, signal);
+  return getJsonArray<ShopProduct>(`/shop/products${suffix}`, token, signal);
 };
 
 export const fetchShopCategories = (token = getToken(), signal?: AbortSignal) =>
-  getJson<ShopCategory[]>("/shop/categories", token, signal);
+  getJsonArray<ShopCategory>("/shop/categories", token, signal);
 
 export const fetchCart = (token = getToken(), signal?: AbortSignal) =>
   getJson<ShopCart>("/shop/cart", token, signal);
@@ -1899,7 +1918,7 @@ export const checkoutCart = (method: "wallet" | "card" | "cash" = "wallet", toke
   );
 
 export const fetchShopOrders = (token = getToken(), signal?: AbortSignal) =>
-  getJson<ShopOrder[]>("/shop/orders", token, signal);
+  getJsonArray<ShopOrder>("/shop/orders", token, signal);
 
 export interface OrderReceipt {
   receipt_no: string;
@@ -1944,7 +1963,7 @@ export const markOrderStatus = (orderId: number, status: ShopOrder["status"], to
   sendJson<{ id: number; status: string }>("PATCH", `/shop/orders/${orderId}`, { status }, token);
 
 export const fetchGateways = (token = getToken(), signal?: AbortSignal) =>
-  getJson<ShopGateway[]>("/shop/gateways", token, signal);
+  getJsonArray<ShopGateway>("/shop/gateways", token, signal);
 
 export interface GatewayInput {
   kind: ShopGateway["kind"];
@@ -1972,7 +1991,7 @@ export const upsertGateway = (
   );
 
 export const fetchPrices = (category?: PriceRow["category"], token = getToken(), signal?: AbortSignal) =>
-  getJson<PriceRow[]>(`/shop/prices${category ? `?category=${category}` : ""}`, token, signal);
+  getJsonArray<PriceRow>(`/shop/prices${category ? `?category=${category}` : ""}`, token, signal);
 
 export const savePrice = (
   payload: {
@@ -2001,7 +2020,7 @@ export const createProduct = (
 ) => sendJson<ShopProduct>("POST", "/shop/products", payload, token);
 
 export const fetchChangeRequests = (token = getToken(), signal?: AbortSignal) =>
-  getJson<ChangeRequest[]>("/shop/change-requests", token, signal);
+  getJsonArray<ChangeRequest>("/shop/change-requests", token, signal);
 
 export const askChangeRequest = (kind: string, payload: Record<string, unknown>, token = getToken()) =>
   sendJson<ChangeRequest>("POST", "/shop/change-requests", { kind, payload }, token);
@@ -2025,7 +2044,7 @@ export interface DeviceSession {
 }
 
 export function fetchSessions(token = getToken(), signal?: AbortSignal) {
-  return getJson<DeviceSession[]>("/auth/sessions", token, signal);
+  return getJsonArray<DeviceSession>("/auth/sessions", token, signal);
 }
 
 /**
@@ -2050,7 +2069,7 @@ export function revokeSession(sessionId: number, token = getToken()) {
 // ── فاز ۶ (QF-08/QF-09) — صف بازبینی فیش کارت‌به‌کارت ──
 
 export function fetchReviewQueue(token = getToken(), signal?: AbortSignal) {
-  return getJson<PaymentRow[]>("/payments?status=in_review", token, signal);
+  return getJsonArray<PaymentRow>("/payments?status=in_review", token, signal);
 }
 
 export function approveReceipt(paymentId: number, token = getToken()) {
