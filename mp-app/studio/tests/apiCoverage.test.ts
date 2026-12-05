@@ -10,6 +10,7 @@
  * comment/string به‌تنهایی مصرف‌کننده محسوب نمی‌شود. استثناها باید **دلیل** داشته باشند.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { join } from "node:path";
 import * as ts from "typescript";
 import { describe, expect, it } from "vitest";
@@ -355,7 +356,14 @@ function sourceFiles(root: string, extension: RegExp): string[] {
 
 const BASE_NAMES = new Set(["API_BASE", "base", "baseUrl", "baseURL", "apiBase"]);
 const QUERY_NAMES = new Set(["q", "qs", "suffix", "queryString", "searchParams"]);
-const REQUEST_FUNCTIONS = new Set(["fetch", "sessionFetch", "getJson", "getJsonArray", "getBlob", "postJson", "sendJson"]);
+// یک منبع برای همهٔ پارسرها (R-10) — نه فهرست دستی دوم.
+const REQUEST_FUNCTIONS = new Set<string>(
+  (
+    JSON.parse(
+      readFileSync(resolve(__dirname, "..", "..", "shared", "api-request-functions.json"), "utf8"),
+    ) as { functions: string[] }
+  ).functions,
+);
 const API_METHODS = new Set(["get", "post", "put", "patch", "delete", "request"]);
 const API_OBJECTS = new Set(["api", "apiClient", "http", "httpClient"]);
 

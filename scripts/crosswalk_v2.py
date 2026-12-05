@@ -50,11 +50,28 @@ PLACEHOLDER = re.compile(r"\{[^}]*\}|\$\{[^}]*\}")
 # 1) ${API_BASE}/x   یا   ${base}/x   (adminApi با پارامتر پیش‌فرض base)
 # 2) getJson("/x") و خانواده‌اش
 # 3) "/api/v1/x" لفظی
+def _request_functions() -> tuple[str, ...]:
+    """فهرست یکتا از `mp-app/shared/api-request-functions.json`.
+
+    پیش از این فهرست این‌جا دستی بود و وقتی `getJsonArray` اضافه شد، این پارسر
+    آن را ندید: crosswalk از ۷۳ call-site به ۵۱ افتاد و مسیر
+    `/api/v1/auth/sessions` بی‌مصرف‌کننده شد — یعنی artifact دروغ گفت، آن هم
+    «سبز». حالا یک منبع است و `tests/requestFunctionsRegistry.test.ts` نمی‌گذارد
+    تابع تازه بی‌ثبت بماند.
+    """
+    path = Path(__file__).resolve().parents[1] / "mp-app" / "shared" / "api-request-functions.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    # بلندترین نام اول، تا `getJson` نیمهٔ `getJsonArray` را نگیرد.
+    return tuple(sorted((str(name) for name in data["functions"]), key=len, reverse=True))
+
+
+REQUEST_FUNCTIONS = _request_functions()
+
 CALL_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("template-base", re.compile(r"""\$\{(?:API_BASE|base)\}(/[^"'`$\s]*)""")),
     ("helper", re.compile(
-        r"""(?:getJson|postJson|putJson|patchJson|deleteJson|sessionFetch|request)"""
-        r"""\s*(?:<[^>()]*>)?\(\s*[`"'](/[^`"'$\s]*)""")),
+        r"""(?:%s)""" % "|".join(re.escape(name) for name in REQUEST_FUNCTIONS)
+        + r"""\s*(?:<[^>()]*>)?\(\s*[`"'](/[^`"'$\s]*)""")),
     ("literal", re.compile(r"""["'`](/api/v1/[^"'`\s]*)["'`]""")),
 )
 
