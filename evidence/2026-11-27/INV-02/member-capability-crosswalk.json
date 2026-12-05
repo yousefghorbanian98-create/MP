@@ -1,7 +1,7 @@
 {
   "meta": {
     "kind": "member",
-    "sha": "8308cf0b442ecde08892b5270abbf7417d858b7e",
+    "sha": "bc8d6af76ad1127c27bb54e01f579d5fc85660ca",
     "branch": "arena/3c08bfbd-mp",
     "tracked_dirty": false,
     "untracked": 0,
@@ -9,13 +9,13 @@
       "backend/api/routes.json": "sha256_b64:MXLyO2v4itesA54rB8u6o8DRPFoMMxEi9ajT_1BgwYA",
       "backend/security/rbac.py": "sha256_b64:VCqOPKQuMuHJM9LvunPEPWenNc-Ua8CG-vFSC5gFAZI",
       "studio/src/lib/roleNav.ts": "sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw",
-      "studio/src/lib/api.ts": "sha256_b64:91ISKtcycGLHLjifxr6pj-Wp0cEGol4_5PN_XonlkJo",
+      "studio/src/lib/api.ts": "sha256_b64:gAViH50UwBsMMmNKsBmoBuAfC00BXqCLsBkFUDSAlKM",
       "studio/src/lib/adminApi.ts": "sha256_b64:YSy9HomngwFUX2fIgmRRmnxJLRSO9Ed5BQ9QzBMn8s4",
       "studio/src/lib/navigation.ts": "sha256_b64:jK8O-3bBVXFSK8npGcVssNEmheE1f94OgCModv8nwF4"
     },
     "site_kinds": {
       "template-base": 29,
-      "helper": 73,
+      "helper": 75,
       "literal": 3
     },
     "dynamic_sites": 0,
@@ -298,11 +298,11 @@
       ],
       "tests": [
         "a11y.test.tsx",
+        "a11yAxe.inventory.test.tsx",
         "apiCoverage.test.ts",
         "authFlow.test.tsx",
         "memberClasses.test.tsx",
-        "staffClassesGate.test.tsx",
-        "test_classes_finance.py"
+        "staffClassesGate.test.tsx"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -358,11 +358,11 @@
       ],
       "tests": [
         "a11y.test.tsx",
+        "a11yAxe.inventory.test.tsx",
         "api.test.ts",
         "authFlow.test.tsx",
         "liveContractMember.test.ts",
-        "liveContractPhoneChange.test.ts",
-        "locustfile_full.py"
+        "liveContractPhoneChange.test.ts"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -466,11 +466,11 @@
       ],
       "tests": [
         "a11y.test.tsx",
+        "a11yAxe.inventory.test.tsx",
         "api.test.ts",
         "authFlow.test.tsx",
         "liveContractMember.test.ts",
-        "liveContractPhoneChange.test.ts",
-        "locustfile_full.py"
+        "liveContractPhoneChange.test.ts"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -609,6 +609,7 @@
         "/api/v1/payments",
         "/api/v1/payments/coupons",
         "/api/v1/payments/finance/commission",
+        "/api/v1/payments/finance/export.csv",
         "/api/v1/payments/finance/summary"
       ],
       "apis_total": 25,
