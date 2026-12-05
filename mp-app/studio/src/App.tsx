@@ -148,7 +148,7 @@ function AppContent() {
         <UpdateBanner current={__APP_VERSION__} />
         <ToastViewport />
         <footer className="mt-10 pb-2 text-center text-xs text-ink-dim">
-          Muscle Paradise — سیستم‌عامل باشگاه · ساخته‌شده با عشق به جزئیات 💚
+          Muscle Paradise — سیستم‌عامل باشگاه · ساخته‌شده با عشق به جزئیات
         </footer>
       </main>
     </div>

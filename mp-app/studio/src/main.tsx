@@ -4,6 +4,7 @@ import faIR from "antd/locale/fa_IR";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { mpTheme } from "./lib/designTokens";
 import "./styles/index.css";
 
@@ -26,7 +27,10 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <StyleProvider layer>
       <ConfigProvider direction="rtl" locale={faIR} theme={mpTheme}>
-        <App />
+        {/* مرز خطا داخل ConfigProvider است تا صفحهٔ خطا هم تم/RTL داشته باشد. */}
+        <ErrorBoundary>
+          <App />
+        </ErrorBoundary>
       </ConfigProvider>
     </StyleProvider>
   </React.StrictMode>

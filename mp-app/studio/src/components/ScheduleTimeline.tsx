@@ -37,7 +37,13 @@ export function ScheduleTimeline() {
         if (r.status === 401) throw new AuthError("نشست معتبر نیست — با کد یک‌بارمصرف دوباره وارد شوید");
         if (r.status === 403) throw new ForbiddenError("نقش شما اجازهٔ دیدن کلاس‌ها را ندارد");
         if (!r.ok) throw new Error(`خطای ${r.status}`);
-        return (await r.json()) as ClassRow[];
+        // قرارداد: این endpoint آرایهٔ کلاس‌هاست. اگر سرور شکل دیگری بدهد
+        // (مثلاً `{items: []}` بعد از تغییر قرارداد)، پیش‌تر `rows.length` روی
+        // شیء اجرا می‌شد و `undefined.toLocaleString` کل صفحه را می‌انداخت.
+        // اکنون صریح شکست می‌خورد و همان پیام قابل‌خواندن در کارت می‌نشیند.
+        const payload: unknown = await r.json();
+        if (!Array.isArray(payload)) throw new Error("پاسخ کلاس‌ها قالب درست ندارد");
+        return payload as ClassRow[];
       })
       .then(setRows)
       .catch((e: unknown) => {

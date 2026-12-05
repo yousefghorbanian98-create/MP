@@ -1,6 +1,7 @@
 // MP Studio — Electron main process (artifact — اجرا در محیط دسکتاپ)
-const { app, BrowserWindow } = require("electron");
+const { app, BrowserWindow, session } = require("electron");
 const path = require("path");
+const { applyCsp } = require("./csp.cjs");
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -25,7 +26,12 @@ function createWindow() {
   }
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+  // CSP باید قبل از اولین بارگذاری صفحه ست شود، وگرنه اولین سند بدون هدر
+  // اجرا می‌شود. سیاست در `csp.cjs` است تا nginx و Electron یک رشته داشته باشند.
+  applyCsp(session.defaultSession, { devUrl: process.env.VITE_DEV_SERVER_URL });
+  createWindow();
+});
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
 });

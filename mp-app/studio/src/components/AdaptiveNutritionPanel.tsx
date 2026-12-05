@@ -1,3 +1,4 @@
+import { WarningOutlined } from "@ant-design/icons";
 import { useState } from "react";
 import { fetchAdaptiveReport, logWeight } from "../lib/api";
 import { fa, useApi } from "../lib/useApi";
@@ -132,7 +133,7 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
           {trend?.notes && trend.notes.length > 0 && (
             <ul className="space-y-1 text-[11px] text-amber-300">
               {trend.notes.map((n) => (
-                <li key={n}>⚠ {n}</li>
+                <li key={n} className="inline-flex items-center gap-1"><WarningOutlined aria-hidden /> {n}</li>
               ))}
             </ul>
           )}

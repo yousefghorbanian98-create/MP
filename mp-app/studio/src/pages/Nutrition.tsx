@@ -1,3 +1,4 @@
+import { WarningOutlined } from "@ant-design/icons";
 import { useCallback, useState } from "react";
 import { fetchDailyNutrition, logFood, searchFoods, type FoodRow } from "../lib/api";
 import { AdaptiveNutritionPanel } from "../components/AdaptiveNutritionPanel";
@@ -200,7 +201,9 @@ export function Nutrition() {
                     <td className="py-1.5">
                       {it.name_fa}
                       {it.warning && (
-                        <span className="mr-2 text-[10px] text-amber-300">⚠ {it.warning}</span>
+                        <span className="mr-2 inline-flex items-center gap-1 text-[10px] text-amber-300">
+                      <WarningOutlined aria-hidden /> {it.warning}
+                    </span>
                       )}
                     </td>
                     <td className="py-1.5">{fa(it.grams)}</td>

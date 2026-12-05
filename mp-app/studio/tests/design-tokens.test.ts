@@ -46,7 +46,11 @@ describe("design tokens sync", () => {
     expect(antd?.colorBgBase).toBe(tokens.color.background);
     expect(antd?.colorBgContainer).toBe(tokens.color.surface);
     expect(antd?.colorBgElevated).toBe(tokens.color.surface);
-    expect(antd?.colorBorder).toBe(tokens.color.border);
+    // مرز کنترل عمداً از توکن پرقدرت می‌آید تا WCAG 1.4.11 (۳:۱) رعایت شود؛
+    // مرز تزئینیِ کارت همچنان `brand-border` با α=0.18 است.
+    expect(antd?.colorBorder).toBe(tokens.color.borderStrong);
+    expect(palette["brand-border"]).toBe(tokens.color.border);
+    expect(palette["brand-border-strong"]).toBe(tokens.color.borderStrong);
     expect(antd?.colorTextBase).toBe(tokens.color.textPrimary);
     expect(antd?.colorTextSecondary).toBe(tokens.color.textSecondary);
     expect(antd?.colorTextLightSolid).toBe(tokens.color.background);

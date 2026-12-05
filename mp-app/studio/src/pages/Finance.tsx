@@ -1,3 +1,4 @@
+import { WarningOutlined } from "@ant-design/icons";
 import { motion } from "framer-motion";
 import { PaymentPanel } from "../components/PaymentPanel";
 import { CouponPanel } from "../components/CouponPanel";
@@ -173,7 +174,7 @@ export function Finance() {
 
       {error && (
         <motion.p {...motionPreset.fade} className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2 text-sm text-red-400">
-          ⚠ {error}
+          <WarningOutlined aria-hidden className="ml-1" /> {error}
         </motion.p>
       )}
     </motion.div>

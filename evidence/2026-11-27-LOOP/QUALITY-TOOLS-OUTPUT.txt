@@ -1,0 +1,81 @@
+# ابزار کیفیت — خروجی خام (۲۰۲۶-۱۱-۲۷)
+
+```text
+$ python3 scripts/quality/slop_scan.py
+slop_scan · /home/user/MP/mp-app/studio/src · 61 فایل .tsx
+
+رنگ شش‌رقمی درون‌خطی        0   (0 فایل)
+
+ایموجی به‌جای آیکون         0   (0 فایل)
+
+کنترل خام HTML             22   (12 فایل)
+    components/AdaptiveNutritionPanel.tsx                1
+    components/AutoregPanel.tsx                          4
+    components/ExerciseLibrary.tsx                       1
+    components/FoodLibrary.tsx                           1
+    components/PaymentPanel.tsx                          3
+    components/PhoneChangeDialog.tsx                     2
+    components/SegmentalPanel.tsx                        1
+    components/TopBar.tsx                                1
+    … و 4 فایل دیگر
+
+پرش سطح عنوان               0   (0 فایل)
+
+استایل درون‌خطی             8   (5 فایل)
+    components/MemberTable.tsx                           1
+    components/ReadinessPanel.tsx                        3
+    components/VolumePanel.tsx                           2
+    pages/Members.tsx                                    1
+    pages/Settings.tsx                                   1
+
+$ python3 scripts/quality/contrast_audit.py
+contrast_audit · /home/user/MP/mp-app/shared/design-tokens.json
+جفت                                نسبت     حد  نتیجه
+متن اصلی روی پس‌زمینه             17.71    4.5  ✅
+متن اصلی روی سطح                  16.34    4.5  ✅
+متن ثانویه روی پس‌زمینه            7.57    4.5  ✅
+متن ثانویه روی سطح                 6.99    4.5  ✅
+برند روی پس‌زمینه                  7.38    3.0  ✅
+برند تیره روی پس‌زمینه             5.22    3.0  ✅
+متن روی دکمهٔ برند                 7.38    4.5  ✅
+اکسنت روی سطح                     12.65    3.0  ✅
+خطر روی سطح                        6.41    4.5  ✅
+هشدار روی سطح                     10.63    4.5  ✅
+اطلاع روی سطح                      8.28    4.5  ✅
+مرز تزئینی روی پس‌زمینه             1.3    0.0  –  (تزئینی، بدون الزام)
+مرز تزئینی روی سطح                 1.33    0.0  –  (تزئینی، بدون الزام)
+مرز کنترل روی پس‌زمینه             3.31    3.0  ✅
+مرز کنترل روی سطح                  3.22    3.0  ✅
+
+شکست: 0 از 15
+$ python3 scripts/quality/import_cycles.py
+import_cycles · /home/user/MP/mp-app/studio/src
+ماژول: 81 · یال نسبی: 252 · چرخه: 0
+$ python3 scripts/quality/screens_diff.py --self-test
+  ✅ a.png برابر است
+  ✅ b.png تغییر دیده شد
+  ✅ b.png درصد > 0
+  ✅ c.png غایب گزارش شد
+self-test: OK
+$ bash scripts/dev/sandbox/status.sh
+== گیت
+  branch : arena/3c08bfbd-mp
+  tip    : cd62b33 docs(skills): vendor 2 reviewed skill repos + full delta audit of both handoff packs
+  commits: 172
+  dirty  : 34 فایل
+== گیت‌ها
+  count  : 49
+  last   : G49
+  max mut: M113
+== شاهدها
+  dirs   : 76
+  files  : 309
+  screens: 19
+  zip    : 7268975 bytes · sha256 4fca32166e247f3f…
+== کیفیت (اسکن‌های محلی، فقط شمارش)
+  slop   : hex=0 emoji=0 raw-control=22 heading-jump=0
+  cycles : 0 (ماژول 81)
+  contrast: شکست 0 از 15
+== مخزن
+  tracked: 1974 فایل
+```

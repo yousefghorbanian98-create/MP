@@ -18,7 +18,9 @@ export const mpTheme: ThemeConfig = {
     colorBgBase: color.background,
     colorBgContainer: color.surface,
     colorBgElevated: color.surface,
-    colorBorder: color.border,
+    // مرز کنترل‌ها (input/select/…) از توکن پرقدرت می‌آید: مرز تزئینیِ کارت با
+    // α=0.18 فقط ۱٫۳:۱ کنتراست دارد و حد WCAG 1.4.11 برای «مرزِ کنترل» ۳:۱ است.
+    colorBorder: color.borderStrong,
     colorTextBase: color.textPrimary,
     colorTextSecondary: color.textSecondary,
     // Dark foreground on bright fills keeps primary, warning, and status actions legible.

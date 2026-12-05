@@ -33,6 +33,26 @@ if [ -f "$zip_file" ]; then
   echo "  zip    : $(stat -c%s "$zip_file") bytes · sha256 $(sha256sum "$zip_file" | cut -c1-16)…"
 fi
 
+echo "== کیفیت (اسکن‌های محلی، فقط شمارش)"
+if command -v python3 >/dev/null 2>&1; then
+  python3 - <<'PYSCAN'
+import json, subprocess, sys
+def run(script, extra=None):
+    cmd = [sys.executable, script] + (extra or [])
+    out = subprocess.run(cmd, capture_output=True, text=True).stdout
+    return json.loads(out) if out.strip().startswith("{") else {}
+slop = run("scripts/quality/slop_scan.py", ["--json"])
+print(f"  slop   : hex={slop.get('totals',{}).get('inline_hex','?')}"
+      f" emoji={slop.get('totals',{}).get('emoji','?')}"
+      f" raw-control={slop.get('totals',{}).get('raw_control','?')}"
+      f" heading-jump={slop.get('totals',{}).get('heading_jump','?')}")
+cycles = run("scripts/quality/import_cycles.py", ["--json"])
+print(f"  cycles : {len(cycles.get('cycles', []))} (ماژول {cycles.get('modules','?')})")
+contrast = run("scripts/quality/contrast_audit.py", ["--json"])
+print(f"  contrast: شکست {contrast.get('failures','?')} از {len(contrast.get('rows',[]))}")
+PYSCAN
+fi
+
 echo "== مخزن"
 echo "  tracked: $(git ls-files | wc -l) فایل"
 
