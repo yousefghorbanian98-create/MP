@@ -1,8 +1,10 @@
+import { WarningOutlined } from "@ant-design/icons";
 import { motion } from "framer-motion";
 import { PaymentPanel } from "../components/PaymentPanel";
 import { CouponPanel } from "../components/CouponPanel";
 import { LedgerPanel } from "../components/LedgerPanel";
 import { ReceiptQueue } from "../components/ReceiptQueue";
+import { latinDecimal, toLatinDigits } from "../lib/digits";
 import { PeriodReportPanel } from "../components/PeriodReportPanel";
 import { useEffect, useState } from "react";
 import {
@@ -146,14 +148,14 @@ export function Finance() {
         <div className="flex flex-wrap items-center gap-3">
           <input
             value={coachId}
-            onChange={(e) => setCoachId(e.target.value)}
+            onChange={(e) => setCoachId(toLatinDigits(e.target.value))}
             placeholder="شناسهٔ مربی"
             inputMode="numeric"
             className="focus-ring w-36 rounded-xl border border-primary/30 bg-transparent px-3 py-2 text-sm"
           />
           <input
             value={rate}
-            onChange={(e) => setRate(e.target.value)}
+            onChange={(e) => setRate(latinDecimal(e.target.value))}
             placeholder="درصد"
             inputMode="decimal"
             className="focus-ring w-24 rounded-xl border border-primary/30 bg-transparent px-3 py-2 text-sm"
@@ -173,7 +175,7 @@ export function Finance() {
 
       {error && (
         <motion.p {...motionPreset.fade} className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2 text-sm text-red-400">
-          ⚠ {error}
+          <WarningOutlined aria-hidden className="ml-1" /> {error}
         </motion.p>
       )}
     </motion.div>

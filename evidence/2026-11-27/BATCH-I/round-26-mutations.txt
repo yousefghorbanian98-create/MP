@@ -1,0 +1,85 @@
+دور ۲۶ — جهش‌ها (هر جهش باید فایل را واقعاً تغییر دهد: assert t != before)
+date_utc=2026-11-30T10:19:40Z  sha=3f6fa2f
+
+== خط پایه (بدون جهش)
+  10 passed, 1 warning in 4.00s
+  readiness: READINESS OK: 23 بند بیرونی · گروه۱=4 گروه۲=5 گروه۳=14 · بسته=8 · DEFERRED=4 · لازم=11 (گروه۳: 9)
+
+== M100  حذف archive.unlink() در encrypt ⇒ test_backup_leaves_only_an_encrypted_file قرمز
+M100 applied
+FAILED tests/integration/test_backup_encryption_gate.py::test_backup_leaves_only_an_encrypted_file
+1 failed, 4 passed, 1 warning in 2.48s
+  exit=1
+
+== M101  dklen=31 ⇒ test_round_trip_is_byte_identical قرمز
+M101 applied
+FAILED tests/integration/test_backup_encryption_gate.py::test_missing_passphrase_fails_instead_of_writing_plaintext
+FAILED tests/integration/test_backup_encryption_gate.py::test_tampering_is_detected_not_silently_ignored
+FAILED tests/integration/test_backup_encryption_gate.py::test_passphrase_is_never_written_into_the_backup
+5 failed, 1 warning in 1.33s
+  exit=1
+
+== M102  نادیده‌گرفتن MP_BACKUP_PASSPHRASE ⇒ test_missing_passphrase... قرمز
+M102 applied
+FAILED tests/integration/test_backup_encryption_gate.py::test_missing_passphrase_fails_instead_of_writing_plaintext
+1 failed, 4 passed, 1 warning in 2.47s
+  exit=1
+
+== M103  نادیده‌گرفتن MAC ⇒ test_tampering_is_detected... قرمز
+M103 applied
+FAILED tests/integration/test_backup_encryption_gate.py::test_tampering_is_detected_not_silently_ignored
+1 failed, 4 passed, 1 warning in 2.15s
+  exit=1
+
+== M104  حذف اجرای assert_branch_allowed ⇒ test_small_profile_rejects_a_second_branch قرمز
+M104 applied
+FAILED tests/integration/test_deployment_profile_gate.py::test_small_profile_rejects_a_second_branch
+1 failed, 4 passed, 1 warning in 1.66s
+  exit=1
+
+== M105  حذف OPS-08 از فهرست اجباری ⇒ test_chain_profile_turns_optional_items... قرمز
+M105 applied
+FAILED tests/integration/test_deployment_profile_gate.py::test_chain_profile_turns_optional_items_into_required_ones
+FAILED tests/integration/test_deployment_profile_gate.py::test_small_profile_keeps_items_deferred_with_the_documented_condition
+2 failed, 3 passed, 1 warning in 1.60s
+  exit=1
+
+== M106  نخواندن پرچم chain_mode ⇒ test_chain_mode_flag_actually_changes_the_profile قرمز
+M106 applied
+FAILED tests/integration/test_deployment_profile_gate.py::test_chain_mode_flag_actually_changes_the_profile
+FAILED tests/integration/test_deployment_profile_gate.py::test_chain_profile_turns_optional_items_into_required_ones
+2 failed, 3 passed, 1 warning in 1.54s
+  exit=1
+
+== M107  یک ردیف از DEFERRED به «باز» ⇒ verify_release_readiness قرمز
+M107 applied
+  readiness: READINESS FAILED (1 مشکل):   - READINESS_COUNTS «total=23 group1=4 group2=5 group3=14 closed=8 deferred=4 open_required=11 open_required_group3=9 group1_open=1» با واقعیت «total=23 group1=4 group2=5 group3=14 closed=8 deferred=3 open_required=12 open_required_group3=10 group1_open=1» نمی‌خواند 
+  exit=0
+FAILED tests/integration/test_release_readiness_gate.py::test_the_repo_readiness_document_is_honest
+FAILED tests/integration/test_release_readiness_gate.py::test_deferred_row_with_a_condition_is_counted_not_required
+2 failed, 13 passed, 1 warning in 0.21s
+  exit=1
+
+== M108  شرط بازگشت خالی ⇒ verify_release_readiness قرمز
+M108 applied
+  readiness: READINESS FAILED (1 مشکل):   - OPS-10: DEFERRED بدون شرط بازگشت — «DEFERRED: <شرط>» لازم است، وگرنه بند برای همیشه گم می‌شود 
+  exit=0
+FAILED tests/integration/test_release_readiness_gate.py::test_the_repo_readiness_document_is_honest
+FAILED tests/integration/test_release_readiness_gate.py::test_deferred_row_with_a_condition_is_counted_not_required
+2 failed, 13 passed, 1 warning in 0.20s
+  exit=1
+
+== بازگردانی
+  backup.py identical: yes
+  deployment.py identical: yes
+  READINESS identical: yes
+  10 passed, 1 warning in 4.13s
+
+یادداشت بازبینی (برای اینکه مدرک گمراه‌کننده نباشد):
+- در بلوک‌های M107/M108 خط `exit=` بعد از `| head` گرفته شد و عدد ۰ نشان داد؛ آن
+  عدد، کد خروجِ `head` بود نه گیت. بازاجرای درست:
+    M107 → verify_release_readiness_exit=1  (READINESS_COUNTS نمی‌خواند + ۲ تست قرمز)
+    M108 → verify_release_readiness_exit=1  («OPS-10: DEFERRED بدون شرط بازگشت» + ۲ تست قرمز)
+- M101 (dklen=31) پنج تست را قرمز کرد، نه یکی: تغییر اندازهٔ کلید کل قالب را می‌شکند.
+  این نشانهٔ ضعف گیت نیست؛ نشانهٔ این است که چهار ادعا به یک قرارداد وابسته‌اند.
+- هر ۹ جهش فایل را واقعاً تغییر دادند (`assert t != before`) و بازگردانی با diff تأیید شد.

@@ -1,3 +1,4 @@
+import { SwapOutlined } from "@ant-design/icons";
 import { motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { formatShopDate } from "../lib/format";
@@ -54,7 +55,7 @@ export function Programs() {
         className="space-y-4"
       >
       <div className="glass-card flex items-center gap-3 border-accent/25 p-4">
-        <span className="text-xl">⚖️</span>
+        <span className="text-xl text-primary"><SwapOutlined aria-hidden /></span>
         <p className="text-sm text-ink-dim">
           اعداد بار/ست/تکرار فقط از <b className="text-accent-soft">موتور قواعد قطعی</b> تولید
           می‌شوند (قانون G8)؛ مربی پیش از نمایش به عضو، برنامه را تأیید می‌کند.

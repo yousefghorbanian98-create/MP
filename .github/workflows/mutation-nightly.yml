@@ -1,0 +1,122 @@
+name: mutation-nightly
+
+# چرا این فایل وجود دارد
+# ----------------------
+# `G49` تضمین می‌کند که عددِ جهش **درست خوانده** می‌شود، ولی تا وقتی کسی `.mutmut-cache`
+# نمی‌سازد، چیزی برای خواندن نیست — یعنی گیتِ سبزی که هرگز اجرا نمی‌شود (چهرهٔ
+# چهارمِ درس ۸). این workflow آن cache را **شبانه** می‌سازد.
+#
+# سه تصمیم:
+#   ۱. **فقط چهار ماژولِ اندازه‌گیری‌شده** جهش می‌خورند، نه کل پروژه. کل پروژه هزاران
+#      جهش دارد و شبانه تمام نمی‌شود؛ هدف «مشاهدهٔ افت» است، نه پوشش کامل.
+#   ۲. **در PR اجرا نمی‌شود.** فقط `schedule` و `workflow_dispatch`. جهش، دقیقاً همان
+#      چیزی است که باید کند باشد.
+#   ۳. **شکست به artifact تبدیل می‌شود، نه به بلاکِ PR.** اما اگر اجرا *نیمه‌کاره* بماند
+#      (untested > 0) یا هیچ جهشی سنجیده نشود، job قرمز می‌شود — وگرنه «سبزِ بی‌عدد»
+#      همان دروغِ درس ۸ است.
+#
+# کفِ نمره: `MUTATION_FLOOR` (پیش‌فرض ۰). امروز نمرهٔ چهار ماژول بین ۴۲٪ و ۵۳٪ است؛
+# گذاشتن کف ۶۰٪ از روز اول شبانه را قرمز می‌کند و به «قرمزِ همیشگی» می‌رسد که کسی
+# نگاهش نمی‌کند. عدد واقعیِ هر شب در artifact می‌آید؛ مالک بعد از دیدن چند شب، کف را
+# بالا می‌برد. تا آن روز، این workflow **اندازه‌گیریِ سخت‌گیرانه** است، نه دروازهٔ نمره.
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      module:
+        description: "فقط یک ماژول را بزن (خالی = هر چهار)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutation-nightly
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: mp-app/backend
+
+jobs:
+  mutate:
+    name: mutation · ${{ matrix.module }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - module: engine/readiness.py
+            tests: tests/unit/test_readiness.py
+          - module: modules/payments/ledger.py
+            tests: tests/integration/test_phase6b_ledger.py tests/integration/test_m83_wallet_ledger.py
+          - module: modules/payments/manual_transfer_policy.py
+            tests: tests/regression/test_manual_transfer_policy.py
+          - module: modules/membership/service.py
+            tests: tests/unit/test_repositories.py tests/unit/test_cache.py tests/regression/test_wp15_rial_strict.py
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: رد کردن ماژول‌های فیلترنشده (workflow_dispatch)
+        if: github.event_name == 'workflow_dispatch' && inputs.module != '' && inputs.module != matrix.module
+        run: echo "skipped by input (module=${{ inputs.module }})"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        if: github.event_name != 'workflow_dispatch' || inputs.module == '' || inputs.module == matrix.module
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: mp-app/backend/requirements.txt
+
+      - name: نصب وابستگی‌ها (بدون نصب editable پروژه)
+        if: github.event_name != 'workflow_dispatch' || inputs.module == '' || inputs.module == matrix.module
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt "mutmut==2.5.1"
+
+      # پروژه به‌صورت editable نصب نمی‌شود: pytest ریشهٔ `mutants/` را در sys.path
+      # می‌گذارد و همان کدِ جهش‌خورده import می‌شود. اگر نسخهٔ نصب‌شده import شود،
+      # همهٔ جهش‌ها «زنده» می‌مانند و عدد بی‌معنی می‌شود (همه‌ی ۱۶ کشتهٔ اجرای محلی
+      # شاهدِ همین است).
+      - name: اجرای mutmut روی ${{ matrix.module }}
+        if: github.event_name != 'workflow_dispatch' || inputs.module == '' || inputs.module == matrix.module
+        run: |
+          python -m mutmut run \
+            --paths-to-mutate "${{ matrix.module }}" \
+            --runner "python -m pytest -x -q -p no:cacheprovider ${{ matrix.tests }}" \
+            --no-progress --CI
+
+      - name: خواندن عدد از SQLite (G49)
+        if: github.event_name != 'workflow_dispatch' || inputs.module == '' || inputs.module == matrix.module
+        run: |
+          python ../../scripts/mutation_score.py --cache .mutmut-cache \
+            --floor "${{ vars.MUTATION_FLOOR || 0 }}" --json | tee mutation-score.json
+
+      - name: اجرا باید کامل باشد، وگرنه سبزِ بی‌عدد است
+        if: github.event_name != 'workflow_dispatch' || inputs.module == '' || inputs.module == matrix.module
+        run: |
+          python - <<'PY'
+          import json, sys
+          data = json.load(open("mutation-score.json"))
+          untested = data["other_statuses"].get("untested", 0)
+          skipped = data["other_statuses"].get("skipped", 0)
+          if data["killed"] + data["survived"] == 0:
+              sys.exit("::error::هیچ جهشی سنجیده نشد — اجرا شکست خورده است")
+          if untested or skipped:
+              sys.exit(f"::error::اجرا نیمه‌کاره است: untested={untested} skipped={skipped}")
+          print(f"::notice::mutation {data['score_percent']}% "
+                f"({data['killed']}/{data['killed'] + data['survived']})")
+          PY
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always() && (github.event_name != 'workflow_dispatch' || inputs.module == '' || inputs.module == matrix.module)
+        with:
+          name: mutation-${{ strategy.job-index }}
+          path: |
+            mp-app/backend/mutation-score.json
+          if-no-files-found: warn
+          retention-days: 30

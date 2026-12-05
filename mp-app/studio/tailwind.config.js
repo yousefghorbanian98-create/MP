@@ -25,6 +25,8 @@ export default {
         bg: color.background,
         surface: color.surface,
         "brand-border": color.border,
+        // مرز کنترل‌های تعاملی: کنتراست ≥ 3:1 روی bg و surface (WCAG 1.4.11).
+        "brand-border-strong": color.borderStrong,
         primary: {
           DEFAULT: color.primary,
           dark: color.primaryDark,

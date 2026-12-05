@@ -121,6 +121,12 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+    environment:
+      # G47 (دور ۲۶): بکاپ بدون رمز ساخته نمی‌شود. `${VAR:?}` یعنی Compose **بالا
+      # نمی‌آید** اگر رمز تنظیم نشده باشد — یک خطای صریح در `up`، نه یک حلقهٔ
+      # شبانه که هر ساعت شکست می‌خورد و کسی نمی‌بیند. مقدار در `.env` سرور است،
+      # نه در این فایل.
+      MP_BACKUP_PASSPHRASE: "${MP_BACKUP_PASSPHRASE:?G47: MP_BACKUP_PASSPHRASE باید تنظیم شود}"
     command:
       - sh
       - -c

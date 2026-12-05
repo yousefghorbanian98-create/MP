@@ -1,3 +1,19 @@
+import {
+  AccountBookOutlined,
+  BarChartOutlined,
+  CalendarOutlined,
+  CheckCircleOutlined,
+  CoffeeOutlined,
+  DashboardOutlined,
+  ExperimentOutlined,
+  MessageOutlined,
+  ProfileOutlined,
+  SettingOutlined,
+  ShoppingOutlined,
+  TeamOutlined,
+  WalletOutlined,
+} from "@ant-design/icons";
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { canSeePage, parseRole } from "../lib/roleNav";
 import type { PageId } from "../stores/appStore";
@@ -5,20 +21,29 @@ import { navigateToPage, parseStudioRoute, useStudioLocation } from "../lib/navi
 import { useAuth } from "../auth/AuthContext";
 import { useMotionPreset } from "../lib/motion";
 
-const items: { id: PageId; label: string; icon: string }[] = [
-  { id: "dashboard", label: "داشبورد", icon: "◈" },
-  { id: "members", label: "اعضا", icon: "◉" },
-  { id: "programs", label: "برنامه‌ها", icon: "▤" },
-  { id: "nutrition", label: "تغذیه", icon: "◇" },
-  { id: "assessment", label: "ارزیابی", icon: "◬" },
-  { id: "chat", label: "چت", icon: "✉" },
-  { id: "checkin", label: "حضور", icon: "◎" },
-  { id: "classes", label: "کلاس‌ها", icon: "▦" },
-  { id: "finance", label: "مالی", icon: "◈" },
-  { id: "expenses", label: "هزینه‌ها", icon: "▾" },
-  { id: "analytics", label: "تحلیل‌ها", icon: "◆" },
-  { id: "shop", label: "فروشگاه", icon: "▣" },
-  { id: "settings", label: "تنظیمات", icon: "⚙" },
+/**
+ * آیکون‌ها SVG‌اند، نه کاراکتر.
+ *
+ * چرا (۲۰۲۶-۱۱-۲۷): پیش‌تر هر آیتم منو یک کاراکتر یونیکد بود (◈ ◉ ▤ ✉ ⚙).
+ * کاراکتر مشکلات واقعی دارد: فونتِ دستگاه شکلش را عوض می‌کند، در RTL جهت
+ * می‌گیرد، اندازه/رنگش با توکن کنترل نمی‌شود، و صفحه‌خوان آن را به‌عنوان متن
+ * می‌خواند. آیکون SVG با `aria-hidden` تزئینی می‌ماند و نام دسترس‌پذیر همان
+ * `label` دکمه است.
+ */
+const items: { id: PageId; label: string; icon: ReactNode }[] = [
+  { id: "dashboard", label: "داشبورد", icon: <DashboardOutlined aria-hidden /> },
+  { id: "members", label: "اعضا", icon: <TeamOutlined aria-hidden /> },
+  { id: "programs", label: "برنامه‌ها", icon: <ProfileOutlined aria-hidden /> },
+  { id: "nutrition", label: "تغذیه", icon: <CoffeeOutlined aria-hidden /> },
+  { id: "assessment", label: "ارزیابی", icon: <ExperimentOutlined aria-hidden /> },
+  { id: "chat", label: "چت", icon: <MessageOutlined aria-hidden /> },
+  { id: "checkin", label: "حضور", icon: <CheckCircleOutlined aria-hidden /> },
+  { id: "classes", label: "کلاس‌ها", icon: <CalendarOutlined aria-hidden /> },
+  { id: "finance", label: "مالی", icon: <WalletOutlined aria-hidden /> },
+  { id: "expenses", label: "هزینه‌ها", icon: <AccountBookOutlined aria-hidden /> },
+  { id: "analytics", label: "تحلیل‌ها", icon: <BarChartOutlined aria-hidden /> },
+  { id: "shop", label: "فروشگاه", icon: <ShoppingOutlined aria-hidden /> },
+  { id: "settings", label: "تنظیمات", icon: <SettingOutlined aria-hidden /> },
 ];
 
 /**

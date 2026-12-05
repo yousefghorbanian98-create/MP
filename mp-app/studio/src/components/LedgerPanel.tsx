@@ -8,8 +8,9 @@
  * رفتار عمدی: هیچ درخواستی هنگام mount فرستاده نمی‌شود. کاربر اول شناسهٔ عضو
  * را می‌دهد؛ این‌طور صفحهٔ مالی با یک درخواست اضافی و بدون مقصد شلوغ نمی‌شود.
  */
-import { Alert, Button, Empty, Input, InputNumber, Modal, Spin, Table, Tag } from "antd";
+import { Alert, Button, Empty, Input, Modal, Spin, Table, Tag } from "antd";
 import { useState } from "react";
+import { digitsOnly } from "../lib/digits";
 import {
   fetchMemberLedger,
   reverseLedgerEntry,
@@ -84,13 +85,17 @@ export function LedgerPanel() {
       <div className="flex flex-wrap items-end gap-3">
         <label className="text-xs text-ink-dim">
           شناسهٔ عضو
-          <InputNumber<number>
+          <Input
             aria-label="شناسهٔ عضو برای دفتر"
             className="mt-1 block w-36"
-            min={1}
-            controls={false}
-            value={memberId}
-            onChange={(value) => setMemberId(value)}
+            inputMode="numeric"
+            value={memberId === null ? "" : String(memberId)}
+            onChange={(event) => {
+              // صفحه‌کلید فارسی «۷» می‌دهد، نه «7»؛ بدون این نگاشت، شناسه به API
+              // می‌رفت و ۴۰۴ برمی‌گشت (T-10: صفر نقطهٔ نرمال‌سازی ورودی).
+              const digits = digitsOnly(event.target.value);
+              setMemberId(digits ? Number(digits) : null);
+            }}
           />
         </label>
         <Button type="primary" onClick={() => void load()} loading={loading}>

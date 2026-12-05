@@ -1,3 +1,4 @@
+import { UserOutlined } from "@ant-design/icons";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
@@ -231,14 +232,14 @@ genderFilter === t.key
               </div>
             </div>
 
-            <h4 className="mt-5 text-sm font-semibold">
+            <h3 className="mt-5 text-sm font-semibold">
               ارزیابی ۱۴ محور
               {matrix && (
                 <span className="mr-2 text-[11px] font-normal text-ink-dim">
                   {matrix.status} · {matrix.rule_versions?.score}
                 </span>
               )}
-            </h4>
+            </h3>
             {historyLoading ? (
               <p className="mt-3 text-xs text-ink-dim">در حال دریافت…</p>
             ) : !latestAssessment ? (
@@ -277,12 +278,12 @@ genderFilter === t.key
             )}
 
             <div className="mt-5 rounded-xl border border-primary/15 bg-surface/40 p-3">
-              <h4 className="text-sm font-semibold">
+              <h3 className="text-sm font-semibold">
                 ویرایش پروفایل (STAFF-02)
                 <span className="mr-2 text-[11px] font-normal text-ink-dim">
                   {detail.loading ? "در حال خواندن از سرور…" : detail.error ? `خطا: ${detail.error}` : "مقادیر از سرور"}
                 </span>
-              </h4>
+              </h3>
               <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <label className="text-[11px] text-ink-dim">
                   هدف
@@ -389,7 +390,9 @@ genderFilter === t.key
             exit={{ opacity: 0, transition: motionPreset.fade.transition }}
             className="glass-card flex flex-col items-center justify-center p-10 text-center"
           >
-            <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-2xl">👤</div>
+            <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-2xl">
+                <UserOutlined aria-hidden />
+              </div>
             <p className="text-sm text-ink-dim">یک عضو را از فهرست انتخاب کنید</p>
           </motion.div>
         )}

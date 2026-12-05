@@ -98,6 +98,22 @@ describe("LedgerPanel (QF-05)", () => {
     expect(screen.getByText(/فقط-افزودنی/)).toBeTruthy();
   }, 20000);
 
+  it("شناسهٔ تایپ‌شده با ارقام فارسی هم به همان عضو می‌رسد", async () => {
+    // «۷» با صفحه‌کلید فارسی. قبل از نرمال‌سازی، همین ورودی به URL می‌رفت و
+    // سرور ۴۰۴ می‌داد؛ تستِ مبلغ درست هم سبز می‌شد چون تست‌ها ASCII تایپ می‌کردند.
+    const calls = stub([
+      { match: /GET .*\/payments\/ledger\/7/, body: ledger([entry()]) },
+    ]);
+    render(<LedgerPanel />);
+
+    fireEvent.change(screen.getByLabelText("شناسهٔ عضو برای دفتر"), { target: { value: "۷" } });
+    fireEvent.click(screen.getByRole("button", { name: "نمایش دفتر" }));
+
+    await waitFor(() => expect(calls.length).toBeGreaterThan(0));
+    expect(calls[0].url).toContain("/payments/ledger/7");
+    expect(calls[0].url).not.toContain("۷");
+  }, 20000);
+
   it("loads the ledger for the given member with the auth header", async () => {
     const calls = stub([
       { match: /GET .*\/payments\/ledger\/7/, body: ledger([entry()]) },

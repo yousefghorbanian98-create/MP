@@ -9,7 +9,10 @@ from pathlib import Path
 
 import pytest
 
-from scripts.backup import backup, restore
+from scripts.backup import backup, decrypt, restore
+
+# دور ۲۶ (`G47`): بکاپ بدون رمز ساخته نمی‌شود؛ تست رمز می‌دهد، قرارداد را دور نمی‌زند.
+PASSPHRASE = "correct horse battery staple"
 
 
 def _create_database(path: Path) -> None:
@@ -20,20 +23,20 @@ def _create_database(path: Path) -> None:
 
 def test_backup_fails_closed_for_missing_or_empty_database(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
-        backup(tmp_path / "backups", tmp_path / "missing.db")
+        backup(tmp_path / "backups", tmp_path / "missing.db", passphrase=PASSPHRASE)
 
     empty = tmp_path / "empty.db"
     sqlite3.connect(empty).close()
     with pytest.raises(ValueError, match="empty database"):
-        backup(tmp_path / "backups", empty)
+        backup(tmp_path / "backups", empty, passphrase=PASSPHRASE)
 
 
 def test_backup_and_restore_existing_database(tmp_path: Path) -> None:
     source = tmp_path / "source.db"
     _create_database(source)
-    archive = backup(tmp_path / "archives", source)
+    archive = backup(tmp_path / "archives", source, passphrase=PASSPHRASE)
     target = tmp_path / "restored.db"
-    manifest = restore(archive, target)
+    manifest = restore(archive, target, passphrase=PASSPHRASE)
 
     assert "mp.db" in manifest["files"]
     with sqlite3.connect(target) as conn:
@@ -44,7 +47,7 @@ def test_backup_rejects_non_sqlite_or_corrupt_database(tmp_path: Path) -> None:
     corrupt = tmp_path / "corrupt.db"
     corrupt.write_bytes(b"not sqlite")
     with pytest.raises(ValueError, match="readable SQLite"):
-        backup(tmp_path / "archives", corrupt)
+        backup(tmp_path / "archives", corrupt, passphrase=PASSPHRASE)
 
 
 @pytest.mark.parametrize(
@@ -76,8 +79,8 @@ def test_restore_rejects_traversal_and_link_members(
 def test_backup_manifest_hash_matches_consistent_snapshot(tmp_path: Path) -> None:
     db = tmp_path / "mp.db"
     _create_database(db)
-    archive = backup(tmp_path / "archives", db)
-    with tarfile.open(archive) as tar:
+    archive = backup(tmp_path / "archives", db, passphrase=PASSPHRASE)
+    with tarfile.open(fileobj=io.BytesIO(decrypt(archive, PASSPHRASE))) as tar:
         manifest = json.load(tar.extractfile("manifest.json"))
         database_snapshot = tar.extractfile("mp.db").read()
 

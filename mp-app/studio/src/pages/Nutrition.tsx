@@ -1,6 +1,8 @@
+import { WarningOutlined } from "@ant-design/icons";
 import { useCallback, useState } from "react";
 import { fetchDailyNutrition, logFood, searchFoods, type FoodRow } from "../lib/api";
 import { AdaptiveNutritionPanel } from "../components/AdaptiveNutritionPanel";
+import { latinDecimal, toLatinDigits } from "../lib/digits";
 import { FoodLibrary } from "../components/FoodLibrary";
 import { useAppStore } from "../stores/appStore";
 import { fa, useApi } from "../lib/useApi";
@@ -200,7 +202,9 @@ export function Nutrition() {
                     <td className="py-1.5">
                       {it.name_fa}
                       {it.warning && (
-                        <span className="mr-2 text-[10px] text-amber-300">⚠ {it.warning}</span>
+                        <span className="mr-2 inline-flex items-center gap-1 text-[10px] text-amber-300">
+                      <WarningOutlined aria-hidden /> {it.warning}
+                    </span>
                       )}
                     </td>
                     <td className="py-1.5">{fa(it.grams)}</td>
@@ -232,7 +236,7 @@ export function Nutrition() {
         <div className="flex flex-wrap gap-2">
           <input
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => setQuery(toLatinDigits(e.target.value))}
             onKeyDown={(e) => {
               if (e.key === "Enter") void runSearch();
             }}
@@ -288,7 +292,7 @@ export function Nutrition() {
             وزن (گرم)
             <input
               value={grams}
-              onChange={(e) => setGrams(e.target.value)}
+              onChange={(e) => setGrams(latinDecimal(e.target.value))}
               inputMode="decimal"
               className="focus-ring mt-1 block w-24 rounded-lg bg-surface/70 px-3 py-2 text-sm"
             />

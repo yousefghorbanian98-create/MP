@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { countInCode, stripComments } from "./helpers/scanText";
 
 /**
  * Q11 — «هیچ کنترل تعاملی از صفر کد نمی‌شود».
@@ -82,8 +83,9 @@ function countHandmade(): Record<string, Record<string, number>> {
     const text = readFileSync(file, "utf8");
     const hits: Record<string, number> = {};
     for (const rule of HANDMADE) {
-      const matches = text.match(rule.pattern);
-      if (matches && matches.length > 0) hits[rule.key] = matches.length;
+      // شمارش روی متنِ بدون کامنت — کامنت نمونهٔ مستند است، نه کنترل.
+      const count = countInCode(text, rule.pattern);
+      if (count > 0) hits[rule.key] = count;
     }
     if (Object.keys(hits).length > 0) result[relative(ROOT, file).split("\\").join("/")] = hits;
   }
@@ -91,6 +93,15 @@ function countHandmade(): Record<string, Record<string, number>> {
 }
 
 describe("Q11 — کتابخانهٔ کنترل‌های UI", () => {
+  it("کنترل داخل کامنت شمرده نمی‌شود (رفع GAP ۲۰۲۶-۱۱-۲۷)", () => {
+    const documented = `// <select> نمونهٔ مستند\n/* <input type="date"> */\n{/* <textarea /> */}\n<AntSelect />`;
+    expect(stripComments(documented)).not.toContain("<select");
+    expect(countInCode(documented, /<select\b/g)).toBe(0);
+    expect(countInCode(documented, /<input\b/g)).toBe(0);
+    // و کنترلِ واقعی بیرون کامنت همچنان شمرده می‌شود
+    expect(countInCode(`<select></select>`, /<select\b/g)).toBe(1);
+  });
+
   it("dependencyهای الزامی با نسخهٔ major قفل‌شده نصب‌اند", () => {
     const deps = pkg().dependencies ?? {};
     const missing = REQUIRED.filter((dep) => {

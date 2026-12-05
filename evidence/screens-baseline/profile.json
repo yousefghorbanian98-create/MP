@@ -1,0 +1,234 @@
+{
+  "profile": {
+    "schema": 1,
+    "name": "mp-studio-pinned-v1",
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true
+    },
+    "accounts": {
+      "staff": "09120000001",
+      "member": "09121000001"
+    },
+    "locale": "fa-IR"
+  },
+  "shots": [
+    {
+      "name": "01-login.png",
+      "url": "http://127.0.0.1:5174/login",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 263164,
+      "scroll_width": 1440
+    },
+    {
+      "name": "02-dashboard.png",
+      "url": "http://127.0.0.1:5174/staff/dashboard",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 569491,
+      "scroll_width": 1432
+    },
+    {
+      "name": "03-members.png",
+      "url": "http://127.0.0.1:5174/staff/members",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 592315,
+      "scroll_width": 1432
+    },
+    {
+      "name": "04-classes.png",
+      "url": "http://127.0.0.1:5174/staff/classes",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 558637,
+      "scroll_width": 1432
+    },
+    {
+      "name": "05-checkin.png",
+      "url": "http://127.0.0.1:5174/staff/checkin",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 645149,
+      "scroll_width": 1432
+    },
+    {
+      "name": "06-finance.png",
+      "url": "http://127.0.0.1:5174/staff/finance",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 496083,
+      "scroll_width": 1432
+    },
+    {
+      "name": "07-analytics.png",
+      "url": "http://127.0.0.1:5174/staff/analytics",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 522016,
+      "scroll_width": 1432
+    },
+    {
+      "name": "08-programs.png",
+      "url": "http://127.0.0.1:5174/staff/programs",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 519534,
+      "scroll_width": 1440
+    },
+    {
+      "name": "09-nutrition.png",
+      "url": "http://127.0.0.1:5174/staff/nutrition",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 362197,
+      "scroll_width": 1440
+    },
+    {
+      "name": "10-settings.png",
+      "url": "http://127.0.0.1:5174/staff/settings",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 357962,
+      "scroll_width": 1440
+    },
+    {
+      "name": "11-shop.png",
+      "url": "http://127.0.0.1:5174/staff/shop",
+      "profile": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 2,
+      "mobile": false,
+      "full_page": false,
+      "bytes": 454441,
+      "scroll_width": 1440
+    },
+    {
+      "name": "12a-member-home.png",
+      "url": "http://127.0.0.1:5174/member",
+      "profile": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "full_page": false,
+      "bytes": 179576,
+      "scroll_width": 382
+    },
+    {
+      "name": "12b-member-today.png",
+      "url": "http://127.0.0.1:5174/member/today",
+      "profile": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "full_page": false,
+      "bytes": 176718,
+      "scroll_width": 390
+    },
+    {
+      "name": "13-member-wallet.png",
+      "url": "http://127.0.0.1:5174/member/wallet",
+      "profile": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "full_page": false,
+      "bytes": 223569,
+      "scroll_width": 390
+    },
+    {
+      "name": "14-member-classes.png",
+      "url": "http://127.0.0.1:5174/member/classes",
+      "profile": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "full_page": false,
+      "bytes": 221988,
+      "scroll_width": 382
+    },
+    {
+      "name": "15-member-payments.png",
+      "url": "http://127.0.0.1:5174/member/payments",
+      "profile": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "full_page": false,
+      "bytes": 238193,
+      "scroll_width": 382
+    },
+    {
+      "name": "16-member-checkin.png",
+      "url": "http://127.0.0.1:5174/member/checkin",
+      "profile": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "full_page": false,
+      "bytes": 190598,
+      "scroll_width": 390
+    }
+  ],
+  "run": {
+    "base": "http://127.0.0.1:5174",
+    "studio_commit": "58ea4d2+dirty(D-6-palette)",
+    "note": "پالت جدید (D-6) + اصلاح سرریز افقی نوار اعضا؛ عکس‌ها از درخت کاریِ همین کامیت. پروفایل موبایل با «پنجرهٔ باریک + hover:none/pointer:coarse» گرفته شده، نه پرچمmobile=true (آن پرچم در این Chromium چیدمان را روی ۸۳۳px نگه می‌داشت)."
+  }
+}

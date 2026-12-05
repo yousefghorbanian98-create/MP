@@ -1,12 +1,7 @@
 import { useState } from "react";
+import { digitsOnly } from "../lib/digits";
 import { requestOtp } from "../lib/session";
 import { useAuth } from "../auth/AuthContext";
-
-function normalizeDigits(value: string): string {
-  return value
-    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0))
-    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660));
-}
 
 export function Login() {
   const { signIn, notice } = useAuth();
@@ -74,7 +69,7 @@ export function Login() {
               dir="ltr"
               maxLength={11}
               value={phone}
-              onChange={(event) => setPhone(normalizeDigits(event.target.value).replace(/\D/g, ""))}
+              onChange={(event) => setPhone(digitsOnly(event.target.value).replace(/\D/g, ""))}
               className="focus-ring w-full rounded-xl border border-primary/20 bg-surface/70 px-3 py-2.5"
               placeholder="09121234567"
               aria-label="شمارهٔ موبایل"
@@ -100,7 +95,7 @@ export function Login() {
                   dir="ltr"
                   maxLength={6}
                   value={code}
-                  onChange={(event) => setCode(normalizeDigits(event.target.value).replace(/\D/g, ""))}
+                  onChange={(event) => setCode(digitsOnly(event.target.value).replace(/\D/g, ""))}
                   className="focus-ring w-full rounded-xl border border-primary/20 bg-surface/70 px-3 py-2.5 tracking-[0.35em]"
                   placeholder="••••••"
                   aria-label="کد یک‌بارمصرف"

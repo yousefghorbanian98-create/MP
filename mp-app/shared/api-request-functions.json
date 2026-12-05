@@ -1,0 +1,12 @@
+{
+  "_comment": "توابعی که در Studio یک درخواست HTTP می‌فرستند. یک منبع برای همهٔ پارسرها: crosswalk_v2.py و tests/apiCoverage.test.ts و tests/requestFunctionsRegistry.test.ts. پیش از این هر پارسر فهرست خودش را داشت و افزودن getJsonArray باعث شد crosswalk ۲۲ مسیر را از دست بدهد و گیت پوشش API دو مسیر را «بدون مصرف‌کننده» ببیند.",
+  "functions": [
+    "fetch",
+    "sessionFetch",
+    "getJson",
+    "getJsonArray",
+    "getBlob",
+    "postJson",
+    "sendJson"
+  ]
+}

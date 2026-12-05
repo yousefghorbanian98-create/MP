@@ -1,10 +1,10 @@
 {
   "counts": {
-    "API_ONLY": 26,
+    "API_ONLY": 27,
     "NATIVE": 6,
     "OPS": 5,
-    "PAGE": 68,
-    "STUDIO": 61
+    "PAGE": 69,
+    "STUDIO": 60
   },
   "operations": [
     {
@@ -242,6 +242,23 @@
       ],
       "method": "DELETE",
       "path": "/api/v1/admin/permissions/{grant_id}"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "manager",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "coach:403",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/admin/profile"
     },
     {
       "allowed_roles": [
@@ -1966,10 +1983,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "export.csv",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "grant:finance.read",
         "permission"

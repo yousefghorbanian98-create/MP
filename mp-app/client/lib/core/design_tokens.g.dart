@@ -1,0 +1,69 @@
+// GENERATED FILE — DO NOT EDIT.
+// Source: mp-app/shared/design-tokens.json
+// Regenerate: python3 scripts/gen_flutter_theme.py
+// Check: python3 scripts/gen_flutter_theme.py --check
+//
+// چرا تولیدشده: رنگ‌ها پیش از این یک بار در JSON و یک بار دستی در theme.dart
+// بودند؛ تغییر پالت یعنی دو ویرایش و یک جا همیشه عقب می‌ماند (D-3).
+library;
+
+import 'package:flutter/material.dart';
+
+/// رنگ‌های برند — از توکن‌های مشترک.
+abstract final class MpColors {
+  static const background = Color(0xFF08060D);
+  static const surface = Color(0xFF15121E);
+  static const surfaceGlass = Color(0x8C15121E);
+  static const border = Color(0x33A855F7);
+  static const borderStrong = Color(0x99B98CFF);
+  static const primary = Color(0xFFA855F7);
+  static const primaryDark = Color(0xFF8B3DFF);
+  static const primaryLight = Color(0xFFC084FC);
+  static const accent = Color(0xFFFFD700);
+  static const accentSoft = Color(0xFFFDE68A);
+  static const textPrimary = Color(0xFFF5F1FF);
+  static const textSecondary = Color(0xFFA9A2BC);
+  static const danger = Color(0xFFFF6B9D);
+  static const warning = Color(0xFFFFC857);
+  static const info = Color(0xFF4DE8FF);
+}
+
+/// فاصله‌گذاری — از توکن‌های مشترک.
+abstract final class MpSpace {
+  static const xs = 4.0;
+  static const sm = 8.0;
+  static const md = 16.0;
+  static const lg = 24.0;
+  static const xl = 32.0;
+}
+
+/// شعاع گوشه‌ها — از توکن‌های مشترک.
+abstract final class MpRadius {
+  static const sm = 8.0;
+  static const md = 12.0;
+  static const lg = 16.0;
+  static const full = 999.0;
+}
+
+/// مدت حرکت — از توکن‌های مشترک (همان عددهای وب).
+///
+/// نام عمداً `MpDurations` است و نه `MpMotion`: کلاسِ `MpMotion` در
+/// `lib/core/motion.dart` رفتارِ «کاهش حرکت» را نگه می‌دارد
+/// (`reduced`/`dur`/`target`). اولین نسخهٔ این فایل همان نام را می‌ساخت و
+/// نتیجه‌اش دو تعریفِ هم‌نام بود: تست‌های کلاینت با «ambiguous import»
+/// می‌افتادند — دقیقاً چیزی که CI گرفت و محیط بدون SDK نمی‌گرفت.
+abstract final class MpDurations {
+  static const fast = Duration(milliseconds: 150);
+  static const base = Duration(milliseconds: 250);
+  static const slow = Duration(milliseconds: 450);
+}
+
+/// تایپوگرافی — اندازه‌ها از توکن‌ها، خانوادهٔ فونت از همان رشته (اولین نام).
+abstract final class MpType {
+  static const fontFamily = 'Vazirmatn Variable';
+  static const display = 32.0;
+  static const title = 24.0;
+  static const heading = 18.0;
+  static const body = 14.0;
+  static const caption = 12.0;
+}

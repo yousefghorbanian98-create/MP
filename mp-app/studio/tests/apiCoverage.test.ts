@@ -10,6 +10,7 @@
  * comment/string به‌تنهایی مصرف‌کننده محسوب نمی‌شود. استثناها باید **دلیل** داشته باشند.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { join } from "node:path";
 import * as ts from "typescript";
 import { describe, expect, it } from "vitest";
@@ -88,6 +89,13 @@ const ROUTE_EXCEPTIONS: Record<string, Exception> = {
     external: "TODO: صفحهٔ گزارش روزانه با نمودار در QF-10",
   },
   // QF-28: نگهداری داده یک ابزار عملیاتی مالک است؛ عمداً در UI عمومی نیست.
+  // دور ۲۶ / G48: پروفایل استقرار (small/chain) برای مالک/عملیات است و هیچ صفحه‌ای
+  // آن را صدا نمی‌زند؛ عمداً endpoint مانده تا «گوشهٔ برنامه» قابل خواندن باشد.
+  "/api/v1/admin/profile": {
+    why: "خواندن پروفایل استقرار (small/chain) — ابزار مالک، نه قابلیت کاربر",
+    evidence: null,
+    external: "TODO: کارت «پروفایل» در Settings مالک وقتی پروفایل chain واقعی شد",
+  },
   "/api/v1/admin/retention": {
     why: "پیش‌نمایش حذف دادهٔ منقضی — فقط super_admin، ابزار عملیاتی",
     evidence: null,
@@ -348,7 +356,14 @@ function sourceFiles(root: string, extension: RegExp): string[] {
 
 const BASE_NAMES = new Set(["API_BASE", "base", "baseUrl", "baseURL", "apiBase"]);
 const QUERY_NAMES = new Set(["q", "qs", "suffix", "queryString", "searchParams"]);
-const REQUEST_FUNCTIONS = new Set(["fetch", "sessionFetch", "getJson", "getBlob", "postJson", "sendJson"]);
+// یک منبع برای همهٔ پارسرها (R-10) — نه فهرست دستی دوم.
+const REQUEST_FUNCTIONS = new Set<string>(
+  (
+    JSON.parse(
+      readFileSync(resolve(__dirname, "..", "..", "shared", "api-request-functions.json"), "utf8"),
+    ) as { functions: string[] }
+  ).functions,
+);
 const API_METHODS = new Set(["get", "post", "put", "patch", "delete", "request"]);
 const API_OBJECTS = new Set(["api", "apiClient", "http", "httpClient"]);
 

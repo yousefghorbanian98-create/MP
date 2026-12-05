@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { suggestNextWeight, type WeightSuggestion } from "../lib/api";
 import { fa } from "../lib/useApi";
+import { latinDecimal, toLatinDigits } from "../lib/digits";
 
 /**
  * autoreg-1.0 — وزنهٔ ست بعدی.
@@ -70,7 +71,7 @@ export function AutoregPanel() {
           وزنهٔ ست قبل (کیلوگرم)
           <input
             value={lastWeight}
-            onChange={(e) => setLastWeight(e.target.value)}
+            onChange={(e) => setLastWeight(latinDecimal(e.target.value))}
             inputMode="decimal"
             className="focus-ring mt-1 block w-24 rounded-lg bg-surface/70 px-3 py-2 text-sm"
           />
@@ -79,7 +80,7 @@ export function AutoregPanel() {
           تکرار انجام‌شده
           <input
             value={repsDone}
-            onChange={(e) => setRepsDone(e.target.value)}
+            onChange={(e) => setRepsDone(toLatinDigits(e.target.value))}
             inputMode="numeric"
             className="focus-ring mt-1 block w-20 rounded-lg bg-surface/70 px-3 py-2 text-sm"
           />
@@ -88,7 +89,7 @@ export function AutoregPanel() {
           تکرار هدف
           <input
             value={targetReps}
-            onChange={(e) => setTargetReps(e.target.value)}
+            onChange={(e) => setTargetReps(toLatinDigits(e.target.value))}
             inputMode="numeric"
             className="focus-ring mt-1 block w-20 rounded-lg bg-surface/70 px-3 py-2 text-sm"
           />
@@ -97,7 +98,7 @@ export function AutoregPanel() {
           RPE (اختیاری)
           <input
             value={rpe}
-            onChange={(e) => setRpe(e.target.value)}
+            onChange={(e) => setRpe(latinDecimal(e.target.value))}
             inputMode="decimal"
             placeholder="—"
             className="focus-ring mt-1 block w-20 rounded-lg bg-surface/70 px-3 py-2 text-sm"

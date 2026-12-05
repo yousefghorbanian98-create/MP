@@ -1,0 +1,22 @@
+دور ۲۶-ج — جهش‌های G49 روی خودِ ابزار سنجش (M109–M111)
+date_utc=2026-11-30T13:49:12Z  base=b3dc96b
+هر جهش اول ثابت می‌کند فایل عوض شده (assert t != before)، بعد اجرا می‌شود.
+
+== خط پایه
+  5 passed, 1 warning in 0.25s
+
+== M109
+M109: applied (sha changed)
+  نتیجه: FAILED tests/integration/test_mutation_score_gate.py::test_score_counts_only_tested_mutants FAILED tests/integration/test_mutation_score_gate.py::test_floor_fails_below_threshold FAILED tests/integration/test_mutation_score_gate.py::test_reader_fails_loudly_without_a_cache 3 failed, 2 passed, 1 warning in 0.33s 
+
+== M110
+M110: applied (sha changed)
+  نتیجه: FAILED tests/integration/test_mutation_score_gate.py::test_floor_fails_below_threshold 1 failed, 4 passed, 1 warning in 0.29s 
+
+== M111
+M111: applied (sha changed)
+  نتیجه: FAILED tests/integration/test_mutation_score_gate.py::test_score_counts_only_tested_mutants FAILED tests/integration/test_mutation_score_gate.py::test_reader_reads_sqlite_directly_not_mutmut_text FAILED tests/integration/test_mutation_score_gate.py::test_floor_fails_below_threshold FAILED tests/integration/test_mutation_score_gate.py::test_floor_passes_above_threshold FAILED tests/integration/test_mutation_score_gate.py::test_reader_fails_loudly_without_a_cache 5 failed, 1 warning in 0.38s 
+
+== بازگردانی
+  identical: yes
+  اجرای نهایی: 5 passed, 1 warning in 0.27s

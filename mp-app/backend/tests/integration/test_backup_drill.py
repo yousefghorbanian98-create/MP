@@ -10,7 +10,11 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
-from scripts.backup import EXTRA_FILES, backup, restore
+from scripts.backup import EXTRA_FILES, backup, decrypt, restore
+
+# دور ۲۶ (`G47`): بکاپ بدون رمز ساخته نمی‌شود؛ تست هم باید رمز بدهد — نه اینکه
+# قرارداد را دور بزند.
+PASSPHRASE = "correct horse battery staple"
 
 
 def test_backup_drill_roundtrip(tmp_path: Path):
@@ -23,13 +27,14 @@ def test_backup_drill_roundtrip(tmp_path: Path):
 
     live_before = {p: (p.read_bytes() if p.exists() else None) for p in EXTRA_FILES}
 
-    archive = backup(tmp_path / "out", db_path=db)
+    archive = backup(tmp_path / "out", db_path=db, passphrase=PASSPHRASE)
     assert archive.exists()
+    assert archive.suffix == ".enc"
 
     # «فاجعه»: حذف کامل دیتابیس
     db.unlink()
 
-    manifest = restore(archive, db_path=db, extras_dir=tmp_path / "extras")
+    manifest = restore(archive, db_path=db, extras_dir=tmp_path / "extras", passphrase=PASSPHRASE)
     assert manifest["files"].get("mp.db")
 
     con = sqlite3.connect(db)
@@ -44,14 +49,16 @@ def test_backup_drill_roundtrip(tmp_path: Path):
 
 
 def test_backup_manifest_has_sha256(tmp_path: Path):
+    import io
     import json
     import tarfile
 
     db = tmp_path / "mp.db"
     with sqlite3.connect(db) as con:
         con.execute("CREATE TABLE members (id INTEGER PRIMARY KEY)")
-    archive = backup(tmp_path / "out", db_path=db)
-    with tarfile.open(archive) as tar:
+    archive = backup(tmp_path / "out", db_path=db, passphrase=PASSPHRASE)
+    # آرشیو رمزگذاری‌شده است؛ manifest فقط بعد از رمزگشایی دیده می‌شود.
+    with tarfile.open(fileobj=io.BytesIO(decrypt(archive, PASSPHRASE))) as tar:
         m = json.load(tar.extractfile("manifest.json"))
     assert "mp.db" in m["files"]
     assert len(m["files"]["mp.db"]) == 64  # SHA256

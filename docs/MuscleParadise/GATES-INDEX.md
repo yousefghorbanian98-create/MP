@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | G1 | `STAFF_WRITES_403` | `mp-app/backend/tests/integration/test_staff_ownership_gate.py` | ۷۰ | M1, M2, M16 |
 | G2 | `STAFF_ROUTE_COMPLETENESS` | `mp-app/studio/tests/staffRouteCompletenessGate.test.ts` | ۴ | M7 |
-| G3 | `UI_LIBRARY_BUDGET` | `mp-app/studio/tests/uiLibraryGate.test.ts` | ۵ | Q11-budget |
+| G3 | `UI_LIBRARY_BUDGET` | `mp-app/studio/tests/uiLibraryGate.test.ts` | ۶ | Q11-budget |
 | G4 | `MEMBER_CHAT_NO_OPTIMISTIC` | `mp-app/studio/tests/memberChatGate.test.tsx` | ۷ | M12b |
 | G5 | `PAYMENT_NO_APPROVE` | `mp-app/studio/tests/paymentNoApproveGate.test.tsx` | ۳ | M13a, M13b |
 | G6 | `BOOKING_STATUS_FROM_SERVER` | `mp-app/studio/tests/staffClassesGate.test.tsx` | ۹ | M14, M15b |
@@ -45,12 +45,22 @@
 | G37 | `CARD_TO_CARD_ONLY` | `mp-app/backend/tests/integration/test_card_to_card_gate.py` | ۷ | M70, M72, M73 |
 | G38 | `TELEMETRY_MINIMUM` | `mp-app/backend/tests/integration/test_telemetry_minimum_gate.py` | ۴ | M71 |
 | G39 | `FAMILY_AUDIT_COMPLETE` | `mp-app/backend/tests/integration/test_family_audit_gate.py` | ۱۰ | M74, M75 |
-| G40 | `RELEASE_READINESS_HONEST` | `mp-app/backend/tests/integration/test_release_readiness_gate.py` | ۱۲ | M78…M82 |
+| G40 | `RELEASE_READINESS_HONEST` | `mp-app/backend/tests/integration/test_release_readiness_gate.py` | ۱۵ | M78…M82 + M107, M108 |
 | G41 | `PUSH_VAPID_BINDING` | `mp-app/backend/tests/integration/test_push_vapid_gate.py` | ۶ | M83 |
 | G42 | `OFFLINE_SCOPE_HONOURED` | `mp-app/studio/tests/offlineScopeGate.test.ts` | ۷ | M84 |
 | G43 | `OFFLINE_CACHE_ENCRYPTED` | `mp-app/studio/tests/offlineCacheGate.test.ts` | ۵ | M88 |
 | G44 | `SECURITY_SIGNALS_VISIBLE` | `mp-app/backend/tests/integration/test_security_signals_gate.py` | ۶ | M89, M90 |
 | G45 | `GITLEAKS_IGNORE_WELL_FORMED` | `mp-app/backend/tests/integration/test_gitleaks_ignore_gate.py` | ۳ | M91, M92, M93 (M94 عمداً سبز) |
+| G46 | `TREE_SCAN_SEPARATE_FROM_HISTORY` | `mp-app/backend/tests/integration/test_gitleaks_scan_topology_gate.py` | ۴ | M95, M96, M97, M98 (+M99 کنترلی) |
+| G47 | `BACKUP_ENCRYPTED_AT_REST` | `mp-app/backend/tests/integration/test_backup_encryption_gate.py` | ۸ | M100…M103, M112b, M113 |
+| G48 | `DEPLOYMENT_PROFILE` | `mp-app/backend/tests/integration/test_deployment_profile_gate.py` | ۵ | M104, M105, M106 |
+| G49 | `MUTATION_SCORE_READER_IS_HONEST` | `mp-app/backend/tests/integration/test_mutation_score_gate.py` | ۵ | M109, M110, M111 |
+| G50 | `CONTENT_SECURITY_POLICY` | `mp-app/studio/tests/contentSecurityGate.test.ts` | ۷ | M114 |
+| G51 | `A11Y_AXE_RATCHET` | `mp-app/studio/tests/a11yRatchetGate.test.tsx` | ۲ | M115 |
+| G52 | `MOTION_REDUCED_RESPECTED` | `mp-app/studio/tests/motionRespectGate.test.ts` | ۴ | M116 |
+| G53 | `VISUAL_BASELINE_PINNED` | `mp-app/studio/tests/visualBaselineGate.test.ts` | ۵ | M117، M120 |
+| G54 | `RAW_PALETTE_RATCHET` | `mp-app/studio/tests/rawPaletteGate.test.ts` | ۲ | M119 |
+| G55 | `KNOWLEDGE_MAP_CURRENT` | `mp-app/studio/tests/knowledgeMapGate.test.ts` | ۳ | M121 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:
@@ -69,3 +79,32 @@
 >
 > شمارش «تست» از خودِ فایل‌ها در `tests/gateIndexGate.test.tsx` بازخوانی و با این جدول
 > تطبیق داده می‌شود (حدِ پایین، نه سقف)؛ اگر فایلی برود یا خالی شود، گیت قرمز می‌شود.
+
+> **G50–G53 (دور ۲۶، تصمیم مالک `D-1` = «هر چهار گیت»):** این چهار سنجه از قبل
+> تست داشتند ولی دروازه نبودند؛ با نام‌گذاری `*Gate` وارد کشف پویا شدند و هر
+> کدام یک میوتیشن نام‌دار دارد (`M114…M117`) که در `scripts/quality/prove_mutations.py`
+> اجرا و اثبات می‌شود:
+>
+> - **G50** — رشتهٔ CSP در nginx و Electron یکی است، سیاست حداقل‌ها را دارد،
+>   و `/sw.js` با `no-store` سرو می‌شود (M114: افزودن مبدأ بیگانه به `script-src`).
+> - **G51** — ratchet دسترس‌پذیری: baseline فقط می‌تواند بهتر شود (M115: یک ردیف
+>   دروغ به baseline).
+> - **G52** — احترام به «کاهش حرکت»: هیچ فایل تازه‌ای `framer-motion` را بدون
+>   پریست import نمی‌کند (M116: فایل تازه با import خام).
+> - **G53** — baseline بصری پین‌شده است: `profile.json` با `PROFILE` اسکریپت
+>   عکس‌گیری عدد‌به‌عدد یکی است و `screens_diff` مقایسهٔ دو پروفایل را رد می‌کند
+>   (M117: تغییر عرض دسکتاپ در اسکریپت).
+
+> **G55 (دور ۲۷): نقشهٔ دانش از کد ساخته می‌شود، نه از حافظه.** صفحهٔ اصلی مخزن
+> ادعا می‌کند «هر دکمه، هر endpoint، هر جدول» را نشان می‌دهد؛ چنین ادعایی فقط وقتی
+> راست است که سند از منابع تولید شود: `scripts/interaction_map.py` (سطح/کنترل/تست)،
+> `routes.json` (عملیات/نگهبان/نقش)، `roleNav.ts` (نقش هر صفحه)، `db/models`
+> (جدول‌ها)، `GATES-INDEX` (دروازه‌ها). `--check` سه چیز را می‌سنجد: سند، بلوک
+> README، و JSON. اثبات: **M121** — یک عدد در سند دست‌کاری شود، دروازه قرمز می‌شود.
+
+> **G54 (دور ۲۶، تصمیم `D-6` = پالت بیرونی):** سقف `122` کلاس رنگ خامِ Tailwind در
+> `mp-app/studio/src`. وقتی پالت از سبز به بنفش رفت، بنر به‌روزرسانی هنوز
+> `emerald-500/30` و `gray-900/90` داشت و هیچ تستی آن را نمی‌دید. قاعده مثل G51 است:
+> سقف فقط پایین می‌آید. به‌همین‌دلیل G54 با هفت رنگِ خام «صفر» شروع نشد؛ مهاجرت
+> دسته‌ای، معنا (سبز = موفقیت در جایی، امتیاز خوب در جای دیگر) را قربانی می‌کرد.
+

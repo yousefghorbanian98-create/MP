@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import tailwindConfig from "../tailwind.config.js";
 import { designTokens as runtimeTokens, mpTheme } from "../src/lib/designTokens";
@@ -46,7 +46,11 @@ describe("design tokens sync", () => {
     expect(antd?.colorBgBase).toBe(tokens.color.background);
     expect(antd?.colorBgContainer).toBe(tokens.color.surface);
     expect(antd?.colorBgElevated).toBe(tokens.color.surface);
-    expect(antd?.colorBorder).toBe(tokens.color.border);
+    // مرز کنترل عمداً از توکن پرقدرت می‌آید تا WCAG 1.4.11 (۳:۱) رعایت شود؛
+    // مرز تزئینیِ کارت همچنان `brand-border` با α=0.18 است.
+    expect(antd?.colorBorder).toBe(tokens.color.borderStrong);
+    expect(palette["brand-border"]).toBe(tokens.color.border);
+    expect(palette["brand-border-strong"]).toBe(tokens.color.borderStrong);
     expect(antd?.colorTextBase).toBe(tokens.color.textPrimary);
     expect(antd?.colorTextSecondary).toBe(tokens.color.textSecondary);
     expect(antd?.colorTextLightSolid).toBe(tokens.color.background);
@@ -97,4 +101,34 @@ describe("WCAG contrast gates", () => {
     expect(contrast(tokens.color.background, tokens.color.primary)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(tokens.color.background, tokens.color.accent)).toBeGreaterThanOrEqual(4.5);
   });
+});
+/**
+ * پالت یک منبع دارد — و همین تست جلوی کپی‌های دستی را می‌گیرد.
+ *
+ * چرا (دور ۲۶، تصمیم D-6): وقتی پالت عوض شد، `#0B0F14` در **پنج** جای دیگر
+ * زنده بود — `index.html`، `manifest.webmanifest`، `electron/main.cjs`،
+ * `colors.xml` اندروید و `adaptive_icon_background` در pubspec. هیچ‌کدام خطا
+ * نمی‌دادند؛ فقط پوستهٔ نصب‌شده رنگ قدیمی داشت. این تست همان کلاس خطا را می‌بندد:
+ * هر جا رنگ پس‌زمینه تکرار شده، باید با توکن یکی باشد.
+ */
+describe("palette drift — کپی‌های دستی رنگ", () => {
+  const studio = resolve(__dirname, "..");
+  const client = resolve(studio, "..", "client");
+
+  const copies: [string, string][] = [
+    ["theme-color (index.html)", join(studio, "index.html")],
+    ["manifest.webmanifest", join(studio, "public", "manifest.webmanifest")],
+    ["electron/main.cjs", join(studio, "electron", "main.cjs")],
+    ["android colors.xml", join(client, "android", "app", "src", "main", "res", "values", "colors.xml")],
+    ["pubspec adaptive_icon_background", join(client, "pubspec.yaml")],
+  ];
+
+  for (const [label, path] of copies) {
+    it(`${label} با توکن پس‌زمینه یکی است`, () => {
+      const text = readFileSync(path, "utf-8");
+      expect(text.toLowerCase(), `${label} رنگ پس‌زمینهٔ توکن را ندارد`).toContain(
+        tokens.color.background.toLowerCase(),
+      );
+    });
+  }
 });

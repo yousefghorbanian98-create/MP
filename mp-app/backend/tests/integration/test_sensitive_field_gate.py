@@ -51,9 +51,14 @@ _ARTIFACT = _BACKEND / "api" / "routes.json"
 
 ROLES: tuple[str, ...] = ("member", "coach", "reception", "manager", "admin", "super_admin")
 
-# متریک مستقل: تعداد پاسخ‌هایی که بدنه‌شان اسکن می‌شود = ۹۹ operation GET × نقش مجاز.
+# متریک مستقل: تعداد پاسخ‌هایی که بدنه‌شان اسکن می‌شود = operationهای GET × نقش مجاز.
 # با `SEC_GATED` جمع نمی‌شود (نگاه کنید به docstring).
-CONTENT_SCANNED = 340
+#
+# این عدد یک **تلهٔ بازبینی** است، نه ادعا: هر تغییر در سطح GETها آن را می‌شکند تا
+# کسی مجبور شود نگاه کند (همان کاری که دور ۲۶ کرد). مقدار فعلی از ردیف‌های واقعی
+# `api/routes.json` خوانده شده، نه از حافظه — `GET /admin/profile` (دور ۲۶) سه
+# سلول اضافه کرد: admin, manager, super_admin.
+CONTENT_SCANNED = 343
 
 # کلیدهایی که در **هیچ** پاسخ JSON نباید دیده شوند. عمداً «token» خالی نیست:
 # مسیر `/face/qr-token` عمداً یک نشانهٔ کوتاه‌عمر برای خودِ عضو می‌دهد؛ آن کلید

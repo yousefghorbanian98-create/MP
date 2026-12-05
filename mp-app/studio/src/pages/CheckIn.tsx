@@ -1,3 +1,4 @@
+import { ScanOutlined } from "@ant-design/icons";
 import { motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { useState } from "react";
@@ -55,7 +56,9 @@ export function CheckIn() {
                   transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
                 />
               ))}
-            <div className="absolute inset-0 flex items-center justify-center text-5xl opacity-30">◎</div>
+            <div className="absolute inset-0 flex items-center justify-center text-5xl opacity-30">
+              <ScanOutlined aria-hidden />
+            </div>
           </div>
 
           <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-center">

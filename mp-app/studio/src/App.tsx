@@ -148,7 +148,7 @@ function AppContent() {
         <UpdateBanner current={__APP_VERSION__} />
         <ToastViewport />
         <footer className="mt-10 pb-2 text-center text-xs text-ink-dim">
-          Muscle Paradise — سیستم‌عامل باشگاه · ساخته‌شده با عشق به جزئیات 💚
+          Muscle Paradise — سیستم‌عامل باشگاه · ساخته‌شده با عشق به جزئیات
         </footer>
       </main>
     </div>
@@ -225,7 +225,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
           </button>
         </header>
 
-        <nav aria-label="ناوبری عضو" className="glass-card flex gap-2 p-2">
+        <nav aria-label="ناوبری عضو" className="glass-card flex flex-wrap gap-2 p-2">
           {memberNavigation.map((item) => (
             <a
               key={item.page}

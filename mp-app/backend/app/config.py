@@ -25,6 +25,12 @@ class Settings(BaseSettings):
     environment: str = "development"
     database_url: str = "sqlite:///./mp.db"
     secret_key: str = DEFAULT_DEV_SECRET
+    # G47 (دور ۲۶): جملهٔ رمزِ بکاپ، فقط برای فرایند `scripts/backup.py`.
+    # خودِ API از آن استفاده نمی‌کند؛ این‌جا هست تا (۱) deploy-gate بتواند
+    # اجباری‌بودنش را در compose بسنجد (هر MP_* در compose باید فیلد Settings داشته
+    # باشد) و (۲) یک نام/یک شکل داشته باشد. پیش‌فرض خالی است و **اعمال نمی‌شود**:
+    # `backup.py` بدون رمز عمداً خطا می‌دهد (fail-closed)، نه با پیش‌فرض.
+    backup_passphrase: str = ""
     # نشانی بیرونیِ خودِ سرویس — بانکِ واقعی کاربر را به `callback` همین نشانی برمی‌
     # گرداند؛ در production باید MP_PUBLIC_BASE_URL=https://domain باشد.
     public_base_url: str = "http://127.0.0.1:8000"

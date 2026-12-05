@@ -27,6 +27,11 @@ node_modules/
 .flutter-plugins
 .flutter-plugins-dependencies
 *.g.dart
+# استثنا (D-3): توکن‌های فلاتر از `mp-app/shared/design-tokens.json` تولید می‌شوند
+# ولی **commit** می‌شوند — هیچ build_runner‌ی در CI آن‌ها را نمی‌سازد و گیت
+# `gen_flutter_theme.py --check` فقط کهنگی را می‌سنجد. اگر این فایل از مخزن
+# بیرون بماند، `import` تم فلاتر می‌شکند.
+!mp-app/client/lib/core/design_tokens.g.dart
 *.freezed.dart
 build/
 .client-build/
@@ -83,3 +88,7 @@ _ref/
 
 # رسیدهای آپلودی تست/اجرا: دادهٔ runtime است، نه منبع (OPS-07 — ذخیرهٔ خصوصی، نه مخزن)
 mp-app/backend/var/
+# mutmut (شبانه؛ cache و کپی جهش‌ها هرگز commit نمی‌شوند)
+mp-app/backend/.mutmut-cache
+mp-app/backend/mutants/
+*.py.bak

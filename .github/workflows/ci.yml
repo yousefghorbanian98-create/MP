@@ -37,19 +37,37 @@ jobs:
         env:
           GITLEAKS: /tmp/gitleaks/gitleaks
         run: python3 scripts/test_retired_signing_scan.py
-      - name: Scan full Git history (redacted metadata)
+      - name: Secret scan — history since baseline (CI-CVE-02 · redacted metadata)
+        # تصمیم مالک ۲۰۲۶-۱۱-۲۹ (CI-CVE-02): **گذشته پذیرفته است**. فقط کامیتی که
+        # بعد از baseline رمزی می‌آورد CI را قرمز می‌کند؛ یافتهٔ قدیمی با دلیل در
+        # `.gitleaksignore` می‌ماند. بدون `--log-opts` این اسکن کل ۷۷۳ کامیت را
+        # داوری می‌کرد و سبزی‌اش شانسی بود، نه طراحی‌شده (G46 این را قفل می‌کند).
+        # baseline باید **همان** مقدار staging.yml باشد؛ اگر یکی عوض شود و دیگری نه،
+        # دوباره دو قاعده داریم.
+        env:
+          GITLEAKS_BASELINE_AT: 1fa5c36
         run: |
+          if ! git cat-file -e "${GITLEAKS_BASELINE_AT}^{commit}" 2>/dev/null; then
+            echo "::error::baseline ${GITLEAKS_BASELINE_AT} در تاریخچه نیست (fetch-depth: 0 را چک کنید)"
+            exit 1
+          fi
           set +e
           /tmp/gitleaks/gitleaks git --redact --no-banner --log-level=error \
-            --report-format=json --report-path=/tmp/gitleaks-report.json .
+            --report-format=json --report-path=/tmp/gitleaks-history.json \
+            --log-opts="${GITLEAKS_BASELINE_AT}..HEAD" .
           scan_status=$?
           set -e
+          {
+            echo "### Gitleaks — بازهٔ داوری"
+            echo "\`${GITLEAKS_BASELINE_AT}..HEAD\` — یافته در کامیت‌های قبل از baseline داوری نمی‌شود (CI-CVE-02)."
+            echo "کامیت‌های بازه: $(git rev-list --count "${GITLEAKS_BASELINE_AT}..HEAD")"
+          } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
           python - <<'PY'
           import json
           import os
           from pathlib import Path
 
-          report = Path("/tmp/gitleaks-report.json")
+          report = Path("/tmp/gitleaks-history.json")
           findings = []
           if report.is_file():
               try:
@@ -73,7 +91,7 @@ jobs:
           # (commit/path/rule/line), so a reviewer never has to ask for the job log —
           # and never sees a secret value. Same data goes to the step summary and to
           # the artifact uploaded below.
-          summary = ["### Gitleaks scan (redacted metadata)"]
+          summary = ["### Gitleaks scan (redacted metadata, history since baseline)"]
           summary.append(f"Potential findings: {len(findings)}. Secret values are never included.")
           metadata = []
           for finding in findings[:200]:
@@ -112,12 +130,38 @@ jobs:
                   stream.write("\n".join(summary) + "\n")
           PY
           exit "$scan_status"
+      - name: Scan working tree (report only, never blocking)
+        # یافتهٔ درخت **کامیت ندارد**، پس fingerprint نمی‌تواند بگیردش؛ اگر قرمز کند
+        # هیچ راه خاموش‌کردنی ندارد — همان دامی که REPORT-QF-00 ساخت و دور ۲۶-الف بست.
+        # پس: گزارش + هشدار + artifact، و exit صفر.
+        run: |
+          set +e
+          /tmp/gitleaks/gitleaks dir --redact --no-banner --log-level=error \
+            --report-format=json --report-path=/tmp/gitleaks-tree.json . \
+            > /tmp/gitleaks-tree.txt 2>&1
+          tree_status=$?
+          set -e
+          count="?"
+          if [ -f /tmp/gitleaks-tree.json ]; then
+            count=$(python3 -c "import json;print(len(json.load(open('/tmp/gitleaks-tree.json'))))" 2>/dev/null || echo "?")
+          fi
+          {
+            echo "### Gitleaks — اسکن درخت (فقط گزارش)"
+            echo "یافتهٔ درخت: ${count} · کد خروج اسکنر: ${tree_status} · **غیرمسدودکننده**"
+            echo "یافتهٔ درخت کامیت ندارد ⇒ با fingerprint خاموش نمی‌شود؛ پس فقط بازبینی انسانی + artifact."
+          } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+          if [ "$count" != "0" ] && [ "$count" != "?" ]; then
+            echo "::warning::گیتلکس در درخت ${count} یافته دید — گزارش در artifact، قرمز نمی‌کند"
+          fi
+          exit 0
       - name: Publish redacted finding metadata (artifact)
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: gitleaks-findings-metadata
-          path: /tmp/gitleaks-findings.json
+          path: |
+            /tmp/gitleaks-findings.json
+            /tmp/gitleaks-tree.json
           if-no-files-found: warn
           retention-days: 14
 
@@ -138,6 +182,10 @@ jobs:
           node-version: "22"
       - name: Interaction map gate (contract drift + stale map)
         run: python3 scripts/interaction_map.py --check
+      # G55 — صفحهٔ اصلی مخزن ادعا می‌کند «هر دکمه، هر endpoint، هر جدول» را
+      # نشان می‌دهد؛ همان ادعا فقط وقتی راست است که سند از کد تولید شود.
+      - name: Knowledge map gate (README wiring block + engineering map freshness)
+        run: python3 scripts/knowledge_map.py --check
       - name: Crosswalk digest gate (artifact claims must match this checkout)
         run: python3 scripts/verify_crosswalk_digests.py
       - name: Digest gate regression tests (STALE blind spot must stay closed)
@@ -263,6 +311,13 @@ jobs:
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2  # v2
         with:
           channel: stable
+      - name: Flutter design tokens are generated (not hand-edited)
+        # تصمیم D-3: رنگ‌ها یک منبع دارند (`mp-app/shared/design-tokens.json`) و
+        # `design_tokens.g.dart` از آن ساخته می‌شود. اگر کسی JSON را عوض کند و
+        # فایل تولیدشده را نه (یا برعکس، فایل تولیدشده را دستی ویرایش کند)،
+        # کلاینت رنگ کهنه نشان می‌دهد و هیچ تستی نمی‌بیند — این step همان را
+        # می‌گیرد. بازتولید: python3 scripts/gen_flutter_theme.py
+        run: python3 scripts/gen_flutter_theme.py --check
       - name: flutter pub get
         working-directory: mp-app/client
         run: flutter pub get

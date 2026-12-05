@@ -1,0 +1,32 @@
+# اجرای اول این هارنس به‌خاطر متغیر تنظیم‌نشده (`GATE_REL` در حالت `set -u`) هیچ تستی
+# اجرا نکرد و فقط همان خطا را چاپ کرد — یک بار دیگر درسِ «هارنسِ خراب، شاهد جعلی».
+# آن بلوک دورخته شد؛ فقط اجرای واقعیِ زیر می‌مانَد.
+
+دور ۲۶-ج — دو شکاف G47: اثبات «امروز زنده‌اند» و «بعد از تست تازه قرمز می‌شوند»
+date_utc=2026-11-30T13:47:32Z  sha_before=b3dc96b
+
+== خط پایه
+  گیتِ HEAD (۶ تست): 6 passed, 1 warning in 2.47s
+  گیتِ تازه (۸ تست): 8 passed, 1 warning in 2.87s
+
+== M112
+M112 applied
+  با گیتِ قبلی (۶ تست) → 6 passed, 1 warning in 2.59s
+  با گیتِ تازه (۸ تست) → 8 passed, 1 warning in 2.95s
+
+== M112b
+M112b applied
+  با گیتِ قبلی (۶ تست) → 6 passed, 1 warning in 2.49s
+  با گیتِ تازه (۸ تست) → FAILED tests/integration/test_backup_encryption_gate.py::test_round_trip_restores_the_exact_same_bytes
+1 failed, 7 passed, 1 warning in 2.94s
+
+== M113
+M113 applied
+  با گیتِ قبلی (۶ تست) → 6 passed, 1 warning in 0.22s
+  با گیتِ تازه (۸ تست) → FAILED tests/integration/test_backup_encryption_gate.py::test_kdf_iterations_are_strong_enough
+1 failed, 7 passed, 1 warning in 0.29s
+
+== بازگردانی
+  backup.py identical: yes
+  gate identical: yes
+  اجرای نهایی: 8 passed, 1 warning in 2.90s
