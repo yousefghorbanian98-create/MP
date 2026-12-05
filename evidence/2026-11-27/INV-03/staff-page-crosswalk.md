@@ -4,7 +4,7 @@
 > رفع می‌کند (تمپلیت `${base}`, alias نقش‌ها, مسیرهای پویا) — طبق یافته‌های
 > `review.md` خودِ اجرای قبلی. هیچ ردیفی CURRENT نمی‌شود.
 
-- SHA: `9e0020bc6d2bcbcb48d7b2df92b023ad648501b9` · branch: `arena/3c08bfbd-mp` · tracked-dirty: `False` · untracked: `0`
+- SHA: `fd3f68bf366c006ad282f0e4a1d207e33dd674a2` · branch: `arena/3c08bfbd-mp` · tracked-dirty: `False` · untracked: `0`
 - `backend/api/routes.json` → `sha256_b64:MXLyO2v4itesA54rB8u6o8DRPFoMMxEi9ajT_1BgwYA`
 - `backend/security/rbac.py` → `sha256_b64:VCqOPKQuMuHJM9LvunPEPWenNc-Ua8CG-vFSC5gFAZI`
 - `studio/src/lib/roleNav.ts` → `sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw`
@@ -24,8 +24,8 @@
 
 | # | کلید | فایل | route | نقش‌ها (alias حل‌شده) | API مصرف‌شده/کل | call-site | پویای پوشش‌داده‌نشده | اشارهٔ تستی | وضعیت |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `dashboard` | 1 فایل | `/staff/dashboard` | super_admin, admin, manager, coach, reception, member | 3 / 4 | `api.ts` | — | `a11y.test.tsx`<br>`a11yAxe.inventory.test.tsx`<br>`api.test.ts`<br>`authFlow.test.tsx` | **PARTIAL_REVIEW** |
-| 2 | `members` | 1 فایل | `/staff/members` | super_admin, admin, manager, coach, reception | 5 / 11 | `AuthContext.tsx`<br>`api.ts`<br>`offlinePolicy.ts` | — | `a11y.test.tsx`<br>`a11yAxe.inventory.test.tsx`<br>`api.test.ts`<br>`apiCoverage.test.ts` | **PARTIAL_REVIEW** |
+| 1 | `dashboard` | 1 فایل | `/staff/dashboard` | super_admin, admin, manager, coach, reception, member | 3 / 4 | `api.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`api.test.ts`<br>`authFlow.test.tsx` | **PARTIAL_REVIEW** |
+| 2 | `members` | 1 فایل | `/staff/members` | super_admin, admin, manager, coach, reception | 5 / 11 | `AuthContext.tsx`<br>`api.ts`<br>`offlinePolicy.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`api.test.ts`<br>`apiCoverage.test.ts` | **PARTIAL_REVIEW** |
 | 3 | `programs` | 1 فایل | `/staff/programs` | super_admin, admin, manager, coach, member | 3 / 10 | `api.ts`<br>`offlinePolicy.ts` | — | `apiCoverage.test.ts`<br>`locustfile_full.py`<br>`offlineScopeGate.test.ts`<br>`setFeedback.test.tsx` | **PARTIAL_REVIEW** |
 | 4 | `nutrition` | 1 فایل | `/staff/nutrition` | super_admin, admin, manager, coach, member | 3 / 9 | `api.ts` | — | `test_e2e_adaptive_loop.py`<br>`test_m49_adaptive_nutrition.py`<br>`test_m49_food_logging.py`<br>`test_m78_adaptive_nutrition_client.py` | **PARTIAL_REVIEW** |
 | 5 | `assessment` | 1 فایل | `/staff/assessment` | super_admin, admin, manager, coach, member | 3 / 8 | `api.ts` | — | `apiCoverage.test.ts`<br>`test_ai_kpis.py`<br>`test_api_contract.py`<br>`test_battle.py` | **PARTIAL_REVIEW** |
@@ -36,7 +36,7 @@
 | 9 | `finance` | 1 فایل | `/staff/finance` | super_admin, admin, manager | 5 / 21 | `api.ts` | — | `a11yKeyboardGate.test.tsx`<br>`locustfile_full.py`<br>`memberPayments.test.tsx`<br>`paymentPanel.test.tsx` | **PARTIAL_REVIEW** |
 | 10 | `expenses` | 1 فایل | `/staff/expenses` | super_admin, admin, manager | 1 / 3 | `api.ts` | — | `test_phase6c_expenses.py`<br>`test_phase8_release_sweep.py`<br>`test_qf06_expense_receipt.py`<br>`test_routes_effective_guards.py` | **PARTIAL_REVIEW** |
 | 11 | `analytics` | 1 فایل | `/staff/analytics` | super_admin, admin, manager, coach | 2 / 4 | `adminApi.ts` | — | `a11y.test.tsx`<br>`locustfile_full.py`<br>`test_admin_analytics.py` | **PARTIAL_REVIEW** |
-| 12 | `settings` | 1 فایل | `/staff/settings` | super_admin, admin | 13 / 18 | `adminApi.ts`<br>`api.ts`<br>`update.ts` | — | `a11y.test.tsx`<br>`a11yAxe.inventory.test.tsx`<br>`adminPermissions.test.tsx`<br>`api.test.ts` | **PARTIAL_REVIEW** |
+| 12 | `settings` | 1 فایل | `/staff/settings` | super_admin, admin | 13 / 18 | `adminApi.ts`<br>`api.ts`<br>`update.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`adminPermissions.test.tsx`<br>`api.test.ts` | **PARTIAL_REVIEW** |
 | 13 | `shop` | 1 فایل | `/staff/shop` | super_admin, admin, manager, coach, reception, member | 8 / 15 | `api.ts` | — | `apiCoverage.test.ts`<br>`memberShop.test.tsx`<br>`test_card_to_card_gate.py`<br>`test_m59_shop.py` | **PARTIAL_REVIEW** |
 
 ## چه چیزی این نسخه هنوز اثبات نمی‌کند

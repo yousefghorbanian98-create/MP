@@ -1,7 +1,7 @@
 {
   "meta": {
     "kind": "staff",
-    "sha": "9e0020bc6d2bcbcb48d7b2df92b023ad648501b9",
+    "sha": "fd3f68bf366c006ad282f0e4a1d207e33dd674a2",
     "branch": "arena/3c08bfbd-mp",
     "tracked_dirty": false,
     "untracked": 0,
@@ -140,7 +140,7 @@
       ],
       "tests": [
         "a11y.test.tsx",
-        "a11yAxe.inventory.test.tsx",
+        "a11yRatchetGate.test.tsx",
         "api.test.ts",
         "authFlow.test.tsx",
         "liveContract.test.ts",
@@ -178,7 +178,7 @@
       ],
       "tests": [
         "a11y.test.tsx",
-        "a11yAxe.inventory.test.tsx",
+        "a11yRatchetGate.test.tsx",
         "api.test.ts",
         "apiCoverage.test.ts",
         "authFlow.test.tsx",
@@ -502,7 +502,7 @@
       ],
       "tests": [
         "a11y.test.tsx",
-        "a11yAxe.inventory.test.tsx",
+        "a11yRatchetGate.test.tsx",
         "adminPermissions.test.tsx",
         "api.test.ts",
         "authFlow.test.tsx",
