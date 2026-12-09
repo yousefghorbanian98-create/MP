@@ -83,7 +83,6 @@ describe("member payments (MEM-12)", () => {
     expect(await screen.findByText(/آپلود فیش ≠ تأیید بانک/)).toBeTruthy();
     expect(container.querySelector('[data-payment-id="9"]')).toBeTruthy();
     expect(screen.getByText(/۳٬۵۰۰٬۰۰۰ ریال/)).toBeTruthy();
-    expect(screen.getByText(/منبع: GET \/api\/v1\/payments/)).toBeTruthy();
     // دامنه با سرور است: کلاینت شناسهٔ عضو را در query نمی‌گذارد.
     expect(calls).toEqual([expect.objectContaining({ method: "GET", path: "/api/v1/payments" })]);
     expect(calls[0].search).toBe("");

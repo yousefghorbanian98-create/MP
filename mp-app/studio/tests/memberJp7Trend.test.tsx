@@ -101,8 +101,6 @@ describe("member JP7 trend (MEM-07)", () => {
     expect(await screen.findByText(/اندازه‌گیری‌ها/)).toBeTruthy();
     // واحد در هر عدد هست؛ عدد لخت نمایش داده نمی‌شود.
     expect(screen.getAllByText(/میلی‌متر/).length).toBeGreaterThan(0);
-    // منبع هم روی صفحه نوشته شده است.
-    expect(screen.getAllByText(/GET \/api\/v1\/assessments\/jp7\/member\/\{member_id\}\/trend/).length).toBeGreaterThan(0);
     // درصد چربی قفل، «قفل» گفته می‌شود، نه صفر.
     expect(screen.getAllByText(/قفل \(نمایش داده نمی‌شود\)/).length).toBe(2);
     expect(calls).toContain("/api/v1/members/me");

@@ -138,8 +138,6 @@ describe("member today program (MEM-04 / PWA-33)", () => {
     // امتیاز آمادگی و نسخهٔ قاعده هر دو از سرور می‌آیند.
     expect(screen.getByText(/آمادگی: ۷۸ · آماده/)).toBeTruthy();
     expect(screen.getByText(/نسخهٔ قاعده: readiness-1\.4\.0/)).toBeTruthy();
-    // منبع هر عدد روی صفحه نوشته شده است.
-    expect(screen.getAllByText(/منبع: GET \/api\/v1\/programs\/member\/\{member_id\}/).length).toBeGreaterThan(0);
     // هیچ KPI/کالری/ادعای پزشکی بی‌منبع ساخته نمی‌شود.
     expect(screen.queryByText(/کالری/)).toBeNull();
     expect(screen.queryByText(/۱RM|1RM/)).toBeNull();

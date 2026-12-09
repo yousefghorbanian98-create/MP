@@ -74,7 +74,6 @@ describe("member classes and booking (MEM-09)", () => {
     expect(await screen.findByText("کراس‌فیت صبح")).toBeTruthy();
     expect(screen.getByText(/ظرفیت: ۴ از ۱۰ · صندلی خالی: ۶ · لیست انتظار: ۰/)).toBeTruthy();
     expect(screen.getByText("رزرو شما: بدون رزرو")).toBeTruthy();
-    expect(screen.getByText(/منبع: GET \/api\/v1\/classes/)).toBeTruthy();
   });
 
   it("distinguishes 'confirmed' from 'waitlisted' and from no booking at all", async () => {

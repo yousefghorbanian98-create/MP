@@ -33,8 +33,6 @@ import {
   type MemberNotification,
 } from "../lib/api";
 
-const SOURCE = "منبع: GET /api/v1/notifications/member/{member_id}";
-
 const kindLabels: Record<string, string> = {
   renewal: "تمدید",
   workout: "تمرین",
@@ -135,7 +133,6 @@ export function MemberInbox() {
           این جعبهٔ «اعلان درون‌برنامه‌ای» است. وجود یا خواندن یک اعلان اینجا به معنای ارسال
           push/SMS یا تحویل و مشاهدهٔ آن روی دستگاه نیست؛ آن مسیر جداگانه تصمیم و تست می‌خواهد.
         </p>
-        <p className="text-xs text-ink-dim">{SOURCE}</p>
       </div>
 
       {actionError ? (

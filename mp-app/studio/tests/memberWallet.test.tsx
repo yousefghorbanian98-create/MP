@@ -82,7 +82,6 @@ describe("member wallet (MEM-11)", () => {
     expect(screen.getAllByText(/۱۲٬۵۰۰٬۰۰۰ ریال/).length).toBeGreaterThan(0);
     // عددِ موجودی همان مقدار سرور است، نه جمع ردیف‌ها (۲٬۵۰۰٬۰۰۰).
     expect(container.querySelector('[data-balance-rial="12500000"]')).toBeTruthy();
-    expect(screen.getByText(/منبع: GET \/api\/v1\/payments\/ledger\/\{member_id\}/)).toBeTruthy();
   });
 
   it("shows each event with kind, source and reversal state", async () => {
@@ -107,7 +106,7 @@ describe("member wallet (MEM-11)", () => {
     expect(screen.getByText(/این ردیف معکوس‌کنندهٔ #۱۱ است/)).toBeTruthy();
     expect(screen.getByText(/توسط #۱۲ معکوس شده/)).toBeTruthy();
     expect(container.querySelectorAll('[data-reversed="yes"]').length).toBe(1);
-    expect(screen.getAllByText(/منبع: payment #۴/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/payment #۴/).length).toBeGreaterThan(0);
   });
 
   it("surfaces a wallet/ledger mismatch instead of hiding it", async () => {

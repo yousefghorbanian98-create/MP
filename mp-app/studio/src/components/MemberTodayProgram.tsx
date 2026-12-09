@@ -28,10 +28,6 @@ import { fetchMe, fetchMemberPrograms, fetchReadiness } from "../lib/api";
 import { formatMemberDateTime } from "../lib/memberAccount";
 import { fa, useApi } from "../lib/useApi";
 
-const PROGRAMS_SOURCE = "منبع: GET /api/v1/programs/member/{member_id}";
-const READINESS_SOURCE =
-  "منبع: GET /api/v1/programs/member/{member_id}/readiness";
-
 const bandLabels: Record<string, string> = {
   ready: "آماده",
   monitor: "نیازمند پایش",
@@ -46,24 +42,17 @@ const recommendationLabels: Record<string, string> = {
   insufficient: "بدون توصیه",
 };
 
-function SourceNote({ text }: { text: string }) {
-  return <p className="mt-1 text-xs text-ink-dim">{text}</p>;
-}
-
 function Field({
   label,
   value,
-  source,
 }: {
   label: string;
   value: string;
-  source: string;
 }) {
   return (
     <div className="surface-inset px-4 py-3">
       <dt className="text-xs text-ink-dim">{label}</dt>
       <dd className="mt-1 text-sm font-semibold">{value}</dd>
-      <SourceNote text={source} />
     </div>
   );
 }
@@ -85,7 +74,6 @@ function ReadinessBlock({ report }: { report: ReadinessReport }) {
         <p role="status" className="mt-1 text-sm text-ink-dim">
           {report.reason}
         </p>
-        <SourceNote text={READINESS_SOURCE} />
       </div>
     );
   }
@@ -115,9 +103,9 @@ function ReadinessBlock({ report }: { report: ReadinessReport }) {
           روز اخیر: {fa(report.data_counts.sets_last_7_days)})
         </p>
       ) : null}
-      <SourceNote
-        text={`${READINESS_SOURCE} · نسخهٔ قاعده: ${readiness.rule_version}`}
-      />
+      <p className="mt-1 text-xs text-ink-dim">
+        نسخهٔ قاعده: {readiness.rule_version}
+      </p>
     </div>
   );
 }
@@ -209,9 +197,9 @@ export function MemberTodayProgram() {
             <p className="text-sm font-semibold">
               برنامه‌های در انتظار تأیید: {fa(pendingCount)}
             </p>
-            <SourceNote
-              text={`${PROGRAMS_SOURCE} · وضعیت‌های draft/rejected برنامهٔ اجرایی نیستند`}
-            />
+            <p className="mt-1 text-xs text-ink-dim">
+              وضعیت‌های draft/rejected برنامهٔ اجرایی نیستند
+            </p>
           </div>
         ) : null}
       </section>
@@ -238,7 +226,6 @@ export function MemberTodayProgram() {
         <Field
           label="نسخهٔ موتور برنامه"
           value={program.engine_version}
-          source={PROGRAMS_SOURCE}
         />
         <Field
           label="تاریخ تأیید مربی"
@@ -247,17 +234,14 @@ export function MemberTodayProgram() {
               ? formatMemberDateTime(program.approved_at)
               : "تأیید نشده (تاریخ ثبت نشده)"
           }
-          source={PROGRAMS_SOURCE}
         />
         <Field
           label="هدف برنامه"
           value={program.goal}
-          source={PROGRAMS_SOURCE}
         />
         <Field
           label="وضعیت گردش‌کار"
           value={program.status}
-          source={PROGRAMS_SOURCE}
         />
       </dl>
 
@@ -328,7 +312,6 @@ export function MemberTodayProgram() {
                     ))}
                   </ul>
                 )}
-                <SourceNote text={PROGRAMS_SOURCE} />
               </article>
             ))
           )}

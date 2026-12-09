@@ -86,7 +86,6 @@ describe("member shop, display only (MEM-13)", () => {
     expect(await screen.findByText("پروتئین وی")).toBeTruthy();
     expect(screen.getByText("۳٬۲۰۰٬۰۰۰ ریال")).toBeTruthy();
     expect(screen.getByText(/موجودی: ۴ عدد/)).toBeTruthy();
-    expect(screen.getByText(/منبع: GET \/api\/v1\/shop\/products/)).toBeTruthy();
     expect(screen.getByText(/خرید حضوری است/)).toBeTruthy();
     // مهم‌ترین قفل: هیچ نوشتنی در فروشگاه وجود ندارد.
     expect(calls.some((path) => path.includes("/shop/cart"))).toBe(false);

@@ -31,9 +31,6 @@ import {
   type ShopStatus,
 } from "../lib/api";
 
-const PRODUCTS_SOURCE = "منبع: GET /api/v1/shop/products";
-const STATUS_SOURCE = "منبع: GET /api/v1/shop/status";
-
 type Load =
   | { kind: "loading" }
   | { kind: "error"; message: string }
@@ -115,7 +112,6 @@ export function MemberShop({ memberId: _memberId }: { memberId?: number } = {}) 
           ساعت کاری: {status.opens_at} تا {status.closes_at} ({status.timezone}) · خرید آنلاین:{" "}
           {status.online_purchase ? "فعال" : "بسته"}
         </p>
-        <p className="mt-1 text-ink-dim">{STATUS_SOURCE}</p>
       </div>
 
       {products.length === 0 ? (
@@ -147,7 +143,6 @@ export function MemberShop({ memberId: _memberId }: { memberId?: number } = {}) 
         </ul>
       )}
 
-      <p className="text-xs text-ink-dim">{PRODUCTS_SOURCE}</p>
     </section>
   );
 }

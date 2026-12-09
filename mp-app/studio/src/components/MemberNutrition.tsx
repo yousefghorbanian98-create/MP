@@ -31,9 +31,6 @@ import {
   type NutritionPlan,
 } from "../lib/api";
 
-const PLANS_SOURCE = "منبع: GET /api/v1/nutrition/plans/member/{member_id}";
-const LOG_SOURCE = "منبع: GET /api/v1/nutrition/food-logs/member/{member_id}/daily";
-
 const KCAL = "کیلوکالری";
 const GRAM = "گرم";
 
@@ -105,7 +102,6 @@ function PlanCard({ plan }: { plan: NutritionPlan }) {
           روزانه‌اند، نه وعده‌های قابل‌اجرا.
         </p>
       )}
-      <p className="mt-2 text-xs text-ink-dim">{PLANS_SOURCE}</p>
     </article>
   );
 }
@@ -160,7 +156,6 @@ function DailyLogCard({ log }: { log: DailyFoodLog }) {
         </p>
       )}
 
-      <p className="mt-2 text-xs text-ink-dim">{LOG_SOURCE}</p>
       <p className="text-xs text-ink-dim">نسخهٔ قاعده: {log.rule_version}</p>
     </article>
   );

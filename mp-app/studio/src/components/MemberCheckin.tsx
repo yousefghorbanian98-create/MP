@@ -32,9 +32,6 @@ import {
   type MyCheckinHistory,
 } from "../lib/api";
 
-const HISTORY_SOURCE = "منبع: GET /api/v1/membership/me/checkins";
-const TOKEN_SOURCE = "منبع: GET /api/v1/face/qr-token";
-
 type History =
   | { kind: "loading" }
   | { kind: "error"; message: string }
@@ -123,7 +120,6 @@ export function MemberCheckin() {
               این کد در مرورگر ذخیره نمی‌شود و با بستن صفحه از بین می‌رود. حضور شما برای این نشست ثبت
               شد؛ تأیید نهایی توسط مربی/سیستم.
             </p>
-            <p className="text-xs text-ink-dim">{TOKEN_SOURCE}</p>
           </div>
         ) : null}
       </div>
@@ -158,7 +154,6 @@ export function MemberCheckin() {
             <p className="text-xs text-ink-dim">
               {history.data.has_more ? "رکوردهای بیشتری در سرور هست؛ صفحه‌بندی در این نما انجام نشده." : "همهٔ رکوردهای بازگشتی نمایش داده شد."}
             </p>
-            <p className="text-xs text-ink-dim">{HISTORY_SOURCE}</p>
           </>
         ) : null}
       </div>

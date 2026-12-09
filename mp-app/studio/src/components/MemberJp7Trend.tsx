@@ -26,9 +26,6 @@ import { ApiError, ForbiddenError, fetchJp7Trend, fetchMe, type Jp7Trend } from 
 import { toDate } from "../lib/clock";
 import { formatMemberDateTime } from "../lib/memberAccount";
 
-const TREND_SOURCE = "منبع: GET /api/v1/assessments/jp7/member/{member_id}/trend";
-const ME_SOURCE = "منبع: GET /api/v1/members/me";
-
 const UNIT_MM = "میلیمتر";
 
 const statusLabels: Record<string, string> = {
@@ -153,7 +150,6 @@ export function MemberJp7Trend({ memberId: memberIdProp }: { memberId?: number }
           وضعیت داده: {data.data_state} · نسخهٔ قاعده: {data.rule_version}
           {interpretation?.confidence ? ` · اطمینان: ${interpretation.confidence}` : ""}
         </p>
-        <p className="text-ink-dim">{TREND_SOURCE}</p>
       </div>
 
       {/* عدد پیشرفت فقط وقتی `trend` واقعی و `data_state` قابل‌مقایسه است. */}
@@ -210,14 +206,12 @@ export function MemberJp7Trend({ memberId: memberIdProp }: { memberId?: number }
             ))}
           </ul>
         )}
-        <p className="text-xs text-ink-dim">{TREND_SOURCE}</p>
-        <p className="text-xs text-ink-dim">{data.body_fat_note}</p>
+          <p className="text-xs text-ink-dim">{data.body_fat_note}</p>
       </div>
 
       <p className="text-xs text-ink-dim">
         عکس پیشرفت بدن در این برش نه پیاده‌سازی شده و نه نمایش داده می‌شود.
       </p>
-      <p className="text-xs text-ink-dim">{ME_SOURCE}</p>
     </section>
   );
 }

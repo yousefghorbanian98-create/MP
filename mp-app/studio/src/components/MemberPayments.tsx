@@ -37,8 +37,6 @@ import {
   type ReceiptUploadResult,
 } from "../lib/api";
 
-const SOURCE = "منبع: GET /api/v1/payments";
-
 /** `receipts.py:31` — همان سه قالبی که سرور می‌پذیرد. */
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 /** `app/config.py:58` — سقف سرور؛ کلاینت فقط پیش‌فیلتر می‌کند. */
@@ -281,7 +279,6 @@ export function MemberPayments() {
         <p className="mt-1 text-xs text-ink-dim">
           مبلغ هر ردیف همان مبلغ ثبت‌شده در سرور است؛ این صفحه مبلغی حساب نمی‌کند.
         </p>
-        <p className="text-xs text-ink-dim">{SOURCE}</p>
       </div>
 
       <p className="rounded-xl border border-primary/20 bg-surface/60 px-3 py-2 text-xs">

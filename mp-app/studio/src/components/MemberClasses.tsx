@@ -30,8 +30,6 @@ import {
   type GymClassRow,
 } from "../lib/api";
 
-const SOURCE = "منبع: GET /api/v1/classes";
-
 const bookingLabels: Record<string, string> = {
   confirmed: "رزرو شما: تأییدشده",
   waitlisted: "رزرو شما: در لیست انتظار",
@@ -226,7 +224,6 @@ export function MemberClasses({ memberId: memberIdProp }: { memberId?: number } 
         </ul>
       )}
 
-      <p className="text-xs text-ink-dim">{SOURCE}</p>
     </section>
   );
 }

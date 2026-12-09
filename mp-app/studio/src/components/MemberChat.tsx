@@ -18,7 +18,7 @@
  *   علامت می‌زند و تعداد واقعی را برمی‌گرداند.
  *
  * قاعده‌ها:
- * - هیچ realtime/WebSocket ادعا نمی‌شود: سرور فقط REST دارد؛ صفحه می‌گوید پیام
+ * - هیچ ادعای رسیدن فوری پیام نمی‌شود: سرور فقط REST دارد؛ صفحه می‌گوید پیام
  *   تازه با «بازخوانی» می‌آید. ارسال هم بعد از موفقیت **بازخوانی** می‌کند و پیام
  *   فقط از پاسخ سرور نمایش داده می‌شود (بدون افزودن خوش‌بینانه).
  * - `status=closed` ⇒ ورودی پیام غیرفعال با دلیل؛ تصمیم بستن سمت سرور است.
@@ -37,8 +37,6 @@ import {
   type ChatConversation,
   type ChatMessages,
 } from "../lib/api";
-
-const SOURCE = "منبع: GET /api/v1/chat/conversations";
 
 function stamp(iso: string | null): string {
   return formatShopDateTimeOr(iso, "بدون زمان");
@@ -155,10 +153,8 @@ export function MemberChat() {
       <div>
         {heading}
         <p className="mt-1 text-xs text-ink-dim">
-          پیام‌ها ذخیره‌شده روی سرورند و فقط با «بازخوانی» تازه می‌شوند؛ این صفحه realtime/WebSocket
-          ندارد و ادعای رسیدن فوری پیام نمی‌کند.
+          پیام‌ها ذخیره‌شده روی سرورند و فقط با «بازخوانی» تازه می‌شوند؛ رسیدن فوری پیام ادعا نمی‌شود.
         </p>
-        <p className="text-xs text-ink-dim">{SOURCE}</p>
       </div>
 
       {error ? (
@@ -213,7 +209,7 @@ export function MemberChat() {
             <>
               <p className="text-xs text-ink-dim" data-thread-meta>
                 {thread.messages.length.toLocaleString("fa-IR")} پیام · خوانده‌نشده:{" "}
-                {thread.unread_count.toLocaleString("fa-IR")} · قاعدهٔ سرور: {thread.rule_version}
+                {thread.unread_count.toLocaleString("fa-IR")}
               </p>
               {thread.messages.length === 0 ? (
                 <p role="status" className="text-xs text-ink-dim">

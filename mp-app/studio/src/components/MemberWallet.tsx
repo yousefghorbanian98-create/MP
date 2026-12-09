@@ -34,8 +34,6 @@ import {
   type MemberLedger,
 } from "../lib/api";
 
-const SOURCE = "منبع: GET /api/v1/payments/ledger/{member_id}";
-
 // مقادیر واقعی `LedgerRow.kind` در تایپ کلاینت: charge | pay | refund | reversal
 // (`lib/api.ts:229`). نگاشت «بدهکار/بستانکار» برای این قرارداد غلط بود.
 const kindLabels: Record<string, string> = {
@@ -85,7 +83,7 @@ function EntryRow({ row }: { row: LedgerRow }) {
         </span>
       </div>
       <p className="mt-1 text-ink-dim">
-        منبع: {row.source_type}
+        {row.source_type}
         {row.source_id === null ? "" : ` #${row.source_id.toLocaleString("fa-IR")}`}
         {isReversal ? ` · این ردیف معکوس‌کنندهٔ #${row.reverses_entry_id?.toLocaleString("fa-IR")} است` : ""}
         {reversed ? ` · توسط #${row.reversed_by_entry_id?.toLocaleString("fa-IR")} معکوس شده` : ""}
@@ -167,7 +165,6 @@ export function MemberWallet({ memberId: memberIdProp }: { memberId?: number } =
           کیف پول: {data.reconcile ? rial(data.reconcile.wallet_balance_rial) : "نامعلوم"} · دفتر:{" "}
           {data.reconcile ? rial(data.reconcile.ledger_balance_rial) : "نامعلوم"}
         </p>
-        <p className="text-xs text-ink-dim">{SOURCE}</p>
       </div>
 
       {mismatch ? (

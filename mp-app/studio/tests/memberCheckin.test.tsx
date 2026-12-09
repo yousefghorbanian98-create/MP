@@ -72,7 +72,6 @@ describe("member check-in QR (MEM-10)", () => {
 
     expect(await screen.findByText(/تاریخچهٔ حضور/)).toBeTruthy();
     expect(screen.getByText(/روش: qr · نتیجه: ok/)).toBeTruthy();
-    expect(screen.getByText(/منبع: GET \/api\/v1\/membership\/me\/checkins/)).toBeTruthy();
     // ادعای اثبات حضور در این نما نیست.
     expect(screen.getByText(/QR به‌تنهایی حضور یا هویت را اثبات نمی‌کند/)).toBeTruthy();
     expect(calls.some((path) => path.includes("/face/checkin"))).toBe(false);
