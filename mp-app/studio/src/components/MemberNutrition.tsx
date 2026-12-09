@@ -63,7 +63,7 @@ function PlanCard({ plan }: { plan: NutritionPlan }) {
   const complete = plan.meals.length > 0;
   return (
     <article
-      className="rounded-xl border border-primary/10 px-4 py-3"
+      className="surface-inset px-4 py-3"
       data-plan-status={plan.status}
       data-plan-complete={complete ? "yes" : "no"}
     >
@@ -71,7 +71,7 @@ function PlanCard({ plan }: { plan: NutritionPlan }) {
         <h4 className="text-sm font-semibold">
           برنامهٔ تغذیه #{plan.id.toLocaleString("fa-IR")} — وضعیت: {plan.status}
         </h4>
-        <span className="text-[11px] text-ink-dim">موتور: {plan.engine_version}</span>
+        <span className="text-xs text-ink-dim">موتور: {plan.engine_version}</span>
       </header>
 
       <dl className="mt-2 grid gap-2 text-xs sm:grid-cols-2">
@@ -105,7 +105,7 @@ function PlanCard({ plan }: { plan: NutritionPlan }) {
           روزانه‌اند، نه وعده‌های قابل‌اجرا.
         </p>
       )}
-      <p className="mt-2 text-[11px] text-ink-dim">{PLANS_SOURCE}</p>
+      <p className="mt-2 text-xs text-ink-dim">{PLANS_SOURCE}</p>
     </article>
   );
 }
@@ -115,7 +115,7 @@ function DailyLogCard({ log }: { log: DailyFoodLog }) {
   const hasTarget = log.target_source === "approved_plan";
   return (
     <article
-      className="rounded-xl border border-primary/10 px-4 py-3"
+      className="surface-inset px-4 py-3"
       data-log-state={log.data_state}
       data-target-source={log.target_source}
     >
@@ -160,8 +160,8 @@ function DailyLogCard({ log }: { log: DailyFoodLog }) {
         </p>
       )}
 
-      <p className="mt-2 text-[11px] text-ink-dim">{LOG_SOURCE}</p>
-      <p className="text-[11px] text-ink-dim">نسخهٔ قاعده: {log.rule_version}</p>
+      <p className="mt-2 text-xs text-ink-dim">{LOG_SOURCE}</p>
+      <p className="text-xs text-ink-dim">نسخهٔ قاعده: {log.rule_version}</p>
     </article>
   );
 }

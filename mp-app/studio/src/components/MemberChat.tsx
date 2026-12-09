@@ -158,7 +158,7 @@ export function MemberChat() {
           پیام‌ها ذخیره‌شده روی سرورند و فقط با «بازخوانی» تازه می‌شوند؛ این صفحه realtime/WebSocket
           ندارد و ادعای رسیدن فوری پیام نمی‌کند.
         </p>
-        <p className="text-[11px] text-ink-dim">{SOURCE}</p>
+        <p className="text-xs text-ink-dim">{SOURCE}</p>
       </div>
 
       {error ? (
@@ -167,7 +167,7 @@ export function MemberChat() {
         </p>
       ) : null}
       {notice ? (
-        <p role="status" className="text-[11px] text-ink-dim" data-chat-notice>
+        <p role="status" className="text-xs text-ink-dim" data-chat-notice>
           {notice}
         </p>
       ) : null}
@@ -211,7 +211,7 @@ export function MemberChat() {
             <Spin /> 
           ) : (
             <>
-              <p className="text-[11px] text-ink-dim" data-thread-meta>
+              <p className="text-xs text-ink-dim" data-thread-meta>
                 {thread.messages.length.toLocaleString("fa-IR")} پیام · خوانده‌نشده:{" "}
                 {thread.unread_count.toLocaleString("fa-IR")} · قاعدهٔ سرور: {thread.rule_version}
               </p>
@@ -262,7 +262,7 @@ export function MemberChat() {
                 ارسال
               </Button>
               {active.status === "closed" ? (
-                <span className="text-[11px] text-ink-dim">
+                <span className="text-xs text-ink-dim">
                   این گفتگو بسته است؛ سرور پیام تازه را رد می‌کند.
                 </span>
               ) : null}

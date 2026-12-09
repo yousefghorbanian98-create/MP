@@ -107,7 +107,7 @@ export function MemberShop({ memberId: _memberId }: { memberId?: number } = {}) 
         </p>
       </div>
 
-      <div className="rounded-xl border border-primary/10 px-4 py-3 text-xs" data-shop-open={status.is_open ? "yes" : "no"}>
+      <div className="surface-inset px-4 py-3 text-xs" data-shop-open={status.is_open ? "yes" : "no"}>
         <p className="font-semibold">
           وضعیت فروشگاه: {status.is_open ? "باز" : "بسته"} ({status.reason}) · حالت: {status.mode}
         </p>
@@ -129,7 +129,7 @@ export function MemberShop({ memberId: _memberId }: { memberId?: number } = {}) 
               key={product.id}
               data-product-id={product.id}
               data-stock-qty={product.stock_qty}
-              className="rounded-xl border border-primary/10 px-4 py-3"
+              className="surface-inset px-4 py-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="text-sm font-semibold">{product.title}</h4>
@@ -137,7 +137,7 @@ export function MemberShop({ memberId: _memberId }: { memberId?: number } = {}) 
               </div>
               {product.subtitle ? <p className="mt-1 text-xs text-ink-dim">{product.subtitle}</p> : null}
               {product.description ? <p className="mt-1 text-xs text-ink-dim">{product.description}</p> : null}
-              <p className="mt-1 text-[11px] text-ink-dim">
+              <p className="mt-1 text-xs text-ink-dim">
                 موجودی: {product.stock_qty > 0 ? `${product.stock_qty.toLocaleString("fa-IR")} عدد` : "ناموجود"}
                 {product.image_url ? " · تصویر از سرور" : " · تصویری برای این محصول ثبت نشده"}
                 {product.is_active ? "" : " · غیرفعال"}
@@ -147,7 +147,7 @@ export function MemberShop({ memberId: _memberId }: { memberId?: number } = {}) 
         </ul>
       )}
 
-      <p className="text-[11px] text-ink-dim">{PRODUCTS_SOURCE}</p>
+      <p className="text-xs text-ink-dim">{PRODUCTS_SOURCE}</p>
     </section>
   );
 }

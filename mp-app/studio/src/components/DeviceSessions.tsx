@@ -11,12 +11,11 @@
 import { Button, Empty, Popconfirm, Spin, Tag } from "antd";
 import { useCallback, useEffect, useState } from "react";
 import { AuthError, fetchSessions, revokeSession, type DeviceSession } from "../lib/api";
-import { toDate } from "../lib/clock";
+import { formatShopDateTimeOr } from "../lib/format";
 
-function formatUtc(iso: string): string {
-  const d = toDate(iso);
-  if (Number.isNaN(d.getTime())) return "نامشخص";
-  return d.toISOString().replace("T", " ").slice(0, 16) + " UTC";
+/** تاریخ‌ها مثل بقیهٔ پوستهٔ عضو به تقویم فارسی و وقت تهران می‌آیند. */
+function stamp(iso: string | null): string {
+  return formatShopDateTimeOr(iso, "نامشخص");
 }
 
 export function DeviceSessions() {
@@ -61,7 +60,7 @@ export function DeviceSessions() {
   }
 
   return (
-    <section className="glass-card p-5" aria-label="دستگاه‌های فعال">
+    <section className="surface-inset p-4" aria-label="دستگاه‌های فعال">
       <header className="flex items-center justify-between">
         <h3 className="text-sm font-semibold">دستگاه‌های فعال</h3>
         <Button size="small" onClick={() => void load()} disabled={loading}>
@@ -103,9 +102,9 @@ export function DeviceSessions() {
                     </Tag>
                   )}
                 </p>
-                <p className="mt-1 font-mono text-[11px] text-ink-dim">
-                  نشست #{row.id} · ساخته‌شده {formatUtc(row.created_at)} · انقضا{" "}
-                  {formatUtc(row.expires_at)}
+                <p className="mt-1 text-xs tabular-nums text-ink-dim">
+                  نشست {row.id.toLocaleString("fa-IR")} · ساخته‌شده {stamp(row.created_at)} · انقضا{" "}
+                  {stamp(row.expires_at)}
                 </p>
               </div>
               {!row.current && (

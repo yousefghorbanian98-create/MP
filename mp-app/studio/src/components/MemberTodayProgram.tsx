@@ -47,7 +47,7 @@ const recommendationLabels: Record<string, string> = {
 };
 
 function SourceNote({ text }: { text: string }) {
-  return <p className="mt-1 text-[11px] text-ink-dim">{text}</p>;
+  return <p className="mt-1 text-xs text-ink-dim">{text}</p>;
 }
 
 function Field({
@@ -60,7 +60,7 @@ function Field({
   source: string;
 }) {
   return (
-    <div className="rounded-xl border border-primary/10 px-4 py-3">
+    <div className="surface-inset px-4 py-3">
       <dt className="text-xs text-ink-dim">{label}</dt>
       <dd className="mt-1 text-sm font-semibold">{value}</dd>
       <SourceNote text={source} />
@@ -80,7 +80,7 @@ function ReadinessBlock({ report }: { report: ReadinessReport }) {
   const readiness = report.readiness;
   if (!readiness) {
     return (
-      <div className="rounded-xl border border-primary/10 px-4 py-3">
+      <div className="surface-inset px-4 py-3">
         <p className="text-sm font-semibold">آمادگی: سنجیده نشد</p>
         <p role="status" className="mt-1 text-sm text-ink-dim">
           {report.reason}
@@ -91,7 +91,7 @@ function ReadinessBlock({ report }: { report: ReadinessReport }) {
   }
 
   return (
-    <div className="rounded-xl border border-primary/10 px-4 py-3">
+    <div className="surface-inset px-4 py-3">
       <p className="text-sm font-semibold">
         آمادگی:{" "}
         {readiness.score === null ? "امتیاز محاسبه نشد" : fa(readiness.score)}
@@ -205,7 +205,7 @@ export function MemberTodayProgram() {
           کند.
         </p>
         {pendingCount > 0 ? (
-          <div className="rounded-xl border border-primary/10 px-4 py-3">
+          <div className="surface-inset px-4 py-3">
             <p className="text-sm font-semibold">
               برنامه‌های در انتظار تأیید: {fa(pendingCount)}
             </p>
@@ -307,7 +307,7 @@ export function MemberTodayProgram() {
             program.weeks.map((week) => (
               <article
                 key={week.id}
-                className="rounded-xl border border-primary/10 px-4 py-3"
+                className="surface-inset px-4 py-3"
               >
                 <h4 className="text-sm font-semibold">
                   هفتهٔ {fa(week.week_number)} — {week.focus}

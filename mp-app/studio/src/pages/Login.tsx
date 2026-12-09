@@ -1,10 +1,19 @@
 import { useState } from "react";
+import { ThunderboltFilled } from "@ant-design/icons";
 import { digitsOnly } from "../lib/digits";
 import { requestOtp } from "../lib/session";
 import { useAuth } from "../auth/AuthContext";
+import { LiquidGlass } from "../components/LiquidGlass";
+import { useGlassPointer } from "../lib/liquidGlass";
 
+/**
+ * ورود با کد یک‌بارمصرف — همان جریان و همان متن‌های آزمون‌شده، با زبان طراحی
+ * روشن پوستهٔ عضو (`.mp-app`): کارت سفید بزرگ، ورودی‌های خاکستری کمرنگ و
+ * دکمهٔ اصلی سیاهِ قرصی. منطق/خطاها/کد آزمایشی تغییر نکرده‌اند.
+ */
 export function Login() {
   const { signIn, notice } = useAuth();
+  const glassRoot = useGlassPointer<HTMLElement>();
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
   const [requested, setRequested] = useState(false);
@@ -50,87 +59,105 @@ export function Login() {
   };
 
   return (
-    <main dir="rtl" className="flex min-h-screen items-center justify-center p-5">
-      <section className="glass-card w-full max-w-md space-y-5 p-7" aria-labelledby="login-title">
-        <header className="text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/20 font-bold text-primary-light">
-            MP
-          </div>
-          <h1 id="login-title" className="text-xl font-bold">ورود به Muscle Paradise</h1>
-          <p className="mt-2 text-sm text-ink-dim">با کد یک‌بارمصرف وارد حساب عضو یا کارکنان شوید.</p>
+    <main ref={glassRoot} dir="rtl" className="mp-app flex min-h-screen items-center justify-center px-4 py-10">
+      <section className="w-full max-w-[420px]" aria-labelledby="login-title">
+        <header className="mb-6 flex flex-col items-center text-center">
+          <span
+            aria-hidden="true"
+            className="mp-brand-mark mb-4 grid h-14 w-14 place-items-center rounded-full bg-[linear-gradient(140deg,#b06bff_0%,#7c3aed_55%,#4f46e5_100%)] text-2xl text-white"
+          >
+            <ThunderboltFilled />
+          </span>
+          <h1 id="login-title" className="text-[1.75rem] font-bold leading-tight tracking-[-0.02em]">
+            ورود به Muscle Paradise
+          </h1>
+          <p className="mt-2 text-sm leading-7 text-[#67676f]">
+            با کد یک‌بارمصرف وارد حساب عضو یا کارکنان شوید.
+          </p>
         </header>
 
-        <div className="space-y-4">
-          <label className="block space-y-1.5 text-sm">
-            <span>شمارهٔ موبایل</span>
-            <input
-              autoComplete="tel"
-              inputMode="tel"
-              dir="ltr"
-              maxLength={11}
-              value={phone}
-              onChange={(event) => setPhone(digitsOnly(event.target.value).replace(/\D/g, ""))}
-              className="focus-ring w-full rounded-xl border border-primary/20 bg-surface/70 px-3 py-2.5"
-              placeholder="09121234567"
-              aria-label="شمارهٔ موبایل"
-            />
-          </label>
+        <LiquidGlass variant="panel" blur={20} displacement={54} className="p-5 sm:p-6">
+          <div className="space-y-4">
+            <label className="block space-y-1.5 text-sm">
+              <span className="text-[13px] font-medium text-[#67676f]">شمارهٔ موبایل</span>
+              <input
+                autoComplete="tel"
+                inputMode="tel"
+                dir="ltr"
+                maxLength={11}
+                value={phone}
+                onChange={(event) => setPhone(digitsOnly(event.target.value).replace(/\D/g, ""))}
+                className="focus-ring w-full rounded-2xl border border-[#14141a]/10 px-3.5 py-3 text-[15px] text-[#14141a] outline-none"
+                placeholder="09121234567"
+                aria-label="شمارهٔ موبایل"
+              />
+            </label>
 
-          {!requested ? (
-            <button
-              type="button"
-              className="btn-primary w-full rounded-xl px-4 py-2.5 text-sm disabled:opacity-50"
-              onClick={() => void requestCode()}
-              disabled={busy}
-            >
-              {busy ? "در حال ارسال…" : "دریافت کد ورود"}
-            </button>
-          ) : (
-            <>
-              <label className="block space-y-1.5 text-sm">
-                <span>کد یک‌بارمصرف</span>
-                <input
-                  autoComplete="one-time-code"
-                  inputMode="numeric"
-                  dir="ltr"
-                  maxLength={6}
-                  value={code}
-                  onChange={(event) => setCode(digitsOnly(event.target.value).replace(/\D/g, ""))}
-                  className="focus-ring w-full rounded-xl border border-primary/20 bg-surface/70 px-3 py-2.5 tracking-[0.35em]"
-                  placeholder="••••••"
-                  aria-label="کد یک‌بارمصرف"
-                />
-              </label>
-              <p className="text-xs text-ink-dim">
-                کد برای {phone} ارسال شد{expiresIn ? `؛ اعتبار ${expiresIn} ثانیه` : ""}.
-              </p>
-              {devCode && (
-                <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-200" role="status">
-                  کد آزمایشی محیط توسعه: <b dir="ltr">{devCode}</b>
-                </p>
-              )}
+            {!requested ? (
               <button
                 type="button"
-                className="btn-primary w-full rounded-xl px-4 py-2.5 text-sm disabled:opacity-50"
-                onClick={() => void verifyCode()}
-                disabled={busy}
-              >
-                {busy ? "در حال بررسی…" : "ورود امن"}
-              </button>
-              <button
-                type="button"
-                className="w-full rounded-xl px-4 py-2 text-xs text-ink-dim hover:bg-surface/70"
+                className="btn-primary w-full px-4 py-3 text-[15px] disabled:cursor-not-allowed disabled:opacity-50"
                 onClick={() => void requestCode()}
                 disabled={busy}
               >
-                ارسال دوبارهٔ کد
+                {busy ? "در حال ارسال…" : "دریافت کد ورود"}
               </button>
-            </>
+            ) : (
+              <>
+                <label className="block space-y-1.5 text-sm">
+                  <span className="text-[13px] font-medium text-[#67676f]">کد یک‌بارمصرف</span>
+                  <input
+                    autoComplete="one-time-code"
+                    inputMode="numeric"
+                    dir="ltr"
+                    maxLength={6}
+                    value={code}
+                    onChange={(event) => setCode(digitsOnly(event.target.value).replace(/\D/g, ""))}
+                    className="focus-ring w-full rounded-2xl border border-[#14141a]/10 px-3.5 py-3 text-[15px] tracking-[0.35em] text-[#14141a] outline-none"
+                    placeholder="••••••"
+                    aria-label="کد یک‌بارمصرف"
+                  />
+                </label>
+                <p className="text-xs text-[#67676f]">
+                  کد برای {phone} ارسال شد{expiresIn ? `؛ اعتبار ${expiresIn} ثانیه` : ""}.
+                </p>
+                {devCode && (
+                  <p className="rounded-2xl bg-[#fff3d1] px-3.5 py-2.5 text-xs text-[#6f4a00]" role="status">
+                    کد آزمایشی محیط توسعه: <b dir="ltr">{devCode}</b>
+                  </p>
+                )}
+                <button
+                  type="button"
+                  className="btn-primary w-full px-4 py-3 text-[15px] disabled:cursor-not-allowed disabled:opacity-50"
+                  onClick={() => void verifyCode()}
+                  disabled={busy}
+                >
+                  {busy ? "در حال بررسی…" : "ورود امن"}
+                </button>
+                <button
+                  type="button"
+                  className="w-full rounded-full px-4 py-2.5 text-xs text-[#67676f] transition-colors hover:bg-[#f3f2f6] hover:text-[#14141a]"
+                  onClick={() => void requestCode()}
+                  disabled={busy}
+                >
+                  ارسال دوبارهٔ کد
+                </button>
+              </>
+            )}
+          </div>
+          {notice && (
+            <p role="status" className="mt-4 rounded-2xl bg-[#fff3d1] px-3.5 py-2.5 text-sm text-[#6f4a00]">
+              {notice}
+            </p>
           )}
-        </div>
-        {notice && <p role="status" className="rounded-xl bg-amber-500/10 p-3 text-sm text-amber-200">{notice}</p>}
-        {error && <p role="alert" className="rounded-xl bg-danger/15 p-3 text-sm text-red-300">{error}</p>}
-        <p className="text-center text-[11px] leading-5 text-ink-dim">
+          {error && (
+            <p role="alert" className="mt-4 rounded-2xl bg-[#fde8ef] px-3.5 py-2.5 text-sm text-[#a30f3a]">
+              {error}
+            </p>
+          )}
+        </LiquidGlass>
+
+        <p className="mt-5 px-2 text-center text-xs leading-6 text-[#8a8a95]">
           توکن نشست فقط در این مرورگر نگه‌داری می‌شود. کد آزمایشی فقط وقتی سرور در حالت development باشد نمایش داده می‌شود.
         </p>
       </section>

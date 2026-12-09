@@ -135,7 +135,7 @@ export function MemberInbox() {
           این جعبهٔ «اعلان درون‌برنامه‌ای» است. وجود یا خواندن یک اعلان اینجا به معنای ارسال
           push/SMS یا تحویل و مشاهدهٔ آن روی دستگاه نیست؛ آن مسیر جداگانه تصمیم و تست می‌خواهد.
         </p>
-        <p className="text-[11px] text-ink-dim">{SOURCE}</p>
+        <p className="text-xs text-ink-dim">{SOURCE}</p>
       </div>
 
       {actionError ? (
@@ -171,7 +171,7 @@ export function MemberInbox() {
                 </span>
               </div>
               {row.body ? <p className="text-ink-dim">{row.body}</p> : null}
-              <p className="text-[11px] text-ink-dim">
+              <p className="text-xs text-ink-dim">
                 ثبت: {stamp(row.created_at)}
                 {row.read_at === null ? " · خوانده نشده" : ` · خوانده‌شده در ${stamp(row.read_at)}`}
               </p>
@@ -190,7 +190,7 @@ export function MemberInbox() {
         </ul>
       )}
 
-      <p className="text-[11px] text-ink-dim">
+      <p className="text-xs text-ink-dim">
         کانال هر اعلان از فیلد `channel` سرور می‌آید؛ `inapp` یعنی فقط همین صفحه. هیچ تحویل
         push/SMS در این UI اثبات یا ادعا نمی‌شود.
       </p>

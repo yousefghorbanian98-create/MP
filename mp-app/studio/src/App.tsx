@@ -1,4 +1,6 @@
 import { useEffect, useMemo } from "react";
+import { LogoutOutlined, ThunderboltFilled, UserOutlined } from "@ant-design/icons";
+import { ConfigProvider, theme as antdTheme } from "antd";
 import { AnimatePresence, motion } from "framer-motion";
 import { ToastViewport } from "./components/Feedback";
 import { UpdateBanner } from "./components/UpdateBanner";
@@ -45,6 +47,8 @@ import {
   useStudioLocation,
 } from "./lib/navigation";
 import { useMotionPreset } from "./lib/motion";
+import { LiquidGlass } from "./components/LiquidGlass";
+import { useGlassPointer } from "./lib/liquidGlass";
 
 const pages: Record<PageId, () => JSX.Element> = {
   dashboard: Dashboard,
@@ -196,59 +200,159 @@ const memberNavigation: { page: MemberPage; href: string; label: string }[] = [
   { page: "shop", href: "/member/shop", label: "فروشگاه" },
 ];
 
+/**
+ * پوستهٔ عضو — سطح روشن و موبایل‌محور.
+ *
+ * مرجع بصری: ویدئوی مالک (Chat2DB/1796806230190.mp4). زبان طرح: پس‌زمینهٔ
+ * بنفش‌خاکستری روشن، کارت سفید با شعاع بزرگ و سایهٔ نرم، تب‌های قرص‌شکل با تب
+ * فعالِ تقریباً سیاه، تیتر بزرگ با فاصلهٔ حروف منفی، و دکمهٔ اصلی سیاه‌ـ‌قرصی.
+ * رنگ‌ها فقط داخل `.mp-app` (styles/index.css) بازتعریف شده‌اند تا پنل کارکنان
+ * تیره بماند؛ توکن‌های مشترک دست‌نخورده‌اند.
+ */
+const memberTitles: Record<MemberPage, string> = {
+  home: "خانهٔ عضو",
+  today: "امروز",
+  progress: "ارزیابی و روند",
+  nutrition: "تغذیه",
+  classes: "کلاس و رزرو",
+  checkin: "حضور",
+  payments: "پرداخت‌ها",
+  inbox: "اعلان‌ها",
+  chat: "گفتگو با مربی",
+  wallet: "کیف پول",
+  shop: "فروشگاه",
+};
+
+const memberSubtitles: Record<MemberPage, string> = {
+  home: "حساب، عضویت و امنیت ورود شما در یک نگاه.",
+  today: "تمرین‌های امروز و آنچه تا پایان روز باید انجام شود.",
+  progress: "روند هفتگی و ارزیابی‌های ثبت‌شده در باشگاه.",
+  nutrition: "برنامهٔ غذایی و اهداف روزانهٔ شما.",
+  classes: "کلاس‌های باشگاه و رزروهای شما.",
+  checkin: "ثبت حضور در باشگاه با کد QR.",
+  payments: "پرداخت‌ها و فیش‌های ارسالی شما.",
+  inbox: "اعلان‌ها و پیام‌های باشگاه.",
+  chat: "گفتگو با مربی و کادر باشگاه.",
+  wallet: "موجودی و رویدادهای مالی حساب.",
+  shop: "اقلام و خدمات باشگاه.",
+};
+
+/** تم روشن antd فقط برای مسیر عضو؛ دیالوگ و فرم‌های antd در پنل کارکنان تیره می‌مانند. */
+const memberAntdTheme = {
+  algorithm: antdTheme.defaultAlgorithm,
+  token: {
+    colorPrimary: "#7c3aed",
+    colorBgContainer: "#ffffff",
+    colorBgElevated: "#ffffff",
+    colorText: "#14141a",
+    colorBorder: "rgba(20, 20, 26, 0.12)",
+    borderRadius: 14,
+    fontFamily: "inherit",
+  },
+};
+
 /** Member account uses its own authenticated API vertical slice; today stays an honest placeholder. */
 function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => void }) {
-  const titles: Record<MemberPage, string> = {
-    home: "خانهٔ عضو",
-    today: "امروز",
-    progress: "ارزیابی و روند",
-    nutrition: "تغذیه",
-    classes: "کلاس و رزرو",
-    checkin: "حضور (QR)",
-    payments: "پرداخت و فیش",
-    inbox: "اعلان‌ها",
-    chat: "گفتگو با مربی",
-    wallet: "کیف پول",
-    shop: "فروشگاه",
-  };
-  const title = titles[page];
+  const title = memberTitles[page];
+  // یک شنوندهٔ واگذارشده برای همهٔ سطح‌های شیشه‌ای این صفحه (نور دنبال اشاره‌گر).
+  const glassRoot = useGlassPointer<HTMLElement>();
 
   return (
-    <main dir="rtl" className="min-h-screen px-4 py-6 sm:px-6">
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
-        <header className="glass-card flex flex-wrap items-center justify-between gap-4 p-5">
-          <div>
-            <p className="text-xs font-semibold text-accent-soft">Muscle Paradise</p>
-            <h1 className="mt-1 text-xl font-bold">فضای عضو</h1>
+    <ConfigProvider theme={memberAntdTheme}>
+      <main ref={glassRoot} dir="rtl" className="mp-app min-h-screen px-4 pb-14 pt-5 sm:px-6 lg:py-10">
+        <div className="relative mx-auto flex w-full max-w-[520px] flex-col gap-5 lg:max-w-[720px] lg:gap-6">
+          {/* گوی‌های رنگی پشت شیشه: بدون آن‌ها backdrop-filter چیزی برای شکستن ندارد. */}
+          <div className="mp-orbs" aria-hidden="true">
+            <span />
+            <span />
+            <span />
           </div>
-          <button type="button" className="btn-ghost rounded-xl px-4 py-2 text-sm" onClick={onSignOut}>
-            خروج از حساب
-          </button>
-        </header>
-
-        <nav aria-label="ناوبری عضو" className="glass-card flex flex-wrap gap-2 p-2">
-          {memberNavigation.map((item) => (
-            <a
-              key={item.page}
-              href={item.href}
-              aria-current={page === item.page ? "page" : undefined}
-              onClick={(event) => {
-                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                event.preventDefault();
-                if (page !== item.page) navigateTo(item.href);
-              }}
-              className={`focus-ring flex-1 rounded-xl px-4 py-3 text-center text-sm font-semibold transition-colors ${
-                page === item.page ? "bg-primary/25 text-ink" : "text-ink-dim hover:bg-surface/70 hover:text-ink"
-              }`}
+          {/* نوار بالا: نشان برند در قرص شیشه‌ای، سپس خروج و آواتار — مثل مرجع */}
+          <header className="flex items-center gap-2">
+            <LiquidGlass
+              variant="control"
+              displacement={24}
+              blur={12}
+              className="py-1.5 pe-4 ps-1.5"
             >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+              <div className="flex items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="mp-brand-mark grid h-9 w-9 place-items-center rounded-full bg-[linear-gradient(140deg,#b06bff_0%,#7c3aed_55%,#4f46e5_100%)] text-[17px] text-white"
+                >
+                  <ThunderboltFilled />
+                </span>
+                <span className="leading-tight">
+                  <span className="block text-[11px] font-medium tracking-[0.08em] text-[#8a8a95]">MUSCLE PARADISE</span>
+                  <h1 className="mt-0.5 text-[15px] font-bold tracking-tight">فضای عضو</h1>
+                </span>
+              </div>
+            </LiquidGlass>
+            <span className="flex-1" />
+            <button
+              type="button"
+              aria-label="خروج از حساب"
+              title="خروج از حساب"
+              onClick={onSignOut}
+              className="mp-glass focus-ring grid h-11 w-11 place-items-center rounded-full text-[#67676f] hover:text-[#14141a]"
+            >
+              <LogoutOutlined />
+            </button>
+            <span
+              aria-hidden="true"
+              className="grid h-11 w-11 place-items-center overflow-hidden rounded-full border border-white bg-[linear-gradient(150deg,#efe9fe,#dbeafe)] text-[#7c3aed] shadow-[0_1px_2px_rgba(20,20,26,0.05)]"
+            >
+              <UserOutlined className="text-base" />
+            </span>
+          </header>
 
-        <section className="glass-card min-h-48 p-5" aria-labelledby="member-page-title">
-          <h2 id="member-page-title" className="text-lg font-bold">{title}</h2>
-          {page === "home" ? (
+          <div className="px-1 pt-1">
+            <h2
+              id="member-page-title"
+              className="text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] text-[#14141a] sm:text-[2.25rem]"
+            >
+              {title}
+            </h2>
+            <p className="mt-2 max-w-[34ch] text-sm leading-7 text-[#67676f]">{memberSubtitles[page]}</p>
+          </div>
+
+          {/*
+           * نوار تب: در موبایل افقی اسکرول می‌شود (۱۱ آیتم در ۳۹۰px جا نمی‌شود و
+           * گرید دوستونه آیتم آخر را تمام‌عرض می‌کرد). از `lg` همه در چند ردیف
+           * می‌شکنند. `flex-wrap` برای گیت G53 در همین رشته است.
+           */}
+          <LiquidGlass variant="nav" displacement={32} blur={18} className="rounded-full p-1.5 lg:rounded-[26px]">
+          <nav
+            aria-label="ناوبری عضو"
+            className="mp-scrollbar-none -mx-1 flex flex-nowrap gap-1 overflow-x-auto lg:mx-0 lg:flex-wrap lg:overflow-visible"
+          >
+            {memberNavigation.map((item) => (
+              <a
+                key={item.page}
+                href={item.href}
+                aria-current={page === item.page ? "page" : undefined}
+                onClick={(event) => {
+                  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  if (page !== item.page) navigateTo(item.href);
+                }}
+                className={`mp-tab focus-ring shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-center text-[13px] font-semibold lg:basis-[calc(16.666%-0.25rem)] lg:flex-none ${
+                  page === item.page ? "" : "text-[#5c5d6d] hover:bg-white/60 hover:text-[#14141a]"
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          </LiquidGlass>
+
+          <LiquidGlass
+            as="section"
+            variant="panel"
+            aria-labelledby="member-page-title"
+            className="min-h-48 p-5 sm:p-6"
+          >
+            {page === "home" ? (
             <div className="mt-4 space-y-6">
               <MemberAccount />
               <MemberSecurity />
@@ -294,10 +398,14 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
               <MemberTodayProgram />
             </div>
           )}
-        </section>
-        <ToastViewport />
-      </div>
-    </main>
+          </LiquidGlass>
+          <ToastViewport />
+          <p className="pb-2 text-center text-[11px] leading-5 text-[#8a8a95]">
+            Muscle Paradise — باشگاه
+          </p>
+        </div>
+      </main>
+    </ConfigProvider>
   );
 }
 

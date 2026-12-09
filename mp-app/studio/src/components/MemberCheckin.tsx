@@ -95,7 +95,7 @@ export function MemberCheckin() {
         </p>
       </div>
 
-      <div className="rounded-xl border border-primary/10 px-4 py-3">
+      <div className="surface-inset px-4 py-3">
         <button
           type="button"
           onClick={() => void issueToken()}
@@ -114,17 +114,16 @@ export function MemberCheckin() {
         {token ? (
           <div className="mt-3 space-y-2" data-qr-issued="yes">
             <p className="text-xs text-ink-dim">
-              کد زیر را به پذیرش نشان دهید. عمر آن کوتاه است (سرور `exp` دو دقیقه‌ای می‌گذارد) و بعد از
-              اولین استفاده باطل می‌شود.
+              کد زیر را به پذیرش نشان دهید. عمر آن کوتاه است و بعد از اولین استفاده باطل می‌شود.
             </p>
-            <code className="block break-all rounded-lg bg-surface/70 px-3 py-2 text-[11px]" data-qr-payload>
+            <code className="block break-all rounded-lg bg-surface/70 px-3 py-2 text-xs" data-qr-payload>
               {token}
             </code>
-            <p className="text-[11px] text-ink-dim">
+            <p className="text-xs text-ink-dim">
               این کد در مرورگر ذخیره نمی‌شود و با بستن صفحه از بین می‌رود. حضور شما برای این نشست ثبت
               شد؛ تأیید نهایی توسط مربی/سیستم.
             </p>
-            <p className="text-[11px] text-ink-dim">{TOKEN_SOURCE}</p>
+            <p className="text-xs text-ink-dim">{TOKEN_SOURCE}</p>
           </div>
         ) : null}
       </div>
@@ -156,10 +155,10 @@ export function MemberCheckin() {
         )}
         {history.kind === "ready" ? (
           <>
-            <p className="text-[11px] text-ink-dim">
+            <p className="text-xs text-ink-dim">
               {history.data.has_more ? "رکوردهای بیشتری در سرور هست؛ صفحه‌بندی در این نما انجام نشده." : "همهٔ رکوردهای بازگشتی نمایش داده شد."}
             </p>
-            <p className="text-[11px] text-ink-dim">{HISTORY_SOURCE}</p>
+            <p className="text-xs text-ink-dim">{HISTORY_SOURCE}</p>
           </>
         ) : null}
       </div>

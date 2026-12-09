@@ -154,19 +154,20 @@ export function MemberWallet({ memberId: memberIdProp }: { memberId?: number } =
           کیف پول
         </h3>
         <p className="mt-1 text-xs text-ink-dim">
-          همهٔ مبلغ‌ها از سرور می‌آیند (عدد صحیح ریال)؛ کلاینت چیزی جمع نمی‌زند و چیزی گرد نمی‌کند.
+          موجودی و مبلغ‌ها از سرور می‌آید و به ریال نمایش داده می‌شود؛ این صفحه چیزی جمع نمی‌زند
+          و مبلغی حساب نمی‌کند.
         </p>
       </div>
 
-      <div className="rounded-xl border border-primary/10 px-4 py-3" data-balance-rial={data.balance_rial}>
+      <div className="surface-inset px-4 py-3" data-balance-rial={data.balance_rial}>
         <p className="text-xs text-ink-dim">موجودی (از سرور)</p>
         <p className="mt-1 text-lg font-bold">{rial(data.balance_rial)}</p>
-        <p className="mt-1 text-[11px] text-ink-dim">
+        <p className="mt-1 text-xs text-ink-dim">
           {/* INV-05: نبودِ تطبیق یعنی «نامعلوم»، نه صفر ریال — عدد ساختگی ممنوع. */}
           کیف پول: {data.reconcile ? rial(data.reconcile.wallet_balance_rial) : "نامعلوم"} · دفتر:{" "}
           {data.reconcile ? rial(data.reconcile.ledger_balance_rial) : "نامعلوم"}
         </p>
-        <p className="text-[11px] text-ink-dim">{SOURCE}</p>
+        <p className="text-xs text-ink-dim">{SOURCE}</p>
       </div>
 
       {mismatch ? (
@@ -189,7 +190,7 @@ export function MemberWallet({ memberId: memberIdProp }: { memberId?: number } =
             ))}
           </ul>
         )}
-        <p className="text-[11px] text-ink-dim">
+        <p className="text-xs text-ink-dim">
           ترتیب: جدیدترین اول (سرور `id desc`) · حداکثر ۲۰۰ ردیف آخر؛ سرور صفحه‌بندی (offset) ندارد، پس
           «صفحهٔ بعد» ساخته نمی‌شود.
         </p>

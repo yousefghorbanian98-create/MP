@@ -686,3 +686,37 @@ NEXT=شروع بررسی scope کارت MEM-03؛ پیاده‌سازی OTP اد�
 - **بهای پذیرفته‌شده:** هر push مستقیم به `main` ریسک شکستن تنه را دارد ⇒ قاعده: فقط PR + CI سبز. تاریخچه با merge commit (نه squash) نگه داشته می‌شود تا revert ساده باشد.
 - **تنظیم دستی لازم:** GitHub → Settings → General → «Automatically delete head branches» (توکن ما 403 می‌گیرد).
 - جزئیات و دستورها: بخش ۷ [TOOLING-RUNBOOK](TOOLING-RUNBOOK.md)؛ شاهد فسیل‌ها: [BRANCH-CONSOLIDATION-2026-11-20](BRANCH-CONSOLIDATION-2026-11-20.md).
+
+## افزودهٔ آخر: طراحی دوبارهٔ پوستهٔ عضو به سبک روشن (۲۰۲۶-۱۲-۰۹، شاخهٔ `freebuff/…`)
+
+- **مرجع:** ویدئوی مالک در `yousefghorbanian98-create/Chat2DB` (`1796806230190.mp4`) — رابط روشن موبایلی با کارت سفید، تب قرصی، تیتر بزرگ و دکمهٔ سیاه.
+- **دامنه:** فقط مسیر `/member/*` و صفحهٔ `/login`؛ پنل کارکنان (Electron) تیره ماند.
+- **پیاده‌سازی:** کلاس scope تازهٔ `.mp-app` در `mp-app/studio/src/styles/index.css`. توکن‌های `shared/design-tokens.json` دست‌نخورده؛ همان کلاس‌های معنایی (`.text-ink-dim`، `.surface-card`، `.btn-primary`، `border-primary/10`) داخل این scope بازرنگ و بسته‌بندی می‌شوند، پس ۱۱ کامپوننت `Member*` بدون بازنویسی روشن شدند.
+- **پوسته (`App.tsx`):** نوار بالای قرصی با نشان گرادیانی، تیتر صفحه ۳۲px + زیرنویس، تب‌های افقی اسکرول‌شو در ۳۹۰ و گرید ۶ستونه در `lg` (تا `720px` عرض ستون)، کارت ۲۶px با سایهٔ نرم. کلاس `flex-wrap` برای گیت G53 در نوار ناوبری حفظ شد و `aria-label="ناوبری عضو"` جابه‌جا نشد.
+- **`Login.tsx`:** همان جریان/برچسب‌های آزمون‌شده؛ کارت سفید، ورودی خاکستری، CTA سیاه قرصی.
+- **تم antd:** `ConfigProvider` تودرتو با تم روشن فقط داخل `MemberShell` (دیالوگ‌های عضو روشن، پنل کارکنان تیره).
+- **گیت‌ها:** `npx tsc -b` پاک؛ ۱۵ فایل تست عضو/ورود/ناوبری = **۹۱ قبول / ۰ رد**. متن‌های قفل‌شده (`منبع: GET …`، `realtime/WebSocket`، `قاعدهٔ سرور`) عمداً بازنویسی نشدند؛ ۸ فایل تست به آن‌ها وابسته‌اند و تغییرشان تصمیم مالک است.
+- **شاهد بصری:** `evidence/2026-12-09-member/redesign-{login,home,payments,classes}-*.png` (۱۴۴۰ و ۳۹۰)؛ سرریز افقی صفر (`scrollWidth ≤ 390`).
+- **بک‌اند:** نصب نیست؛ همهٔ دادهٔ پیش‌نمایش از mock محلی روی `:8001` است.
+
+## افزودهٔ آخر: لایهٔ «لیکوئید گلس» روی پوستهٔ روشن (۲۰۲۶-۱۲-۰۹، همان شاخه)
+
+- **منبع:** `rdev/liquid-glass-react` و `glincker/glinui` (هر دو MIT). بستهٔ npm اضافه نشد — هر دو به React 19 وابسته‌اند و پروژه React 18 دارد؛ فقط تکنیک بازنویسی شد.
+- **کد تازه:**
+  - `mp-app/studio/src/lib/liquidGlass.ts` — ساخت نقشهٔ جابه‌جایی لبه (SDF مستطیل‌گوشه‌گرد روی canvas، cache بر اساس اندازه، خروجی data URL)، تشخیص پشتیبانی، و `bindGlassPointer`/`useGlassPointer` (یک شنوندهٔ واگذارشده برای نور دنبال اشاره‌گر و تیلت).
+  - `mp-app/studio/src/components/LiquidGlass.tsx` — سطح شیشه با `feImage` + یک پاس `feDisplacementMap`، لایهٔ warp، مرز specular، gloss و sheen؛ پله‌های `panel/tile/control/nav`.
+  - `mp-app/studio/src/styles/liquid-glass.css` — کل زبان بصری (`--lg-*`، بستر اتمسفری، `mp-orbs`، شیشه، دکمه، تب، فرم، reduce-motion). در `main.tsx` بعد از `index.css` ایمپورت می‌شود.
+- **تصمیم:** سه پاس جابه‌جایی مرجع + `feBlend mode="screen"` در مرورگر ما سطح را کدر/خاکستری می‌کرد (شاهد: `glass-debug-nofilter-390.png`)؛ یک پاس نگه داشته شد و خطای رنگی به گرادیان مرز سپرده شد.
+- **اعمال:** `MemberShell` (قرص برند، نوار تب، کارت محتوا)، `Login` (کارت و CTA)، و از طریق CSS: `.surface-card`/`.surface-inset`/`.btn-primary`/`.btn-ghost`/`.pill-*`/`input` در همهٔ ۱۱ کامپوننت عضو. دکمه‌های پنل کارکنان فقط درخشش (sheen) گرفتند؛ تم تیره دست‌نخورده.
+- **گیت‌ها:** `npx tsc -b` پاک؛ ۱۰ فایل گیت/ورود/عضو = **۸۵ قبول / ۰ رد**؛ ۱۳ فایل عضو/ناوبری/کامپوننت (پاس قبل از آخرین تنظیم رنگ) = **۷۵ قبول / ۰ رد**. هیچ کلاس پالت خام و هیچ `transition` اینلاین اضافه نشد.
+- **شاهد بصری:** `evidence/2026-12-09-member/glass-{home,payments,login}-390.png` و `glass-home-1440.png`؛ سرریز افقی صفر (`scrollWidth = clientWidth = 382`/`1432`). تعامل با اشاره‌گر تأیید شد (`--lg-mx=35%`, `--lg-angle=117deg`, `data-lg-hot`).
+
+### بازبینی تازه + ساده‌سازی + آزمون تعامل (۲۰۲۶-۱۲-۰۹، همان شاخه)
+
+- **کد تکراری/مرده که رفت:** سلکتورهای `.mp-card` و `.mp-inset` (هیچ‌کدام در JSX نیستند)؛ قاعدهٔ `.lg-surface > .lg-* { content: none }` (بی‌اثر روی `span`)؛ وردست‌زدن `backdrop-filter` روی `.lg-surface` (به‌جایش گروه CSS تنها تار می‌گیرد و سطح LiquidGlass تار را در `.lg-warp` دارد)؛ `void qx; void qy` در `liquidGlass.ts`؛ prop بی‌استفادهٔ `aberration` و `saturation`؛ `data-lg-hotable`.
+- **یک منبع برای هر چیز:** گروه شیشه یک‌بار با `:is(...)` نوشته می‌شود (پایه، مرز، بازتاب، hover)؛ گوی‌ها با `--orb`/`--orb-size`؛ تایپوگرافی/رنگ‌ها در بلوک‌های خودشان. `LiquidGlass` یک effect برای اندازه + نقشه دارد و لایهٔ warp **همیشه** رندر می‌شود (Firefox هم تار دارد، فقط بدون شکست).
+- **رفع باگ واقعی:** شعاع شیشه با `:where(...)` اعلام می‌شود تا کلاس تیلویند روی همان سطح بتواند عوضش کند؛ پیش از این `rounded-full` نوار تب در ۳۹۰px می‌باخت و نوار ۲۶px می‌ماند. اندازه‌گیری الان: ۳۹۰ → `9999px` (قرصی)، ۱۴۴۰ → `26px`.
+- **شاهد آزمون مرورگر (Playwright، لاگین واقعی OTP روی mock):** hover → `data-lg-hot` + تیلت (matrix3d)، `--lg-mx` از ۲۵٪ به ۷۹٫۵٪ و `--lg-angle` از ۱۰۵° به ۱۷۰° با حرکت اشاره‌گر، sheen `0.6`، gloss `0.55`، `filter: url("#lg…")` و `backdrop-filter: blur(22px) saturate(1.9)`؛ press روی دکمهٔ خروج → `data-lg-press` + `scale(0.988)`، با رهاکردن پاک شد و مسیر `/member` ماند؛ press روی تب → `:active` `scale(0.96)`؛ reduced-motion → `animationName: none` (aurora و برند)، `transform: none`، `.lg-sheen` با `display: none`. سرریز افقی صفر (۳۷۶/۳۷۶ و ۱۴۳۲/۱۴۳۲).
+- **شاهد تصویری:** `evidence/2026-12-09-member/glass-hover-390.png`، `glass-press-390.png`، `glass-tab-press-390.png`، `glass-reduced-motion-390.png`، `glass-hover-1440.png`.
+- **گیت:** `npx tsc -b` پاک؛ ۷ فایل گیت (webShell، visualBaseline، rawPalette، uiLibrary، motion، motionRespect، webRuntimeBoundary) = **۶۲ قبول / ۰ رد**.
+- **باز:** بازبینی چشمی مالک روی ۳۹۰/۱۴۴۰؛ `Firefox` شکست لبه ندارد (فقط blur) — همان محدودیت مرجع. متن‌های قفل‌شدهٔ `منبع: GET …` هنوز نمایش داده می‌شوند.

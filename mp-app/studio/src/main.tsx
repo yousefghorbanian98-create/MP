@@ -7,6 +7,7 @@ import App from "./App";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { mpTheme } from "./lib/designTokens";
 import "./styles/index.css";
+import "./styles/liquid-glass.css";
 
 /**
  * ریشهٔ تم — Q11.

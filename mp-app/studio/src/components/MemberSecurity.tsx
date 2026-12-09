@@ -52,7 +52,7 @@ export function MemberSecurity() {
 
       <DeviceSessions />
 
-      <div className="rounded-xl border border-primary/10 p-4">
+      <div className="surface-inset p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm font-semibold">خروج از همهٔ دستگاه‌ها</p>
