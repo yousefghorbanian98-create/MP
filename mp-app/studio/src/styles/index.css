@@ -73,6 +73,20 @@ body {
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-xl border border-primary/20 px-4 py-2 text-sm text-ink-dim transition-all duration-200 hover:border-primary/45 hover:text-ink;
   }
+  /**
+   * سطح خنثی برای صفحه‌هایی که پاس رنگ unslop گرفته‌اند (اول: Dashboard).
+   *
+   * چرا کلاس تازه و نه تغییر `.glass-card`: `.glass-card` در ۸۶ جای ۳۷ فایل
+   * مصرف می‌شود. عوض‌کردنش یک‌شبه کل محصول را جابه‌جا می‌کند، در حالی که دامنهٔ
+   * این تغییر فقط Dashboard است. عمق از پلهٔ سطح و hairline می‌آید، نه از
+   * blur و سایهٔ رنگی.
+   */
+  .surface-card {
+    @apply rounded-2xl border border-white/[0.07] bg-surface;
+  }
+  .surface-inset {
+    @apply rounded-xl border border-white/[0.06] bg-white/[0.03];
+  }
   .skeleton {
     @apply rounded-lg bg-surface/80 bg-[linear-gradient(90deg,transparent,rgba(0,184,106,0.12),transparent)] bg-[length:400px_100%] animate-shimmer;
   }

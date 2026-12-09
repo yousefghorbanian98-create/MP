@@ -122,7 +122,8 @@ function AppContent() {
   const pageAllowed = canSeePage(route.page, role);
 
   return (
-    <div className="flex min-h-screen gap-6 p-6">
+    <div className="flex min-h-screen flex-col gap-6 p-6 lg:flex-row">
+      {/* پوسته تا `lg` عمودی می‌شود: سایدبار ثابت ۲۲۴px در ۳۹۰px صفحه را سرریز می‌کرد. */}
       <Sidebar />
       <main className="min-w-0 flex-1">
         <TopBar />
@@ -148,7 +149,7 @@ function AppContent() {
         <UpdateBanner current={__APP_VERSION__} />
         <ToastViewport />
         <footer className="mt-10 pb-2 text-center text-xs text-ink-dim">
-          Muscle Paradise — سیستم‌عامل باشگاه · ساخته‌شده با عشق به جزئیات
+          Muscle Paradise — سیستم مدیریت باشگاه
         </footer>
       </main>
     </div>

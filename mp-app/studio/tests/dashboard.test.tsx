@@ -84,7 +84,7 @@ describe("Dashboard KPI cards (M45-c1)", () => {
     expect(screen.getByText("از ۴۰ عضو ثبت‌شده")).toBeTruthy();
     // ضریب پرشدن داده ندارد ⇒ نامعلوم، نه ۰٪
     expect(screen.getByText("نامعلوم")).toBeTruthy();
-    expect(screen.getByText("نامعلوم — ظرفیتی ثبت نشده")).toBeTruthy();
+    expect(screen.getByText("ظرفیتی برای کلاس‌ها ثبت نشده است")).toBeTruthy();
   });
 
   it("نبود داده را با پیام روشن اعلام می‌کند نه عدد ساختگی", async () => {
@@ -95,7 +95,7 @@ describe("Dashboard KPI cards (M45-c1)", () => {
     );
     render(<Dashboard />);
     await waitFor(() =>
-      expect(screen.getByText(/هیچ چک‌اینی در ۷ روز اخیر ثبت نشده/)).toBeTruthy(),
+      expect(screen.getByText(/در ۷ روز اخیر هیچ ورودی به باشگاه ثبت نشده است/)).toBeTruthy(),
     );
   });
 
