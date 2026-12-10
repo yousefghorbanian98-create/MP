@@ -1,0 +1,6 @@
+{
+  "k6": "k6 v0.57.0 (commit/50afd82c18, go1.23.6, linux/amd64)",
+  "bundlewatch": "error: unknown option '--version'",
+  "lighthouse": "13.8.0",
+  "chrome": "UNAVAILABLE"
+}

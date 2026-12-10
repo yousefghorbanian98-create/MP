@@ -19,9 +19,11 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
+import signal
 import sqlite3
 import subprocess
 import sys
@@ -813,25 +815,278 @@ def phase5() -> dict:
 # ---------------------------------------------------------------------------
 # Phase 6 — performance
 # ---------------------------------------------------------------------------
-def phase6() -> dict:
-    checks = {
-        "PER-01": {"value": 0.0, "status": "not_run", "detail": "k6-unavailable"},
-        "PER-02": {"value": 0.0, "status": "not_run", "detail": "profiling-requires-running-api; budget"},
-        "PER-03": {"value": 0.0, "status": "not_run", "detail": "bundlewatch-not-configured"},
-        "PER-04": {"value": 0.0, "status": "not_run", "detail": "lighthouse-ci-unavailable"},
-    }
-    build = run(["npm", "run", "build"], cwd=STUDIO, timeout=field_timeout(1200), log_name="studio-build")
-    if build["code"] == 0:
-        dist = STUDIO / "dist" / "assets"
-        sizes = sorted(({"file": p.name, "bytes": p.stat().st_size} for p in dist.glob("*.js")),
-                       key=lambda x: -x["bytes"])[:10]
-        write_json(ART / "bundle-sizes.json", sizes)
+# Performance budgets. PER-01 thresholds match tools/audit/load-test.js.
+PER_THRESHOLDS = {
+    "p95_ms": 500.0,
+    "failed_rate": 0.01,
+    "app_share": 0.25,
+    "lighthouse": 0.90,
+}
+PERF_CFG = CONFIG.get("performance", {})
+
+
+def _wait_http(url: str, timeout: float = 90.0) -> bool:
+    import urllib.error
+    import urllib.request
+
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        try:
+            with urllib.request.urlopen(url, timeout=3) as resp:
+                if resp.status < 500:
+                    return True
+        except (urllib.error.URLError, OSError):
+            time.sleep(1)
+    return False
+
+
+def _start_api(port: int, db_path: Path, log_path: Path, profile_out: Path | None = None):
+    """Start the real API on a throwaway SQLite DB; None when it does not come up."""
+    env = os.environ.copy()
+    env.update({
+        "PATH": TOOL_PATH, "PYTHONPATH": str(BACKEND),
+        "MP_ENVIRONMENT": "development", "MP_ALLOW_DEV_OTP_ECHO": "true",
+        "MP_DATABASE_URL": f"sqlite:///{db_path}", "MP_SMS_PROVIDER": "dev",
+    })
+    db_path.unlink(missing_ok=True)
+    if profile_out is not None:
+        profile_out.unlink(missing_ok=True)
+        cmd = [PY, "-m", "cProfile", "-o", str(profile_out), "-m", "uvicorn"]
     else:
-        finding("performance", "Studio production build failed",
-                f"npm run build exited {build['code']}.", [art_ev("studio-build.log")],
-                "cd mp-app/studio && npm run build",
-                "Build exits 0.", "high", "certain", "blocks-release",
-                created_by="performance-agent")
+        cmd = [PY, "-m", "uvicorn"]
+    cmd += ["app.main:app", "--host", "127.0.0.1", "--port", str(port), "--workers", "1"]
+    log_path.write_text(f"$ {' '.join(cmd)}\n", encoding="utf-8")
+    with log_path.open("a", encoding="utf-8") as fh:
+        proc = subprocess.Popen(cmd, cwd=str(BACKEND), stdout=fh, stderr=subprocess.STDOUT, env=env)
+    if not _wait_http(f"http://127.0.0.1:{port}/health"):
+        proc.terminate()
+        try:
+            proc.wait(timeout=20)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+        return None
+    return proc
+
+
+def _stop_api(proc) -> None:
+    if proc is None or proc.poll() is not None:
+        return
+    proc.send_signal(signal.SIGINT)
+    try:
+        proc.wait(timeout=60)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+
+
+def _score_k6(path: Path) -> dict | None:
+    """Score k6 raw metric points (--out json). The summary export of k6 v0.57
+    carries threshold flags and rate fields that do not match its own console
+    verdict, so the raw points are the source of truth here."""
+    if not path.exists():
+        return None
+    durations: list[float] = []
+    failed = 0.0
+    requests = 0
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            point = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        value = (point.get("data") or {}).get("value")
+        if value is None:
+            continue
+        if point.get("metric") == "http_req_duration":
+            durations.append(float(value))
+        elif point.get("metric") == "http_req_failed":
+            failed += float(value)
+            requests += 1
+    if not durations or not requests:
+        return None
+    durations.sort()
+    p95 = durations[max(0, math.ceil(0.95 * len(durations)) - 1)]
+    rate = failed / requests
+    latency = 1.0 if p95 <= PER_THRESHOLDS["p95_ms"] else max(
+        0.0, 1.0 - (p95 - PER_THRESHOLDS["p95_ms"]) / 1500.0)
+    errors = 1.0 if rate <= PER_THRESHOLDS["failed_rate"] else max(
+        0.0, 1.0 - (rate - PER_THRESHOLDS["failed_rate"]) / 0.09)
+    value = round(min(latency, errors), 3)
+    return {"value": value, "status": "pass" if value >= 1.0 else "fail",
+            "detail": f"p95={p95:.1f}ms (target <={PER_THRESHOLDS['p95_ms']:.0f}), "
+                      f"failed={rate * 100:.2f}% (target <={PER_THRESHOLDS['failed_rate'] * 100:.0f}%), "
+                      f"requests={requests}"}
+
+
+def _score_profile(path: Path) -> dict | None:
+    data = read_json(path, None)
+    if not data:
+        return None
+    rows = data.get("top_app_functions") or []
+    share = float(data.get("max_app_cum_share") or 0.0)
+    value = 1.0 if share <= PER_THRESHOLDS["app_share"] else max(
+        0.0, 1.0 - (share - PER_THRESHOLDS["app_share"]) / 0.5)
+    top = rows[0] if rows else {}
+    return {"value": round(value, 3), "status": "pass" if value >= 1.0 else "fail",
+            "detail": f"cProfile under k6 load: top app function "
+                      f"{top.get('func')} ({top.get('file')}:{top.get('line')}) "
+                      f"= {share * 100:.1f}% of CPU (target <={PER_THRESHOLDS['app_share'] * 100:.0f}%), "
+                      f"total={data.get('total_cpu_s')}s"}
+
+
+def _score_bundlewatch(path: Path) -> dict | None:
+    if not path.exists():
+        return None
+    lines = [line for line in path.read_text(encoding="utf-8", errors="replace").splitlines()
+             if line.startswith(("PASS ", "FAIL "))]
+    if not lines:
+        return None
+    passed = sum(1 for line in lines if line.startswith("PASS "))
+    value = round(passed / len(lines), 3)
+    return {"value": value, "status": "pass" if passed == len(lines) else "fail",
+            "detail": f"{passed}/{len(lines)} gzip budgets met"}
+
+
+def _score_lighthouse(path: Path) -> dict | None:
+    data = read_json(path, None)
+    if not data:
+        return None
+    cat = (data.get("categories") or {}).get("performance") or {}
+    score = cat.get("score")
+    if score is None:
+        return None
+    audits = data.get("audits") or {}
+    lcp = (audits.get("largest-contentful-paint") or {}).get("displayValue")
+    tbt = (audits.get("total-blocking-time") or {}).get("displayValue")
+    return {"value": round(float(score), 3),
+            "status": "pass" if score >= PER_THRESHOLDS["lighthouse"] else "fail",
+            "detail": f"performance={round(score * 100)} (target >={PER_THRESHOLDS['lighthouse'] * 100}), "
+                      f"LCP={lcp}, TBT={tbt}, lighthouse={data.get('lighthouseVersion')}"}
+
+
+def _profile_summary(profile_path: Path, out: Path) -> dict | None:
+    import pstats
+
+    if not profile_path.exists():
+        return None
+    stats = pstats.Stats(str(profile_path))
+    total = stats.total_tt or 1.0
+    skip = {"<module>", "create_app", "lifespan", "init_db"}
+    marker = f"{os.sep}mp-app{os.sep}backend{os.sep}"
+    rows = []
+    for (file, line, name), (_cc, calls, _tt, cum, _callers) in stats.stats.items():
+        if marker not in file or "site-packages" in file or name in skip:
+            continue
+        rows.append({"func": name, "file": file.split(marker)[-1], "line": line,
+                     "cum_s": round(cum, 4), "cum_share": round(cum / total, 4), "calls": calls})
+    rows.sort(key=lambda row: -row["cum_share"])
+    top = rows[:15]
+    data = {"total_cpu_s": round(total, 2),
+            "max_app_cum_share": max((row["cum_share"] for row in top), default=0.0),
+            "top_app_functions": top}
+    write_json(out, data)
+    return data
+
+
+def phase6(reuse_only: bool = False) -> dict:
+    """Run k6, the profiler, bundlewatch and Lighthouse; score what was recorded.
+
+    With reuse_only=True nothing is executed: the checks are scored from the
+    artifacts already in evidence (used by --report-only).
+    """
+    checks = {
+        "PER-01": {"value": 0.0, "status": "not_run", "detail": "no k6 summary"},
+        "PER-02": {"value": 0.0, "status": "not_run", "detail": "no profile artifact"},
+        "PER-03": {"value": 0.0, "status": "not_run", "detail": "no bundlewatch run"},
+        "PER-04": {"value": 0.0, "status": "not_run", "detail": "no lighthouse run"},
+    }
+    k6_bin = PERF_CFG.get("k6_bin") or os.environ.get("MP_K6_BIN") or str(BIN / "k6")
+    bw_cli = PERF_CFG.get("bundlewatch_cli") or os.environ.get("MP_BUNDLEWATCH_CLI") or ""
+    lh_cli = PERF_CFG.get("lighthouse_cli") or os.environ.get("MP_LIGHTHOUSE_CLI") or ""
+    chrome = PERF_CFG.get("chrome_path") or os.environ.get("MP_CHROME_PATH", "")
+    api_port = int(PERF_CFG.get("api_port", 8010))
+    studio_port = int(PERF_CFG.get("studio_port", 4173))
+    bw_exe = bw_cli or (shutil.which("bundlewatch", path=TOOL_PATH) or "")
+    lh_exe = lh_cli or (shutil.which("lighthouse", path=TOOL_PATH) or "")
+
+    if not reuse_only:
+        build = run(["npm", "run", "build"], cwd=STUDIO, timeout=field_timeout(1200),
+                    log_name="studio-build")
+        if build["code"] == 0:
+            dist = STUDIO / "dist" / "assets"
+            sizes = sorted(({"file": p.name, "bytes": p.stat().st_size} for p in dist.glob("*.js")),
+                           key=lambda x: -x["bytes"])[:10]
+            write_json(ART / "bundle-sizes.json", sizes)
+        else:
+            finding("performance", "Studio production build failed",
+                    f"npm run build exited {build['code']}.", [art_ev("studio-build.log")],
+                    "cd mp-app/studio && npm run build",
+                    "Build exits 0.", "high", "certain", "blocks-release",
+                    created_by="performance-agent")
+
+        if Path(k6_bin).exists() and field_timeout(0) > 30:
+            api = _start_api(api_port, Path("/tmp/mp-audit-load.db"), ART / "api-load.log")
+            if api is None:
+                checks["PER-01"]["detail"] = "API did not answer /health"
+            else:
+                try:
+                    res = run([k6_bin, "run", "tools/audit/load-test.js",
+                               "--summary-export", str(ART / "k6-summary.json"),
+                               "--out", f"json={ART / 'k6-metrics.json'}"],
+                              env_extra={"MP_API_BASE": f"http://127.0.0.1:{api_port}",
+                                         "MP_LOAD_PHONE": "09120000000"},
+                              timeout=field_timeout(300), log_name="k6-run")
+                    if res["code"] not in (0, 99):
+                        checks["PER-01"]["detail"] = f"k6 exited {res['code']}"
+                finally:
+                    _stop_api(api)
+            prof_api = _start_api(api_port, Path("/tmp/mp-audit-prof.db"), ART / "api-profile.log",
+                                  profile_out=ART / "per2.prof") if Path(k6_bin).exists() else None
+            if prof_api is not None:
+                try:
+                    run([k6_bin, "run", "tools/audit/load-test.js", "--summary-export",
+                         str(ART / "k6-profile-summary.json")],
+                        env_extra={"MP_API_BASE": f"http://127.0.0.1:{api_port}",
+                                   "MP_LOAD_PHONE": "09120000001"},
+                        timeout=field_timeout(300), log_name="k6-profile-run")
+                finally:
+                    _stop_api(prof_api)
+                _profile_summary(ART / "per2.prof", ART / "profile-summary.json")
+
+        if bw_exe and (STUDIO / "dist" / "index.html").exists():
+            run([bw_exe, "--config", str(ROOT / "tools" / "audit" / "bundlewatch.config.json")],
+                cwd=STUDIO, timeout=field_timeout(180), log_name="bundlewatch")
+
+        if lh_exe and chrome and (STUDIO / "dist" / "index.html").exists():
+            server = subprocess.Popen(
+                [sys.executable, "-m", "http.server", str(studio_port), "--bind", "127.0.0.1"],
+                cwd=str(STUDIO / "dist"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            try:
+                if _wait_http(f"http://127.0.0.1:{studio_port}/", timeout=30):
+                    run([lh_exe, f"http://127.0.0.1:{studio_port}/", "--quiet",
+                         "--only-categories=performance", "--output=json",
+                         "--output-path", str(ART / "lighthouse.json"),
+                         "--chrome-flags=--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage"],
+                        env_extra={"CHROME_PATH": chrome}, timeout=field_timeout(420),
+                        log_name="lighthouse")
+            finally:
+                server.terminate()
+                try:
+                    server.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    server.kill()
+
+    recorded = {
+        "PER-01": _score_k6(ART / "k6-metrics.json"),
+        "PER-02": _score_profile(ART / "profile-summary.json"),
+        "PER-03": _score_bundlewatch(ART / "bundlewatch.log"),
+        "PER-04": _score_lighthouse(ART / "lighthouse.json"),
+    }
+    checks.update({cid: value for cid, value in recorded.items() if value})
+    write_json(ART / "performance-tools.json", {
+        "k6": tool_version(k6_bin) if Path(k6_bin).exists() else "UNAVAILABLE",
+        "bundlewatch": tool_version(bw_exe) if bw_exe else "UNAVAILABLE",
+        "lighthouse": (read_json(ART / "lighthouse.json", {}) or {}).get("lighthouseVersion", "UNAVAILABLE"),
+        "chrome": chrome or "UNAVAILABLE",
+    })
     log("PHASE-6", "DONE", json.dumps({k: v["status"] for k, v in checks.items()}))
     return checks
 
@@ -1160,6 +1415,19 @@ def write_report(scores: dict, gates: dict, calibration: dict, inventory: dict,
             f"{', '.join(scores.get('unscored_domains', []))} check قابل‌اجرا ندارند. "
             f"بازهٔ ممکن امتیاز کل: {bounds.get('low')} تا {bounds.get('high')}.</p>"
         )
+    perf = scores["domains"].get("performance", {})
+    perf_rows = "".join(
+        f"<tr><td><code>{html_escape(c['id'])}</code></td><td class='{c['status']}'>"
+        f"{html_escape(c['status'])}</td><td>{c['value']}</td>"
+        f"<td><small>{html_escape(c['detail'])}</small></td></tr>"
+        for c in perf.get("checks", [])
+    )
+    perf_card = (
+        f"<div class='card'><h2>سنجش performance</h2>"
+        f"<p>امتیاز دامنه: <b>{perf.get('score') if perf.get('score') is not None else 'N/A'}</b></p>"
+        f"<table><tr><th>check</th><th>وضعیت</th><th>مقدار</th><th>اندازه‌گیری</th></tr>"
+        f"{perf_rows}</table></div>"
+    ) if perf_rows else ""
     kappa = calibration.get("kappa")
     kappa_text = "تعریف‌نشده (degenerate)" if kappa is None else str(kappa)
     calibration_note = html_escape(calibration.get("kappa_note", ""))
@@ -1198,6 +1466,7 @@ code{{font-family:monospace;direction:ltr;display:inline-block}}
 <div class="card"><h2>امتیاز دامنه‌ها</h2>{domain_bars}
 <p><small>دامنه‌های بدون check قابل‌اجرا در امتیاز کل وزن‌دهی نمی‌شوند: {', '.join(scores['unscored_domains']) or 'ندارد'}.</small></p></div>
 <div class="card"><h2>دروازه‌ها</h2><table><tr><th>گیت</th><th>نتیجه</th><th>وضعیت</th><th>دلیل</th></tr>{gate_rows}</table></div>
+{perf_card}
 <div class="card"><h2>یافته‌های تأییدشده ({len(verified)})</h2>
 <table><tr><th>ID</th><th>دامنه</th><th>شدت</th><th>یافته</th></tr>{''.join(rows)}</table></div>
 <div class="card"><h2>گواهی کالیبراسیون</h2>
@@ -1287,6 +1556,24 @@ def main() -> int:
                 "unscored_domains": sorted(set(WEIGHTS) - set(scored)),
             })
             write_json(EVID / "scores.json", scores)
+        # Performance is the one domain whose evidence lives in artifacts, not in a
+        # scanner exit code: re-score it from what was recorded, so --report-only
+        # reports measured performance instead of a stale NOT_RUN.
+        perf = phase6(reuse_only=True)
+        if any(v.get("status") != "not_run" for v in perf.values()):
+            by_domain = {d: {c["id"]: {"value": c["value"], "status": c["status"],
+                                         "detail": c["detail"]} for c in v["checks"]}
+                         for d, v in scores["domains"].items()}
+            by_domain["performance"] = perf
+            refreshed = compute_scores(by_domain)
+            refreshed.update({"run_id": scores.get("run_id"), "commit": scores.get("commit"),
+                              "computed_at": utc(), "performance_source": "evidence/artifacts"})
+            scores = refreshed
+            write_json(EVID / "scores.json", scores)
+            log("PHASE-6", "RECOMPUTED",
+                json.dumps({k: {"status": v["status"], "detail": v["detail"]}
+                            for k, v in perf.items()}))
+
         commit = inventory.get("commit", "") or scores.get("commit", "")
         run_id = args.run_id or scores.get("run_id") or f"{DATE}-{commit[:7]}"
         partial = tools.get("docker") == "UNAVAILABLE"

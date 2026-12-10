@@ -1,12 +1,12 @@
 {
   "run_id": "2026-12-10-audit",
   "commit": "99d5e8b6fea78fa8d4ed0dc6897b7778c4d8992b",
-  "date": "2026-12-10T21:35:16Z",
-  "overall": 75.7,
-  "overall_status": "INCOMPLETE",
+  "date": "2026-12-10T22:24:33Z",
+  "overall": 77.0,
+  "overall_status": "FINAL",
   "overall_bounds": {
-    "low": 68.1,
-    "high": 78.1
+    "low": 77.0,
+    "high": 77.0
   },
   "reliable": true,
   "partial": true,
@@ -15,7 +15,7 @@
     "correctness": 70.0,
     "data": 70.0,
     "quality": 70.0,
-    "performance": -1,
+    "performance": 88.6,
     "ux": 70.0,
     "compliance": 60.0
   },
@@ -31,7 +31,7 @@
   "gates_status": {
     "G1": "final",
     "G2": "final",
-    "G3": "provisional",
+    "G3": "final",
     "G4": "final",
     "G5": "final",
     "G6": "final",

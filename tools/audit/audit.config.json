@@ -11,5 +11,13 @@
   "defectdojo_url": "",
   "defectdojo_api_key_env": "DEFECTDOJO_API_KEY",
   "api_base_url": "http://localhost:8000",
-  "test_db_url": "sqlite:///./audit-test.db"
+  "test_db_url": "sqlite:///./audit-test.db",
+  "performance": {
+    "k6_bin": "",
+    "bundlewatch_cli": "",
+    "lighthouse_cli": "",
+    "chrome_path": "",
+    "api_port": 8010,
+    "studio_port": 4173
+  }
 }

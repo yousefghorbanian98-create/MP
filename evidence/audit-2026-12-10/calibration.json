@@ -226,7 +226,7 @@
     {
       "kind": "negative",
       "detector": "secret",
-      "location": "mp-app/backend/db/models/worker.py",
+      "location": "mp-app/studio/node_modules/@ant-design/icons/lib/icons/CloudFilled.d.ts",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -234,7 +234,7 @@
     {
       "kind": "negative",
       "detector": "secret",
-      "location": "mp-app/backend/modules/payments/finance.py",
+      "location": "mp-app/studio/node_modules/@ant-design/icons-svg/lib/asn/BehanceSquareOutlined.d.ts",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -242,7 +242,7 @@
     {
       "kind": "negative",
       "detector": "secret",
-      "location": "mp-app/backend/tests/integration/test_gitleaks_scan_topology_gate.py",
+      "location": "mp-app/studio/node_modules/@typescript-eslint/eslint-plugin/dist/rules/no-magic-numbers.d.ts",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -250,7 +250,7 @@
     {
       "kind": "negative",
       "detector": "secret",
-      "location": "mp-app/backend/tests/integration/test_wp14_logout_all.py",
+      "location": "mp-app/studio/node_modules/antd/lib/calendar/locale/es_ES.d.ts",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -258,7 +258,7 @@
     {
       "kind": "negative",
       "detector": "secret",
-      "location": "mp-app/studio/src/components/AdaptiveNutritionPanel.tsx",
+      "location": "mp-app/studio/node_modules/es-set-tostringtag/README.md",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -266,7 +266,7 @@
     {
       "kind": "negative",
       "detector": "secret",
-      "location": "mp-app/studio/tests/autoregPanel.test.tsx",
+      "location": "mp-app/studio/node_modules/rc-picker/lib/locale/zh_TW.d.ts",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -410,7 +410,7 @@
     {
       "kind": "negative",
       "detector": "dup",
-      "location": "mp-app/backend/tests/integration/test_backup_encryption_gate.py",
+      "location": "mp-app/backend/tests/integration/test_battle.py",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -418,7 +418,7 @@
     {
       "kind": "negative",
       "detector": "dup",
-      "location": "mp-app/backend/tests/integration/test_phase4_identity_session.py",
+      "location": "mp-app/backend/tests/integration/test_phase4b_device_sessions.py",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -426,7 +426,7 @@
     {
       "kind": "negative",
       "detector": "dup",
-      "location": "mp-app/backend/tests/regression/test_manifest_gate.py",
+      "location": "mp-app/backend/tests/regression/test_manual_transfer_policy.py",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -434,7 +434,7 @@
     {
       "kind": "negative",
       "detector": "dup",
-      "location": "mp-app/infra/staging_probe.py",
+      "location": "mp-app/studio/node_modules/flatted/python/flatted.py",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -514,7 +514,7 @@
     {
       "kind": "negative",
       "detector": "gpl",
-      "location": "mp-app/backend/engine/gender_plans.py",
+      "location": "mp-app/studio/node_modules/@ant-design/icons/lib/icons/HighlightTwoTone.d.ts",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -522,7 +522,7 @@
     {
       "kind": "negative",
       "detector": "gpl",
-      "location": "mp-app/backend/modules/programs/service.py",
+      "location": "mp-app/studio/node_modules/@ant-design/icons-svg/lib/asn/UnlockTwoTone.js",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -530,7 +530,7 @@
     {
       "kind": "negative",
       "detector": "gpl",
-      "location": "mp-app/backend/tests/integration/test_m80_member_checkin_history.py",
+      "location": "mp-app/studio/node_modules/antd/es/locale/fa_IR.js",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -538,7 +538,7 @@
     {
       "kind": "negative",
       "detector": "gpl",
-      "location": "mp-app/backend/tests/regression/test_wp45_session_pattern.py",
+      "location": "mp-app/studio/node_modules/caniuse-lite/data/regions/KN.js",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -546,7 +546,7 @@
     {
       "kind": "negative",
       "detector": "gpl",
-      "location": "mp-app/client/test/readiness_card_test.dart",
+      "location": "mp-app/studio/node_modules/eslint/lib/rules/sort-keys.js",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -554,7 +554,7 @@
     {
       "kind": "negative",
       "detector": "gpl",
-      "location": "mp-app/studio/src/vite-env.d.ts",
+      "location": "mp-app/studio/node_modules/rc-pagination/lib/locale/ko_KR.d.ts",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0

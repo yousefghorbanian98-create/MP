@@ -1,0 +1,11 @@
+{
+  "defaultCompression": "gzip",
+  "files": [
+    { "path": "dist/assets/index-*.js", "maxSize": "90 kB" },
+    { "path": "dist/assets/vendor-antd-*.js", "maxSize": "320 kB" },
+    { "path": "dist/assets/vendor-charts-*.js", "maxSize": "120 kB" },
+    { "path": "dist/assets/vendor-motion-*.js", "maxSize": "45 kB" },
+    { "path": "dist/assets/vendor-dates-*.js", "maxSize": "32 kB" },
+    { "path": "dist/assets/*.css", "maxSize": "16 kB" }
+  ]
+}

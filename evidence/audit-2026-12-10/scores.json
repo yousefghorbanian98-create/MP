@@ -169,39 +169,39 @@
       "runnable_weight": 0.85
     },
     "performance": {
-      "score": null,
+      "score": 88.6,
       "checks": [
         {
           "id": "PER-01",
-          "value": 0.0,
-          "status": "not_run",
+          "value": 1.0,
+          "status": "pass",
           "weight": 0.35,
-          "detail": "k6-unavailable"
+          "detail": "p95=26.3ms (target <=500), failed=0.00% (target <=1%), requests=302"
         },
         {
           "id": "PER-02",
-          "value": 0.0,
-          "status": "not_run",
+          "value": 1.0,
+          "status": "pass",
           "weight": 0.2,
-          "detail": "profiling-requires-running-api; budget"
+          "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=88.38s"
         },
         {
           "id": "PER-03",
-          "value": 0.0,
-          "status": "not_run",
+          "value": 1.0,
+          "status": "pass",
           "weight": 0.25,
-          "detail": "bundlewatch-not-configured"
+          "detail": "6/6 gzip budgets met"
         },
         {
           "id": "PER-04",
-          "value": 0.0,
-          "status": "not_run",
+          "value": 0.43,
+          "status": "fail",
           "weight": 0.2,
-          "detail": "lighthouse-ci-unavailable"
+          "detail": "performance=43 (target >=90.0), LCP=11.6 s, TBT=2,150 ms, lighthouse=13.8.0"
         }
       ],
-      "incomplete": true,
-      "runnable_weight": 0.0
+      "incomplete": false,
+      "runnable_weight": 1.0
     },
     "ux": {
       "score": 70.0,
@@ -274,18 +274,17 @@
       "runnable_weight": 1.0
     }
   },
-  "overall": 75.7,
-  "unscored_domains": [
-    "performance"
-  ],
+  "overall": 77.0,
+  "overall_status": "FINAL",
+  "overall_bounds": {
+    "low": 77.0,
+    "high": 77.0
+  },
+  "scored_weight": 1.0,
+  "missing_weight": 0.0,
+  "unscored_domains": [],
   "run_id": "2026-12-10-audit",
   "commit": "99d5e8b6fea78fa8d4ed0dc6897b7778c4d8992b",
-  "computed_at": "2026-12-10T19:35:27Z",
-  "scored_weight": 0.9,
-  "missing_weight": 0.1,
-  "overall_status": "INCOMPLETE",
-  "overall_bounds": {
-    "low": 68.1,
-    "high": 78.1
-  }
+  "computed_at": "2026-12-10T22:24:00Z",
+  "performance_source": "evidence/artifacts"
 }

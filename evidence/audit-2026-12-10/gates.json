@@ -11,8 +11,8 @@
   },
   "G3": {
     "result": "fail",
-    "status": "provisional",
-    "detail": "overall=75.7 is provisional; possible range [68.1, 78.1]; performance has no runnable check"
+    "status": "final",
+    "detail": "overall=77.0"
   },
   "G4": {
     "result": "warn",

@@ -1,0 +1,17 @@
+[WARNING] Some CI configuration options were not found (githubAccessToken, repoOwner, repoName, commitSha):
+    bundlewatch will be unable to report build status, or save comparison data
+    Learn more at: https://bundlewatch.io/
+        
+
+Result breakdown at: https://ja2r7.app.goo.gl/pcMihXtx2anDvU5M7
+
+PASS dist/assets/index-2l8Fpyoc.js: 82.41KB < 90KB (gzip)
+PASS dist/assets/vendor-antd-CSuWRd4D.js: 297.56KB < 320KB (gzip)
+PASS dist/assets/vendor-charts-Bc0BfEXe.js: 106KB < 120KB (gzip)
+PASS dist/assets/vendor-motion-B1RfDA-c.js: 37.24KB < 45KB (gzip)
+PASS dist/assets/vendor-dates-Cviu9lQa.js: 25.21KB < 32KB (gzip)
+PASS dist/assets/index-BdxF1L3f.css: 10.72KB < 16KB (gzip)
+
+bundlewatch PASS
+Everything is in check (+559.15KB, -0B)
+
