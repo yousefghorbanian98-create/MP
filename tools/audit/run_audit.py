@@ -1163,6 +1163,21 @@ def write_report(scores: dict, gates: dict, calibration: dict, inventory: dict,
     kappa = calibration.get("kappa")
     kappa_text = "تعریف‌نشده (degenerate)" if kappa is None else str(kappa)
     calibration_note = html_escape(calibration.get("kappa_note", ""))
+    disagreements = calibration.get("disagreements", [])
+    disagreement_rows = "".join(
+        f"<tr><td><code>{html_escape(d['detector'])}</code></td>"
+        f"<td><code>{html_escape(d['location'])}</code></td>"
+        f"<td>{html_escape(d['kind'])} / {html_escape(d.get('control_source', ''))}</td>"
+        f"<td>{d['rater_a']}</td><td>{d['rater_b']}</td>"
+        f"<td><small>{html_escape(d.get('note', ''))}</small></td></tr>"
+        for d in disagreements
+    ) or "<tr><td colspan='6'>اختلافی ثبت نشد</td></tr>"
+    sample_html = (
+        f"<p>نمونهٔ داوری: {calibration.get('judged_pairs')} جفت "
+        f"({calibration.get('judged_positives')} مثبت، {calibration.get('judged_negatives')} منفی) · "
+        f"اختلاف بین دو verifier: {len(disagreements)} · "
+        f"کنترل منفی موجود در baseline حذف‌شده: {calibration.get('baseline_detections_excluded')}</p>"
+    )
     html = f"""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <title>گزارش ممیزی {html_escape(run_id)}</title>
 <style>
@@ -1189,6 +1204,8 @@ code{{font-family:monospace;direction:ltr;display:inline-block}}
 <p>precision: {calibration.get('precision')} · recall: {calibration.get('recall')} · "
 "kappa: {kappa_text} · kappa_status: {html_escape(calibration.get('kappa_status'))} · "
 "observed_agreement: {calibration.get('observed_agreement')} · G7: {html_escape(calibration.get('g7'))}</p>
+{sample_html}
+<table><tr><th>detector</th><th>location</th><th>نوع</th><th>rater A</th><th>rater B</th><th>علت اختلاف</th></tr>{disagreement_rows}</table>
 <p><small>{calibration_note}</small></p></div>
 <div class="card"><h2>ابزارها</h2><pre style="direction:ltr;text-align:left">{html_escape(json.dumps(tool_versions, indent=1, ensure_ascii=False))}</pre></div>
 <div class="card"><h2>روش</h2><p>این اجرا با پایپ‌لاین قطعی ابزارها انجام شد (بدون LLM). checkهای بدون ابزار NOT_RUN ثبت شده‌اند.</p></div>
@@ -1221,7 +1238,9 @@ def write_machine_report(scores, gates, calibration, run_id, commit, reliable, p
             "needs_human_review": sum(1 for f in FINDINGS if f["confidence"] == "needs-human-review"),
         },
         "calibration": {k: calibration.get(k) for k in
-                        ("precision", "recall", "kappa", "kappa_status", "observed_agreement", "g7")},
+                        ("precision", "recall", "kappa", "kappa_status", "observed_agreement", "g7",
+                         "judged_pairs", "judged_positives", "judged_negatives", "sample_floor")},
+        "calibration_disagreements": len(calibration.get("disagreements", [])),
         "exit_code": exit_code,
     }
     write_json(EVID / "report.json", report)

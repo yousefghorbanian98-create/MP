@@ -11,14 +11,22 @@ Two independent verifiers judge each detection without reading the manifest:
   * Verifier B uses a different mechanism (ast / html / graph / regex) and
     abstains when it cannot judge (e.g. a missing linter, or a failure that
     only a test run can show).
-Cohen's kappa is reported explicitly. Both raters judge two kinds of items:
+Cohen's kappa is reported explicitly. Both raters judge three kinds of items:
   * the blind detections on the seeded fixture (expected positives);
   * the same detector/location pair evaluated on the unmodified repository
-    (expected negatives), while that location exists there. These negative
-    controls give both raters more than one category, so kappa is computable.
-Items whose rule cannot be judged on the unmodified copy (test-run and linter
-rules) are skipped, never guessed. When the marginals are still degenerate,
-the value is reported as null with kappa_status="degenerate".
+    (expected negatives), while that location exists there;
+  * a deterministic sample of further unmodified locations where the blind
+    detector reported nothing (negative controls). The sample is taken from a
+    sorted list with a fixed stride, so it is reproducible, not hand-picked.
+The negative controls matter: they let the two mechanisms disagree. A single
+category for both raters would make kappa a constant (1.0 whenever the raters
+agree), so the controls are where a real divergence can show up and where the
+agreement is actually measured.
+Disagreements are listed in the result, with the item and both verdicts, and
+counted in `disagreements`. Items whose rule cannot be judged on the unmodified
+copy (test-run and linter rules) are skipped, never guessed. When the marginals
+are still degenerate, the value is reported as null with
+kappa_status="degenerate".
 """
 
 from __future__ import annotations
@@ -48,9 +56,67 @@ GUARD_RE = re.compile(r"Depends\(require_(permission|roles|authenticated)|_PERMI
 AWS_RE = re.compile(r"AKIA[0-9A-Z]{16}")
 GPL_RE = re.compile(r"SPDX-License-Identifier:\s*(A?GPL)|GNU General Public License")
 
+# Negative controls: `CONTROL_SAMPLE` locations per detector, chosen from a
+# sorted list with a fixed stride. The sample floors stop a tiny judgement set
+# from being read as a reliable kappa.
+CONTROL_SAMPLE = 8
+MIN_JUDGED_PAIRS = 20
+MIN_JUDGED_NEGATIVES = 10
+
+# Why the two mechanisms can split on the same item (reported per disagreement).
+DISAGREEMENT_NOTES = {
+    "guard": "A searches the whole file for a route-level guard; B inspects only the "
+             "APIRouter(...) call, so a router guarded per route gives A=0 and B=1",
+    "n1": "A looks for any .query( in the file; B requires the call inside a for body",
+    "dup": "A needs 30 non-empty lines in the 40-line window; B hashes every line",
+    "fkindex": "A needs any ForeignKey( in the file; B inspects the call keywords",
+}
+
 
 def _read(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace")
+
+
+def _sample(paths: list[Path], n: int = CONTROL_SAMPLE) -> list[Path]:
+    """Deterministic even-spread sample: reproducible and not hand-picked."""
+    ordered = sorted(paths)
+    if len(ordered) <= n:
+        return ordered
+    if n == 1:
+        return ordered[:1]
+    idx = sorted({round(i * (len(ordered) - 1) / (n - 1)) for i in range(n)})
+    return [ordered[i] for i in idx]
+
+
+def negative_controls(baseline: set[tuple[str, str]]) -> list[dict]:
+    """Locations on the unmodified repo where the blind detector said nothing."""
+    backend = ROOT / "mp-app/backend"
+    out: list[dict] = []
+
+    def add(detector: str, path: Path) -> None:
+        location = path.relative_to(ROOT).as_posix()
+        if (detector, location) in baseline:
+            return
+        out.append({"detector": detector, "location": location, "detail": "negative control"})
+
+    for path in _sample(list(backend.rglob("router.py"))):
+        add("guard", path)
+    for path in _sample([p for p in (ROOT / "mp-app").rglob("*")
+                         if p.is_file() and p.suffix in {".py", ".ts", ".tsx", ".json", ".md", ".env"}]):
+        add("secret", path)
+    for path in _sample(list((backend / "db/migrations/versions").glob("*.py"))):
+        add("downgrade", path)
+    for path in _sample(list((backend / "db/models").glob("*.py"))):
+        add("fkindex", path)
+    for path in _sample(list((ROOT / "mp-app").rglob("*.py"))):
+        add("dup", path)
+    n1_roots = list((backend / "modules").rglob("*.py")) + list((backend / "app").rglob("*.py"))
+    for path in _sample(n1_roots):
+        add("n1", path)
+    for path in _sample([p for p in (ROOT / "mp-app").rglob("*")
+                         if p.is_file() and p.suffix in {".py", ".ts", ".tsx", ".js", ".dart", ".md"}]):
+        add("gpl", path)
+    return out
 
 
 def seed() -> list[dict]:
@@ -286,6 +352,22 @@ def _ast(path: Path):
         return None
 
 
+_GRAPH_CACHE: dict[str, dict[str, set[str]]] = {}
+
+
+def _graph(base: Path) -> dict[str, set[str]]:
+    """Import graph of one base, built once per base (used by both verifiers)."""
+    key = str(base)
+    if key not in _GRAPH_CACHE:
+        graph: dict[str, set[str]] = {}
+        for path in (base / "mp-app/backend").rglob("*.py"):
+            mod = ".".join(path.relative_to(base / "mp-app/backend").with_suffix("").parts)
+            for m in re.finditer(r"from\s+(app[\w.]*)\s+import|import\s+(app[\w.]*)", _read(path)):
+                graph.setdefault(mod, set()).add(m.group(1) or m.group(2))
+        _GRAPH_CACHE[key] = graph
+    return _GRAPH_CACHE[key]
+
+
 def verify_a(hit: dict, base: Path = FIXTURE) -> bool | None:
     """Re-run the detector rule on the reported file."""
     path = base / hit["location"]
@@ -320,13 +402,8 @@ def verify_a(hit: dict, base: Path = FIXTURE) -> bool | None:
                 seen.add(chunk)
         return False
     if d == "cycle":
-        graph = {}
-        for p in (base / "mp-app/backend").rglob("*.py"):
-            mod = ".".join(p.relative_to(base / "mp-app/backend").with_suffix("").parts)
-            for m in re.finditer(r"from\s+(app[\w.]*)\s+import|import\s+(app[\w.]*)", _read(p)):
-                graph.setdefault(mod, set()).add(m.group(1) or m.group(2))
         start = hit["location"].replace("mp-app/backend/", "").removesuffix(".py").replace("/", ".")
-        return has_cycle_simple(start, graph)
+        return has_cycle_simple(start, _graph(base))
     if d == "lint":
         return "undefined_canary_name" in text  # the F821 payload
     if d == "n1":
@@ -410,13 +487,8 @@ def verify_b(hit: dict, base: Path = FIXTURE) -> bool | None:
         return False
 
     if d == "cycle":
-        graph: dict[str, set[str]] = {}
-        for p in (base / "mp-app/backend").rglob("*.py"):
-            mod = ".".join(p.relative_to(base / "mp-app/backend").with_suffix("").parts)
-            for m in re.finditer(r"from\s+(app[\w.]*)\s+import|import\s+(app[\w.]*)", _read(p)):
-                graph.setdefault(mod, set()).add(m.group(1) or m.group(2))
         start = hit["location"].replace("mp-app/backend/", "").removesuffix(".py").replace("/", ".")
-        return has_cycle_simple(start, graph)
+        return has_cycle_simple(start, _graph(base))
 
     if d == "n1":
         if tree is None:
@@ -469,18 +541,32 @@ def run_calibration() -> dict:
     recall = len(true_locs) / len(expected) if expected else 0.0
 
     judged: list[dict] = []
-    for h in hits:
-        for kind, base in (("positive", FIXTURE), ("negative", ROOT)):
-            if kind == "negative" and not (base / h["location"]).is_file():
-                continue  # seeded file does not exist in the unmodified repo
-            a = verify_a(h, base)
-            b = verify_b(h, base)
-            if a is None or b is None:
-                continue
-            judged.append({"kind": kind, "detector": h["detector"],
-                           "location": h["location"],
-                           "rater_a": 1 if a else 0, "rater_b": 1 if b else 0})
+    seen: set[tuple[str, str, str]] = set()
+
+    def judge(kind: str, hit: dict, base: Path, source: str) -> None:
+        key = (kind, hit["detector"], hit["location"])
+        if key in seen:
+            return
+        a = verify_a(hit, base)
+        b = verify_b(hit, base)
+        if a is None or b is None:
+            return
+        seen.add(key)
+        judged.append({"kind": kind, "detector": hit["detector"],
+                       "location": hit["location"], "control_source": source,
+                       "rater_a": 1 if a else 0, "rater_b": 1 if b else 0})
+
+    for hit in hits:
+        judge("positive", hit, FIXTURE, "seeded-fixture")
+        if (ROOT / hit["location"]).is_file():
+            judge("negative", hit, ROOT, "same-location")
+    for control in negative_controls(baseline):
+        judge("negative", control, ROOT, "unmodified-sample")
+
     pairs = [(j["rater_a"], j["rater_b"]) for j in judged]
+    disagreements = [j for j in judged if j["rater_a"] != j["rater_b"]]
+    for item in disagreements:
+        item["note"] = DISAGREEMENT_NOTES.get(item["detector"], "different verifier mechanism")
     if pairs:
         p_o = sum(1 for a, b in pairs if a == b) / len(pairs)
         p_a = sum(a for a, _ in pairs) / len(pairs)
@@ -497,7 +583,11 @@ def run_calibration() -> dict:
         kappa, kappa_status = round((p_o - p_e) / (1 - p_e), 3), "estimated"
 
     reliable = precision >= 0.90 and recall >= 0.80 and kappa is not None and kappa >= 0.70
-    if precision < 0.90 or recall < 0.80:
+    negatives = sum(1 for j in judged if j["kind"] == "negative")
+    sample_ok = len(pairs) >= MIN_JUDGED_PAIRS and negatives >= MIN_JUDGED_NEGATIVES
+    if not sample_ok:
+        g7 = "indeterminate"
+    elif precision < 0.90 or recall < 0.80:
         g7 = "fail"
     elif kappa is None:
         g7 = "indeterminate"
@@ -505,24 +595,43 @@ def run_calibration() -> dict:
         g7 = "pass"
     else:
         g7 = "fail"
+    if disagreements:
+        kappa_note = (
+            f"standard two-rater Cohen's kappa over positive (fixture) and negative "
+            f"(unmodified-copy, same-location and sampled) controls; the two raters "
+            f"differ on {len(disagreements)} of {len(pairs)} items, so kappa is below "
+            f"1.0 by measurement, not by construction"
+        )
+    elif kappa is None:
+        kappa_note = (
+            "Cohen's kappa is undefined because one or both raters used a single "
+            "category (degenerate marginals); observed agreement is reported instead."
+        )
+    else:
+        kappa_note = (
+            "standard two-rater Cohen's kappa over positive (fixture) and negative "
+            "(unmodified-copy) controls; the two raters agree on every judged item, "
+            "so kappa=1.0 means perfect rater agreement, not agreement with truth"
+        )
+    if not sample_ok:
+        kappa_note += (f" Sample floor not met: {len(pairs)} judged pairs "
+                       f"({negatives} negatives) against a floor of "
+                       f"{MIN_JUDGED_PAIRS}/{MIN_JUDGED_NEGATIVES}; G7 is indeterminate.")
     result = {
         "precision": round(precision, 3),
         "recall": round(recall, 3),
         "kappa": kappa,
         "kappa_status": kappa_status,
-        "kappa_note": (
-            "Cohen's kappa is undefined because one or both raters used a single "
-            "category (degenerate marginals); observed agreement is reported instead."
-            if kappa is None else
-            "standard two-rater Cohen's kappa over positive (fixture) and negative "
-            "(unmodified-copy) controls"
-        ),
+        "kappa_note": kappa_note,
         "observed_agreement": round(p_o, 3),
         "rater_a_positive": round(p_a, 3),
         "rater_b_positive": round(p_b, 3),
         "judged_pairs": len(pairs),
         "judged_positives": sum(1 for j in judged if j["kind"] == "positive"),
-        "judged_negatives": sum(1 for j in judged if j["kind"] == "negative"),
+        "judged_negatives": negatives,
+        "sample_floor": {"min_pairs": MIN_JUDGED_PAIRS, "min_negatives": MIN_JUDGED_NEGATIVES,
+                         "met": sample_ok, "control_sample_per_detector": CONTROL_SAMPLE},
+        "disagreements": disagreements,
         "judged_items": judged,
         "baseline_detections_excluded": len(baseline),
         "canaries_detected": len(true_locs),

@@ -32,6 +32,6 @@
   "G7": {
     "result": "pass",
     "status": "final",
-    "detail": "precision=1.0 recall=1.0 kappa=1.0 kappa_status=estimated"
+    "detail": "precision=1.0 recall=1.0 kappa=0.904 kappa_status=estimated"
   }
 }

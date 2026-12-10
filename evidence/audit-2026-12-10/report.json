@@ -1,7 +1,7 @@
 {
   "run_id": "2026-12-10-audit",
   "commit": "99d5e8b6fea78fa8d4ed0dc6897b7778c4d8992b",
-  "date": "2026-12-10T21:04:41Z",
+  "date": "2026-12-10T21:35:16Z",
   "overall": 75.7,
   "overall_status": "INCOMPLETE",
   "overall_bounds": {
@@ -53,10 +53,20 @@
   "calibration": {
     "precision": 1.0,
     "recall": 1.0,
-    "kappa": 1.0,
+    "kappa": 0.904,
     "kappa_status": "estimated",
-    "observed_agreement": 1.0,
-    "g7": "pass"
+    "observed_agreement": 0.97,
+    "g7": "pass",
+    "judged_pairs": 66,
+    "judged_positives": 10,
+    "judged_negatives": 56,
+    "sample_floor": {
+      "min_pairs": 20,
+      "min_negatives": 10,
+      "met": true,
+      "control_sample_per_detector": 8
+    }
   },
+  "calibration_disagreements": 2,
   "exit_code": 1
 }
