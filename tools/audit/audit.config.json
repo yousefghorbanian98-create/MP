@@ -1,0 +1,15 @@
+{
+  "auto_remediate": false,
+  "llm_endpoint": "OPERATOR_CONFIGURED",
+  "llm_model": "OPERATOR_CONFIGURED",
+  "wall_clock_budget_seconds": 21600,
+  "token_budget": 0,
+  "disk_budget_bytes": 5368709120,
+  "max_iterations": 3,
+  "canary_count": 12,
+  "verifier_sample_rate": 0.20,
+  "defectdojo_url": "",
+  "defectdojo_api_key_env": "DEFECTDOJO_API_KEY",
+  "api_base_url": "http://localhost:8000",
+  "test_db_url": "sqlite:///./audit-test.db"
+}

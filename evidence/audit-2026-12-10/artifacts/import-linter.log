@@ -1,0 +1,6 @@
+$ /tmp/mp-av/bin/python -m importlinter.cli lint-imports --config ../../.importlinter
+exit=0 duration=0.3s
+--- stdout ---
+
+--- stderr ---
+

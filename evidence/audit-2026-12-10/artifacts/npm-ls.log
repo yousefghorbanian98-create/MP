@@ -1,0 +1,254 @@
+$ npm ls --json --all
+exit=1 duration=0.5s
+--- stdout ---
+{
+  "version": "0.1.0",
+  "name": "mp-studio",
+  "problems": [
+    "missing: @ant-design/cssinjs@^1.24.0, required by mp-studio@0.1.0",
+    "missing: @ant-design/icons@^5.6.1, required by mp-studio@0.1.0",
+    "missing: @eslint/js@^9.39.5, required by mp-studio@0.1.0",
+    "missing: @fontsource-variable/vazirmatn@^5.1.0, required by mp-studio@0.1.0",
+    "missing: @testing-library/react@^16.0.1, required by mp-studio@0.1.0",
+    "missing: @testing-library/user-event@^14.6.10, required by mp-studio@0.1.0",
+    "missing: @types/react-dom@^18.3.1, required by mp-studio@0.1.0",
+    "missing: @types/react@^18.3.12, required by mp-studio@0.1.0",
+    "missing: @vitejs/plugin-react@^4.3.3, required by mp-studio@0.1.0",
+    "missing: antd@^5.29.3, required by mp-studio@0.1.0",
+    "missing: autoprefixer@^10.4.20, required by mp-studio@0.1.0",
+    "missing: axe-core@^4.14.1, required by mp-studio@0.1.0",
+    "missing: eslint-plugin-jsx-a11y@^6.10.2, required by mp-studio@0.1.0",
+    "missing: eslint-plugin-react-hooks@^5.2.0, required by mp-studio@0.1.0",
+    "missing: eslint@^9.39.5, required by mp-studio@0.1.0",
+    "missing: framer-motion@^11.11.0, required by mp-studio@0.1.0",
+    "missing: globals@^15.15.0, required by mp-studio@0.1.0",
+    "missing: jsdom@^25.0.1, required by mp-studio@0.1.0",
+    "missing: postcss@^8.4.47, required by mp-studio@0.1.0",
+    "missing: react-dom@^18.3.1, required by mp-studio@0.1.0",
+    "missing: react-multi-date-picker@^4.5.2, required by mp-studio@0.1.0",
+    "missing: react@^18.3.1, required by mp-studio@0.1.0",
+    "missing: recharts@^2.13.0, required by mp-studio@0.1.0",
+    "missing: tailwindcss@^3.4.14, required by mp-studio@0.1.0",
+    "missing: typescript-eslint@^8.73.0, required by mp-studio@0.1.0",
+    "missing: typescript@^5.6.3, required by mp-studio@0.1.0",
+    "missing: vite@^5.4.10, required by mp-studio@0.1.0",
+    "missing: vitest@^3.2.7, required by mp-studio@0.1.0",
+    "missing: zustand@^5.0.0, required by mp-studio@0.1.0"
+  ],
+  "dependencies": {
+    "@ant-design/cssinjs": {
+      "required": "^1.24.0",
+      "missing": true,
+      "problems": [
+        "missing: @ant-design/cssinjs@^1.24.0, required by mp-studio@0.1.0"
+      ]
+    },
+    "@ant-design/icons": {
+      "missing": true,
+      "problems": [
+        "missing: @ant-design/icons@^5.6.1, required by mp-studio@0.1.0"
+      ]
+    },
+    "@eslint/js": {
+      "missing": true,
+      "problems": [
+        "missing: @eslint/js@^9.39.5, required by mp-studio@0.1.0"
+      ]
+    },
+    "@fontsource-variable/vazirmatn": {
+      "missing": true,
+      "problems": [
+        "missing: @fontsource-variable/vazirmatn@^5.1.0, required by mp-studio@0.1.0"
+      ]
+    },
+    "@testing-library/react": {
+      "missing": true,
+      "problems": [
+        "missing: @testing-library/react@^16.0.1, required by mp-studio@0.1.0"
+      ]
+    },
+    "@testing-library/user-event": {
+      "missing": true,
+      "problems": [
+        "missing: @testing-library/user-event@^14.6.10, required by mp-studio@0.1.0"
+      ]
+    },
+    "@types/react-dom": {
+      "missing": true,
+      "problems": [
+        "missing: @types/react-dom@^18.3.1, required by mp-studio@0.1.0"
+      ]
+    },
+    "@types/react": {
+      "missing": true,
+      "problems": [
+        "missing: @types/react@^18.3.12, required by mp-studio@0.1.0"
+      ]
+    },
+    "@vitejs/plugin-react": {
+      "missing": true,
+      "problems": [
+        "missing: @vitejs/plugin-react@^4.3.3, required by mp-studio@0.1.0"
+      ]
+    },
+    "antd": {
+      "missing": true,
+      "problems": [
+        "missing: antd@^5.29.3, required by mp-studio@0.1.0"
+      ]
+    },
+    "autoprefixer": {
+      "missing": true,
+      "problems": [
+        "missing: autoprefixer@^10.4.20, required by mp-studio@0.1.0"
+      ]
+    },
+    "axe-core": {
+      "missing": true,
+      "problems": [
+        "missing: axe-core@^4.14.1, required by mp-studio@0.1.0"
+      ]
+    },
+    "eslint-plugin-jsx-a11y": {
+      "missing": true,
+      "problems": [
+        "missing: eslint-plugin-jsx-a11y@^6.10.2, required by mp-studio@0.1.0"
+      ]
+    },
+    "eslint-plugin-react-hooks": {
+      "missing": true,
+      "problems": [
+        "missing: eslint-plugin-react-hooks@^5.2.0, required by mp-studio@0.1.0"
+      ]
+    },
+    "eslint": {
+      "missing": true,
+      "problems": [
+        "missing: eslint@^9.39.5, required by mp-studio@0.1.0"
+      ]
+    },
+    "framer-motion": {
+      "missing": true,
+      "problems": [
+        "missing: framer-motion@^11.11.0, required by mp-studio@0.1.0"
+      ]
+    },
+    "globals": {
+      "missing": true,
+      "problems": [
+        "missing: globals@^15.15.0, required by mp-studio@0.1.0"
+      ]
+    },
+    "jsdom": {
+      "missing": true,
+      "problems": [
+        "missing: jsdom@^25.0.1, required by mp-studio@0.1.0"
+      ]
+    },
+    "postcss": {
+      "missing": true,
+      "problems": [
+        "missing: postcss@^8.4.47, required by mp-studio@0.1.0"
+      ]
+    },
+    "react-dom": {
+      "missing": true,
+      "problems": [
+        "missing: react-dom@^18.3.1, required by mp-studio@0.1.0"
+      ]
+    },
+    "react-multi-date-picker": {
+      "missing": true,
+      "problems": [
+        "missing: react-multi-date-picker@^4.5.2, required by mp-studio@0.1.0"
+      ]
+    },
+    "react": {
+      "missing": true,
+      "problems": [
+        "missing: react@^18.3.1, required by mp-studio@0.1.0"
+      ]
+    },
+    "recharts": {
+      "missing": true,
+      "problems": [
+        "missing: recharts@^2.13.0, required by mp-studio@0.1.0"
+      ]
+    },
+    "tailwindcss": {
+      "missing": true,
+      "problems": [
+        "missing: tailwindcss@^3.4.14, required by mp-studio@0.1.0"
+      ]
+    },
+    "typescript-eslint": {
+      "missing": true,
+      "problems": [
+        "missing: typescript-eslint@^8.73.0, required by mp-studio@0.1.0"
+      ]
+    },
+    "typescript": {
+      "missing": true,
+      "problems": [
+        "missing: typescript@^5.6.3, required by mp-studio@0.1.0"
+      ]
+    },
+    "vite": {
+      "missing": true,
+      "problems": [
+        "missing: vite@^5.4.10, required by mp-studio@0.1.0"
+      ]
+    },
+    "vitest": {
+      "missing": true,
+      "problems": [
+        "missing: vitest@^3.2.7, required by mp-studio@0.1.0"
+      ]
+    },
+    "zustand": {
+      "missing": true,
+      "problems": [
+        "missing: zustand@^5.0.0, required by mp-studio@0.1.0"
+      ]
+    }
+  },
+  "error": {
+    "code": "ELSPROBLEMS",
+    "summary": "missing: @ant-design/cssinjs@^1.24.0, required by mp-studio@0.1.0\nmissing: @ant-design/icons@^5.6.1, required by mp-studio@0.1.0\nmissing: @eslint/js@^9.39.5, required by mp-studio@0.1.0\nmissing: @fontsource-variable/vazirmatn@^5.1.0, required by mp-studio@0.1.0\nmissing: @testing-library/react@^16.0.1, required by mp-studio@0.1.0\nmissing: @testing-library/user-event@^14.6.10, required by mp-studio@0.1.0\nmissing: @types/react-dom@^18.3.1, required by mp-studio@0.1.0\nmissing: @types/react@^18.3.12, required by mp-studio@0.1.0\nmissing: @vitejs/plugin-react@^4.3.3, required by mp-studio@0.1.0\nmissing: antd@^5.29.3, required by mp-studio@0.1.0\nmissing: autoprefixer@^10.4.20, required by mp-studio@0.1.0\nmissing: axe-core@^4.14.1, required by mp-studio@0.1.0\nmissing: eslint-plugin-jsx-a11y@^6.10.2, required by mp-studio@0.1.0\nmissing: eslint-plugin-react-hooks@^5.2.0, required by mp-studio@0.1.0\nmissing: eslint@^9.39.5, required by mp-studio@0.1.0\nmissing: framer-motion@^11.11.0, required by mp-studio@0.1.0\nmissing: globals@^15.15.0, required by mp-studio@0.1.0\nmissing: jsdom@^25.0.1, required by mp-studio@0.1.0\nmissing: postcss@^8.4.47, required by mp-studio@0.1.0\nmissing: react-dom@^18.3.1, required by mp-studio@0.1.0\nmissing: react-multi-date-picker@^4.5.2, required by mp-studio@0.1.0\nmissing: react@^18.3.1, required by mp-studio@0.1.0\nmissing: recharts@^2.13.0, required by mp-studio@0.1.0\nmissing: tailwindcss@^3.4.14, required by mp-studio@0.1.0\nmissing: typescript-eslint@^8.73.0, required by mp-studio@0.1.0\nmissing: typescript@^5.6.3, required by mp-studio@0.1.0\nmissing: vite@^5.4.10, required by mp-studio@0.1.0\nmissing: vitest@^3.2.7, required by mp-studio@0.1.0\nmissing: zustand@^5.0.0, required by mp-studio@0.1.0",
+    "detail": ""
+  }
+}
+
+--- stderr ---
+npm error code ELSPROBLEMS
+npm error missing: @ant-design/cssinjs@^1.24.0, required by mp-studio@0.1.0
+npm error missing: @ant-design/icons@^5.6.1, required by mp-studio@0.1.0
+npm error missing: @eslint/js@^9.39.5, required by mp-studio@0.1.0
+npm error missing: @fontsource-variable/vazirmatn@^5.1.0, required by mp-studio@0.1.0
+npm error missing: @testing-library/react@^16.0.1, required by mp-studio@0.1.0
+npm error missing: @testing-library/user-event@^14.6.10, required by mp-studio@0.1.0
+npm error missing: @types/react-dom@^18.3.1, required by mp-studio@0.1.0
+npm error missing: @types/react@^18.3.12, required by mp-studio@0.1.0
+npm error missing: @vitejs/plugin-react@^4.3.3, required by mp-studio@0.1.0
+npm error missing: antd@^5.29.3, required by mp-studio@0.1.0
+npm error missing: autoprefixer@^10.4.20, required by mp-studio@0.1.0
+npm error missing: axe-core@^4.14.1, required by mp-studio@0.1.0
+npm error missing: eslint-plugin-jsx-a11y@^6.10.2, required by mp-studio@0.1.0
+npm error missing: eslint-plugin-react-hooks@^5.2.0, required by mp-studio@0.1.0
+npm error missing: eslint@^9.39.5, required by mp-studio@0.1.0
+npm error missing: framer-motion@^11.11.0, required by mp-studio@0.1.0
+npm error missing: globals@^15.15.0, required by mp-studio@0.1.0
+npm error missing: jsdom@^25.0.1, required by mp-studio@0.1.0
+npm error missing: postcss@^8.4.47, required by mp-studio@0.1.0
+npm error missing: react-dom@^18.3.1, required by mp-studio@0.1.0
+npm error missing: react-multi-date-picker@^4.5.2, required by mp-studio@0.1.0
+npm error missing: react@^18.3.1, required by mp-studio@0.1.0
+npm error missing: recharts@^2.13.0, required by mp-studio@0.1.0
+npm error missing: tailwindcss@^3.4.14, required by mp-studio@0.1.0
+npm error missing: typescript-eslint@^8.73.0, required by mp-studio@0.1.0
+npm error missing: typescript@^5.6.3, required by mp-studio@0.1.0
+npm error missing: vite@^5.4.10, required by mp-studio@0.1.0
+npm error missing: vitest@^3.2.7, required by mp-studio@0.1.0
+npm error missing: zustand@^5.0.0, required by mp-studio@0.1.0
+npm error A complete log of this run can be found in: /workspace/homes/a53d70c472c8a5e206f7266a/.npm/_logs/2026-12-10T19_27_03_856Z-debug-0.log
+

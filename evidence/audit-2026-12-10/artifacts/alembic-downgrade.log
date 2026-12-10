@@ -1,0 +1,47 @@
+$ /tmp/mp-av/bin/python -m alembic downgrade base
+exit=0 duration=1.5s
+--- stdout ---
+
+--- stderr ---
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade b8d4e0f2a3c5 -> a7c3d9e1f2b4, OPS-13 — جدول `push_subscriptions` برای پوش وب استاندارد (VAPID).
+INFO  [alembic.runtime.migration] Running downgrade a7c3d9e1f2b4 -> 632164e8c647, G2 — کوپن تخفیف (درصدی/مبلغ ثابت، انقضا، سقف استفاده) و ستون‌های تخفیف پرداخت.
+INFO  [alembic.runtime.migration] Running downgrade 632164e8c647 -> 98e17b2e5f08, Private optional receipt per expense (phase 6, QF-06).
+INFO  [alembic.runtime.migration] Running downgrade 98e17b2e5f08 -> d8e9f0a1b2c3, Payment refund timestamp for periodic finance report (phase 6, QF-10).
+INFO  [alembic.runtime.migration] Running downgrade d8e9f0a1b2c3 -> c7d8e9f0a1b2, Worker heartbeats for dead-worker detection and queue gauges (QF-27).
+INFO  [alembic.runtime.migration] Running downgrade c7d8e9f0a1b2 -> b6c7d8e9f0a1, Scheduled report runs, one per (job, Tehran day) (phase 8 loop 3, QF-23).
+INFO  [alembic.runtime.migration] Running downgrade b6c7d8e9f0a1 -> a5b6c7d8e9f0, Club expenses with mandatory-reason revision history (phase 6 loop 3, QF-06).
+INFO  [alembic.runtime.migration] Running downgrade a5b6c7d8e9f0 -> f4a5b6c7d8e9, Append-only member money ledger with reversal (phase 6 loop 2, QF-05).
+INFO  [alembic.runtime.migration] Running downgrade f4a5b6c7d8e9 -> e3f4a5b6c7d8, Inbox messages: at-least-once delivery with a one-time effect (phase 8, QF-21).
+INFO  [alembic.runtime.migration] Running downgrade e3f4a5b6c7d8 -> d2e3f4a5b6c7, Transactional outbox and dead letters (phase 8, QF-20).
+INFO  [alembic.runtime.migration] Running downgrade d2e3f4a5b6c7 -> c1d2e3f4a5b6, Card-to-card receipts: review queue, atomic approval, idempotency (phase 6).
+INFO  [alembic.runtime.migration] Running downgrade c1d2e3f4a5b6 -> b19c28d37e46, Add per-admin, time-boxed permission grants (phase 5, QF-03).
+INFO  [alembic.runtime.migration] Running downgrade b19c28d37e46 -> f9b0c1d2e3f4, Persist the gateway refund reference independently of the payment reference.
+INFO  [alembic.runtime.migration] Running downgrade f9b0c1d2e3f4 -> d9e0f1a2b3c4, f1a2b3c4d5e6, Merge current migration heads and enforce unique gateway authorities.
+INFO  [alembic.runtime.migration] Running downgrade d9e0f1a2b3c4 -> c5d6e7f8a9b0, M82 — persist short-lived dual-OTP phone-change challenges.
+INFO  [alembic.runtime.migration] Running downgrade c5d6e7f8a9b0 -> b7c9d1e2f3a4, M65 — persist QR jti digests and enforce one-time redemption.
+INFO  [alembic.runtime.migration] Running downgrade b7c9d1e2f3a4 -> 8a1f2c3d4e5b, m59_c1 — فروشگاه، سبد، سفارش، درگاه/کارت، دفتر قیمت، درخواست تأیید
+INFO  [alembic.runtime.migration] Running downgrade 8a1f2c3d4e5b -> 67f8b00508eb, m58_c1 — حذف دو index یتیم روی updated_at
+INFO  [alembic.runtime.migration] Running downgrade 67f8b00508eb -> 74fd2b754c43, q6 c1 gateway authority
+INFO  [alembic.runtime.migration] Running downgrade 74fd2b754c43 -> f603fe744993, m57_c2_client_id
+INFO  [alembic.runtime.migration] Running downgrade f603fe744993 -> 445c5b70864b, m57_c1_sync_fields
+INFO  [alembic.runtime.migration] Running downgrade 445c5b70864b -> f3eaefb13ae2, m56_c1_safety_flags
+INFO  [alembic.runtime.migration] Running downgrade f3eaefb13ae2 -> 0691adce99d0, m54_c1_limb
+INFO  [alembic.runtime.migration] Running downgrade 0691adce99d0 -> 97e2ddab2431, m51_c1_chat
+INFO  [alembic.runtime.migration] Running downgrade 97e2ddab2431 -> b0770716f820, M49-c3 — جدول body_weight_logs برای روند وزن (G3)
+INFO  [alembic.runtime.migration] Running downgrade b0770716f820 -> c3f01ab129e2, M49-c1 — جدول food_logs برای ثبت غذای روزانه (G5)
+INFO  [alembic.runtime.migration] Running downgrade c3f01ab129e2 -> f1a2b3c4d5e6, M47-c1 — هم‌ترازی schema با مدل‌ها (ایندکس‌های گم‌شده + nullable)
+INFO  [alembic.runtime.migration] Running downgrade f1a2b3c4d5e6 -> e0f1a2b3c4d5, M42-c2 — ثبت خروج از باشگاه (checkout) برای محاسبهٔ زمان حضور.
+INFO  [alembic.runtime.migration] Running downgrade e0f1a2b3c4d5 -> c8d9e0f1a2b3, M38-c2 — جدول بازخورد ست‌به‌ست (set_feedbacks).
+INFO  [alembic.runtime.migration] Running downgrade c8d9e0f1a2b3 -> b7c8d9e0f1a2, M36-c2 — فیلد direction روی norm_entries (کوپر: کمتر بهتر).
+INFO  [alembic.runtime.migration] Running downgrade b7c8d9e0f1a2 -> a7b8c9d0e1f2, M36-c1 — جدول‌های ارزیابی ۱۴ توانایی (axis_assessments/axis_scores/field_test_results).
+INFO  [alembic.runtime.migration] Running downgrade a7b8c9d0e1f2 -> f6a1b2c3d4e5, M35-c1 — جدول نُرم‌های صدکی/معیاری آزمون‌های میدانی (norm_entries).
+INFO  [alembic.runtime.migration] Running downgrade f6a1b2c3d4e5 -> e5f6a1b2c3d4, M34-c1 — نردبان‌های پیشرفت (progression_ladders + progression_steps).
+INFO  [alembic.runtime.migration] Running downgrade e5f6a1b2c3d4 -> d4e5f6a1b2c3, M33-c3 — مهاجرت: نام فارسی + وضعیت review روی catalog_exercises.
+INFO  [alembic.runtime.migration] Running downgrade d4e5f6a1b2c3 -> c3d4e5f6a1b2, M33-c2 — بردار پوشش ۱۴محوره + باند شدت + پیوند نردبان روی catalog_exercises.
+INFO  [alembic.runtime.migration] Running downgrade c3d4e5f6a1b2 -> b2c3d4e5f6a1, M33-c1 — کاتالوگ حرکات (free-exercise-db) + ثبت منبع (E12).
+INFO  [alembic.runtime.migration] Running downgrade b2c3d4e5f6a1 -> a1b2c3d4e5f6, M27 — جدول‌های کلاس/رزرو + انتساب مربی به پرداخت (کمیسیون).
+INFO  [alembic.runtime.migration] Running downgrade a1b2c3d4e5f6 -> 39f0cd2d8531, M23 — فیلدهای E02 (quality/method) + نسخهٔ معادله + nullable شدن body_fat_pct (E07/D-012).
+INFO  [alembic.runtime.migration] Running downgrade 39f0cd2d8531 -> , initial schema
+

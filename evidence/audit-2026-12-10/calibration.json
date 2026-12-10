@@ -1,0 +1,182 @@
+{
+  "precision": 1.0,
+  "recall": 1.0,
+  "kappa": 1.0,
+  "kappa_status": "estimated",
+  "kappa_note": "standard two-rater Cohen's kappa over positive (fixture) and negative (unmodified-copy) controls",
+  "observed_agreement": 1.0,
+  "rater_a_positive": 0.714,
+  "rater_b_positive": 0.714,
+  "judged_pairs": 14,
+  "judged_positives": 10,
+  "judged_negatives": 4,
+  "judged_items": [
+    {
+      "kind": "positive",
+      "detector": "guard",
+      "location": "mp-app/backend/modules/expenses/router.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "kind": "negative",
+      "detector": "guard",
+      "location": "mp-app/backend/modules/expenses/router.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "kind": "positive",
+      "detector": "secret",
+      "location": "mp-app/backend/app/config.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "kind": "negative",
+      "detector": "secret",
+      "location": "mp-app/backend/app/config.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "kind": "positive",
+      "detector": "vuln",
+      "location": "mp-app/backend/requirements.txt",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "kind": "negative",
+      "detector": "vuln",
+      "location": "mp-app/backend/requirements.txt",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "kind": "positive",
+      "detector": "downgrade",
+      "location": "mp-app/backend/db/migrations/versions/zz_canary_no_downgrade.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "kind": "positive",
+      "detector": "fkindex",
+      "location": "mp-app/backend/db/models/zz_canary_model.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "kind": "positive",
+      "detector": "dup",
+      "location": "mp-app/backend/app/zz_canary_dup.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "kind": "positive",
+      "detector": "cycle",
+      "location": "mp-app/backend/app/zz_cycle_a.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "kind": "positive",
+      "detector": "n1",
+      "location": "mp-app/backend/app/zz_canary_n1.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "kind": "positive",
+      "detector": "rtl",
+      "location": "mp-app/studio/index.html",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "kind": "negative",
+      "detector": "rtl",
+      "location": "mp-app/studio/index.html",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "kind": "positive",
+      "detector": "gpl",
+      "location": "mp-app/backend/app/zz_canary_gpl.py",
+      "rater_a": 1,
+      "rater_b": 1
+    }
+  ],
+  "baseline_detections_excluded": 11,
+  "canaries_detected": 12,
+  "canaries_total": 12,
+  "reliable": true,
+  "g7": "pass",
+  "detections": [
+    {
+      "detector": "guard",
+      "location": "mp-app/backend/modules/expenses/router.py",
+      "detail": "router without guard dependency"
+    },
+    {
+      "detector": "secret",
+      "location": "mp-app/backend/app/config.py",
+      "detail": "line 325"
+    },
+    {
+      "detector": "vuln",
+      "location": "mp-app/backend/requirements.txt",
+      "detail": "PyJWT 1.0.0 pinned"
+    },
+    {
+      "detector": "tests",
+      "location": "mp-app/backend/modules/classes/service.py",
+      "detail": "pytest exit 1"
+    },
+    {
+      "detector": "downgrade",
+      "location": "mp-app/backend/db/migrations/versions/zz_canary_no_downgrade.py",
+      "detail": "missing downgrade"
+    },
+    {
+      "detector": "fkindex",
+      "location": "mp-app/backend/db/models/zz_canary_model.py",
+      "detail": "line 8"
+    },
+    {
+      "detector": "dup",
+      "location": "mp-app/backend/app/zz_canary_dup.py",
+      "detail": "lines 0 and 41"
+    },
+    {
+      "detector": "cycle",
+      "location": "mp-app/backend/app/zz_cycle_a.py",
+      "detail": "import cycle"
+    },
+    {
+      "detector": "lint",
+      "location": "mp-app/backend/app/zz_canary_lint.py",
+      "detail": "F821"
+    },
+    {
+      "detector": "n1",
+      "location": "mp-app/backend/app/zz_canary_n1.py",
+      "detail": "query inside loop"
+    },
+    {
+      "detector": "rtl",
+      "location": "mp-app/studio/index.html",
+      "detail": "missing dir/lang"
+    },
+    {
+      "detector": "gpl",
+      "location": "mp-app/backend/app/zz_canary_gpl.py",
+      "detail": "GPL license header"
+    }
+  ],
+  "missed": [],
+  "false_positives": []
+}

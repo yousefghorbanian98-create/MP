@@ -1,0 +1,7 @@
+$ /tmp/mp-av/bin/python -m mypy mp-app/backend
+exit=1 duration=0.0s
+--- stdout ---
+
+--- stderr ---
+/tmp/mp-av/bin/python: No module named mypy
+

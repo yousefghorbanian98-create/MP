@@ -1,0 +1,62 @@
+{
+  "run_id": "2026-12-10-audit",
+  "commit": "99d5e8b6fea78fa8d4ed0dc6897b7778c4d8992b",
+  "date": "2026-12-10T21:04:41Z",
+  "overall": 75.7,
+  "overall_status": "INCOMPLETE",
+  "overall_bounds": {
+    "low": 68.1,
+    "high": 78.1
+  },
+  "reliable": true,
+  "partial": true,
+  "domains": {
+    "security": 88.8,
+    "correctness": 70.0,
+    "data": 70.0,
+    "quality": 70.0,
+    "performance": -1,
+    "ux": 70.0,
+    "compliance": 60.0
+  },
+  "gates": {
+    "G1": "pass",
+    "G2": "pass",
+    "G3": "fail",
+    "G4": "warn",
+    "G5": "pass",
+    "G6": "pass",
+    "G7": "pass"
+  },
+  "gates_status": {
+    "G1": "final",
+    "G2": "final",
+    "G3": "provisional",
+    "G4": "final",
+    "G5": "final",
+    "G6": "final",
+    "G7": "final"
+  },
+  "findings_summary": {
+    "total": 71,
+    "verified": 71,
+    "rejected": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 8,
+      "medium": 55,
+      "low": 8,
+      "info": 0
+    },
+    "needs_human_review": 0
+  },
+  "calibration": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "kappa": 1.0,
+    "kappa_status": "estimated",
+    "observed_agreement": 1.0,
+    "g7": "pass"
+  },
+  "exit_code": 1
+}

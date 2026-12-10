@@ -1,0 +1,88 @@
+{
+  "defects": [
+    {
+      "id": "CANARY-01",
+      "domain": "security",
+      "description": "router-level permission guard removed",
+      "location": "mp-app/backend/modules/expenses/router.py",
+      "detector": "guard"
+    },
+    {
+      "id": "CANARY-02",
+      "domain": "security",
+      "description": "fake AWS key committed",
+      "location": "mp-app/backend/app/config.py",
+      "detector": "secret"
+    },
+    {
+      "id": "CANARY-03",
+      "domain": "security",
+      "description": "vulnerable dependency version",
+      "location": "mp-app/backend/requirements.txt",
+      "detector": "vuln"
+    },
+    {
+      "id": "CANARY-04",
+      "domain": "correctness",
+      "description": "booking capacity comparison inverted",
+      "location": "mp-app/backend/modules/classes/service.py",
+      "detector": "tests"
+    },
+    {
+      "id": "CANARY-05",
+      "domain": "data",
+      "description": "migration without downgrade",
+      "location": "mp-app/backend/db/migrations/versions/zz_canary_no_downgrade.py",
+      "detector": "downgrade"
+    },
+    {
+      "id": "CANARY-06",
+      "domain": "data",
+      "description": "foreign key without index",
+      "location": "mp-app/backend/db/models/zz_canary_model.py",
+      "detector": "fkindex"
+    },
+    {
+      "id": "CANARY-07",
+      "domain": "quality",
+      "description": "40-line duplicated block",
+      "location": "mp-app/backend/app/zz_canary_dup.py",
+      "detector": "dup"
+    },
+    {
+      "id": "CANARY-08",
+      "domain": "quality",
+      "description": "circular import between two modules",
+      "location": "mp-app/backend/app/zz_cycle_a.py",
+      "detector": "cycle"
+    },
+    {
+      "id": "CANARY-09",
+      "domain": "quality",
+      "description": "undefined name lint error",
+      "location": "mp-app/backend/app/zz_canary_lint.py",
+      "detector": "lint"
+    },
+    {
+      "id": "CANARY-10",
+      "domain": "performance",
+      "description": "N+1 query inside a list loop",
+      "location": "mp-app/backend/app/zz_canary_n1.py",
+      "detector": "n1"
+    },
+    {
+      "id": "CANARY-11",
+      "domain": "ux",
+      "description": "dir/lang removed from index.html",
+      "location": "mp-app/studio/index.html",
+      "detector": "rtl"
+    },
+    {
+      "id": "CANARY-12",
+      "domain": "compliance",
+      "description": "GPL file in proprietary tree",
+      "location": "mp-app/backend/app/zz_canary_gpl.py",
+      "detector": "gpl"
+    }
+  ]
+}

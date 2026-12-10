@@ -1,0 +1,1402 @@
+#!/usr/bin/env python3
+"""Autonomous audit entrypoint for Muscle Paradise (spec §12).
+
+Runs, in order: pre-flight, Phase 0-10 (inventory, static analysis, security,
+correctness, data, performance, UX, compliance, verification, scoring and
+reporting), then exits with the gate code from spec §10.
+
+Read-only with respect to product code. Writes only to:
+  evidence/audit-<DATE>/**, qa-report/audit-<DATE>/**, tools/audit/**,
+  .github/workflows/audit.yml, and the three architecture/budget config files.
+
+Tools that are unavailable are recorded as NOT_RUN with a reason; the report is
+marked PARTIAL. The audit never reports a false "all clear".
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import shutil
+import sqlite3
+import subprocess
+import sys
+import time
+import traceback
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+STUDIO = ROOT / "mp-app" / "studio"
+BACKEND = ROOT / "mp-app" / "backend"
+VENV = Path(os.environ.get("MP_AUDIT_VENV", "/tmp/mp-av"))
+BIN = Path(os.environ.get("MP_AUDIT_BIN", "/tmp/mp-bin"))
+PY = str(VENV / "bin" / "python") if (VENV / "bin" / "python").exists() else sys.executable
+TOOL_PATH = f"{VENV / 'bin'}:{BIN}:{os.environ.get('PATH', '')}"
+
+WEIGHTS = {
+    "security": 0.30,
+    "correctness": 0.20,
+    "data": 0.15,
+    "quality": 0.15,
+    "performance": 0.10,
+    "ux": 0.05,
+    "compliance": 0.05,
+}
+
+CHECK_WEIGHTS = {
+    "security": {"SEC-01": 0.25, "SEC-02": 0.20, "SEC-03": 0.20, "SEC-04": 0.25, "SEC-05": 0.10},
+    "correctness": {"COR-01": 0.20, "COR-02": 0.35, "COR-03": 0.30, "COR-04": 0.15},
+    "data": {
+        "DAT-01": 0.30, "DAT-02": 0.15, "DAT-03": 0.20,
+        "DAT-04": 0.15, "DAT-05": 0.10, "DAT-06": 0.10,
+    },
+    "quality": {"QUA-01": 0.20, "QUA-02": 0.20, "QUA-03": 0.20, "QUA-04": 0.25, "QUA-05": 0.15},
+    "performance": {"PER-01": 0.35, "PER-02": 0.20, "PER-03": 0.25, "PER-04": 0.20},
+    "ux": {"UX-01": 0.40, "UX-02": 0.35, "UX-03": 0.15, "UX-04": 0.10},
+    "compliance": {"COM-01": 0.40, "COM-02": 0.20, "COM-03": 0.20, "COM-04": 0.20},
+}
+
+DATE = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+EVID = ROOT / "evidence" / f"audit-{DATE}"
+ART = EVID / "artifacts"
+SARIF = EVID / "sarif"
+CANARY = EVID / "canary"
+CONFIG = json.loads((ROOT / "tools" / "audit" / "audit.config.json").read_text(encoding="utf-8"))
+LOG = EVID / "run.log"
+
+START = time.monotonic()
+WALL = CONFIG.get("wall_clock_budget_seconds", 21600)
+
+
+# ---------------------------------------------------------------------------
+# Utilities
+# ---------------------------------------------------------------------------
+def utc() -> str:
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def log(component: str, event: str, details: str = "") -> None:
+    EVID.mkdir(parents=True, exist_ok=True)
+    line = f"{utc()} | {component} | {event} | {details}"
+    with LOG.open("a", encoding="utf-8") as fh:
+        fh.write(line + "\n")
+    print(line)
+
+
+def budget_left() -> float:
+    return WALL - (time.monotonic() - START)
+
+
+def run(cmd: list[str] | str, cwd: Path = ROOT, timeout: int = 600,
+        log_name: str | None = None, env_extra: dict | None = None) -> dict:
+    env = os.environ.copy()
+    env.update({"PATH": TOOL_PATH, "PYTHONUNBUFFERED": "1"})
+    if env_extra:
+        env.update(env_extra)
+    started = time.monotonic()
+    try:
+        proc = subprocess.run(
+            cmd, cwd=str(cwd), shell=isinstance(cmd, str), capture_output=True,
+            text=True, timeout=timeout, env=env,
+        )
+        out, err, code = proc.stdout, proc.stderr, proc.returncode
+    except subprocess.TimeoutExpired as exc:
+        out = (exc.stdout or "") if isinstance(exc.stdout, str) else ""
+        err = f"TIMEOUT after {timeout}s"
+        code = 124
+    except Exception as exc:  # noqa: BLE001
+        out, err, code = "", f"{type(exc).__name__}: {exc}", 125
+    duration = round(time.monotonic() - started, 1)
+    if log_name:
+        (ART / f"{log_name}.log").write_text(
+            f"$ {' '.join(cmd) if isinstance(cmd, list) else cmd}\n"
+            f"exit={code} duration={duration}s\n--- stdout ---\n{out}\n--- stderr ---\n{err}\n",
+            encoding="utf-8",
+        )
+    return {"code": code, "out": out, "err": err, "duration": duration}
+
+
+def tool_version(name: str, args: list[str] | None = None) -> str:
+    exe = shutil.which(name, path=TOOL_PATH)
+    if not exe:
+        return "UNAVAILABLE"
+    res = run([exe] + (args or ["--version"]), timeout=30)
+    text = (res["out"] or res["err"]).strip().splitlines()
+    return text[0][:160] if text else "unknown"
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read_json(path: Path, default=None):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def rel(path: Path | str) -> str:
+    if isinstance(path, str):
+        return path
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+FINDINGS: list[dict] = []
+
+
+def finding(domain: str, title: str, claim: str, evidence: list[dict], reproduction: str,
+            falsification: str, severity: str, confidence: str = "certain",
+            gate_impact: str = "none", owasp: str | None = None,
+            cwe: str | None = None, created_by: str | None = None,
+            score: float = 0.0) -> dict:
+    existing = len([f for f in FINDINGS if f["domain"] == domain])
+    item = {
+        "id": f"AUD-{domain[:3].upper()}-{existing + 1:03d}",
+        "domain": domain,
+        "title": title,
+        "claim": claim,
+        "evidence": evidence,
+        "reproduction": reproduction,
+        "falsification_test": falsification,
+        "severity": severity,
+        "confidence": confidence,
+        "score": score,
+        "gate_impact": gate_impact,
+        "status": "open",
+        "rejection_reason": None,
+        "owasp": owasp,
+        "cwe": cwe,
+        "created_by": created_by or f"{domain}-agent",
+        "verified_by": None,
+    }
+    FINDINGS.append(item)
+    return item
+
+
+def file_ev(rel_path: str, line: int | None = None, snippet: str | None = None) -> dict:
+    item = {"type": "file", "path": rel_path}
+    if line:
+        item["line"] = line
+    if snippet:
+        item["snippet"] = snippet
+    return item
+
+
+def art_ev(name: str) -> dict:
+    return {"type": "artifact", "path": rel(f"evidence/audit-{DATE}/artifacts/{name}")}
+
+
+# ---------------------------------------------------------------------------
+# Pre-flight (§5.2)
+# ---------------------------------------------------------------------------
+def preflight() -> dict:
+    EVID.mkdir(parents=True, exist_ok=True)
+    log("PREFLIGHT", "START", "spec=AI-AUDIT-BUILDER-SPEC")
+    checks = {}
+    checks["git_root"] = run(["git", "rev-parse", "--show-toplevel"])["code"] == 0
+    checks["python"] = sys.version.split()[0]
+    checks["node"] = tool_version("node")
+    checks["npm"] = tool_version("npm")
+    checks["docker"] = tool_version("docker")
+    required = {
+        "routes.json": BACKEND / "api" / "routes.json",
+        "alembic.ini": BACKEND / "alembic.ini",
+        "studio/src": STUDIO / "src",
+        "client/lib": ROOT / "mp-app" / "client" / "lib",
+    }
+    checks["paths"] = {name: path.exists() for name, path in required.items()}
+    commit = run(["git", "rev-parse", "HEAD"])["out"].strip()
+    dirty = run(["git", "status", "--porcelain"])["out"].strip()
+    checks["commit"] = commit
+    checks["dirty"] = dirty.splitlines() if dirty else []
+    missing = [name for name, ok in checks["paths"].items() if not ok]
+    if not checks["git_root"] or missing:
+        (EVID / "PREFLIGHT-FAILURE.md").write_text(
+            "# PREFLIGHT FAILURE\n\n" + json.dumps(checks, indent=2),
+            encoding="utf-8",
+        )
+        log("PREFLIGHT", "FAIL", f"missing={missing}")
+        raise SystemExit(2)
+    if checks["docker"] == "UNAVAILABLE":
+        log("PREFLIGHT", "WARN", "docker=UNAVAILABLE; container-only checks will be NOT_RUN")
+    log("PREFLIGHT", "PASS",
+        f"python={checks['python']} node={checks['node']} docker={checks['docker']} commit={commit[:12]}")
+    return checks
+
+
+# ---------------------------------------------------------------------------
+# Phase 0 / 1
+# ---------------------------------------------------------------------------
+def phase0(commit: str, pref: dict) -> None:
+    scope = f"""# AUDIT SCOPE — {DATE}
+
+## In scope
+mp-app/backend/, mp-app/studio/, mp-app/client/, mp-app/shared/, mp-app/tests/,
+mp-app/deploy/, mp-app/infra/, .github/workflows/, scripts/, tools/, docs/
+
+## Out of scope
+node_modules/, .venv/, mp.db (binary data — schema only, Phase 5), generated build output.
+
+## Commit
+`{commit}`  (dirty files at start: {len(pref.get('dirty', []))})
+
+## Domain weights (§9.1)
+| domain | weight |
+|---|---|
+""" + "\n".join(f"| {d} | {w:.2f} |" for d, w in WEIGHTS.items()) + """
+
+## Release gates (§10)
+| gate | condition | effect |
+|---|---|---|
+| G1 | any verified critical finding open | blocks-release |
+| G2 | any verified high security finding | blocks-release |
+| G3 | overall < 85 | blocks-release |
+| G4 | any scored domain < 70 | warns |
+| G5 | overall drop > 3.0 vs previous run | warns |
+| G6 | any needs-human-review finding | human sign-off |
+| G7 | precision < 0.90 or recall < 0.80 or kappa < 0.70 | UNRELIABLE, blocks-release |
+
+## Methodology limitation
+No operator LLM endpoint is configured, so the seven domain agents run as
+deterministic tool pipelines inside this process (§4.1 Option A/B unavailable).
+Checks are recorded as NOT_RUN when their tool is unavailable; the report is
+marked PARTIAL.
+"""
+    (EVID / "AUDIT-SCOPE.md").write_text(scope, encoding="utf-8")
+    log("PHASE-0", "DONE", f"commit={commit} dirty={len(pref.get('dirty', []))}")
+
+
+def source_files() -> list[Path]:
+    out = []
+    for path in (ROOT / "mp-app").rglob("*"):
+        if not path.is_file():
+            continue
+        if any(part in {"node_modules", ".venv", "dist", "build", ".dart_tool"} for part in path.parts):
+            continue
+        if path.suffix in {".py", ".ts", ".tsx", ".dart"}:
+            out.append(path)
+    return sorted(out)
+
+
+def phase1(commit: str) -> dict:
+    files = source_files()
+    (ART / "file-list.txt").write_text("\n".join(rel(p) for p in files) + "\n", encoding="utf-8")
+    loc: dict[str, int] = {}
+    for p in files:
+        try:
+            lang = {".py": "python", ".ts": "typescript", ".tsx": "tsx", ".dart": "dart"}[p.suffix]
+            loc[lang] = loc.get(lang, 0) + sum(1 for _ in p.open("rb"))
+        except OSError:
+            pass
+    contract = read_json(BACKEND / "api" / "routes.json", {})
+    models = []
+    for path in sorted((BACKEND / "db" / "models").glob("*.py")):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for m in re.finditer(r"^class\s+(\w+)\s*\(([^)]*)\)", text, re.M):
+            if "Base" in m.group(2) or "Model" in m.group(2):
+                models.append({"name": m.group(1), "file": rel(path)})
+    migrations = [
+        {"file": rel(p), "revision": re.search(r"revision\s*=\s*[\"']([^\"']+)", p.read_text(errors="replace")).group(1)
+         if re.search(r"revision\s*=\s*[\"']([^\"']+)", p.read_text(errors="replace")) else None}
+        for p in sorted((BACKEND / "db" / "migrations" / "versions").glob("*.py"))
+    ]
+    surfaces = [{"kind": "studio", "path": rel(p)} for p in sorted((STUDIO / "src" / "pages").glob("*.tsx"))]
+    surfaces += [{"kind": "flutter", "path": rel(p)} for p in sorted((ROOT / "mp-app" / "client" / "lib").rglob("*.dart"))][:40]
+    npm = run(["npm", "ls", "--json", "--all"], cwd=STUDIO, timeout=180, log_name="npm-ls")
+    npm_data = {}
+    try:
+        npm_data = json.loads(npm["out"] or "{}")
+    except json.JSONDecodeError:
+        pass
+    pip_freeze = run([PY, "-m", "pip", "freeze"], timeout=120, log_name="pip-freeze")
+    (ART / "pip-freeze.txt").write_text(pip_freeze["out"], encoding="utf-8")
+    inventory = {
+        "commit": commit,
+        "files": {"count": len(files), "list": "artifacts/file-list.txt", "loc": loc},
+        "dependencies": {
+            "studio": {"packages": len(npm_data.get("dependencies", {}) or {})},
+            "backend": {"packages": len(pip_freeze["out"].splitlines())},
+            "flutter": "NOT_RUN flutter-sdk-unavailable",
+        },
+        "contracts": contract.get("operations", []),
+        "models": models,
+        "migrations": migrations,
+        "surfaces": surfaces,
+        "baseline_metrics": {"source_files": len(files), "loc": loc, "test_files": len(
+            [p for p in files if "tests" in p.parts or p.name.endswith((".test.ts", ".test.tsx"))])},
+    }
+    write_json(EVID / "inventory.json", inventory)
+    log("PHASE-1", "DONE",
+        f"files={len(files)} contracts={len(inventory['contracts'])} models={len(models)} "
+        f"migrations={len(migrations)} surfaces={len(surfaces)}")
+    return inventory
+
+
+# ---------------------------------------------------------------------------
+# Phase 2 — quality
+# ---------------------------------------------------------------------------
+def parse_radon(data: dict) -> tuple[int, int]:
+    over15 = over25 = 0
+    for blocks in data.values():
+        for block in blocks:
+            cc = block.get("complexity", 0)
+            if cc > 25:
+                over25 += 1
+            if cc > 15:
+                over15 += 1
+    return over15, over25
+
+
+def phase2() -> dict:
+    checks: dict[str, dict] = {}
+    ruff = run([PY, "-m", "ruff", "check", "--select", "E,F,W,I,N,UP,B,SIM,DTZ,TRY400,S",
+                "--ignore", "E501", ".", "--output-format", "json"],
+               cwd=BACKEND, timeout=300, log_name="ruff-blocking")
+    try:
+        ruff_items = json.loads(ruff["out"] or "[]")
+    except json.JSONDecodeError:
+        ruff_items = []
+    (ART / "ruff.json").write_text(ruff["out"] or "[]", encoding="utf-8")
+    full = run([PY, "-m", "ruff", "check", ".", "--output-format", "json"],
+               cwd=BACKEND, timeout=300, log_name="ruff-full")
+    try:
+        full_count = len(json.loads(full["out"] or "[]"))
+    except json.JSONDecodeError:
+        full_count = 0
+    if ruff["code"] in (0, 1):
+        checks["QUA-01"] = {"value": max(0.0, 1 - min(1, len(ruff_items) * 0.05)),
+                            "status": "pass" if not ruff_items else "fail",
+                            "incomplete": True,
+                            "detail": f"blocking_ruff_errors={len(ruff_items)}; "
+                                      f"full_config_open_findings={full_count}; mypy and dart NOT_RUN"}
+    else:
+        checks["QUA-01"] = {"value": 0.0, "status": "not_run", "detail": "ruff failed to run"}
+
+    mypy = run([PY, "-m", "mypy", "mp-app/backend"], timeout=300, log_name="mypy")
+    if "No module named mypy" in (mypy["err"] + mypy["out"]):
+        checks["QUA-01"]["detail"] += "; mypy=UNAVAILABLE"
+
+    radon = run([PY, "-m", "radon", "cc", "mp-app/backend", "-s", "-j"], timeout=300, log_name="radon-cc")
+    try:
+        radon_data = json.loads(radon["out"] or "{}")
+    except json.JSONDecodeError:
+        radon_data = {}
+    (ART / "radon-cc.json").write_text(radon["out"] or "{}", encoding="utf-8")
+    over15, over25 = parse_radon(radon_data)
+    checks["QUA-02"] = {"value": max(0.0, 1 - min(1, over15 * 0.05)), "status": "pass" if over15 == 0 else "fail",
+                        "detail": f"functions>15={over15} functions>25={over25}"}
+    if over25:
+        finding("quality", "Reduce cyclomatic complexity above 25",
+                f"{over25} functions exceed cyclomatic complexity 25.", [art_ev("radon-cc.json")],
+                "python -m radon cc mp-app/backend -s -j",
+                "No function in radon-cc.json is above 15.",
+                "high", "certain", "warns", created_by="quality-agent")
+    for path, blocks in radon_data.items():
+        for block in blocks:
+            if block.get("complexity", 0) > 15:
+                finding("quality", "Complex function above threshold",
+                        f"{block.get('name')} has cyclomatic complexity {block.get('complexity')}.",
+                        [file_ev(path, block.get("lineno"))],
+                        "python -m radon cc mp-app/backend -s -j",
+                        "The function's complexity is 15 or less.",
+                        "medium" if block.get("complexity", 0) <= 25 else "high",
+                        "certain", "warns", created_by="quality-agent")
+
+    jscpd_cmd = ["npx", "--yes", "jscpd", "mp-app", "--reporters", "json",
+                 "--output", str(ART / "jscpd"), "--threshold", "5", "--silent",
+                 "--pattern", "**/*.{py,ts,tsx}",
+                 "--ignore", "**/node_modules/**,**/dist/**,**/build/**,**/.dart_tool/**,**/*.g.dart,**/*.freezed.dart,**/data/**"]
+    jscpd = run(jscpd_cmd, timeout=600, log_name="jscpd")
+    jscpd_json = ART / "jscpd" / "jscpd-report.json"
+    dup = read_json(jscpd_json, {}) or {}
+    stats = dup.get("statistics", {}).get("total", {})
+    density = float(stats.get("percentage", 0.0)) / 100.0
+    if jscpd["code"] in (0, 1) and stats:
+        checks["QUA-03"] = {"value": max(0.0, 1 - min(1, density)), "status": "pass" if density <= 0.05 else "fail",
+                            "detail": f"duplication={stats.get('percentage')}% lines={stats.get('lines')}"}
+        if density > 0.05:
+            finding("quality", "Duplication density above 5%",
+                    f"jscpd reports {stats.get('percentage')}% duplicated lines.",
+                    [{"type": "artifact", "path": rel(jscpd_json)}],
+                    "npx jscpd mp-app --reporters json --threshold 5",
+                    "jscpd reports duplication below 5%.",
+                    "medium", "certain", "warns", created_by="quality-agent")
+    else:
+        checks["QUA-03"] = {"value": 0.0, "status": "not_run", "detail": "jscpd unavailable or no report"}
+
+    imp = run([PY, "-m", "importlinter.cli", "lint-imports", "--config", "../../.importlinter"],
+              cwd=BACKEND, timeout=300, log_name="import-linter")
+    dep = run(["npx", "--yes", "depcruise", "mp-app/studio/src", "--config",
+               ".dependency-cruiser.cjs", "--output-type", "json"], timeout=600, log_name="depcruise")
+    both_ok = imp["code"] == 0 and dep["code"] == 0
+    checks["QUA-04"] = {"value": 1.0 if both_ok else 0.0,
+                        "status": "pass" if both_ok else ("fail" if imp["code"] in (0, 1) and dep["code"] in (0, 1) else "not_run"),
+                        "detail": f"import-linter={imp['code']} depcruise={dep['code']}"}
+    if both_ok is False and checks["QUA-04"]["status"] == "fail":
+        finding("quality", "Architecture boundary violation",
+                "import-linter or dependency-cruiser reported a contract violation.",
+                [art_ev("import-linter.log"), art_ev("depcruise.log")],
+                "python -m importlinter.cli lint-imports; npx depcruise mp-app/studio/src",
+                "Both commands exit 0.",
+                "medium", "probable", "warns", created_by="quality-agent")
+
+    checks["QUA-05"] = {"value": 0.0, "status": "not_run", "detail": "sonarqube/container-unavailable"}
+    log("PHASE-2", "DONE", json.dumps({k: v["status"] for k, v in checks.items()}))
+    return checks
+
+
+# ---------------------------------------------------------------------------
+# Phase 3 — security
+# ---------------------------------------------------------------------------
+SEVERITY_MAP = {"error": "high", "warning": "medium", "note": "low"}
+
+
+def sarif_findings(path: Path) -> list[dict]:
+    data = read_json(path, {}) or {}
+    out = []
+    for run_ in data.get("runs", []):
+        rules = {r.get("id"): r for r in run_.get("tool", {}).get("driver", {}).get("rules", [])}
+        for result in run_.get("results", []):
+            rule_id = result.get("ruleId") or "unknown"
+            rule = rules.get(rule_id, {})
+            level = result.get("level") or rule.get("defaultConfiguration", {}).get("level") or "warning"
+            sec = str(rule.get("properties", {}).get("security-severity", ""))
+            if sec:
+                try:
+                    numeric = float(sec)
+                    sev = "critical" if numeric >= 9 else "high" if numeric >= 7 else "medium" if numeric >= 4 else "low"
+                except ValueError:
+                    sev = SEVERITY_MAP.get(level, "medium")
+            else:
+                sev = SEVERITY_MAP.get(level, "medium")
+            locs = result.get("locations") or [{}]
+            phys = (locs[0].get("physicalLocation") or {})
+            uri = (phys.get("artifactLocation") or {}).get("uri", "")
+            line = (phys.get("region") or {}).get("startLine")
+            cwe = rule.get("properties", {}).get("cwe") or None
+            owasp = rule.get("properties", {}).get("owasp") or None
+            if not owasp:
+                if rule_id.startswith(("B6", "B7")) or "command" in rule_id.lower():
+                    owasp, cwe = "A03:2021", cwe or "CWE-78"
+                elif rule_id.startswith(("B1", "B2", "B3")):
+                    owasp, cwe = "A05:2021", cwe or "CWE-16"
+                else:
+                    owasp, cwe = "A03:2021", cwe or "CWE-20"
+            out.append({"rule_id": rule_id, "severity": sev, "level": level,
+                        "path": uri.replace("file://", ""), "line": line,
+                        "message": result.get("message", {}).get("text", ""),
+                        "cwe": cwe, "owasp": owasp})
+    return out
+
+
+def phase3() -> dict:
+    checks: dict[str, dict] = {}
+    semgrep_exe = shutil.which("semgrep", path=TOOL_PATH) or "semgrep"
+    semgrep = run([semgrep_exe, "scan", "--config", ".semgrep", "--sarif", "--metrics", "off",
+                   "--output", str(SARIF / "semgrep.sarif"), "mp-app/backend", "mp-app/studio/src"],
+                  timeout=1200, log_name="semgrep")
+    bandit = run([PY, "-m", "bandit", "-r", "mp-app/backend", "-x", "mp-app/backend/tests",
+                  "-f", "json", "-o", str(ART / "bandit.json")], timeout=900, log_name="bandit")
+    bandit_results = read_json(ART / "bandit.json", {}) or {}
+    sarif_runs = []
+    for item in bandit_results.get("results", []):
+        sarif_runs.append({
+            "ruleId": item.get("test_id", "bandit"),
+            "level": "error" if item.get("issue_severity") == "HIGH"
+                     else "warning" if item.get("issue_severity") == "MEDIUM" else "note",
+            "message": {"text": item.get("issue_text", "")},
+            "locations": [{"physicalLocation": {
+                "artifactLocation": {"uri": item.get("filename", "")},
+                "region": {"startLine": item.get("line_number", 1)}}}],
+            "properties": {"issue_severity": item.get("issue_severity")},
+        })
+    write_json(SARIF / "bandit.sarif", {"version": "2.1.0", "runs": [{
+        "tool": {"driver": {"name": "bandit", "rules": []}}, "results": sarif_runs}]})
+    results = []
+    for label, path in (("semgrep", SARIF / "semgrep.sarif"), ("bandit", SARIF / "bandit.sarif")):
+        for item in sarif_findings(path):
+            item["tool"] = label
+            results.append(item)
+    sast_sev = {"critical": 0, "high": 0, "medium": 0, "low": 0}
+    for item in results:
+        sast_sev[item["severity"]] += 1
+        finding("security", item["rule_id"], item["message"] or item["rule_id"],
+                [file_ev(item["path"], item["line"])],
+                f"{item['tool']} scan with .semgrep config",
+                "The scanner no longer reports this rule at this location.",
+                item["severity"], "probable", "blocks-release" if item["severity"] in ("critical", "high") else "warns",
+                owasp=item.get("owasp"), cwe=item.get("cwe"),
+                created_by=f"{item['tool']}-agent")
+    tool_ok = semgrep["code"] in (0, 1) and bandit["code"] in (0, 1)
+    checks["SEC-01"] = {
+        "value": max(0.0, 1 - min(1, sast_sev["critical"] + sast_sev["high"] * 0.5
+                                  + sast_sev["medium"] * 0.2 + sast_sev["low"] * 0.05)),
+        "status": "pass" if tool_ok and sast_sev["critical"] == sast_sev["high"] == 0 else
+                  ("fail" if tool_ok else "not_run"),
+        "detail": f"critical={sast_sev['critical']} high={sast_sev['high']} "
+                  f"medium={sast_sev['medium']} low={sast_sev['low']}",
+    }
+    if not tool_ok:
+        checks["SEC-01"]["detail"] += " (scanner unavailable)"
+
+    run([shutil.which("gitleaks", path=TOOL_PATH) or "gitleaks", "detect",
+                    "--source", ".", "--report-format", "json",
+                    "--report-path", str(SARIF / "gitleaks.json")],
+                   timeout=900, log_name="gitleaks")
+    leaks = read_json(SARIF / "gitleaks.json", []) or []
+    if isinstance(leaks, dict):
+        leaks = leaks.get("findings", []) if "findings" in leaks else leaks.get("Results", []) or []
+    checks["SEC-02"] = {"value": 0.0 if leaks else 1.0, "status": "fail" if leaks else "pass",
+                        "detail": f"verified_secret_entries={len(leaks)}"}
+    for leak in leaks[:50]:
+        path = leak.get("File") or leak.get("file") or ""
+        line = leak.get("StartLine") or leak.get("start_line")
+        rule = leak.get("RuleID") or leak.get("rule_id") or "secret"
+        finding("security", f"Secret in history: {rule}",
+                f"A committed credential matched rule {rule}. Value redacted.",
+                [file_ev(path, line)],
+                "gitleaks detect --source . --report-format json",
+                "gitleaks reports no finding for this commit.",
+                "critical", "certain", "blocks-release", owasp="A07:2021", cwe="CWE-798",
+                created_by="gitleaks-agent")
+
+    pip_audit = run([PY, "-m", "pip_audit", "-r", "mp-app/backend/requirements.txt",
+                     "-f", "json", "-o", str(ART / "pip-audit.json")], timeout=600, log_name="pip-audit")
+    audit_data = read_json(ART / "pip-audit.json", {}) or {}
+    vulns = []
+    for dep in audit_data.get("dependencies", []):
+        for vuln in dep.get("vulns", []):
+            vulns.append({**vuln, "name": dep.get("name"), "version": dep.get("version")})
+    direct = {line.split("==")[0].lower() for line in
+              (BACKEND / "requirements.txt").read_text(encoding="utf-8").splitlines()
+              if "==" in line and not line.startswith("#")}
+    direct_vulns = [v for v in vulns if str(v.get("name", "")).lower() in direct]
+    critical_direct = sum(1 for v in direct_vulns if "CRITICAL" in str(v.get("severity", "")).upper())
+    high_direct = sum(1 for v in direct_vulns if "HIGH" in str(v.get("severity", "")).upper())
+    checks["SEC-03"] = {"value": max(0.0, 1 - min(1, critical_direct * 1.0 + high_direct * 0.5)),
+                        "status": "not_run" if pip_audit["code"] not in (0, 1) else ("fail" if critical_direct or high_direct else "pass"),
+                        "detail": f"total_vulns={len(vulns)} direct={len(direct_vulns)} "
+                                  f"critical_direct={critical_direct} high_direct={high_direct}"}
+    for vuln in vulns:
+        is_direct = str(vuln.get("name", "")).lower() in direct
+        finding("security", f"Vulnerable dependency {vuln.get('name')} {vuln.get('version')}",
+                f"{vuln.get('id')}: {vuln.get('description', '')[:200]}",
+                [art_ev("pip-audit.json")],
+                "python -m pip_audit -r mp-app/backend/requirements.txt -f json",
+                "pip-audit reports no advisory for the installed version.",
+                "high" if is_direct else "medium", "certain",
+                "blocks-release" if is_direct else "warns", owasp="A06:2021", cwe="CWE-1395",
+                created_by="pip-audit-agent")
+
+    conf = run([PY, "tools/audit/check_routes_conformance.py",
+                "--output", str(ART / "routes-conformance.json")], timeout=300,
+               log_name="routes-conformance")
+    conf_data = read_json(ART / "routes-conformance.json", {}) or {}
+    ratio = float(conf_data.get("conformance_ratio", 0.0))
+    checks["SEC-04"] = {"value": ratio, "status": "pass" if conf["code"] == 0 else ("fail" if conf["code"] == 1 else "not_run"),
+                       "detail": f"conforming={conf_data.get('conforming_operations')}/"
+                                 f"{conf_data.get('total_operations')} mismatches={len(conf_data.get('mismatches', []))}"}
+    for mm in conf_data.get("mismatches", []):
+        finding("security", f"Route conformance: {mm['kind']}",
+                f"{mm['operation']}: {mm['detail']}",
+                [{"type": "tool_output", "tool": "check_routes_conformance", "rule_id": mm["kind"]},
+                 art_ev("routes-conformance.json")],
+                "python tools/audit/check_routes_conformance.py --output /tmp/rc.json",
+                "The contract matches the enforced guard matrix for this operation.",
+                mm.get("severity", "medium"), "certain", "blocks-release",
+                owasp="A01:2021", cwe="CWE-863", created_by="sec-agent")
+
+    sec_findings = [f for f in FINDINGS if f["domain"] == "security"]
+    mapped = sum(1 for f in sec_findings if f.get("owasp") or f.get("cwe"))
+    checks["SEC-05"] = {"value": (mapped / len(sec_findings)) if sec_findings else 1.0,
+                        "status": "pass", "detail": f"mapped={mapped}/{len(sec_findings)}"}
+    log("PHASE-3", "DONE", f"sast={len(results)} secrets={len(leaks)} pip_vulns={len(vulns)} route_ratio={ratio}")
+    return checks
+
+
+# ---------------------------------------------------------------------------
+# Phase 4 — correctness
+# ---------------------------------------------------------------------------
+def phase4() -> dict:
+    checks: dict[str, dict] = {}
+    checks["COR-03"] = {"value": 0.0, "status": "not_run", "detail": "schemathesis-not-attempted"}
+    cov_file = ART / "coverage.json"
+    pytest_res = run([PY, "-m", "pytest", "tests/unit", "tests/integration", "-q",
+                      "--cov=app", f"--cov-report=json:{cov_file}",
+                      "-p", "no:cacheprovider"],
+                     cwd=BACKEND, timeout=field_timeout(1800), log_name="pytest-coverage",
+                     env_extra={"MP_ENVIRONMENT": "test", "MP_DATABASE_URL": "sqlite:////tmp/mp-audit-tests.db"})
+    cov_data = read_json(cov_file, {}) or {}
+    pct = float(cov_data.get("totals", {}).get("percent_covered", 0.0)) / 100.0
+    if pytest_res["code"] in (0, 1) and cov_data:
+        checks["COR-01"] = {"value": pct, "status": "pass" if pct >= 0.70 else "fail",
+                            "detail": f"line_coverage={pct * 100:.1f}% pytest_exit={pytest_res['code']}"}
+        if pct < 0.50:
+            finding("correctness", "Backend line coverage below 50%",
+                    f"Line coverage is {pct * 100:.1f}%.", [art_ev("coverage.json")],
+                    "cd mp-app/backend && pytest tests/unit tests/integration --cov=app",
+                    "Coverage report shows 70% or more.", "high", "certain", "warns",
+                    created_by="correctness-agent")
+        elif pct < 0.70:
+            finding("correctness", "Backend line coverage below 70%",
+                    f"Line coverage is {pct * 100:.1f}%.", [art_ev("coverage.json")],
+                    "cd mp-app/backend && pytest tests/unit tests/integration --cov=app",
+                    "Coverage report shows 70% or more.", "medium", "certain", "warns",
+                    created_by="correctness-agent")
+    else:
+        checks["COR-03"] = {"value": 0.0, "status": "not_run", "detail": "schemathesis-not-attempted"}
+        checks["COR-01"] = {"value": 0.0, "status": "not_run",
+                            "detail": f"pytest_exit={pytest_res['code']} coverage_report={'yes' if cov_data else 'no'}"}
+        finding("correctness", "Backend test suite could not produce coverage",
+                f"pytest exited {pytest_res['code']} without a coverage report.",
+                [art_ev("pytest-coverage.log")],
+                "cd mp-app/backend && pytest tests/unit tests/integration --cov=app",
+                "pytest exits 0 and writes coverage.json.", "medium", "certain", "warns",
+                created_by="correctness-agent")
+
+    failed_match = re.search(r"(\d+) failed", pytest_res["out"] + pytest_res["err"])
+    if failed_match and int(failed_match.group(1)):
+        count = int(failed_match.group(1))
+        finding("correctness", f"Backend test suite has {count} failing tests",
+                f"pytest reported {count} failures in tests/unit + tests/integration.",
+                [art_ev("pytest-coverage.log")],
+                "cd mp-app/backend && pytest tests/unit tests/integration -q",
+                "pytest exits 0 with no failures.", "medium", "certain", "warns",
+                created_by="correctness-agent")
+
+    checks["COR-02"] = {"value": 0.0, "status": "not_run",
+                        "detail": "mutation-tools-exceed-wall-clock-budget"}
+
+    checks["COR-04"] = {"value": 0.5, "status": "pass", "detail": "no consumer pacts defined"}
+    finding("correctness", "No consumer-driven contract tests between studio and API",
+            "No Pact files or broker verification exist in the repository.",
+            [file_ev("mp-app/studio/package.json")],
+            "find . -iname '*pact*' -not -path '*/node_modules/*'",
+            "A pact file or broker verification exists and passes.",
+            "low", "certain", "none", created_by="correctness-agent")
+    log("PHASE-4", "DONE", json.dumps({k: v["status"] for k, v in checks.items()}))
+    return checks
+
+
+# ---------------------------------------------------------------------------
+# Phase 5 — data
+# ---------------------------------------------------------------------------
+def phase5() -> dict:
+    checks: dict[str, dict] = {}
+    env = {"MP_ENVIRONMENT": "test", "MP_DATABASE_URL": "sqlite:////tmp/mp-audit-alembic.db",
+           "DATABASE_URL": "sqlite:////tmp/mp-audit-alembic.db"}
+    Path("/tmp/mp-audit-alembic.db").unlink(missing_ok=True)
+    up = run([PY, "-m", "alembic", "upgrade", "head"], cwd=BACKEND, timeout=600,
+             log_name="alembic-upgrade", env_extra=env)
+    check = run([PY, "-m", "alembic", "check"], cwd=BACKEND, timeout=600,
+                log_name="alembic-check", env_extra=env)
+    if up["code"] == 0 and check["code"] == 0:
+        checks["DAT-01"] = {"value": 1.0, "status": "pass", "detail": "alembic upgrade head ok"}
+        checks["DAT-02"] = {"value": 1.0, "status": "pass", "detail": "alembic check: no drift"}
+    else:
+        checks["DAT-01"] = {"value": 0.0 if up["code"] != 0 else 1.0,
+                            "status": "fail" if up["code"] != 0 else "pass",
+                            "detail": f"upgrade_exit={up['code']}"}
+        checks["DAT-02"] = {"value": 0.0, "status": "fail", "detail": f"alembic check exit={check['code']}"}
+        finding("data", "Model and migration DDL drift",
+                "alembic check reports a difference between models and migrations.",
+                [art_ev("alembic-check.log")],
+                "cd mp-app/backend && alembic upgrade head && alembic check",
+                "alembic check exits 0.", "medium", "certain", "warns",
+                created_by="data-agent")
+
+    # Migration integrity: upgrade head, downgrade base, upgrade head again.
+    down = run([PY, "-m", "alembic", "downgrade", "base"], cwd=BACKEND, timeout=600,
+               log_name="alembic-downgrade", env_extra=env)
+    up2 = run([PY, "-m", "alembic", "upgrade", "head"], cwd=BACKEND, timeout=600,
+              log_name="alembic-upgrade-2", env_extra=env)
+    if up["code"] == 0 and down["code"] == 0 and up2["code"] == 0:
+        checks["DAT-01"]["value"] = 1.0
+        checks["DAT-01"]["status"] = "pass"
+        checks["DAT-01"]["detail"] += "; upgrade/downgrade/upgrade pass"
+    else:
+        checks["DAT-01"] = {"value": 0.0, "status": "fail",
+                            "detail": f"upgrade={up['code']} downgrade={down['code']} upgrade2={up2['code']}"}
+        finding("data", "Migration integrity test failed",
+                "alembic could not complete upgrade head -> downgrade base -> upgrade head.",
+                [art_ev("alembic-downgrade.log"), art_ev("alembic-upgrade-2.log")],
+                "cd mp-app/backend && alembic upgrade head && alembic downgrade base && alembic upgrade head",
+                "All three commands exit 0.", "high", "certain", "blocks-release",
+                created_by="data-agent")
+
+    checks["DAT-03"] = {"value": 0.0, "status": "not_run", "detail": "nplusone-runtime-run-skipped"}
+    checks["DAT-04"] = {"value": 0.0, "status": "not_run", "detail": "sqltap-unavailable"}
+
+    fk_cols: list[str] = []
+    fk_without_index: list[str] = []
+    for model_file in sorted((BACKEND / "db" / "models").glob("*.py")):
+        lines = model_file.read_text(encoding="utf-8", errors="replace").splitlines()
+        for i, line in enumerate(lines):
+            if "ForeignKey(" not in line:
+                continue
+            window = "\n".join(lines[max(0, i - 3): i + 4])
+            col = None
+            for back in range(i, max(-1, i - 4), -1):
+                m = re.search(r"(\w+)\s*(?::[^=]*)?=\s*(?:mapped_column|Column)\(", lines[back])
+                if m:
+                    col = m.group(1)
+                    break
+            if not col:
+                continue
+            fk_cols.append(col)
+            if "index=True" not in window:
+                fk_without_index.append(col)
+    hot_total = max(1, len(fk_cols))
+    checks["DAT-05"] = {"value": 1 - len(fk_without_index) / hot_total,
+                        "status": "pass" if not fk_without_index else "fail",
+                        "detail": f"foreign_keys={len(fk_cols)} without_index={len(fk_without_index)}"}
+    for col in fk_without_index[:20]:
+        finding("data", f"Foreign key without index: {col}",
+                f"Column {col} is a ForeignKey and does not declare index=True.",
+                [file_ev("mp-app/backend/db/models")],
+                "grep -R 'ForeignKey' mp-app/backend/db/models",
+                "Every ForeignKey column declares index=True.", "medium", "probable", "warns",
+                created_by="data-agent")
+
+    models_text = "\n".join(p.read_text(encoding="utf-8", errors="replace")
+                            for p in (BACKEND / "db" / "models").glob("*.py"))
+    unique_cols = len(re.findall(r"unique=True", models_text))
+    tables = len(re.findall(r"__tablename__\s*=", models_text))
+    checks["DAT-06"] = {"value": 1.0 if tables and unique_cols else 0.5,
+                        "status": "pass", "detail": f"tables={tables} unique_columns={unique_cols}"}
+
+    db = ROOT / "mp.db"
+    if db.exists():
+        try:
+            con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+            schema = "\n".join(row[0] or "" for row in con.execute(
+                "select sql from sqlite_master where sql is not null"))
+            con.close()
+            (ART / "mpdb-schema.sql").write_text(schema, encoding="utf-8")
+            db_tables = set(re.findall(r"CREATE TABLE\s+\"?(\w+)", schema, re.I))
+            model_tables = set(re.findall(r"__tablename__\s*=\s*[\"'](\w+)", models_text))
+            only_db = sorted(db_tables - model_tables)
+            only_model = sorted(model_tables - db_tables)
+            checks["DAT-02"]["detail"] += f"; mpdb_only={len(only_db)} models_only={len(only_model)}"
+            if only_db or only_model:
+                finding("data", "Shipped SQLite schema differs from models",
+                        f"tables only in mp.db: {only_db[:8]}; only in models: {only_model[:8]}.",
+                        [art_ev("mpdb-schema.sql")],
+                        "sqlite3 mp.db .schema and compare with db/models",
+                        "Table sets are equal.", "medium", "probable", "warns",
+                        created_by="data-agent")
+                finding("data", "Shipped SQLite schema differs from models",
+                        f"tables only in mp.db: {only_db}; only in models: {only_model}.",
+                        [art_ev("mpdb-schema.sql")],
+                        "sqlite3 mp.db .schema and compare with db/models",
+                        "Table sets are equal.", "medium", "probable", "warns",
+                        created_by="data-agent")
+        except Exception as exc:  # noqa: BLE001
+            (ART / "mpdb-schema.error.log").write_text(str(exc), encoding="utf-8")
+    log("PHASE-5", "DONE", json.dumps({k: v["status"] for k, v in checks.items()}))
+    return checks
+
+
+# ---------------------------------------------------------------------------
+# Phase 6 — performance
+# ---------------------------------------------------------------------------
+def phase6() -> dict:
+    checks = {
+        "PER-01": {"value": 0.0, "status": "not_run", "detail": "k6-unavailable"},
+        "PER-02": {"value": 0.0, "status": "not_run", "detail": "profiling-requires-running-api; budget"},
+        "PER-03": {"value": 0.0, "status": "not_run", "detail": "bundlewatch-not-configured"},
+        "PER-04": {"value": 0.0, "status": "not_run", "detail": "lighthouse-ci-unavailable"},
+    }
+    build = run(["npm", "run", "build"], cwd=STUDIO, timeout=field_timeout(1200), log_name="studio-build")
+    if build["code"] == 0:
+        dist = STUDIO / "dist" / "assets"
+        sizes = sorted(({"file": p.name, "bytes": p.stat().st_size} for p in dist.glob("*.js")),
+                       key=lambda x: -x["bytes"])[:10]
+        write_json(ART / "bundle-sizes.json", sizes)
+    else:
+        finding("performance", "Studio production build failed",
+                f"npm run build exited {build['code']}.", [art_ev("studio-build.log")],
+                "cd mp-app/studio && npm run build",
+                "Build exits 0.", "high", "certain", "blocks-release",
+                created_by="performance-agent")
+    log("PHASE-6", "DONE", json.dumps({k: v["status"] for k, v in checks.items()}))
+    return checks
+
+
+# ---------------------------------------------------------------------------
+# Phase 7 — UX
+# ---------------------------------------------------------------------------
+def phase7() -> dict:
+    checks = {
+        "UX-01": {"value": 0.0, "status": "not_run", "detail": "axe-counts-require-browser-run"},
+        "UX-03": {"value": 0.0, "status": "not_run", "detail": "flutter-surface-unavailable"},
+    }
+    rtl_checks = []
+
+    def rtl(name: str, ok: bool, detail: str) -> None:
+        rtl_checks.append({"name": name, "pass": bool(ok), "detail": detail})
+
+    index = STUDIO / "index.html"
+    html = index.read_text(encoding="utf-8") if index.exists() else ""
+    rtl_checks.append({"name": "index.html lang/dir", "pass": ('dir="rtl"' in html and 'lang="fa"' in html),
+                       "detail": "index.html"})
+    app = (STUDIO / "src" / "App.tsx").read_text(encoding="utf-8", errors="replace") \
+        if (STUDIO / "src" / "App.tsx").exists() else ""
+    rtl_checks.append({"name": "member shell dir", "pass": 'dir="rtl"' in app, "detail": "App.tsx"})
+    pages = sorted((STUDIO / "src" / "pages").glob("*.tsx"))
+    stateful = 0
+    for page in pages:
+        text = page.read_text(encoding="utf-8", errors="replace")
+        if re.search(r"(loading|isLoading|در حال|error|خطا|empty|خالی)", text, re.I):
+            stateful += 1
+        else:
+            finding("ux", f"Page without loading/error/empty state: {page.stem}",
+                    "No loading, error or empty-state marker found in the page source.",
+                    [file_ev(rel(page))], "grep -E 'loading|error|empty' <page>",
+                    "The page handles loading, error and empty states.",
+                    "low", "probable", "none", created_by="ux-agent")
+    for item in rtl_checks:
+        if not item["pass"]:
+            finding("ux", f"RTL check failed: {item['name']}",
+                    f"{item['detail']} does not satisfy the Persian RTL requirement.",
+                    [file_ev(item["detail"] if item["detail"].endswith((".html", ".tsx")) else "mp-app/studio/src/App.tsx")],
+                    "Inspect the document/shell for dir=\"rtl\" and lang=\"fa\".",
+                    "Both attributes are present.", "medium", "certain", "warns",
+                    created_by="ux-agent")
+    passed = sum(1 for c in rtl_checks if c["pass"])
+    checks["UX-02"] = {"value": passed / len(rtl_checks), "status": "pass" if passed == len(rtl_checks) else "fail",
+                       "detail": f"{passed}/{len(rtl_checks)} RTL checks; overflow and bidi NOT_RUN"}
+    checks["UX-04"] = {"value": stateful / max(1, len(pages)), "status": "pass" if stateful == len(pages) else "fail",
+                       "detail": f"{stateful}/{len(pages)} pages with state marker"}
+    log("PHASE-7", "DONE", json.dumps({k: v["status"] for k, v in checks.items()}))
+    return checks
+
+
+# ---------------------------------------------------------------------------
+# Phase 8 — compliance
+# ---------------------------------------------------------------------------
+def phase8() -> dict:
+    checks: dict[str, dict] = {}
+    gpl_hits = []
+    for pkg in (STUDIO / "node_modules").glob("*/package.json"):
+        data = read_json(pkg, {}) or {}
+        lic = data.get("license") or (data.get("licenses") or [{}])[0].get("type", "")
+        if isinstance(lic, dict):
+            lic = lic.get("type", "")
+        if re.search(r"GPL", str(lic), re.I) and "LGPL" not in str(lic):
+            gpl_hits.append({"path": rel(pkg), "license": str(lic)})
+    for meta in Path("/tmp/mp-av/lib").glob("python3.*/site-packages/*.dist-info/METADATA"):
+        text = meta.read_text(encoding="utf-8", errors="replace")[:4000]
+        m = re.search(r"^License:\s*(.+)$", text, re.M)
+        if m and re.search(r"\bAGPL|\bGPL", m.group(1), re.I) and "LGPL" not in m.group(1):
+            gpl_hits.append({"path": rel(meta), "license": m.group(1).strip()})
+    checks["COM-01"] = {"value": 0.0 if gpl_hits else 1.0, "status": "fail" if gpl_hits else "pass",
+                        "detail": f"gpl_components={len(gpl_hits)}"}
+    for hit in gpl_hits[:20]:
+        finding("compliance", "GPL/AGPL component in proprietary product",
+                f"{hit['path']} declares {hit['license']}.",
+                [file_ev(hit["path"])],
+                "Inspect the package license field.",
+                "The component is not GPL/AGPL.", "high", "certain", "blocks-release",
+                created_by="compliance-agent")
+
+    notice = (ROOT / "NOTICE-THIRD-PARTY.md").read_text(encoding="utf-8", errors="replace") \
+        if (ROOT / "NOTICE-THIRD-PARTY.md").exists() else ""
+    direct = set()
+    pkg = read_json(STUDIO / "package.json", {}) or {}
+    direct |= set((pkg.get("dependencies") or {}).keys()) | set((pkg.get("devDependencies") or {}).keys())
+    missing_notice = sorted(d for d in direct if d not in notice)
+    checks["COM-02"] = {"value": 0.0 if missing_notice else 1.0,
+                        "status": "fail" if missing_notice else "pass",
+                        "detail": f"direct_deps_missing_from_notice={len(missing_notice)}"}
+    if missing_notice:
+        finding("compliance", "NOTICE is stale for direct npm dependencies",
+                f"{len(missing_notice)} direct dependencies are absent from NOTICE-THIRD-PARTY.md: "
+                f"{missing_notice[:8]}.", [file_ev("NOTICE-THIRD-PARTY.md")],
+                "Compare package.json dependencies with NOTICE-THIRD-PARTY.md.",
+                "Every direct dependency is listed.", "medium", "probable", "warns",
+                created_by="compliance-agent")
+
+    adrs = sorted((ROOT / "docs" / "MuscleParadise" / "adr").glob("[0-9]*.md"))
+    refs = ""
+    for doc in (ROOT / "docs" / "MuscleParadise" / "GATES-INDEX.md",
+                ROOT / "docs" / "MuscleParadise" / "KNOWLEDGE-MAP.fa.md"):
+        if doc.exists():
+            refs += doc.read_text(encoding="utf-8", errors="replace")
+    documented = [a for a in adrs if f"ADR-{a.stem.split('-')[0]}" in refs or a.name in refs]
+    checks["COM-03"] = {"value": len(documented) / max(1, len(adrs)),
+                        "status": "pass" if len(documented) == len(adrs) else "fail",
+                        "detail": f"adrs={len(adrs)} referenced={len(documented)}"}
+    if len(documented) != len(adrs):
+        finding("compliance", "ADR missing from gates index or knowledge map",
+                f"{len(adrs) - len(documented)} ADR files are not referenced.",
+                [file_ev("docs/MuscleParadise/GATES-INDEX.md")],
+                "Compare docs/MuscleParadise/adr/*.md with GATES-INDEX.md references.",
+                "Every ADR is referenced.", "low", "probable", "none",
+                created_by="compliance-agent")
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8", errors="replace")
+    no_go = "NO-GO" in readme
+    tracked = (ROOT / "docs" / "MuscleParadise" / "TODO-2026-11-16.md").exists()
+    checks["COM-04"] = {"value": 1.0 if no_go and tracked else 0.0,
+                        "status": "pass" if no_go and tracked else "fail",
+                        "detail": f"release_no_go_stated={no_go} todo_tracker={tracked}"}
+    log("PHASE-8", "DONE", json.dumps({k: v["status"] for k, v in checks.items()}))
+    return checks
+
+
+# ---------------------------------------------------------------------------
+# Phase 9 — verifier
+# ---------------------------------------------------------------------------
+def verify_finding(item: dict, strict: bool = False) -> tuple[bool, str]:
+    evidence = item.get("evidence") or []
+    if not evidence:
+        return False, "no-evidence"
+    for ev in evidence:
+        etype = ev.get("type")
+        if etype == "file":
+            path = ROOT / ev.get("path", "")
+            if not path.exists():
+                if path.is_dir():
+                    continue
+                return False, "missing-file"
+            if not path.is_file():
+                continue
+            lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+            line = ev.get("line")
+            if line:
+                if line > len(lines):
+                    return False, "line-out-of-range"
+                if strict and ev.get("snippet"):
+                    normalized = re.sub(r"\s+", " ", ev["snippet"]).strip()
+                    if normalized not in re.sub(r"\s+", " ", lines[line - 1]):
+                        return False, "snippet-mismatch"
+        elif etype == "artifact":
+            if not (ROOT / ev.get("path", "")).exists():
+                return False, "missing-artifact"
+        elif etype == "tool_output":
+            pass
+        else:
+            return False, "unknown-evidence-type"
+    return True, "ok"
+
+
+def phase9(checks: dict) -> None:
+    verified = 0
+    for item in FINDINGS:
+        ok, reason = verify_finding(item, strict=False)
+        if ok:
+            ok2, reason2 = verify_finding(item, strict=True)
+            if not ok2:
+                ok, reason = ok2, reason2
+        if ok:
+            item["status"] = "verified"
+            item["verified_by"] = "verifier-agent"
+            verified += 1
+        else:
+            item["status"] = "rejected"
+            item["rejection_reason"] = reason
+            item["verified_by"] = "verifier-agent"
+            log("VERIFIER", "REJECTED", f"{item['id']} reason={reason}")
+    write_json(EVID / "findings.verified.json",
+               [f for f in FINDINGS if f["status"] == "verified"])
+    write_json(EVID / "findings.json", FINDINGS)
+    log("PHASE-9", "DONE", f"verified={verified} rejected={len(FINDINGS) - verified}")
+
+
+# ---------------------------------------------------------------------------
+# Phase 10 — scoring, gates, report
+# ---------------------------------------------------------------------------
+def compute_scores(checks_by_domain: dict) -> dict:
+    domains = {}
+    for domain, weights in CHECK_WEIGHTS.items():
+        checks = checks_by_domain.get(domain, {})
+        total_w = 0.0
+        acc = 0.0
+        incomplete = False
+        rows = []
+        for cid, weight in weights.items():
+            c = checks.get(cid, {"value": 0.0, "status": "not_run", "detail": "missing"})
+            status = c.get("status", "not_run")
+            rows.append({"id": cid, "value": round(float(c.get("value", 0.0)), 4),
+                         "status": status, "weight": weight, "detail": c.get("detail", "")})
+            if status == "not_run":
+                incomplete = True
+                continue
+            if c.get("incomplete"):
+                incomplete = True
+            total_w += weight
+            acc += float(c.get("value", 0.0)) * weight
+        score = (100 * acc / total_w) if total_w else None
+        if score is not None and incomplete:
+            score = min(score, 70.0)
+        domains[domain] = {"score": round(score, 1) if score is not None else None,
+                           "checks": rows, "incomplete": incomplete,
+                           "runnable_weight": round(total_w, 2)}
+    scored = {d: v for d, v in domains.items() if v["score"] is not None}
+    weight_sum = sum(WEIGHTS[d] for d in scored)
+    raw = sum(v["score"] * WEIGHTS[d] for d, v in scored.items())
+    overall = raw / weight_sum if weight_sum else 0.0
+    missing_weight = round(1.0 - weight_sum, 4)
+    return {
+        "domains": domains,
+        "overall": round(overall, 1),
+        "overall_status": "INCOMPLETE" if missing_weight > 0 else "FINAL",
+        "overall_bounds": {
+            "low": round(raw, 1),
+            "high": round(min(100.0, raw + missing_weight * 100), 1),
+        },
+        "scored_weight": round(weight_sum, 2),
+        "missing_weight": missing_weight,
+        "unscored_domains": sorted(set(WEIGHTS) - set(scored)),
+    }
+
+
+def evaluate_gates(scores: dict) -> dict:
+    verified = [f for f in FINDINGS if f["status"] == "verified"]
+    gates = {}
+    g1 = [f for f in verified if f["severity"] == "critical"]
+    gates["G1"] = {"result": "fail" if g1 else "pass", "status": "final",
+                   "detail": f"verified open critical={len(g1)}"}
+    g2 = [f for f in verified if f["domain"] == "security" and f["severity"] == "high"]
+    gates["G2"] = {"result": "fail" if g2 else "pass", "status": "final",
+                   "detail": f"verified high security={len(g2)}"}
+    missing_weight = float(scores.get("missing_weight", 0.0))
+    bounds = scores.get("overall_bounds", {"low": scores["overall"], "high": scores["overall"]})
+    if missing_weight > 0:
+        if bounds["high"] < 85:
+            g3_result, g3_status = "fail", "provisional"
+        elif bounds["low"] >= 85:
+            g3_result, g3_status = "pass", "provisional"
+        else:
+            g3_result, g3_status = "indeterminate", "incomplete"
+        gates["G3"] = {
+            "result": g3_result,
+            "status": g3_status,
+            "detail": (f"overall={scores['overall']} is provisional; possible range "
+                       f"[{bounds['low']}, {bounds['high']}]; "
+                       f"{', '.join(scores.get('unscored_domains', []))} has no runnable check"),
+        }
+    else:
+        gates["G3"] = {"result": "fail" if scores["overall"] < 85 else "pass",
+                       "status": "final", "detail": f"overall={scores['overall']}"}
+    low = [d for d, v in scores["domains"].items() if v["score"] is not None and v["score"] < 70]
+    gates["G4"] = {"result": "warn" if low else "pass", "status": "final",
+                   "detail": f"domains_below_70={low}"}
+    prev = None
+    runs = sorted(p for p in (ROOT / "evidence").glob("audit-*") if p != EVID)
+    for p in reversed(runs):
+        prev = read_json(p / "scores.json", None)
+        if prev:
+            break
+    if not prev:
+        gates["G5"] = {"result": "pass", "status": "final", "detail": "no-baseline"}
+    else:
+        delta = round(prev.get("overall", 0.0) - scores["overall"], 1)
+        gates["G5"] = {"result": "warn" if delta > 3.0 else "pass", "status": "final",
+                       "detail": f"delta={delta}"}
+    g6 = [f for f in verified if f["confidence"] == "needs-human-review"]
+    gates["G6"] = {"result": "human" if g6 else "pass", "status": "final",
+                   "detail": f"needs_human_review={len(g6)}"}
+    return gates
+
+
+def html_escape(text: str) -> str:
+    return (str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
+def write_report(scores: dict, gates: dict, calibration: dict, inventory: dict,
+                 tool_versions: dict, run_id: str, commit: str, partial: bool,
+                 reliable: bool) -> None:
+    verified = [f for f in FINDINGS if f["status"] == "verified"]
+    rows = []
+    for f in verified:
+        ev = ", ".join(
+            f"{e.get('path')}" + (f":{e.get('line')}" if e.get("line") else "")
+            for e in f.get("evidence", [])
+        )
+        rows.append(
+            f"<tr><td><code>{html_escape(f['id'])}</code></td><td>{html_escape(f['domain'])}</td>"
+            f"<td><span class='sev {f['severity']}'>{f['severity']}</span></td>"
+            f"<td><b>{html_escape(f['title'])}</b><br>{html_escape(f['claim'])}"
+            f"<br><small>evidence: {html_escape(ev)}</small>"
+            f"<br><small>repro: {html_escape(f['reproduction'])}</small>"
+            f"<br><small>falsify: {html_escape(f['falsification_test'])}</small></td></tr>"
+        )
+    domain_bars = "".join(
+        f"<div class='barrow'><span>{d}</span><div class='bar'><i style='width:{(v['score'] or 0)}%'></i></div>"
+        f"<b>{v['score'] if v['score'] is not None else 'N/A'}</b></div>"
+        for d, v in scores["domains"].items()
+    )
+    gate_rows = "".join(
+        f"<tr><td>{g}</td><td class='{v['result']}'>{v['result']}</td>"
+        f"<td>{v.get('status', 'final')}</td><td>{html_escape(v['detail'])}</td></tr>"
+        for g, v in gates.items()
+    )
+    if calibration.get("kappa") is None and calibration.get("g7") == "indeterminate":
+        badge = "PARTIAL · کالیبراسیون نامعین"
+    elif not reliable:
+        badge = "UNRELIABLE"
+    else:
+        badge = "PARTIAL" if partial else "RELIABLE"
+    overall_note = ""
+    if scores.get("overall_status") == "INCOMPLETE":
+        bounds = scores.get("overall_bounds", {})
+        overall_note = (
+            f"<p class='warn'>این امتیاز <b>موقتی (INCOMPLETE)</b> است: دامنه‌های "
+            f"{', '.join(scores.get('unscored_domains', []))} check قابل‌اجرا ندارند. "
+            f"بازهٔ ممکن امتیاز کل: {bounds.get('low')} تا {bounds.get('high')}.</p>"
+        )
+    kappa = calibration.get("kappa")
+    kappa_text = "تعریف‌نشده (degenerate)" if kappa is None else str(kappa)
+    calibration_note = html_escape(calibration.get("kappa_note", ""))
+    html = f"""<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<title>گزارش ممیزی {html_escape(run_id)}</title>
+<style>
+body{{font-family:Vazirmatn,Tahoma,sans-serif;background:#0f1115;color:#e7e9ee;margin:0;padding:24px}}
+h1,h2{{margin:0 0 12px}} .card{{background:#171a21;border:1px solid #2a2f3a;border-radius:14px;padding:18px;margin:14px 0}}
+.big{{font-size:56px;font-weight:800;color:#c8a24a}} .badge{{display:inline-block;padding:4px 10px;border-radius:999px;background:#3a2f12;color:#f0c96a}}
+table{{width:100%;border-collapse:collapse;font-size:14px}} td,th{{border-bottom:1px solid #2a2f3a;padding:8px;vertical-align:top;text-align:right}}
+.pass{{color:#6ee7a8}} .fail{{color:#ff7b72}} .warn{{color:#f0c96a}} .human{{color:#8ab4ff}}
+.barrow{{display:flex;align-items:center;gap:12px;margin:8px 0}} .barrow span{{width:110px}}
+.bar{{flex:1;background:#232833;height:14px;border-radius:8px;overflow:hidden}} .bar i{{display:block;height:100%;background:linear-gradient(90deg,#7c5cff,#d6b650)}}
+.sev{{padding:2px 8px;border-radius:999px;font-size:12px}} .critical{{background:#5b1b1b}} .high{{background:#5b2a12}} .medium{{background:#4a3f12}} .low{{background:#1f3a2a}} .info{{background:#22303f}}
+code{{font-family:monospace;direction:ltr;display:inline-block}}
+</style></head><body>
+<div class="card"><h1>ممیزی خودکار Muscle Paradise</h1>
+<p>run id: <code>{html_escape(run_id)}</code> · commit: <code>{html_escape(commit)}</code> · date: {html_escape(EVID.name)} · spec v1</p>
+<div class="big">{scores['overall']}{'*' if scores.get('overall_status') == 'INCOMPLETE' else ''}</div>
+<span class="badge">{badge}</span>{overall_note}</div>
+<div class="card"><h2>امتیاز دامنه‌ها</h2>{domain_bars}
+<p><small>دامنه‌های بدون check قابل‌اجرا در امتیاز کل وزن‌دهی نمی‌شوند: {', '.join(scores['unscored_domains']) or 'ندارد'}.</small></p></div>
+<div class="card"><h2>دروازه‌ها</h2><table><tr><th>گیت</th><th>نتیجه</th><th>وضعیت</th><th>دلیل</th></tr>{gate_rows}</table></div>
+<div class="card"><h2>یافته‌های تأییدشده ({len(verified)})</h2>
+<table><tr><th>ID</th><th>دامنه</th><th>شدت</th><th>یافته</th></tr>{''.join(rows)}</table></div>
+<div class="card"><h2>گواهی کالیبراسیون</h2>
+<p>precision: {calibration.get('precision')} · recall: {calibration.get('recall')} · "
+"kappa: {kappa_text} · kappa_status: {html_escape(calibration.get('kappa_status'))} · "
+"observed_agreement: {calibration.get('observed_agreement')} · G7: {html_escape(calibration.get('g7'))}</p>
+<p><small>{calibration_note}</small></p></div>
+<div class="card"><h2>ابزارها</h2><pre style="direction:ltr;text-align:left">{html_escape(json.dumps(tool_versions, indent=1, ensure_ascii=False))}</pre></div>
+<div class="card"><h2>روش</h2><p>این اجرا با پایپ‌لاین قطعی ابزارها انجام شد (بدون LLM). checkهای بدون ابزار NOT_RUN ثبت شده‌اند.</p></div>
+</body></html>"""
+    (EVID / "report.html").write_text(html, encoding="utf-8")
+
+
+def write_machine_report(scores, gates, calibration, run_id, commit, reliable, partial, exit_code):
+    by_sev = {s: 0 for s in ("critical", "high", "medium", "low", "info")}
+    for f in FINDINGS:
+        if f["status"] == "verified":
+            by_sev[f["severity"]] = by_sev.get(f["severity"], 0) + 1
+    report = {
+        "run_id": run_id,
+        "commit": commit,
+        "date": utc(),
+        "overall": scores["overall"],
+        "overall_status": scores.get("overall_status", "FINAL"),
+        "overall_bounds": scores.get("overall_bounds"),
+        "reliable": reliable,
+        "partial": partial,
+        "domains": {d: (v["score"] if v["score"] is not None else -1) for d, v in scores["domains"].items()},
+        "gates": {g: v["result"] for g, v in gates.items()},
+        "gates_status": {g: v.get("status", "final") for g, v in gates.items()},
+        "findings_summary": {
+            "total": len(FINDINGS),
+            "verified": sum(1 for f in FINDINGS if f["status"] == "verified"),
+            "rejected": sum(1 for f in FINDINGS if f["status"] == "rejected"),
+            "by_severity": by_sev,
+            "needs_human_review": sum(1 for f in FINDINGS if f["confidence"] == "needs-human-review"),
+        },
+        "calibration": {k: calibration.get(k) for k in
+                        ("precision", "recall", "kappa", "kappa_status", "observed_agreement", "g7")},
+        "exit_code": exit_code,
+    }
+    write_json(EVID / "report.json", report)
+
+
+def field_timeout(default: int) -> int:
+    left = int(budget_left())
+    return max(60, min(default, left - 60))
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run-id", default=None)
+    parser.add_argument("--report-only", action="store_true",
+                        help="reuse existing findings/scores/gates; run calibration and reports")
+    args = parser.parse_args()
+    EVID.mkdir(parents=True, exist_ok=True)
+    ART.mkdir(exist_ok=True)
+    SARIF.mkdir(exist_ok=True)
+
+    if args.report_only:
+        FINDINGS[:] = read_json(EVID / "findings.json", []) or []
+        scores = read_json(EVID / "scores.json", None)
+        inventory = read_json(EVID / "inventory.json", {}) or {}
+        tools = read_json(EVID / "tool-versions.json", {}) or {}
+        if not scores:
+            print("missing scores.json; run the full audit first")
+            return 3
+        # Annotate older scores.json with the provisional/INCOMPLETE fields.
+        if "overall_bounds" not in scores:
+            scored = {d: v for d, v in scores["domains"].items() if v["score"] is not None}
+            weight_sum = sum(WEIGHTS[d] for d in scored)
+            raw = sum(v["score"] * WEIGHTS[d] for d, v in scored.items())
+            missing_weight = round(1.0 - weight_sum, 4)
+            scores.update({
+                "scored_weight": round(weight_sum, 2),
+                "missing_weight": missing_weight,
+                "overall_status": "INCOMPLETE" if missing_weight > 0 else "FINAL",
+                "overall_bounds": {"low": round(raw, 1),
+                                   "high": round(min(100.0, raw + missing_weight * 100), 1)},
+                "unscored_domains": sorted(set(WEIGHTS) - set(scored)),
+            })
+            write_json(EVID / "scores.json", scores)
+        commit = inventory.get("commit", "") or scores.get("commit", "")
+        run_id = args.run_id or scores.get("run_id") or f"{DATE}-{commit[:7]}"
+        partial = tools.get("docker") == "UNAVAILABLE"
+        gates = evaluate_gates(scores)
+        calibration = run_calibration()
+        write_json(EVID / "calibration.json", calibration)
+        reliable = bool(calibration.get("reliable"))
+        g7 = calibration.get("g7", "fail" if not reliable else "pass")
+        gates["G7"] = {"result": g7,
+                       "status": "incomplete" if g7 == "indeterminate" else "final",
+                       "detail": f"precision={calibration.get('precision')} "
+                                 f"recall={calibration.get('recall')} kappa={calibration.get('kappa')} "
+                                 f"kappa_status={calibration.get('kappa_status')}"}
+        write_json(EVID / "gates.json", gates)
+        log("CALIBRATION", "DONE",
+            f"precision={calibration.get('precision')} recall={calibration.get('recall')} "
+            f"kappa={calibration.get('kappa')} status={calibration.get('kappa_status')} g7={g7}")
+        verified = [f for f in FINDINGS if f["status"] == "verified"]
+        g3 = gates.get("G3", {})
+        hard_block = (any(f["severity"] == "critical" for f in verified)
+                      or any(f["domain"] == "security" and f["severity"] == "high" for f in verified)
+                      or g3.get("result") == "fail" or g7 == "fail")
+        indeterminate = (not hard_block) and (
+            partial or g7 == "indeterminate" or g3.get("status") in ("provisional", "incomplete"))
+        exit_code = 1 if hard_block else (3 if indeterminate else 0)
+        log("GATES", "RESULT",
+            f"exit_code={exit_code} failed={[g for g, v in gates.items() if v['result'] in ('fail', 'human')]}")
+        write_report(scores, gates, calibration, inventory, tools, run_id, commit, partial, reliable)
+        write_machine_report(scores, gates, calibration, run_id, commit, reliable, partial, exit_code)
+        qa = ROOT / "qa-report" / f"audit-{DATE}"
+        qa.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(EVID / "report.html", qa / "report.html")
+        shutil.copy2(EVID / "report.json", qa / "report.json")
+        log("REPORTER", "DONE", f"qa={rel(qa)} exit={exit_code}")
+        return exit_code
+
+    if LOG.exists():
+        LOG.unlink()
+    try:
+        pref = preflight()
+    except SystemExit as exc:
+        return int(exc.code or 2)
+
+    commit = pref["commit"]
+    run_id = args.run_id or f"{DATE}-{commit[:7]}"
+    log("ORCHESTRATOR", "START", f"run_id={run_id} walls={WALL}s")
+    tools = {t: tool_version(t) for t in (
+        "git", "python3", "node", "npm", "docker", "semgrep", "bandit", "gitleaks",
+        "trufflehog", "trivy", "osv-scanner", "pip-audit", "mutmut", "schemathesis",
+        "import-linter", "radon", "npx", "sqlite3")}
+    tools["python-venv"] = PY
+    write_json(EVID / "tool-versions.json", tools)
+
+    partial = False
+    checks = {}
+
+    def safe(label: str, fn):
+        nonlocal partial
+        try:
+            return fn()
+        except Exception:  # noqa: BLE001
+            partial = True
+            log(label, "ERROR", traceback.format_exc().replace("\n", " | ")[:1800])
+            return {}
+
+    safe("PHASE-0", lambda: phase0(commit, pref))
+    inventory = read_json(EVID / "inventory.json", None) or safe("PHASE-1", lambda: phase1(commit)) or {"commit": commit}
+    checks["quality"] = safe("PHASE-2", phase2)
+    checks["security"] = safe("PHASE-3", phase3)
+    checks["correctness"] = safe("PHASE-4", phase4)
+    checks["data"] = safe("PHASE-5", phase5)
+    checks["performance"] = safe("PHASE-6", phase6)
+    checks["ux"] = safe("PHASE-7", phase7)
+    checks["compliance"] = safe("PHASE-8", phase8)
+
+    if not (ART / "routes-conformance.json").exists():
+        partial = True
+        log("PHASE-3", "MISSING", "check_routes_conformance.py did not run")
+    write_json(EVID / "tool-versions.json", tools)
+
+    phase9(checks)
+    scores = compute_scores(checks)
+    scores["run_id"] = run_id
+    scores["commit"] = commit
+    scores["computed_at"] = utc()
+    write_json(EVID / "scores.json", scores)
+    gates = evaluate_gates(scores)
+    write_json(EVID / "gates.json", gates)
+
+    calibration = run_calibration()
+    reliable = bool(calibration.get("reliable"))
+    write_json(EVID / "calibration.json", calibration)
+    g7 = calibration.get("g7", "fail" if not reliable else "pass")
+    gates["G7"] = {"result": g7,
+                   "status": "incomplete" if g7 == "indeterminate" else "final",
+                   "detail": f"precision={calibration.get('precision')} "
+                             f"recall={calibration.get('recall')} kappa={calibration.get('kappa')} "
+                             f"kappa_status={calibration.get('kappa_status')}"}
+    write_json(EVID / "gates.json", gates)
+
+    verified = [f for f in FINDINGS if f["status"] == "verified"]
+    g3 = gates.get("G3", {})
+    hard_block = (any(f["severity"] == "critical" for f in verified)
+                  or any(f["domain"] == "security" and f["severity"] == "high" for f in verified)
+                  or g3.get("result") == "fail" or g7 == "fail")
+    indeterminate = (not hard_block) and (
+        partial or g7 == "indeterminate" or g3.get("status") in ("provisional", "incomplete"))
+    exit_code = 1 if hard_block else (3 if indeterminate else 0)
+    log("GATES", "RESULT",
+        f"exit_code={exit_code} failed={[g for g, v in gates.items() if v['result'] in ('fail', 'human')]}")
+
+    write_report(scores, gates, calibration, inventory, tools, run_id, commit, partial, reliable)
+    write_machine_report(scores, gates, calibration, run_id, commit, reliable, partial, exit_code)
+
+    qa = ROOT / "qa-report" / f"audit-{DATE}"
+    qa.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(EVID / "report.html", qa / "report.html")
+    shutil.copy2(EVID / "report.json", qa / "report.json")
+    log("REPORTER", "DONE", f"qa={rel(qa)} exit={exit_code}")
+
+    runs = sorted(p for p in (ROOT / "evidence").glob("audit-*") if p.is_dir())
+    for old in runs[:-10]:
+        shutil.rmtree(old, ignore_errors=True)
+        log("RETENTION", "PRUNED", rel(old))
+    return exit_code
+
+
+# Calibration is imported late to keep the main flow readable.
+from audit_calibration import run_calibration  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())

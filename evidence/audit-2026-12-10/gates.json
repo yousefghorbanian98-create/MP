@@ -1,0 +1,37 @@
+{
+  "G1": {
+    "result": "pass",
+    "status": "final",
+    "detail": "verified open critical=0"
+  },
+  "G2": {
+    "result": "pass",
+    "status": "final",
+    "detail": "verified high security=0"
+  },
+  "G3": {
+    "result": "fail",
+    "status": "provisional",
+    "detail": "overall=75.7 is provisional; possible range [68.1, 78.1]; performance has no runnable check"
+  },
+  "G4": {
+    "result": "warn",
+    "status": "final",
+    "detail": "domains_below_70=['compliance']"
+  },
+  "G5": {
+    "result": "pass",
+    "status": "final",
+    "detail": "no-baseline"
+  },
+  "G6": {
+    "result": "pass",
+    "status": "final",
+    "detail": "needs_human_review=0"
+  },
+  "G7": {
+    "result": "pass",
+    "status": "final",
+    "detail": "precision=1.0 recall=1.0 kappa=1.0 kappa_status=estimated"
+  }
+}

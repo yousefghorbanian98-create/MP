@@ -1,0 +1,19 @@
+[importlinter]
+root_package = app
+include_external_packages = True
+
+[importlinter:contract:layers]
+name = Layer order
+type = layers
+layers =
+    app.api
+    app.modules
+    app.db
+
+[importlinter:contract:forbidden]
+name = Modules must not import API
+type = forbidden
+source_modules =
+    app.modules
+forbidden_modules =
+    app.api

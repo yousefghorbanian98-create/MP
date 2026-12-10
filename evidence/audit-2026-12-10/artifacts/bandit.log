@@ -1,0 +1,14 @@
+$ /tmp/mp-av/bin/python -m bandit -r mp-app/backend -x mp-app/backend/tests -f json -o /workspace/chats/a53d70c472c8a5e206f7266a/evidence/audit-2026-12-10/artifacts/bandit.json
+exit=1 duration=2.6s
+--- stdout ---
+Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:02
+
+--- stderr ---
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[manager]	WARNING	Test in comment: nosemgrep is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: nosemgrep is not a test name or id, ignoring
+[json]	INFO	JSON output written to file: /workspace/chats/a53d70c472c8a5e206f7266a/evidence/audit-2026-12-10/artifacts/bandit.json
+

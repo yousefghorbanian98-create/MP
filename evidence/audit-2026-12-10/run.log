@@ -1,0 +1,35 @@
+2026-12-10T19:26:57Z | PREFLIGHT | START | spec=AI-AUDIT-BUILDER-SPEC
+2026-12-10T19:26:57Z | PREFLIGHT | WARN | docker=UNAVAILABLE; container-only checks will be NOT_RUN
+2026-12-10T19:26:57Z | PREFLIGHT | PASS | python=3.12.3 node=v24.22.1 docker=UNAVAILABLE commit=99d5e8b6fea7
+2026-12-10T19:26:57Z | ORCHESTRATOR | START | run_id=2026-12-10-audit walls=21600s
+2026-12-10T19:27:03Z | PHASE-0 | DONE | commit=99d5e8b6fea78fa8d4ed0dc6897b7778c4d8992b dirty=8
+2026-12-10T19:27:04Z | PHASE-1 | DONE | files=723 contracts=167 models=65 migrations=39 surfaces=55
+2026-12-10T19:27:09Z | PHASE-2 | DONE | {"QUA-01": "pass", "QUA-02": "fail", "QUA-03": "fail", "QUA-04": "pass", "QUA-05": "not_run"}
+2026-12-10T19:27:38Z | PHASE-3 | DONE | sast=6 secrets=0 pip_vulns=0 route_ratio=1.0
+2026-12-10T19:35:20Z | PHASE-4 | DONE | {"COR-03": "not_run", "COR-01": "pass", "COR-02": "not_run", "COR-04": "pass"}
+2026-12-10T19:35:27Z | PHASE-5 | DONE | {"DAT-01": "pass", "DAT-02": "pass", "DAT-03": "not_run", "DAT-04": "not_run", "DAT-05": "fail", "DAT-06": "pass"}
+2026-12-10T19:35:27Z | PHASE-6 | DONE | {"PER-01": "not_run", "PER-02": "not_run", "PER-03": "not_run", "PER-04": "not_run"}
+2026-12-10T19:35:27Z | PHASE-7 | DONE | {"UX-01": "not_run", "UX-03": "not_run", "UX-02": "pass", "UX-04": "fail"}
+2026-12-10T19:35:27Z | PHASE-8 | DONE | {"COM-01": "pass", "COM-02": "fail", "COM-03": "fail", "COM-04": "pass"}
+2026-12-10T19:35:27Z | PHASE-9 | DONE | verified=71 rejected=0
+2026-12-10T19:56:21Z | CALIBRATION | DONE | precision=0.647 recall=0.917 kappa=0.0 reliable=False
+2026-12-10T19:56:21Z | GATES | RESULT | exit_code=1 failed=['G3']
+2026-12-10T19:56:21Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
+2026-12-10T20:00:59Z | CALIBRATION | DONE | precision=0.706 recall=1.0 kappa=1.0 reliable=False
+2026-12-10T20:00:59Z | GATES | RESULT | exit_code=1 failed=['G3']
+2026-12-10T20:00:59Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
+2026-12-10T20:06:47Z | CALIBRATION | DONE | precision=1.0 recall=0.917 kappa=0.0 reliable=False
+2026-12-10T20:06:47Z | GATES | RESULT | exit_code=1 failed=['G3']
+2026-12-10T20:06:47Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
+2026-12-10T20:11:28Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=1.0 reliable=True
+2026-12-10T20:11:28Z | GATES | RESULT | exit_code=1 failed=['G3']
+2026-12-10T20:11:28Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
+2026-12-10T20:31:24Z | CALIBRATION | DONE | precision=0.522 recall=1.0 kappa=None status=degenerate g7=indeterminate
+2026-12-10T20:31:24Z | GATES | RESULT | exit_code=1 failed=['G3']
+2026-12-10T20:31:24Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
+2026-12-10T20:39:48Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=None status=degenerate g7=indeterminate
+2026-12-10T20:39:48Z | GATES | RESULT | exit_code=1 failed=['G3']
+2026-12-10T20:39:48Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
+2026-12-10T21:04:41Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=1.0 status=estimated g7=pass
+2026-12-10T21:04:41Z | GATES | RESULT | exit_code=1 failed=['G3']
+2026-12-10T21:04:41Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1

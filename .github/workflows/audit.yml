@@ -1,0 +1,36 @@
+name: AI Audit (pre-release gate)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install audit dependencies
+        run: |
+          pip install -r mp-app/backend/requirements.txt
+          pip install semgrep radon import-linter schemathesis pytest-alembic nplusone py-spy scalene locust mutmut
+          cd mp-app/studio && npm ci
+      - name: Run AI audit
+        id: audit
+        run: python tools/audit/run_audit.py --run-id "${{ github.run_id }}"
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-evidence-${{ github.run_id }}
+          path: evidence/audit-*/
+          retention-days: 90
+      - name: Fail on blocking gate
+        if: steps.audit.outcome == 'failure'
+        run: exit 1
