@@ -1,0 +1,157 @@
+{
+  "threshold": 0.9,
+  "lighthouse": "13.8.0",
+  "chrome": "159.0.8154.59 (chrome-for-testing, headless=new)",
+  "server": "mp-app/studio/dist built with npm run build; served by vite preview with MP_API_TARGET",
+  "api": "mp-app/backend uvicorn 8010, sqlite file db, MP_ALLOW_DEV_OTP_ECHO=true",
+  "login_no_api": {
+    "scores": [
+      0.64,
+      0.61,
+      0.6
+    ],
+    "median": 0.61,
+    "min": 0.6,
+    "max": 0.64
+  },
+  "login_api": {
+    "scores": [
+      0.65,
+      0.65,
+      0.6
+    ],
+    "median": 0.65,
+    "min": 0.6,
+    "max": 0.65
+  },
+  "change_login_page": {
+    "baseline_median": 0.61,
+    "api_median": 0.65,
+    "verdict": "no measurable change: the login route issues no API request"
+  },
+  "authenticated": {
+    "score": 0.37,
+    "final_url": "http://127.0.0.1:4175/member",
+    "api_requests": [
+      [
+        "/members/me",
+        200
+      ],
+      [
+        "/members/me",
+        200
+      ],
+      [
+        "/auth/sessions",
+        200
+      ],
+      [
+        "/members/3/memberships",
+        200
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "run": "login-no-api-1",
+      "score": 0.64,
+      "final_url": "http://127.0.0.1:4175/login?returnTo=%2F",
+      "api_note": "nginx-less static server, API port closed",
+      "lcp_ms": 4697,
+      "tbt_ms": 795,
+      "fcp_ms": 757,
+      "speed_index_ms": 3068,
+      "bytes": 663001,
+      "api_requests": []
+    },
+    {
+      "run": "login-no-api-2",
+      "score": 0.61,
+      "final_url": "http://127.0.0.1:4175/login?returnTo=%2F",
+      "api_note": "nginx-less static server, API port closed",
+      "lcp_ms": 4738,
+      "tbt_ms": 980,
+      "fcp_ms": 760,
+      "speed_index_ms": 2526,
+      "bytes": 663001,
+      "api_requests": []
+    },
+    {
+      "run": "login-no-api-3",
+      "score": 0.6,
+      "final_url": "http://127.0.0.1:4175/login?returnTo=%2F",
+      "api_note": "nginx-less static server, API port closed",
+      "lcp_ms": 4745,
+      "tbt_ms": 1039,
+      "fcp_ms": 759,
+      "speed_index_ms": 3112,
+      "bytes": 663001,
+      "api_requests": []
+    },
+    {
+      "run": "login-api-1",
+      "score": 0.65,
+      "final_url": "http://127.0.0.1:4175/login?returnTo=%2F",
+      "api_note": "vite preview proxy -> real API 200",
+      "lcp_ms": 4698,
+      "tbt_ms": 765,
+      "fcp_ms": 763,
+      "speed_index_ms": 2029,
+      "bytes": 663001,
+      "api_requests": []
+    },
+    {
+      "run": "login-api-2",
+      "score": 0.65,
+      "final_url": "http://127.0.0.1:4175/login?returnTo=%2F",
+      "api_note": "vite preview proxy -> real API 200",
+      "lcp_ms": 4694,
+      "tbt_ms": 741,
+      "fcp_ms": 758,
+      "speed_index_ms": 3125,
+      "bytes": 663001,
+      "api_requests": []
+    },
+    {
+      "run": "login-api-3",
+      "score": 0.6,
+      "final_url": "http://127.0.0.1:4175/login?returnTo=%2F",
+      "api_note": "vite preview proxy -> real API 200",
+      "lcp_ms": 4749,
+      "tbt_ms": 1021,
+      "fcp_ms": 755,
+      "speed_index_ms": 2487,
+      "bytes": 663001,
+      "api_requests": []
+    },
+    {
+      "run": "member-api",
+      "score": 0.37,
+      "final_url": "http://127.0.0.1:4175/member",
+      "api_note": "seeded OTP session, /member, all API calls 200",
+      "lcp_ms": 5181,
+      "tbt_ms": 900,
+      "fcp_ms": 765,
+      "speed_index_ms": 2940,
+      "bytes": 665975,
+      "api_requests": [
+        [
+          "/members/me",
+          200
+        ],
+        [
+          "/members/me",
+          200
+        ],
+        [
+          "/auth/sessions",
+          200
+        ],
+        [
+          "/members/3/memberships",
+          200
+        ]
+      ]
+    }
+  ]
+}

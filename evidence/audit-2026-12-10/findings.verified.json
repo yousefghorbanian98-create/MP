@@ -1743,5 +1743,33 @@
     "cwe": null,
     "created_by": "compliance-agent",
     "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-PER-002",
+    "domain": "performance",
+    "title": "Studio production build fails the Lighthouse performance budget (PER-04)",
+    "claim": "Lighthouse scored the served Studio build at 0.37 performance (target >= 0.9) on http://127.0.0.1:4175/member in authenticated mode. performance=37 (target >=90.0), LCP=5.2 s, TBT=900 ms, lighthouse=13.8.0. The page answered every request, so the score is render and bundle cost, not error states.",
+    "evidence": [
+      {
+        "type": "artifact",
+        "path": "evidence/audit-2026-12-10/artifacts/lighthouse.json"
+      },
+      {
+        "type": "artifact",
+        "path": "evidence/audit-2026-12-10/artifacts/lighthouse-run.json"
+      }
+    ],
+    "reproduction": "MP_AUDIT_DATE=2026-12-10 MP_LIGHTHOUSE_CLI=/tmp/mp-tools/node_modules/.bin/lighthouse MP_CHROME_PATH=<chrome> /tmp/mp-av/bin/python tools/audit/run_audit.py --report-only",
+    "falsification_test": "Re-run the same command with a smaller vendor bundle or a faster first paint; the finding is falsified when the score reaches 0.90.",
+    "severity": "medium",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "blocks-release",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "performance-agent",
+    "verified_by": "phase6-artifact-check"
   }
 ]

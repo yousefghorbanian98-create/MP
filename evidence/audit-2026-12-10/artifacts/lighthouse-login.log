@@ -1,0 +1,2 @@
+{"seeded":{"token":true,"url":"http://127.0.0.1:4175/login?returnTo=%2F"},"me":{"status":200},"port":9333}
+lighthouse_login: Chrome on 9333; run: lighthouse --port=9333 http://127.0.0.1:4175/

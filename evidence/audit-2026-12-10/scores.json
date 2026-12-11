@@ -169,7 +169,7 @@
       "runnable_weight": 0.85
     },
     "performance": {
-      "score": 88.6,
+      "score": 87.4,
       "checks": [
         {
           "id": "PER-01",
@@ -194,10 +194,10 @@
         },
         {
           "id": "PER-04",
-          "value": 0.43,
+          "value": 0.37,
           "status": "fail",
           "weight": 0.2,
-          "detail": "performance=43 (target >=90.0), LCP=11.6 s, TBT=2,150 ms, lighthouse=13.8.0"
+          "detail": "performance=37 (target >=90.0), LCP=5.2 s, TBT=900 ms, lighthouse=13.8.0"
         }
       ],
       "incomplete": false,
@@ -274,17 +274,17 @@
       "runnable_weight": 1.0
     }
   },
-  "overall": 77.0,
+  "overall": 76.9,
   "overall_status": "FINAL",
   "overall_bounds": {
-    "low": 77.0,
-    "high": 77.0
+    "low": 76.9,
+    "high": 76.9
   },
   "scored_weight": 1.0,
   "missing_weight": 0.0,
   "unscored_domains": [],
   "run_id": "2026-12-10-audit",
   "commit": "99d5e8b6fea78fa8d4ed0dc6897b7778c4d8992b",
-  "computed_at": "2026-12-10T22:24:00Z",
+  "computed_at": "2026-12-11T05:19:25Z",
   "performance_source": "evidence/artifacts"
 }

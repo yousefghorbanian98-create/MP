@@ -42,7 +42,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DATE_RUN = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%d")
+# Same pin as run_audit.py: --report-only on a later day must reuse the run folder.
+DATE_RUN = os.environ.get("MP_AUDIT_DATE") or __import__("datetime").datetime.now(
+    __import__("datetime").timezone.utc).strftime("%Y-%m-%d")
 EVID = ROOT / "evidence" / f"audit-{DATE_RUN}"
 CANARY = EVID / "canary"
 FIXTURE = CANARY / "fixture"
@@ -292,7 +294,10 @@ def detect(base: Path) -> list[dict]:
             stack.append((nxt, iter(sorted(gr.get(nxt, ())))))
         return False
 
-    for node in list(graph):
+    # Sorted, not filesystem order: a cycle has two or more ends, and reporting
+    # whichever rglob yielded first made the same fixture score differently on
+    # two machines (the canary was missed and its partner reported instead).
+    for node in sorted(graph):
         if graph.get(node) and has_cycle(node, graph):
             hit("cycle", f"mp-app/backend/{node.replace('.', '/')}.py", "import cycle")
             break
