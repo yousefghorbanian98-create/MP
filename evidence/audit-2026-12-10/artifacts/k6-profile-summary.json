@@ -1,0 +1,143 @@
+{
+    "metrics": {
+        "http_req_connecting": {
+            "avg": 0.0037540927152317875,
+            "min": 0,
+            "med": 0,
+            "max": 0.340638,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_sending": {
+            "avg": 0.019459149006622527,
+            "min": 0.003302,
+            "med": 0.011831000000000001,
+            "max": 0.914661,
+            "p(90)": 0.026102800000000006,
+            "p(95)": 0.029853499999999998
+        },
+        "iterations": {
+            "rate": 4.847875754871997,
+            "count": 150
+        },
+        "http_reqs": {
+            "count": 302,
+            "rate": 9.760389853142287
+        },
+        "vus_max": {
+            "value": 5,
+            "min": 5,
+            "max": 5
+        },
+        "data_received": {
+            "count": 187422,
+            "rate": 6057.323798197463
+        },
+        "iteration_duration": {
+            "med": 1016.3175025,
+            "max": 1105.287665,
+            "p(90)": 1046.4025771,
+            "p(95)": 1083.38227575,
+            "avg": 1022.9718278066665,
+            "min": 1009.174872
+        },
+        "data_sent": {
+            "count": 74773,
+            "rate": 2416.6014254602924
+        },
+        "http_req_failed": {
+            "fails": 302,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_waiting": {
+            "max": 93.308227,
+            "p(90)": 17.787857000000006,
+            "p(95)": 27.582965099999996,
+            "avg": 10.94588610596026,
+            "min": 3.280303,
+            "med": 6.883879500000001
+        },
+        "http_req_duration": {
+            "med": 7.1694335,
+            "max": 93.61962,
+            "p(90)": 18.656052000000013,
+            "p(95)": 28.63276434999999,
+            "avg": 11.373328049668865,
+            "min": 3.404376,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "checks": {
+            "passes": 300,
+            "fails": 0,
+            "value": 1
+        },
+        "vus": {
+            "max": 5,
+            "value": 5,
+            "min": 5
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 11.373328049668865,
+            "min": 3.404376,
+            "med": 7.1694335,
+            "max": 93.61962,
+            "p(90)": 18.656052000000013,
+            "p(95)": 28.63276434999999
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_blocked": {
+            "med": 0.0035115,
+            "max": 0.365252,
+            "p(90)": 0.0051155,
+            "p(95)": 0.006038199999999999,
+            "avg": 0.00796211920529801,
+            "min": 0.001256
+        },
+        "http_req_receiving": {
+            "p(90)": 0.7497942000000001,
+            "p(95)": 1.0392087499999991,
+            "avg": 0.4079827947019868,
+            "min": 0.105684,
+            "med": 0.246752,
+            "max": 4.446667
+        }
+    },
+    "setup_data": {
+        "token": "[redacted-jwt]"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "class list answered 200": {
+                    "id": "a446fd278a1842316e3398654787fa5f",
+                    "passes": 150,
+                    "fails": 0,
+                    "name": "class list answered 200",
+                    "path": "::class list answered 200"
+                },
+                "health answered 200": {
+                    "id": "b3c632d4605b9e860e541a27b3c1c36a",
+                    "passes": 150,
+                    "fails": 0,
+                    "name": "health answered 200",
+                    "path": "::health answered 200"
+                }
+            }
+    }
+}

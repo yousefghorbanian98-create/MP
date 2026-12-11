@@ -1,93 +1,30 @@
-2026-12-10T19:26:57Z | PREFLIGHT | START | spec=AI-AUDIT-BUILDER-SPEC
-2026-12-10T19:26:57Z | PREFLIGHT | WARN | docker=UNAVAILABLE; container-only checks will be NOT_RUN
-2026-12-10T19:26:57Z | PREFLIGHT | PASS | python=3.12.3 node=v24.22.1 docker=UNAVAILABLE commit=99d5e8b6fea7
-2026-12-10T19:26:57Z | ORCHESTRATOR | START | run_id=2026-12-10-audit walls=21600s
-2026-12-10T19:27:03Z | PHASE-0 | DONE | commit=99d5e8b6fea78fa8d4ed0dc6897b7778c4d8992b dirty=8
-2026-12-10T19:27:04Z | PHASE-1 | DONE | files=723 contracts=167 models=65 migrations=39 surfaces=55
-2026-12-10T19:27:09Z | PHASE-2 | DONE | {"QUA-01": "pass", "QUA-02": "fail", "QUA-03": "fail", "QUA-04": "pass", "QUA-05": "not_run"}
-2026-12-10T19:27:38Z | PHASE-3 | DONE | sast=6 secrets=0 pip_vulns=0 route_ratio=1.0
-2026-12-10T19:35:20Z | PHASE-4 | DONE | {"COR-03": "not_run", "COR-01": "pass", "COR-02": "not_run", "COR-04": "pass"}
-2026-12-10T19:35:27Z | PHASE-5 | DONE | {"DAT-01": "pass", "DAT-02": "pass", "DAT-03": "not_run", "DAT-04": "not_run", "DAT-05": "fail", "DAT-06": "pass"}
-2026-12-10T19:35:27Z | PHASE-6 | DONE | {"PER-01": "not_run", "PER-02": "not_run", "PER-03": "not_run", "PER-04": "not_run"}
-2026-12-10T19:35:27Z | PHASE-7 | DONE | {"UX-01": "not_run", "UX-03": "not_run", "UX-02": "pass", "UX-04": "fail"}
-2026-12-10T19:35:27Z | PHASE-8 | DONE | {"COM-01": "pass", "COM-02": "fail", "COM-03": "fail", "COM-04": "pass"}
-2026-12-10T19:35:27Z | PHASE-9 | DONE | verified=71 rejected=0
-2026-12-10T19:56:21Z | CALIBRATION | DONE | precision=0.647 recall=0.917 kappa=0.0 reliable=False
-2026-12-10T19:56:21Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-10T19:56:21Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-10T20:00:59Z | CALIBRATION | DONE | precision=0.706 recall=1.0 kappa=1.0 reliable=False
-2026-12-10T20:00:59Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-10T20:00:59Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-10T20:06:47Z | CALIBRATION | DONE | precision=1.0 recall=0.917 kappa=0.0 reliable=False
-2026-12-10T20:06:47Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-10T20:06:47Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-10T20:11:28Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=1.0 reliable=True
-2026-12-10T20:11:28Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-10T20:11:28Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-10T20:31:24Z | CALIBRATION | DONE | precision=0.522 recall=1.0 kappa=None status=degenerate g7=indeterminate
-2026-12-10T20:31:24Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-10T20:31:24Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-10T20:39:48Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=None status=degenerate g7=indeterminate
-2026-12-10T20:39:48Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-10T20:39:48Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-10T21:04:41Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=1.0 status=estimated g7=pass
-2026-12-10T21:04:41Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-10T21:04:41Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-10T21:35:16Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
-2026-12-10T21:35:16Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-10T21:35:16Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-10T22:19:39Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-10T22:19:39Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=26.3ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=88.38s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=43 (target >=90.0), LCP=11.6\u00a0s, TBT=2,150\u00a0ms, lighthouse=13.8.0"}}
-2026-12-10T22:20:20Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
-2026-12-10T22:20:20Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-10T22:20:20Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-10T22:24:00Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-10T22:24:00Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=26.3ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=88.38s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=43 (target >=90.0), LCP=11.6\u00a0s, TBT=2,150\u00a0ms, lighthouse=13.8.0"}}
-2026-12-10T22:24:33Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
-2026-12-10T22:24:33Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-10T22:24:33Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-11T05:06:59Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-11T05:06:59Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=26.3ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=88.38s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=37 (target >=90.0), LCP=5.2\u00a0s, TBT=900\u00a0ms, lighthouse=13.8.0"}}
-2026-12-11T05:07:16Z | CALIBRATION | DONE | precision=0.917 recall=0.917 kappa=0.904 status=estimated g7=pass
-2026-12-11T05:07:16Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-11T05:07:16Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-11T05:10:28Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-11T05:10:28Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=26.3ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=88.38s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=37 (target >=90.0), LCP=5.2\u00a0s, TBT=900\u00a0ms, lighthouse=13.8.0"}}
-2026-12-11T05:10:46Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
-2026-12-11T05:10:46Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-11T05:10:46Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-11T05:12:12Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-11T05:12:12Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=26.3ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=88.38s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=37 (target >=90.0), LCP=5.2\u00a0s, TBT=900\u00a0ms, lighthouse=13.8.0"}}
-2026-12-11T05:12:26Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
-2026-12-11T05:12:26Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-11T05:12:26Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-11T05:14:44Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-11T05:14:44Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=26.3ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=88.38s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=37 (target >=90.0), LCP=5.2\u00a0s, TBT=900\u00a0ms, lighthouse=13.8.0"}}
-2026-12-11T05:15:05Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
-2026-12-11T05:15:05Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-11T05:15:05Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-11T05:16:36Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-11T05:16:36Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=26.3ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=88.38s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=37 (target >=90.0), LCP=5.2\u00a0s, TBT=900\u00a0ms, lighthouse=13.8.0"}}
-2026-12-11T05:16:57Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
-2026-12-11T05:16:57Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-11T05:16:57Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-11T05:16:57Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-11T05:16:57Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=26.3ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=88.38s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=37 (target >=90.0), LCP=5.2\u00a0s, TBT=900\u00a0ms, lighthouse=13.8.0"}}
-2026-12-11T05:17:17Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
-2026-12-11T05:17:17Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-11T05:17:17Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-11T05:17:39Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-11T05:17:39Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=26.3ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=88.38s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=37 (target >=90.0), LCP=5.2\u00a0s, TBT=900\u00a0ms, lighthouse=13.8.0"}}
-2026-12-11T05:17:53Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
-2026-12-11T05:17:53Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-11T05:17:53Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-11T05:17:53Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-11T05:17:53Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=26.3ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=88.38s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=37 (target >=90.0), LCP=5.2\u00a0s, TBT=900\u00a0ms, lighthouse=13.8.0"}}
-2026-12-11T05:18:08Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
-2026-12-11T05:18:08Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-11T05:18:08Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-11T05:19:25Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-11T05:19:25Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=26.3ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=88.38s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=37 (target >=90.0), LCP=5.2\u00a0s, TBT=900\u00a0ms, lighthouse=13.8.0"}}
-2026-12-11T05:19:43Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
-2026-12-11T05:19:43Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-11T05:19:43Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
+2026-12-11T08:27:21Z | PREFLIGHT | START | spec=AI-AUDIT-BUILDER-SPEC
+2026-12-11T08:27:22Z | PREFLIGHT | WARN | docker=UNAVAILABLE; container-only checks will be NOT_RUN
+2026-12-11T08:27:22Z | PREFLIGHT | PASS | python=3.12.3 node=v24.22.1 docker=UNAVAILABLE commit=89f9da7a3231
+2026-12-11T08:27:22Z | ORCHESTRATOR | START | run_id=2026-12-10-audit walls=21600s
+2026-12-11T08:27:25Z | PHASE-0 | DONE | commit=89f9da7a3231c235492effebda1d423063e90d02 dirty=60
+2026-12-11T08:27:28Z | PHASE-2 | DONE | {"QUA-01": "pass", "QUA-02": "fail", "QUA-03": "fail", "QUA-04": "pass", "QUA-05": "not_run"}
+2026-12-11T08:27:55Z | PHASE-3 | DONE | sast=6 secrets=0 pip_vulns=0 route_ratio=1.0
+2026-12-11T08:34:04Z | PHASE-4 | DONE | {"COR-03": "not_run", "COR-01": "pass", "COR-02": "not_run", "COR-04": "pass"}
+2026-12-11T08:34:09Z | PHASE-5 | DONE | {"DAT-01": "pass", "DAT-02": "pass", "DAT-03": "not_run", "DAT-04": "not_run", "DAT-05": "fail", "DAT-06": "pass"}
+2026-12-11T08:35:46Z | PHASE-6 | LIGHTHOUSE | {"mode": "authenticated", "studio_url": "http://127.0.0.1:4173/", "api": "http://127.0.0.1:8010", "seeded_session": true, "final_url": "http://127.0.0.1:4173/member", "lighthouse": "13.8.0"}
+2026-12-11T08:35:46Z | PHASE-6 | SCRUB | redacted tokens in 2 evidence files
+2026-12-11T08:35:47Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
+2026-12-11T08:35:47Z | PHASE-7 | DONE | {"UX-01": "not_run", "UX-03": "not_run", "UX-02": "pass", "UX-04": "fail"}
+2026-12-11T08:35:47Z | PHASE-7B | DONE | {"MOB-01": "pass", "MOB-02": "pass", "MOB-03": "pass", "MOB-04": "pass", "MOB-05": "pass"}
+2026-12-11T08:35:47Z | PHASE-8 | DONE | {"COM-01": "pass", "COM-02": "fail", "COM-03": "fail", "COM-04": "pass"}
+2026-12-11T08:35:47Z | PHASE-9 | DONE | verified=71 rejected=0
+2026-12-11T08:36:03Z | GATES | RESULT | exit_code=1 failed=['G3']
+2026-12-11T08:36:03Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
+2026-12-11T08:37:46Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
+2026-12-11T08:37:46Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=13.5ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=34.58s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=37 (target >=90.0), LCP=5.2\u00a0s, TBT=1,010\u00a0ms, lighthouse=13.8.0"}}
+2026-12-11T08:37:46Z | PHASE-7B | DONE | {"MOB-01": "pass", "MOB-02": "pass", "MOB-03": "pass", "MOB-04": "pass", "MOB-05": "pass"}
+2026-12-11T08:38:03Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
+2026-12-11T08:38:03Z | GATES | RESULT | exit_code=1 failed=['G3']
+2026-12-11T08:38:03Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
+2026-12-11T09:08:52Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
+2026-12-11T09:08:52Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=13.5ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=34.58s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=37 (target >=90.0), LCP=5.2\u00a0s, TBT=1,010\u00a0ms, lighthouse=13.8.0"}}
+2026-12-11T09:08:52Z | PHASE-7B | DONE | {"MOB-01": "pass", "MOB-02": "pass", "MOB-03": "pass", "MOB-04": "pass", "MOB-05": "pass"}
+2026-12-11T09:09:06Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
+2026-12-11T09:09:06Z | GATES | RESULT | exit_code=1 failed=['G3']
+2026-12-11T09:09:06Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1

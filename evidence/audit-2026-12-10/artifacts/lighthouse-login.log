@@ -1,2 +1,8 @@
-{"seeded":{"token":true,"url":"http://127.0.0.1:4175/login?returnTo=%2F"},"me":{"status":200},"port":9333}
-lighthouse_login: Chrome on 9333; run: lighthouse --port=9333 http://127.0.0.1:4175/
+$ /usr/local/bin/node tools/audit/lighthouse_login.mjs --api http://127.0.0.1:8010 --studio http://127.0.0.1:4173 --chrome /tmp/mp-browsers/chrome/linux-159.0.8154.59/chrome-linux64/chrome --port 9333 --profile /tmp/mp-lh-profile
+exit=0 duration=4.3s
+--- stdout ---
+{"seeded":{"token":true,"url":"http://127.0.0.1:4173/login?returnTo=%2F"},"me":{"status":200},"port":9333}
+lighthouse_login: Chrome on 9333; run: lighthouse --port=9333 http://127.0.0.1:4173/
+
+--- stderr ---
+

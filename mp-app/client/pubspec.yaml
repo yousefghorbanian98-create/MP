@@ -19,9 +19,14 @@ dependencies:
   # drift/sqlite3_flutter_libs/build_runner حذف شدند: صفر مصرف در `lib/`
   # داشتند و فقط حجم APK و سطح حمله را بالا می‌بردند. صف آفلاین (Q4)
   # اگر روزی ساخته شود، همان‌جا برمی‌گردند — با کد و تست.
+  # image_picker هم در ۲۰۲۶-۱۲-۱۱ حذف شد: هیچ فایلی در `lib/` آن را import
+  # نمی‌کرد و فقط پلاگین و مجوزهایش را به APK اضافه می‌کرد.
   qr_flutter: ^4.1.0
   local_auth: ^2.3.0
-  image_picker: ^1.1.2
+  # core/updater/update_service.dart checks the downloaded APK hash with sha256.
+  # It imported package:crypto without this entry, so the analyzer failed with
+  # uri_does_not_exist and `flutter build apk` could not compile the file.
+  crypto: ^3.0.3
 
 dev_dependencies:
   flutter_launcher_icons: ^0.14.3

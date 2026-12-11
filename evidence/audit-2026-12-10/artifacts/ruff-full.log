@@ -1,5 +1,5 @@
 $ /tmp/mp-av/bin/python -m ruff check . --output-format json
-exit=1 duration=0.2s
+exit=1 duration=0.1s
 --- stdout ---
 [
   {

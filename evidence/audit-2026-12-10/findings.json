@@ -27,6 +27,31 @@
     "id": "AUD-QUA-002",
     "domain": "quality",
     "title": "Complex function above threshold",
+    "claim": "get_current_user has cyclomatic complexity 17.",
+    "evidence": [
+      {
+        "type": "file",
+        "path": "mp-app/backend/app/deps.py",
+        "line": 42
+      }
+    ],
+    "reproduction": "python -m radon cc mp-app/backend -s -j",
+    "falsification_test": "The function's complexity is 15 or less.",
+    "severity": "medium",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "warns",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "quality-agent",
+    "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-QUA-003",
+    "domain": "quality",
+    "title": "Complex function above threshold",
     "claim": "run_scoring_eval has cyclomatic complexity 23.",
     "evidence": [
       {
@@ -49,7 +74,7 @@
     "verified_by": "verifier-agent"
   },
   {
-    "id": "AUD-QUA-003",
+    "id": "AUD-QUA-004",
     "domain": "quality",
     "title": "Complex function above threshold",
     "claim": "run_prescription_eval has cyclomatic complexity 21.",
@@ -74,132 +99,7 @@
     "verified_by": "verifier-agent"
   },
   {
-    "id": "AUD-QUA-004",
-    "domain": "quality",
-    "title": "Complex function above threshold",
-    "claim": "apply_suggestions has cyclomatic complexity 21.",
-    "evidence": [
-      {
-        "type": "file",
-        "path": "mp-app/backend/engine/feedback_apply.py",
-        "line": 54
-      }
-    ],
-    "reproduction": "python -m radon cc mp-app/backend -s -j",
-    "falsification_test": "The function's complexity is 15 or less.",
-    "severity": "medium",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "warns",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "quality-agent",
-    "verified_by": "verifier-agent"
-  },
-  {
     "id": "AUD-QUA-005",
-    "domain": "quality",
-    "title": "Complex function above threshold",
-    "claim": "process_set_feedback has cyclomatic complexity 16.",
-    "evidence": [
-      {
-        "type": "file",
-        "path": "mp-app/backend/engine/set_feedback.py",
-        "line": 24
-      }
-    ],
-    "reproduction": "python -m radon cc mp-app/backend -s -j",
-    "falsification_test": "The function's complexity is 15 or less.",
-    "severity": "medium",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "warns",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "quality-agent",
-    "verified_by": "verifier-agent"
-  },
-  {
-    "id": "AUD-QUA-006",
-    "domain": "quality",
-    "title": "Complex function above threshold",
-    "claim": "assess_member_risk has cyclomatic complexity 22.",
-    "evidence": [
-      {
-        "type": "file",
-        "path": "mp-app/backend/engine/churn_risk.py",
-        "line": 22
-      }
-    ],
-    "reproduction": "python -m radon cc mp-app/backend -s -j",
-    "falsification_test": "The function's complexity is 15 or less.",
-    "severity": "medium",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "warns",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "quality-agent",
-    "verified_by": "verifier-agent"
-  },
-  {
-    "id": "AUD-QUA-007",
-    "domain": "quality",
-    "title": "Complex function above threshold",
-    "claim": "estimate_percentile has cyclomatic complexity 28.",
-    "evidence": [
-      {
-        "type": "file",
-        "path": "mp-app/backend/engine/scoring.py",
-        "line": 33
-      }
-    ],
-    "reproduction": "python -m radon cc mp-app/backend -s -j",
-    "falsification_test": "The function's complexity is 15 or less.",
-    "severity": "high",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "warns",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "quality-agent",
-    "verified_by": "verifier-agent"
-  },
-  {
-    "id": "AUD-QUA-008",
-    "domain": "quality",
-    "title": "Complex function above threshold",
-    "claim": "analyze has cyclomatic complexity 26.",
-    "evidence": [
-      {
-        "type": "file",
-        "path": "mp-app/backend/engine/segmental.py",
-        "line": 66
-      }
-    ],
-    "reproduction": "python -m radon cc mp-app/backend -s -j",
-    "falsification_test": "The function's complexity is 15 or less.",
-    "severity": "high",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "warns",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "quality-agent",
-    "verified_by": "verifier-agent"
-  },
-  {
-    "id": "AUD-QUA-009",
     "domain": "quality",
     "title": "Complex function above threshold",
     "claim": "screen has cyclomatic complexity 22.",
@@ -224,15 +124,15 @@
     "verified_by": "verifier-agent"
   },
   {
-    "id": "AUD-QUA-010",
+    "id": "AUD-QUA-006",
     "domain": "quality",
     "title": "Complex function above threshold",
-    "claim": "test_full_adaptive_loop has cyclomatic complexity 28.",
+    "claim": "estimate_percentile has cyclomatic complexity 28.",
     "evidence": [
       {
         "type": "file",
-        "path": "mp-app/backend/tests/integration/test_e2e_adaptive_loop.py",
-        "line": 92
+        "path": "mp-app/backend/engine/scoring.py",
+        "line": 33
       }
     ],
     "reproduction": "python -m radon cc mp-app/backend -s -j",
@@ -249,15 +149,115 @@
     "verified_by": "verifier-agent"
   },
   {
-    "id": "AUD-QUA-011",
+    "id": "AUD-QUA-007",
     "domain": "quality",
     "title": "Complex function above threshold",
-    "claim": "test_golden_path_battle has cyclomatic complexity 16.",
+    "claim": "analyze has cyclomatic complexity 26.",
     "evidence": [
       {
         "type": "file",
-        "path": "mp-app/backend/tests/integration/test_battle.py",
+        "path": "mp-app/backend/engine/segmental.py",
+        "line": 66
+      }
+    ],
+    "reproduction": "python -m radon cc mp-app/backend -s -j",
+    "falsification_test": "The function's complexity is 15 or less.",
+    "severity": "high",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "warns",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "quality-agent",
+    "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-QUA-008",
+    "domain": "quality",
+    "title": "Complex function above threshold",
+    "claim": "apply_suggestions has cyclomatic complexity 21.",
+    "evidence": [
+      {
+        "type": "file",
+        "path": "mp-app/backend/engine/feedback_apply.py",
         "line": 54
+      }
+    ],
+    "reproduction": "python -m radon cc mp-app/backend -s -j",
+    "falsification_test": "The function's complexity is 15 or less.",
+    "severity": "medium",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "warns",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "quality-agent",
+    "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-QUA-009",
+    "domain": "quality",
+    "title": "Complex function above threshold",
+    "claim": "assess_member_risk has cyclomatic complexity 22.",
+    "evidence": [
+      {
+        "type": "file",
+        "path": "mp-app/backend/engine/churn_risk.py",
+        "line": 22
+      }
+    ],
+    "reproduction": "python -m radon cc mp-app/backend -s -j",
+    "falsification_test": "The function's complexity is 15 or less.",
+    "severity": "medium",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "warns",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "quality-agent",
+    "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-QUA-010",
+    "domain": "quality",
+    "title": "Complex function above threshold",
+    "claim": "process_set_feedback has cyclomatic complexity 16.",
+    "evidence": [
+      {
+        "type": "file",
+        "path": "mp-app/backend/engine/set_feedback.py",
+        "line": 24
+      }
+    ],
+    "reproduction": "python -m radon cc mp-app/backend -s -j",
+    "falsification_test": "The function's complexity is 15 or less.",
+    "severity": "medium",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "warns",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "quality-agent",
+    "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-QUA-011",
+    "domain": "quality",
+    "title": "Complex function above threshold",
+    "claim": "test_production_compose_is_fail_closed_and_valkey_backed has cyclomatic complexity 21.",
+    "evidence": [
+      {
+        "type": "file",
+        "path": "mp-app/backend/tests/regression/test_production_ops.py",
+        "line": 106
       }
     ],
     "reproduction": "python -m radon cc mp-app/backend -s -j",
@@ -277,12 +277,12 @@
     "id": "AUD-QUA-012",
     "domain": "quality",
     "title": "Complex function above threshold",
-    "claim": "test_full_assessment_flow_matrix has cyclomatic complexity 17.",
+    "claim": "test_fake_runner_only_pushes_verified_inputs has cyclomatic complexity 20.",
     "evidence": [
       {
         "type": "file",
-        "path": "mp-app/backend/tests/integration/test_axis_assessment_api.py",
-        "line": 93
+        "path": "mp-app/backend/tests/regression/test_qr_format_workflow.py",
+        "line": 48
       }
     ],
     "reproduction": "python -m radon cc mp-app/backend -s -j",
@@ -300,31 +300,6 @@
   },
   {
     "id": "AUD-QUA-013",
-    "domain": "quality",
-    "title": "Complex function above threshold",
-    "claim": "test_backup_verify_and_scratch_restore has cyclomatic complexity 17.",
-    "evidence": [
-      {
-        "type": "file",
-        "path": "mp-app/backend/tests/integration/test_m97_migrations_and_backup.py",
-        "line": 203
-      }
-    ],
-    "reproduction": "python -m radon cc mp-app/backend -s -j",
-    "falsification_test": "The function's complexity is 15 or less.",
-    "severity": "medium",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "warns",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "quality-agent",
-    "verified_by": "verifier-agent"
-  },
-  {
-    "id": "AUD-QUA-014",
     "domain": "quality",
     "title": "Complex function above threshold",
     "claim": "test_money_flow_permission_ledger_expense_report_retention has cyclomatic complexity 26.",
@@ -349,15 +324,40 @@
     "verified_by": "verifier-agent"
   },
   {
-    "id": "AUD-QUA-015",
+    "id": "AUD-QUA-014",
     "domain": "quality",
     "title": "Complex function above threshold",
-    "claim": "test_wallet_ledger_paginates_real_credits_and_debits_in_database_order has cyclomatic complexity 17.",
+    "claim": "test_full_loop_dry_run has cyclomatic complexity 22.",
     "evidence": [
       {
         "type": "file",
-        "path": "mp-app/backend/tests/integration/test_m83_wallet_ledger.py",
-        "line": 41
+        "path": "mp-app/backend/tests/integration/test_pilot_dry_run.py",
+        "line": 34
+      }
+    ],
+    "reproduction": "python -m radon cc mp-app/backend -s -j",
+    "falsification_test": "The function's complexity is 15 or less.",
+    "severity": "medium",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "warns",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "quality-agent",
+    "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-QUA-015",
+    "domain": "quality",
+    "title": "Complex function above threshold",
+    "claim": "test_member_booking_uses_authoritative_name_and_keeps_names_owner_scoped has cyclomatic complexity 18.",
+    "evidence": [
+      {
+        "type": "file",
+        "path": "mp-app/backend/tests/integration/test_m84_class_booking_name.py",
+        "line": 78
       }
     ],
     "reproduction": "python -m radon cc mp-app/backend -s -j",
@@ -377,12 +377,12 @@
     "id": "AUD-QUA-016",
     "domain": "quality",
     "title": "Complex function above threshold",
-    "claim": "test_container_workflow_uses_sha_and_release_tags_without_latest has cyclomatic complexity 16.",
+    "claim": "test_full_assessment_flow_matrix has cyclomatic complexity 17.",
     "evidence": [
       {
         "type": "file",
-        "path": "mp-app/backend/tests/integration/test_ci_artifacts.py",
-        "line": 65
+        "path": "mp-app/backend/tests/integration/test_axis_assessment_api.py",
+        "line": 93
       }
     ],
     "reproduction": "python -m radon cc mp-app/backend -s -j",
@@ -400,6 +400,31 @@
   },
   {
     "id": "AUD-QUA-017",
+    "domain": "quality",
+    "title": "Complex function above threshold",
+    "claim": "test_full_adaptive_loop has cyclomatic complexity 28.",
+    "evidence": [
+      {
+        "type": "file",
+        "path": "mp-app/backend/tests/integration/test_e2e_adaptive_loop.py",
+        "line": 92
+      }
+    ],
+    "reproduction": "python -m radon cc mp-app/backend -s -j",
+    "falsification_test": "The function's complexity is 15 or less.",
+    "severity": "high",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "warns",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "quality-agent",
+    "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-QUA-018",
     "domain": "quality",
     "title": "Complex function above threshold",
     "claim": "test_member_history_is_self_scoped_paginated_and_keeps_denials has cyclomatic complexity 19.",
@@ -424,40 +449,15 @@
     "verified_by": "verifier-agent"
   },
   {
-    "id": "AUD-QUA-018",
-    "domain": "quality",
-    "title": "Complex function above threshold",
-    "claim": "test_member_can_log_three_source_iranian_meals_and_daily_totals has cyclomatic complexity 17.",
-    "evidence": [
-      {
-        "type": "file",
-        "path": "mp-app/backend/tests/integration/test_m49_food_logging.py",
-        "line": 221
-      }
-    ],
-    "reproduction": "python -m radon cc mp-app/backend -s -j",
-    "falsification_test": "The function's complexity is 15 or less.",
-    "severity": "medium",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "warns",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "quality-agent",
-    "verified_by": "verifier-agent"
-  },
-  {
     "id": "AUD-QUA-019",
     "domain": "quality",
     "title": "Complex function above threshold",
-    "claim": "test_member_booking_uses_authoritative_name_and_keeps_names_owner_scoped has cyclomatic complexity 18.",
+    "claim": "test_container_workflow_uses_sha_and_release_tags_without_latest has cyclomatic complexity 16.",
     "evidence": [
       {
         "type": "file",
-        "path": "mp-app/backend/tests/integration/test_m84_class_booking_name.py",
-        "line": 78
+        "path": "mp-app/backend/tests/integration/test_ci_artifacts.py",
+        "line": 65
       }
     ],
     "reproduction": "python -m radon cc mp-app/backend -s -j",
@@ -527,12 +527,12 @@
     "id": "AUD-QUA-022",
     "domain": "quality",
     "title": "Complex function above threshold",
-    "claim": "test_full_loop_dry_run has cyclomatic complexity 22.",
+    "claim": "test_member_can_log_three_source_iranian_meals_and_daily_totals has cyclomatic complexity 17.",
     "evidence": [
       {
         "type": "file",
-        "path": "mp-app/backend/tests/integration/test_pilot_dry_run.py",
-        "line": 34
+        "path": "mp-app/backend/tests/integration/test_m49_food_logging.py",
+        "line": 221
       }
     ],
     "reproduction": "python -m radon cc mp-app/backend -s -j",
@@ -550,56 +550,6 @@
   },
   {
     "id": "AUD-QUA-023",
-    "domain": "quality",
-    "title": "Complex function above threshold",
-    "claim": "test_gitleaks_judges_new_commits_only_and_walks_real_history has cyclomatic complexity 21.",
-    "evidence": [
-      {
-        "type": "file",
-        "path": "mp-app/backend/tests/integration/test_security_signals_gate.py",
-        "line": 237
-      }
-    ],
-    "reproduction": "python -m radon cc mp-app/backend -s -j",
-    "falsification_test": "The function's complexity is 15 or less.",
-    "severity": "medium",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "warns",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "quality-agent",
-    "verified_by": "verifier-agent"
-  },
-  {
-    "id": "AUD-QUA-024",
-    "domain": "quality",
-    "title": "Complex function above threshold",
-    "claim": "test_full_dataflow_inputs_computed_and_visible_in_outputs has cyclomatic complexity 26.",
-    "evidence": [
-      {
-        "type": "file",
-        "path": "mp-app/backend/tests/integration/test_e2e_dataflow.py",
-        "line": 48
-      }
-    ],
-    "reproduction": "python -m radon cc mp-app/backend -s -j",
-    "falsification_test": "The function's complexity is 15 or less.",
-    "severity": "high",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "warns",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "quality-agent",
-    "verified_by": "verifier-agent"
-  },
-  {
-    "id": "AUD-QUA-025",
     "domain": "quality",
     "title": "Complex function above threshold",
     "claim": "test_otp_rotation_and_logout_revoke_refresh_session has cyclomatic complexity 18.",
@@ -624,32 +574,7 @@
     "verified_by": "verifier-agent"
   },
   {
-    "id": "AUD-QUA-026",
-    "domain": "quality",
-    "title": "Complex function above threshold",
-    "claim": "test_phone_change_requires_old_and_new_otp_and_revokes_all_sessions has cyclomatic complexity 22.",
-    "evidence": [
-      {
-        "type": "file",
-        "path": "mp-app/backend/tests/integration/test_m82_phone_change.py",
-        "line": 47
-      }
-    ],
-    "reproduction": "python -m radon cc mp-app/backend -s -j",
-    "falsification_test": "The function's complexity is 15 or less.",
-    "severity": "medium",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "warns",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "quality-agent",
-    "verified_by": "verifier-agent"
-  },
-  {
-    "id": "AUD-QUA-027",
+    "id": "AUD-QUA-024",
     "domain": "quality",
     "title": "Complex function above threshold",
     "claim": "test_refund_marks_refunded_and_finance_subtracts_it has cyclomatic complexity 24.",
@@ -674,15 +599,90 @@
     "verified_by": "verifier-agent"
   },
   {
-    "id": "AUD-QUA-028",
+    "id": "AUD-QUA-025",
     "domain": "quality",
     "title": "Complex function above threshold",
-    "claim": "test_production_compose_is_fail_closed_and_valkey_backed has cyclomatic complexity 21.",
+    "claim": "test_golden_path_battle has cyclomatic complexity 16.",
     "evidence": [
       {
         "type": "file",
-        "path": "mp-app/backend/tests/regression/test_production_ops.py",
-        "line": 106
+        "path": "mp-app/backend/tests/integration/test_battle.py",
+        "line": 54
+      }
+    ],
+    "reproduction": "python -m radon cc mp-app/backend -s -j",
+    "falsification_test": "The function's complexity is 15 or less.",
+    "severity": "medium",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "warns",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "quality-agent",
+    "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-QUA-026",
+    "domain": "quality",
+    "title": "Complex function above threshold",
+    "claim": "test_gitleaks_judges_new_commits_only_and_walks_real_history has cyclomatic complexity 21.",
+    "evidence": [
+      {
+        "type": "file",
+        "path": "mp-app/backend/tests/integration/test_security_signals_gate.py",
+        "line": 237
+      }
+    ],
+    "reproduction": "python -m radon cc mp-app/backend -s -j",
+    "falsification_test": "The function's complexity is 15 or less.",
+    "severity": "medium",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "warns",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "quality-agent",
+    "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-QUA-027",
+    "domain": "quality",
+    "title": "Complex function above threshold",
+    "claim": "test_phone_change_requires_old_and_new_otp_and_revokes_all_sessions has cyclomatic complexity 22.",
+    "evidence": [
+      {
+        "type": "file",
+        "path": "mp-app/backend/tests/integration/test_m82_phone_change.py",
+        "line": 47
+      }
+    ],
+    "reproduction": "python -m radon cc mp-app/backend -s -j",
+    "falsification_test": "The function's complexity is 15 or less.",
+    "severity": "medium",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "warns",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "quality-agent",
+    "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-QUA-028",
+    "domain": "quality",
+    "title": "Complex function above threshold",
+    "claim": "test_backup_verify_and_scratch_restore has cyclomatic complexity 17.",
+    "evidence": [
+      {
+        "type": "file",
+        "path": "mp-app/backend/tests/integration/test_m97_migrations_and_backup.py",
+        "line": 203
       }
     ],
     "reproduction": "python -m radon cc mp-app/backend -s -j",
@@ -702,12 +702,12 @@
     "id": "AUD-QUA-029",
     "domain": "quality",
     "title": "Complex function above threshold",
-    "claim": "test_fake_runner_only_pushes_verified_inputs has cyclomatic complexity 20.",
+    "claim": "test_wallet_ledger_paginates_real_credits_and_debits_in_database_order has cyclomatic complexity 17.",
     "evidence": [
       {
         "type": "file",
-        "path": "mp-app/backend/tests/regression/test_qr_format_workflow.py",
-        "line": 48
+        "path": "mp-app/backend/tests/integration/test_m83_wallet_ledger.py",
+        "line": 41
       }
     ],
     "reproduction": "python -m radon cc mp-app/backend -s -j",
@@ -727,87 +727,12 @@
     "id": "AUD-QUA-030",
     "domain": "quality",
     "title": "Complex function above threshold",
-    "claim": "_match has cyclomatic complexity 21.",
+    "claim": "test_full_dataflow_inputs_computed_and_visible_in_outputs has cyclomatic complexity 26.",
     "evidence": [
       {
         "type": "file",
-        "path": "mp-app/backend/scripts/tag_axis_coverage.py",
-        "line": 55
-      }
-    ],
-    "reproduction": "python -m radon cc mp-app/backend -s -j",
-    "falsification_test": "The function's complexity is 15 or less.",
-    "severity": "medium",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "warns",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "quality-agent",
-    "verified_by": "verifier-agent"
-  },
-  {
-    "id": "AUD-QUA-031",
-    "domain": "quality",
-    "title": "Complex function above threshold",
-    "claim": "build_confidential_report has cyclomatic complexity 25.",
-    "evidence": [
-      {
-        "type": "file",
-        "path": "mp-app/backend/modules/reporting/service.py",
-        "line": 30
-      }
-    ],
-    "reproduction": "python -m radon cc mp-app/backend -s -j",
-    "falsification_test": "The function's complexity is 15 or less.",
-    "severity": "medium",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "warns",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "quality-agent",
-    "verified_by": "verifier-agent"
-  },
-  {
-    "id": "AUD-QUA-032",
-    "domain": "quality",
-    "title": "Complex function above threshold",
-    "claim": "members_summary has cyclomatic complexity 19.",
-    "evidence": [
-      {
-        "type": "file",
-        "path": "mp-app/backend/modules/admin/analytics.py",
-        "line": 348
-      }
-    ],
-    "reproduction": "python -m radon cc mp-app/backend -s -j",
-    "falsification_test": "The function's complexity is 15 or less.",
-    "severity": "medium",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "warns",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "quality-agent",
-    "verified_by": "verifier-agent"
-  },
-  {
-    "id": "AUD-QUA-033",
-    "domain": "quality",
-    "title": "Complex function above threshold",
-    "claim": "next_transfer_state has cyclomatic complexity 34.",
-    "evidence": [
-      {
-        "type": "file",
-        "path": "mp-app/backend/modules/payments/manual_transfer_policy.py",
-        "line": 45
+        "path": "mp-app/backend/tests/integration/test_e2e_dataflow.py",
+        "line": 48
       }
     ],
     "reproduction": "python -m radon cc mp-app/backend -s -j",
@@ -824,7 +749,7 @@
     "verified_by": "verifier-agent"
   },
   {
-    "id": "AUD-QUA-034",
+    "id": "AUD-QUA-031",
     "domain": "quality",
     "title": "Complex function above threshold",
     "claim": "jp7_trend has cyclomatic complexity 21.",
@@ -849,7 +774,57 @@
     "verified_by": "verifier-agent"
   },
   {
-    "id": "AUD-QUA-035",
+    "id": "AUD-QUA-032",
+    "domain": "quality",
+    "title": "Complex function above threshold",
+    "claim": "next_transfer_state has cyclomatic complexity 34.",
+    "evidence": [
+      {
+        "type": "file",
+        "path": "mp-app/backend/modules/payments/manual_transfer_policy.py",
+        "line": 45
+      }
+    ],
+    "reproduction": "python -m radon cc mp-app/backend -s -j",
+    "falsification_test": "The function's complexity is 15 or less.",
+    "severity": "high",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "warns",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "quality-agent",
+    "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-QUA-033",
+    "domain": "quality",
+    "title": "Complex function above threshold",
+    "claim": "build_confidential_report has cyclomatic complexity 25.",
+    "evidence": [
+      {
+        "type": "file",
+        "path": "mp-app/backend/modules/reporting/service.py",
+        "line": 30
+      }
+    ],
+    "reproduction": "python -m radon cc mp-app/backend -s -j",
+    "falsification_test": "The function's complexity is 15 or less.",
+    "severity": "medium",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "warns",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "quality-agent",
+    "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-QUA-034",
     "domain": "quality",
     "title": "Complex function above threshold",
     "claim": "upsert_gateway has cyclomatic complexity 19.",
@@ -874,15 +849,40 @@
     "verified_by": "verifier-agent"
   },
   {
-    "id": "AUD-QUA-036",
+    "id": "AUD-QUA-035",
     "domain": "quality",
     "title": "Complex function above threshold",
-    "claim": "get_current_user has cyclomatic complexity 17.",
+    "claim": "members_summary has cyclomatic complexity 19.",
     "evidence": [
       {
         "type": "file",
-        "path": "mp-app/backend/app/deps.py",
-        "line": 42
+        "path": "mp-app/backend/modules/admin/analytics.py",
+        "line": 348
+      }
+    ],
+    "reproduction": "python -m radon cc mp-app/backend -s -j",
+    "falsification_test": "The function's complexity is 15 or less.",
+    "severity": "medium",
+    "confidence": "certain",
+    "score": 0.0,
+    "gate_impact": "warns",
+    "status": "verified",
+    "rejection_reason": null,
+    "owasp": null,
+    "cwe": null,
+    "created_by": "quality-agent",
+    "verified_by": "verifier-agent"
+  },
+  {
+    "id": "AUD-QUA-036",
+    "domain": "quality",
+    "title": "Complex function above threshold",
+    "claim": "_match has cyclomatic complexity 21.",
+    "evidence": [
+      {
+        "type": "file",
+        "path": "mp-app/backend/scripts/tag_axis_coverage.py",
+        "line": 55
       }
     ],
     "reproduction": "python -m radon cc mp-app/backend -s -j",
@@ -1651,17 +1651,21 @@
   {
     "id": "AUD-PER-001",
     "domain": "performance",
-    "title": "Studio production build failed",
-    "claim": "npm run build exited 127.",
+    "title": "Studio production build fails the Lighthouse performance budget (PER-04)",
+    "claim": "Lighthouse scored the served Studio build at 0.37 performance (target >= 0.9) on http://127.0.0.1:4173/member in authenticated mode. performance=37 (target >=90.0), LCP=5.2 s, TBT=1,010 ms, lighthouse=13.8.0. The page answered every request, so the score is render and bundle cost, not error states.",
     "evidence": [
       {
         "type": "artifact",
-        "path": "evidence/audit-2026-12-10/artifacts/studio-build.log"
+        "path": "evidence/audit-2026-12-10/artifacts/lighthouse.json"
+      },
+      {
+        "type": "artifact",
+        "path": "evidence/audit-2026-12-10/artifacts/lighthouse-run.json"
       }
     ],
-    "reproduction": "cd mp-app/studio && npm run build",
-    "falsification_test": "Build exits 0.",
-    "severity": "high",
+    "reproduction": "MP_AUDIT_DATE=2026-12-10 MP_LIGHTHOUSE_CLI=/tmp/mp-tools/node_modules/.bin/lighthouse MP_CHROME_PATH=<chrome> /tmp/mp-av/bin/python tools/audit/run_audit.py --report-only",
+    "falsification_test": "Re-run the same command with a smaller vendor bundle or a faster first paint; the finding is falsified when the score reaches 0.90.",
+    "severity": "medium",
     "confidence": "certain",
     "score": 0.0,
     "gate_impact": "blocks-release",
@@ -1670,7 +1674,7 @@
     "owasp": null,
     "cwe": null,
     "created_by": "performance-agent",
-    "verified_by": "verifier-agent"
+    "verified_by": "phase6-artifact-check"
   },
   {
     "id": "AUD-UX-001",
@@ -1743,33 +1747,5 @@
     "cwe": null,
     "created_by": "compliance-agent",
     "verified_by": "verifier-agent"
-  },
-  {
-    "id": "AUD-PER-002",
-    "domain": "performance",
-    "title": "Studio production build fails the Lighthouse performance budget (PER-04)",
-    "claim": "Lighthouse scored the served Studio build at 0.37 performance (target >= 0.9) on http://127.0.0.1:4175/member in authenticated mode. performance=37 (target >=90.0), LCP=5.2 s, TBT=900 ms, lighthouse=13.8.0. The page answered every request, so the score is render and bundle cost, not error states.",
-    "evidence": [
-      {
-        "type": "artifact",
-        "path": "evidence/audit-2026-12-10/artifacts/lighthouse.json"
-      },
-      {
-        "type": "artifact",
-        "path": "evidence/audit-2026-12-10/artifacts/lighthouse-run.json"
-      }
-    ],
-    "reproduction": "MP_AUDIT_DATE=2026-12-10 MP_LIGHTHOUSE_CLI=/tmp/mp-tools/node_modules/.bin/lighthouse MP_CHROME_PATH=<chrome> /tmp/mp-av/bin/python tools/audit/run_audit.py --report-only",
-    "falsification_test": "Re-run the same command with a smaller vendor bundle or a faster first paint; the finding is falsified when the score reaches 0.90.",
-    "severity": "medium",
-    "confidence": "certain",
-    "score": 0.0,
-    "gate_impact": "blocks-release",
-    "status": "verified",
-    "rejection_reason": null,
-    "owasp": null,
-    "cwe": null,
-    "created_by": "performance-agent",
-    "verified_by": "phase6-artifact-check"
   }
 ]

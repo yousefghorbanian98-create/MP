@@ -176,14 +176,14 @@
           "value": 1.0,
           "status": "pass",
           "weight": 0.35,
-          "detail": "p95=26.3ms (target <=500), failed=0.00% (target <=1%), requests=302"
+          "detail": "p95=13.5ms (target <=500), failed=0.00% (target <=1%), requests=302"
         },
         {
           "id": "PER-02",
           "value": 1.0,
           "status": "pass",
           "weight": 0.2,
-          "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=88.38s"
+          "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=34.58s"
         },
         {
           "id": "PER-03",
@@ -197,7 +197,7 @@
           "value": 0.37,
           "status": "fail",
           "weight": 0.2,
-          "detail": "performance=37 (target >=90.0), LCP=5.2 s, TBT=900 ms, lighthouse=13.8.0"
+          "detail": "performance=37 (target >=90.0), LCP=5.2 s, TBT=1,010 ms, lighthouse=13.8.0"
         }
       ],
       "incomplete": false,
@@ -284,7 +284,7 @@
   "missing_weight": 0.0,
   "unscored_domains": [],
   "run_id": "2026-12-10-audit",
-  "commit": "99d5e8b6fea78fa8d4ed0dc6897b7778c4d8992b",
-  "computed_at": "2026-12-11T05:19:25Z",
+  "commit": "89f9da7a3231c235492effebda1d423063e90d02",
+  "computed_at": "2026-12-11T09:08:52Z",
   "performance_source": "evidence/artifacts"
 }

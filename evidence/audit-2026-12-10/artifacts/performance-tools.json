@@ -1,6 +1,6 @@
 {
-  "k6": "UNAVAILABLE",
-  "bundlewatch": "UNAVAILABLE",
+  "k6": "k6 v0.57.0 (commit/50afd82c18, go1.23.6, linux/amd64)",
+  "bundlewatch": "1.2.0",
   "lighthouse": "13.8.0",
   "chrome": "UNAVAILABLE"
 }

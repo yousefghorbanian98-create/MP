@@ -1,9 +1,12 @@
+$ /tmp/mp-tools/node_modules/.bin/bundlewatch --config /workspace/chats/a53d70c472c8a5e206f7266a/tools/audit/bundlewatch.config.json
+exit=0 duration=0.1s
+--- stdout ---
 [WARNING] Some CI configuration options were not found (githubAccessToken, repoOwner, repoName, commitSha):
     bundlewatch will be unable to report build status, or save comparison data
     Learn more at: https://bundlewatch.io/
         
 
-Result breakdown at: https://ja2r7.app.goo.gl/pcMihXtx2anDvU5M7
+Result breakdown at: https://service.bundlewatch.io/results?d=details%7CrepoOwner%7CrepoName%7CrepoCurrentBranch%7CrepoBranchBase%7Cmaster%7CcommitSha%7Cresults%7Cstatus%7Cpass%7CfullResults%7CfilePath%7Cdist%2Fassets%2Findex-2l8Fpyoc.js%7Csize%7CbaseBranchSize%7CmaxSize%7Cdist%2Fassets%2Fvendor-antd-CSuWRd4D.js%7Cdist%2Fassets%2Fvendor-charts-Bc0BfEXe.js%7Cdist%2Fassets%2Fvendor-motion-B1RfDA-c.js%7Cdist%2Fassets%2Fvendor-dates-Cviu9lQa.js%7Cdist%2Fassets%2Findex-BdxF1L3f.css%7Csummary%7CEverything%2Bis%2Bin%2Bcheck%2B(%252B559.15KB%2C%2B-0B)%5E1T46%7C0%7C1Z40%7C6J40%7C0%7C70U8%7C2BR5%7C0%7C2MTC%7CTFC%7C0%7CZK0%7CJX3%7C0%7CPA8%7C8H0%7C0%7CCN4%5E%5E%240%7C%241%7C-5%7C2%7C-5%7C3%7C-5%7C4%7C5%7C6%7C-5%5D%7C7%7C%248%7C9%7CA%7C%40%24B%7CC%7C8%7C9%7CD%7CN%7CE%7CO%7CF%7CP%5D%7C%24B%7CG%7C8%7C9%7CD%7CQ%7CE%7CR%7CF%7CS%5D%7C%24B%7CH%7C8%7C9%7CD%7CT%7CE%7CU%7CF%7CV%5D%7C%24B%7CI%7C8%7C9%7CD%7CW%7CE%7CX%7CF%7CY%5D%7C%24B%7CJ%7C8%7C9%7CD%7CZ%7CE%7C10%7CF%7C11%5D%7C%24B%7CK%7C8%7C9%7CD%7C12%7CE%7C13%7CF%7C14%5D%5D%7CL%7CM%5D%5D
 
 PASS dist/assets/index-2l8Fpyoc.js: 82.41KB < 90KB (gzip)
 PASS dist/assets/vendor-antd-CSuWRd4D.js: 297.56KB < 320KB (gzip)
@@ -14,4 +17,7 @@ PASS dist/assets/index-BdxF1L3f.css: 10.72KB < 16KB (gzip)
 
 bundlewatch PASS
 Everything is in check (+559.15KB, -0B)
+
+
+--- stderr ---
 

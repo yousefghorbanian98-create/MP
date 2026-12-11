@@ -1,126 +1,126 @@
 {
-  "total_cpu_s": 88.38,
-  "max_app_cum_share": 0.0057,
+  "total_cpu_s": 34.58,
+  "max_app_cum_share": 0.0062,
   "top_app_functions": [
     {
       "func": "get_current_user",
       "file": "app/deps.py",
       "line": 42,
-      "cum_s": 0.5009,
-      "cum_share": 0.0057,
-      "calls": 146
-    },
-    {
-      "func": "OutboxEvent",
-      "file": "db/models/outbox.py",
-      "line": 18,
-      "cum_s": 0.2241,
-      "cum_share": 0.0025,
-      "calls": 1
+      "cum_s": 0.2157,
+      "cum_share": 0.0062,
+      "calls": 150
     },
     {
       "func": "list_classes",
       "file": "modules/classes/router.py",
       "line": 27,
-      "cum_s": 0.1926,
-      "cum_share": 0.0022,
-      "calls": 146
+      "cum_s": 0.1377,
+      "cum_share": 0.004,
+      "calls": 150
     },
     {
       "func": "request_otp",
       "file": "modules/auth/service.py",
       "line": 36,
-      "cum_s": 0.1463,
-      "cum_share": 0.0017,
+      "cum_s": 0.0874,
+      "cum_share": 0.0025,
       "calls": 1
     },
     {
       "func": "otp_request",
       "file": "modules/auth/router.py",
       "line": 60,
-      "cum_s": 0.1472,
-      "cum_share": 0.0017,
+      "cum_s": 0.0878,
+      "cum_share": 0.0025,
+      "calls": 1
+    },
+    {
+      "func": "OutboxEvent",
+      "file": "db/models/outbox.py",
+      "line": 18,
+      "cum_s": 0.0775,
+      "cum_share": 0.0022,
       "calls": 1
     },
     {
       "func": "list_classes",
       "file": "modules/classes/service.py",
       "line": 165,
-      "cum_s": 0.1187,
-      "cum_share": 0.0013,
-      "calls": 146
+      "cum_s": 0.0754,
+      "cum_share": 0.0022,
+      "calls": 150
     },
     {
       "func": "get_own_member",
       "file": "app/security/ownership.py",
       "line": 18,
-      "cum_s": 0.1063,
-      "cum_share": 0.0012,
-      "calls": 146
+      "cum_s": 0.0725,
+      "cum_share": 0.0021,
+      "calls": 150
     },
     {
       "func": "_guard",
       "file": "app/deps.py",
       "line": 133,
-      "cum_s": 0.0841,
-      "cum_share": 0.001,
-      "calls": 146
-    },
-    {
-      "func": "_decide",
-      "file": "security/rbac.py",
-      "line": 359,
-      "cum_s": 0.0675,
-      "cum_share": 0.0008,
-      "calls": 2
-    },
-    {
-      "func": "enforce",
-      "file": "security/rbac.py",
-      "line": 370,
-      "cum_s": 0.074,
-      "cum_share": 0.0008,
-      "calls": 146
+      "cum_s": 0.05,
+      "cum_share": 0.0014,
+      "calls": 150
     },
     {
       "func": "record_http_metrics",
       "file": "app/main.py",
       "line": 127,
-      "cum_s": 0.0636,
-      "cum_share": 0.0007,
-      "calls": 885
+      "cum_s": 0.0398,
+      "cum_share": 0.0012,
+      "calls": 909
+    },
+    {
+      "func": "enforce",
+      "file": "security/rbac.py",
+      "line": 370,
+      "cum_s": 0.0427,
+      "cum_share": 0.0012,
+      "calls": 150
     },
     {
       "func": "_id_ceiling",
       "file": "app/id_guard.py",
       "line": 60,
-      "cum_s": 0.0653,
-      "cum_share": 0.0007,
-      "calls": 885
+      "cum_s": 0.0419,
+      "cum_share": 0.0012,
+      "calls": 909
     },
     {
-      "func": "decode_access_token",
-      "file": "app/security/jwt.py",
-      "line": 96,
-      "cum_s": 0.0593,
-      "cum_share": 0.0007,
-      "calls": 146
+      "func": "_decide",
+      "file": "security/rbac.py",
+      "line": 359,
+      "cum_s": 0.0385,
+      "cum_share": 0.0011,
+      "calls": 2
     },
     {
       "func": "dispatch",
       "file": "app/security/headers.py",
       "line": 31,
-      "cum_s": 0.062,
-      "cum_share": 0.0007,
-      "calls": 885
+      "cum_s": 0.0388,
+      "cum_share": 0.0011,
+      "calls": 909
+    },
+    {
+      "func": "decode_access_token",
+      "file": "app/security/jwt.py",
+      "line": 96,
+      "cum_s": 0.0353,
+      "cum_share": 0.001,
+      "calls": 150
     },
     {
       "func": "get_db",
       "file": "app/deps.py",
       "line": 18,
-      "cum_s": 0.0311,
-      "cum_share": 0.0004,
-      "calls": 296
+      "cum_s": 0.0205,
+      "cum_share": 0.0006,
+      "calls": 304
     }
   ]
 }

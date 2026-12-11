@@ -1,5 +1,5 @@
 $ /tmp/mp-av/bin/python -m alembic upgrade head
-exit=0 duration=1.6s
+exit=0 duration=1.1s
 --- stdout ---
 
 --- stderr ---

@@ -109,8 +109,12 @@ const chrome = spawn(
     `--user-data-dir=${PROFILE}`,
     "about:blank",
   ],
-  { stdio: "ignore" },
+  // detached + unref: the browser must outlive this script. Without it the
+  // open CDP socket keeps Node alive, the audit's 180 s wait times out, and the
+  // run silently falls back to the anonymous page.
+  { stdio: "ignore", detached: true },
 );
+chrome.unref();
 
 try {
   const wsUrl = await waitForDevtools();
@@ -144,8 +148,19 @@ try {
   await client.send("Target.closeTarget", { targetId });
   client.close();
   console.log(JSON.stringify({ seeded: seeded.result.value, me: check.result.value, port: PORT }));
+  if (!seeded.result.value?.token || check.result.value?.status !== 200) {
+    throw new Error(`session not usable: ${JSON.stringify({ seeded: seeded.result.value, me: check.result.value })}`);
+  }
 } catch (err) {
-  chrome.kill("SIGKILL");
-  throw err;
+  try {
+    process.kill(-chrome.pid, "SIGKILL");
+  } catch {
+    chrome.kill("SIGKILL");
+  }
+  console.error(`lighthouse_login: ${err}`);
+  process.exit(1);
 }
 console.log(`lighthouse_login: Chrome on ${PORT}; run: lighthouse --port=${PORT} ${STUDIO}/`);
+// Chrome stays up for `lighthouse --port`. Exit explicitly; the CDP socket and
+// the child handle would otherwise keep the event loop alive forever.
+process.exit(0);

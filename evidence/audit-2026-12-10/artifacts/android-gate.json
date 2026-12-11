@@ -1,0 +1,21 @@
+{
+  "checks": {},
+  "manifest_gate": [],
+  "imports": {
+    "imported": [
+      "crypto",
+      "flutter",
+      "flutter_animate",
+      "flutter_localizations",
+      "flutter_riverpod",
+      "go_router",
+      "http",
+      "local_auth",
+      "qr_flutter",
+      "shared_preferences"
+    ],
+    "undeclared": []
+  },
+  "label": "@string/app_name",
+  "unused_runtime_dependencies": []
+}

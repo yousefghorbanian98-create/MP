@@ -1,3 +1,6 @@
+$ /tmp/mp-bin/k6 run tools/audit/load-test.js --summary-export /workspace/chats/a53d70c472c8a5e206f7266a/evidence/audit-2026-12-10/artifacts/k6-summary.json --out json=/workspace/chats/a53d70c472c8a5e206f7266a/evidence/audit-2026-12-10/artifacts/k6-metrics.json
+exit=0 duration=30.7s
+--- stdout ---
 
          /\      Grafana   /‾‾/  
     /\  /  \     |\  __   /  /   
@@ -7,102 +10,101 @@
 
      execution: local
         script: tools/audit/load-test.js
-        output: json (evidence/audit-2026-12-10/artifacts/k6-metrics.json)
+        output: json (/workspace/chats/a53d70c472c8a5e206f7266a/evidence/audit-2026-12-10/artifacts/k6-metrics.json)
 
      scenarios: (100.00%) 1 scenario, 5 max VUs, 1m0s max duration (incl. graceful stop):
               * default: 5 looping VUs for 30s (gracefulStop: 30s)
 
-time="2026-12-10T22:18:58Z" level=info msg="setup: otp_status=200 verify_status=200 token=issued ms=33" source=console
 
 running (0m01.0s), 5/5 VUs, 0 complete and 0 interrupted iterations
-default   [   3% ] 5 VUs  01.0s/30s
+default   [   3% ] 5 VUs  00.9s/30s
 
 running (0m02.0s), 5/5 VUs, 5 complete and 0 interrupted iterations
-default   [   7% ] 5 VUs  02.0s/30s
+default   [   6% ] 5 VUs  01.9s/30s
 
 running (0m03.0s), 5/5 VUs, 10 complete and 0 interrupted iterations
-default   [  10% ] 5 VUs  03.0s/30s
+default   [  10% ] 5 VUs  02.9s/30s
 
 running (0m04.0s), 5/5 VUs, 15 complete and 0 interrupted iterations
-default   [  13% ] 5 VUs  04.0s/30s
+default   [  13% ] 5 VUs  03.9s/30s
 
 running (0m05.0s), 5/5 VUs, 20 complete and 0 interrupted iterations
-default   [  17% ] 5 VUs  05.0s/30s
+default   [  16% ] 5 VUs  04.9s/30s
 
 running (0m06.0s), 5/5 VUs, 25 complete and 0 interrupted iterations
-default   [  20% ] 5 VUs  06.0s/30s
+default   [  20% ] 5 VUs  05.9s/30s
 
 running (0m07.0s), 5/5 VUs, 30 complete and 0 interrupted iterations
-default   [  23% ] 5 VUs  07.0s/30s
+default   [  23% ] 5 VUs  06.9s/30s
 
 running (0m08.0s), 5/5 VUs, 35 complete and 0 interrupted iterations
-default   [  27% ] 5 VUs  08.0s/30s
+default   [  26% ] 5 VUs  07.9s/30s
 
 running (0m09.0s), 5/5 VUs, 40 complete and 0 interrupted iterations
-default   [  30% ] 5 VUs  09.0s/30s
+default   [  30% ] 5 VUs  08.9s/30s
 
 running (0m10.0s), 5/5 VUs, 45 complete and 0 interrupted iterations
-default   [  33% ] 5 VUs  10.0s/30s
+default   [  33% ] 5 VUs  09.9s/30s
 
 running (0m11.0s), 5/5 VUs, 50 complete and 0 interrupted iterations
-default   [  37% ] 5 VUs  11.0s/30s
+default   [  36% ] 5 VUs  10.9s/30s
 
 running (0m12.0s), 5/5 VUs, 55 complete and 0 interrupted iterations
-default   [  40% ] 5 VUs  12.0s/30s
+default   [  40% ] 5 VUs  11.9s/30s
 
 running (0m13.0s), 5/5 VUs, 60 complete and 0 interrupted iterations
-default   [  43% ] 5 VUs  13.0s/30s
+default   [  43% ] 5 VUs  12.9s/30s
 
 running (0m14.0s), 5/5 VUs, 65 complete and 0 interrupted iterations
-default   [  47% ] 5 VUs  14.0s/30s
+default   [  46% ] 5 VUs  13.9s/30s
 
 running (0m15.0s), 5/5 VUs, 70 complete and 0 interrupted iterations
-default   [  50% ] 5 VUs  15.0s/30s
+default   [  50% ] 5 VUs  14.9s/30s
 
 running (0m16.0s), 5/5 VUs, 75 complete and 0 interrupted iterations
-default   [  53% ] 5 VUs  16.0s/30s
+default   [  53% ] 5 VUs  15.9s/30s
 
 running (0m17.0s), 5/5 VUs, 80 complete and 0 interrupted iterations
-default   [  57% ] 5 VUs  17.0s/30s
+default   [  56% ] 5 VUs  16.9s/30s
 
 running (0m18.0s), 5/5 VUs, 85 complete and 0 interrupted iterations
-default   [  60% ] 5 VUs  18.0s/30s
+default   [  60% ] 5 VUs  17.9s/30s
 
 running (0m19.0s), 5/5 VUs, 90 complete and 0 interrupted iterations
-default   [  63% ] 5 VUs  19.0s/30s
+default   [  63% ] 5 VUs  18.9s/30s
 
 running (0m20.0s), 5/5 VUs, 95 complete and 0 interrupted iterations
-default   [  67% ] 5 VUs  20.0s/30s
+default   [  66% ] 5 VUs  19.9s/30s
 
 running (0m21.0s), 5/5 VUs, 100 complete and 0 interrupted iterations
-default   [  70% ] 5 VUs  21.0s/30s
+default   [  70% ] 5 VUs  20.9s/30s
 
 running (0m22.0s), 5/5 VUs, 105 complete and 0 interrupted iterations
-default   [  73% ] 5 VUs  22.0s/30s
+default   [  73% ] 5 VUs  21.9s/30s
 
 running (0m23.0s), 5/5 VUs, 110 complete and 0 interrupted iterations
-default   [  77% ] 5 VUs  23.0s/30s
+default   [  76% ] 5 VUs  22.9s/30s
 
 running (0m24.0s), 5/5 VUs, 115 complete and 0 interrupted iterations
-default   [  80% ] 5 VUs  24.0s/30s
+default   [  80% ] 5 VUs  23.9s/30s
 
 running (0m25.0s), 5/5 VUs, 120 complete and 0 interrupted iterations
-default   [  83% ] 5 VUs  25.0s/30s
+default   [  83% ] 5 VUs  24.9s/30s
 
 running (0m26.0s), 5/5 VUs, 125 complete and 0 interrupted iterations
-default   [  87% ] 5 VUs  26.0s/30s
+default   [  86% ] 5 VUs  25.9s/30s
 
 running (0m27.0s), 5/5 VUs, 130 complete and 0 interrupted iterations
-default   [  90% ] 5 VUs  27.0s/30s
+default   [  90% ] 5 VUs  26.9s/30s
 
 running (0m28.0s), 5/5 VUs, 135 complete and 0 interrupted iterations
-default   [  93% ] 5 VUs  28.0s/30s
+default   [  93% ] 5 VUs  27.9s/30s
 
 running (0m29.0s), 5/5 VUs, 140 complete and 0 interrupted iterations
-default   [  97% ] 5 VUs  29.0s/30s
+default   [  96% ] 5 VUs  28.9s/30s
 
 running (0m30.0s), 5/5 VUs, 145 complete and 0 interrupted iterations
-default   [ 100% ] 5 VUs  30.0s/30s
+default   [ 100% ] 5 VUs  29.9s/30s
 
      ✓ class list answered 200
      ✓ health answered 200
@@ -110,21 +112,25 @@ default   [ 100% ] 5 VUs  30.0s/30s
      checks.........................: 100.00% 300 out of 300
      data_received..................: 187 kB  6.1 kB/s
      data_sent......................: 75 kB   2.4 kB/s
-     http_req_blocked...............: avg=27.92µs  min=1.72µs med=5.39µs   max=2.07ms   p(90)=8.83µs  p(95)=11.54µs
-     http_req_connecting............: avg=19.96µs  min=0s     med=0s       max=1.99ms   p(90)=0s      p(95)=0s     
-   ✓ http_req_duration..............: avg=11.18ms  min=1.95ms med=9.02ms   max=55.07ms  p(90)=18.61ms p(95)=26.21ms
-       { expected_response:true }...: avg=11.18ms  min=1.95ms med=9.02ms   max=55.07ms  p(90)=18.61ms p(95)=26.21ms
+     http_req_blocked...............: avg=8.83µs   min=992ns   med=3.06µs   max=393.52µs p(90)=4.46µs   p(95)=5.36µs  
+     http_req_connecting............: avg=5.19µs   min=0s      med=0s       max=377.04µs p(90)=0s       p(95)=0s      
+   ✓ http_req_duration..............: avg=6.66ms   min=1.41ms  med=4.72ms   max=58.04ms  p(90)=12ms     p(95)=13.52ms 
+       { expected_response:true }...: avg=6.66ms   min=1.41ms  med=4.72ms   max=58.04ms  p(90)=12ms     p(95)=13.52ms 
    ✓ http_req_failed................: 0.00%   0 out of 302
-     http_req_receiving.............: avg=619.12µs min=32.6µs med=500.54µs max=3.41ms   p(90)=1.09ms  p(95)=1.53ms 
-     http_req_sending...............: avg=28.71µs  min=5.49µs med=16.92µs  max=250.15µs p(90)=63.11µs p(95)=88.6µs 
-     http_req_tls_handshaking.......: avg=0s       min=0s     med=0s       max=0s       p(90)=0s      p(95)=0s     
-     http_req_waiting...............: avg=10.54ms  min=1.75ms med=8.48ms   max=54.14ms  p(90)=17.43ms p(95)=24.39ms
-     http_reqs......................: 302     9.810677/s
-     iteration_duration.............: avg=1.02s    min=1s     med=1.02s    max=1.06s    p(90)=1.04s   p(95)=1.05s  
-     iterations.....................: 150     4.872853/s
+     http_req_receiving.............: avg=264.18µs min=41.95µs med=190.27µs max=1.67ms   p(90)=517.71µs p(95)=661.98µs
+     http_req_sending...............: avg=13.21µs  min=3.13µs  med=9.77µs   max=116µs    p(90)=23.69µs  p(95)=30.57µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s      med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=6.38ms   min=1.32ms  med=4.42ms   max=57.85ms  p(90)=11.52ms  p(95)=12.68ms 
+     http_reqs......................: 302     9.885051/s
+     iteration_duration.............: avg=1.01s    min=1s      med=1s       max=1.06s    p(90)=1.01s    p(95)=1.02s   
+     iterations.....................: 150     4.909794/s
      vus............................: 5       min=5          max=5
      vus_max........................: 5       min=5          max=5
 
 
-running (0m30.8s), 0/5 VUs, 150 complete and 0 interrupted iterations
+running (0m30.6s), 0/5 VUs, 150 complete and 0 interrupted iterations
 default ✓ [ 100% ] 5 VUs  30s
+
+--- stderr ---
+time="2026-12-11T08:34:24Z" level=info msg="setup: otp_status=200 verify_status=200 token=issued ms=54" source=console
+

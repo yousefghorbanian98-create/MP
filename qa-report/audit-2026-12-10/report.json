@@ -1,7 +1,7 @@
 {
   "run_id": "2026-12-10-audit",
   "commit": "99d5e8b6fea78fa8d4ed0dc6897b7778c4d8992b",
-  "date": "2026-12-11T05:19:43Z",
+  "date": "2026-12-11T09:09:06Z",
   "overall": 76.9,
   "overall_status": "FINAL",
   "overall_bounds": {
@@ -38,12 +38,12 @@
     "G7": "final"
   },
   "findings_summary": {
-    "total": 72,
-    "verified": 72,
+    "total": 71,
+    "verified": 71,
     "rejected": 0,
     "by_severity": {
       "critical": 0,
-      "high": 8,
+      "high": 7,
       "medium": 56,
       "low": 8,
       "info": 0

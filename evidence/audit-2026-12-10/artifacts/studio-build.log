@@ -1,11 +1,26 @@
 $ npm run build
-exit=127 duration=0.3s
+exit=0 duration=13.5s
 --- stdout ---
 
 > mp-studio@0.1.0 build
 > tsc -b && vite build
 
+vite v5.4.21 building for production...
+transforming...
+✓ 4073 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                               1.32 kB │ gzip:   0.60 kB
+dist/assets/vazirmatn-latin-ext-wght-normal-tDTa1Fj6.woff2   21.86 kB
+dist/assets/vazirmatn-latin-wght-normal-BFexNX-K.woff2       34.52 kB
+dist/assets/vazirmatn-arabic-wght-normal-Cafbb7Zc.woff2      46.31 kB
+dist/assets/index-BdxF1L3f.css                               53.22 kB │ gzip:  11.06 kB
+dist/assets/vendor-dates-Cviu9lQa.js                         77.48 kB │ gzip:  25.86 kB
+dist/assets/vendor-motion-B1RfDA-c.js                       115.26 kB │ gzip:  38.24 kB
+dist/assets/index-2l8Fpyoc.js                               290.84 kB │ gzip:  84.65 kB
+dist/assets/vendor-charts-Bc0BfEXe.js                       396.63 kB │ gzip: 108.82 kB
+dist/assets/vendor-antd-CSuWRd4D.js                         966.49 kB │ gzip: 305.16 kB
+✓ built in 8.13s
 
 --- stderr ---
-sh: 1: tsc: not found
 

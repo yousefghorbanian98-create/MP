@@ -1,0 +1,7 @@
+$ /tmp/mp-av/bin/python mp-app/client/tools/manifest_gate.py --json
+exit=0 duration=0.0s
+--- stdout ---
+[]
+
+--- stderr ---
+

@@ -1,0 +1,27 @@
+{
+  "MOB-01": {
+    "value": 1.0,
+    "status": "pass",
+    "detail": "0 undeclared of 10 imports"
+  },
+  "MOB-02": {
+    "value": 1.0,
+    "status": "pass",
+    "detail": "0 manifest-gate findings"
+  },
+  "MOB-03": {
+    "value": 1.0,
+    "status": "pass",
+    "detail": "release signing comes from env vars"
+  },
+  "MOB-04": {
+    "value": 1.0,
+    "status": "pass",
+    "detail": "label='@string/app_name'"
+  },
+  "MOB-05": {
+    "value": 1.0,
+    "status": "pass",
+    "detail": "unused runtime deps: none"
+  }
+}

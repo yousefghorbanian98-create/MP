@@ -1,5 +1,5 @@
 $ npx --yes depcruise mp-app/studio/src --config .dependency-cruiser.cjs --output-type json
-exit=0 duration=0.9s
+exit=0 duration=0.6s
 --- stdout ---
 ❌ Oops! You're trying to run a package that should be provided by a local binary, but isn't. This is a misconfiguration.
 

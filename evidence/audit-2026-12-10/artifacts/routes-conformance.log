@@ -1,5 +1,5 @@
 $ /tmp/mp-av/bin/python tools/audit/check_routes_conformance.py --output /workspace/chats/a53d70c472c8a5e206f7266a/evidence/audit-2026-12-10/artifacts/routes-conformance.json
-exit=0 duration=3.0s
+exit=0 duration=2.3s
 --- stdout ---
 
 --- stderr ---

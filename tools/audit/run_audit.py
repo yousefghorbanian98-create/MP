@@ -91,6 +91,41 @@ def log(component: str, event: str, details: str = "") -> None:
     print(line)
 
 
+# Live tokens produced by the load test must never stay in evidence/: a previous
+# run committed a k6 summary that contained a real access token, and the audit's
+# own gitleaks step flagged it as a critical leak in history. Every token the
+# audit records is replaced before any scanner reads the folder.
+_JWT = re.compile(r"eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}")
+_BEARER = re.compile(r"(?i)(bearer\s+)[A-Za-z0-9._-]{20,}")
+
+
+def scrub_artifacts() -> int:
+    """Replace recorded tokens with a redaction marker. Returns files changed."""
+    if not EVID.exists():
+        return 0
+    changed = 0
+    for path in EVID.rglob("*"):
+        if not path.is_file() or path.suffix in {".prof", ".png", ".jpg", ".zip"}:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        new = _BEARER.sub(r"\1[redacted]", _JWT.sub("[redacted-jwt]", text))
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+            changed += 1
+    return changed
+
+
+def port_busy(port: int) -> bool:
+    import socket
+
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.settimeout(0.5)
+        return sock.connect_ex(("127.0.0.1", port)) == 0
+
+
 def budget_left() -> float:
     return WALL - (time.monotonic() - START)
 
@@ -161,6 +196,27 @@ def rel(path: Path | str) -> str:
 FINDINGS: list[dict] = []
 
 
+def upsert_finding(domain: str, title: str, claim: str, evidence: list[dict],
+                   reproduction: str, falsification: str, severity: str,
+                   confidence: str = "certain", gate_impact: str = "none",
+                   created_by: str | None = None) -> dict:
+    """Create a finding, or refresh the one with the same domain and title.
+
+    The audit writes into one evidence folder per date (MP_AUDIT_DATE), so the
+    same defect is seen again on every re-run. Re-using the item keeps the list
+    stable instead of stacking copies of it.
+    """
+    item = next((f for f in FINDINGS if f["domain"] == domain and f["title"] == title), None)
+    if item is None:
+        return finding(domain, title, claim, evidence, reproduction, falsification,
+                       severity, confidence, gate_impact, created_by=created_by)
+    item.update({"claim": claim, "evidence": evidence, "reproduction": reproduction,
+                 "falsification_test": falsification, "severity": severity,
+                 "confidence": confidence, "gate_impact": gate_impact})
+    item["status"] = "open"
+    return item
+
+
 def finding(domain: str, title: str, claim: str, evidence: list[dict], reproduction: str,
             falsification: str, severity: str, confidence: str = "certain",
             gate_impact: str = "none", owasp: str | None = None,
@@ -209,6 +265,12 @@ def art_ev(name: str) -> dict:
 def preflight() -> dict:
     EVID.mkdir(parents=True, exist_ok=True)
     log("PREFLIGHT", "START", "spec=AI-AUDIT-BUILDER-SPEC")
+    # Before any scanner reads the evidence folder, remove tokens left by an
+    # earlier run (the secret scan runs in phase 3, long before phase 6 rewrites
+    # the load-test artifacts).
+    scrubbed = scrub_artifacts()
+    if scrubbed:
+        log("PREFLIGHT", "SCRUB", f"redacted tokens in {scrubbed} evidence files")
     checks = {}
     checks["git_root"] = run(["git", "rev-parse", "--show-toplevel"])["code"] == 0
     checks["python"] = sys.version.split()[0]
@@ -1001,6 +1063,19 @@ def _run_lighthouse(lh_exe: str, chrome: str, api_port: int, studio_port: int) -
     profile = Path("/tmp/mp-lh-profile")
     flags = "--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage"
     url = f"http://127.0.0.1:{studio_port}/"
+    # A Chrome left behind by an earlier run keeps the debug port and the profile
+    # lock. Seeding then hits the 180 s timeout, the audit falls back to the plain
+    # static page, and PER-04 measures /login instead of the signed-in app —
+    # silently reporting a different number than the run it claims to reproduce.
+    subprocess.run(["pkill", "-f", f"user-data-dir={profile}"], capture_output=True)
+    shutil.rmtree(profile, ignore_errors=True)
+    if port_busy(debug_port):
+        subprocess.run(["pkill", "-f", f"remote-debugging-port={debug_port}"],
+                       capture_output=True)
+        time.sleep(3)
+    if port_busy(debug_port):
+        log("PHASE-6", "LIGHTHOUSE",
+            f"debug port {debug_port} is still busy; the seeded session cannot start")
     out = ART / "lighthouse.json"
     run_info = {"mode": "static", "studio_url": url, "api": "UNAVAILABLE",
                 "seeded_session": False}
@@ -1023,6 +1098,10 @@ def _run_lighthouse(lh_exe: str, chrome: str, api_port: int, studio_port: int) -
                        timeout=field_timeout(180), log_name="lighthouse-login")
             run_info["seeded_session"] = seed["code"] == 0
             run_info["api"] = f"http://127.0.0.1:{api_port}"
+            if not run_info["seeded_session"]:
+                log("PHASE-6", "WARN",
+                    f"session seed failed (exit={seed['code']}); "
+                    "PER-04 will measure the anonymous page — see lighthouse-login.log")
     if not ready:
         server = subprocess.Popen(
             [sys.executable, "-m", "http.server", str(studio_port), "--bind", "127.0.0.1"],
@@ -1083,6 +1162,15 @@ def phase6(reuse_only: bool = False) -> dict:
     lh_exe = lh_cli or (shutil.which("lighthouse", path=TOOL_PATH) or "")
 
     if not reuse_only:
+        # Exit 127 means `tsc` (or `vite`) is absent because node_modules was never
+        # installed. That is a gap in the audit machine, not a product defect: the
+        # previous run recorded it as "production build failed" and that finding
+        # stayed in the report after the build started passing. Install first, and
+        # only raise the finding when the toolchain was present and still failed.
+        if not (STUDIO / "node_modules" / "vite" / "package.json").exists():
+            install = run(["npm", "ci"], cwd=STUDIO, timeout=field_timeout(1800),
+                          log_name="studio-install")
+            log("PHASE-6", "INSTALL", f"npm ci exit={install['code']}")
         build = run(["npm", "run", "build"], cwd=STUDIO, timeout=field_timeout(1200),
                     log_name="studio-build")
         if build["code"] == 0:
@@ -1090,12 +1178,22 @@ def phase6(reuse_only: bool = False) -> dict:
             sizes = sorted(({"file": p.name, "bytes": p.stat().st_size} for p in dist.glob("*.js")),
                            key=lambda x: -x["bytes"])[:10]
             write_json(ART / "bundle-sizes.json", sizes)
+        elif (STUDIO / "node_modules" / ".bin" / "tsc").exists():
+            item = upsert_finding("performance", "Studio production build failed",
+                                  f"npm run build exited {build['code']}.",
+                                  [art_ev("studio-build.log")],
+                                  "cd mp-app/studio && npm run build",
+                                  "Build exits 0.", "high", "certain", "blocks-release",
+                                  created_by="performance-agent")
+            ok, reason = verify_finding(item)
+            item["status"] = "verified" if ok else "rejected"
+            item["verified_by"] = "phase6-artifact-check"
+            if not ok:
+                item["rejection_reason"] = reason
         else:
-            finding("performance", "Studio production build failed",
-                    f"npm run build exited {build['code']}.", [art_ev("studio-build.log")],
-                    "cd mp-app/studio && npm run build",
-                    "Build exits 0.", "high", "certain", "blocks-release",
-                    created_by="performance-agent")
+            log("PHASE-6", "BUILD",
+                f"build exited {build['code']} with no tsc in node_modules; "
+                "NOT a product finding (see studio-install.log)")
 
         if Path(k6_bin).exists() and field_timeout(0) > 30:
             api = _start_api(api_port, Path("/tmp/mp-audit-load.db"), ART / "api-load.log")
@@ -1171,6 +1269,10 @@ def phase6(reuse_only: bool = False) -> dict:
         item["verified_by"] = "phase6-artifact-check"
         if not ok:
             item["rejection_reason"] = reason
+    # k6 writes the request headers it sent, including the bearer token.
+    scrubbed = scrub_artifacts()
+    if scrubbed:
+        log("PHASE-6", "SCRUB", f"redacted tokens in {scrubbed} evidence files")
     write_json(ART / "performance-tools.json", {
         "k6": tool_version(k6_bin) if Path(k6_bin).exists() else "UNAVAILABLE",
         "bundlewatch": tool_version(bw_exe) if bw_exe else "UNAVAILABLE",
@@ -1228,6 +1330,175 @@ def phase7() -> dict:
                        "detail": f"{stateful}/{len(pages)} pages with state marker"}
     log("PHASE-7", "DONE", json.dumps({k: v["status"] for k, v in checks.items()}))
     return checks
+
+
+# ---------------------------------------------------------------------------
+# Phase 7b — Android package surface (unscored: findings and an artifact only)
+# ---------------------------------------------------------------------------
+CLIENT = ROOT / "mp-app" / "client"
+
+
+def _pubspec_block(block: str) -> set[str]:
+    """Direct dependency names inside one pubspec block (two-space indent)."""
+    text = (CLIENT / "pubspec.yaml").read_text(encoding="utf-8", errors="replace")
+    names: set[str] = set()
+    inside = False
+    for raw in text.splitlines():
+        if re.match(rf"^{block}:", raw):
+            inside = True
+            continue
+        if not inside:
+            continue
+        if raw and not raw.startswith((" ", "\t")):
+            break
+        m = re.match(r"^  ([a-z0-9_]+):", raw)
+        if m:
+            names.add(m.group(1))
+    return names
+
+
+def phase7_mobile() -> dict:
+    """Audit the Android package without the Flutter SDK.
+
+    Covers what the other phases never look at: the pubspec dependency set, the
+    release manifest, the signing block and the user-visible app label. Each of
+    these blocks a real build or ships a wrong label, and each is visible from
+    the source tree, so no emulator or Gradle is needed.
+    """
+    checks = {
+        "MOB-01": {"value": 0.0, "status": "not_run", "detail": "pubspec not found"},
+        "MOB-02": {"value": 0.0, "status": "not_run", "detail": "manifest gate not run"},
+        "MOB-03": {"value": 0.0, "status": "not_run", "detail": "gradle config not found"},
+        "MOB-04": {"value": 0.0, "status": "not_run", "detail": "manifest label not read"},
+        "MOB-05": {"value": 0.0, "status": "not_run", "detail": "no dart sources"},
+    }
+    pubspec = CLIENT / "pubspec.yaml"
+    manifest = CLIENT / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
+    gradle = CLIENT / "android" / "app" / "build.gradle.kts"
+    report: dict = {"checks": {}, "manifest_gate": [], "imports": {}, "label": None}
+    if not pubspec.exists():
+        write_json(ART / "android-gate.json", report)
+        return checks
+
+    pkg_name = re.search(r"^name:\s*(\S+)", pubspec.read_text(encoding="utf-8"), re.M)
+    own_package = pkg_name.group(1) if pkg_name else ""
+    runtime = _pubspec_block("dependencies")
+    allowed = runtime | _pubspec_block("dev_dependencies") | {
+        "flutter", "flutter_test", "flutter_localizations", own_package}
+
+    imported: dict[str, str] = {}
+    dart_files = 0
+    for path in sorted((CLIENT / "lib").rglob("*.dart")):
+        dart_files += 1
+        for m in re.finditer(r"^\s*import\s+'package:([a-z0-9_]+)/",
+                             path.read_text(encoding="utf-8", errors="replace"), re.M):
+            imported.setdefault(m.group(1), rel(path))
+    external = {k: v for k, v in imported.items() if k not in allowed}
+    report["imports"] = {"imported": sorted(imported), "undeclared": sorted(external)}
+    if dart_files:
+        checks["MOB-01"] = {"value": 0.0 if external else 1.0,
+                            "status": "fail" if external else "pass",
+                            "detail": f"{len(external)} undeclared of {len(imported)} imports"}
+    for pkg, where in sorted(external.items()):
+        item = upsert_finding(
+            "correctness", f"Flutter code imports package:{pkg} without declaring it",
+            (f"{where} imports package:{pkg}/ but pubspec.yaml does not list {pkg} in "
+             "dependencies. `flutter pub get` cannot resolve it, so `flutter analyze` "
+             "and the APK build fail with uri_does_not_exist."),
+            [file_ev(rel(pubspec)), file_ev(where)],
+            "cd mp-app/client && flutter pub get && flutter analyze --no-fatal-infos",
+            f"`package:{pkg}/` resolves after `flutter pub get` with no analyzer error.",
+            "high", "certain", "blocks-release", created_by="mobile-agent")
+        verify_and_mark(item)
+
+    if manifest.exists():
+        gate = run([sys.executable, "mp-app/client/tools/manifest_gate.py", "--json"],
+                   timeout=field_timeout(120), log_name="android-manifest-gate")
+        try:
+            rows = json.loads(gate["out"] or "[]")
+        except json.JSONDecodeError:
+            rows = []
+        report["manifest_gate"] = rows
+        checks["MOB-02"] = {"value": 0.0 if rows else 1.0,
+                            "status": "fail" if rows else "pass",
+                            "detail": f"{len(rows)} manifest-gate findings"}
+        for row in rows:
+            item = upsert_finding(
+                "correctness", f"Android manifest gate: {row.get('rule')}",
+                str(row.get("message", "")), [file_ev(rel(manifest))],
+                "python3 mp-app/client/tools/manifest_gate.py",
+                "The gate prints no finding for that rule.", "high", "certain",
+                "blocks-release", created_by="mobile-agent")
+            verify_and_mark(item)
+
+    if gradle.exists():
+        text = gradle.read_text(encoding="utf-8", errors="replace")
+        signed = ("signingConfigs" in text and "MP_ANDROID_KEYSTORE_PATH" in text
+                  and "signingConfig = signingConfigs.getByName" in text)
+        checks["MOB-03"] = {"value": 1.0 if signed else 0.0,
+                            "status": "pass" if signed else "fail",
+                            "detail": "release signing comes from env vars" if signed
+                                      else "release build type has no signing config"}
+        if not signed:
+            item = upsert_finding(
+                "correctness", "Android release build has no signing configuration",
+                "app/build.gradle.kts does not wire a release signingConfig, so a "
+                "release APK is unsigned and cannot be installed or shipped.",
+                [file_ev(rel(gradle))],
+                "grep -n 'signingConfig' mp-app/client/android/app/build.gradle.kts",
+                "The release build type resolves a signingConfig.", "high", "certain",
+                "blocks-release", created_by="mobile-agent")
+            verify_and_mark(item)
+
+    if manifest.exists():
+        label = re.search(r'android:label="([^"]*)"', manifest.read_text(encoding="utf-8"))
+        value = label.group(1) if label else None
+        report["label"] = value
+        # A label equal to the package name puts the internal id on the launcher.
+        placeholder = bool(value is not None and (
+            value == own_package
+            or (not value.startswith("@string/") and re.fullmatch(r"[a-z0-9_]+", value) is not None)))
+        checks["MOB-04"] = {"value": 0.0 if placeholder else 1.0,
+                            "status": "fail" if placeholder else "pass",
+                            "detail": f"label={value!r}"}
+        if placeholder:
+            item = upsert_finding(
+                "ux", "Android launcher label is the package name",
+                f"android:label is {value!r}: the launcher shows an internal id, not "
+                "the product name.", [file_ev(rel(manifest))],
+                "grep -n 'android:label' mp-app/client/android/app/src/main/AndroidManifest.xml",
+                "The label resolves to the product name (for example @string/app_name).",
+                "low", "certain", "warns", created_by="mobile-agent")
+            verify_and_mark(item)
+
+    unused = sorted(p for p in runtime if p not in imported)
+    if runtime:
+        checks["MOB-05"] = {"value": 0.0 if unused else 1.0,
+                            "status": "fail" if unused else "pass",
+                            "detail": f"unused runtime deps: {', '.join(unused) or 'none'}"}
+    report["unused_runtime_dependencies"] = unused
+    for pkg in unused:
+        item = upsert_finding(
+            "quality", f"Declared Flutter dependency is never imported: {pkg}",
+            f"pubspec.yaml lists {pkg} but no file under lib/ imports it. It adds "
+            "APK size and attack surface without a use.",
+            [file_ev(rel(pubspec))], "grep -r 'package:%s/' mp-app/client/lib" % pkg,
+            "The dependency is imported, or removed from pubspec.yaml.",
+            "low", "certain", "none", created_by="mobile-agent")
+        verify_and_mark(item)
+
+    write_json(ART / "android-gate.json", report)
+    log("PHASE-7B", "DONE", json.dumps({k: v["status"] for k, v in checks.items()}))
+    return checks
+
+
+def verify_and_mark(item: dict) -> None:
+    """Check the evidence of a finding raised outside phase 9."""
+    ok, reason = verify_finding(item)
+    item["status"] = "verified" if ok else "rejected"
+    item["verified_by"] = "phase7b-file-check"
+    if not ok:
+        item["rejection_reason"] = reason
 
 
 # ---------------------------------------------------------------------------
@@ -1664,6 +1935,15 @@ def main() -> int:
                 json.dumps({k: {"status": v["status"], "detail": v["detail"]}
                             for k, v in perf.items()}))
 
+        # The Android surface is static, so re-run it here: a report-only pass must
+        # not keep findings that the current tree no longer reproduces.
+        safe_mobile = {}
+        try:
+            safe_mobile = phase7_mobile()
+        except Exception:  # noqa: BLE001
+            log("PHASE-7B", "ERROR", traceback.format_exc().replace("\n", " | ")[:800])
+        write_json(EVID / "mobile.json", safe_mobile)
+
         commit = inventory.get("commit", "") or scores.get("commit", "")
         run_id = args.run_id or scores.get("run_id") or f"{DATE}-{commit[:7]}"
         partial = tools.get("docker") == "UNAVAILABLE"
@@ -1742,6 +2022,7 @@ def main() -> int:
     checks["data"] = safe("PHASE-5", phase5)
     checks["performance"] = safe("PHASE-6", phase6)
     checks["ux"] = safe("PHASE-7", phase7)
+    checks["mobile"] = safe("PHASE-7B", phase7_mobile)
     checks["compliance"] = safe("PHASE-8", phase8)
 
     if not (ART / "routes-conformance.json").exists():

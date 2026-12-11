@@ -1,5 +1,5 @@
 $ /tmp/mp-av/bin/python -m pytest tests/unit tests/integration -q --cov=app --cov-report=json:/workspace/chats/a53d70c472c8a5e206f7266a/evidence/audit-2026-12-10/artifacts/coverage.json -p no:cacheprovider
-exit=1 duration=461.9s
+exit=1 duration=369.3s
 --- stdout ---
 ........................................................................ [  3%]
 ........................................................................ [  6%]
@@ -37,7 +37,7 @@ exit=1 duration=461.9s
 =================================== FAILURES ===================================
 ________________________ test_otp_flow_issue_and_verify ________________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2eab08530>
+client = <starlette.testclient.TestClient object at 0x7ea9bb953080>
 
     def test_otp_flow_issue_and_verify(client):
         r = client.post("/api/v1/auth/otp/request", json={"phone": "09121234567"})
@@ -48,11 +48,11 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_api_contract.py:83: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:28:16.315386Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:28:22.946299Z"}
 ____________________ test_logout_all_revokes_every_session _____________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2eae2ecc0>
-auth = <function auth.<locals>._auth at 0x7ef2eaa01120>
+client = <starlette.testclient.TestClient object at 0x7ea9c0167ce0>
+auth = <function auth.<locals>._auth at 0x7ea9bbe73600>
 
     def test_logout_all_revokes_every_session(client, auth):
         """US-404 — خروج از همهٔ دستگاه‌ها."""
@@ -74,7 +74,7 @@ E           KeyError: 'dev_code'
 
 tests/integration/test_api_contract.py:327: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:28:22.143616Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:28:27.281054Z"}
 _______________ test_every_github_action_is_pinned_to_commit_sha _______________
 
     def test_every_github_action_is_pinned_to_commit_sha():
@@ -93,10 +93,10 @@ _______________ test_every_github_action_is_pinned_to_commit_sha _______________
                 if not re.search(r"@[0-9a-f]{40}$", ref):
                     unpinned.append(f"{path.name}: {ref}")
 >       assert unpinned == [], "ارجاع بدون SHA: " + "; ".join(unpinned)
-E       AssertionError: ارجاع بدون SHA: audit.yml: actions/checkout@v4; audit.yml: actions/setup-python@v5; audit.yml: actions/setup-node@v4; audit.yml: actions/upload-artifact@v4
-E       assert ['audit.yml: ...-artifact@v4'] == []
+E       AssertionError: ارجاع بدون SHA: apk.yml: actions/setup-java@v4; apk.yml: actions/upload-artifact@v4; audit.yml: actions/checkout@v4; audit.yml: actions/setup-python@v5; audit.yml: actions/setup-node@v4; audit.yml: actions/upload-artifact@v4
+E       assert ['apk.yml: ac...-artifact@v4'] == []
 E         
-E         Left contains 4 more items, first extra item: 'audit.yml: actions/checkout@v4'
+E         Left contains 6 more items, first extra item: 'apk.yml: actions/setup-java@v4'
 E         Use -v to get more diff
 
 tests/integration/test_ci_artifacts.py:195: AssertionError
@@ -117,8 +117,8 @@ E         Use -v to get more diff
 tests/integration/test_inv_acceptance_gate.py:48: AssertionError
 _____________ test_otp_rotation_and_logout_revoke_refresh_session ______________
 
-tmp_path = PosixPath('/tmp/pytest-of-fba53d70c472c8a5e206f7266a/pytest-7/test_otp_rotation_and_logout_r0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ef2f00d20c0>
+tmp_path = PosixPath('/tmp/pytest-of-fba53d70c472c8a5e206f7266a/pytest-24/test_otp_rotation_and_logout_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ea9ba8a09b0>
 
     def test_otp_rotation_and_logout_revoke_refresh_session(tmp_path, monkeypatch) -> None:
         """OTP yields the pair Studio expects; rotation and logout invalidate old refreshes."""
@@ -141,10 +141,10 @@ E               KeyError: 'dev_code'
 
 tests/integration/test_m67_studio_auth.py:31: KeyError
 ----------------------------- Captured stdout call -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:31:15.519782Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:30:42.190882Z"}
 _____________________ test_disabled_user_cannot_get_tokens _____________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2e888d3a0>
+client = <starlette.testclient.TestClient object at 0x7ea9ba716780>
 
     def test_disabled_user_cannot_get_tokens(client: TestClient) -> None:
 >       first = _login(client)
@@ -153,7 +153,7 @@ client = <starlette.testclient.TestClient object at 0x7ef2e888d3a0>
 tests/integration/test_phase4_identity_session.py:81: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <starlette.testclient.TestClient object at 0x7ef2e888d3a0>
+client = <starlette.testclient.TestClient object at 0x7ea9ba716780>
 
     def _login(client: TestClient) -> dict:
         phone = f"09{next(_counter):09d}"
@@ -165,10 +165,10 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_phase4_identity_session.py:61: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:32:10.549997Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:31:27.811401Z"}
 ______________________ test_disabled_user_cannot_refresh _______________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2dbec5a30>
+client = <starlette.testclient.TestClient object at 0x7ea9bb7573e0>
 
     def test_disabled_user_cannot_refresh(client: TestClient) -> None:
 >       pair = _login(client)
@@ -177,7 +177,7 @@ client = <starlette.testclient.TestClient object at 0x7ef2dbec5a30>
 tests/integration/test_phase4_identity_session.py:94: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <starlette.testclient.TestClient object at 0x7ef2dbec5a30>
+client = <starlette.testclient.TestClient object at 0x7ea9bb7573e0>
 
     def _login(client: TestClient) -> dict:
         phone = f"09{next(_counter):09d}"
@@ -189,10 +189,10 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_phase4_identity_session.py:61: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:32:10.708364Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:31:27.937018Z"}
 _____________________ test_access_token_dies_after_logout ______________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2e94a3260>
+client = <starlette.testclient.TestClient object at 0x7ea9b89e5d00>
 
     def test_access_token_dies_after_logout(client: TestClient) -> None:
 >       pair = _login(client)
@@ -201,7 +201,7 @@ client = <starlette.testclient.TestClient object at 0x7ef2e94a3260>
 tests/integration/test_phase4_identity_session.py:101: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <starlette.testclient.TestClient object at 0x7ef2e94a3260>
+client = <starlette.testclient.TestClient object at 0x7ea9b89e5d00>
 
     def _login(client: TestClient) -> dict:
         phone = f"09{next(_counter):09d}"
@@ -213,10 +213,10 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_phase4_identity_session.py:61: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:32:10.891343Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:31:28.064325Z"}
 _____________________ test_logout_all_kills_every_session ______________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2dbfe0740>
+client = <starlette.testclient.TestClient object at 0x7ea9b98011f0>
 
     def test_logout_all_kills_every_session(client: TestClient) -> None:
 >       first = _login(client)
@@ -225,7 +225,7 @@ client = <starlette.testclient.TestClient object at 0x7ef2dbfe0740>
 tests/integration/test_phase4_identity_session.py:110: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <starlette.testclient.TestClient object at 0x7ef2dbfe0740>
+client = <starlette.testclient.TestClient object at 0x7ea9b98011f0>
 
     def _login(client: TestClient) -> dict:
         phone = f"09{next(_counter):09d}"
@@ -237,10 +237,10 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_phase4_identity_session.py:61: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:32:11.102506Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:31:28.191032Z"}
 _____________________ test_refresh_rotation_is_single_use ______________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2dbfe09b0>
+client = <starlette.testclient.TestClient object at 0x7ea9baad1d30>
 
     def test_refresh_rotation_is_single_use(client: TestClient) -> None:
 >       pair = _login(client)
@@ -249,7 +249,7 @@ client = <starlette.testclient.TestClient object at 0x7ef2dbfe09b0>
 tests/integration/test_phase4_identity_session.py:124: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <starlette.testclient.TestClient object at 0x7ef2dbfe09b0>
+client = <starlette.testclient.TestClient object at 0x7ea9baad1d30>
 
     def _login(client: TestClient) -> dict:
         phone = f"09{next(_counter):09d}"
@@ -261,10 +261,10 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_phase4_identity_session.py:61: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:32:11.258766Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:31:28.308354Z"}
 ____________________ test_tampered_access_token_is_rejected ____________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2dbfe2ab0>
+client = <starlette.testclient.TestClient object at 0x7ea9ba859e80>
 
     def test_tampered_access_token_is_rejected(client: TestClient) -> None:
 >       pair = _login(client)
@@ -273,7 +273,7 @@ client = <starlette.testclient.TestClient object at 0x7ef2dbfe2ab0>
 tests/integration/test_phase4_identity_session.py:132: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <starlette.testclient.TestClient object at 0x7ef2dbfe2ab0>
+client = <starlette.testclient.TestClient object at 0x7ea9ba859e80>
 
     def _login(client: TestClient) -> dict:
         phone = f"09{next(_counter):09d}"
@@ -285,10 +285,10 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_phase4_identity_session.py:61: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:32:11.402083Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:31:28.428688Z"}
 ______________________ test_lists_only_my_active_sessions ______________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2e9377710>
+client = <starlette.testclient.TestClient object at 0x7ea9b87e7500>
 
     def test_lists_only_my_active_sessions(client: TestClient) -> None:
 >       first = _login(client)
@@ -297,7 +297,7 @@ client = <starlette.testclient.TestClient object at 0x7ef2e9377710>
 tests/integration/test_phase4b_device_sessions.py:66: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <starlette.testclient.TestClient object at 0x7ef2e9377710>
+client = <starlette.testclient.TestClient object at 0x7ea9b87e7500>
 phone = None
 
     def _login(client: TestClient, phone: str | None = None) -> dict:
@@ -310,10 +310,10 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_phase4b_device_sessions.py:56: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:32:11.545716Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:31:28.550522Z"}
 ________________________ test_marks_the_current_session ________________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2eaacec00>
+client = <starlette.testclient.TestClient object at 0x7ea9b87e4380>
 
     def test_marks_the_current_session(client: TestClient) -> None:
 >       first = _login(client)
@@ -322,7 +322,7 @@ client = <starlette.testclient.TestClient object at 0x7ef2eaacec00>
 tests/integration/test_phase4b_device_sessions.py:83: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <starlette.testclient.TestClient object at 0x7ef2eaacec00>
+client = <starlette.testclient.TestClient object at 0x7ea9b87e4380>
 phone = None
 
     def _login(client: TestClient, phone: str | None = None) -> dict:
@@ -335,10 +335,10 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_phase4b_device_sessions.py:56: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:32:11.686419Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:31:28.671725Z"}
 ________________ test_revoking_another_device_kills_its_access _________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2e95e0d70>
+client = <starlette.testclient.TestClient object at 0x7ea9b9f415e0>
 
     def test_revoking_another_device_kills_its_access(client: TestClient) -> None:
 >       first = _login(client)
@@ -347,7 +347,7 @@ client = <starlette.testclient.TestClient object at 0x7ef2e95e0d70>
 tests/integration/test_phase4b_device_sessions.py:91: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <starlette.testclient.TestClient object at 0x7ef2e95e0d70>
+client = <starlette.testclient.TestClient object at 0x7ea9b9f415e0>
 phone = None
 
     def _login(client: TestClient, phone: str | None = None) -> dict:
@@ -360,10 +360,10 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_phase4b_device_sessions.py:56: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:32:11.839187Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:31:28.790523Z"}
 ___________________ test_cannot_revoke_another_users_session ___________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2eac759d0>
+client = <starlette.testclient.TestClient object at 0x7ea9cbe19b80>
 
     def test_cannot_revoke_another_users_session(client: TestClient) -> None:
 >       owner = _login(client)
@@ -372,7 +372,7 @@ client = <starlette.testclient.TestClient object at 0x7ef2eac759d0>
 tests/integration/test_phase4b_device_sessions.py:105: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <starlette.testclient.TestClient object at 0x7ef2eac759d0>
+client = <starlette.testclient.TestClient object at 0x7ea9cbe19b80>
 phone = None
 
     def _login(client: TestClient, phone: str | None = None) -> dict:
@@ -385,10 +385,10 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_phase4b_device_sessions.py:56: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:32:12.009000Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:31:28.907238Z"}
 _____________________ test_expired_sessions_are_not_listed _____________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2f0737c80>
+client = <starlette.testclient.TestClient object at 0x7ea9c10c17c0>
 
     def test_expired_sessions_are_not_listed(client: TestClient) -> None:
         from db.base import get_session_factory
@@ -400,7 +400,7 @@ client = <starlette.testclient.TestClient object at 0x7ef2f0737c80>
 tests/integration/test_phase4b_device_sessions.py:116: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-client = <starlette.testclient.TestClient object at 0x7ef2f0737c80>
+client = <starlette.testclient.TestClient object at 0x7ea9c10c17c0>
 phone = None
 
     def _login(client: TestClient, phone: str | None = None) -> dict:
@@ -413,10 +413,10 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_phase4b_device_sessions.py:56: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:32:12.171484Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:31:29.037457Z"}
 ______________ test_otp_response_exposes_dev_code_only_with_flag _______________
 
-client = <starlette.testclient.TestClient object at 0x7ef2e8a9aff0>
+client = <starlette.testclient.TestClient object at 0x7ea9b8590b90>
 dev_otp_echo = None
 
     def test_otp_response_exposes_dev_code_only_with_flag(client, dev_otp_echo):
@@ -429,10 +429,10 @@ E        +    where json = <Response [200 OK]>.json
 
 tests/integration/test_sms.py:96: AssertionError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:34:08.096894Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:33:09.310537Z"}
 ______________ test_logout_all_revokes_session_bound_access_token ______________
 
-client = <starlette.testclient.TestClient object at 0x7ef2d9fe64e0>
+client = <starlette.testclient.TestClient object at 0x7ea9b990a060>
 dev_otp_echo = None
 
     def test_logout_all_revokes_session_bound_access_token(client, dev_otp_echo) -> None:
@@ -444,10 +444,10 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_wp14_logout_all.py:55: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:35:01.660433Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:33:49.631448Z"}
 _________________ test_new_login_after_logout_all_is_accepted __________________
 
-client = <starlette.testclient.TestClient object at 0x7ef2d9fe6ba0>
+client = <starlette.testclient.TestClient object at 0x7ea9b87f2060>
 dev_otp_echo = None
 
     def test_new_login_after_logout_all_is_accepted(client, dev_otp_echo) -> None:
@@ -458,7 +458,7 @@ E       KeyError: 'dev_code'
 
 tests/integration/test_wp14_logout_all.py:67: KeyError
 ---------------------------- Captured stdout setup -----------------------------
-{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-10T19:35:01.814787Z"}
+{"environment": "test", "sms_provider": "dev", "dev_otp_echo": false, "rate_limit_storage": "memory", "log_format": "json", "init_db_on_startup": false, "trusted_proxies_configured": false, "event": "effective_configuration", "level": "warning", "timestamp": "2026-12-11T08:33:50.020202Z"}
 =============================== warnings summary ===============================
 ../../../../../tmp/mp-av/lib/python3.12/site-packages/fastapi/testclient.py:1
   /tmp/mp-av/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
@@ -493,7 +493,7 @@ FAILED tests/integration/test_phase4b_device_sessions.py::test_expired_sessions_
 FAILED tests/integration/test_sms.py::test_otp_response_exposes_dev_code_only_with_flag
 FAILED tests/integration/test_wp14_logout_all.py::test_logout_all_revokes_session_bound_access_token
 FAILED tests/integration/test_wp14_logout_all.py::test_new_login_after_logout_all_is_accepted
-19 failed, 2307 passed, 2 warnings in 454.92s (0:07:34)
+19 failed, 2307 passed, 2 warnings in 364.47s (0:06:04)
 
 --- stderr ---
 

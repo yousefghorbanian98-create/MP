@@ -537,3 +537,10 @@ ebebef3ad153277f0223c2011efc4f9a9c855654:evidence/2026-11-27/INV-03/staff-page-c
 # the string was then removed from the file (commit a6ade27), but the scanner judges
 # the whole baseline..HEAD range, so the historical finding needs this exact line.
 0b41b47509679582c4452d41ed662b10267d27b2:mp-app/studio/tests/scheduleTimelineContract.test.tsx:generic-api-key:26
+
+# Audit artifact written by the audit itself (commit c7faa94): the k6 summary
+# recorded the bearer token of the load-test session. It is an expired dev token,
+# not a production credential. Files are redacted before scanning from now on
+# (scrub_artifacts in tools/audit/run_audit.py); history is not rewritten because
+# this branch is not published. Recheck before any history rewrite.
+c7faa94b18df5a5624dd21f3f11c3c509aec47a6:evidence/audit-2026-12-10/artifacts/k6-summary.json:jwt:141
