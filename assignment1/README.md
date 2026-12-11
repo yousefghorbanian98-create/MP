@@ -4,7 +4,13 @@
 
 ## 📄 دانلود گزارش
 
-**[⬇ دانلود مستقیم PDF — KNN_Iris_Assignment1_Report.pdf](https://github.com/yousefghorbanian98-create/MP/raw/main/assignment1/KNN_Iris_Assignment1_Report.pdf)**
+| منبع | لینک |
+|------|------|
+| ☁️ **Google Drive** | **[⬇ دانلود مستقیم PDF](https://drive.google.com/uc?export=download&id=1Xd38eNB6UKRVAfDvU_yw6SMfyZscUofN)** |
+| 👁 Google Drive (مشاهده) | [باز کردن در مرورگر](https://drive.google.com/file/d/1Xd38eNB6UKRVAfDvU_yw6SMfyZscUofN/view) |
+| 🐙 GitHub | [دانلود از شاخهٔ main](https://github.com/yousefghorbanian98-create/MP/raw/main/assignment1/KNN_Iris_Assignment1_Report.pdf) |
+
+> فایل در Google Drive با دسترسی «هر کسی که لینک را دارد» (فقط خواندن) به اشتراک گذاشته شده است.
 
 ## مسئله
 
