@@ -5,7 +5,8 @@
 ## دور اصلاحی ممیزی — seed و CLS (۲۰۲۶-۱۲-۱۲)
 
 ```text
-TEST_FIX=2326 passed / 0 failed · DAT-05=pass · COM=100 · PER-04=/login (اعتبار ندارد برای /member)
+TEST_FIX=2326 passed / 0 failed · DAT-05=pass · COM=100 · CI_RUN=48980169566 (final_url=/member، overall 79.3 FINAL)
+CI_PER=PER-01 pass · PER-02 pass · PER-03 pass · PER-04 fail (66/90) · PER-05 fail (CLS 0.298)
 ```
 
 - **رفع علت ۱۹ تست قرمز:** هارنس `MP_ENVIRONMENT=test` می‌گذاشت؛ برنامه این مقدار را نمی‌شناسد و echo کد OTP فقط با `development` کار می‌کند. حالا فقط `MP_DATABASE_URL` ست می‌شود، مثل CI. نتیجه: `2326 passed, 0 failed` (856s).
@@ -16,9 +17,10 @@ TEST_FIX=2326 passed / 0 failed · DAT-05=pass · COM=100 · PER-04=/login (اع
 - **پراکسی Chrome:** بدون `--no-proxy-server`، Chrome درخواست `127.0.0.1` را از پراکسی سیستم رد می‌کند و رندرر با `Connection closed` می‌میرد. این فلگ به seeder و fallback اضافه شد.
 - **مانع این محیط:** بعد از ری‌استارت‌های runner، Chrome در بارگذاری صفحه زیر Lighthouse می‌میرد (`CHROME_INTERNAL`/`Connection closed`)؛ پس PER-04=71 و PER-05=0.0 در `scores.json` **صفحهٔ `/login`** هستند و برای `/member` شاهد نیستند. `lighthouse-run.json` همین را صریح ثبت می‌کند.
 - **شاهد مثبت قبلی:** در اجرای دستی با Chrome سالم، seeder ترمیم‌شده روی `/member` نشست (`axe-member.json: finalUrl=/member`, 0 violation) — یعنی ترتیب جدید درست کار می‌کند؛ مشکل، پایداری مرورگر این sandbox است.
-- **اجرای CI (۲۰۲۶-۱۲-۱۲، اجرا `48978214892` روی `freebuff/a53d70c472c8a5e206f7266a`):** تریگر push برای همین شاخه به `audit.yml` اضافه شد و اجرا راه افتاد. نتیجه: **ممیزی روی `/member` ننشست؛ مرحلهٔ Lighthouse در CI اصلاً اجرا نشد** (workflow فقط pip و `npm ci` نصب می‌کند؛ Chrome، lighthouse CLI، k6 و bundlewatch نصب نمی‌شوند). `scores.json` این اجرا: overall 77.9 `INCOMPLETE`، `PER-01..PER-05` همه `not_run` و علت PER-04/PER-05 = «no authenticated lighthouse run». پس `final_url` تازه‌ای از CI نیامد؛ تنها `lighthouse-run.json` موجود، فایل قدیمی `/login` در `evidence/audit-2026-12-10/` است و طبق گارد امتیاز نمی‌گیرد.
-- **یافتهٔ کنار:** step «Show member measurement in run summary» و «Publish measurement to ci-evidence branch» اضافه شدند تا شاهد بدون توکن خواندنی باشد (`raw.githubusercontent.com/.../ci-evidence/lighthouse-run.json`). artifact دانلودش توکن می‌خواهد.
-- **اقدام بعدی:** نصب ابزارهای عملکرد در workflow (Chrome + lighthouse، k6، bundlewatch) تا PER-01..PER-05 در CI واقعاً اندازه‌گیری شوند؛ سپس `final_url` را از `lighthouse-run.json` بخوان و فقط اگر شامل `/member` بود عدد PER-04/PER-05 ثبت کن. مسیر محلی: `MP_AUDIT_DATE=2026-12-10 … tools/audit/run_audit.py --run-id 2026-12-10-audit`.
+- **اجرای CI روی `/member` (۲۰۲۶-۱۲-۱۲، اجرا `48980169566` روی `freebuff/a53d70c472c8a5e206f7266a`):** تریگر push برای همین شاخه به `audit.yml` اضافه شد و step «Install performance tools» ابزارها را نصب کرد (lighthouse 13.8.0، bundlewatch 1.2.0، k6 v0.57.0، Chrome از image runner) و Node به ۲۲ رفت. نتیجهٔ اندازه‌گیری: `lighthouse-run.json` = `mode=authenticated`، `seeded_session=true`، **`final_url=http://127.0.0.1:4173/member`** — یعنی CI این بار واقعاً روی صفحهٔ عضو نشست.
+- **اعداد معتبر CI (overall 79.3، `FINAL`، `scored_weight=1.0`):** `PER-01 pass` (p95=13.4ms، failed=0٪)، `PER-02 pass` (top app function 0.6٪ CPU)، `PER-03 pass` (۶/۶ بودجهٔ gzip). **`PER-04 fail`**: performance=66 (هدف ≥۹۰)، LCP=4.0s، TBT=170ms. **`PER-05 fail`**: CLS=0.298 (هدف ≤0.1). سایر fail‌های CI: `QUA-02` (۳۵ تابع >۱۵ خط)، `QUA-03` (duplication 5.16٪)، `UX-04` (۱۴/۱۵ صفحه با state marker).
+- **شاهد بدون توکن:** step‌های «Show member measurement in run summary» و «Publish measurement to ci-evidence branch» شاهد را در `raw.githubusercontent.com/.../ci-evidence/lighthouse-run.json` و `scores.json` می‌گذارند؛ دانلود artifact توکن می‌خواهد. توجه: چون `evidence/audit-2026-12-10/` هم در مخزن است، این فایل‌ها الحاق دو اجرا هستند؛ آبجکت با `run_id` برابر شمارهٔ اجرا مرجع است (آبجکت قدیمی `/login` امتیاز نمی‌گیرد).
+- **اقدام بعدی:** بهبود PER-04/PER-05 روی `/member` — کاهش CLS (۰.۲۹۸ به ≤۰.۱) و LCP (۴.۰s) در مسیر عضو؛ و رفع `QUA-02`/`QUA-03`/`UX-04`. بازآزمایی محلی: `MP_AUDIT_DATE=2026-12-10 … tools/audit/run_audit.py --run-id 2026-12-10-audit`.
 
 ## دور ۱۰ — فاز C
 
