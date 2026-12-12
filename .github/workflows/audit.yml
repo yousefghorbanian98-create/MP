@@ -6,6 +6,9 @@ on:
       - main
       - freebuff/a53d70c472c8a5e206f7266a
 
+permissions:
+  contents: write
+
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -57,6 +60,18 @@ jobs:
           else:
               print("- scores.json: missing")
           PY
+
+      - name: Publish measurement to ci-evidence branch
+        if: always()
+        run: |
+          mkdir -p /tmp/pub
+          cat evidence/audit-*/artifacts/lighthouse-run.json > /tmp/pub/lighthouse-run.json 2>/dev/null || echo '{}' > /tmp/pub/lighthouse-run.json
+          cat evidence/audit-*/scores.json > /tmp/pub/scores.json 2>/dev/null || true
+          cd /tmp/pub
+          git init -q -b ci-evidence
+          git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "audit evidence ${{ github.run_id }}"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${{ github.token }}" | base64 -w0)" push -q -f "https://github.com/${{ github.repository }}.git" HEAD:refs/heads/ci-evidence
 
       - name: Fail on blocking gate
         if: steps.audit.outcome == 'failure'
