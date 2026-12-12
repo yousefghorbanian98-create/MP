@@ -2,7 +2,9 @@ name: AI Audit (pre-release gate)
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
+      - freebuff/a53d70c472c8a5e206f7266a
 
 jobs:
   audit:
