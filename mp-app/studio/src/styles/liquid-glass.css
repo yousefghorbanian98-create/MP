@@ -103,9 +103,16 @@ body:has(.mp-app) {
 /* گوی‌های رنگی داخل ستون محتوا: شیشه باید چیزی برای شکستن داشته باشد.
    رنگ/اندازه با متغیر، پس سه گوی یک قاعده دارند. */
 .mp-orbs {
-  position: absolute;
+  /* fixed، نه absolute: این لایه یک پس‌زمینهٔ تزئینی برای نمای دیدنی (viewport)
+     است. با absolute، ارتفاع والد تعیین‌کنندهٔ جای حباب‌ها بود؛ وقتی محتوای
+     asynchronous صفحهٔ عضو می‌رسید، هر سه حباب جابه‌جا می‌شدند — Lighthouse همان
+     را CLS=۰٫۴۹۳ ثبت کرد (`main.mp-app > div.relative > div.mp-orbs > span`).
+     با fixed، رشد محتوا پس‌زمینه را تکان نمی‌دهد. overflow:hidden هم جلوی
+     اسکرول افقی از offsetهای منفی را می‌گیرد. */
+  position: fixed;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 .mp-orbs > span {

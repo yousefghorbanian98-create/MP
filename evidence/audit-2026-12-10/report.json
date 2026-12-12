@@ -1,29 +1,52 @@
 {
-  "run_id": "2026-12-10-audit",
-  "commit": "99d5e8b6fea78fa8d4ed0dc6897b7778c4d8992b",
-  "date": "2026-12-11T09:09:06Z",
-  "overall": 76.9,
-  "overall_status": "FINAL",
-  "overall_bounds": {
-    "low": 76.9,
-    "high": 76.9
+  "calibration": {
+    "g7": "pass",
+    "judged_negatives": 59,
+    "judged_pairs": 69,
+    "judged_positives": 10,
+    "kappa": 0.919,
+    "kappa_status": "estimated",
+    "observed_agreement": 0.971,
+    "precision": 1.0,
+    "recall": 1.0,
+    "sample_floor": {
+      "control_sample_per_detector": 8,
+      "met": true,
+      "min_negatives": 10,
+      "min_pairs": 20
+    }
   },
-  "reliable": true,
-  "partial": true,
+  "calibration_disagreements": 2,
+  "commit": "99d5e8b6fea78fa8d4ed0dc6897b7778c4d8992b",
+  "date": "2026-12-12T11:33:07Z",
   "domains": {
-    "security": 88.8,
+    "compliance": 100.0,
     "correctness": 70.0,
     "data": 70.0,
+    "performance": 70.0,
     "quality": 70.0,
-    "performance": 87.4,
-    "ux": 70.0,
-    "compliance": 60.0
+    "security": 88.8,
+    "ux": 70.0
+  },
+  "exit_code": 1,
+  "findings_summary": {
+    "by_severity": {
+      "critical": 0,
+      "high": 7,
+      "info": 0,
+      "low": 7,
+      "medium": 34
+    },
+    "needs_human_review": 0,
+    "rejected": 0,
+    "total": 48,
+    "verified": 48
   },
   "gates": {
     "G1": "pass",
     "G2": "pass",
     "G3": "fail",
-    "G4": "warn",
+    "G4": "pass",
     "G5": "pass",
     "G6": "pass",
     "G7": "pass"
@@ -37,36 +60,13 @@
     "G6": "final",
     "G7": "final"
   },
-  "findings_summary": {
-    "total": 71,
-    "verified": 71,
-    "rejected": 0,
-    "by_severity": {
-      "critical": 0,
-      "high": 7,
-      "medium": 56,
-      "low": 8,
-      "info": 0
-    },
-    "needs_human_review": 0
+  "overall": 77.1,
+  "overall_bounds": {
+    "high": 77.1,
+    "low": 77.1
   },
-  "calibration": {
-    "precision": 1.0,
-    "recall": 1.0,
-    "kappa": 0.904,
-    "kappa_status": "estimated",
-    "observed_agreement": 0.97,
-    "g7": "pass",
-    "judged_pairs": 66,
-    "judged_positives": 10,
-    "judged_negatives": 56,
-    "sample_floor": {
-      "min_pairs": 20,
-      "min_negatives": 10,
-      "met": true,
-      "control_sample_per_detector": 8
-    }
-  },
-  "calibration_disagreements": 2,
-  "exit_code": 1
+  "overall_status": "FINAL",
+  "partial": true,
+  "reliable": true,
+  "run_id": "2026-12-10-audit"
 }

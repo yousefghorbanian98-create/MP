@@ -8,7 +8,7 @@ mp-app/deploy/, mp-app/infra/, .github/workflows/, scripts/, tools/, docs/
 node_modules/, .venv/, mp.db (binary data — schema only, Phase 5), generated build output.
 
 ## Commit
-`89f9da7a3231c235492effebda1d423063e90d02`  (dirty files at start: 60)
+`3c31efcb2dc8da9852fb30e55a2697062fcc9eef`  (dirty files at start: 87)
 
 ## Domain weights (§9.1)
 | domain | weight |

@@ -1,22 +1,42 @@
 [
   {
-    "file": "vendor-antd-CSuWRd4D.js",
-    "bytes": 966559
+    "bytes": 966559,
+    "file": "vendor-antd-C7CLz5fK.js"
   },
   {
-    "file": "vendor-charts-Bc0BfEXe.js",
-    "bytes": 396638
+    "bytes": 396638,
+    "file": "vendor-charts-XDOUjWC8.js"
   },
   {
-    "file": "index-2l8Fpyoc.js",
-    "bytes": 320598
+    "bytes": 159079,
+    "file": "index-5jtv4Cs4.js"
   },
   {
-    "file": "vendor-motion-B1RfDA-c.js",
-    "bytes": 115261
+    "bytes": 115261,
+    "file": "vendor-motion-DtIw_HwA.js"
   },
   {
-    "file": "vendor-dates-Cviu9lQa.js",
-    "bytes": 77531
+    "bytes": 77531,
+    "file": "vendor-dates-DUGgSs0K.js"
+  },
+  {
+    "bytes": 25356,
+    "file": "Finance-1LZn4GZ0.js"
+  },
+  {
+    "bytes": 22182,
+    "file": "Programs-CpxqD73U.js"
+  },
+  {
+    "bytes": 21129,
+    "file": "Shop-BSoU6Z5d.js"
+  },
+  {
+    "bytes": 17351,
+    "file": "Nutrition-C6EfuOQg.js"
+  },
+  {
+    "bytes": 13908,
+    "file": "Assessment-CW3pKsc6.js"
   }
 ]

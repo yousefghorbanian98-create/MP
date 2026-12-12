@@ -1,15 +1,15 @@
 {
   "precision": 1.0,
   "recall": 1.0,
-  "kappa": 0.904,
+  "kappa": 0.919,
   "kappa_status": "estimated",
-  "kappa_note": "standard two-rater Cohen's kappa over positive (fixture) and negative (unmodified-copy, same-location and sampled) controls; the two raters differ on 2 of 66 items, so kappa is below 1.0 by measurement, not by construction",
-  "observed_agreement": 0.97,
-  "rater_a_positive": 0.182,
-  "rater_b_positive": 0.212,
-  "judged_pairs": 66,
+  "kappa_note": "standard two-rater Cohen's kappa over positive (fixture) and negative (unmodified-copy, same-location and sampled) controls; the two raters differ on 2 of 69 items, so kappa is below 1.0 by measurement, not by construction",
+  "observed_agreement": 0.971,
+  "rater_a_positive": 0.217,
+  "rater_b_positive": 0.246,
+  "judged_pairs": 69,
   "judged_positives": 10,
-  "judged_negatives": 56,
+  "judged_negatives": 59,
   "sample_floor": {
     "min_pairs": 20,
     "min_negatives": 10,
@@ -226,7 +226,7 @@
     {
       "kind": "negative",
       "detector": "secret",
-      "location": "mp-app/studio/node_modules/@ant-design/icons/lib/icons/CloudFilled.d.ts",
+      "location": "mp-app/studio/node_modules/@ant-design/icons/lib/icons/CloudDownloadOutlined.d.ts",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -234,7 +234,7 @@
     {
       "kind": "negative",
       "detector": "secret",
-      "location": "mp-app/studio/node_modules/@ant-design/icons-svg/lib/asn/BehanceSquareOutlined.d.ts",
+      "location": "mp-app/studio/node_modules/@ant-design/icons-svg/lib/asn/BehanceSquareFilled.d.ts",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -242,7 +242,7 @@
     {
       "kind": "negative",
       "detector": "secret",
-      "location": "mp-app/studio/node_modules/@typescript-eslint/eslint-plugin/dist/rules/no-magic-numbers.d.ts",
+      "location": "mp-app/studio/node_modules/@typescript-eslint/eslint-plugin/dist/rules/no-loss-of-precision.d.ts",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -290,7 +290,7 @@
     {
       "kind": "negative",
       "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/74fd2b754c43_m57_c2_client_id.py",
+      "location": "mp-app/backend/db/migrations/versions/8a1f2c3d4e5b_m58_drop_orphan_indexes.py",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -306,7 +306,7 @@
     {
       "kind": "negative",
       "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/b6c7d8e9f0a1_qf06_expenses.py",
+      "location": "mp-app/backend/db/migrations/versions/b7c8d9e0f1a2_m36_axis_assessment.py",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -322,7 +322,7 @@
     {
       "kind": "negative",
       "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/d4e5f6a1b2c3_m33_axis_schema.py",
+      "location": "mp-app/backend/db/migrations/versions/d8e9f0a1b2c3_qf27_worker_heartbeats.py",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -330,7 +330,7 @@
     {
       "kind": "negative",
       "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/f1a2b3c4d5e6_m42_checkout.py",
+      "location": "mp-app/backend/db/migrations/versions/e5f6a1b2c3d4_m33_review_columns.py",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -354,7 +354,31 @@
     {
       "kind": "negative",
       "detector": "fkindex",
+      "location": "mp-app/backend/db/models/assessment.py",
+      "control_source": "unmodified-sample",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "kind": "negative",
+      "detector": "fkindex",
       "location": "mp-app/backend/db/models/chat.py",
+      "control_source": "unmodified-sample",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "kind": "negative",
+      "detector": "fkindex",
+      "location": "mp-app/backend/db/models/face_id.py",
+      "control_source": "unmodified-sample",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "kind": "negative",
+      "detector": "fkindex",
+      "location": "mp-app/backend/db/models/membership.py",
       "control_source": "unmodified-sample",
       "rater_a": 1,
       "rater_b": 1
@@ -386,7 +410,7 @@
     {
       "kind": "negative",
       "detector": "dup",
-      "location": "mp-app/backend/db/migrations/versions/e5f6a1b2c3d4_m33_review_columns.py",
+      "location": "mp-app/backend/db/migrations/versions/e4b7a19c2f30_add_fk_indexes.py",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -410,7 +434,7 @@
     {
       "kind": "negative",
       "detector": "dup",
-      "location": "mp-app/backend/tests/integration/test_battle.py",
+      "location": "mp-app/backend/tests/integration/test_backup_encryption_gate.py",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -418,7 +442,7 @@
     {
       "kind": "negative",
       "detector": "dup",
-      "location": "mp-app/backend/tests/integration/test_phase4b_device_sessions.py",
+      "location": "mp-app/backend/tests/integration/test_phase4_identity_session.py",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -514,7 +538,7 @@
     {
       "kind": "negative",
       "detector": "gpl",
-      "location": "mp-app/studio/node_modules/@ant-design/icons/lib/icons/HighlightTwoTone.d.ts",
+      "location": "mp-app/studio/node_modules/@ant-design/icons/lib/icons/HddOutlined.js",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -522,7 +546,7 @@
     {
       "kind": "negative",
       "detector": "gpl",
-      "location": "mp-app/studio/node_modules/@ant-design/icons-svg/lib/asn/UnlockTwoTone.js",
+      "location": "mp-app/studio/node_modules/@ant-design/icons-svg/lib/asn/TwitterSquareFilled.d.ts",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -530,7 +554,7 @@
     {
       "kind": "negative",
       "detector": "gpl",
-      "location": "mp-app/studio/node_modules/antd/es/locale/fa_IR.js",
+      "location": "mp-app/studio/node_modules/antd/es/locale/en_GB.js",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -538,7 +562,7 @@
     {
       "kind": "negative",
       "detector": "gpl",
-      "location": "mp-app/studio/node_modules/caniuse-lite/data/regions/KN.js",
+      "location": "mp-app/studio/node_modules/caniuse-lite/data/regions/JM.js",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -546,7 +570,7 @@
     {
       "kind": "negative",
       "detector": "gpl",
-      "location": "mp-app/studio/node_modules/eslint/lib/rules/sort-keys.js",
+      "location": "mp-app/studio/node_modules/eslint/lib/rules/rest-spread-spacing.js",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -554,7 +578,7 @@
     {
       "kind": "negative",
       "detector": "gpl",
-      "location": "mp-app/studio/node_modules/rc-pagination/lib/locale/ko_KR.d.ts",
+      "location": "mp-app/studio/node_modules/rc-pagination/lib/locale/kmr_IQ.js",
       "control_source": "unmodified-sample",
       "rater_a": 0,
       "rater_b": 0
@@ -568,7 +592,7 @@
       "rater_b": 0
     }
   ],
-  "baseline_detections_excluded": 11,
+  "baseline_detections_excluded": 4,
   "canaries_detected": 12,
   "canaries_total": 12,
   "reliable": true,

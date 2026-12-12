@@ -1,6 +1,5 @@
 {
   "checks": {},
-  "manifest_gate": [],
   "imports": {
     "imported": [
       "crypto",
@@ -17,5 +16,6 @@
     "undeclared": []
   },
   "label": "@string/app_name",
+  "manifest_gate": [],
   "unused_runtime_dependencies": []
 }

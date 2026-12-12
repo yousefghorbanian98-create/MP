@@ -1,5 +1,5 @@
 $ /tmp/mp-av/bin/semgrep scan --config .semgrep --sarif --metrics off --output /workspace/chats/a53d70c472c8a5e206f7266a/evidence/audit-2026-12-10/sarif/semgrep.sarif mp-app/backend mp-app/studio/src
-exit=0 duration=6.7s
+exit=0 duration=7.5s
 --- stdout ---
 
 --- stderr ---
@@ -8,11 +8,11 @@ exit=0 duration=6.7s
 ┌─────────────┐
 │ Scan Status │
 └─────────────┘
-  Scanning 348 files tracked by git with 26 Code rules:
+  Scanning 349 files tracked by git with 26 Code rules:
                                                                                                                         
   Language   Rules   Files          Origin   Rules                                                                      
  ──────────────────────────        ────────────────                                                                     
-  python        15     242          Custom      26                                                                      
+  python        15     243          Custom      26                                                                      
   ts             6      85                                                                                              
   js             3       1                                                                                              
                                                                                                                         
@@ -24,12 +24,12 @@ exit=0 duration=6.7s
 ✅ Scan completed successfully.
  • Findings: 0 (0 blocking)
  • Rules run: 21
- • Targets scanned: 328
+ • Targets scanned: 329
  • Parsed lines: ~100.0%
  • Scan skipped: 
    ◦ Files larger than  files 1.0 MB: 1
    ◦ Files matching .semgrepignore patterns: 214
  • Scan was limited to files tracked by git
  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
-Ran 21 rules on 328 files: 0 findings.
+Ran 21 rules on 329 files: 0 findings.
 

@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-12-11T08:27:37Z",
+  "generated_at": "2026-12-12T11:02:24Z",
   "metrics": {
     "_totals": {
       "CONFIDENCE.HIGH": 0,
@@ -11,7 +11,7 @@
       "SEVERITY.LOW": 5,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 23965,
+      "loc": 24015,
       "nosec": 2,
       "skipped_tests": 2
     },
@@ -870,6 +870,19 @@
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
       "loc": 71,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "mp-app/backend/db/migrations/versions/e4b7a19c2f30_add_fk_indexes.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 50,
       "nosec": 0,
       "skipped_tests": 0
     },

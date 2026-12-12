@@ -1,7 +1,7 @@
 $ npx --yes jscpd mp-app --reporters json --output /workspace/chats/a53d70c472c8a5e206f7266a/evidence/audit-2026-12-10/artifacts/jscpd --threshold 5 --silent --pattern **/*.{py,ts,tsx} --ignore **/node_modules/**,**/dist/**,**/build/**,**/.dart_tool/**,**/*.g.dart,**/*.freezed.dart,**/data/**
-exit=1 duration=1.0s
+exit=1 duration=0.9s
 --- stdout ---
-[1mDuplications detection: Found 406 exact clones with 4893(5.16%) duplicated lines in 613 (3 formats) files.[22m
+[1mDuplications detection: Found 406 exact clones with 4893(5.16%) duplicated lines in 614 (3 formats) files.[22m
 [32mJSON report saved to /workspace/chats/a53d70c472c8a5e206f7266a/evidence/audit-2026-12-10/artifacts/jscpd/jscpd-report.json[39m
 
 --- stderr ---

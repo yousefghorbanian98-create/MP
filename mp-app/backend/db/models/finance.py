@@ -43,11 +43,11 @@ class Expense(TimestampMixin, Base):
     payee: Mapped[str] = mapped_column(String(120), nullable=False, server_default="")
     note: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
     created_by_user_id: Mapped[int | None] = mapped_column(
-        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("users.id", ondelete="SET NULL"), index=True, nullable=True
     )
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     deleted_by_user_id: Mapped[int | None] = mapped_column(
-        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("users.id", ondelete="SET NULL"), index=True, nullable=True
     )
 
 
@@ -63,7 +63,7 @@ class ExpenseRevision(Base):
     reason: Mapped[str] = mapped_column(String(200), nullable=False)
     changes: Mapped[str] = mapped_column(Text, nullable=False, server_default="{}")
     changed_by_user_id: Mapped[int | None] = mapped_column(
-        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("users.id", ondelete="SET NULL"), index=True, nullable=True
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
@@ -102,13 +102,13 @@ class ExpenseReceipt(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     expense_id: Mapped[int] = mapped_column(
-        ForeignKey("expenses.id", ondelete="CASCADE"), nullable=False, unique=True
+        ForeignKey("expenses.id", ondelete="CASCADE"), index=True, nullable=False, unique=True
     )
     stored_path: Mapped[str] = mapped_column(String(300), nullable=False)
     mime: Mapped[str] = mapped_column(String(30), nullable=False)
     size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
     sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     uploaded_by_user_id: Mapped[int | None] = mapped_column(
-        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("users.id", ondelete="SET NULL"), index=True, nullable=True
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

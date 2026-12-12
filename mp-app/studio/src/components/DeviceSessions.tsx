@@ -83,14 +83,18 @@ export function DeviceSessions() {
         </p>
       )}
 
+      {/* ارتفاع رزرو شده: فهرست نشست‌ها بعد از پاسخ سرور می‌آید و قبلاً کارت را
+          از صفر تا چند ردیف باز می‌کرد؛ Lighthouse همان را CLS=۰٫۳۱۹ روی /member
+          اندازه گرفت (بزرگ‌ترین عنصر متحرک همین کارت). */}
+      <div className="mt-4 min-h-[160px]">
       {loading ? (
-        <div className="mt-4 flex justify-center">
+        <div className="flex justify-center py-4">
           <Spin size="small" />
         </div>
       ) : sessions.length === 0 ? (
-        <Empty className="mt-4" description="نشست فعالی برای این حساب ثبت نشده" />
+        <Empty description="نشست فعالی برای این حساب ثبت نشده" />
       ) : (
-        <ul className="mt-4 divide-y divide-primary/10">
+        <ul className="divide-y divide-primary/10">
           {sessions.map((row) => (
             <li key={row.id} className="flex items-center justify-between gap-3 py-3">
               <div>
@@ -123,6 +127,7 @@ export function DeviceSessions() {
           ))}
         </ul>
       )}
+      </div>
     </section>
   );
 }

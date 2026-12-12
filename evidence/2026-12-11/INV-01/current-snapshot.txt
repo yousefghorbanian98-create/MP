@@ -1,0 +1,12 @@
+INV-01 — sanitized workspace snapshot (round 2026-12-11)
+Snapshot date: 2026-12-11 UTC
+Command: git status --porcelain=v1 (counts only; no path or content printed)
+branch=freebuff/a53d70c472c8a5e206f7266a
+HEAD=3c31efcb2dc8da9852fb30e55a2697062fcc9eef
+tracked_changed_records=4
+staged_records=0
+untracked_records=2
+git_version=git version 2.43.0
+python_version=3.12.3
+node_version=v24.22.1
+note=previous snapshot (2026-11-27) recorded HEAD 6557ed262657 from an unpushed arena merge; that commit does not exist in this clone.

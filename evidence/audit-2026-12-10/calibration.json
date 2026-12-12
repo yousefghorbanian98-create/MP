@@ -1,640 +1,664 @@
 {
-  "precision": 1.0,
-  "recall": 1.0,
-  "kappa": 0.904,
-  "kappa_status": "estimated",
-  "kappa_note": "standard two-rater Cohen's kappa over positive (fixture) and negative (unmodified-copy, same-location and sampled) controls; the two raters differ on 2 of 66 items, so kappa is below 1.0 by measurement, not by construction",
-  "observed_agreement": 0.97,
-  "rater_a_positive": 0.182,
-  "rater_b_positive": 0.212,
-  "judged_pairs": 66,
-  "judged_positives": 10,
-  "judged_negatives": 56,
-  "sample_floor": {
-    "min_pairs": 20,
-    "min_negatives": 10,
-    "met": true,
-    "control_sample_per_detector": 8
-  },
-  "disagreements": [
-    {
-      "kind": "negative",
-      "detector": "guard",
-      "location": "mp-app/backend/modules/classes/router.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 1,
-      "note": "A searches the whole file for a route-level guard; B inspects only the APIRouter(...) call, so a router guarded per route gives A=0 and B=1"
-    },
-    {
-      "kind": "negative",
-      "detector": "guard",
-      "location": "mp-app/backend/modules/updates/router.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 1,
-      "note": "A searches the whole file for a route-level guard; B inspects only the APIRouter(...) call, so a router guarded per route gives A=0 and B=1"
-    }
-  ],
-  "judged_items": [
-    {
-      "kind": "positive",
-      "detector": "guard",
-      "location": "mp-app/backend/modules/expenses/router.py",
-      "control_source": "seeded-fixture",
-      "rater_a": 1,
-      "rater_b": 1
-    },
-    {
-      "kind": "negative",
-      "detector": "guard",
-      "location": "mp-app/backend/modules/expenses/router.py",
-      "control_source": "same-location",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "positive",
-      "detector": "secret",
-      "location": "mp-app/backend/app/config.py",
-      "control_source": "seeded-fixture",
-      "rater_a": 1,
-      "rater_b": 1
-    },
-    {
-      "kind": "negative",
-      "detector": "secret",
-      "location": "mp-app/backend/app/config.py",
-      "control_source": "same-location",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "positive",
-      "detector": "vuln",
-      "location": "mp-app/backend/requirements.txt",
-      "control_source": "seeded-fixture",
-      "rater_a": 1,
-      "rater_b": 1
-    },
-    {
-      "kind": "negative",
-      "detector": "vuln",
-      "location": "mp-app/backend/requirements.txt",
-      "control_source": "same-location",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "positive",
-      "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/zz_canary_no_downgrade.py",
-      "control_source": "seeded-fixture",
-      "rater_a": 1,
-      "rater_b": 1
-    },
-    {
-      "kind": "positive",
-      "detector": "fkindex",
-      "location": "mp-app/backend/db/models/zz_canary_model.py",
-      "control_source": "seeded-fixture",
-      "rater_a": 1,
-      "rater_b": 1
-    },
-    {
-      "kind": "positive",
-      "detector": "dup",
-      "location": "mp-app/backend/app/zz_canary_dup.py",
-      "control_source": "seeded-fixture",
-      "rater_a": 1,
-      "rater_b": 1
-    },
-    {
-      "kind": "positive",
-      "detector": "cycle",
-      "location": "mp-app/backend/app/zz_cycle_a.py",
-      "control_source": "seeded-fixture",
-      "rater_a": 1,
-      "rater_b": 1
-    },
-    {
-      "kind": "positive",
-      "detector": "n1",
-      "location": "mp-app/backend/app/zz_canary_n1.py",
-      "control_source": "seeded-fixture",
-      "rater_a": 1,
-      "rater_b": 1
-    },
-    {
-      "kind": "positive",
-      "detector": "rtl",
-      "location": "mp-app/studio/index.html",
-      "control_source": "seeded-fixture",
-      "rater_a": 1,
-      "rater_b": 1
-    },
-    {
-      "kind": "negative",
-      "detector": "rtl",
-      "location": "mp-app/studio/index.html",
-      "control_source": "same-location",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "positive",
-      "detector": "gpl",
-      "location": "mp-app/backend/app/zz_canary_gpl.py",
-      "control_source": "seeded-fixture",
-      "rater_a": 1,
-      "rater_b": 1
-    },
-    {
-      "kind": "negative",
-      "detector": "guard",
-      "location": "mp-app/backend/modules/admin/router.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "guard",
-      "location": "mp-app/backend/modules/assessment/router.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "guard",
-      "location": "mp-app/backend/modules/classes/router.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 1,
-      "note": "A searches the whole file for a route-level guard; B inspects only the APIRouter(...) call, so a router guarded per route gives A=0 and B=1"
-    },
-    {
-      "kind": "negative",
-      "detector": "guard",
-      "location": "mp-app/backend/modules/face_id/router.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "guard",
-      "location": "mp-app/backend/modules/nutrition/router.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "guard",
-      "location": "mp-app/backend/modules/privacy/router.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "guard",
-      "location": "mp-app/backend/modules/reporting/router.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "guard",
-      "location": "mp-app/backend/modules/updates/router.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 1,
-      "note": "A searches the whole file for a route-level guard; B inspects only the APIRouter(...) call, so a router guarded per route gives A=0 and B=1"
-    },
-    {
-      "kind": "negative",
-      "detector": "secret",
-      "location": "mp-app/backend/README.md",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "secret",
-      "location": "mp-app/studio/node_modules/@ant-design/icons/lib/icons/CloudFilled.d.ts",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "secret",
-      "location": "mp-app/studio/node_modules/@ant-design/icons-svg/lib/asn/BehanceSquareOutlined.d.ts",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "secret",
-      "location": "mp-app/studio/node_modules/@typescript-eslint/eslint-plugin/dist/rules/no-magic-numbers.d.ts",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "secret",
-      "location": "mp-app/studio/node_modules/antd/lib/calendar/locale/es_ES.d.ts",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "secret",
-      "location": "mp-app/studio/node_modules/es-set-tostringtag/README.md",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "secret",
-      "location": "mp-app/studio/node_modules/rc-picker/lib/locale/zh_TW.d.ts",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "secret",
-      "location": "mp-app/studio/vitest.config.ts",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/0691adce99d0_m51_c1_chat.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/74fd2b754c43_m57_c2_client_id.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/a7b8c9d0e1f2_m35_norm_tables.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/b6c7d8e9f0a1_qf06_expenses.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/c3f01ab129e2_m47_c1_align_indexes_and_nullability_.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/d4e5f6a1b2c3_m33_axis_schema.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/f1a2b3c4d5e6_m42_checkout.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/f9b0c1d2e3f4_merge_heads_unique_gateway_authority.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "fkindex",
-      "location": "mp-app/backend/db/models/__init__.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "fkindex",
-      "location": "mp-app/backend/db/models/chat.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 1,
-      "rater_b": 1
-    },
-    {
-      "kind": "negative",
-      "detector": "fkindex",
-      "location": "mp-app/backend/db/models/outbox.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 1,
-      "rater_b": 1
-    },
-    {
-      "kind": "negative",
-      "detector": "fkindex",
-      "location": "mp-app/backend/db/models/worker.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "dup",
-      "location": "mp-app/backend/api/__init__.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "dup",
-      "location": "mp-app/backend/db/migrations/versions/e5f6a1b2c3d4_m33_review_columns.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "dup",
-      "location": "mp-app/backend/modules/ai/router.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "dup",
-      "location": "mp-app/backend/modules/population/gates.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "dup",
-      "location": "mp-app/backend/tests/integration/test_battle.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "dup",
-      "location": "mp-app/backend/tests/integration/test_phase4b_device_sessions.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "dup",
-      "location": "mp-app/backend/tests/regression/test_manual_transfer_policy.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "dup",
-      "location": "mp-app/studio/node_modules/flatted/python/flatted.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "n1",
-      "location": "mp-app/backend/app/__init__.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "n1",
-      "location": "mp-app/backend/app/security/hierarchy.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "n1",
-      "location": "mp-app/backend/modules/ai_engine/schemas.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "n1",
-      "location": "mp-app/backend/modules/classes/service.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "n1",
-      "location": "mp-app/backend/modules/membership/schemas.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "n1",
-      "location": "mp-app/backend/modules/payments/finance.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "n1",
-      "location": "mp-app/backend/modules/programs/__init__.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "n1",
-      "location": "mp-app/backend/modules/updates/service.py",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "gpl",
-      "location": "mp-app/backend/README.md",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "gpl",
-      "location": "mp-app/studio/node_modules/@ant-design/icons/lib/icons/HighlightTwoTone.d.ts",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "gpl",
-      "location": "mp-app/studio/node_modules/@ant-design/icons-svg/lib/asn/UnlockTwoTone.js",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "gpl",
-      "location": "mp-app/studio/node_modules/antd/es/locale/fa_IR.js",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "gpl",
-      "location": "mp-app/studio/node_modules/caniuse-lite/data/regions/KN.js",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "gpl",
-      "location": "mp-app/studio/node_modules/eslint/lib/rules/sort-keys.js",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "gpl",
-      "location": "mp-app/studio/node_modules/rc-pagination/lib/locale/ko_KR.d.ts",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    },
-    {
-      "kind": "negative",
-      "detector": "gpl",
-      "location": "mp-app/tests/load/k6-gate.js",
-      "control_source": "unmodified-sample",
-      "rater_a": 0,
-      "rater_b": 0
-    }
-  ],
-  "baseline_detections_excluded": 11,
+  "baseline_detections_excluded": 4,
   "canaries_detected": 12,
   "canaries_total": 12,
-  "reliable": true,
-  "g7": "pass",
   "detections": [
     {
+      "detail": "router without guard dependency",
       "detector": "guard",
-      "location": "mp-app/backend/modules/expenses/router.py",
-      "detail": "router without guard dependency"
+      "location": "mp-app/backend/modules/expenses/router.py"
     },
     {
+      "detail": "line 325",
       "detector": "secret",
-      "location": "mp-app/backend/app/config.py",
-      "detail": "line 325"
+      "location": "mp-app/backend/app/config.py"
     },
     {
+      "detail": "PyJWT 1.0.0 pinned",
       "detector": "vuln",
-      "location": "mp-app/backend/requirements.txt",
-      "detail": "PyJWT 1.0.0 pinned"
+      "location": "mp-app/backend/requirements.txt"
     },
     {
+      "detail": "pytest exit 1",
       "detector": "tests",
-      "location": "mp-app/backend/modules/classes/service.py",
-      "detail": "pytest exit 1"
+      "location": "mp-app/backend/modules/classes/service.py"
     },
     {
+      "detail": "missing downgrade",
       "detector": "downgrade",
-      "location": "mp-app/backend/db/migrations/versions/zz_canary_no_downgrade.py",
-      "detail": "missing downgrade"
+      "location": "mp-app/backend/db/migrations/versions/zz_canary_no_downgrade.py"
     },
     {
+      "detail": "line 8",
       "detector": "fkindex",
-      "location": "mp-app/backend/db/models/zz_canary_model.py",
-      "detail": "line 8"
+      "location": "mp-app/backend/db/models/zz_canary_model.py"
     },
     {
+      "detail": "lines 0 and 41",
       "detector": "dup",
-      "location": "mp-app/backend/app/zz_canary_dup.py",
-      "detail": "lines 0 and 41"
+      "location": "mp-app/backend/app/zz_canary_dup.py"
     },
     {
+      "detail": "import cycle",
       "detector": "cycle",
-      "location": "mp-app/backend/app/zz_cycle_a.py",
-      "detail": "import cycle"
+      "location": "mp-app/backend/app/zz_cycle_a.py"
     },
     {
+      "detail": "F821",
       "detector": "lint",
-      "location": "mp-app/backend/app/zz_canary_lint.py",
-      "detail": "F821"
+      "location": "mp-app/backend/app/zz_canary_lint.py"
     },
     {
+      "detail": "query inside loop",
       "detector": "n1",
-      "location": "mp-app/backend/app/zz_canary_n1.py",
-      "detail": "query inside loop"
+      "location": "mp-app/backend/app/zz_canary_n1.py"
     },
     {
+      "detail": "missing dir/lang",
       "detector": "rtl",
-      "location": "mp-app/studio/index.html",
-      "detail": "missing dir/lang"
+      "location": "mp-app/studio/index.html"
     },
     {
+      "detail": "GPL license header",
       "detector": "gpl",
-      "location": "mp-app/backend/app/zz_canary_gpl.py",
-      "detail": "GPL license header"
+      "location": "mp-app/backend/app/zz_canary_gpl.py"
     }
   ],
+  "disagreements": [
+    {
+      "control_source": "unmodified-sample",
+      "detector": "guard",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/classes/router.py",
+      "note": "A searches the whole file for a route-level guard; B inspects only the APIRouter(...) call, so a router guarded per route gives A=0 and B=1",
+      "rater_a": 0,
+      "rater_b": 1
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "guard",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/updates/router.py",
+      "note": "A searches the whole file for a route-level guard; B inspects only the APIRouter(...) call, so a router guarded per route gives A=0 and B=1",
+      "rater_a": 0,
+      "rater_b": 1
+    }
+  ],
+  "false_positives": [],
+  "g7": "pass",
+  "judged_items": [
+    {
+      "control_source": "seeded-fixture",
+      "detector": "guard",
+      "kind": "positive",
+      "location": "mp-app/backend/modules/expenses/router.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "same-location",
+      "detector": "guard",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/expenses/router.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "seeded-fixture",
+      "detector": "secret",
+      "kind": "positive",
+      "location": "mp-app/backend/app/config.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "same-location",
+      "detector": "secret",
+      "kind": "negative",
+      "location": "mp-app/backend/app/config.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "seeded-fixture",
+      "detector": "vuln",
+      "kind": "positive",
+      "location": "mp-app/backend/requirements.txt",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "same-location",
+      "detector": "vuln",
+      "kind": "negative",
+      "location": "mp-app/backend/requirements.txt",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "seeded-fixture",
+      "detector": "downgrade",
+      "kind": "positive",
+      "location": "mp-app/backend/db/migrations/versions/zz_canary_no_downgrade.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "seeded-fixture",
+      "detector": "fkindex",
+      "kind": "positive",
+      "location": "mp-app/backend/db/models/zz_canary_model.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "seeded-fixture",
+      "detector": "dup",
+      "kind": "positive",
+      "location": "mp-app/backend/app/zz_canary_dup.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "seeded-fixture",
+      "detector": "cycle",
+      "kind": "positive",
+      "location": "mp-app/backend/app/zz_cycle_a.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "seeded-fixture",
+      "detector": "n1",
+      "kind": "positive",
+      "location": "mp-app/backend/app/zz_canary_n1.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "seeded-fixture",
+      "detector": "rtl",
+      "kind": "positive",
+      "location": "mp-app/studio/index.html",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "same-location",
+      "detector": "rtl",
+      "kind": "negative",
+      "location": "mp-app/studio/index.html",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "seeded-fixture",
+      "detector": "gpl",
+      "kind": "positive",
+      "location": "mp-app/backend/app/zz_canary_gpl.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "guard",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/admin/router.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "guard",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/assessment/router.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "guard",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/classes/router.py",
+      "note": "A searches the whole file for a route-level guard; B inspects only the APIRouter(...) call, so a router guarded per route gives A=0 and B=1",
+      "rater_a": 0,
+      "rater_b": 1
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "guard",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/face_id/router.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "guard",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/nutrition/router.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "guard",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/privacy/router.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "guard",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/reporting/router.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "guard",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/updates/router.py",
+      "note": "A searches the whole file for a route-level guard; B inspects only the APIRouter(...) call, so a router guarded per route gives A=0 and B=1",
+      "rater_a": 0,
+      "rater_b": 1
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "secret",
+      "kind": "negative",
+      "location": "mp-app/backend/README.md",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "secret",
+      "kind": "negative",
+      "location": "mp-app/studio/node_modules/@ant-design/icons/lib/icons/CloudDownloadOutlined.d.ts",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "secret",
+      "kind": "negative",
+      "location": "mp-app/studio/node_modules/@ant-design/icons-svg/lib/asn/BehanceSquareFilled.d.ts",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "secret",
+      "kind": "negative",
+      "location": "mp-app/studio/node_modules/@typescript-eslint/eslint-plugin/dist/rules/no-loss-of-precision.d.ts",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "secret",
+      "kind": "negative",
+      "location": "mp-app/studio/node_modules/antd/lib/calendar/locale/es_ES.d.ts",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "secret",
+      "kind": "negative",
+      "location": "mp-app/studio/node_modules/es-set-tostringtag/README.md",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "secret",
+      "kind": "negative",
+      "location": "mp-app/studio/node_modules/rc-picker/lib/locale/zh_TW.d.ts",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "secret",
+      "kind": "negative",
+      "location": "mp-app/studio/vitest.config.ts",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "downgrade",
+      "kind": "negative",
+      "location": "mp-app/backend/db/migrations/versions/0691adce99d0_m51_c1_chat.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "downgrade",
+      "kind": "negative",
+      "location": "mp-app/backend/db/migrations/versions/8a1f2c3d4e5b_m58_drop_orphan_indexes.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "downgrade",
+      "kind": "negative",
+      "location": "mp-app/backend/db/migrations/versions/a7b8c9d0e1f2_m35_norm_tables.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "downgrade",
+      "kind": "negative",
+      "location": "mp-app/backend/db/migrations/versions/b7c8d9e0f1a2_m36_axis_assessment.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "downgrade",
+      "kind": "negative",
+      "location": "mp-app/backend/db/migrations/versions/c3f01ab129e2_m47_c1_align_indexes_and_nullability_.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "downgrade",
+      "kind": "negative",
+      "location": "mp-app/backend/db/migrations/versions/d8e9f0a1b2c3_qf27_worker_heartbeats.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "downgrade",
+      "kind": "negative",
+      "location": "mp-app/backend/db/migrations/versions/e5f6a1b2c3d4_m33_review_columns.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "downgrade",
+      "kind": "negative",
+      "location": "mp-app/backend/db/migrations/versions/f9b0c1d2e3f4_merge_heads_unique_gateway_authority.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "fkindex",
+      "kind": "negative",
+      "location": "mp-app/backend/db/models/__init__.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "fkindex",
+      "kind": "negative",
+      "location": "mp-app/backend/db/models/assessment.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "fkindex",
+      "kind": "negative",
+      "location": "mp-app/backend/db/models/chat.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "fkindex",
+      "kind": "negative",
+      "location": "mp-app/backend/db/models/face_id.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "fkindex",
+      "kind": "negative",
+      "location": "mp-app/backend/db/models/membership.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "fkindex",
+      "kind": "negative",
+      "location": "mp-app/backend/db/models/outbox.py",
+      "rater_a": 1,
+      "rater_b": 1
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "fkindex",
+      "kind": "negative",
+      "location": "mp-app/backend/db/models/worker.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "dup",
+      "kind": "negative",
+      "location": "mp-app/backend/api/__init__.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "dup",
+      "kind": "negative",
+      "location": "mp-app/backend/db/migrations/versions/e4b7a19c2f30_add_fk_indexes.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "dup",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/ai/router.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "dup",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/population/gates.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "dup",
+      "kind": "negative",
+      "location": "mp-app/backend/tests/integration/test_backup_encryption_gate.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "dup",
+      "kind": "negative",
+      "location": "mp-app/backend/tests/integration/test_phase4_identity_session.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "dup",
+      "kind": "negative",
+      "location": "mp-app/backend/tests/regression/test_manual_transfer_policy.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "dup",
+      "kind": "negative",
+      "location": "mp-app/studio/node_modules/flatted/python/flatted.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "n1",
+      "kind": "negative",
+      "location": "mp-app/backend/app/__init__.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "n1",
+      "kind": "negative",
+      "location": "mp-app/backend/app/security/hierarchy.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "n1",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/ai_engine/schemas.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "n1",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/classes/service.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "n1",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/membership/schemas.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "n1",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/payments/finance.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "n1",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/programs/__init__.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "n1",
+      "kind": "negative",
+      "location": "mp-app/backend/modules/updates/service.py",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "gpl",
+      "kind": "negative",
+      "location": "mp-app/backend/README.md",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "gpl",
+      "kind": "negative",
+      "location": "mp-app/studio/node_modules/@ant-design/icons/lib/icons/HddOutlined.js",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "gpl",
+      "kind": "negative",
+      "location": "mp-app/studio/node_modules/@ant-design/icons-svg/lib/asn/TwitterSquareFilled.d.ts",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "gpl",
+      "kind": "negative",
+      "location": "mp-app/studio/node_modules/antd/es/locale/en_GB.js",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "gpl",
+      "kind": "negative",
+      "location": "mp-app/studio/node_modules/caniuse-lite/data/regions/JM.js",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "gpl",
+      "kind": "negative",
+      "location": "mp-app/studio/node_modules/eslint/lib/rules/rest-spread-spacing.js",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "gpl",
+      "kind": "negative",
+      "location": "mp-app/studio/node_modules/rc-pagination/lib/locale/kmr_IQ.js",
+      "rater_a": 0,
+      "rater_b": 0
+    },
+    {
+      "control_source": "unmodified-sample",
+      "detector": "gpl",
+      "kind": "negative",
+      "location": "mp-app/tests/load/k6-gate.js",
+      "rater_a": 0,
+      "rater_b": 0
+    }
+  ],
+  "judged_negatives": 59,
+  "judged_pairs": 69,
+  "judged_positives": 10,
+  "kappa": 0.919,
+  "kappa_note": "standard two-rater Cohen's kappa over positive (fixture) and negative (unmodified-copy, same-location and sampled) controls; the two raters differ on 2 of 69 items, so kappa is below 1.0 by measurement, not by construction",
+  "kappa_status": "estimated",
   "missed": [],
-  "false_positives": []
+  "observed_agreement": 0.971,
+  "precision": 1.0,
+  "rater_a_positive": 0.217,
+  "rater_b_positive": 0.246,
+  "recall": 1.0,
+  "reliable": true,
+  "sample_floor": {
+    "control_sample_per_detector": 8,
+    "met": true,
+    "min_negatives": 10,
+    "min_pairs": 20
+  }
 }

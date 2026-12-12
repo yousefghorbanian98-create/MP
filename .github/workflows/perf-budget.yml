@@ -1,0 +1,101 @@
+# Muscle Paradise — بودجهٔ کارایی روی هر PR
+#
+# چرا: `audit.yml` کامل است ولی روی push به main اجرا می‌شود و بودجهٔ ۶ ساعت
+# دارد؛ پس افت کارایی (مثل CLS=۰٫۴۹۳ یا performance=۳۷ روی /member) تا اجرای
+# بعدی ممیزی پنهان می‌ماند. این workflow همان مسیر را کوتاه و سریع اجرا می‌کند:
+# API واقعی + build واقعی + نشست seed‌شده + Lighthouse روی `/member`.
+#
+# چه چیزی سنجیده می‌شود: performance، LCP، CLS و TBT روی صفحهٔ احراز‌شده.
+# چه چیزی سنجیده نمی‌شود: k6، پروفایل پایتون، bundlewatch، بقیهٔ دامنه‌های ممیزی.
+#
+# این فایل در همین محیط اجرا نشده (GitHub Actions در دسترس نیست)؛ اولین اجرای
+# واقعی همان‌جاست. اسکریپت‌هایی که صدا می‌زند محلی آزموده شده‌اند.
+name: perf-budget
+
+on:
+  pull_request:
+    paths:
+      - "mp-app/studio/**"
+      - "mp-app/backend/**"
+      - "tools/audit/lighthouse_login.mjs"
+      - "tools/audit/perf_budget.py"
+      - ".github/workflows/perf-budget.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  member-page-budget:
+    name: /member performance, LCP, CLS, TBT
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v4
+        with:
+          node-version: "20"
+
+      - name: Install backend and studio dependencies
+        run: |
+          set -euo pipefail
+          pip install -r mp-app/backend/requirements.txt
+          cd mp-app/studio
+          npm ci
+          # npm ci اسکریپت native را اجرا نمی‌کند؛ بدون این، vite build می‌شکند.
+          npm rebuild esbuild
+          npm install --no-save lighthouse puppeteer-core @puppeteer/browsers
+
+      - name: Build the studio bundle
+        working-directory: mp-app/studio
+        run: npx vite build
+
+      - name: Start API, preview and seed a member session
+        run: |
+          set -euo pipefail
+          cd mp-app/backend
+          MP_ENVIRONMENT=development MP_ALLOW_DEV_OTP_ECHO=true \
+          MP_DATABASE_URL=sqlite:////tmp/mp-perf.db MP_SMS_PROVIDER=dev \
+            python -m uvicorn app.main:app --host 127.0.0.1 --port 8010 --workers 1 \
+            > /tmp/api.log 2>&1 &
+          cd ../studio
+          MP_API_TARGET=http://127.0.0.1:8010 \
+            node node_modules/vite/bin/vite.js preview --port 4173 --strictPort \
+            > /tmp/preview.log 2>&1 &
+          for _ in $(seq 1 60); do
+            curl -sf http://127.0.0.1:8010/health >/dev/null && \
+            curl -sf http://127.0.0.1:4173/ >/dev/null && break
+            sleep 2
+          done
+          CHROME=$(node -e "const {computeExecutablePath}=require('@puppeteer/browsers');console.log(computeExecutablePath({browser:'chrome',buildId:'stable',cacheDir:process.env.HOME+'/.cache/puppeteer'}))" 2>/dev/null || true)
+          if [ -z "$CHROME" ] || [ ! -x "$CHROME" ]; then
+            npx --yes @puppeteer/browsers install chrome@stable
+            CHROME=$(node -e "const {computeExecutablePath}=require('@puppeteer/browsers');console.log(computeExecutablePath({browser:'chrome',buildId:'stable',cacheDir:process.env.HOME+'/.cache/puppeteer'}))")
+          fi
+          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+          node tools/audit/lighthouse_login.mjs --api http://127.0.0.1:8010 \
+            --studio http://127.0.0.1:4173 --chrome "$CHROME" --port 9333 \
+            --profile /tmp/lh-profile
+
+      - name: Lighthouse on /member (authenticated)
+        run: |
+          set -euo pipefail
+          npx lighthouse http://127.0.0.1:4173/member \
+            --port 9333 \
+            --only-categories=performance \
+            --output=json --output-path=/tmp/lighthouse-member.json \
+            --quiet --chrome-flags="--headless=new --no-sandbox"
+
+      - name: Enforce the budget
+        run: python3 tools/audit/perf_budget.py --lighthouse /tmp/lighthouse-member.json
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v4
+        with:
+          name: perf-budget-${{ github.run_id }}
+          path: /tmp/lighthouse-member.json
+          retention-days: 14

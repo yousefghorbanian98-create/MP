@@ -1,27 +1,27 @@
 {
   "MOB-01": {
-    "value": 1.0,
+    "detail": "0 undeclared of 10 imports",
     "status": "pass",
-    "detail": "0 undeclared of 10 imports"
+    "value": 1.0
   },
   "MOB-02": {
-    "value": 1.0,
+    "detail": "0 manifest-gate findings",
     "status": "pass",
-    "detail": "0 manifest-gate findings"
+    "value": 1.0
   },
   "MOB-03": {
-    "value": 1.0,
+    "detail": "release signing comes from env vars",
     "status": "pass",
-    "detail": "release signing comes from env vars"
+    "value": 1.0
   },
   "MOB-04": {
-    "value": 1.0,
+    "detail": "label='@string/app_name'",
     "status": "pass",
-    "detail": "label='@string/app_name'"
+    "value": 1.0
   },
   "MOB-05": {
-    "value": 1.0,
+    "detail": "unused runtime deps: none",
     "status": "pass",
-    "detail": "unused runtime deps: none"
+    "value": 1.0
   }
 }

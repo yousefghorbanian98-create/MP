@@ -57,7 +57,11 @@ CHECK_WEIGHTS = {
         "DAT-04": 0.15, "DAT-05": 0.10, "DAT-06": 0.10,
     },
     "quality": {"QUA-01": 0.20, "QUA-02": 0.20, "QUA-03": 0.20, "QUA-04": 0.25, "QUA-05": 0.15},
-    "performance": {"PER-01": 0.35, "PER-02": 0.20, "PER-03": 0.25, "PER-04": 0.20},
+    # PER-05 (CLS) در ۲۰۲۶-۱۲-۱۱ اضافه شد: নিজه‌شدهٔ LH ۰٫۴۹۳ گزارش شده بود و
+    # هیچ بررسی‌ای آن را نمی‌سنجید. وزن‌ها همان قبلی‌اند؛ دامنه بر مجموع وزن‌های
+    # قابل‌اجرا نرمال می‌شود (خط compute_scores)، پس عددهای قبلی قابل‌مقایسه می‌مانند.
+    "performance": {"PER-01": 0.35, "PER-02": 0.20, "PER-03": 0.25, "PER-04": 0.20,
+                    "PER-05": 0.15},
     "ux": {"UX-01": 0.40, "UX-02": 0.35, "UX-03": 0.15, "UX-04": 0.10},
     "compliance": {"COM-01": 0.40, "COM-02": 0.20, "COM-03": 0.20, "COM-04": 0.20},
 }
@@ -180,8 +184,15 @@ def read_json(path: Path, default=None):
 
 
 def write_json(path: Path, data) -> None:
+    """artifact JSON را با کلیدهای مرتب می‌نویسد.
+
+    بدون `sort_keys`، ترتیب کلیدها بین اجراها عوض می‌شد و diff هر اجرا ۵٬۰۰۰ خط
+    می‌شد؛ مرور تغییر واقعی ممکن نبود. ترتیب کلید معنایی ندارد، پس تثبیتش
+    artifact را قابل‌بازبینی می‌کند.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+                    encoding="utf-8")
 
 
 def rel(path: Path | str) -> str:
@@ -704,7 +715,11 @@ def phase4() -> dict:
                       "--cov=app", f"--cov-report=json:{cov_file}",
                       "-p", "no:cacheprovider"],
                      cwd=BACKEND, timeout=field_timeout(1800), log_name="pytest-coverage",
-                     env_extra={"MP_ENVIRONMENT": "test", "MP_DATABASE_URL": "sqlite:////tmp/mp-audit-tests.db"})
+                     # MP_ENVIRONMENT عمداً ست نمی‌شود: مقدار "test" نه در
+                     # app/config.py وجود دارد نه در _assert_explicit_environment،
+                     # و چون echo کد OTP فقط در "development" فعال می‌شود، ۱۹ تست
+                     # جریان OTP/نشست را قرمز می‌کرد. CI هم این متغیر را نمی‌گذارد.
+                     env_extra={"MP_DATABASE_URL": "sqlite:////tmp/mp-audit-tests.db"})
     cov_data = read_json(cov_file, {}) or {}
     pct = float(cov_data.get("totals", {}).get("percent_covered", 0.0)) / 100.0
     if pytest_res["code"] in (0, 1) and cov_data:
@@ -809,7 +824,16 @@ def phase5() -> dict:
     fk_cols: list[str] = []
     fk_without_index: list[str] = []
     for model_file in sorted((BACKEND / "db" / "models").glob("*.py")):
-        lines = model_file.read_text(encoding="utf-8", errors="replace").splitlines()
+        raw = model_file.read_text(encoding="utf-8", errors="replace")
+        lines = raw.splitlines()
+        # یک ستونِ FK می‌تواند از طریق `Index("ix_...", "<col>")` در
+        # `__table_args__` ایندکس داشته باشد، نه با `index=True`. نادیده‌گرفتن
+        # این شکل، یافتهٔ کاذب می‌سازد و ترمیمش (اضافه‌کردن `index=True` روی
+        # همان ستون) دو ایندکس هم‌نام می‌سازد و `create_all` را می‌شکند.
+        indexed_by_decl: set[str] = set()
+        for decl in re.finditer(r"Index\((.*?)\)", raw, re.S):
+            for name in re.findall(r'"([a-z0-9_]+)"', decl.group(1)):
+                indexed_by_decl.add(name)
         for i, line in enumerate(lines):
             if "ForeignKey(" not in line:
                 continue
@@ -823,7 +847,7 @@ def phase5() -> dict:
             if not col:
                 continue
             fk_cols.append(col)
-            if "index=True" not in window:
+            if "index=True" not in window and col not in indexed_by_decl:
                 fk_without_index.append(col)
     hot_total = max(1, len(fk_cols))
     checks["DAT-05"] = {"value": 1 - len(fk_without_index) / hot_total,
@@ -885,6 +909,8 @@ PER_THRESHOLDS = {
     "failed_rate": 0.01,
     "app_share": 0.25,
     "lighthouse": 0.90,
+    # Core Web Vitals: CLS > 0.1 یک مشکل واقعی کاربر است، نه سلیقهٔ طراحی.
+    "cls": 0.10,
 }
 PERF_CFG = CONFIG.get("performance", {})
 
@@ -1026,6 +1052,26 @@ def _score_lighthouse(path: Path) -> dict | None:
                       f"LCP={lcp}, TBT={tbt}, lighthouse={data.get('lighthouseVersion')}"}
 
 
+def _score_cls(path: Path) -> dict | None:
+    """PER-05 — Cumulative Layout Shift از همان گزارش Lighthouse.
+
+    Lighthouse خودش CLS را اندازه می‌گیرد ولی هیچ گیتی آن را نمی‌خواند؛ صفحهٔ
+    عضو در ۲۰۲۶-۱۲-۱۰ مقدار ۰٫۴۹۳ داشت (عنصر متحرک: `.mp-orbs > span`).
+    """
+    data = read_json(path, None)
+    if not data:
+        return None
+    audit = (data.get("audits") or {}).get("cumulative-layout-shift") or {}
+    numeric = audit.get("numericValue")
+    if numeric is None:
+        return None
+    cls = float(numeric)
+    target = PER_THRESHOLDS["cls"]
+    return {"value": 1.0 if cls <= target else round(max(0.0, 1.0 - (cls - target)), 3),
+            "status": "pass" if cls <= target else "fail",
+            "detail": f"CLS={round(cls, 3)} (target <= {target})"}
+
+
 def _profile_summary(profile_path: Path, out: Path) -> dict | None:
     import pstats
 
@@ -1061,7 +1107,10 @@ def _run_lighthouse(lh_exe: str, chrome: str, api_port: int, studio_port: int) -
     """
     debug_port = int(PERF_CFG.get("lighthouse_debug_port", 9333))
     profile = Path("/tmp/mp-lh-profile")
-    flags = "--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage"
+    # --no-proxy-server: بدونش Chrome درخواست‌های 127.0.0.1 را از پراکسی سیستم
+    # رد می‌کند و رندرر با «Connection closed» می‌میرد (۲۰۲۶-۱۲-۱۲).
+    flags = ("--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage "
+             "--no-proxy-server")
     url = f"http://127.0.0.1:{studio_port}/"
     # A Chrome left behind by an earlier run keeps the debug port and the profile
     # lock. Seeding then hits the 180 s timeout, the audit falls back to the plain
@@ -1077,6 +1126,10 @@ def _run_lighthouse(lh_exe: str, chrome: str, api_port: int, studio_port: int) -
         log("PHASE-6", "LIGHTHOUSE",
             f"debug port {debug_port} is still busy; the seeded session cannot start")
     out = ART / "lighthouse.json"
+    # artifact قبلی پاک می‌شود: اگر این اجرا هم شکست بخورد، PER-04/05 باید
+    # not_run بماند، نه اینکه عدد اجرای قبلی را به اسم این اجرا گزارش کند.
+    out.unlink(missing_ok=True)
+    (ART / "axe-member.json").unlink(missing_ok=True)
     run_info = {"mode": "static", "studio_url": url, "api": "UNAVAILABLE",
                 "seeded_session": False}
     api = _start_api(api_port, Path("/tmp/mp-audit-lh.db"), ART / "api-lighthouse.log")
@@ -1091,17 +1144,43 @@ def _run_lighthouse(lh_exe: str, chrome: str, api_port: int, studio_port: int) -
             [node, str(vite), "preview", "--port", str(studio_port), "--strictPort"],
             cwd=str(STUDIO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env)
         ready = _wait_http(url, timeout=60)
+
+        def seed_session() -> bool:
+            """Write the OTP token pair into localStorage for the next tab.
+
+            The app migrates the pair to sessionStorage and deletes it from
+            localStorage on first read (src/lib/session.ts), and sessionStorage
+            is per tab. So every consumer (Lighthouse, axe) needs its own seed:
+            the 2026-12-11 run seeded once, axe opened a tab first and consumed
+            the pair, and Lighthouse then measured /login while reporting
+            seeded_session=true. Seed right before each tab instead.
+            """
+            # Re-seeding needs a fresh browser: the previous Chrome still owns
+            # the debug port and the profile lock, and two clients on one port
+            # is exactly the 180 s timeout that silently falls back to /login.
+            subprocess.run(["pkill", "-f", f"user-data-dir={profile}"], capture_output=True)
+            shutil.rmtree(profile, ignore_errors=True)
+            for _ in range(15):
+                if not port_busy(debug_port):
+                    break
+                time.sleep(1)
+            result = run([node, "tools/audit/lighthouse_login.mjs", "--api",
+                          f"http://127.0.0.1:{api_port}", "--studio", url.rstrip("/"),
+                          "--chrome", chrome, "--port", str(debug_port),
+                          "--profile", str(profile)],
+                         timeout=field_timeout(180),
+                         log_name="lighthouse-login" if not run_info.get("seeded_session")
+                         else "lighthouse-login-axe",
+                         env_extra={"CHROME_PATH": chrome})
+            return result["code"] == 0
+
         if ready:
-            seed = run([node, "tools/audit/lighthouse_login.mjs", "--api",
-                        f"http://127.0.0.1:{api_port}", "--studio", url.rstrip("/"),
-                        "--chrome", chrome, "--port", str(debug_port), "--profile", str(profile)],
-                       timeout=field_timeout(180), log_name="lighthouse-login")
-            run_info["seeded_session"] = seed["code"] == 0
+            run_info["seeded_session"] = seed_session()
             run_info["api"] = f"http://127.0.0.1:{api_port}"
             if not run_info["seeded_session"]:
                 log("PHASE-6", "WARN",
-                    f"session seed failed (exit={seed['code']}); "
-                    "PER-04 will measure the anonymous page — see lighthouse-login.log")
+                    "session seed failed; PER-04 will measure the anonymous page "
+                    "— see lighthouse-login.log")
     if not ready:
         server = subprocess.Popen(
             [sys.executable, "-m", "http.server", str(studio_port), "--bind", "127.0.0.1"],
@@ -1116,13 +1195,51 @@ def _run_lighthouse(lh_exe: str, chrome: str, api_port: int, studio_port: int) -
                       env_extra={"CHROME_PATH": chrome}, timeout=field_timeout(420),
                       log_name="lighthouse")
             if res["code"] != 0 or not out.exists():
+                # دروازهٔ PER-04/05: بدون اندازه‌گیری معتبر، هیچ عددی ثبت نمی‌شود.
+                # عدد صفحهٔ login جای اندازه‌گیری صفحهٔ عضو نمی‌نشیند.
+                run_info["mode"] = "rejected"
                 run_info["seeded_session"] = False
-                run_info["mode"] = "static"
+                run_info["seed_rejected_reason"] = f"lighthouse exited {res['code']} without a report"
+                out.unlink(missing_ok=True)
+            else:
+                measured = read_json(out, {}) or {}
+                run_info["final_url"] = measured.get("finalDisplayedUrl", "")
+                if "/member" not in run_info["final_url"]:
+                    run_info["mode"] = "rejected"
+                    run_info["seeded_session"] = False
+                    run_info["seed_rejected_reason"] = (
+                        f"measured {run_info['final_url'] or 'unknown'} instead of /member")
+                    out.unlink(missing_ok=True)
+                    log("PHASE-6", "WARN", "PER-04/PER-05 stay NOT_RUN: the run landed on "
+                        f"{run_info['final_url'] or 'an empty url'}, not /member — see "
+                        "lighthouse-anonymous.json")
+                else:
+                    # UX-01 در همان Chrome. تب axe نشست را مصرف می‌کند، پس
+                    # دقیقاً پیش از باز کردنش دوباره seed می‌شود.
+                    axe_js = STUDIO / "node_modules" / "axe-core" / "axe.min.js"
+                    if axe_js.exists():
+                        axe_seeded = seed_session()
+                        axe_res = run(
+                            [node, "tools/audit/axe_member.mjs", "--port", str(debug_port),
+                             "--url", f"http://127.0.0.1:{studio_port}/member",
+                             "--axe", str(axe_js), "--out", str(ART / "axe-member.json")],
+                            timeout=field_timeout(240), log_name="axe-member")
+                        run_info["axe_exit"] = axe_res["code"]
+                        run_info["axe_seeded"] = axe_seeded
+                    else:
+                        run_info["axe_exit"] = None
+                        log("PHASE-6", "WARN",
+                            "axe-core not installed; UX-01 stays NOT_RUN")
         if not run_info["seeded_session"]:
+            # فقط برای عیب‌یابی: اندازه‌گیری صفحهٔ بی‌نشست در فایل جداگانه ذخیره
+            # می‌شود و هرگز امتیاز نمی‌گیرد (نه PER-04، نه PER-05).
+            anon = ART / "lighthouse-anonymous.json"
+            anon.unlink(missing_ok=True)
             run([lh_exe, url, "--quiet", "--only-categories=performance", "--output=json",
-                 "--output-path", str(out), f"--chrome-flags={flags}"],
+                 "--output-path", str(anon), f"--chrome-flags={flags}"],
                 env_extra={"CHROME_PATH": chrome}, timeout=field_timeout(420),
-                log_name="lighthouse")
+                log_name="lighthouse-anonymous")
+            run_info["anonymous_artifact"] = anon.name
     finally:
         subprocess.run(["pkill", "-f", f"user-data-dir={profile}"], capture_output=True)
         if server is not None:
@@ -1133,7 +1250,8 @@ def _run_lighthouse(lh_exe: str, chrome: str, api_port: int, studio_port: int) -
                 server.kill()
         _stop_api(api)
     data = read_json(out, {}) or {}
-    run_info["final_url"] = data.get("finalDisplayedUrl", "")
+    if data:
+        run_info["final_url"] = data.get("finalDisplayedUrl", "")
     run_info["lighthouse"] = data.get("lighthouseVersion", "UNAVAILABLE")
     write_json(ART / "lighthouse-run.json", run_info)
     log("PHASE-6", "LIGHTHOUSE", json.dumps(run_info))
@@ -1151,6 +1269,7 @@ def phase6(reuse_only: bool = False) -> dict:
         "PER-02": {"value": 0.0, "status": "not_run", "detail": "no profile artifact"},
         "PER-03": {"value": 0.0, "status": "not_run", "detail": "no bundlewatch run"},
         "PER-04": {"value": 0.0, "status": "not_run", "detail": "no lighthouse run"},
+        "PER-05": {"value": 0.0, "status": "not_run", "detail": "no lighthouse run"},
     }
     k6_bin = PERF_CFG.get("k6_bin") or os.environ.get("MP_K6_BIN") or str(BIN / "k6")
     bw_cli = PERF_CFG.get("bundlewatch_cli") or os.environ.get("MP_BUNDLEWATCH_CLI") or ""
@@ -1231,12 +1350,25 @@ def phase6(reuse_only: bool = False) -> dict:
         if lh_exe and chrome and (STUDIO / "dist" / "index.html").exists():
             _run_lighthouse(lh_exe, chrome, api_port, studio_port)
 
+    # دروازهٔ PER-04/05: گزارش Lighthouse فقط وقتی امتیاز می‌گیرد که همان اجرا
+    # روی `/member` با نشست معتبر نشسته باشد. یک گزارش جامانده از اجرای قبلی یا
+    # اندازه‌گیری صفحهٔ `/login` نباید به اسم صفحهٔ عضو امتیاز بگیرد.
+    lh_run = read_json(ART / "lighthouse-run.json", {}) or {}
+    lh_ok = (lh_run.get("mode") == "authenticated"
+             and "/member" in (lh_run.get("final_url") or ""))
     recorded = {
         "PER-01": _score_k6(ART / "k6-metrics.json"),
         "PER-02": _score_profile(ART / "profile-summary.json"),
         "PER-03": _score_bundlewatch(ART / "bundlewatch.log"),
-        "PER-04": _score_lighthouse(ART / "lighthouse.json"),
+        "PER-04": _score_lighthouse(ART / "lighthouse.json") if lh_ok else None,
+        "PER-05": _score_cls(ART / "lighthouse.json") if lh_ok else None,
     }
+    if not lh_ok:
+        why = (lh_run.get("seed_rejected_reason")
+               or lh_run.get("final_url") or "no authenticated lighthouse run")
+        for cid in ("PER-04", "PER-05"):
+            checks[cid] = {"value": 0.0, "status": "not_run",
+                           "detail": f"lighthouse did not land on /member ({why}); not scored"}
     checks.update({cid: value for cid, value in recorded.items() if value})
     if checks["PER-04"]["status"] == "fail":
         lh_run = read_json(ART / "lighthouse-run.json", {}) or {}
@@ -1269,6 +1401,36 @@ def phase6(reuse_only: bool = False) -> dict:
         item["verified_by"] = "phase6-artifact-check"
         if not ok:
             item["rejection_reason"] = reason
+    if checks.get("PER-05", {}).get("status") == "fail":
+        lh = read_json(ART / "lighthouse.json", {}) or {}
+        shifts = (((lh.get("audits") or {}).get("layout-shifts") or {})
+                  .get("details") or {}).get("items") or []
+        top = max(shifts, key=lambda row: row.get("score") or 0.0, default={})
+        node = (top.get("node") or {}).get("nodeLabel") or "unknown element"
+        title = "Studio member page has a large Cumulative Layout Shift (PER-05)"
+        cls_value = round(float((((lh.get("audits") or {})
+                                .get("cumulative-layout-shift") or {})
+                                .get("numericValue") or 0.0)), 3)
+        claim = (f"Lighthouse measured CLS={cls_value} on the served build "
+                 f"(target <= {PER_THRESHOLDS['cls']}). The largest shifting element "
+                 f"is `{node}`. This is the measured layout-shift audit, not a guess "
+                 f"from CSS.")
+        item = next((f for f in FINDINGS if f["domain"] == "performance" and f["title"] == title),
+                    None)
+        if item is None:
+            item = finding(
+                "performance", title, claim, [art_ev("lighthouse.json"), art_ev("lighthouse-run.json")],
+                ("MP_AUDIT_DATE=2026-12-10 MP_LIGHTHOUSE_CLI=/tmp/mp-tools/node_modules/.bin/lighthouse "
+                 "MP_CHROME_PATH=<chrome> /tmp/mp-av/bin/python tools/audit/run_audit.py --report-only"),
+                "The layout-shifts audit lists no item above 0.1 and CLS passes.",
+                "medium", "certain", "warns", created_by="performance-agent")
+        else:
+            item["claim"] = claim
+        ok, reason = verify_finding(item)
+        item["status"] = "verified" if ok else "rejected"
+        item["verified_by"] = "phase6-artifact-check"
+        if not ok:
+            item["rejection_reason"] = reason
     # k6 writes the request headers it sent, including the bearer token.
     scrubbed = scrub_artifacts()
     if scrubbed:
@@ -1288,9 +1450,35 @@ def phase6(reuse_only: bool = False) -> dict:
 # ---------------------------------------------------------------------------
 def phase7() -> dict:
     checks = {
-        "UX-01": {"value": 0.0, "status": "not_run", "detail": "axe-counts-require-browser-run"},
+        "UX-01": {"value": 0.0, "status": "not_run", "detail": "no axe artifact"},
         "UX-03": {"value": 0.0, "status": "not_run", "detail": "flutter-surface-unavailable"},
     }
+    axe = read_json(ART / "axe-member.json", None)
+    if axe:
+        blocking = int(axe.get("blocking", 0))
+        violations = int(axe.get("violations", 0))
+        # نقض serious/critical یعنی کاربر معلول نمی‌تواند استفاده کند؛ هر تعداد
+        # از آن شکست است. نقض minor/moderate هم امتیاز را کم می‌کند، نه صفر.
+        value = 0.0 if blocking else round(max(0.0, 1.0 - violations * 0.1), 3)
+        checks["UX-01"] = {
+            "value": value,
+            "status": "pass" if blocking == 0 else "fail",
+            "detail": (f"axe {axe.get('axeVersion', '?')}: rules={violations} "
+                       f"nodes={axe.get('nodes', 0)} blocking={blocking} "
+                       f"byImpact={axe.get('byImpact', {})}"),
+        }
+        if blocking:
+            ids = ", ".join(str(r.get("id")) for r in (axe.get("rules") or [])[:6])
+            finding(
+                "ux", "Member page has serious axe violations (UX-01)",
+                (f"axe-core {axe.get('axeVersion', '?')} found {violations} violated rules and "
+                 f"{axe.get('nodes', 0)} affected nodes on {axe.get('url')}; {blocking} of them "
+                 f"are serious or critical ({ids}). The run used the seeded member session in "
+                 f"the same Chrome as the Lighthouse measurement."),
+                [art_ev("axe-member.json")],
+                "node tools/audit/axe_member.mjs --port 9333 --url <member> --axe <axe-core>",
+                "axe reports no serious or critical violation on /member.",
+                "high", "certain", "warns", created_by="ux-agent")
     rtl_checks = []
 
     def rtl(name: str, ok: bool, detail: str) -> None:

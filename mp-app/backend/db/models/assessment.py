@@ -73,7 +73,7 @@ class JacksonPollockMeasurement(BranchMixin, Base):
     )
     quality: Mapped[str | None] = mapped_column(String(32), nullable=True)  # E02: کیفیت اندازه‌گیری
     method: Mapped[str | None] = mapped_column(String(64), nullable=True)  # E02: روش/ابزار
-    measured_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    measured_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True, nullable=True)
 
 
 class NormEntry(TimestampMixin, Base):
@@ -165,7 +165,7 @@ class FieldTestResult(Base):
     # نسخهٔ موتور امتیازدهی + منبع نُرم (E13)
     rule_version: Mapped[str] = mapped_column(String(40), default="", nullable=False)
     norm_source: Mapped[str] = mapped_column(String(300), default="", nullable=False)
-    measured_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    measured_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True, nullable=True)
     notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
     assessment: Mapped[AxisAssessment] = relationship(back_populates="tests")

@@ -1,20 +1,9 @@
 {
-  "version": "2.1.0",
   "runs": [
     {
-      "tool": {
-        "driver": {
-          "name": "bandit",
-          "rules": []
-        }
-      },
       "results": [
         {
-          "ruleId": "B105",
           "level": "note",
-          "message": {
-            "text": "Possible hardcoded password: 'dev-secret-change-in-production-x'"
-          },
           "locations": [
             {
               "physicalLocation": {
@@ -27,16 +16,16 @@
               }
             }
           ],
+          "message": {
+            "text": "Possible hardcoded password: 'dev-secret-change-in-production-x'"
+          },
           "properties": {
             "issue_severity": "LOW"
-          }
+          },
+          "ruleId": "B105"
         },
         {
-          "ruleId": "B105",
           "level": "note",
-          "message": {
-            "text": "Possible hardcoded password: 'bearer'"
-          },
           "locations": [
             {
               "physicalLocation": {
@@ -49,16 +38,16 @@
               }
             }
           ],
-          "properties": {
-            "issue_severity": "LOW"
-          }
-        },
-        {
-          "ruleId": "B105",
-          "level": "note",
           "message": {
             "text": "Possible hardcoded password: 'bearer'"
           },
+          "properties": {
+            "issue_severity": "LOW"
+          },
+          "ruleId": "B105"
+        },
+        {
+          "level": "note",
           "locations": [
             {
               "physicalLocation": {
@@ -71,16 +60,16 @@
               }
             }
           ],
+          "message": {
+            "text": "Possible hardcoded password: 'bearer'"
+          },
           "properties": {
             "issue_severity": "LOW"
-          }
+          },
+          "ruleId": "B105"
         },
         {
-          "ruleId": "B107",
           "level": "note",
-          "message": {
-            "text": "Possible hardcoded password: ''"
-          },
           "locations": [
             {
               "physicalLocation": {
@@ -93,16 +82,16 @@
               }
             }
           ],
+          "message": {
+            "text": "Possible hardcoded password: ''"
+          },
           "properties": {
             "issue_severity": "LOW"
-          }
+          },
+          "ruleId": "B107"
         },
         {
-          "ruleId": "B105",
           "level": "note",
-          "message": {
-            "text": "Possible hardcoded password: 'MP_BACKUP_PASSPHRASE'"
-          },
           "locations": [
             {
               "physicalLocation": {
@@ -115,11 +104,22 @@
               }
             }
           ],
+          "message": {
+            "text": "Possible hardcoded password: 'MP_BACKUP_PASSPHRASE'"
+          },
           "properties": {
             "issue_severity": "LOW"
-          }
+          },
+          "ruleId": "B105"
         }
-      ]
+      ],
+      "tool": {
+        "driver": {
+          "name": "bandit",
+          "rules": []
+        }
+      }
     }
-  ]
+  ],
+  "version": "2.1.0"
 }

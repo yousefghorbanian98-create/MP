@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { lazy, Suspense, useEffect, useMemo, type ComponentType } from "react";
 import { LogoutOutlined, ThunderboltFilled, UserOutlined } from "@ant-design/icons";
 import { ConfigProvider, theme as antdTheme } from "antd";
 import { AnimatePresence, motion } from "framer-motion";
@@ -6,19 +6,22 @@ import { ToastViewport } from "./components/Feedback";
 import { UpdateBanner } from "./components/UpdateBanner";
 import { Sidebar } from "./components/Sidebar";
 import { TopBar } from "./components/TopBar";
-import { CheckIn } from "./pages/CheckIn";
-import { Classes } from "./pages/Classes";
-import { Finance } from "./pages/Finance";
-import { Expenses } from "./pages/Expenses";
-import { Analytics } from "./pages/Analytics";
-import { Dashboard } from "./pages/Dashboard";
-import { Members } from "./pages/Members";
-import { Assessment } from "./pages/Assessment";
-import { Chat } from "./pages/Chat";
-import { Nutrition } from "./pages/Nutrition";
-import { Programs } from "./pages/Programs";
-import { Settings } from "./pages/Settings";
-import { Shop } from "./pages/Shop";
+// صفحه‌های کارکنان عمداً lazy هستند: هر کدام جدول antd، نمودار یا تاریخ‌ساز خود
+// را دارد. وقتی همه eager باشند، کاربر صفحهٔ عضو همان باندل سنگین را هم می‌گیرد
+// (Lighthouse: ۲٫۱s JS استفاده‌نشده، ۱٬۱۸۰ms فقط در vendor-antd).
+const CheckIn = lazy(() => import("./pages/CheckIn").then((m) => ({ default: m.CheckIn })));
+const Classes = lazy(() => import("./pages/Classes").then((m) => ({ default: m.Classes })));
+const Finance = lazy(() => import("./pages/Finance").then((m) => ({ default: m.Finance })));
+const Expenses = lazy(() => import("./pages/Expenses").then((m) => ({ default: m.Expenses })));
+const Analytics = lazy(() => import("./pages/Analytics").then((m) => ({ default: m.Analytics })));
+const Dashboard = lazy(() => import("./pages/Dashboard").then((m) => ({ default: m.Dashboard })));
+const Members = lazy(() => import("./pages/Members").then((m) => ({ default: m.Members })));
+const Assessment = lazy(() => import("./pages/Assessment").then((m) => ({ default: m.Assessment })));
+const Chat = lazy(() => import("./pages/Chat").then((m) => ({ default: m.Chat })));
+const Nutrition = lazy(() => import("./pages/Nutrition").then((m) => ({ default: m.Nutrition })));
+const Programs = lazy(() => import("./pages/Programs").then((m) => ({ default: m.Programs })));
+const Settings = lazy(() => import("./pages/Settings").then((m) => ({ default: m.Settings })));
+const Shop = lazy(() => import("./pages/Shop").then((m) => ({ default: m.Shop })));
 import { useAppStore, type PageId } from "./stores/appStore";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { Login } from "./pages/Login";
@@ -50,7 +53,7 @@ import { useMotionPreset } from "./lib/motion";
 import { LiquidGlass } from "./components/LiquidGlass";
 import { useGlassPointer } from "./lib/liquidGlass";
 
-const pages: Record<PageId, () => JSX.Element> = {
+const pages: Record<PageId, ComponentType> = {
   dashboard: Dashboard,
   members: Members,
   programs: Programs,
@@ -142,7 +145,9 @@ function AppContent() {
             }
           >
             {pageAllowed ? (
-              <Page />
+              <Suspense fallback={<PagePending />}>
+                <Page />
+              </Suspense>
             ) : (
               <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
                 دسترسی به این صفحه برای نقش جاری مجاز نیست.
@@ -156,6 +161,15 @@ function AppContent() {
           Muscle Paradise — سیستم مدیریت باشگاه
         </footer>
       </main>
+    </div>
+  );
+}
+
+function PagePending() {
+  // ارتفاع رزرو می‌شود تا آمدن چانک صفحه، محتوا را جابه‌جا نکند (CLS).
+  return (
+    <div role="status" className="min-h-[60vh] animate-pulse rounded-2xl bg-white/5 p-6 text-sm text-ink-dim">
+      در حال بارگذاری صفحه…
     </div>
   );
 }

@@ -48,6 +48,6 @@ class LimbMeasurement(BranchMixin, Base):
     calf_right_cm: Mapped[float | None] = mapped_column(nullable=True)
     calf_left_cm: Mapped[float | None] = mapped_column(nullable=True)
 
-    measured_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    measured_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True, nullable=True)
     quality: Mapped[str | None] = mapped_column(String(32), nullable=True)
     notes: Mapped[str] = mapped_column(Text, default="", nullable=False)

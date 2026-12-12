@@ -2316,6 +2316,63 @@ exit=1 duration=0.1s
     "code": "TC003",
     "end_location": {
       "column": 37,
+      "row": 20
+    },
+    "filename": "/workspace/chats/a53d70c472c8a5e206f7266a/mp-app/backend/db/migrations/versions/e4b7a19c2f30_add_fk_indexes.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 21
+          },
+          "location": {
+            "column": 1,
+            "row": 20
+          }
+        },
+        {
+          "content": "from typing import TYPE_CHECKING\n",
+          "end_location": {
+            "column": 1,
+            "row": 23
+          },
+          "location": {
+            "column": 1,
+            "row": 23
+          }
+        },
+        {
+          "content": "\nif TYPE_CHECKING:\n    from collections.abc import Sequence\n",
+          "end_location": {
+            "column": 1,
+            "row": 23
+          },
+          "location": {
+            "column": 1,
+            "row": 23
+          }
+        }
+      ],
+      "message": "Move into type-checking block"
+    },
+    "location": {
+      "column": 29,
+      "row": 20
+    },
+    "message": "Move standard library import `collections.abc.Sequence` into a type-checking block",
+    "name": "typing-only-standard-library-import",
+    "noqa_row": 20,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/typing-only-standard-library-import"
+  },
+  {
+    "cell": null,
+    "code": "TC003",
+    "end_location": {
+      "column": 37,
       "row": 9
     },
     "filename": "/workspace/chats/a53d70c472c8a5e206f7266a/mp-app/backend/db/migrations/versions/f4a5b6c7d8e9_qf21_inbox.py",

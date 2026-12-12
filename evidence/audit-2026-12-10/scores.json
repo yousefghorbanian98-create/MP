@@ -1,290 +1,297 @@
 {
+  "commit": "3c31efcb2dc8da9852fb30e55a2697062fcc9eef",
+  "computed_at": "2026-12-12T11:32:11Z",
   "domains": {
-    "security": {
-      "score": 88.8,
+    "compliance": {
       "checks": [
         {
-          "id": "SEC-01",
-          "value": 0.55,
+          "detail": "gpl_components=0",
+          "id": "COM-01",
           "status": "pass",
-          "weight": 0.25,
-          "detail": "critical=0 high=0 medium=1 low=5"
+          "value": 1.0,
+          "weight": 0.4
         },
         {
-          "id": "SEC-02",
-          "value": 1.0,
+          "detail": "direct_deps_missing_from_notice=0",
+          "id": "COM-02",
           "status": "pass",
-          "weight": 0.2,
-          "detail": "verified_secret_entries=0"
+          "value": 1.0,
+          "weight": 0.2
         },
         {
-          "id": "SEC-03",
-          "value": 1.0,
+          "detail": "adrs=8 referenced=8",
+          "id": "COM-03",
           "status": "pass",
-          "weight": 0.2,
-          "detail": "total_vulns=0 direct=0 critical_direct=0 high_direct=0"
+          "value": 1.0,
+          "weight": 0.2
         },
         {
-          "id": "SEC-04",
-          "value": 1.0,
+          "detail": "release_no_go_stated=True todo_tracker=True",
+          "id": "COM-04",
           "status": "pass",
-          "weight": 0.25,
-          "detail": "conforming=167/167 mismatches=0"
-        },
-        {
-          "id": "SEC-05",
           "value": 1.0,
-          "status": "pass",
-          "weight": 0.1,
-          "detail": "mapped=6/6"
+          "weight": 0.2
         }
       ],
       "incomplete": false,
-      "runnable_weight": 1.0
+      "runnable_weight": 1.0,
+      "score": 100.0
     },
     "correctness": {
-      "score": 70.0,
       "checks": [
         {
+          "detail": "line_coverage=93.7% pytest_exit=0",
           "id": "COR-01",
-          "value": 0.9342,
           "status": "pass",
-          "weight": 0.2,
-          "detail": "line_coverage=93.4% pytest_exit=1"
+          "value": 0.937,
+          "weight": 0.2
         },
         {
+          "detail": "mutation-tools-exceed-wall-clock-budget",
           "id": "COR-02",
-          "value": 0.0,
           "status": "not_run",
-          "weight": 0.35,
-          "detail": "mutation-tools-exceed-wall-clock-budget"
+          "value": 0.0,
+          "weight": 0.35
         },
         {
+          "detail": "schemathesis-not-attempted",
           "id": "COR-03",
-          "value": 0.0,
           "status": "not_run",
-          "weight": 0.3,
-          "detail": "schemathesis-not-attempted"
+          "value": 0.0,
+          "weight": 0.3
         },
         {
+          "detail": "no consumer pacts defined",
           "id": "COR-04",
-          "value": 0.5,
           "status": "pass",
-          "weight": 0.15,
-          "detail": "no consumer pacts defined"
+          "value": 0.5,
+          "weight": 0.15
         }
       ],
       "incomplete": true,
-      "runnable_weight": 0.35
+      "runnable_weight": 0.35,
+      "score": 70.0
     },
     "data": {
-      "score": 70.0,
       "checks": [
         {
+          "detail": "alembic upgrade head ok; upgrade/downgrade/upgrade pass",
           "id": "DAT-01",
-          "value": 1.0,
           "status": "pass",
-          "weight": 0.3,
-          "detail": "alembic upgrade head ok; upgrade/downgrade/upgrade pass"
+          "value": 1.0,
+          "weight": 0.3
         },
         {
+          "detail": "alembic check: no drift; mpdb_only=0 models_only=13",
           "id": "DAT-02",
-          "value": 1.0,
           "status": "pass",
-          "weight": 0.15,
-          "detail": "alembic check: no drift; mpdb_only=0 models_only=13"
+          "value": 1.0,
+          "weight": 0.15
         },
         {
+          "detail": "nplusone-runtime-run-skipped",
           "id": "DAT-03",
-          "value": 0.0,
           "status": "not_run",
-          "weight": 0.2,
-          "detail": "nplusone-runtime-run-skipped"
+          "value": 0.0,
+          "weight": 0.2
         },
         {
+          "detail": "sqltap-unavailable",
           "id": "DAT-04",
-          "value": 0.0,
           "status": "not_run",
-          "weight": 0.15,
-          "detail": "sqltap-unavailable"
+          "value": 0.0,
+          "weight": 0.15
         },
         {
+          "detail": "foreign_keys=85 without_index=0",
           "id": "DAT-05",
-          "value": 0.7059,
-          "status": "fail",
-          "weight": 0.1,
-          "detail": "foreign_keys=85 without_index=25"
+          "status": "pass",
+          "value": 1.0,
+          "weight": 0.1
         },
         {
+          "detail": "tables=65 unique_columns=20",
           "id": "DAT-06",
-          "value": 1.0,
           "status": "pass",
-          "weight": 0.1,
-          "detail": "tables=65 unique_columns=20"
+          "value": 1.0,
+          "weight": 0.1
         }
       ],
       "incomplete": true,
-      "runnable_weight": 0.65
-    },
-    "quality": {
-      "score": 70.0,
-      "checks": [
-        {
-          "id": "QUA-01",
-          "value": 1.0,
-          "status": "pass",
-          "weight": 0.2,
-          "detail": "blocking_ruff_errors=0; full_config_open_findings=363; mypy and dart NOT_RUN; mypy=UNAVAILABLE"
-        },
-        {
-          "id": "QUA-02",
-          "value": 0.0,
-          "status": "fail",
-          "weight": 0.2,
-          "detail": "functions>15=35 functions>25=6"
-        },
-        {
-          "id": "QUA-03",
-          "value": 0.9484,
-          "status": "fail",
-          "weight": 0.2,
-          "detail": "duplication=5.161555745434982% lines=94797"
-        },
-        {
-          "id": "QUA-04",
-          "value": 1.0,
-          "status": "pass",
-          "weight": 0.25,
-          "detail": "import-linter=0 depcruise=0"
-        },
-        {
-          "id": "QUA-05",
-          "value": 0.0,
-          "status": "not_run",
-          "weight": 0.15,
-          "detail": "sonarqube/container-unavailable"
-        }
-      ],
-      "incomplete": true,
-      "runnable_weight": 0.85
+      "runnable_weight": 0.65,
+      "score": 70.0
     },
     "performance": {
-      "score": 87.4,
       "checks": [
         {
+          "detail": "p95=42.8ms (target <=500), failed=0.00% (target <=1%), requests=296",
           "id": "PER-01",
-          "value": 1.0,
           "status": "pass",
-          "weight": 0.35,
-          "detail": "p95=13.5ms (target <=500), failed=0.00% (target <=1%), requests=302"
+          "value": 1.0,
+          "weight": 0.35
         },
         {
+          "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 1.2% of CPU (target <=25%), total=38.38s",
           "id": "PER-02",
-          "value": 1.0,
           "status": "pass",
-          "weight": 0.2,
-          "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=34.58s"
+          "value": 1.0,
+          "weight": 0.2
         },
         {
+          "detail": "6/6 gzip budgets met",
           "id": "PER-03",
-          "value": 1.0,
           "status": "pass",
-          "weight": 0.25,
-          "detail": "6/6 gzip budgets met"
+          "value": 1.0,
+          "weight": 0.25
         },
         {
+          "detail": "lighthouse did not land on /member (http://127.0.0.1:4173/login?returnTo=%2F); not scored",
           "id": "PER-04",
-          "value": 0.37,
-          "status": "fail",
-          "weight": 0.2,
-          "detail": "performance=37 (target >=90.0), LCP=5.2 s, TBT=1,010 ms, lighthouse=13.8.0"
-        }
-      ],
-      "incomplete": false,
-      "runnable_weight": 1.0
-    },
-    "ux": {
-      "score": 70.0,
-      "checks": [
-        {
-          "id": "UX-01",
-          "value": 0.0,
           "status": "not_run",
-          "weight": 0.4,
-          "detail": "axe-counts-require-browser-run"
-        },
-        {
-          "id": "UX-02",
-          "value": 1.0,
-          "status": "pass",
-          "weight": 0.35,
-          "detail": "2/2 RTL checks; overflow and bidi NOT_RUN"
-        },
-        {
-          "id": "UX-03",
           "value": 0.0,
-          "status": "not_run",
-          "weight": 0.15,
-          "detail": "flutter-surface-unavailable"
+          "weight": 0.2
         },
         {
-          "id": "UX-04",
-          "value": 0.9333,
-          "status": "fail",
-          "weight": 0.1,
-          "detail": "14/15 pages with state marker"
+          "detail": "lighthouse did not land on /member (http://127.0.0.1:4173/login?returnTo=%2F); not scored",
+          "id": "PER-05",
+          "status": "not_run",
+          "value": 0.0,
+          "weight": 0.15
         }
       ],
       "incomplete": true,
-      "runnable_weight": 0.45
+      "runnable_weight": 0.8,
+      "score": 70.0
     },
-    "compliance": {
-      "score": 60.0,
+    "quality": {
       "checks": [
         {
-          "id": "COM-01",
-          "value": 1.0,
+          "detail": "blocking_ruff_errors=0; full_config_open_findings=364; mypy and dart NOT_RUN; mypy=UNAVAILABLE",
+          "id": "QUA-01",
           "status": "pass",
-          "weight": 0.4,
-          "detail": "gpl_components=0"
-        },
-        {
-          "id": "COM-02",
-          "value": 0.0,
-          "status": "fail",
-          "weight": 0.2,
-          "detail": "direct_deps_missing_from_notice=24"
-        },
-        {
-          "id": "COM-03",
-          "value": 0.0,
-          "status": "fail",
-          "weight": 0.2,
-          "detail": "adrs=8 referenced=0"
-        },
-        {
-          "id": "COM-04",
           "value": 1.0,
+          "weight": 0.2
+        },
+        {
+          "detail": "functions>15=35 functions>25=6",
+          "id": "QUA-02",
+          "status": "fail",
+          "value": 0.0,
+          "weight": 0.2
+        },
+        {
+          "detail": "duplication=5.1567143730371185% lines=94886",
+          "id": "QUA-03",
+          "status": "fail",
+          "value": 0.9484,
+          "weight": 0.2
+        },
+        {
+          "detail": "import-linter=0 depcruise=0",
+          "id": "QUA-04",
           "status": "pass",
-          "weight": 0.2,
-          "detail": "release_no_go_stated=True todo_tracker=True"
+          "value": 1.0,
+          "weight": 0.25
+        },
+        {
+          "detail": "sonarqube/container-unavailable",
+          "id": "QUA-05",
+          "status": "not_run",
+          "value": 0.0,
+          "weight": 0.15
+        }
+      ],
+      "incomplete": true,
+      "runnable_weight": 0.85,
+      "score": 70.0
+    },
+    "security": {
+      "checks": [
+        {
+          "detail": "critical=0 high=0 medium=1 low=5",
+          "id": "SEC-01",
+          "status": "pass",
+          "value": 0.55,
+          "weight": 0.25
+        },
+        {
+          "detail": "verified_secret_entries=0",
+          "id": "SEC-02",
+          "status": "pass",
+          "value": 1.0,
+          "weight": 0.2
+        },
+        {
+          "detail": "total_vulns=0 direct=0 critical_direct=0 high_direct=0",
+          "id": "SEC-03",
+          "status": "pass",
+          "value": 1.0,
+          "weight": 0.2
+        },
+        {
+          "detail": "conforming=167/167 mismatches=0",
+          "id": "SEC-04",
+          "status": "pass",
+          "value": 1.0,
+          "weight": 0.25
+        },
+        {
+          "detail": "mapped=6/6",
+          "id": "SEC-05",
+          "status": "pass",
+          "value": 1.0,
+          "weight": 0.1
         }
       ],
       "incomplete": false,
-      "runnable_weight": 1.0
+      "runnable_weight": 1.0,
+      "score": 88.8
+    },
+    "ux": {
+      "checks": [
+        {
+          "detail": "axe 4.14.1: rules=0 nodes=0 blocking=0 byImpact={}",
+          "id": "UX-01",
+          "status": "pass",
+          "value": 1.0,
+          "weight": 0.4
+        },
+        {
+          "detail": "2/2 RTL checks; overflow and bidi NOT_RUN",
+          "id": "UX-02",
+          "status": "pass",
+          "value": 1.0,
+          "weight": 0.35
+        },
+        {
+          "detail": "flutter-surface-unavailable",
+          "id": "UX-03",
+          "status": "not_run",
+          "value": 0.0,
+          "weight": 0.15
+        },
+        {
+          "detail": "14/15 pages with state marker",
+          "id": "UX-04",
+          "status": "fail",
+          "value": 0.9333,
+          "weight": 0.1
+        }
+      ],
+      "incomplete": true,
+      "runnable_weight": 0.85,
+      "score": 70.0
     }
   },
-  "overall": 76.9,
-  "overall_status": "FINAL",
-  "overall_bounds": {
-    "low": 76.9,
-    "high": 76.9
-  },
-  "scored_weight": 1.0,
   "missing_weight": 0.0,
-  "unscored_domains": [],
+  "overall": 77.1,
+  "overall_bounds": {
+    "high": 77.1,
+    "low": 77.1
+  },
+  "overall_status": "FINAL",
+  "performance_source": "evidence/artifacts",
   "run_id": "2026-12-10-audit",
-  "commit": "89f9da7a3231c235492effebda1d423063e90d02",
-  "computed_at": "2026-12-11T09:08:52Z",
-  "performance_source": "evidence/artifacts"
+  "scored_weight": 1.0,
+  "unscored_domains": []
 }

@@ -1,30 +1,24 @@
-2026-12-11T08:27:21Z | PREFLIGHT | START | spec=AI-AUDIT-BUILDER-SPEC
-2026-12-11T08:27:22Z | PREFLIGHT | WARN | docker=UNAVAILABLE; container-only checks will be NOT_RUN
-2026-12-11T08:27:22Z | PREFLIGHT | PASS | python=3.12.3 node=v24.22.1 docker=UNAVAILABLE commit=89f9da7a3231
-2026-12-11T08:27:22Z | ORCHESTRATOR | START | run_id=2026-12-10-audit walls=21600s
-2026-12-11T08:27:25Z | PHASE-0 | DONE | commit=89f9da7a3231c235492effebda1d423063e90d02 dirty=60
-2026-12-11T08:27:28Z | PHASE-2 | DONE | {"QUA-01": "pass", "QUA-02": "fail", "QUA-03": "fail", "QUA-04": "pass", "QUA-05": "not_run"}
-2026-12-11T08:27:55Z | PHASE-3 | DONE | sast=6 secrets=0 pip_vulns=0 route_ratio=1.0
-2026-12-11T08:34:04Z | PHASE-4 | DONE | {"COR-03": "not_run", "COR-01": "pass", "COR-02": "not_run", "COR-04": "pass"}
-2026-12-11T08:34:09Z | PHASE-5 | DONE | {"DAT-01": "pass", "DAT-02": "pass", "DAT-03": "not_run", "DAT-04": "not_run", "DAT-05": "fail", "DAT-06": "pass"}
-2026-12-11T08:35:46Z | PHASE-6 | LIGHTHOUSE | {"mode": "authenticated", "studio_url": "http://127.0.0.1:4173/", "api": "http://127.0.0.1:8010", "seeded_session": true, "final_url": "http://127.0.0.1:4173/member", "lighthouse": "13.8.0"}
-2026-12-11T08:35:46Z | PHASE-6 | SCRUB | redacted tokens in 2 evidence files
-2026-12-11T08:35:47Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-11T08:35:47Z | PHASE-7 | DONE | {"UX-01": "not_run", "UX-03": "not_run", "UX-02": "pass", "UX-04": "fail"}
-2026-12-11T08:35:47Z | PHASE-7B | DONE | {"MOB-01": "pass", "MOB-02": "pass", "MOB-03": "pass", "MOB-04": "pass", "MOB-05": "pass"}
-2026-12-11T08:35:47Z | PHASE-8 | DONE | {"COM-01": "pass", "COM-02": "fail", "COM-03": "fail", "COM-04": "pass"}
-2026-12-11T08:35:47Z | PHASE-9 | DONE | verified=71 rejected=0
-2026-12-11T08:36:03Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-11T08:36:03Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-11T08:37:46Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-11T08:37:46Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=13.5ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=34.58s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=37 (target >=90.0), LCP=5.2\u00a0s, TBT=1,010\u00a0ms, lighthouse=13.8.0"}}
-2026-12-11T08:37:46Z | PHASE-7B | DONE | {"MOB-01": "pass", "MOB-02": "pass", "MOB-03": "pass", "MOB-04": "pass", "MOB-05": "pass"}
-2026-12-11T08:38:03Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
-2026-12-11T08:38:03Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-11T08:38:03Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
-2026-12-11T09:08:52Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail"}
-2026-12-11T09:08:52Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=13.5ms (target <=500), failed=0.00% (target <=1%), requests=302"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 0.6% of CPU (target <=25%), total=34.58s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "fail", "detail": "performance=37 (target >=90.0), LCP=5.2\u00a0s, TBT=1,010\u00a0ms, lighthouse=13.8.0"}}
-2026-12-11T09:08:52Z | PHASE-7B | DONE | {"MOB-01": "pass", "MOB-02": "pass", "MOB-03": "pass", "MOB-04": "pass", "MOB-05": "pass"}
-2026-12-11T09:09:06Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.904 status=estimated g7=pass
-2026-12-11T09:09:06Z | GATES | RESULT | exit_code=1 failed=['G3']
-2026-12-11T09:09:06Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
+2026-12-12T11:02:07Z | PREFLIGHT | START | spec=AI-AUDIT-BUILDER-SPEC
+2026-12-12T11:02:08Z | PREFLIGHT | WARN | docker=UNAVAILABLE; container-only checks will be NOT_RUN
+2026-12-12T11:02:08Z | PREFLIGHT | PASS | python=3.12.3 node=v24.22.1 docker=UNAVAILABLE commit=3c31efcb2dc8
+2026-12-12T11:02:08Z | ORCHESTRATOR | START | run_id=2026-12-10-audit walls=21600s
+2026-12-12T11:02:11Z | PHASE-0 | DONE | commit=3c31efcb2dc8da9852fb30e55a2697062fcc9eef dirty=87
+2026-12-12T11:02:13Z | PHASE-2 | DONE | {"QUA-01": "pass", "QUA-02": "fail", "QUA-03": "fail", "QUA-04": "pass", "QUA-05": "not_run"}
+2026-12-12T11:02:43Z | PHASE-3 | DONE | sast=6 secrets=0 pip_vulns=0 route_ratio=1.0
+2026-12-12T11:17:06Z | PHASE-4 | DONE | {"COR-03": "not_run", "COR-01": "pass", "COR-02": "not_run", "COR-04": "pass"}
+2026-12-12T11:17:22Z | PHASE-5 | DONE | {"DAT-01": "pass", "DAT-02": "pass", "DAT-03": "not_run", "DAT-04": "not_run", "DAT-05": "pass", "DAT-06": "pass"}
+2026-12-12T11:20:09Z | PHASE-6 | LIGHTHOUSE | {"mode": "static", "studio_url": "http://127.0.0.1:4173/", "api": "http://127.0.0.1:8010", "seeded_session": false, "final_url": "http://127.0.0.1:4173/login?returnTo=%2F", "lighthouse": "13.8.0"}
+2026-12-12T11:20:09Z | PHASE-6 | SCRUB | redacted tokens in 2 evidence files
+2026-12-12T11:20:10Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "fail", "PER-05": "pass"}
+2026-12-12T11:20:10Z | PHASE-7 | DONE | {"UX-01": "pass", "UX-03": "not_run", "UX-02": "pass", "UX-04": "fail"}
+2026-12-12T11:20:10Z | PHASE-7B | DONE | {"MOB-01": "pass", "MOB-02": "pass", "MOB-03": "pass", "MOB-04": "pass", "MOB-05": "pass"}
+2026-12-12T11:20:10Z | PHASE-8 | DONE | {"COM-01": "pass", "COM-02": "pass", "COM-03": "pass", "COM-04": "pass"}
+2026-12-12T11:20:10Z | PHASE-9 | DONE | verified=48 rejected=0
+2026-12-12T11:21:00Z | GATES | RESULT | exit_code=1 failed=['G3']
+2026-12-12T11:21:00Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1
+2026-12-12T11:32:11Z | PHASE-6 | DONE | {"PER-01": "pass", "PER-02": "pass", "PER-03": "pass", "PER-04": "not_run", "PER-05": "not_run"}
+2026-12-12T11:32:11Z | PHASE-6 | RECOMPUTED | {"PER-01": {"status": "pass", "detail": "p95=42.8ms (target <=500), failed=0.00% (target <=1%), requests=296"}, "PER-02": {"status": "pass", "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 1.2% of CPU (target <=25%), total=38.38s"}, "PER-03": {"status": "pass", "detail": "6/6 gzip budgets met"}, "PER-04": {"status": "not_run", "detail": "lighthouse did not land on /member (http://127.0.0.1:4173/login?returnTo=%2F); not scored"}, "PER-05": {"status": "not_run", "detail": "lighthouse did not land on /member (http://127.0.0.1:4173/login?returnTo=%2F); not scored"}}
+2026-12-12T11:32:11Z | PHASE-7B | DONE | {"MOB-01": "pass", "MOB-02": "pass", "MOB-03": "pass", "MOB-04": "pass", "MOB-05": "pass"}
+2026-12-12T11:33:07Z | CALIBRATION | DONE | precision=1.0 recall=1.0 kappa=0.919 status=estimated g7=pass
+2026-12-12T11:33:07Z | GATES | RESULT | exit_code=1 failed=['G3']
+2026-12-12T11:33:07Z | REPORTER | DONE | qa=qa-report/audit-2026-12-10 exit=1

@@ -1,10 +1,11 @@
 $ /tmp/mp-av/bin/python -m alembic downgrade base
-exit=0 duration=1.2s
+exit=0 duration=4.1s
 --- stdout ---
 
 --- stderr ---
 INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
 INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade e4b7a19c2f30 -> b8d4e0f2a3c5, Add the missing indexes on foreign-key columns (DAT-05).
 INFO  [alembic.runtime.migration] Running downgrade b8d4e0f2a3c5 -> a7c3d9e1f2b4, OPS-13 — جدول `push_subscriptions` برای پوش وب استاندارد (VAPID).
 INFO  [alembic.runtime.migration] Running downgrade a7c3d9e1f2b4 -> 632164e8c647, G2 — کوپن تخفیف (درصدی/مبلغ ثابت، انقضا، سقف استفاده) و ستون‌های تخفیف پرداخت.
 INFO  [alembic.runtime.migration] Running downgrade 632164e8c647 -> 98e17b2e5f08, Private optional receipt per expense (phase 6, QF-06).

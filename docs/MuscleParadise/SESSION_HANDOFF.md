@@ -2,6 +2,22 @@
 
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
 
+## دور اصلاحی ممیزی — seed و CLS (۲۰۲۶-۱۲-۱۲)
+
+```text
+TEST_FIX=2326 passed / 0 failed · DAT-05=pass · COM=100 · PER-04=/login (اعتبار ندارد برای /member)
+```
+
+- **رفع علت ۱۹ تست قرمز:** هارنس `MP_ENVIRONMENT=test` می‌گذاشت؛ برنامه این مقدار را نمی‌شناسد و echo کد OTP فقط با `development` کار می‌کند. حالا فقط `MP_DATABASE_URL` ست می‌شود، مثل CI. نتیجه: `2326 passed, 0 failed` (856s).
+- **ترتیب seed:** توکن در `localStorage` می‌نشیند، اپ در اولین خواندن به `sessionStorage` منتقل و از `localStorage` پاک می‌کند، و `sessionStorage` هر تب جداست. پس هر مصرف‌کننده (Lighthouse و axe) الان **قبل از خودش** دوباره seed می‌شود (`seed_session()` در `run_audit.py`).
+- **گارد PER-04/PER-05:** اگر گزارش Lighthouse از `/member` نیامده باشد، هر دو گیت `not_run` می‌شوند و هیچ عددی نمی‌گیرند. گارد دو لایه است: (۱) اجرا خودش گزارش را دور می‌ریزد (`mode=rejected`، `seed_rejected_reason`)؛ (۲) فاز ۶ پیش از امتیاز دادن، `lighthouse-run.json` را می‌خواند و فقط با `mode=authenticated` و `final_url` شامل `/member` امتیاز می‌دهد — پس گزارش جامانده یا `--report-only` هم امتیاز نمی‌گیرد. اندازه‌گیری بی‌نشست فقط در `lighthouse-anonymous.json` برای عیب‌یابی می‌ماند.
+- **بازآزمایی روی artifactهای همین اجرا:** `--report-only` روی اجرای ۱۱:۲۱ (که روی `/login` نشسته بود) نتیجه داد `PER-04 not_run` و `PER-05 not_run` با علت `lighthouse did not land on /member (…/login?returnTo=%2F)` و overall از ۷۹٫۶ به ۷۷٫۱ افتاد. یعنی عدد صفحهٔ ورود دیگر امتیاز نمی‌گیرد.
+- **پاک‌سازی artifact:** `lighthouse.json` و `axe-member.json` در شروع فاز ۶ حذف می‌شوند؛ اجرای شکست‌خورده `not_run` می‌دهد، نه عدد اجرای قبلی.
+- **پراکسی Chrome:** بدون `--no-proxy-server`، Chrome درخواست `127.0.0.1` را از پراکسی سیستم رد می‌کند و رندرر با `Connection closed` می‌میرد. این فلگ به seeder و fallback اضافه شد.
+- **مانع این محیط:** بعد از ری‌استارت‌های runner، Chrome در بارگذاری صفحه زیر Lighthouse می‌میرد (`CHROME_INTERNAL`/`Connection closed`)؛ پس PER-04=71 و PER-05=0.0 در `scores.json` **صفحهٔ `/login`** هستند و برای `/member` شاهد نیستند. `lighthouse-run.json` همین را صریح ثبت می‌کند.
+- **شاهد مثبت قبلی:** در اجرای دستی با Chrome سالم، seeder ترمیم‌شده روی `/member` نشست (`axe-member.json: finalUrl=/member`, 0 violation) — یعنی ترتیب جدید درست کار می‌کند؛ مشکل، پایداری مرورگر این sandbox است.
+- **اقدام بعدی — اجرا در CI:** `audit.yml` روی `workflow_dispatch` اجرا می‌شود و `lighthouse-run.json` را در artifact بالا می‌آورد. برای اجرا باید شاخه push شود (در این دور انجام نشد، چون push مجاز نبود). پس از اجرا، `final_url` را از artifact بخوان؛ تا وقتی شامل `/member` نباشد، عدد PER-04/PER-05 ثبت نکن. مسیر دستی: `MP_AUDIT_DATE=2026-12-10 … tools/audit/run_audit.py --run-id 2026-12-10-audit`؛ تا وقتی `lighthouse-run.json` مقدار `final_url` شامل `/member` ندهد، عدد PER-04/PER-05 را نقل نکن.
+
 ## دور ۱۰ — فاز C
 
 ```text

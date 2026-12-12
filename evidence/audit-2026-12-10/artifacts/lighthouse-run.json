@@ -1,8 +1,8 @@
 {
-  "mode": "authenticated",
-  "studio_url": "http://127.0.0.1:4173/",
   "api": "http://127.0.0.1:8010",
-  "seeded_session": true,
-  "final_url": "http://127.0.0.1:4173/member",
-  "lighthouse": "13.8.0"
+  "final_url": "http://127.0.0.1:4173/login?returnTo=%2F",
+  "lighthouse": "13.8.0",
+  "mode": "static",
+  "seeded_session": false,
+  "studio_url": "http://127.0.0.1:4173/"
 }

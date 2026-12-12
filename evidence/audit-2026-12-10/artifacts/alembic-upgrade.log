@@ -1,5 +1,5 @@
 $ /tmp/mp-av/bin/python -m alembic upgrade head
-exit=0 duration=1.2s
+exit=0 duration=4.5s
 --- stdout ---
 
 --- stderr ---
@@ -44,4 +44,5 @@ INFO  [alembic.runtime.migration] Running upgrade d8e9f0a1b2c3 -> 98e17b2e5f08, 
 INFO  [alembic.runtime.migration] Running upgrade 98e17b2e5f08 -> 632164e8c647, Private optional receipt per expense (phase 6, QF-06).
 INFO  [alembic.runtime.migration] Running upgrade 632164e8c647 -> a7c3d9e1f2b4, G2 — کوپن تخفیف (درصدی/مبلغ ثابت، انقضا، سقف استفاده) و ستون‌های تخفیف پرداخت.
 INFO  [alembic.runtime.migration] Running upgrade a7c3d9e1f2b4 -> b8d4e0f2a3c5, OPS-13 — جدول `push_subscriptions` برای پوش وب استاندارد (VAPID).
+INFO  [alembic.runtime.migration] Running upgrade b8d4e0f2a3c5 -> e4b7a19c2f30, Add the missing indexes on foreign-key columns (DAT-05).
 

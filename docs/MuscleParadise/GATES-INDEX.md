@@ -108,3 +108,20 @@
 > سقف فقط پایین می‌آید. به‌همین‌دلیل G54 با هفت رنگِ خام «صفر» شروع نشد؛ مهاجرت
 > دسته‌ای، معنا (سبز = موفقیت در جایی، امتیاز خوب در جای دیگر) را قربانی می‌کرد.
 
+
+## فهرست تصمیم‌های معماری (ADR)
+
+هشت تصمیم پذیرفته‌شده در `docs/MuscleParadise/adr/`. این فهرست در ۲۰۲۶-۱۲-۱۱ اضافه شد چون `COM-03` نشان داد هیچ ADR از این سند ارجاع نمی‌گرفت؛ تصمیم بود و کسی مسیرش را پیدا نمی‌کرد.
+
+| شناسه | تصمیم | فایل |
+|---|---|---|
+| ADR-001 | مونولیت ماژولار به‌جای میکروسرویس | [001-modular-monolith.md](adr/001-modular-monolith.md) |
+| ADR-002 | SQLite در ابتدا، با مسیر مهاجرت به PostgreSQL | [002-sqlite-with-postgres-migration.md](adr/002-sqlite-with-postgres-migration.md) |
+| ADR-003 | موتور قواعد قطعی به‌جای LLM برای تصمیم بار تمرینی | [003-rules-engine-over-llm.md](adr/003-rules-engine-over-llm.md) |
+| ADR-004 | YuNet/SFace به‌جای InsightFace برای تشخیص چهره | [004-yunet-sface-face-recognition.md](adr/004-yunet-sface-face-recognition.md) |
+| ADR-005 | مرز محدود و غیرمحصولی n8n | [005-n8n-boundary.md](adr/005-n8n-boundary.md) |
+| ADR-006 | PWA مشترک React بر پایهٔ Studio | [006-shared-react-pwa.md](adr/006-shared-react-pwa.md) |
+| ADR-007 | PWA مشترک، رابط اصلی انتشار اول | [007-pwa-primary-release.md](adr/007-pwa-primary-release.md) |
+| ADR-008 | نگهداری و پاک‌سازی دادهٔ challenge تغییر شماره | [008-phone-change-challenge-retention.md](adr/008-phone-change-challenge-retention.md) |
+
+> تصمیم تازه = فایل تازه از [TEMPLATE.md](adr/TEMPLATE.md) و یک ردیف در همین جدول. ADR پذیرفته‌شده بی‌صدا ویرایش نمی‌شود؛ تصمیم جدید به‌صورت superseding ثبت می‌شود.

@@ -105,6 +105,10 @@ const chrome = spawn(
     "--no-sandbox",
     "--disable-gpu",
     "--disable-dev-shm-usage",
+    // بدون این، Chrome درخواست‌های 127.0.0.1 را از مسیر پراکسی سیستم رد
+    // می‌کند و رندرر با «Connection closed» می‌میرد (۲۰۲۶-۱۲-۱۲). اینجا هیچ
+    // پراکسی‌ای لازم نیست؛ صفحه و API هر دو محلی‌اند.
+    "--no-proxy-server",
     `--remote-debugging-port=${PORT}`,
     `--user-data-dir=${PROFILE}`,
     "about:blank",
@@ -120,9 +124,17 @@ try {
   const wsUrl = await waitForDevtools();
   const client = await cdp(wsUrl);
   const pair = await login();
-  const { targetId } = await client.send("Target.createTarget", { url: `${STUDIO}/` });
+  // عمداً یک فایل ثابت، نه خود اپ: studio توکن‌های localStorage را در اولین
+  // خواندن به sessionStorage منتقل می‌کند و از localStorage حذف می‌کند
+  // (src/lib/session.ts). sessionStorage هر تب جداست، پس اگر این تب اپ را
+  // بالا بیاورد، تب بعدی Lighthouse بدون توکن می‌ماند و به /login می‌رود —
+  // همان چیزی که اجرای ۲۰۲۶-۱۲-۱۱ ثبت کرد (`final_url=…/login?returnTo=%2F`).
+  // یک asset ثابت همان origin است، پس localStorage کار می‌کند و اپ اجرا نمی‌شود.
+  const { targetId } = await client.send("Target.createTarget", {
+    url: `${STUDIO}/manifest.webmanifest`,
+  });
   const { sessionId } = await client.send("Target.attachToTarget", { targetId, flatten: true });
-  await sleep(3000);
+  await sleep(1000);
   const seeded = await client.send(
     "Runtime.evaluate",
     {

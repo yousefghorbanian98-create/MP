@@ -1,5 +1,5 @@
 $ /tmp/mp-av/bin/python -m alembic check
-exit=0 duration=0.8s
+exit=0 duration=2.6s
 --- stdout ---
 No new upgrade operations detected.
 

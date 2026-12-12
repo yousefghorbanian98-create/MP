@@ -37,7 +37,7 @@ class WorkoutProgram(TimestampMixin, BranchMixin, Base):
     # "{}" یعنی غربالگری انجام نشده؛ با "status: unknown" یکی نیست.
     safety_flags: Mapped[str] = mapped_column(Text, default="{}", nullable=False)
     approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    approved_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    approved_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True, nullable=True)
 
     weeks: Mapped[list[ProgramWeek]] = relationship(
         back_populates="program", cascade="all, delete-orphan"

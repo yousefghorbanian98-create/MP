@@ -1,5 +1,5 @@
 $ /tmp/mp-av/bin/python -m bandit -r mp-app/backend -x mp-app/backend/tests -f json -o /workspace/chats/a53d70c472c8a5e206f7266a/evidence/audit-2026-12-10/artifacts/bandit.json
-exit=1 duration=2.5s
+exit=1 duration=3.1s
 --- stdout ---
 Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:02
 
