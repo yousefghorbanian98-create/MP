@@ -33,6 +33,31 @@ jobs:
           name: audit-evidence-${{ github.run_id }}
           path: evidence/audit-*/
           retention-days: 90
+      - name: Show member measurement in run summary
+        if: always()
+        run: |
+          python - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import glob, json
+          lh = sorted(glob.glob("evidence/audit-*/artifacts/lighthouse-run.json"))
+          if lh:
+              d = json.load(open(lh[-1]))
+              print(f"- lighthouse mode: `{d.get('mode')}`")
+              print(f"- seeded_session: `{d.get('seeded_session')}`")
+              print(f"- final_url: `{d.get('final_url')}`")
+          else:
+              print("- lighthouse-run.json: missing")
+          sc = sorted(glob.glob("evidence/audit-*/scores.json"))
+          if sc:
+              s = json.load(open(sc[-1]))
+              print(f"- overall: `{s.get('overall')}`")
+              for dom in (s.get("domains") or {}).values():
+                  for c in dom.get("checks") or []:
+                      if c.get("id") in ("PER-04", "PER-05", "UX-01"):
+                          print(f"- {c['id']}: `{c.get('status')}` — {c.get('detail', '')}")
+          else:
+              print("- scores.json: missing")
+          PY
+
       - name: Fail on blocking gate
         if: steps.audit.outcome == 'failure'
         run: exit 1
