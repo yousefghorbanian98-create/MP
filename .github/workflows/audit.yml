@@ -20,12 +20,37 @@ jobs:
           python-version: '3.12'
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Install audit dependencies
         run: |
           pip install -r mp-app/backend/requirements.txt
           pip install semgrep radon import-linter schemathesis pytest-alembic nplusone py-spy scalene locust mutmut
           cd mp-app/studio && npm ci
+      - name: Install performance tools
+        run: |
+          set -euo pipefail
+          # lighthouse 13.8 و bundlewatch 1.2 به Node >= 22.19 نیاز دارند (setup-node بالا).
+          npm install --no-save --prefix "$RUNNER_TEMP/perf-tools" lighthouse@13.8.0 bundlewatch@1.2.0
+          echo "MP_LIGHTHOUSE_CLI=$RUNNER_TEMP/perf-tools/node_modules/.bin/lighthouse" >> "$GITHUB_ENV"
+          echo "MP_BUNDLEWATCH_CLI=$RUNNER_TEMP/perf-tools/node_modules/.bin/bundlewatch" >> "$GITHUB_ENV"
+
+          curl -fsSL -o /tmp/k6.tgz "https://github.com/grafana/k6/releases/download/v0.57.0/k6-v0.57.0-linux-amd64.tar.gz"
+          tar -xzf /tmp/k6.tgz -C /tmp
+          mkdir -p /tmp/mp-bin
+          install -m 0755 /tmp/k6-v0.57.0-linux-amd64/k6 /tmp/mp-bin/k6
+          echo "MP_K6_BIN=/tmp/mp-bin/k6" >> "$GITHUB_ENV"
+
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -z "$CHROME" ]; then
+            npx --yes @puppeteer/browsers install chrome@stable --path "$RUNNER_TEMP/chrome"
+            CHROME="$(find "$RUNNER_TEMP/chrome" -type f -name chrome -path '*chrome-linux64*' | head -n1)"
+          fi
+          test -x "$CHROME"
+          echo "MP_CHROME_PATH=$CHROME" >> "$GITHUB_ENV"
+
+          "$RUNNER_TEMP/perf-tools/node_modules/.bin/lighthouse" --version
+          /tmp/mp-bin/k6 version
+          "$CHROME" --version
       - name: Run AI audit
         id: audit
         run: python tools/audit/run_audit.py --run-id "${{ github.run_id }}"
