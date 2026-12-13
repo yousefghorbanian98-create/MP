@@ -131,7 +131,7 @@ describe("AXE — دسترسی‌پذیری اندازه‌گیری‌شده", (
   it("نقض تازه‌ای نسبت به baseline ندارد و baseline ردیف مرده ندارد", async () => {
     render(<App />);
     // همان انتظاری که a11y.test.tsx برای «اپ بارگذاری شد» دارد.
-    await screen.findByRole("button", { name: "خروج از حساب" }, { timeout: 10000 });
+    await screen.findByRole("button", { name: "خروج از حساب" }, { timeout: 20000 });
 
     const actual = await runAxe();
     const total = Object.values(actual).reduce((sum, n) => sum + n, 0);

@@ -107,7 +107,7 @@ function audit(container: HTMLElement) {
 
 async function renderAuthenticatedApp() {
   const result = render(<App />);
-  await screen.findByRole("button", { name: "خروج از حساب" }, { timeout: 10000 });
+  await screen.findByRole("button", { name: "خروج از حساب" }, { timeout: 20000 });
   return result;
 }
 

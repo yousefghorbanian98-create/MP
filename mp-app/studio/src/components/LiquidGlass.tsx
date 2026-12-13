@@ -67,6 +67,11 @@ export function LiquidGlass({
   const refraction = useMemo(() => glassRefractionSupported(), []);
 
   // اندازه و شعاع واقعی سطح را می‌سنجد و نقشهٔ جابه‌جایی همان اندازه را می‌سازد.
+  //
+  // ۲۰۲۶-۱۲-۱۲ — ساخت نقشه (تا ۳۶۰٬۰۰۰ پیکسل در هر سطح) حالا در زمان بیکاری
+  // مرورگر انجام می‌شود، نه در اولین فریم. اندازه‌گیری CI روی `/member`: TBT از
+  // ۴۱۰ms باید پایین بیاید؛ این حلقهٔ پیکسلی بزرگ‌ترین کار مسدودکنندهٔ نخ اصلی
+  // بود و هیچ‌کدام از چهار سطح شیشه‌ای صفحه به آن نیاز فوری ندارند.
   useEffect(() => {
     const host = hostRef.current;
     if (!refraction || !host || typeof ResizeObserver === "undefined") return;
@@ -76,10 +81,33 @@ export function LiquidGlass({
       const radius = parseFloat(getComputedStyle(host).borderTopLeftRadius) || 18;
       setMapUrl(glassDisplacementMap(rect.width, rect.height, radius));
     };
-    paint();
-    const observer = new ResizeObserver(paint);
+    const idle = typeof window.requestIdleCallback === "function";
+    let handle: number | null = null;
+    const cancel = () => {
+      if (handle === null) return;
+      if (idle) window.cancelIdleCallback(handle);
+      else window.clearTimeout(handle);
+      handle = null;
+    };
+    const schedule = () => {
+      cancel();
+      handle = idle
+        ? window.requestIdleCallback(() => {
+            handle = null;
+            paint();
+          }, { timeout: 1200 })
+        : window.setTimeout(() => {
+            handle = null;
+            paint();
+          }, 200);
+    };
+    schedule();
+    const observer = new ResizeObserver(schedule);
     observer.observe(host);
-    return () => observer.disconnect();
+    return () => {
+      cancel();
+      observer.disconnect();
+    };
   }, [refraction]);
 
   const showFilter = refraction && mapUrl !== "";
