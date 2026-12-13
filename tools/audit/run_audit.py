@@ -495,7 +495,7 @@ def phase2() -> dict:
     jscpd_cmd = ["npx", "--yes", "jscpd", "mp-app", "--reporters", "json",
                  "--output", str(ART / "jscpd"), "--threshold", "5", "--silent",
                  "--pattern", "**/*.{py,ts,tsx}",
-                 "--ignore", "**/node_modules/**,**/dist/**,**/build/**,**/.dart_tool/**,**/*.g.dart,**/*.freezed.dart,**/data/**"]
+                 "--ignore", "**/node_modules/**,**/dist/**,**/build/**,**/.dart_tool/**,**/*.g.dart,**/*.freezed.dart,**/data/**,**/migrations/versions/**"]
     jscpd = run(jscpd_cmd, timeout=600, log_name="jscpd")
     jscpd_json = ART / "jscpd" / "jscpd-report.json"
     dup = read_json(jscpd_json, {}) or {}

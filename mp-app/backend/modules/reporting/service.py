@@ -27,54 +27,26 @@ def _iso(d: date | datetime | None) -> str | None:
     return d.isoformat() if d else None
 
 
-def build_confidential_report(db: Session, member_id: int) -> dict:
-    member = db.get(Member, member_id)
-    if member is None:
-        raise NotFoundError("عضو یافت نشد")
-    user = db.get(User, member.user_id)
-    latest_assess = (
+def _latest(db: Session, model, member_id: int):
+    """آخرین ردیف یک جدول برای این عضو (یا None)."""
+    return (
         db.execute(
-            select(Assessment14Domain)
-            .where(Assessment14Domain.member_id == member_id)
-            .order_by(Assessment14Domain.id.desc())
-        )
-        .scalars()
-        .first()
-    )
-    latest_jp = (
-        db.execute(
-            select(JacksonPollockMeasurement)
-            .where(JacksonPollockMeasurement.member_id == member_id)
-            .order_by(JacksonPollockMeasurement.id.desc())
+            select(model).where(model.member_id == member_id).order_by(model.id.desc())
         )
         .scalars()
         .first()
     )
 
-    # ── بخش ۱: هویت (نسخهٔ محرمانه — نام واقعی مجاز) ──
-    identity = {
-        "full_name": user.full_name if user else "unknown",
-        "phone": user.phone if user else "unknown",
-        "athlete_id": f"A-{member.id:05d}",
-        "record_id": f"P-{member.id:04d}",
-        "gender": member.gender or "unknown",
-        "birth_date": _iso(member.birth_date) or "unknown",
-        "height_cm": member.height_cm or "unknown",
-        "report_generated_at": datetime.now(UTC).isoformat(),
-        "report_version": REPORT_VERSION,
-    }
 
-    # ── بخش ۲: خواسته‌ها/اهداف با منشأ ──
+def _constraints(member: Member) -> list:
     try:
-        constraints = json.loads(member.constraints or "[]")
+        return json.loads(member.constraints or "[]")
     except json.JSONDecodeError:
-        constraints = []
-    requests_goals = [
-        {"item": "هدف اصلی", "value": member.goal or "unknown", "origin": "self_report"},
-        {"item": "محدودیت‌ها/آسیب", "value": constraints or "unknown", "origin": "self_report"},
-    ]
+        return []
 
-    # ── بخش ۳: snapshot کامل داده ──
+
+def _snapshot(member: Member, latest_jp, latest_assess) -> tuple[list[dict], list[dict], list[str]]:
+    """بدنهٔ «snapshot کامل داده»: ردیف‌ها، جمع‌آوری‌شده‌های استفاده‌نشده، و مفقودها."""
     snapshot_rows: list[dict] = []
     snapshot_rows.append(
         {
@@ -134,6 +106,39 @@ def build_confidential_report(db: Session, member_id: int) -> dict:
         },
     ]
     missing = ["وزن (kg)", "سابقهٔ آسیب تأییدشده", "دارو", "تست قدرت/استقامت"]
+    return snapshot_rows, unused, missing
+
+
+def build_confidential_report(db: Session, member_id: int) -> dict:
+    member = db.get(Member, member_id)
+    if member is None:
+        raise NotFoundError("عضو یافت نشد")
+    user = db.get(User, member.user_id)
+    latest_assess = _latest(db, Assessment14Domain, member_id)
+    latest_jp = _latest(db, JacksonPollockMeasurement, member_id)
+
+    # ── بخش ۱: هویت (نسخهٔ محرمانه — نام واقعی مجاز) ──
+    identity = {
+        "full_name": user.full_name if user else "unknown",
+        "phone": user.phone if user else "unknown",
+        "athlete_id": f"A-{member.id:05d}",
+        "record_id": f"P-{member.id:04d}",
+        "gender": member.gender or "unknown",
+        "birth_date": _iso(member.birth_date) or "unknown",
+        "height_cm": member.height_cm or "unknown",
+        "report_generated_at": datetime.now(UTC).isoformat(),
+        "report_version": REPORT_VERSION,
+    }
+
+    # ── بخش ۲: خواسته‌ها/اهداف با منشأ ──
+    constraints = _constraints(member)
+    requests_goals = [
+        {"item": "هدف اصلی", "value": member.goal or "unknown", "origin": "self_report"},
+        {"item": "محدودیت‌ها/آسیب", "value": constraints or "unknown", "origin": "self_report"},
+    ]
+
+    # ── بخش ۳: snapshot کامل داده ──
+    snapshot_rows, unused, missing = _snapshot(member, latest_jp, latest_assess)
 
     # ── بخش ۴: مقادیر مشتق‌شده ──
     derived = [

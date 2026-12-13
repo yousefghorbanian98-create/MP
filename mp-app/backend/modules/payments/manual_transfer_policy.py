@@ -42,6 +42,87 @@ def _positive_int(value: object) -> bool:
     return type(value) is int and value > 0
 
 
+def _require_state(
+    state: TransferState, allowed: tuple[TransferState, ...], message: str
+) -> None:
+    if state not in allowed:
+        raise TransferPolicyError(message)
+
+
+def _submit(
+    state: TransferState, *, now: datetime, deadline: datetime, order_open: bool
+) -> TransferState:
+    _require_state(
+        state,
+        (TransferState.AWAITING_PROOF, TransferState.REJECTED),
+        "receipt submission is not allowed in this state",
+    )
+    if not order_open or now >= deadline:
+        raise TransferPolicyError("order closed or receipt deadline reached")
+    return TransferState.PENDING_REVIEW
+
+
+def _approve(
+    state: TransferState,
+    *,
+    order_open: bool,
+    bank_verified: bool,
+    expected_rial: int | None,
+    received_rial: int | None,
+    bank_reference: str,
+) -> TransferState:
+    if state is not TransferState.PENDING_REVIEW or not order_open:
+        raise TransferPolicyError("receipt cannot be approved")
+    reference = bank_reference.strip() if isinstance(bank_reference, str) else ""
+    if (
+        not bank_verified
+        or not _positive_int(expected_rial)
+        or not _positive_int(received_rial)
+        or received_rial != expected_rial
+        or not reference
+        or len(reference) > 80
+    ):
+        raise TransferPolicyError("independent bank verification is incomplete")
+    return TransferState.APPROVED
+
+
+def _reject(
+    state: TransferState, *, order_open: bool, rejection_reason: str
+) -> TransferState:
+    if state is not TransferState.PENDING_REVIEW or not order_open:
+        raise TransferPolicyError("receipt cannot be rejected")
+    reason = rejection_reason.strip() if isinstance(rejection_reason, str) else ""
+    if not reason:
+        raise TransferPolicyError("rejection reason required")
+    if len(reason) > 500:
+        raise TransferPolicyError("rejection reason too long")
+    return TransferState.REJECTED
+
+
+def _expire(
+    state: TransferState, *, now: datetime, deadline: datetime, order_open: bool
+) -> TransferState:
+    _require_state(
+        state,
+        (TransferState.AWAITING_PROOF, TransferState.REJECTED),
+        "receipt in review or terminal state cannot expire",
+    )
+    if not order_open or now < deadline:
+        raise TransferPolicyError("order closed or deadline not reached")
+    return TransferState.EXPIRED
+
+
+def _cancel(state: TransferState, *, order_open: bool) -> TransferState:
+    _require_state(
+        state,
+        (TransferState.AWAITING_PROOF, TransferState.REJECTED),
+        "receipt in review or terminal state cannot be cancelled",
+    )
+    if not order_open:
+        raise TransferPolicyError("order already closed")
+    return TransferState.CANCELLED
+
+
 def next_transfer_state(
     state: TransferState,
     action: TransferAction,
@@ -70,48 +151,20 @@ def next_transfer_state(
         raise TransferPolicyError("boolean inputs required")
 
     if action is TransferAction.SUBMIT:
-        if state not in (TransferState.AWAITING_PROOF, TransferState.REJECTED):
-            raise TransferPolicyError("receipt submission is not allowed in this state")
-        if not order_open or now >= deadline:
-            raise TransferPolicyError("order closed or receipt deadline reached")
-        return TransferState.PENDING_REVIEW
-
+        return _submit(state, now=now, deadline=deadline, order_open=order_open)
     if action is TransferAction.APPROVE:
-        if state is not TransferState.PENDING_REVIEW or not order_open:
-            raise TransferPolicyError("receipt cannot be approved")
-        if (
-            not bank_verified
-            or not _positive_int(expected_rial)
-            or not _positive_int(received_rial)
-            or received_rial != expected_rial
-            or not isinstance(bank_reference, str)
-            or not bank_reference.strip()
-            or len(bank_reference.strip()) > 80
-        ):
-            raise TransferPolicyError("independent bank verification is incomplete")
-        return TransferState.APPROVED
-
+        return _approve(
+            state,
+            order_open=order_open,
+            bank_verified=bank_verified,
+            expected_rial=expected_rial,
+            received_rial=received_rial,
+            bank_reference=bank_reference,
+        )
     if action is TransferAction.REJECT:
-        if state is not TransferState.PENDING_REVIEW or not order_open:
-            raise TransferPolicyError("receipt cannot be rejected")
-        if not isinstance(rejection_reason, str) or not rejection_reason.strip():
-            raise TransferPolicyError("rejection reason required")
-        if len(rejection_reason.strip()) > 500:
-            raise TransferPolicyError("rejection reason too long")
-        return TransferState.REJECTED
-
+        return _reject(state, order_open=order_open, rejection_reason=rejection_reason)
     if action is TransferAction.EXPIRE:
-        if state not in (TransferState.AWAITING_PROOF, TransferState.REJECTED):
-            raise TransferPolicyError("receipt in review or terminal state cannot expire")
-        if not order_open or now < deadline:
-            raise TransferPolicyError("order closed or deadline not reached")
-        return TransferState.EXPIRED
-
+        return _expire(state, now=now, deadline=deadline, order_open=order_open)
     if action is TransferAction.CANCEL:
-        if state not in (TransferState.AWAITING_PROOF, TransferState.REJECTED):
-            raise TransferPolicyError("receipt in review or terminal state cannot be cancelled")
-        if not order_open:
-            raise TransferPolicyError("order already closed")
-        return TransferState.CANCELLED
-
+        return _cancel(state, order_open=order_open)
     raise TransferPolicyError("unsupported action")

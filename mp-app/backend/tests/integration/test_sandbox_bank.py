@@ -423,26 +423,21 @@ def test_cancelled_at_bank_then_failed_locally(client, bank, reception, member_i
     assert client.post(f"/api/v1/payments/{p['id']}/fail", headers=h).json()["status"] == "failed"
 
 
-def test_refund_marks_refunded_and_finance_subtracts_it(
-    client, bank, reception, refund_operator, manager_without_grant, admin_headers, member_id
-):
-    h, fin = reception, admin_headers
-    pid, body = _paid_payment(client, bank, h, member_id)
+def _assert_payment_paid(body) -> None:
     assert body["status"] == "paid"
 
-    assert client.get("/api/v1/payments/finance/summary", headers=h).status_code == 403
-    before = client.get("/api/v1/payments/finance/summary", headers=fin).json()
+
+def _assert_finance_before(before) -> None:
     assert before["total_paid_rial"] >= 250_000
 
-    # Casbin's broad payment allowance must not make refund a reception action;
-    # even an otherwise permitted manager needs the explicit finance.write grant.
-    reception_refund = client.post(f"/api/v1/payments/{pid}/refund", headers=h)
+
+def _assert_permission_denials(reception_refund, ungranted_refund) -> None:
     assert reception_refund.status_code == 403
-    ungranted_refund = client.post(f"/api/v1/payments/{pid}/refund", headers=manager_without_grant)
     assert ungranted_refund.status_code == 403
     assert ungranted_refund.json()["error"]["code"] == "permission_required"
 
-    r = client.post(f"/api/v1/payments/{pid}/refund", headers=refund_operator["headers"])
+
+def _assert_refund_action(r, refund_operator, pid) -> str:
     assert r.status_code == 200, r.text
     assert r.json()["status"] == "refunded"
     from db.base import get_session_factory
@@ -455,28 +450,70 @@ def test_refund_marks_refunded_and_finance_subtracts_it(
         assert audit_row.actor_user_id == refund_operator["user_id"]
     refund_reference = r.json()["refund_reference"]
     assert refund_reference
-    assert r.json()["reference_id"] == body["reference_id"]
-    receipt = client.get(f"/api/v1/payments/{pid}/receipt", headers=h)
+    return refund_reference
+
+
+def _assert_receipt(receipt, refund_reference, body) -> None:
     assert receipt.status_code == 200
     assert receipt.json()["status"] == "refunded"
     assert receipt.json()["refund_reference"] == refund_reference
     assert receipt.json()["reference_id"] == body["reference_id"]
 
-    after = client.get("/api/v1/payments/finance/summary", headers=fin).json()
+
+def _assert_finance_after(before, after) -> None:
     assert after["total_paid_rial"] == before["total_paid_rial"] - 250_000
     assert after["total_refunded_rial"] == before["total_refunded_rial"] + 250_000
     assert after["refunded_count"] == 1
 
-    listing = client.get("/api/v1/payments?status=refunded", headers=h).json()
+
+def _assert_refunded_listing(listing, pid, refund_reference) -> None:
     assert [x["id"] for x in listing] == [pid]
     assert listing[0]["refund_reference"] == refund_reference
 
-    again = client.post(f"/api/v1/payments/{pid}/refund", headers=refund_operator["headers"])
+
+def _assert_double_refund(again) -> None:
     assert again.status_code == 400
     assert again.json()["error"]["code"] == "already_refunded"
 
-    st = bank.get(f"/api/v1/status/{body['gateway_authority']}").json()
+
+def _assert_bank_refunded(st) -> None:
     assert st["refunded"] and st["state"] == "refunded"
+
+
+def test_refund_marks_refunded_and_finance_subtracts_it(
+    client, bank, reception, refund_operator, manager_without_grant, admin_headers, member_id
+):
+    h, fin = reception, admin_headers
+    pid, body = _paid_payment(client, bank, h, member_id)
+    _assert_payment_paid(body)
+
+    assert client.get("/api/v1/payments/finance/summary", headers=h).status_code == 403
+    before = client.get("/api/v1/payments/finance/summary", headers=fin).json()
+    _assert_finance_before(before)
+
+    # Casbin's broad payment allowance must not make refund a reception action;
+    # even an otherwise permitted manager needs the explicit finance.write grant.
+    reception_refund = client.post(f"/api/v1/payments/{pid}/refund", headers=h)
+    ungranted_refund = client.post(f"/api/v1/payments/{pid}/refund", headers=manager_without_grant)
+    _assert_permission_denials(reception_refund, ungranted_refund)
+
+    r = client.post(f"/api/v1/payments/{pid}/refund", headers=refund_operator["headers"])
+    refund_reference = _assert_refund_action(r, refund_operator, pid)
+    assert r.json()["reference_id"] == body["reference_id"]
+    receipt = client.get(f"/api/v1/payments/{pid}/receipt", headers=h)
+    _assert_receipt(receipt, refund_reference, body)
+
+    after = client.get("/api/v1/payments/finance/summary", headers=fin).json()
+    _assert_finance_after(before, after)
+
+    listing = client.get("/api/v1/payments?status=refunded", headers=h).json()
+    _assert_refunded_listing(listing, pid, refund_reference)
+
+    again = client.post(f"/api/v1/payments/{pid}/refund", headers=refund_operator["headers"])
+    _assert_double_refund(again)
+
+    st = bank.get(f"/api/v1/status/{body['gateway_authority']}").json()
+    _assert_bank_refunded(st)
 
 
 def test_wallet_and_pending_payments_are_not_refundable(

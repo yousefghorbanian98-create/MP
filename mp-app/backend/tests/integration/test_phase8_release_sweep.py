@@ -68,6 +68,57 @@ def _grant(client: TestClient, owner: dict, manager: dict, permission: str) -> N
     assert res.status_code == 200, res.text
 
 
+def _assert_blocked(blocked) -> None:
+    assert blocked.status_code == 403
+    assert blocked.json()["error"]["code"] == "permission_required"
+
+
+def _assert_charge(charged) -> None:
+    assert charged.status_code == 200, charged.text
+
+
+def _assert_payment(payment, paid) -> None:
+    assert payment.status_code == 200, payment.text
+    assert paid.status_code == 200, paid.text
+    assert paid.json()["status"] == "paid"
+
+
+def _assert_expense(expense) -> None:
+    assert expense.status_code == 200, expense.text
+
+
+def _assert_report(report, detail, numbers) -> None:
+    assert report.status_code == 200, report.text
+    assert detail.status_code == 200, detail.text
+    assert numbers["expenses_total_rial"] == 200_000
+    assert numbers["payments_total_rial"] >= 300_000
+    assert numbers["net_rial"] == numbers["payments_total_rial"] - numbers["expenses_total_rial"]
+
+
+def _assert_reconcile(wallet, ledger_sum, reconcile) -> None:
+    assert wallet == ledger_sum == 500_000
+    assert reconcile["matches"] is True
+
+
+def _assert_retention_preview(preview, ran) -> None:
+    assert preview["policies"]["audit_logs"]["expired"] == 0
+    assert ran["deleted"]["audit_logs"] == 0
+
+
+def _assert_retention_db(s, payment_id) -> None:
+    from db.models import Expense, Payment
+
+    assert s.query(Expense).count() >= 1
+    assert s.query(Payment).filter(Payment.id == payment_id).count() == 1
+
+
+def _assert_reverse(reversed_res, after, report_net, numbers_net) -> None:
+    assert reversed_res.status_code == 200, reversed_res.text
+    assert after["balance_rial"] == 0
+    assert after["reconcile"]["matches"] is True
+    assert report_net == numbers_net
+
+
 def test_money_flow_permission_ledger_expense_report_retention(client: TestClient) -> None:
     owner = create_actor("super_admin", ["finance.write", "finance.read"])
     manager = create_actor("manager")
@@ -80,8 +131,7 @@ def test_money_flow_permission_ledger_expense_report_retention(client: TestClien
         json={"member_id": member_id, "amount_rial": 500_000},
         headers=manager,
     )
-    assert blocked.status_code == 403
-    assert blocked.json()["error"]["code"] == "permission_required"
+    _assert_blocked(blocked)
 
     # اعطای مجوز توسط مالک (QF-03) — نه تغییر نقش، نه دست‌کاری دیتابیس
     _grant(client, owner, manager, "finance.write")
@@ -93,7 +143,7 @@ def test_money_flow_permission_ledger_expense_report_retention(client: TestClien
         json={"member_id": member_id, "amount_rial": 500_000, "idempotency_key": "sweep-charge-1"},
         headers=manager,
     )
-    assert charged.status_code == 200, charged.text
+    _assert_charge(charged)
 
     # پرداخت نقدی موفق (بدون درگاه) — از مسیر واقعی API و تأیید مدیر
     payment = client.post(
@@ -101,12 +151,9 @@ def test_money_flow_permission_ledger_expense_report_retention(client: TestClien
         json={"member_id": member_id, "amount_rial": 300_000, "method": "cash"},
         headers=owner,
     )
-    assert payment.status_code == 200, payment.text
     payment_id = payment.json()["id"]
     paid = client.post(f"/api/v1/payments/{payment_id}/verify", json={}, headers=owner)
-    # تأیید نقدی با مسیر واقعی API (manual=True فقط برای نقدی/کارت‌خوان)
-    assert paid.status_code == 200, paid.text
-    assert paid.json()["status"] == "paid"
+    _assert_payment(payment, paid)
 
     # ۳) هزینهٔ همان روز (اجاره)
     expense = client.post(
@@ -120,38 +167,36 @@ def test_money_flow_permission_ledger_expense_report_retention(client: TestClien
         },
         headers=manager,
     )
-    assert expense.status_code == 200, expense.text
+    _assert_expense(expense)
 
     # ۴) گزارش روزانه: net = موفق − هزینه
     report = client.post(
         "/api/v1/finance/reports/schedule/daily_finance/run", json={}, headers=owner
     )
-    assert report.status_code == 200, report.text
     detail = client.get(f"/api/v1/finance/reports/daily/{today.isoformat()}", headers=owner)
-    assert detail.status_code == 200, detail.text
     numbers = detail.json()
-    assert numbers["expenses_total_rial"] == 200_000
-    assert numbers["payments_total_rial"] >= 300_000
-    assert numbers["net_rial"] == numbers["payments_total_rial"] - numbers["expenses_total_rial"]
+    _assert_report(report, detail, numbers)
 
     # ۵) دفتر و کیف‌پول منطبق
+    from db.base import get_session_factory
+    from db.models import LedgerEntry
+
     with get_session_factory()() as s:
         wallet = wallet_balance(s, member_id)
         ledger_sum = sum(
             r.amount_rial for r in s.query(LedgerEntry).filter(LedgerEntry.member_id == member_id)
         )
         reconcile = ledger_service.reconcile(s, member_id)
-    assert wallet == ledger_sum == 500_000
-    assert reconcile["matches"] is True
+    _assert_reconcile(wallet, ledger_sum, reconcile)
 
     # ۶) نگهداری: دادهٔ تازه حذف نمی‌شود
     preview = client.get("/api/v1/admin/retention", headers=owner).json()
-    assert preview["policies"]["audit_logs"]["expired"] == 0
     ran = client.post("/api/v1/admin/retention/run", json={}, headers=owner).json()
-    assert ran["deleted"]["audit_logs"] == 0
+    from db.base import get_session_factory
+
     with get_session_factory()() as s:
-        assert s.query(Expense).count() >= 1
-        assert s.query(Payment).filter(Payment.id == payment_id).count() == 1
+        _assert_retention_db(s, payment_id)
+    _assert_retention_preview(preview, ran)
 
     # ۷) معکوس‌سازی دفتر: موجودی صفر، گزارش ثبت‌شده دست‌نخورده
     entry_id = next(
@@ -166,13 +211,10 @@ def test_money_flow_permission_ledger_expense_report_retention(client: TestClien
         json={"reason": "شارژ آزمایشی جارو"},
         headers=manager,
     )
-    assert reversed_res.status_code == 200, reversed_res.text
     after = client.get(f"/api/v1/payments/ledger/{member_id}", headers=manager).json()
-    assert after["balance_rial"] == 0
-    assert after["reconcile"]["matches"] is True
-    assert (
-        client.get(f"/api/v1/finance/reports/daily/{today.isoformat()}", headers=owner).json()[
-            "net_rial"
-        ]
-        == numbers["net_rial"]
-    ), "گزارش روز یک snapshot است؛ معکوس بعدی آن را بازنویسی نمی‌کند"
+    report_net = client.get(
+        f"/api/v1/finance/reports/daily/{today.isoformat()}", headers=owner
+    ).json()["net_rial"]
+    _assert_reverse(reversed_res, after, report_net, numbers["net_rial"])
+
+

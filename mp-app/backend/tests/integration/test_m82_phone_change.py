@@ -44,22 +44,11 @@ def _headers(pair: dict) -> dict[str, str]:
     return {"Authorization": f"Bearer {pair['access_token']}"}
 
 
-def test_phone_change_requires_old_and_new_otp_and_revokes_all_sessions(
-    client: TestClient, monkeypatch
-) -> None:
-    from app import sms as sms_module
-
-    sms = FakeSmsProvider()
-    monkeypatch.setattr(sms_module, "get_sms_provider", lambda: sms)
-
-    old_phone = "09121234567"
-    new_phone = "09129876543"
-    first_session = _login(client, sms, old_phone)
-    second_session = _login(client, sms, old_phone)
+def _assert_sessions_same_user(first_session, second_session) -> None:
     assert first_session["user"]["id"] == second_session["user"]["id"]
-    from app.security.jwt import create_access_token
 
-    legacy_access = create_access_token(first_session["user"]["id"], "member")
+
+def _assert_legacy_access_ok(client, legacy_access) -> None:
     assert (
         client.get(
             "/api/v1/members/me", headers={"Authorization": f"Bearer {legacy_access}"}
@@ -67,52 +56,30 @@ def test_phone_change_requires_old_and_new_otp_and_revokes_all_sessions(
         == 200
     )
 
-    started = client.post(
-        "/api/v1/auth/phone-change/request",
-        json={"new_phone": new_phone},
-        headers=_headers(second_session),
-    )
-    assert started.status_code == 200, started.text
-    challenge_id = started.json()["challenge_id"]
-    old_code = sms.code_for(old_phone)
 
-    wrong_old = client.post(
-        "/api/v1/auth/phone-change/verify-old",
-        json={
-            "challenge_id": challenge_id,
-            "code": "000000" if old_code != "000000" else "000001",
-        },
-        headers=_headers(second_session),
-    )
+def _assert_started(started) -> str:
+    assert started.status_code == 200, started.text
+    return started.json()["challenge_id"]
+
+
+def _assert_wrong_old(wrong_old) -> None:
     assert wrong_old.status_code == 400
 
-    old_verified = client.post(
-        "/api/v1/auth/phone-change/verify-old",
-        json={"challenge_id": challenge_id, "code": old_code},
-        headers=_headers(second_session),
-    )
-    assert old_verified.status_code == 200, old_verified.text
-    new_code = sms.code_for(new_phone)
 
-    wrong_new = client.post(
-        "/api/v1/auth/phone-change/confirm",
-        json={
-            "challenge_id": challenge_id,
-            "code": "000000" if new_code != "000000" else "000001",
-        },
-        headers=_headers(second_session),
-    )
+def _assert_old_verified(old_verified) -> None:
+    assert old_verified.status_code == 200, old_verified.text
+
+
+def _assert_wrong_new(wrong_new) -> None:
     assert wrong_new.status_code == 400
 
-    confirmed = client.post(
-        "/api/v1/auth/phone-change/confirm",
-        json={"challenge_id": challenge_id, "code": new_code},
-        headers=_headers(second_session),
-    )
+
+def _assert_confirmed(confirmed, new_phone) -> None:
     assert confirmed.status_code == 200, confirmed.text
     assert confirmed.json() == {"status": "phone_changed", "phone": new_phone}
 
-    # The change invalidates the current and every other active session, including access JWTs.
+
+def _assert_sessions_revoked(client, first_session, second_session, legacy_access) -> None:
     for pair in (first_session, second_session):
         assert (
             client.post(
@@ -128,20 +95,20 @@ def test_phone_change_requires_old_and_new_otp_and_revokes_all_sessions(
         == 401
     )
 
-    # The new number authenticates the same account; the old number is released.
-    new_login = _login(client, sms, new_phone)
+
+def _assert_new_login(new_login, first_session, client) -> None:
     assert new_login["user"]["id"] == first_session["user"]["id"]
     assert client.get("/api/v1/members/me", headers=_headers(new_login)).status_code == 200
     from app.security.jwt import decode_access_token
 
     assert decode_access_token(new_login["access_token"])["ver"] == 1
-    replay = client.post(
-        "/api/v1/auth/phone-change/confirm",
-        json={"challenge_id": challenge_id, "code": new_code},
-        headers=_headers(new_login),
-    )
+
+
+def _assert_replay(replay) -> None:
     assert replay.status_code == 404
 
+
+def _assert_account_updated(first_session, new_phone) -> None:
     from sqlalchemy import select
 
     from db.base import get_session_factory
@@ -151,7 +118,84 @@ def test_phone_change_requires_old_and_new_otp_and_revokes_all_sessions(
         account = db.get(User, first_session["user"]["id"])
         assert account.phone == new_phone
         assert account.auth_version == 1
-        assert db.scalar(select(User.id).where(User.phone == old_phone)) is None
+        assert db.scalar(select(User.id).where(User.phone == "09121234567")) is None
+
+
+def test_phone_change_requires_old_and_new_otp_and_revokes_all_sessions(
+    client: TestClient, monkeypatch
+) -> None:
+    from app import sms as sms_module
+
+    sms = FakeSmsProvider()
+    monkeypatch.setattr(sms_module, "get_sms_provider", lambda: sms)
+
+    old_phone = "09121234567"
+    new_phone = "09129876543"
+    first_session = _login(client, sms, old_phone)
+    second_session = _login(client, sms, old_phone)
+    _assert_sessions_same_user(first_session, second_session)
+    from app.security.jwt import create_access_token
+
+    legacy_access = create_access_token(first_session["user"]["id"], "member")
+    _assert_legacy_access_ok(client, legacy_access)
+
+    started = client.post(
+        "/api/v1/auth/phone-change/request",
+        json={"new_phone": new_phone},
+        headers=_headers(second_session),
+    )
+    challenge_id = _assert_started(started)
+    old_code = sms.code_for(old_phone)
+
+    wrong_old = client.post(
+        "/api/v1/auth/phone-change/verify-old",
+        json={
+            "challenge_id": challenge_id,
+            "code": "000000" if old_code != "000000" else "000001",
+        },
+        headers=_headers(second_session),
+    )
+    _assert_wrong_old(wrong_old)
+
+    old_verified = client.post(
+        "/api/v1/auth/phone-change/verify-old",
+        json={"challenge_id": challenge_id, "code": old_code},
+        headers=_headers(second_session),
+    )
+    _assert_old_verified(old_verified)
+    new_code = sms.code_for(new_phone)
+
+    wrong_new = client.post(
+        "/api/v1/auth/phone-change/confirm",
+        json={
+            "challenge_id": challenge_id,
+            "code": "000000" if new_code != "000000" else "000001",
+        },
+        headers=_headers(second_session),
+    )
+    _assert_wrong_new(wrong_new)
+
+    confirmed = client.post(
+        "/api/v1/auth/phone-change/confirm",
+        json={"challenge_id": challenge_id, "code": new_code},
+        headers=_headers(second_session),
+    )
+    _assert_confirmed(confirmed, new_phone)
+
+    # The change invalidates the current and every other active session, including access JWTs.
+    _assert_sessions_revoked(client, first_session, second_session, legacy_access)
+
+    # The new number authenticates the same account; the old number is released.
+    new_login = _login(client, sms, new_phone)
+    _assert_new_login(new_login, first_session, client)
+    replay = client.post(
+        "/api/v1/auth/phone-change/confirm",
+        json={"challenge_id": challenge_id, "code": new_code},
+        headers=_headers(new_login),
+    )
+    _assert_replay(replay)
+
+    _assert_account_updated(first_session, new_phone)
 
 
 def test_phone_change_rejects_taken_or_invalid_numbers_without_sending_sms(

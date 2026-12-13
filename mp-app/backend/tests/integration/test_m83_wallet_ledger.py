@@ -38,6 +38,39 @@ def _charge(client: TestClient, staff: dict[str, str], member_id: int, amount: i
     return response.json()
 
 
+def _assert_db_rows(rows, credit_two, credit_one) -> None:
+    assert rows[0].id == credit_two["id"]
+    assert rows[0].id > rows[1].id > rows[2].id == credit_one["id"]
+    assert [(row.kind, row.amount_rial) for row in rows] == [
+        ("credit", 7_000),
+        ("debit", 30_000),
+        ("credit", 100_000),
+    ]
+
+
+def _assert_first_page(first_page, member_id, rows) -> dict:
+    assert first_page.status_code == 200, first_page.text
+    data = first_page.json()
+    assert data["member_id"] == member_id
+    assert data["balance_rial"] == 77_000
+    assert [row["id"] for row in data["transactions"]] == [rows[0].id, rows[1].id]
+    assert [row["kind"] for row in data["transactions"]] == ["credit", "debit"]
+    assert [row["amount_rial"] for row in data["transactions"]] == [7_000, 30_000]
+    assert all(
+        row["member_id"] == member_id and row["created_at"] for row in data["transactions"]
+    )
+    assert data["next_before_id"] == rows[1].id
+    return data
+
+
+def _assert_next_page(next_page, rows, balance_rial) -> None:
+    assert next_page.status_code == 200, next_page.text
+    data = next_page.json()
+    assert data["balance_rial"] == balance_rial
+    assert [row["id"] for row in data["transactions"]] == [rows[2].id]
+    assert data["next_before_id"] is None
+
+
 def test_wallet_ledger_paginates_real_credits_and_debits_in_database_order(
     client: TestClient, auth
 ) -> None:
@@ -63,39 +96,24 @@ def test_wallet_ledger_paginates_real_credits_and_debits_in_database_order(
                 .order_by(WalletTransaction.id.desc())
             )
         )
-    assert rows[0].id == credit_two["id"]
-    assert rows[0].id > rows[1].id > rows[2].id == credit_one["id"]
-    assert [(row.kind, row.amount_rial) for row in rows] == [
-        ("credit", 7_000),
-        ("debit", 30_000),
-        ("credit", 100_000),
-    ]
+    _assert_db_rows(rows, credit_two, credit_one)
 
-    first_page = client.get(
-        f"/api/v1/payments/wallet/{member_id}/transactions?limit=2", headers=member_headers
+    first_data = _assert_first_page(
+        client.get(
+            f"/api/v1/payments/wallet/{member_id}/transactions?limit=2", headers=member_headers
+        ),
+        member_id,
+        rows,
     )
-    assert first_page.status_code == 200, first_page.text
-    first_data = first_page.json()
-    assert first_data["member_id"] == member_id
-    assert first_data["balance_rial"] == 77_000
-    assert [row["id"] for row in first_data["transactions"]] == [rows[0].id, rows[1].id]
-    assert [row["kind"] for row in first_data["transactions"]] == ["credit", "debit"]
-    assert [row["amount_rial"] for row in first_data["transactions"]] == [7_000, 30_000]
-    assert all(
-        row["member_id"] == member_id and row["created_at"] for row in first_data["transactions"]
+    _assert_next_page(
+        client.get(
+            f"/api/v1/payments/wallet/{member_id}/transactions"
+            f"?limit=2&before_id={first_data['next_before_id']}",
+            headers=member_headers,
+        ),
+        rows,
+        first_data["balance_rial"],
     )
-    assert first_data["next_before_id"] == rows[1].id
-
-    next_page = client.get(
-        f"/api/v1/payments/wallet/{member_id}/transactions"
-        f"?limit=2&before_id={first_data['next_before_id']}",
-        headers=member_headers,
-    )
-    assert next_page.status_code == 200, next_page.text
-    next_data = next_page.json()
-    assert next_data["balance_rial"] == first_data["balance_rial"]
-    assert [row["id"] for row in next_data["transactions"]] == [rows[2].id]
-    assert next_data["next_before_id"] is None
 
 
 def test_wallet_ledger_is_member_scoped_and_staff_can_audit_each_account(

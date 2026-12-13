@@ -75,6 +75,51 @@ def _create_class(client: TestClient, staff: dict[str, str], capacity: int = 1) 
     return response.json()["id"]
 
 
+def _book(client, class_id, member_id, headers, member_name=None):
+    payload = {"class_id": class_id, "member_id": member_id}
+    if member_name is not None:
+        payload["member_name"] = member_name
+    return client.post("/api/v1/classes/book", json=payload, headers=headers)
+
+
+def _class_row(client, headers) -> dict:
+    return client.get("/api/v1/classes", headers=headers).json()[0]
+
+
+def _assert_owner_booking(client, owner, class_id, owner_id, owner_name) -> None:
+    confirmed = _book(client, class_id, owner_id, owner, "نام دستکاری‌شده")
+    assert confirmed.status_code == 200, confirmed.text
+    assert confirmed.json()["status"] == "confirmed"
+    assert confirmed.json()["member_name"] == owner_name
+    owner_row = _class_row(client, owner)
+    assert owner_row["member_booking_status"] == "confirmed"
+    assert owner_row["member_booking_name"] == owner_name
+
+
+def _assert_other_member_is_denied(client, other, class_id, owner_id) -> None:
+    # یک عضو دیگر نه نام مالک را در feed می‌بیند و نه می‌تواند با شناسهٔ او رزرو بسازد.
+    other_before = _class_row(client, other)
+    assert other_before["member_booking_status"] is None
+    assert other_before["member_booking_name"] is None
+    assert _book(client, class_id, owner_id, other).status_code == 403
+
+
+def _assert_waitlist_and_privacy(client, other, staff, class_id, other_id, other_name, owner_name) -> None:
+    waiting = _book(client, class_id, other_id, other)
+    assert waiting.status_code == 200, waiting.text
+    assert waiting.json()["status"] == "waitlisted"
+    assert waiting.json()["member_name"] == other_name
+    other_row = _class_row(client, other)
+    assert other_row["member_booking_status"] == "waitlisted"
+    assert other_row["member_booking_name"] == other_name
+    assert owner_name not in str(other_row)
+    # فهرست staff فقط شمارنده‌ها را دارد؛ feed عمومی نام رزروکنندگان را لو نمی‌دهد.
+    staff_row = _class_row(client, staff)
+    assert "member_booking_name" not in staff_row
+    assert owner_name not in str(staff_row)
+    assert other_name not in str(staff_row)
+
+
 def test_member_booking_uses_authoritative_name_and_keeps_names_owner_scoped(
     client: TestClient,
 ) -> None:
@@ -87,48 +132,9 @@ def test_member_booking_uses_authoritative_name_and_keeps_names_owner_scoped(
     other = _member_headers(other_id)
     class_id = _create_class(client, staff, capacity=1)
 
-    confirmed = client.post(
-        "/api/v1/classes/book",
-        json={"class_id": class_id, "member_id": owner_id, "member_name": "نام دستکاری‌شده"},
-        headers=owner,
-    )
-    assert confirmed.status_code == 200, confirmed.text
-    assert confirmed.json()["status"] == "confirmed"
-    assert confirmed.json()["member_name"] == owner_name
-
-    owner_row = client.get("/api/v1/classes", headers=owner).json()[0]
-    assert owner_row["member_booking_status"] == "confirmed"
-    assert owner_row["member_booking_name"] == owner_name
-
-    # یک عضو دیگر نه نام مالک را در feed می‌بیند و نه می‌تواند با شناسهٔ او رزرو بسازد.
-    other_before = client.get("/api/v1/classes", headers=other).json()[0]
-    assert other_before["member_booking_status"] is None
-    assert other_before["member_booking_name"] is None
-    spoofed = client.post(
-        "/api/v1/classes/book",
-        json={"class_id": class_id, "member_id": owner_id},
-        headers=other,
-    )
-    assert spoofed.status_code == 403
-
-    waiting = client.post(
-        "/api/v1/classes/book",
-        json={"class_id": class_id, "member_id": other_id},
-        headers=other,
-    )
-    assert waiting.status_code == 200, waiting.text
-    assert waiting.json()["status"] == "waitlisted"
-    assert waiting.json()["member_name"] == other_name
-    other_row = client.get("/api/v1/classes", headers=other).json()[0]
-    assert other_row["member_booking_status"] == "waitlisted"
-    assert other_row["member_booking_name"] == other_name
-    assert owner_name not in str(other_row)
-
-    # فهرست staff فقط شمارنده‌ها را دارد؛ feed عمومی نام رزروکنندگان را لو نمی‌دهد.
-    staff_row = client.get("/api/v1/classes", headers=staff).json()[0]
-    assert "member_booking_name" not in staff_row
-    assert owner_name not in str(staff_row)
-    assert other_name not in str(staff_row)
+    _assert_owner_booking(client, owner, class_id, owner_id, owner_name)
+    _assert_other_member_is_denied(client, other, class_id, owner_id)
+    _assert_waitlist_and_privacy(client, other, staff, class_id, other_id, other_name, owner_name)
 
 
 def test_staff_booking_response_returns_name_from_database(client: TestClient) -> None:

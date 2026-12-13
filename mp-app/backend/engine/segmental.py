@@ -63,6 +63,43 @@ def _ratio(a: float | None, b: float | None) -> float | None:
     return round(a / b, 3)
 
 
+def _whtr(waist: float | None, height_cm: float | None) -> tuple[float | None, str, str]:
+    if waist is None or not height_cm:
+        return None, "unknown", "دور کمر یا قد ثبت نشده"
+    ratio = _ratio(waist, height_cm)
+    if ratio is None:
+        return None, "unknown", "دور کمر یا قد ثبت نشده"
+    band = "elevated" if ratio >= WHTR_ELEVATED else "normal"
+    reason = f"نسبت کمر به قد {ratio:.2f} — " + (
+        "بالاتر از آستانهٔ ۰٫۵۰" if band == "elevated" else "در محدودهٔ مطلوب"
+    )
+    return ratio, band, reason
+
+
+def _whr(
+    waist: float | None, hip: float | None, gender: str | None
+) -> tuple[float | None, str, str]:
+    if waist is None or hip is None or hip == 0:
+        return None, "unknown", "دور کمر یا باسن ثبت نشده"
+    ratio = _ratio(waist, hip)
+    if ratio is None:
+        return None, "unknown", "دور کمر یا باسن ثبت نشده"
+    limit = WHR_HIGH_MALE if (gender or "").lower() == "male" else WHR_HIGH_FEMALE
+    band = "high" if ratio >= limit else "normal"
+    return ratio, band, f"نسبت کمر به باسن {ratio:.2f} — آستانهٔ {limit:.2f}"
+
+
+def _arm_to_waist(arm: float | None, waist: float | None) -> tuple[float | None, str, str]:
+    ratio = _ratio(arm, waist)
+    if ratio is None:
+        return None, "unknown", "محیط بازو یا کمر ثبت نشده"
+    band = "low" if ratio < ARM_WAIST_LOW else "adequate"
+    reason = f"بازو/کمر {ratio:.2f} — " + (
+        "کمتر از ۰٫۳۶، احتمال کم‌توسعه‌بودن عضلهٔ بازو" if band == "low" else "توسعهٔ نسبی کافی"
+    )
+    return ratio, band, reason
+
+
 def analyze(m: dict, *, height_cm: float | None, gender: str | None) -> dict:
     """تحلیل یک اندازه‌گیری.
 
@@ -73,46 +110,20 @@ def analyze(m: dict, *, height_cm: float | None, gender: str | None) -> dict:
     hip = m.get("hip_cm")
     missing: list[str] = []
 
-    whtr = None
-    whtr_band = "unknown"
-    whtr_reason = "دور کمر یا قد ثبت نشده"
-    if waist is not None and height_cm:
-        whtr = _ratio(waist, height_cm)
-        if whtr is not None:
-            whtr_band = "elevated" if whtr >= WHTR_ELEVATED else "normal"
-            whtr_reason = f"نسبت کمر به قد {whtr:.2f} — " + (
-                "بالاتر از آستانهٔ ۰٫۵۰" if whtr_band == "elevated" else "در محدودهٔ مطلوب"
-            )
-    else:
+    whtr, whtr_band, whtr_reason = _whtr(waist, height_cm)
+    if whtr is None:
         missing.append("whtr")
 
-    whr = None
-    whr_band = "unknown"
-    whr_reason = "دور کمر یا باسن ثبت نشده"
-    if waist is not None and hip is not None and hip != 0:
-        whr = _ratio(waist, hip)
-        if whr is not None:
-            limit = WHR_HIGH_MALE if (gender or "").lower() == "male" else WHR_HIGH_FEMALE
-            whr_band = "high" if whr >= limit else "normal"
-            whr_reason = f"نسبت کمر به باسن {whr:.2f} — آستانهٔ {limit:.2f}"
-    else:
+    whr, whr_band, whr_reason = _whr(waist, hip, gender)
+    if whr is None:
         missing.append("whr")
 
     arm = m.get("upper_arm_right_cm")
     if arm is None:
         arm = m.get("upper_arm_left_cm")
-    arm_waist = _ratio(arm, waist)
+    arm_waist, arm_waist_band, arm_waist_reason = _arm_to_waist(arm, waist)
     if arm_waist is None:
         missing.append("arm_to_waist")
-    arm_waist_band = "unknown"
-    arm_waist_reason = "محیط بازو یا کمر ثبت نشده"
-    if arm_waist is not None:
-        arm_waist_band = "low" if arm_waist < ARM_WAIST_LOW else "adequate"
-        arm_waist_reason = f"بازو/کمر {arm_waist:.2f} — " + (
-            "کمتر از ۰٫۳۶، احتمال کم‌توسعه‌بودن عضلهٔ بازو"
-            if arm_waist_band == "low"
-            else "توسعهٔ نسبی کافی"
-        )
 
     asym = {
         "upper_arm": _asymmetry(m.get("upper_arm_right_cm"), m.get("upper_arm_left_cm")),

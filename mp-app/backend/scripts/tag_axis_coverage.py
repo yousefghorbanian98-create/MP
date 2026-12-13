@@ -52,114 +52,134 @@ def _muscles(row: dict) -> set[str]:
     return {m.lower() for m in raw}
 
 
+# --- دسته‌بندی ---
+CATEGORY_RULES: dict[str, Rule] = {
+    "strength": Rule(
+        "cat-strength", "دستهٔ قدرتی ← قدرت عملکردی + استقامت عضلانی", {"3": 0.7, "5": 0.5}
+    ),
+    "powerlifting": Rule(
+        "cat-powerlift",
+        "پاورلیفتینگ ← قدرت/مکانیک بلند کردن/گرفتن",
+        {"3": 0.9, "9": 0.7, "10": 0.4},
+    ),
+    "olympic weightlifting": Rule(
+        "cat-oly",
+        "وزنه‌برداری المپیک ← قدرت/هماهنگی/مکانیک/تعادل",
+        {"3": 0.8, "8": 0.7, "9": 0.8, "2": 0.4},
+    ),
+    "strongman": Rule(
+        "cat-strongman",
+        "استرانگ‌من ← قدرت/مکانیک/گرفتن/استقامت عضلانی",
+        {"3": 0.9, "9": 0.9, "10": 0.7, "5": 0.5},
+    ),
+    "cardio": Rule(
+        "cat-cardio", "کاردیو ← استقامت قلبی + بازیابی", {"4": 0.9, "5": 0.4, "12": 0.2}
+    ),
+    "stretching": Rule(
+        "cat-stretch",
+        "کششی ← تحرک/انعطاف + تعادل عضلانی + آگاهی بدن",
+        {"1": 0.9, "6": 0.4, "13": 0.3},
+    ),
+    "plyometrics": Rule(
+        "cat-plyo",
+        "پلایومتریک ← قدرت/هماهنگی/تعادل/کاردیو",
+        {"3": 0.5, "8": 0.6, "2": 0.5, "4": 0.3},
+    ),
+}
+
+# --- مکانیک/نیرو ---
+MECHANIC_RULES: dict[str, Rule] = {
+    "compound": Rule(
+        "mech-compound", "حرکت ترکیبی ← پایداری مرکز + مکانیک بدن", {"7": 0.4, "9": 0.3}
+    ),
+    "isolation": Rule("mech-isolation", "ایزوله ← تعادل عضلانی", {"6": 0.3}),
+}
+FORCE_RULES: dict[str, Rule] = {
+    "static": Rule(
+        "force-static",
+        "ایزومتریک ← استقامت عضلانی/مرکز/کنترل تنفس",
+        {"5": 0.5, "7": 0.4, "11": 0.2},
+    ),
+    "pull": Rule("force-pull", "الگوی کششی ← درگیری گرفتن", {"10": 0.2}),
+}
+
+# --- عضله ---
+MUSCLE_RULES: tuple[tuple[frozenset[str], Rule], ...] = (
+    (
+        frozenset({"abdominals", "lower back"}),
+        Rule("muscle-core", "تمرکز شکم/کمر ← پایداری مرکز + وضعیت بدنی", {"7": 0.5, "6": 0.2}),
+    ),
+    (
+        frozenset({"forearms"}),
+        Rule("muscle-forearm", "تمرکز ساعد ← قدرت گرفتن", {"10": 0.6}),
+    ),
+    (
+        frozenset({"neck", "traps", "middle back"}),
+        Rule("muscle-posture", "گردن/کول/میان‌کمر ← وضعیت بدنی", {"6": 0.3}),
+    ),
+)
+
+# --- تجهیزات ---
+EQUIPMENT_RULES: dict[str, Rule] = {
+    "exercise ball": Rule("equip-ball", "توپ تعادل ← تعادل/مرکز", {"2": 0.4, "7": 0.3}),
+    "kettlebells": Rule(
+        "equip-kb", "کتل‌بل ← قدرت/هماهنگی/گرفتن", {"3": 0.2, "8": 0.2, "10": 0.2}
+    ),
+    "foam roll": Rule(
+        "equip-foam", "رول فوم ← بازیابی/تحرک/آگاهی بدن", {"12": 0.5, "1": 0.3, "13": 0.2}
+    ),
+    "bands": Rule("equip-band", "کش ← تحرک/پیشگیری آسیب (فعال‌سازی)", {"1": 0.2, "13": 0.2}),
+    "medicine ball": Rule("equip-med", "توپ طبی ← هماهنگی/قدرت", {"8": 0.3, "3": 0.2}),
+}
+
+# --- سطح ---
+LEVEL_RULES: dict[str, Rule] = {
+    "beginner": Rule(
+        "level-beginner",
+        "سطح مبتدی ← یادگیری الگو/آگاهی بدن/مهارت پایه",
+        {"13": 0.2, "14": 0.2},
+    ),
+    "expert": Rule("level-expert", "سطح پیشرفته ← بار مهارتی هماهنگی", {"8": 0.1}),
+}
+
+# --- الگوی نام ---
+NAME_RULES: tuple[tuple[tuple[str, ...], Rule], ...] = (
+    (("balance",), Rule("name-balance", "نام با تعادل ← تعادل", {"2": 0.6})),
+    (("breath", "breathing"), Rule("name-breath", "نام با تنفس ← کنترل تنفس", {"11": 0.7})),
+)
+
+
 def _match(row: dict) -> list[Rule]:
     """قاعده‌های منطبق بر این ردیف — رجیستری شفاف (S6: هر ادعا ← یک rule_id)."""
-    category = (row.get("category") or "").lower()
-    mechanic = (row.get("mechanic") or "").lower()
-    force = (row.get("force") or "").lower()
-    equipment = (row.get("equipment") or "").lower()
-    level = (row.get("level") or "").lower()
-    name = (row.get("name") or "").lower()
+    field = {
+        key: (row.get(key) or "").lower()
+        for key in ("category", "mechanic", "force", "equipment", "level", "name")
+    }
     muscles = _muscles(row)
     rules: list[Rule] = []
 
-    # --- دسته‌بندی ---
-    cat_rules = {
-        "strength": Rule(
-            "cat-strength", "دستهٔ قدرتی ← قدرت عملکردی + استقامت عضلانی", {"3": 0.7, "5": 0.5}
-        ),
-        "powerlifting": Rule(
-            "cat-powerlift",
-            "پاورلیفتینگ ← قدرت/مکانیک بلند کردن/گرفتن",
-            {"3": 0.9, "9": 0.7, "10": 0.4},
-        ),
-        "olympic weightlifting": Rule(
-            "cat-oly",
-            "وزنه‌برداری المپیک ← قدرت/هماهنگی/مکانیک/تعادل",
-            {"3": 0.8, "8": 0.7, "9": 0.8, "2": 0.4},
-        ),
-        "strongman": Rule(
-            "cat-strongman",
-            "استرانگ‌من ← قدرت/مکانیک/گرفتن/استقامت عضلانی",
-            {"3": 0.9, "9": 0.9, "10": 0.7, "5": 0.5},
-        ),
-        "cardio": Rule(
-            "cat-cardio", "کاردیو ← استقامت قلبی + بازیابی", {"4": 0.9, "5": 0.4, "12": 0.2}
-        ),
-        "stretching": Rule(
-            "cat-stretch",
-            "کششی ← تحرک/انعطاف + تعادل عضلانی + آگاهی بدن",
-            {"1": 0.9, "6": 0.4, "13": 0.3},
-        ),
-        "plyometrics": Rule(
-            "cat-plyo",
-            "پلایومتریک ← قدرت/هماهنگی/تعادل/کاردیو",
-            {"3": 0.5, "8": 0.6, "2": 0.5, "4": 0.3},
-        ),
-    }
-    if category in cat_rules:
-        rules.append(cat_rules[category])
+    for table, key in (
+        (CATEGORY_RULES, "category"),
+        (MECHANIC_RULES, "mechanic"),
+        (FORCE_RULES, "force"),
+    ):
+        rule = table.get(field[key])
+        if rule:
+            rules.append(rule)
 
-    # --- مکانیک/نیرو ---
-    if mechanic == "compound":
-        rules.append(
-            Rule("mech-compound", "حرکت ترکیبی ← پایداری مرکز + مکانیک بدن", {"7": 0.4, "9": 0.3})
-        )
-    if mechanic == "isolation":
-        rules.append(Rule("mech-isolation", "ایزوله ← تعادل عضلانی", {"6": 0.3}))
-    if force == "static":
-        rules.append(
-            Rule(
-                "force-static",
-                "ایزومتریک ← استقامت عضلانی/مرکز/کنترل تنفس",
-                {"5": 0.5, "7": 0.4, "11": 0.2},
-            )
-        )
-    if force == "pull":
-        rules.append(Rule("force-pull", "الگوی کششی ← درگیری گرفتن", {"10": 0.2}))
+    rules.extend(rule for needed, rule in MUSCLE_RULES if muscles & needed)
 
-    # --- عضله ---
-    if muscles & {"abdominals", "lower back"}:
-        rules.append(
-            Rule("muscle-core", "تمرکز شکم/کمر ← پایداری مرکز + وضعیت بدنی", {"7": 0.5, "6": 0.2})
-        )
-    if "forearms" in muscles:
-        rules.append(Rule("muscle-forearm", "تمرکز ساعد ← قدرت گرفتن", {"10": 0.6}))
-    if muscles & {"neck", "traps", "middle back"}:
-        rules.append(Rule("muscle-posture", "گردن/کول/میان‌کمر ← وضعیت بدنی", {"6": 0.3}))
+    equipment = EQUIPMENT_RULES.get(field["equipment"])
+    if equipment:
+        rules.append(equipment)
 
-    # --- تجهیزات ---
-    equip_rules = {
-        "exercise ball": Rule("equip-ball", "توپ تعادل ← تعادل/مرکز", {"2": 0.4, "7": 0.3}),
-        "kettlebells": Rule(
-            "equip-kb", "کتل‌بل ← قدرت/هماهنگی/گرفتن", {"3": 0.2, "8": 0.2, "10": 0.2}
-        ),
-        "foam roll": Rule(
-            "equip-foam", "رول فوم ← بازیابی/تحرک/آگاهی بدن", {"12": 0.5, "1": 0.3, "13": 0.2}
-        ),
-        "bands": Rule("equip-band", "کش ← تحرک/پیشگیری آسیب (فعال‌سازی)", {"1": 0.2, "13": 0.2}),
-        "medicine ball": Rule("equip-med", "توپ طبی ← هماهنگی/قدرت", {"8": 0.3, "3": 0.2}),
-    }
-    if equipment in equip_rules:
-        rules.append(equip_rules[equipment])
+    level = LEVEL_RULES.get(field["level"])
+    if level:
+        rules.append(level)
 
-    # --- سطح ---
-    if level == "beginner":
-        rules.append(
-            Rule(
-                "level-beginner",
-                "سطح مبتدی ← یادگیری الگو/آگاهی بدن/مهارت پایه",
-                {"13": 0.2, "14": 0.2},
-            )
-        )
-    if level == "expert":
-        rules.append(Rule("level-expert", "سطح پیشرفته ← بار مهارتی هماهنگی", {"8": 0.1}))
-
-    # --- الگوی نام ---
-    if "balance" in name:
-        rules.append(Rule("name-balance", "نام با تعادل ← تعادل", {"2": 0.6}))
-    if "breath" in name or "breathing" in name:
-        rules.append(Rule("name-breath", "نام با تنفس ← کنترل تنفس", {"11": 0.7}))
+    rules.extend(
+        rule for needles, rule in NAME_RULES if any(n in field["name"] for n in needles)
+    )
     return rules
 
 

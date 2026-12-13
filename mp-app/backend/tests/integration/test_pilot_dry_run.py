@@ -31,6 +31,39 @@ def client(tmp_path, monkeypatch):
     reset_engine()
 
 
+def _assert_assessment_created(res) -> str:
+    assert res.status_code == 200, res.text
+    return res.json()["assessment_id"]
+
+
+def _assert_matrix(res):
+    assert res.status_code == 200
+    body = res.json()
+    axes = body["axes"]
+    assert len(axes) == 14
+    for axis in axes:
+        assert 1 <= axis["axis"] <= 14
+        assert axis["decision_state"] in ("direct", "maintain", "covered", "refer", "unknown")
+        assert axis["decision_reason"]
+    return axes
+
+
+def _assert_movements_present(movements) -> None:
+    assert movements, "کاتالوگ خالی است — dry-run به حرکت واقعی نیاز دارد"
+
+
+def _assert_plan_refer_without_movements(plan) -> None:
+    for p in plan["axis_plans"]:
+        if p["state"] in ("refer", "unknown"):
+            assert not p["movement_ids"]
+
+
+def _assert_suggestion(res) -> None:
+    assert res.status_code == 200, res.text
+    suggestion = res.json()["suggestions"][0]
+    assert suggestion["next_weight"] and suggestion["reason"]
+
+
 def test_full_loop_dry_run(client, monkeypatch) -> None:
     """ثبت آزمون ← ماتریس ← تجویز ← بازخورد ست ← پیشنهاد تعدیل — صفر نامعلوم."""
     from app.security.jwt import create_access_token
@@ -99,19 +132,11 @@ def test_full_loop_dry_run(client, monkeypatch) -> None:
     res = client.post(
         "/api/v1/axis-assessments", json={"member_id": member_id, "tests": tests}, headers=h
     )
-    assert res.status_code == 200, res.text
-    assessment_id = res.json()["assessment_id"]
+    assessment_id = _assert_assessment_created(res)
 
     # ۲) ماتریس — همهٔ ستون‌ها عدد/وضعیت دارند
     res = client.get(f"/api/v1/axis-assessments/{assessment_id}/matrix", headers=h)
-    assert res.status_code == 200
-    body = res.json()
-    axes = body["axes"]
-    assert len(axes) == 14
-    for axis in axes:
-        assert 1 <= axis["axis"] <= 14
-        assert axis["decision_state"] in ("direct", "maintain", "covered", "refer", "unknown")
-        assert axis["decision_reason"]
+    axes = _assert_matrix(res)
 
     # ۳) تجویز محور-آگاه — برای هر direct حرکت یا شکاف صریح؛ refer بدون حرکت
     decisions = {
@@ -133,11 +158,9 @@ def test_full_loop_dry_run(client, monkeypatch) -> None:
             }
             for r in rows
         ]
-    assert movements, "کاتالوگ خالی است — dry-run به حرکت واقعی نیاز دارد"
+    _assert_movements_present(movements)
     plan = prescribe_axis_work(decisions=decisions, movements=movements)
-    for p in plan["axis_plans"]:
-        if p["state"] in ("refer", "unknown"):
-            assert not p["movement_ids"]
+    _assert_plan_refer_without_movements(plan)
 
     # ۴) بازخورد ست ← پیشنهاد جلسهٔ بعد (G1)
     res = client.post(
@@ -157,9 +180,8 @@ def test_full_loop_dry_run(client, monkeypatch) -> None:
         },
         headers=h,
     )
-    assert res.status_code == 200, res.text
+    _assert_suggestion(res)
     suggestion = res.json()["suggestions"][0]
-    assert suggestion["next_weight"] and suggestion["reason"]
 
     # ۵) بازبینی ادمین (نقش‌های جدا)
     with get_session_factory()() as s:

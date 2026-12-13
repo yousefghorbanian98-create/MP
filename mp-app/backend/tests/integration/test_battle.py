@@ -51,6 +51,43 @@ def _staff(client: TestClient, role: str = "manager") -> dict:
 _staff.counter = itertools.count(int(__import__("time").time() * 1000) % 10**8)
 
 
+def _assert_program_draft(program) -> dict:
+    assert program.status_code == 200, program.text
+    assert program.json()["status"] == "draft"
+    assert program.json()["weeks"][0]["exercises"][0]["load_pct"] == 70
+    return program.json()
+
+
+def _assert_approval(client, h, program_id) -> None:
+    approve = client.post(f"/api/v1/programs/{program_id}/approve", headers=h)
+    assert approve.status_code == 200
+    assert approve.json()["status"] == "approved"
+
+
+def _assert_checkin(client, h, mid) -> None:
+    # چک‌این (عضو فعال → ok)
+    ci = client.post("/api/v1/face/checkin", json={"member_id": mid, "method": "qr"}, headers=h)
+    assert ci.status_code == 200, ci.text
+    assert ci.json()["result"] == "ok"
+
+
+def _assert_payment(client, h, mid) -> None:
+    # پرداخت + تأیید رسید
+    pay = client.post(
+        "/api/v1/payments",
+        json={"member_id": mid, "amount_rial": 5000000, "method": "cash"},
+        headers=h,
+    )
+    assert pay.status_code == 200, pay.text
+    receipt = client.post(
+        f"/api/v1/payments/{pay.json()['id']}/verify",
+        json={"reference_id": "BATTLE-001"},
+        headers=h,
+    )
+    assert receipt.status_code == 200, receipt.text
+    assert receipt.json()["status"] == "paid"
+
+
 def test_golden_path_battle(client):
     """مسیر طلایی کامل: ورود → عضو → اشتراک → ارزیابی JP7 → برنامه (G8) → چک‌این → پرداخت."""
     h = _staff(client)
@@ -127,31 +164,12 @@ def test_golden_path_battle(client):
             }
         ],
     }
-    program = client.post("/api/v1/programs/from-engine", json=engine_out, headers=h)
-    assert program.status_code == 200, program.text
-    assert program.json()["status"] == "draft"
-    assert program.json()["weeks"][0]["exercises"][0]["load_pct"] == 70
-    approve = client.post(f"/api/v1/programs/{program.json()['id']}/approve", headers=h)
-    assert approve.status_code == 200
-    assert approve.json()["status"] == "approved"
-    # چک‌این (عضو فعال → ok)
-    ci = client.post("/api/v1/face/checkin", json={"member_id": mid, "method": "qr"}, headers=h)
-    assert ci.status_code == 200, ci.text
-    assert ci.json()["result"] == "ok"
-    # پرداخت + تأیید رسید
-    pay = client.post(
-        "/api/v1/payments",
-        json={"member_id": mid, "amount_rial": 5000000, "method": "cash"},
-        headers=h,
+    program = _assert_program_draft(
+        client.post("/api/v1/programs/from-engine", json=engine_out, headers=h)
     )
-    assert pay.status_code == 200, pay.text
-    receipt = client.post(
-        f"/api/v1/payments/{pay.json()['id']}/verify",
-        json={"reference_id": "BATTLE-001"},
-        headers=h,
-    )
-    assert receipt.status_code == 200, receipt.text
-    assert receipt.json()["status"] == "paid"
+    _assert_approval(client, h, program["id"])
+    _assert_checkin(client, h, mid)
+    _assert_payment(client, h, mid)
 
 
 def test_edge_long_name_rejected(client):

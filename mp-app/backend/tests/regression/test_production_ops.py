@@ -103,12 +103,7 @@ def _compose(path: Path) -> dict:
     "compose_path",
     [MP / "deploy" / "docker-compose.yml", MP / "infra" / "docker-compose.yml"],
 )
-def test_production_compose_is_fail_closed_and_valkey_backed(compose_path: Path) -> None:
-    config = _compose(compose_path)
-    services = config["services"]
-    backend = services["backend"]
-    environment = backend["environment"]
-
+def _assert_required_env(environment, compose_path) -> None:
     assert environment["MP_ENVIRONMENT"] == "production"
     for required in (
         "MP_SECRET_KEY",
@@ -120,6 +115,9 @@ def test_production_compose_is_fail_closed_and_valkey_backed(compose_path: Path)
         "MP_TRUSTED_PROXIES",
     ):
         assert ":?" in environment[required], f"{compose_path}: {required} must be required"
+
+
+def _assert_backend_image_and_services(services, backend, environment, compose_path) -> None:
     assert environment["MP_VALKEY_URL"] == "redis://valkey:6379/0"
     prometheus_environment = services["prometheus"]["environment"]
     assert prometheus_environment["MP_METRICS_TOKEN"] == environment["MP_METRICS_TOKEN"]
@@ -132,18 +130,39 @@ def test_production_compose_is_fail_closed_and_valkey_backed(compose_path: Path)
     assert multiproc_dir.startswith("/") and multiproc_dir.endswith("/prometheus-multiproc")
     assert multiproc_dir in backend["tmpfs"]
 
+
+def _assert_build_paths(services, compose_path) -> None:
     for service_name in ("backend", "studio"):
         build = services[service_name]["build"]
         context = (compose_path.parent / build["context"]).resolve()
         assert (context / build["dockerfile"]).is_file(), (
             f"{compose_path}: {service_name} build path"
         )
+
+
+def _assert_service_presence(services, backend) -> None:
     assert "studio" in services and "backup" in services
     assert "prometheus" in services and "valkey-exporter" in services
     assert not backend.get("ports")
     assert not services["valkey"].get("ports")
     assert "noeviction" in services["valkey"]["command"]
     assert services["prometheus"]["ports"][0].startswith("127.0.0.1:")
+
+
+@pytest.mark.parametrize(
+    "compose_path",
+    [MP / "deploy" / "docker-compose.yml", MP / "infra" / "docker-compose.yml"],
+)
+def test_production_compose_is_fail_closed_and_valkey_backed(compose_path: Path) -> None:
+    config = _compose(compose_path)
+    services = config["services"]
+    backend = services["backend"]
+    environment = backend["environment"]
+
+    _assert_required_env(environment, compose_path)
+    _assert_backend_image_and_services(services, backend, environment, compose_path)
+    _assert_build_paths(services, compose_path)
+    _assert_service_presence(services, backend)
 
 
 def test_production_environment_template_leaves_proxy_and_metrics_values_unset() -> None:

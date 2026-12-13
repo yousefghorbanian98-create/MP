@@ -569,6 +569,32 @@ def list_gateways(db: Session, *, include_secret: bool = False) -> list[dict]:
     return out
 
 
+def _resolve_gateway(
+    db: Session, *, kind: str, gateway_id: int | None
+) -> PaymentGatewayConfig | None:
+    if gateway_id is None:
+        return db.scalar(select(PaymentGatewayConfig).where(PaymentGatewayConfig.kind == kind))
+    config = db.get(PaymentGatewayConfig, gateway_id)
+    if config is None:
+        raise NotFoundError("درگاه یافت نشد")
+    return config
+
+
+def _apply_gateway_payload(config: PaymentGatewayConfig, payload: dict) -> None:
+    config.title = payload["title"]
+    config.is_enabled = bool(payload.get("is_enabled", False))
+    if payload.get("card_number"):
+        digits = "".join(ch for ch in payload["card_number"] if ch.isdigit())
+        if len(digits) != 16:
+            raise ApiError("شمارهٔ کارت باید ۱۶ رقم باشد", code="bad_card")
+        config.card_number = digits
+    for field in ("card_holder", "bank_name", "public_key", "instructions"):
+        if payload.get(field) is not None:
+            setattr(config, field, payload[field])
+    if payload.get("secret_key"):
+        config.secret_key = payload["secret_key"]
+
+
 def upsert_gateway(
     db: Session, *, actor: User, payload: dict, gateway_id: int | None = None
 ) -> dict:
@@ -584,34 +610,12 @@ def upsert_gateway(
             status_code=409,
             code="online_gateway_removed",
         )
-    config: PaymentGatewayConfig | None
-    if gateway_id is not None:
-        config = db.get(PaymentGatewayConfig, gateway_id)
-        if config is None:
-            raise NotFoundError("درگاه یافت نشد")
-    else:
-        config = db.scalar(select(PaymentGatewayConfig).where(PaymentGatewayConfig.kind == kind))
+    config = _resolve_gateway(db, kind=kind, gateway_id=gateway_id)
     before = None if config is None else {"kind": config.kind, "is_enabled": config.is_enabled}
     if config is None:
         config = PaymentGatewayConfig(kind=kind, title=payload["title"])
         db.add(config)
-    config.title = payload["title"]
-    config.is_enabled = bool(payload.get("is_enabled", False))
-    if payload.get("card_number"):
-        digits = "".join(ch for ch in payload["card_number"] if ch.isdigit())
-        if len(digits) != 16:
-            raise ApiError("شمارهٔ کارت باید ۱۶ رقم باشد", code="bad_card")
-        config.card_number = digits
-    if payload.get("card_holder") is not None:
-        config.card_holder = payload["card_holder"]
-    if payload.get("bank_name") is not None:
-        config.bank_name = payload["bank_name"]
-    if payload.get("public_key") is not None:
-        config.public_key = payload["public_key"]
-    if payload.get("secret_key"):
-        config.secret_key = payload["secret_key"]
-    if payload.get("instructions") is not None:
-        config.instructions = payload["instructions"]
+    _apply_gateway_payload(config, payload)
     config.updated_by = actor.id
     db.commit()
     db.refresh(config)

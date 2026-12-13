@@ -222,46 +222,57 @@ def _resolve(schema: dict, spec: dict, depth: int = 0) -> dict:
 _PATTERN_FIRST = re.compile(r"\^\(([^)]*)\)\$")
 
 
-def _synth(schema: dict, spec: dict, depth: int = 0):  # noqa: C901 — شاخه‌بندی ذاتیِ ساخت بدنه از JSON Schema
-    """بدنهٔ حداقلی ولی **معتبر**؛ همهٔ propertyها پر می‌شوند تا guard نقش صدا زده شود.
+def _synth_enum(schema) -> object:
+    return schema["enum"][0]
 
-    چرا همه و نه فقط `required`: در Pydantic نسخهٔ این پروژه، برخی مدل‌ها در OpenAPI
-    فهرست `required` ندارند ولی در عمل ۴۲۲ می‌دهند (یافتهٔ اجرای اول: ۱۷ سلول «نه»
-    با ۴۲۲ به‌جای ۴۰۳). پرکردن همهٔ فیلدها این ابهام را دور می‌زند.
-    """
+
+def _synth_object(schema, spec, depth) -> dict:
+    out = {}
+    for name, prop in (schema.get("properties") or {}).items():
+        out[name] = _synth(prop, spec, depth + 1)
+    return out
+
+
+def _synth_number(schema) -> int:
+    minimum = schema.get("minimum")
+    if isinstance(minimum, (int, float)) and minimum > 1:
+        return int(minimum)
+    return 1
+
+
+def _synth_string(schema) -> str:
+    pattern = schema.get("pattern") or ""
+    match = _PATTERN_FIRST.match(pattern)
+    if match:
+        return match.group(1).split("|")[0]
+    fmt = schema.get("format")
+    if fmt == "date":
+        return "2026-01-01"
+    if fmt == "date-time":
+        return "2026-01-01T00:00:00Z"
+    if fmt == "email":
+        return "a@b.co"
+    max_length = schema.get("maxLength")
+    min_length = schema.get("minLength") or 3
+    return "x" * min(min_length, max_length or min_length)
+
+
+def _synth(schema: dict, spec: dict, depth: int = 0):
+    """بدنهٔ حداقلی ولی **معتبر**؛ همهٔ propertyها پر می‌شوند تا guard نقش صدا زده شود."""
     schema = _resolve(schema, spec, depth)
     if schema.get("enum"):
-        return schema["enum"][0]
+        return _synth_enum(schema)
     kind = schema.get("type")
     if kind == "object" or "properties" in schema:
-        out = {}
-        for name, prop in (schema.get("properties") or {}).items():
-            out[name] = _synth(prop, spec, depth + 1)
-        return out
+        return _synth_object(schema, spec, depth)
     if kind == "array":
         return []
     if kind in ("integer", "number"):
-        minimum = schema.get("minimum")
-        if isinstance(minimum, (int, float)) and minimum > 1:
-            return int(minimum)
-        return 1
+        return _synth_number(schema)
     if kind == "boolean":
         return False
     if kind == "string":
-        pattern = schema.get("pattern") or ""
-        match = _PATTERN_FIRST.match(pattern)
-        if match:
-            return match.group(1).split("|")[0]
-        fmt = schema.get("format")
-        if fmt == "date":
-            return "2026-01-01"
-        if fmt == "date-time":
-            return "2026-01-01T00:00:00Z"
-        if fmt == "email":
-            return "a@b.co"
-        max_length = schema.get("maxLength")
-        min_length = schema.get("minLength") or 3
-        return "x" * min(min_length, max_length or min_length)
+        return _synth_string(schema)
     if schema.get("anyOf"):
         return _synth(schema["anyOf"][0], spec, depth + 1)
     return {}
@@ -291,16 +302,9 @@ def _kwargs(method: str, body=None) -> dict:
     return {"json": body if body is not None else {}}
 
 
-def test_matrix_covers_every_operation_of_the_artifact():
-    """گیت نباید بی‌صدا کوچک شود — اندازه از artifact می‌آید، نه از عدد دستی.
-
-    دور ۲۴: عددهای ۱۶۳/۹۷۸/۲۵۴/۲۴ دستی بودند و با سه مسیر پوش (G41) کهنه شدند.
-    حالا سه چیز سنجیده می‌شود که خودکار می‌شکنند و به حافظه وابسته نیستند:
-    تازگی artifact نسبت به اپ زنده، پوشش کامل سلول‌ها، و تفکیک sweep/auth-state.
-    """
+def _assert_artifact_matches_live(operations) -> None:
     from app.main import create_app
 
-    operations = _operations()
     live: set[tuple[str, str]] = set()
     for path, item in create_app().openapi()["paths"].items():
         for method in item:
@@ -311,18 +315,40 @@ def test_matrix_covers_every_operation_of_the_artifact():
         f"artifact با اپ نمی‌خواند (artifact {len(artifact)} ≠ live {len(live)}) — "
         "scripts/export_routes.py را اجرا کنید"
     )
-    assert len(_CELLS) == len(operations) * len(ROLES)
+
+
+def _assert_cell_counts() -> None:
+    assert len(_CELLS) == len(_operations()) * len(ROLES)
+
+
+def _assert_sweep_split() -> None:
     sweep = [c for c in _CELLS if f"{c[0]} {c[1]}" not in AUTH_STATE_OPS]
     auth_state = [c for c in _CELLS if f"{c[0]} {c[1]}" in AUTH_STATE_OPS]
     assert len(auth_state) == len(AUTH_STATE_OPS) * len(ROLES)
     assert len(sweep) + len(auth_state) == len(_CELLS)
-    # سلول «نه» باید وجود داشته باشد؛ صفر یعنی ماتریس بی‌معنا باز شده است.
+
+
+def _assert_denied_present() -> None:
     denied = sum(1 for *_rest, expect in _CELLS if expect == "deny")
     assert denied, "هیچ سلول «نه» در ماتریس نیست"
-    # هر ردیف ratchet باید در واقع سلول «مجاز» باشد.
+
+
+def _assert_ratchet_valid() -> None:
     allowed_keys = {f"{m} {p} {r}" for m, p, r, e in _CELLS if e == "allow"}
     stray = sorted(set(ALLOWED_403_RATCHET) - allowed_keys)
     assert not stray, f"ratchet روی سلولی که «مجاز» نیست: {stray}"
+
+
+def test_matrix_covers_every_operation_of_the_artifact():
+    """گیت نباید بی‌صدا کوچک شود — اندازه از artifact می‌آید، نه از عدد دستی."""
+    operations = _operations()
+    _assert_artifact_matches_live(operations)
+    _assert_cell_counts()
+    _assert_sweep_split()
+    _assert_denied_present()
+    _assert_ratchet_valid()
+
+
 
 
 @pytest.mark.parametrize(

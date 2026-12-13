@@ -21,14 +21,7 @@ def _rpe_from_rir(rir: float | None) -> float | None:
     return max(1.0, min(10.0, 10.0 - float(rir)))
 
 
-def process_set_feedback(*, entries: list[dict]) -> dict:
-    """پردازش ست‌های ثبت‌شده ← پیشنهاد ست/جلسهٔ بعد برای هر حرکت.
-
-    entry: {movement_id, weight, target_reps, reps_done, rir?: float, soreness?: 0..10}
-    """
-    if not entries:
-        raise ApiError("هیچ ستی ثبت نشده — داده ناشناخته است نه صفر", code="missing_entries")
-
+def _group_entries(entries: list[dict]) -> dict[str, list[dict]]:
     per_movement: dict[str, list[dict]] = {}
     for entry in entries:
         mid = entry.get("movement_id")
@@ -38,24 +31,60 @@ def process_set_feedback(*, entries: list[dict]) -> dict:
         if soreness is not None and not 0 <= soreness <= 10:
             raise ApiError("درد باید بین ۰ و ۱۰ باشد", code="invalid_soreness")
         per_movement.setdefault(mid, []).append(entry)
+    return per_movement
+
+
+def _weight_advice(last: dict) -> dict:
+    last_weight = float(last.get("weight", 0) or 0)
+    if last_weight <= 0:
+        return {
+            "next_weight": 0.0,
+            "action": "keep_bodyweight",
+            "reason": "حرکت با وزن بدن — پیشرفت از طریق تکرار/سطح نردبان",
+        }
+    return suggest_next_weight(
+        last_weight=last_weight,
+        reps_done=int(last.get("reps_done", 0)),
+        target_reps=int(last.get("target_reps", 0)),
+        rpe=_rpe_from_rir(last.get("rir")),
+    )
+
+
+def _volume_advice(
+    max_soreness: int, prescribed_sets: int, effective_sets: int
+) -> tuple[str, int | None, str]:
+    if max_soreness >= SORENESS_DELOAD:
+        # `next_sets` فقط در حالت keep معنا دارد؛ در deload، ست‌ها از روی خودِ
+        # برنامه یک واحد کم می‌شوند (engine.feedback_apply).
+        return (
+            "deload",
+            None,
+            f"درد عضلانی {max_soreness}/۱۰ ≥ {SORENESS_DELOAD} ← کاهش یک ست جلسهٔ بعد (بازیابی)",
+        )
+    # `next_sets` فقط وقتی قابل اتکاست که عضو خودش `sets_done` را گزارش کرده باشد؛
+    # وگرنه None می‌ماند تا `feedback_apply` عدد ساختگی روی برنامه ننشاند (باگ ۲۰).
+    explicit = prescribed_sets > 0
+    return (
+        "keep",
+        effective_sets if explicit else None,
+        f"درد عضلانی {max_soreness}/۱۰ در محدودهٔ قابل قبول ← حجم حفظ می‌شود",
+    )
+
+
+def process_set_feedback(*, entries: list[dict]) -> dict:
+    """پردازش ست‌های ثبت‌شده ← پیشنهاد ست/جلسهٔ بعد برای هر حرکت.
+
+    entry: {movement_id, weight, target_reps, reps_done, rir?: float, soreness?: 0..10}
+    """
+    if not entries:
+        raise ApiError("هیچ ستی ثبت نشده — داده ناشناخته است نه صفر", code="missing_entries")
+
+    per_movement = _group_entries(entries)
 
     suggestions = []
     for mid, sets in sorted(per_movement.items()):
         last = sets[-1]
-        last_weight = float(last.get("weight", 0) or 0)
-        if last_weight <= 0:
-            weight_rule = {
-                "next_weight": 0.0,
-                "action": "keep_bodyweight",
-                "reason": "حرکت با وزن بدن — پیشرفت از طریق تکرار/سطح نردبان",
-            }
-        else:
-            weight_rule = suggest_next_weight(
-                last_weight=last_weight,
-                reps_done=int(last.get("reps_done", 0)),
-                target_reps=int(last.get("target_reps", 0)),
-                rpe=_rpe_from_rir(last.get("rir")),
-            )
+        weight_rule = _weight_advice(last)
         max_soreness = max((s.get("soreness") or 0) for s in sets)
         # M48-c1 — «حجم جلسه» یعنی تعداد ست‌هایی که عضو *انجام داد*، نه تعداد
         # ردیف‌های گزارش. اگر عضو فقط ۱ ست گزارش کند، len(sets)=1 و کاهش
@@ -68,24 +97,9 @@ def process_set_feedback(*, entries: list[dict]) -> dict:
         reported_sets = len(sets)
         effective_sets = max(prescribed_sets, reported_sets)
 
-        if max_soreness >= SORENESS_DELOAD:
-            volume_action = "deload"
-            # `next_sets` فقط در حالت keep معنا دارد؛ در deload، ست‌ها از
-            # روی خودِ برنامه یک واحد کم می‌شوند (engine.feedback_apply).
-            next_sets = None
-            volume_reason = (
-                f"درد عضلانی {max_soreness}/۱۰ ≥ {SORENESS_DELOAD} ← کاهش یک ست جلسهٔ بعد (بازیابی)"
-            )
-        else:
-            volume_action = "keep"
-            # `next_sets` فقط در دو حالت قابل اتکاست:
-            #   ۱) عضو خودش `sets_done` را گزارش کرده باشد
-            #   ۲) تعداد ردیف‌های گزارش دقیقاً به معنای «به همین تعداد ست زد»
-            # در غیر این صورت None می‌ماند تا `feedback_apply` عدد ساختگی را
-            # روی برنامه ننشاند (باگ ۲۰).
-            explicit = prescribed_sets > 0
-            next_sets = effective_sets if explicit else None
-            volume_reason = f"درد عضلانی {max_soreness}/۱۰ در محدودهٔ قابل قبول ← حجم حفظ می‌شود"
+        volume_action, next_sets, volume_reason = _volume_advice(
+            max_soreness, prescribed_sets, effective_sets
+        )
         suggestions.append(
             {
                 "movement_id": mid,

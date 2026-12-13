@@ -218,6 +218,26 @@ def test_member_can_log_food_for_self(client: TestClient) -> None:
     assert daily.json()["totals"]["protein_g"] == 46.5
 
 
+def _assert_iranian_foods_found(found, names) -> None:
+    assert set(found) == set(names)
+    assert all(row["category"] == "غذای ایرانی" for row in found.values())
+
+
+def _assert_food_log_response(response) -> None:
+    assert response.status_code == 200, response.text
+    assert response.json()["logged"] == 3
+
+
+def _assert_daily_totals(body, names) -> None:
+    assert body["data_state"] == "logged"
+    assert {row["name_fa"] for row in body["items"]} == set(names)
+    assert {row["grams"] for row in body["items"]} == {150.0, 200.0, 250.0}
+    assert body["totals"]["kcal"] == 975.0
+    assert body["totals"]["protein_g"] == 58.0
+    assert body["totals"]["carbs_g"] == 98.5
+    assert body["totals"]["fat_g"] == pytest.approx(38.8, abs=0.1)
+
+
 def test_member_can_log_three_source_iranian_meals_and_daily_totals(client: TestClient) -> None:
     staff = _staff()
     member_id = _member(client, staff)
@@ -231,8 +251,7 @@ def test_member_can_log_three_source_iranian_meals_and_daily_totals(client: Test
         for row in client.get(f"/api/v1/nutrition/foods?q={name}", headers=member).json()
         if row["name_fa"] == name
     }
-    assert set(found) == set(names)
-    assert all(row["category"] == "غذای ایرانی" for row in found.values())
+    _assert_iranian_foods_found(found, names)
 
     amounts = {"قورمه سبزی": 150, "قیمه": 200, "آش رشته": 250}
     response = client.post(
@@ -251,8 +270,7 @@ def test_member_can_log_three_source_iranian_meals_and_daily_totals(client: Test
         },
         headers=member,
     )
-    assert response.status_code == 200, response.text
-    assert response.json()["logged"] == 3
+    _assert_food_log_response(response)
 
     daily = client.get(
         f"/api/v1/nutrition/food-logs/member/{member_id}/daily?date=2026-11-16",
@@ -260,13 +278,7 @@ def test_member_can_log_three_source_iranian_meals_and_daily_totals(client: Test
     )
     assert daily.status_code == 200, daily.text
     body = daily.json()
-    assert body["data_state"] == "logged"
-    assert {row["name_fa"] for row in body["items"]} == set(names)
-    assert {row["grams"] for row in body["items"]} == {150.0, 200.0, 250.0}
-    assert body["totals"]["kcal"] == 975.0
-    assert body["totals"]["protein_g"] == 58.0
-    assert body["totals"]["carbs_g"] == 98.5
-    assert body["totals"]["fat_g"] == pytest.approx(38.8, abs=0.1)
+    _assert_daily_totals(body, names)
 
 
 def test_daily_totals_sum_across_slots(client: TestClient) -> None:

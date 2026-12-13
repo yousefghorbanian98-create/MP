@@ -234,41 +234,37 @@ def test_called_workflow_permissions_are_granted_by_the_caller():
     assert not missing, f"job صدا‌زننده این دامنه‌ها را نمی‌دهد ⇒ startup_failure: {missing}"
 
 
-def test_gitleaks_judges_new_commits_only_and_walks_real_history():
-    """CI-CVE-02: فقط کامیت‌های بعد از baseline داوری می‌شوند — ولی واقعاً داوری می‌شوند.
-
-    درس دور ۲۵/۲۶: این step سه بار قرمز شد و یک بار هم **هرگز اجرا نشد** (step بعدی
-    `skipped`) بدون این‌که کسی بفهمد چرا. پس این گیت فقط «وجود فلگ» را نمی‌سنجد؛
-    سه شرطِ لازم برای این‌که اسکن واقعاً رخ دهد را می‌سنجد: نسخهٔ قفل‌شده (همان که
-    `scripts/test_retired_signing_scan.py` می‌خواهد)، checkout با تاریخچهٔ کامل، و
-    داوریِ تاریخچه که واقعاً step را قرمز می‌کند.
-    """
-    workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
-    steps = workflow["jobs"]["stack"]["steps"]
-
+def _assert_checkout_fetch_depth(steps) -> None:
     checkout = next(step for step in steps if "actions/checkout" in str(step.get("uses", "")))
     assert checkout.get("with", {}).get("fetch-depth") == 0, (
         "بدون fetch-depth: 0، `--log-opts=<baseline>..HEAD` با «bad revision» می‌شکند"
     )
 
+
+def _assert_secret_step_present(steps) -> dict:
     secret = next((step for step in steps if "Secret scan" in str(step.get("name", ""))), None)
     assert secret is not None, "step «Secret scan» حذف شد"
-    script = str(secret.get("run", ""))
-    env = secret.get("env", {})
+    return secret
+
+
+def _assert_env_valid(env) -> tuple[str, str]:
     baseline = str(env.get("GITLEAKS_BASELINE_AT", ""))
     version = str(env.get("GITLEAKS_VERSION", ""))
     assert re.fullmatch(r"[0-9a-f]{7,40}", baseline), (
         f"GITLEAKS_BASELINE_AT معتبر نیست: {baseline!r}"
     )
+    return baseline, version
 
-    # نسخه باید **یکی** باشد با نسخه‌ای که اسکریپت سیاست می‌خواهد؛ وگرنه CLI قدیمی
-    # (`detect --no-git`) و جدید (`git`/`dir`) رفتار متفاوت دارند و ignore‌ها جور درنمی‌آیند.
-    policy_script = (REPO / "scripts" / "test_retired_signing_scan.py").read_text(encoding="utf-8")
+
+def _assert_version_matches_policy(version, policy_script) -> None:
     required = re.search(r'!= "([0-9]+\.[0-9]+\.[0-9]+)"', policy_script)
     assert required, "نسخهٔ لازم گیتلکس در اسکریپت سیاست پیدا نشد"
     assert version == required.group(1), (
         f"نسخهٔ گیتلکس staging ({version}) با نسخهٔ سیاست ({required.group(1)}) یکی نیست"
     )
+
+
+def _assert_script_content(script) -> None:
     assert "gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" in script, "آرشیو رسمی نصب نمی‌شود"
     assert "sha256sum --check" in script, "checksum آرشیو بررسی نمی‌شود"
     assert "gitleaks git" in script, "CLI جدید (`gitleaks git`) استفاده نمی‌شود"
@@ -281,9 +277,13 @@ def test_gitleaks_judges_new_commits_only_and_walks_real_history():
     assert "::warning::" in script, "یافتهٔ درخت باید هشدار بدهد (گزارش، نه سکوت)"
     assert "GITHUB_STEP_SUMMARY" in script, "نتیجه در step summary ثبت نمی‌شود"
 
+
+def _assert_baseline_reachable(baseline, repo) -> None:
+    import subprocess
+
     exists = subprocess.run(
         ["git", "cat-file", "-e", f"{baseline}^{{commit}}"],
-        cwd=REPO,
+        cwd=repo,
         capture_output=True,
         text=True,
         check=False,
@@ -291,7 +291,7 @@ def test_gitleaks_judges_new_commits_only_and_walks_real_history():
     if exists.returncode != 0:
         shallow = subprocess.run(
             ["git", "rev-parse", "--is-shallow-repository"],
-            cwd=REPO,
+            cwd=repo,
             capture_output=True,
             text=True,
             check=False,
@@ -299,3 +299,24 @@ def test_gitleaks_judges_new_commits_only_and_walks_real_history():
         assert shallow == "true", (
             f"baseline {baseline} در یک checkout کامل نیست — گیتلکس تاریخچه را نمی‌بیند"
         )
+
+
+def test_gitleaks_judges_new_commits_only_and_walks_real_history():
+    """CI-CVE-02: ..."""
+    workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    steps = workflow["jobs"]["stack"]["steps"]
+
+    _assert_checkout_fetch_depth(steps)
+
+    secret = _assert_secret_step_present(steps)
+    script = str(secret.get("run", ""))
+    env = secret.get("env", {})
+    baseline, version = _assert_env_valid(env)
+
+    # نسخه باید **یکی** باشد با نسخه‌ای که اسکریپت سیاست می‌خواهد
+    policy_script = (REPO / "scripts" / "test_retired_signing_scan.py").read_text(encoding="utf-8")
+    _assert_version_matches_policy(version, policy_script)
+    _assert_script_content(script)
+    _assert_baseline_reachable(baseline, REPO)
+
+

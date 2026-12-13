@@ -200,6 +200,30 @@ def test_migration_history_has_one_head_and_no_broken_links() -> None:
     )
 
 
+def _assert_archive(summary: dict, migrated_db) -> None:
+    from scripts.backup import script_head
+
+    assert summary["tables"] == len(_schema(migrated_db))
+    assert summary["alembic_revision"] == script_head(), (
+        "آرشیو باید نسخهٔ مهاجرت head را حمل کند، وگرنه restore به schema قدیمی می‌برد"
+    )
+    assert summary["files"]["mp.db"] and len(summary["files"]["mp.db"]) == 64
+
+
+def _assert_extras_untouched(extras, manifest: dict, live_before: dict) -> None:
+    from scripts.backup import EXTRA_FILES
+
+    for path in EXTRA_FILES:
+        if path.name in manifest["files"]:
+            assert (extras / path.name).is_file(), f"فایل الحاقی به scratch نرفت: {path.name}"
+            assert (extras / path.name).read_bytes() == path.read_bytes()
+        assert (live_before[path] is None) == (not path.exists())
+        if live_before[path] is not None:
+            assert path.read_bytes() == live_before[path], (
+                f"restore به scratch نباید فایل زنده را بازنویسی کند: {path}"
+            )
+
+
 def test_backup_verify_and_scratch_restore(tmp_path, migrated_db) -> None:
     """مانور کامل: backup ← verify ← restore به scratch، بدون لمس فایل‌های زنده.
 
@@ -215,11 +239,7 @@ def test_backup_verify_and_scratch_restore(tmp_path, migrated_db) -> None:
     assert archive.exists() and archive.name.startswith("mp_backup_")
 
     summary = verify(archive, PASSPHRASE)
-    assert summary["tables"] == len(_schema(migrated_db))
-    assert summary["alembic_revision"] == script_head(), (
-        "آرشیو باید نسخهٔ مهاجرت head را حمل کند، وگرنه restore به schema قدیمی می‌برد"
-    )
-    assert summary["files"]["mp.db"] and len(summary["files"]["mp.db"]) == 64
+    _assert_archive(summary, migrated_db)
 
     restored = tmp_path / "restored.db"
     extras = tmp_path / "extras"
@@ -231,15 +251,7 @@ def test_backup_verify_and_scratch_restore(tmp_path, migrated_db) -> None:
     check = _alembic(restored, "check")
     assert "No new upgrade operations detected" in (check.stdout + check.stderr)
 
-    for path in EXTRA_FILES:
-        if path.name in manifest["files"]:
-            assert (extras / path.name).is_file(), f"فایل الحاقی به scratch نرفت: {path.name}"
-            assert (extras / path.name).read_bytes() == path.read_bytes()
-        assert (live_before[path] is None) == (not path.exists())
-        if live_before[path] is not None:
-            assert path.read_bytes() == live_before[path], (
-                f"restore به scratch نباید فایل زنده را بازنویسی کند: {path}"
-            )
+    _assert_extras_untouched(extras, manifest, live_before)
 
 
 def test_verify_rejects_a_tampered_archive(tmp_path, migrated_db) -> None:

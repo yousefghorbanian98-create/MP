@@ -89,14 +89,70 @@ def _seed_weight_history(mid: int, *, days: int = 20, start: float = 82.0, slope
         s.commit()
 
 
+def _assert_food_present(foods, food_id) -> None:
+    assert any(f["id"] == food_id for f in foods)
+
+
+def _assert_food_logged(logged, daily) -> None:
+    assert logged.status_code == 200, logged.text
+    assert daily["totals"]["kcal"] > 0, "غذای ثبت‌شده باید کالری داشته باشد"
+
+
+def _assert_adaptive(est) -> None:
+    assert est["trend"]["slope_kg_per_week"] < 0, "وزن باید نزولی باشد"
+    assert est["trend"]["days_used"] == 20
+    assert est["tdee_kcal"] is None
+    assert est["data_state"] == "insufficient_intake"
+    assert "7 روز" in est["reason"]
+
+
+def _assert_readiness_empty(readiness) -> None:
+    assert readiness["readiness"] is None
+    assert readiness["reason"]
+
+
+def _assert_queue(queue) -> None:
+    assert queue["counts"]["applied"] == 2
+
+
+def _assert_program(prog) -> None:
+    assert prog.status_code == 200, prog.text
+
+
+def _assert_readiness2(readiness2) -> None:
+    assert readiness2["program_id"] is not None
+    r = readiness2["readiness"]
+    assert r is not None, f"با بازخورد واقعی باید امتیاز ساخته شود: {readiness2['reason']}"
+    assert 0 <= r["score"] <= 100
+    assert r["rule_version"] == "readiness-1.0"
+    assert r["score"] < 100
+
+
+def _assert_jp7(jp7, trend) -> None:
+    assert jp7.status_code == 200, jp7.text
+    assert trend["trend"] is None, "یک نقطه روند نیست"
+    assert trend["interpretation"]["status"] == "insufficient"
+
+
+def _assert_limb(limb, seg) -> None:
+    assert limb.status_code == 200
+    assert seg["analysis"]["ratios"]["waist_to_height"]["band"] == "normal"
+
+
+def _assert_chat(msg, msgs) -> None:
+    assert msg.status_code == 200
+    assert len(msgs["messages"]) == 1
+
+
+def _assert_reminders(reminders) -> None:
+    assert reminders["rule_version"] == "reminders-1.0"
+    assert reminders["counts"]["due"] + reminders["counts"]["skipped"] > 0
+
+
 def test_full_adaptive_loop(client: TestClient) -> None:
     h = _staff()
     mid, _ = _member()
 
-    # ۱) G5 — غذا: DB تست از create_all ساخته می‌شود و کاتالوگ ۳۰۵ غذایی
-    # در migration پر شده، نه در مدل. پس اینجا خودمان یک غذا می‌سازیم —
-    # چیزی که سنجیده می‌شود مسیر ثبت و محاسبهٔ کالری است، نه محتوای کاتالوگ
-    # (آن در تست‌های M49 پوشش دارد).
     from db.base import get_session_factory
     from db.models import FoodItem
 
@@ -114,9 +170,8 @@ def test_full_adaptive_loop(client: TestClient) -> None:
         food_id = food.id
 
     foods = client.get("/api/v1/nutrition/foods?limit=3", headers=h).json()
-    assert any(f["id"] == food_id for f in foods)
+    _assert_food_present(foods, food_id)
 
-    # ۲) G5 — ثبت غذا با محاسبهٔ کالری
     today = datetime.now(UTC).date().isoformat()
     logged = client.post(
         "/api/v1/nutrition/food-logs",
@@ -133,32 +188,19 @@ def test_full_adaptive_loop(client: TestClient) -> None:
         },
         headers=h,
     )
-    assert logged.status_code == 200, logged.text
     daily = client.get(
         f"/api/v1/nutrition/food-logs/member/{mid}/daily?date={today}", headers=h
     ).json()
-    assert daily["totals"]["kcal"] > 0, "غذای ثبت‌شده باید کالری داشته باشد"
+    _assert_food_logged(logged, daily)
 
-    # ۳) G3 — روند وزن ⇒ TDEE
     _seed_weight_history(mid)
     adaptive = client.get(f"/api/v1/nutrition/member/{mid}/adaptive", headers=h).json()
     est = adaptive["estimate"]
-    # روند وزن از دادهٔ واقعی ساخته می‌شود
-    assert est["trend"]["slope_kg_per_week"] < 0, "وزن باید نزولی باشد"
-    assert est["trend"]["days_used"] == 20
-    # TDEE به ۷ روز *ثبت غذا* نیاز دارد؛ اینجا فقط یک روز ثبت شده،
-    # پس موتور صادقانه عدد نمی‌سازد و دلیل می‌دهد — نه صفر، نه حدس.
-    assert est["tdee_kcal"] is None
-    assert est["data_state"] == "insufficient_intake"
-    assert "7 روز" in est["reason"]
+    _assert_adaptive(est)
 
-    # ۴) G13 — بدون بازخورد ست، آمادگی «نامعلوم» است (نه صفر)
     readiness = client.get(f"/api/v1/programs/member/{mid}/readiness", headers=h).json()
-    # بدون برنامهٔ ثبت‌شده هیچ آمادگی‌ای ساخته نمی‌شود — و پاسخ دلیل می‌دهد
-    assert readiness["readiness"] is None
-    assert readiness["reason"]
+    _assert_readiness_empty(readiness)
 
-    # ۵) G7 — صف آفلاین بازخورد ست: ست اول با افت شدید
     old = (datetime.now(UTC) - timedelta(days=2)).isoformat()
     queue = client.post(
         "/api/v1/programs/sync/set-feedback",
@@ -191,11 +233,8 @@ def test_full_adaptive_loop(client: TestClient) -> None:
         },
         headers=h,
     ).json()
-    assert queue["counts"]["applied"] == 2
+    _assert_queue(queue)
 
-    # ۶) G13 — همان بازخورد حالا امتیاز می‌سازد و کاهش حجم پیشنهاد می‌دهد
-    # بدون برنامه، سرویس صادقانه چیزی نمی‌سازد؛ برای سنجش آمادگی یک
-    # برنامهٔ واقعی از مسیر موتور ثبت می‌کنیم.
     prog = client.post(
         "/api/v1/programs/from-engine",
         json={
@@ -220,10 +259,9 @@ def test_full_adaptive_loop(client: TestClient) -> None:
         },
         headers=h,
     )
-    assert prog.status_code == 200, prog.text
+    _assert_program(prog)
     program_id = prog.json()["id"]
 
-    # بازخوردهای صف آفلاین را به همین برنامه وصل می‌کنیم
     from db.base import get_session_factory
     from db.models import SetFeedback
 
@@ -233,15 +271,8 @@ def test_full_adaptive_loop(client: TestClient) -> None:
         s_.commit()
 
     readiness2 = client.get(f"/api/v1/programs/member/{mid}/readiness", headers=h).json()
-    assert readiness2["program_id"] is not None
-    r = readiness2["readiness"]
-    assert r is not None, f"با بازخورد واقعی باید امتیاز ساخته شود: {readiness2['reason']}"
-    assert 0 <= r["score"] <= 100
-    assert r["rule_version"] == "readiness-1.0"
-    # افت تکرار + RIR صفر + درد ۹ باید امتیاز را پایین بیاورد
-    assert r["score"] < 100
+    _assert_readiness2(readiness2)
 
-    # ۷) G6 — اندازه‌گیری JP7 و روند
     jp7 = client.post(
         "/api/v1/assessments/jp7",
         json={
@@ -260,22 +291,17 @@ def test_full_adaptive_loop(client: TestClient) -> None:
         },
         headers=h,
     )
-    assert jp7.status_code == 200, jp7.text
     trend = client.get(f"/api/v1/assessments/jp7/member/{mid}/trend", headers=h).json()
-    assert trend["trend"] is None, "یک نقطه روند نیست"
-    assert trend["interpretation"]["status"] == "insufficient"
+    _assert_jp7(jp7, trend)
 
-    # ۸) M54 — آنالیز سگمنتال
     limb = client.post(
         "/api/v1/assessments/limb",
         json={"member_id": mid, "waist_cm": 88, "hip_cm": 100, "upper_arm_right_cm": 36},
         headers=h,
     )
-    assert limb.status_code == 200
     seg = client.get(f"/api/v1/assessments/limb/member/{mid}/report", headers=h).json()
-    assert seg["analysis"]["ratios"]["waist_to_height"]["band"] == "normal"
+    _assert_limb(limb, seg)
 
-    # ۹) G8 — چت: مربی می‌پرسد، عضو پاسخ می‌دهد
     conv = client.post(
         "/api/v1/chat/conversations",
         json={"member_id": mid, "subject": "برنامهٔ هفتهٔ دوم"},
@@ -286,14 +312,11 @@ def test_full_adaptive_loop(client: TestClient) -> None:
         json={"body": "افت تکرار داشتی؟"},
         headers=h,
     )
-    assert msg.status_code == 200
     msgs = client.get(f"/api/v1/chat/conversations/{conv['id']}/messages", headers=h).json()
-    assert len(msgs["messages"]) == 1
+    _assert_chat(msg, msgs)
 
-    # ۱۰) G11 — یادآوری از دادهٔ واقعی ساخته می‌شود
     reminders = client.get(f"/api/v1/notifications/reminders/member/{mid}", headers=h).json()
-    assert reminders["rule_version"] == "reminders-1.0"
-    assert reminders["counts"]["due"] + reminders["counts"]["skipped"] > 0
+    _assert_reminders(reminders)
 
 
 def test_loop_is_consistent_after_a_retry(client: TestClient) -> None:

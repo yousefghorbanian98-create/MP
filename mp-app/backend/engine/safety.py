@@ -91,24 +91,8 @@ CONTRAINDICATIONS: dict[str, dict] = {
 HIGH_RISK_PATTERNS = ("max_effort_single", "inverted", "behind_neck")
 
 
-def screen(
-    *,
-    constraints: list[str] | None,
-    planned_patterns: list[str] | None,
-    age: int | None = None,
-    has_medical_clearance: bool | None = None,
-) -> dict:
-    """غربالگری ایمنی یک برنامهٔ پیشنهادی.
-
-    `constraints` برچسب‌های محدودیتِ عضو است (مثلاً `["knee_injury"]`).
-    برچسب ناشناخته نادیده گرفته نمی‌شود؛ در `unknown_constraints` گزارش
-    می‌شود تا کسی فکر نکند بررسی شده است.
-    """
-    constraints = [c for c in (constraints or []) if c]
-    planned = list(planned_patterns or [])
+def _blocked_by_constraints(constraints: list[str], planned: list[str]) -> list[dict]:
     blocked: list[dict] = []
-    unknown_constraints = [c for c in constraints if c not in CONTRAINDICATIONS]
-
     for c in constraints:
         rule = CONTRAINDICATIONS.get(c)
         if not rule:
@@ -124,23 +108,25 @@ def screen(
                     "advice_fa": rule["advice_fa"],
                 }
             )
+    return blocked
 
-    # حرکات پرخطر مستقل از محدودیت
-    high_risk = [p for p in planned if p in HIGH_RISK_PATTERNS]
 
-    if blocked:
-        status = "blocked"
-        headline = f"{len(blocked)} محدودیت با برنامهٔ پیشنهادی ناسازگار است"
-    elif unknown_constraints:
-        status = "needs_review"
-        headline = "محدودیت ناشناخته ثبت شده — نیازمند بازبینی مربی"
-    elif not constraints:
-        status = "unknown"
-        headline = "هیچ محدودیت پزشکی ثبت نشده است — یعنی نامعلوم، نه بی‌خطر"
-    else:
-        status = "clear"
-        headline = "برنامه با محدودیت‌های ثبت‌شده ناسازگاری ندارد"
+def _screening_status(
+    constraints: list[str], blockers: int, unknown_constraints: list[str]
+) -> tuple[str, str]:
+    if blockers:
+        return "blocked", f"{blockers} محدودیت با برنامهٔ پیشنهادی ناسازگار است"
+    if unknown_constraints:
+        return "needs_review", "محدودیت ناشناخته ثبت شده — نیازمند بازبینی مربی"
+    if not constraints:
+        return "unknown", "هیچ محدودیت پزشکی ثبت نشده است — یعنی نامعلوم، نه بی‌خطر"
+    return "clear", "برنامه با محدودیت‌های ثبت‌شده ناسازگاری ندارد"
 
+
+def _apply_clearance(
+    *, age: int | None, high_risk: list[str], has_medical_clearance: bool | None
+) -> tuple[list[str], bool]:
+    """یادداشت‌های تکمیلی؛ `needs_review` شدن به‌خاطر نبود تأییدیه را برمی‌گرداند."""
     notes: list[str] = []
     if age is not None and age >= 65:
         notes.append("سن ۶۵ به بالا: شروع تدریجی و بار سبک‌تر پیشنهاد می‌شود.")
@@ -148,9 +134,37 @@ def screen(
         notes.append(f"حرکات پرخطر در برنامه: {', '.join(high_risk)}")
     if has_medical_clearance is False:
         notes.append("تأییدیهٔ پزشک ثبت نشده است.")
-        if status == "clear":
-            status = "needs_review"
-            headline = "تأییدیهٔ پزشک ثبت نشده — نیازمند بازبینی"
+        return notes, True
+    return notes, False
+
+
+def screen(
+    *,
+    constraints: list[str] | None,
+    planned_patterns: list[str] | None,
+    age: int | None = None,
+    has_medical_clearance: bool | None = None,
+) -> dict:
+    """غربالگری ایمنی یک برنامهٔ پیشنهادی.
+
+    `constraints` برچسب‌های محدودیتِ عضو است (مثلاً `["knee_injury"]`).
+    برچسب ناشناخته نادیده گرفته نمی‌شود؛ در `unknown_constraints` گزارش
+    می‌شود تا کسی فکر نکند بررسی شده است.
+    """
+    constraints = [c for c in (constraints or []) if c]
+    planned = list(planned_patterns or [])
+    unknown_constraints = [c for c in constraints if c not in CONTRAINDICATIONS]
+    blocked = _blocked_by_constraints(constraints, planned)
+    # حرکات پرخطر مستقل از محدودیت
+    high_risk = [p for p in planned if p in HIGH_RISK_PATTERNS]
+    status, headline = _screening_status(constraints, len(blocked), unknown_constraints)
+
+    notes, clearance_missing = _apply_clearance(
+        age=age, high_risk=high_risk, has_medical_clearance=has_medical_clearance
+    )
+    if clearance_missing and status == "clear":
+        status = "needs_review"
+        headline = "تأییدیهٔ پزشک ثبت نشده — نیازمند بازبینی"
 
     return {
         "status": status,
