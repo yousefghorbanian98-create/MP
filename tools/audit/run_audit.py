@@ -1046,10 +1046,20 @@ def _score_lighthouse(path: Path) -> dict | None:
     audits = data.get("audits") or {}
     lcp = (audits.get("largest-contentful-paint") or {}).get("displayValue")
     tbt = (audits.get("total-blocking-time") or {}).get("displayValue")
+    # گزارش ادغام‌شده: میانهٔ چند اجرا، چون یک اجرای Lighthouse روی runner مشترک
+    # تا ۶ برابر جابه‌جا می‌شود (۱۷۰–۱۰۳۰ms در ۲۰۲۶-۱۲-۱۳).
+    samples = data.get("mpRuns") or []
+    basis = (f"median of {len(samples)} runs" if len(samples) > 1
+             else "single run")
+    spread = ""
+    tbts = [s["tbt_ms"] for s in samples if s.get("tbt_ms") is not None]
+    if len(tbts) > 1:
+        spread = f"; TBT range {min(tbts):.0f}-{max(tbts):.0f} ms"
     return {"value": round(float(score), 3),
             "status": "pass" if score >= PER_THRESHOLDS["lighthouse"] else "fail",
-            "detail": f"performance={round(score * 100)} (target >={PER_THRESHOLDS['lighthouse'] * 100}), "
-                      f"LCP={lcp}, TBT={tbt}, lighthouse={data.get('lighthouseVersion')}"}
+            "detail": f"performance={round(score * 100)} (target >={PER_THRESHOLDS['lighthouse'] * 100}, "
+                      f"{basis}), LCP={lcp}, TBT={tbt}, "
+                      f"lighthouse={data.get('lighthouseVersion')}{spread}"}
 
 
 def _score_cls(path: Path) -> dict | None:
@@ -1067,9 +1077,11 @@ def _score_cls(path: Path) -> dict | None:
         return None
     cls = float(numeric)
     target = PER_THRESHOLDS["cls"]
+    samples = data.get("mpRuns") or []
+    basis = f"; median of {len(samples)} runs" if len(samples) > 1 else ""
     return {"value": 1.0 if cls <= target else round(max(0.0, 1.0 - (cls - target)), 3),
             "status": "pass" if cls <= target else "fail",
-            "detail": f"CLS={round(cls, 3)} (target <= {target})"}
+            "detail": f"CLS={round(cls, 3)} (target <= {target}{basis})"}
 
 
 def _profile_summary(profile_path: Path, out: Path) -> dict | None:
@@ -1094,6 +1106,43 @@ def _profile_summary(profile_path: Path, out: Path) -> dict | None:
             "top_app_functions": top}
     write_json(out, data)
     return data
+
+
+def _median_report(samples: list[dict], out: Path) -> dict:
+    """ادغام چند اجرای Lighthouse در یک گزارش با میانهٔ معیارها.
+
+    گیت PER-04/05 همین فایل را می‌خواند، پس شکل گزارش همان گزارش Lighthouse
+    می‌ماند و فقط `categories`/`audits` با میانه پر می‌شوند؛ اجراهای خام در
+    فیلد `mpRuns` برای بازرسی کنارش می‌مانند.
+    """
+    def median(key: str) -> float | None:
+        values = sorted(s[key] for s in samples if s.get(key) is not None)
+        if not values:
+            return None
+        return values[len(values) // 2]
+
+    lcp, tbt, cls = median("lcp_ms"), median("tbt_ms"), median("cls")
+    merged = {
+        "finalDisplayedUrl": samples[0]["final_url"],
+        "lighthouseVersion": samples[0].get("lighthouse_version"),
+        "fetchTime": samples[0].get("fetch_time"),
+        "mpRuns": samples,
+        "mpRunsScored": len(samples),
+        "categories": {"performance": {"score": median("performance")}},
+        "audits": {
+            "largest-contentful-paint": {
+                "numericValue": lcp,
+                "displayValue": f"{lcp / 1000:.1f} s" if lcp is not None else None},
+            "total-blocking-time": {
+                "numericValue": tbt,
+                "displayValue": f"{tbt:.0f} ms" if tbt is not None else None},
+            "cumulative-layout-shift": {
+                "numericValue": cls,
+                "displayValue": f"{cls:.3f}" if cls is not None else None},
+        },
+    }
+    write_json(out, merged)
+    return merged
 
 
 def _run_lighthouse(lh_exe: str, chrome: str, api_port: int, studio_port: int) -> dict:
@@ -1129,6 +1178,8 @@ def _run_lighthouse(lh_exe: str, chrome: str, api_port: int, studio_port: int) -
     # artifact قبلی پاک می‌شود: اگر این اجرا هم شکست بخورد، PER-04/05 باید
     # not_run بماند، نه اینکه عدد اجرای قبلی را به اسم این اجرا گزارش کند.
     out.unlink(missing_ok=True)
+    for stale in ART.glob("lighthouse-run*.json"):
+        stale.unlink(missing_ok=True)
     (ART / "axe-member.json").unlink(missing_ok=True)
     run_info = {"mode": "static", "studio_url": url, "api": "UNAVAILABLE",
                 "seeded_session": False}
@@ -1186,50 +1237,89 @@ def _run_lighthouse(lh_exe: str, chrome: str, api_port: int, studio_port: int) -
             [sys.executable, "-m", "http.server", str(studio_port), "--bind", "127.0.0.1"],
             cwd=str(STUDIO / "dist"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         _wait_http(url, timeout=30)
+    # یک اجرای Lighthouse روی runner مشترک تا ۶ برابر جابه‌جا می‌شود (۱۷۰–۱۰۳۰ms
+    # در ۲۰۲۶-۱۲-۱۳ با کد یکسان)، پس گیت باید میانهٔ چند اجرا را بسنجد.
+    planned = max(1, int(PERF_CFG.get("lighthouse_runs", 3)))
     try:
         if run_info["seeded_session"]:
             run_info["mode"] = "authenticated"
-            res = run([lh_exe, url, f"--port={debug_port}", "--quiet",
-                       "--only-categories=performance", "--output=json",
-                       "--output-path", str(out)],
-                      env_extra={"CHROME_PATH": chrome}, timeout=field_timeout(420),
-                      log_name="lighthouse")
-            if res["code"] != 0 or not out.exists():
-                # دروازهٔ PER-04/05: بدون اندازه‌گیری معتبر، هیچ عددی ثبت نمی‌شود.
-                # عدد صفحهٔ login جای اندازه‌گیری صفحهٔ عضو نمی‌نشیند.
+            samples: list[dict] = []
+            for index in range(1, planned + 1):
+                # تب Lighthouse هر بار نشست را مصرف می‌کند، پس هر اجرا seed
+                # تازه می‌خواهد؛ وگرنه اجرای دوم روی /login می‌نشیند.
+                if index > 1 and not seed_session():
+                    log("PHASE-6", "WARN",
+                        f"session seed for run {index} failed; scoring {len(samples)} run(s)")
+                    break
+                sample_path = ART / f"lighthouse-run{index}.json"
+                sample_path.unlink(missing_ok=True)
+                res = run([lh_exe, url, f"--port={debug_port}", "--quiet",
+                           "--only-categories=performance", "--output=json",
+                           "--output-path", str(sample_path)],
+                          env_extra={"CHROME_PATH": chrome}, timeout=field_timeout(420),
+                          log_name="lighthouse" if index == 1 else f"lighthouse-run{index}")
+                measured = read_json(sample_path, {}) or {}
+                if res["code"] != 0 or not measured:
+                    # دروازهٔ PER-04/05: بدون اندازه‌گیری معتبر، هیچ عددی ثبت نمی‌شود.
+                    log("PHASE-6", "WARN",
+                        f"lighthouse run {index} exited {res['code']} without a report; dropped")
+                    continue
+                landed = measured.get("finalDisplayedUrl", "")
+                if "/member" not in landed:
+                    # عدد صفحهٔ login جای اندازه‌گیری صفحهٔ عضو نمی‌نشیند.
+                    log("PHASE-6", "WARN", f"lighthouse run {index} landed on "
+                        f"{landed or 'an empty url'}, not /member; dropped")
+                    continue
+                audits = measured.get("audits") or {}
+                perf = ((measured.get("categories") or {}).get("performance") or {}).get("score")
+                samples.append({
+                    "run": index,
+                    "performance": float(perf) if perf is not None else None,
+                    "lcp_ms": (audits.get("largest-contentful-paint") or {}).get("numericValue"),
+                    "tbt_ms": (audits.get("total-blocking-time") or {}).get("numericValue"),
+                    "cls": (audits.get("cumulative-layout-shift") or {}).get("numericValue"),
+                    "final_url": landed,
+                    "lighthouse_version": measured.get("lighthouseVersion"),
+                    "fetch_time": measured.get("fetchTime"),
+                })
+                log("PHASE-6", "LIGHTHOUSE-RUN",
+                    f"{index}/{planned}: performance={samples[-1]['performance']} "
+                    f"TBT={samples[-1]['tbt_ms']}ms LCP={samples[-1]['lcp_ms']}ms")
+            if not samples:
                 run_info["mode"] = "rejected"
                 run_info["seeded_session"] = False
-                run_info["seed_rejected_reason"] = f"lighthouse exited {res['code']} without a report"
+                run_info["seed_rejected_reason"] = (
+                    f"no /member report in {planned} lighthouse run(s)")
                 out.unlink(missing_ok=True)
+                log("PHASE-6", "WARN", "PER-04/PER-05 stay NOT_RUN: the run landed on "
+                    "something other than /member — see lighthouse-anonymous.json")
             else:
-                measured = read_json(out, {}) or {}
-                run_info["final_url"] = measured.get("finalDisplayedUrl", "")
-                if "/member" not in run_info["final_url"]:
-                    run_info["mode"] = "rejected"
-                    run_info["seeded_session"] = False
-                    run_info["seed_rejected_reason"] = (
-                        f"measured {run_info['final_url'] or 'unknown'} instead of /member")
-                    out.unlink(missing_ok=True)
-                    log("PHASE-6", "WARN", "PER-04/PER-05 stay NOT_RUN: the run landed on "
-                        f"{run_info['final_url'] or 'an empty url'}, not /member — see "
-                        "lighthouse-anonymous.json")
+                merged = _median_report(samples, out)
+                run_info["final_url"] = merged.get("finalDisplayedUrl", "")
+                run_info["runs_scored"] = len(samples)
+                run_info["runs_planned"] = planned
+                run_info["lighthouse_runs"] = [{k: s[k] for k in
+                                                ("performance", "lcp_ms", "tbt_ms", "cls")}
+                                               for s in samples]
+                log("PHASE-6", "LIGHTHOUSE-MEDIAN",
+                    f"{len(samples)}/{planned} runs → performance="
+                    f"{merged['categories']['performance']['score']}")
+                # UX-01 در همان Chrome. تب axe نشست را مصرف می‌کند، پس
+                # دقیقاً پیش از باز کردنش دوباره seed می‌شود.
+                axe_js = STUDIO / "node_modules" / "axe-core" / "axe.min.js"
+                if axe_js.exists():
+                    axe_seeded = seed_session()
+                    axe_res = run(
+                        [node, "tools/audit/axe_member.mjs", "--port", str(debug_port),
+                         "--url", f"http://127.0.0.1:{studio_port}/member",
+                         "--axe", str(axe_js), "--out", str(ART / "axe-member.json")],
+                        timeout=field_timeout(240), log_name="axe-member")
+                    run_info["axe_exit"] = axe_res["code"]
+                    run_info["axe_seeded"] = axe_seeded
                 else:
-                    # UX-01 در همان Chrome. تب axe نشست را مصرف می‌کند، پس
-                    # دقیقاً پیش از باز کردنش دوباره seed می‌شود.
-                    axe_js = STUDIO / "node_modules" / "axe-core" / "axe.min.js"
-                    if axe_js.exists():
-                        axe_seeded = seed_session()
-                        axe_res = run(
-                            [node, "tools/audit/axe_member.mjs", "--port", str(debug_port),
-                             "--url", f"http://127.0.0.1:{studio_port}/member",
-                             "--axe", str(axe_js), "--out", str(ART / "axe-member.json")],
-                            timeout=field_timeout(240), log_name="axe-member")
-                        run_info["axe_exit"] = axe_res["code"]
-                        run_info["axe_seeded"] = axe_seeded
-                    else:
-                        run_info["axe_exit"] = None
-                        log("PHASE-6", "WARN",
-                            "axe-core not installed; UX-01 stays NOT_RUN")
+                    run_info["axe_exit"] = None
+                    log("PHASE-6", "WARN",
+                        "axe-core not installed; UX-01 stays NOT_RUN")
         if not run_info["seeded_session"]:
             # فقط برای عیب‌یابی: اندازه‌گیری صفحهٔ بی‌نشست در فایل جداگانه ذخیره
             # می‌شود و هرگز امتیاز نمی‌گیرد (نه PER-04، نه PER-05).

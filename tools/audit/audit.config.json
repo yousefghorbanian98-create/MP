@@ -18,6 +18,7 @@
     "lighthouse_cli": "",
     "chrome_path": "",
     "lighthouse_debug_port": 9333,
+    "lighthouse_runs": 3,
     "api_port": 8010,
     "studio_port": 4173
   }
