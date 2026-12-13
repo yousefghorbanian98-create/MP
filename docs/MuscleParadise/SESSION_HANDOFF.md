@@ -26,7 +26,8 @@ CI_PER=PER-01 pass · PER-02 pass · PER-03 pass · PER-04 fail (66/90) · PER-0
 
 ```text
 انگیزه: CI run 48980169566 → PER-04 fail (performance=66, LCP=4.0s) · PER-05 fail (CLS=0.298)
-وضعیت اعداد: هنوز اندازه‌گیری مجدد CI انجام نشده؛ بخش «شواهد» فقط build/تست محلی است
+CI run 49076536847: PER-04 fail (score 88، LCP 2.2s، TBT 410ms) · PER-05 pass (CLS 0.0)
+یعنی LCP 4.0s→2.2s و CLS 0.298→0.0؛ PER-04 هنوز با TBT قرمز است
 ```
 
 - **علت LCP (شفاه کد + اندازهٔ باندل):** `index.html` سه فایل را قبل از اولین رنگ preload می‌کرد: `vendor-antd` (۳۰۴KB gzip)، `vendor-motion` (۳۸KB) و app (۴۴KB). صفحهٔ عضو به antd و framer-motion نیاز ندارد. ریشه: (۱) `ConfigProvider`/`StyleProvider` در `main.tsx` بودند؛ (۲) `Feedback.tsx` (toast) از `antd`، `@ant-design/icons` و `framer-motion` استفاده می‌کرد؛ (۳) در فرم شیئی `manualChunks`، `react` داخل `vendor-antd` می‌افتاد و باندل ورودی برای `react` کل آن چانک را `import` می‌کرد.
@@ -34,9 +35,11 @@ CI_PER=PER-01 pass · PER-02 pass · PER-03 pass · PER-04 fail (66/90) · PER-0
 - **تغییر build:** `manualChunks` به فرم تابعی رفت (`vendor-react` جدا، `antd`/`rc-*`/`@rc-component` در `vendor-antd`) و `hoistTransitiveImports: false` شد. نتیجهٔ `index.html`: فقط `vendor-react` preload می‌شود؛ JS ورودی از ~۳۸۶KB gzip به **۲۹٫۷KB gzip** رسید (اندازه‌گیری با `gzip -c dist/assets/index-*.js`).
 - **علت CLS:** پس از `status=checking`، جای کارت حساب یک خط متن بود و با آمدن داده پنل ~۴۰۰px بلند می‌شد؛ فهرست اشتراک هم همین کار را می‌کرد. حالا `AccountSkeleton` (همان شش فیلد و همان کارت اشتراک) و اسکلتون کارت اشتراک در `MemberAccount` ارتفاع رزرو می‌کنند.
 - **گیت‌های به‌روزشده (منبع، نه محصول):** `tests/motion.test.tsx` (فایل‌های بدون motion حذف، `StaffShell` اضافه)، `tests/uiLibraryGate.test.ts` (RTL/locale روی سطوح antd)، `tests/staffRouteCompletenessGate.test.ts` (نقشهٔ `pages` در `StaffShell`)، `tests/a11y*.test.tsx` (مسیر `StaffShell` + انتظار بلندتر برای چانک تنبل)، `tests/setFeedback`/`authFlow`/`memberTodayProgram` (انتطار async برای چانک تنبل)، `scripts/knowledge_map.py` بازتولید شد.
-- **شواهد محلی:** `npx tsc -b` → exit 0؛ `npx vite build` → exit 0؛ `npx vitest run` → (نتیجه در بخش بعد). `python3 scripts/docs_gate.py` → پاس (۴۹ سند، ۸۳۴ پیوند).
+- **شواهد محلی:** `npx tsc -b` → exit 0؛ `npx vite build` → exit 0؛ `npx vitest run` → **۶۱۷ passed، ۰ failed** (۶۳۲ کل، ۱۵ skip)؛ `python3 scripts/docs_gate.py` → پاس (۴۹ سند، ۸۳۴ پیوند).
 - **حذف stepهای اضافی workflow:** stepهای «Show member measurement in run summary» و «Publish measurement to ci-evidence branch» و `permissions: contents: write` از `audit.yml` حذف شدند؛ `Upload evidence` کافی است.
-- **اقدام بعدی:** push همین تغییر، صبر تا پایان اجرای audit، سپس خواندن `lighthouse-run.json` و `scores.json` از artifact/شاهد و ثبت PER-04/PER-05 تازه. اگر CLS هنوز >۰٫۱ بود، اولین شکاف: ارتفاع اسکلتون در برابر ارتفاع واقعی کارت امنیت و فهرست نشست‌ها.
+- **نتیجهٔ اندازه‌گیری CI (run `49076536847`، `final_url=/member`، overall 79.9 FINAL):** `PER-05 pass` با **CLS=0.0** (قبلاً ۰٫۲۹۸) و `PER-04` با **LCP=2.2s** (قبلاً ۴٫۰s)، اما score=88 و **TBT=410ms** ⇒ PER-04 هنوز قرمز (هدف ≥۹۰). یعنی هر دو معیار خواسته‌شده (LCP و CLS) اصلاح شدند، ولی گیت PER-04 به TBT وابسته است.
+- **آزمایش TBT و نتیجهٔ منفی:** ساخت نقشهٔ LiquidGlass به `requestIdleCallback` منتقل شد (کامیت `44cd0e5`)؛ اجرای `49077869700` بدتر شد (TBT=980ms، LCP=2.6s، score=75). تغییر برگشت داده شد تا وضعیت اندازه‌گیری‌شدهٔ بهتر (۲٫۲s / ۰٫۰) بماند. **نکتهٔ مهم:** TBT بین سه اجرا ۱۷۰ → ۴۱۰ → ۹۸۰ نوسان داشت، پس برای قضاوت TBT به اجرای تکرارشده یا چند اجرا نیاز است.
+- **اقدام بعدی:** TBT صفحهٔ عضو در اجراهای تکراری CI اندازه بگیر؛ اگر تکرارشد، سراغ کار مسدودکنندهٔ باقی‌مانده (اجرای اولیهٔ React + `backdrop-filter` چهار سطح شیشه) برو. همچنین `QUA-02`/`QUA-03`/`UX-04` باز است.
 
 ## دور ۱۰ — فاز C
 
