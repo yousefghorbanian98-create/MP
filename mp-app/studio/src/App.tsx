@@ -1,43 +1,27 @@
-import { lazy, Suspense, useEffect, useMemo, type ComponentType } from "react";
-import { LogoutOutlined, ThunderboltFilled, UserOutlined } from "@ant-design/icons";
-import { ConfigProvider, theme as antdTheme } from "antd";
-import { AnimatePresence, motion } from "framer-motion";
+import { lazy, Suspense, useEffect, useMemo } from "react";
 import { ToastViewport } from "./components/Feedback";
-import { UpdateBanner } from "./components/UpdateBanner";
-import { Sidebar } from "./components/Sidebar";
-import { TopBar } from "./components/TopBar";
-// صفحه‌های کارکنان عمداً lazy هستند: هر کدام جدول antd، نمودار یا تاریخ‌ساز خود
-// را دارد. وقتی همه eager باشند، کاربر صفحهٔ عضو همان باندل سنگین را هم می‌گیرد
-// (Lighthouse: ۲٫۱s JS استفاده‌نشده، ۱٬۱۸۰ms فقط در vendor-antd).
-const CheckIn = lazy(() => import("./pages/CheckIn").then((m) => ({ default: m.CheckIn })));
-const Classes = lazy(() => import("./pages/Classes").then((m) => ({ default: m.Classes })));
-const Finance = lazy(() => import("./pages/Finance").then((m) => ({ default: m.Finance })));
-const Expenses = lazy(() => import("./pages/Expenses").then((m) => ({ default: m.Expenses })));
-const Analytics = lazy(() => import("./pages/Analytics").then((m) => ({ default: m.Analytics })));
-const Dashboard = lazy(() => import("./pages/Dashboard").then((m) => ({ default: m.Dashboard })));
-const Members = lazy(() => import("./pages/Members").then((m) => ({ default: m.Members })));
-const Assessment = lazy(() => import("./pages/Assessment").then((m) => ({ default: m.Assessment })));
-const Chat = lazy(() => import("./pages/Chat").then((m) => ({ default: m.Chat })));
-const Nutrition = lazy(() => import("./pages/Nutrition").then((m) => ({ default: m.Nutrition })));
-const Programs = lazy(() => import("./pages/Programs").then((m) => ({ default: m.Programs })));
-const Settings = lazy(() => import("./pages/Settings").then((m) => ({ default: m.Settings })));
-const Shop = lazy(() => import("./pages/Shop").then((m) => ({ default: m.Shop })));
-import { useAppStore, type PageId } from "./stores/appStore";
+import { useAppStore } from "./stores/appStore";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
-import { Login } from "./pages/Login";
 import { MemberAccount } from "./pages/MemberAccount";
 import { MemberSecurity } from "./components/MemberSecurity";
+// ۲۰۲۶-۱۲-۱۲ — پوستهٔ کارکنان و صفحهٔ ورود تنبل شدند تا antd و
+// framer-motion (۳۴۲KB gzip با هم) از باندل ورودی مسیر `/member` بیرون بروند.
+// اندازه‌گیری CI پیش از این تغییر: LCP=4.0s، CLS=0.298.
+const StaffShell = lazy(() => import("./components/StaffShell").then((m) => ({ default: m.StaffShell })));
+const Login = lazy(() => import("./pages/Login").then((m) => ({ default: m.Login })));
 import { MemberCheckin } from "./components/MemberCheckin";
 import { MemberClasses } from "./components/MemberClasses";
 import { MemberJp7Trend } from "./components/MemberJp7Trend";
 import { MemberNutrition } from "./components/MemberNutrition";
 import { MemberShop } from "./components/MemberShop";
-import { MemberChat } from "./components/MemberChat";
-import { MemberInbox } from "./components/MemberInbox";
-import { MemberPayments } from "./components/MemberPayments";
 import { MemberWallet } from "./components/MemberWallet";
 import { MemberTodayProgram } from "./components/MemberTodayProgram";
-import { canSeePage, parseRole } from "./lib/roleNav";
+// این سه از antd استفاده می‌کنند و تنبل می‌مانند: import ساده‌ی آن‌ها کل باندل
+// antd (۳۰۴KB gzip) را به باندل ورودی مسیر `/member` برمی‌گرداند (۲۰۲۶-۱۲-۱۲).
+const MemberChat = lazy(() => import("./components/MemberChat").then((m) => ({ default: m.MemberChat })));
+const MemberInbox = lazy(() => import("./components/MemberInbox").then((m) => ({ default: m.MemberInbox })));
+const MemberPayments = lazy(() => import("./components/MemberPayments").then((m) => ({ default: m.MemberPayments })));
+import { parseRole } from "./lib/roleNav";
 import {
   canonicalRouteHref,
   homePathForRole,
@@ -49,25 +33,8 @@ import {
   postLoginPath,
   useStudioLocation,
 } from "./lib/navigation";
-import { useMotionPreset } from "./lib/motion";
 import { LiquidGlass } from "./components/LiquidGlass";
 import { useGlassPointer } from "./lib/liquidGlass";
-
-const pages: Record<PageId, ComponentType> = {
-  dashboard: Dashboard,
-  members: Members,
-  programs: Programs,
-  nutrition: Nutrition,
-  assessment: Assessment,
-  chat: Chat,
-  checkin: CheckIn,
-  classes: Classes,
-  finance: Finance,
-  expenses: Expenses,
-  analytics: Analytics,
-  settings: Settings,
-  shop: Shop,
-};
 
 /** نشست پیش از هر route محافظت‌شده بررسی می‌شود؛ URL جای مجوز سمت سرور نیست. */
 function AppContent() {
@@ -75,7 +42,6 @@ function AppContent() {
   const location = useStudioLocation();
   const route = useMemo(() => parseStudioRoute(location), [location]);
   const role = parseRole();
-  const motionPreset = useMotionPreset(); // حالت نامعلوم نیز محافظه‌کارانه reduced است
 
   useEffect(() => {
     if (route.type === "staff" && useAppStore.getState().page !== route.page) {
@@ -114,7 +80,13 @@ function AppContent() {
     return <main role="status" className="flex min-h-screen items-center justify-center text-ink-dim">در حال بررسی نشست…</main>;
   }
   if (status === "unauthenticated") {
-    if (route.type === "login") return <Login />;
+    if (route.type === "login") {
+      return (
+        <Suspense fallback={<RoutePending />}>
+          <Login />
+        </Suspense>
+      );
+    }
     return <RoutePending />;
   }
   if (route.type === "home" || route.type === "login") return <RoutePending />;
@@ -125,52 +97,11 @@ function AppContent() {
   }
 
   if (!isStaffRole(role)) return <AccessDenied />;
-  const Page = pages[route.page];
-  const pageAllowed = canSeePage(route.page, role);
 
   return (
-    <div className="flex min-h-screen flex-col gap-6 p-6 lg:flex-row">
-      {/* پوسته تا `lg` عمودی می‌شود: سایدبار ثابت ۲۲۴px در ۳۹۰px صفحه را سرریز می‌کرد. */}
-      <Sidebar />
-      <main className="min-w-0 flex-1">
-        <TopBar />
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={route.page}
-            {...(motionPreset.reduced ? motionPreset.fade : motionPreset.rise)}
-            exit={
-              motionPreset.reduced
-                ? { opacity: 0, transition: motionPreset.fade.transition }
-                : { opacity: 0, y: -10 }
-            }
-          >
-            {pageAllowed ? (
-              <Suspense fallback={<PagePending />}>
-                <Page />
-              </Suspense>
-            ) : (
-              <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
-                دسترسی به این صفحه برای نقش جاری مجاز نیست.
-              </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
-        <UpdateBanner current={__APP_VERSION__} />
-        <ToastViewport />
-        <footer className="mt-10 pb-2 text-center text-xs text-ink-dim">
-          Muscle Paradise — سیستم مدیریت باشگاه
-        </footer>
-      </main>
-    </div>
-  );
-}
-
-function PagePending() {
-  // ارتفاع رزرو می‌شود تا آمدن چانک صفحه، محتوا را جابه‌جا نکند (CLS).
-  return (
-    <div role="status" className="min-h-[60vh] animate-pulse rounded-2xl bg-white/5 p-6 text-sm text-ink-dim">
-      در حال بارگذاری صفحه…
-    </div>
+    <Suspense fallback={<RoutePending />}>
+      <StaffShell page={route.page} role={role} />
+    </Suspense>
   );
 }
 
@@ -251,19 +182,38 @@ const memberSubtitles: Record<MemberPage, string> = {
   shop: "اقلام و خدمات باشگاه.",
 };
 
-/** تم روشن antd فقط برای مسیر عضو؛ دیالوگ و فرم‌های antd در پنل کارکنان تیره می‌مانند. */
-const memberAntdTheme = {
-  algorithm: antdTheme.defaultAlgorithm,
-  token: {
-    colorPrimary: "#7c3aed",
-    colorBgContainer: "#ffffff",
-    colorBgElevated: "#ffffff",
-    colorText: "#14141a",
-    colorBorder: "rgba(20, 20, 26, 0.12)",
-    borderRadius: 14,
-    fontFamily: "inherit",
-  },
-};
+/**
+ * سه آیکن کوچک هدر عضو به‌صورت SVG درون‌خطی.
+ *
+ * ۲۰۲۶-۱۲-۱۲ — پیش از این از `@ant-design/icons` می‌آمدند و چون آن بسته در
+ * `manualChunks` کنار `antd` بود، صفحهٔ عضو کل باندل ۳۰۴KB را دانلود می‌کرد.
+ */
+function BoltIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13 2 4.5 13.2c-.4.5 0 1.3.7 1.3H11l-1 7.5 8.5-11.2c.4-.5 0-1.3-.7-1.3H12l1-7.5Z" />
+    </svg>
+  );
+}
+
+function LogoutIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+      <path d="M10 17l5-5-5-5" />
+      <path d="M15 12H3" />
+    </svg>
+  );
+}
+
+function UserAvatarIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" />
+    </svg>
+  );
+}
 
 /** Member account uses its own authenticated API vertical slice; today stays an honest placeholder. */
 function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => void }) {
@@ -272,7 +222,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
   const glassRoot = useGlassPointer<HTMLElement>();
 
   return (
-    <ConfigProvider theme={memberAntdTheme}>
+    <>
       <main ref={glassRoot} dir="rtl" className="mp-app min-h-screen px-4 pb-14 pt-5 sm:px-6 lg:py-10">
         <div className="relative mx-auto flex w-full max-w-[520px] flex-col gap-5 lg:max-w-[720px] lg:gap-6">
           {/* گوی‌های رنگی پشت شیشه: بدون آن‌ها backdrop-filter چیزی برای شکستن ندارد. */}
@@ -294,7 +244,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
                   aria-hidden="true"
                   className="mp-brand-mark grid h-9 w-9 place-items-center rounded-full bg-[linear-gradient(140deg,#b06bff_0%,#7c3aed_55%,#4f46e5_100%)] text-[17px] text-white"
                 >
-                  <ThunderboltFilled />
+                  <BoltIcon />
                 </span>
                 <span className="leading-tight">
                   <span className="block text-[11px] font-medium tracking-[0.08em] text-[#8a8a95]">MUSCLE PARADISE</span>
@@ -310,13 +260,13 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
               onClick={onSignOut}
               className="mp-glass focus-ring grid h-11 w-11 place-items-center rounded-full text-[#67676f] hover:text-[#14141a]"
             >
-              <LogoutOutlined />
+              <LogoutIcon />
             </button>
             <span
               aria-hidden="true"
               className="grid h-11 w-11 place-items-center overflow-hidden rounded-full border border-white bg-[linear-gradient(150deg,#efe9fe,#dbeafe)] text-[#7c3aed] shadow-[0_1px_2px_rgba(20,20,26,0.05)]"
             >
-              <UserOutlined className="text-base" />
+              <UserAvatarIcon />
             </span>
           </header>
 
@@ -366,6 +316,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
             aria-labelledby="member-page-title"
             className="min-h-48 p-5 sm:p-6"
           >
+            <Suspense fallback={<p role="status" className="mt-4 py-6 text-sm text-[#67676f]">در حال بارگذاری…</p>}>
             {page === "home" ? (
             <div className="mt-4 space-y-6">
               <MemberAccount />
@@ -412,6 +363,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
               <MemberTodayProgram />
             </div>
           )}
+            </Suspense>
           </LiquidGlass>
           <ToastViewport />
           <p className="pb-2 text-center text-[11px] leading-5 text-[#8a8a95]">
@@ -419,7 +371,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
           </p>
         </div>
       </main>
-    </ConfigProvider>
+    </>
   );
 }
 

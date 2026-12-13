@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Modal } from "antd";
+import { ConfigProvider, Modal } from "antd";
+import { StyleProvider } from "@ant-design/cssinjs";
+import faIR from "antd/locale/fa_IR";
+import { memberAntdTheme } from "../lib/memberTheme";
 import { digitsOnly } from "../lib/digits";
 import {
   captureSessionGuard,
@@ -112,6 +115,10 @@ export function PhoneChangeDialog({
         : "تأیید و تغییر شماره";
 
   return (
+    // پوستهٔ antd این‌جاست، نه در ریشه: این دیالوگ تنبل بار می‌شود و فقط وقتی
+    // باز شود به antd نیاز دارد.
+    <StyleProvider layer>
+    <ConfigProvider direction="rtl" locale={faIR} theme={memberAntdTheme}>
     <Modal
       centered
       cancelText="انصراف"
@@ -196,5 +203,7 @@ export function PhoneChangeDialog({
         </form>
       </div>
     </Modal>
+    </ConfigProvider>
+    </StyleProvider>
   );
 }

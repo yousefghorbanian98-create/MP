@@ -28,7 +28,12 @@ import { PAGE_IDS, type PageId } from "../src/stores/appStore";
 import { parseStudioRoute, staffPath } from "../src/lib/navigation";
 
 const ROOT = resolve(__dirname, "..");
-const APP = readFileSync(join(ROOT, "src", "App.tsx"), "utf8");
+// ۲۰۲۶-۱۲-۱۲ — نقشهٔ `pages` و پوستهٔ کارکنان به `StaffShell.tsx` منتقل شد
+// (antd و motion باید از باندل ورودی مسیر `/member` بیرون بروند)؛ این تست هر
+// دو فایل را می‌خواند تا قاعدهٔ «هر صفحه واقعاً رندر می‌شود» دست‌نخورده بماند.
+const APP = ["App.tsx", "components/StaffShell.tsx"]
+  .map((file) => readFileSync(join(ROOT, "src", file), "utf8"))
+  .join("\n");
 const BASELINE = JSON.parse(
   readFileSync(join(ROOT, "tests", "staffRouteMapBaseline.json"), "utf8"),
 ) as { withoutDedicatedTest: PageId[] };
@@ -93,7 +98,9 @@ describe("STAFF-01 — نقشهٔ مسیر کارکنان", () => {
     // تطبیق ساده و مقاوم: نام کامپوننت باید کنار یک مسیر `./pages/<Name>` در
     // App.tsx بنشیند. regex ظریف به تغییر شکل import وابسته بود، نه به قاعده.
     const unimported = [...map.values()].filter(
-      (name) => !APP.includes(`"./pages/${name}"`) && !APP.includes(`'./pages/${name}'`),
+      (name) =>
+        !APP.includes(`pages/${name}"`) &&
+        !APP.includes(`pages/${name}'`),
     );
     expect(unimported).toEqual([]);
   });

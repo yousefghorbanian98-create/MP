@@ -119,12 +119,21 @@ describe("Q11 — کتابخانهٔ کنترل‌های UI", () => {
     expect(undocumented).toEqual([]);
   });
 
-  it("ریشهٔ اپ RTL + locale فارسی antd را ست می‌کند", () => {
-    const main = readFileSync(join(SRC, "main.tsx"), "utf8");
-    expect(main).toContain("StyleProvider");
-    expect(main).toContain("ConfigProvider");
-    expect(main).toContain("faIR");
-    expect(main).toContain('direction="rtl"');
+  it("هر سطح antd راست‌به‌چپ و با locale فارسی ساخته می‌شود", () => {
+    // ۲۰۲۶-۱۲-۱۲ — پوستهٔ antd از `main.tsx` به همان فایل‌هایی رفت که واقعاً
+    // کامپوننت antd دارند؛ این تست همان قاعده را روی همان سطح‌ها می‌سنجد.
+    const surfaces = [
+      "components/StaffShell.tsx",
+      "components/ConfirmDialog.tsx",
+      "components/PhoneChangeDialog.tsx",
+    ];
+    for (const surface of surfaces) {
+      const src = readFileSync(join(SRC, surface), "utf8");
+      expect(src, surface).toContain("StyleProvider");
+      expect(src, surface).toContain("ConfigProvider");
+      expect(src, surface).toContain("faIR");
+      expect(src, surface).toContain('direction="rtl"');
+    }
   });
 
   it("کنترل دست‌ساز از بودجهٔ مصوب بیشتر نشده است", () => {

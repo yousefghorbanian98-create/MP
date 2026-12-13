@@ -1,9 +1,7 @@
-import { motion } from "framer-motion";
 import type { MemberSummaryRow, MembershipStatus } from "../lib/api";
 import { fetchMembersSummary } from "../lib/api";
 import { fa, useApi } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
-import { useMotionPreset } from "../lib/motion";
 
 /**
  * جدول اعضا (M45-c1) — داده از `/admin/members-summary`، نه از mock.
@@ -32,7 +30,6 @@ export function MemberTable({
   onSelect?: (id: number) => void;
   flat?: boolean;
 }) {
-  const motionPreset = useMotionPreset();
   const genderFilter = useAppStore((s) => s.genderFilter);
   const search = useAppStore((s) => s.search);
   const q = search.trim();
@@ -84,18 +81,15 @@ export function MemberTable({
       )}
 
       <div className={`divide-y ${flat ? "divide-white/[0.05]" : "divide-primary/5"}`}>
-        {filtered.map((m: MemberSummaryRow, i) => (
-          <motion.button
+        {filtered.map((m: MemberSummaryRow) => (
+          // ۲۰۲۶-۱۲-۱۲ — انیمیشن ورود با کلاس CSS است، نه framer-motion.
+          // این کامپوننت بین دو صفحهٔ تنبل مشترک است و Rollup آن را به باندل
+          // ورودی می‌برد؛ import کردن motion در همین فایل، vendor-motion را به
+          // مسیر `/member` هم می‌کشاند (CI: LCP=4.0s).
+          <button
             key={m.member_id}
-            {...motionPreset.slide}
-            transition={{ ...motionPreset.slide.transition, delay: motionPreset.stagger(i) }}
-            whileHover={
-              motionPreset.reduced
-                ? undefined
-                : { backgroundColor: flat ? "rgba(255,255,255,0.04)" : "rgba(0,184,106,0.06)" }
-            }
             onClick={() => onSelect?.(m.member_id)}
-            className="flex w-full items-center gap-3 px-5 py-3 text-right"
+            className="animate-rise-in flex w-full items-center gap-3 px-5 py-3 text-right transition-colors hover:bg-white/[0.04] motion-reduce:animate-none"
           >
             <div
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
@@ -123,7 +117,7 @@ export function MemberTable({
               </p>
             </div>
             <div className="hidden w-28 text-xs text-ink-dim lg:block">{m.plan_name ?? "—"}</div>
-          </motion.button>
+          </button>
         ))}
       </div>
     </div>

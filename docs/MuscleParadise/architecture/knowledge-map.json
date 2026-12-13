@@ -5348,9 +5348,9 @@
       "buttons": [
         "تلاش دوباره"
       ],
-      "control_total": 1,
+      "control_total": 2,
       "controls": {
-        "buttons": 1,
+        "buttons": 2,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -5756,15 +5756,13 @@
     {
       "anchor": "surf-studio-page-memberaccount",
       "buttons": [
-        "تلاش دوباره",
-        "شروع دوباره",
-        "انصراف"
+        "تلاش دوباره"
       ],
-      "control_total": 9,
+      "control_total": 4,
       "controls": {
-        "buttons": 7,
+        "buttons": 4,
         "inputs": 0,
-        "modals": 2,
+        "modals": 0,
         "numbers": 0,
         "selects": 0
       },
@@ -5802,9 +5800,9 @@
       "buttons": [
         "تلاش دوباره"
       ],
-      "control_total": 9,
+      "control_total": 10,
       "controls": {
-        "buttons": 5,
+        "buttons": 6,
         "inputs": 2,
         "modals": 0,
         "numbers": 1,
@@ -6115,9 +6113,9 @@
     {
       "anchor": "surf-studio-page-settings",
       "buttons": [],
-      "control_total": 6,
+      "control_total": 10,
       "controls": {
-        "buttons": 2,
+        "buttons": 6,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,

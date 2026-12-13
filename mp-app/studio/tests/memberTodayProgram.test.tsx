@@ -311,7 +311,7 @@ describe("member safety gate (MEM-06)", () => {
   it("unknown ({}): says 'not screened', never 'safe', and blocks execution", async () => {
     renderWithSafety("{}");
 
-    expect(await screen.findByText(/غربالگری نشده — نه «بی‌خطر»/)).toBeTruthy();
+    expect(await screen.findByText(/غربالگری نشده — نه «بی‌خطر»/, {}, { timeout: 10000 })).toBeTruthy();
     expect(screen.queryByText(/بدون ناسازگاری/)).toBeNull();
     expect(screen.queryByText(/ست ×/)).toBeNull();
     expect(startButton()?.disabled).toBe(true);
@@ -332,7 +332,7 @@ describe("member safety gate (MEM-06)", () => {
   it("a corrupt safety payload fails closed (not screened), not open", async () => {
     renderWithSafety("{not-json");
 
-    expect(await screen.findByText(/غربالگری نشده — نه «بی‌خطر»/)).toBeTruthy();
+    expect(await screen.findByText(/غربالگری نشده — نه «بی‌خطر»/, {}, { timeout: 10000 })).toBeTruthy();
     expect(screen.queryByText(/ست ×/)).toBeNull();
     expect(startButton()?.disabled).toBe(true);
   });

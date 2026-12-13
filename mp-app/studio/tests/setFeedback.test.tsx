@@ -128,8 +128,9 @@ async function mountWithProgram(handler: (path: string, body: Record<string, unk
   return api;
 }
 
-function fillSet(movement = "bench_press", reps = "10") {
-  fireEvent.change(screen.getByLabelText("شناسهٔ حرکت"), { target: { value: movement } });
+async function fillSet(movement = "bench_press", reps = "10") {
+  // فرم بازخورد تنبل بار می‌شود (antd از باندل ورودی `/member` بیرون رفت).
+  fireEvent.change(await screen.findByLabelText("شناسهٔ حرکت"), { target: { value: movement } });
   fireEvent.change(screen.getByLabelText("بار"), { target: { value: "80" } });
   fireEvent.change(screen.getByLabelText("تکرار انجام‌شده"), { target: { value: reps } });
 }
@@ -148,7 +149,7 @@ describe("set feedback write (MEM-05 / PWA-34)", () => {
     );
 
     expect(screen.getByText(/بازخوردهای ثبت‌شده در سرور: ۰/)).toBeTruthy();
-    fillSet();
+    await fillSet();
     fireEvent.click(screen.getByRole("button", { name: "ثبت ست" }));
 
     expect(await screen.findByText(/ثبت شد: ۱ نوشته روی سرور اعمال شد/)).toBeTruthy();
@@ -205,7 +206,7 @@ describe("set feedback write (MEM-05 / PWA-34)", () => {
     const onRecorded = vi.fn();
     render(<SetFeedbackForm memberId={17} program={program} onRecorded={onRecorded} timeoutMs={15} />);
 
-    fillSet("squat", "8");
+    await fillSet("squat", "8");
     fireEvent.click(screen.getByRole("button", { name: "ثبت ست" }));
 
     expect((await screen.findByRole("alert")).textContent).toContain("زمان پاسخ سرور گذشت — ثبت نشد");
@@ -238,7 +239,7 @@ describe("set feedback write (MEM-05 / PWA-34)", () => {
       }),
     );
 
-    fillSet("row", "12");
+    await fillSet("row", "12");
     fireEvent.click(screen.getByRole("button", { name: "ثبت ست" }));
     await screen.findByText(/نوشته روی سرور اعمال شد/);
 

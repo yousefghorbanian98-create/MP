@@ -16,6 +16,7 @@
  *   `safe_to_generate=true` برنامه را اجرایی می‌کند؛ در بقیهٔ وضعیت‌ها فهرست
  *   حرکات و فرم ثبت بازخورد رندر نمی‌شود و دلیلش متن دیده‌شدنی است.
  */
+import { lazy, Suspense } from "react";
 import type { MemberProgram, ReadinessReport } from "../lib/api";
 import {
   ProgramSafetyPanel,
@@ -23,7 +24,12 @@ import {
   isExecutable,
 } from "./ProgramSafetyPanel";
 import { parseSafety } from "./SafetyBadge";
-import { SetFeedbackForm } from "./SetFeedbackForm";
+// تنبل: `SetFeedbackForm` تنها مصرف antd در این صفحه است و فقط وقتی برنامه
+// اجرایی باشد نمایش داده می‌شود؛ import ساده‌اش antd را به باندل ورودی
+// `/member` برمی‌گرداند (۲۰۲۶-۱۲-۱۲).
+const SetFeedbackForm = lazy(() =>
+  import("./SetFeedbackForm").then((m) => ({ default: m.SetFeedbackForm })),
+);
 import { fetchMe, fetchMemberPrograms, fetchReadiness } from "../lib/api";
 import { formatMemberDateTime } from "../lib/memberAccount";
 import { fa, useApi } from "../lib/useApi";
@@ -269,11 +275,13 @@ export function MemberTodayProgram() {
       )}
 
       {executable ? (
-        <SetFeedbackForm
-          memberId={memberId ?? program.member_id}
-          program={program}
-          onRecorded={() => readiness.reload()}
-        />
+        <Suspense fallback={<p role="status" className="text-sm text-ink-dim">در حال آماده‌سازی فرم بازخورد…</p>}>
+          <SetFeedbackForm
+            memberId={memberId ?? program.member_id}
+            program={program}
+            onRecorded={() => readiness.reload()}
+          />
+        </Suspense>
       ) : null}
       {readiness.error ? (
         <p role="alert" className="text-sm text-danger">

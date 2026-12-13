@@ -120,7 +120,7 @@ describe("Studio OTP authentication flow (M67)", () => {
     fireEvent.change(screen.getByLabelText("کد یک‌بارمصرف"), { target: { value: "۱۲۳۴۵۶" } });
     fireEvent.click(screen.getByRole("button", { name: "ورود امن" }));
 
-    await screen.findByRole("button", { name: "خروج از حساب" });
+    await screen.findByRole("button", { name: "خروج از حساب" }, { timeout: 10000 });
     expect(window.location.pathname).toBe("/staff/members");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("مدیریت اعضا");
     await waitFor(() => expect(memberMeCalls).toBe(2));

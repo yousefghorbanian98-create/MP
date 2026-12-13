@@ -251,15 +251,15 @@
 | [Chat](#surf-studio-page-chat) | `Chat.tsx` | ۶ | ۵ | ۴ | ۱ |
 | [CheckIn](#surf-studio-page-checkin) | `CheckIn.tsx` | ۶ | ۱ | ۱ | ۱ |
 | [Classes](#surf-studio-page-classes) | `Classes.tsx` | ۵ | ۱ | ۳ | ۱ |
-| [Dashboard](#surf-studio-page-dashboard) | `Dashboard.tsx` | ۶ | ۱ | ۳ | ۱ |
+| [Dashboard](#surf-studio-page-dashboard) | `Dashboard.tsx` | ۶ | ۲ | ۳ | ۱ |
 | [Expenses](#surf-studio-page-expenses) | `Expenses.tsx` | ۳ | ۹ | ۴ | ۳ |
 | [Finance](#surf-studio-page-finance) | `Finance.tsx` | ۳ | ۲۱ | ۱۲ | ۱ |
 | [Login](#surf-studio-page-login) | `Login.tsx` | ۰ | ۳ | ۰ | ۱ |
-| [MemberAccount](#surf-studio-page-memberaccount) | `MemberAccount.tsx` | ۰ | ۹ | ۱ | ۱ |
-| [Members](#surf-studio-page-members) | `Members.tsx` | ۵ | ۹ | ۴ | ۱ |
+| [MemberAccount](#surf-studio-page-memberaccount) | `MemberAccount.tsx` | ۰ | ۴ | ۱ | ۱ |
+| [Members](#surf-studio-page-members) | `Members.tsx` | ۵ | ۱۰ | ۴ | ۱ |
 | [Nutrition](#surf-studio-page-nutrition) | `Nutrition.tsx` | ۵ | ۷ | ۴ | ۲ |
 | [Programs](#surf-studio-page-programs) | `Programs.tsx` | ۵ | ۹ | ۶ | ۱ |
-| [Settings](#surf-studio-page-settings) | `Settings.tsx` | ۲ | ۶ | ۹ | ۱ |
+| [Settings](#surf-studio-page-settings) | `Settings.tsx` | ۲ | ۱۰ | ۹ | ۱ |
 | [Shop](#surf-studio-page-shop) | `Shop.tsx` | ۶ | ۳۸ | ۰ | ۱ |
 
 <a id="surf-studio-page-analytics"></a>
@@ -353,7 +353,7 @@
 - فایل: [`mp-app/studio/src/pages/Dashboard.tsx](../../mp-app/studio/src/pages/Dashboard.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`, `member`
 - چرا این نقش‌ها: خلاصهٔ روز برای همه
-- کنترل‌ها: ۱ دکمه
+- کنترل‌ها: ۲ دکمه
 - دکمه‌ها: «تلاش دوباره»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -424,8 +424,8 @@
 ### MemberAccount
 
 - فایل: [`mp-app/studio/src/pages/MemberAccount.tsx](../../mp-app/studio/src/pages/MemberAccount.tsx)
-- کنترل‌ها: ۷ دکمه · ۲ دیالوگ
-- دکمه‌ها: «تلاش دوباره» · «شروع دوباره» · «انصراف»
+- کنترل‌ها: ۴ دکمه
+- دکمه‌ها: «تلاش دوباره»
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
@@ -440,7 +440,7 @@
 - فایل: [`mp-app/studio/src/pages/Members.tsx](../../mp-app/studio/src/pages/Members.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`
 - چرا این نقش‌ها: عضو عادی فهرست اعضا را نمی‌بیند
-- کنترل‌ها: ۵ دکمه · ۲ ورودی · ۱ عددی · ۱ انتخابی
+- کنترل‌ها: ۶ دکمه · ۲ ورودی · ۱ عددی · ۱ انتخابی
 - دکمه‌ها: «تلاش دوباره»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -498,7 +498,7 @@
 - فایل: [`mp-app/studio/src/pages/Settings.tsx](../../mp-app/studio/src/pages/Settings.tsx)
 - نقش‌ها: `super_admin`, `admin`
 - چرا این نقش‌ها: تنظیمات و نقش‌ها — manager/coach/reception/member نمی‌بینند
-- کنترل‌ها: ۲ دکمه · ۴ انتخابی
+- کنترل‌ها: ۶ دکمه · ۴ انتخابی
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|

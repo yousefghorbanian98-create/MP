@@ -75,11 +75,22 @@ export default {
           "0%": { transform: "translateY(-100%)" },
           "100%": { transform: "translateY(100%)" },
         },
+        // ورود toast — به‌جای framer-motion در Feedback.tsx (حذف از باندل ورودی).
+        "toast-in": {
+          "0%": { opacity: 0, transform: "translateY(8px)" },
+          "100%": { opacity: 1, transform: "translateY(0)" },
+        },
+        "rise-in": {
+          "0%": { opacity: 0, transform: "translateY(6px)" },
+          "100%": { opacity: 1, transform: "translateY(0)" },
+        },
       },
       animation: {
         shimmer: "shimmer 1.6s linear infinite",
         "pulse-soft": "pulse-soft 2.4s ease-in-out infinite",
         "scan-line": "scan-line 2.8s ease-in-out infinite",
+        "toast-in": "toast-in 0.22s ease-out",
+        "rise-in": "rise-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
     },
   },

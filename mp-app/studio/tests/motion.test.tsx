@@ -230,7 +230,6 @@ describe("buildPreset — منطق خالص حرکت", () => {
 
 describe("گیت منبع: مصرف‌کنندگان حرکت از helper مشترک تبعیت می‌کنند", () => {
   const consumers = [
-    ["App.tsx", "App.tsx"],
     ["Analytics.tsx", "pages/Analytics.tsx"],
     ["CheckIn.tsx", "pages/CheckIn.tsx"],
     ["Dashboard.tsx", "pages/Dashboard.tsx"],
@@ -239,9 +238,8 @@ describe("گیت منبع: مصرف‌کنندگان حرکت از helper مشت
     ["Programs.tsx", "pages/Programs.tsx"],
     ["Settings.tsx", "pages/Settings.tsx"],
     ["Shop.tsx", "pages/Shop.tsx"],
-    ["Feedback.tsx", "components/Feedback.tsx"],
     ["KpiCard.tsx", "components/KpiCard.tsx"],
-    ["MemberTable.tsx", "components/MemberTable.tsx"],
+    ["StaffShell.tsx", "components/StaffShell.tsx"],
     ["ScheduleTimeline.tsx", "components/ScheduleTimeline.tsx"],
     ["Sidebar.tsx", "components/Sidebar.tsx"],
     ["TopBar.tsx", "components/TopBar.tsx"],

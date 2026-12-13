@@ -20,7 +20,23 @@ CI_PER=PER-01 pass · PER-02 pass · PER-03 pass · PER-04 fail (66/90) · PER-0
 - **اجرای CI روی `/member` (۲۰۲۶-۱۲-۱۲، اجرا `48980169566` روی `freebuff/a53d70c472c8a5e206f7266a`):** تریگر push برای همین شاخه به `audit.yml` اضافه شد و step «Install performance tools» ابزارها را نصب کرد (lighthouse 13.8.0، bundlewatch 1.2.0، k6 v0.57.0، Chrome از image runner) و Node به ۲۲ رفت. نتیجهٔ اندازه‌گیری: `lighthouse-run.json` = `mode=authenticated`، `seeded_session=true`، **`final_url=http://127.0.0.1:4173/member`** — یعنی CI این بار واقعاً روی صفحهٔ عضو نشست.
 - **اعداد معتبر CI (overall 79.3، `FINAL`، `scored_weight=1.0`):** `PER-01 pass` (p95=13.4ms، failed=0٪)، `PER-02 pass` (top app function 0.6٪ CPU)، `PER-03 pass` (۶/۶ بودجهٔ gzip). **`PER-04 fail`**: performance=66 (هدف ≥۹۰)، LCP=4.0s، TBT=170ms. **`PER-05 fail`**: CLS=0.298 (هدف ≤0.1). سایر fail‌های CI: `QUA-02` (۳۵ تابع >۱۵ خط)، `QUA-03` (duplication 5.16٪)، `UX-04` (۱۴/۱۵ صفحه با state marker).
 - **شاهد بدون توکن:** step‌های «Show member measurement in run summary» و «Publish measurement to ci-evidence branch» شاهد را در `raw.githubusercontent.com/.../ci-evidence/lighthouse-run.json` و `scores.json` می‌گذارند؛ دانلود artifact توکن می‌خواهد. توجه: چون `evidence/audit-2026-12-10/` هم در مخزن است، این فایل‌ها الحاق دو اجرا هستند؛ آبجکت با `run_id` برابر شمارهٔ اجرا مرجع است (آبجکت قدیمی `/login` امتیاز نمی‌گیرد).
-- **اقدام بعدی:** بهبود PER-04/PER-05 روی `/member` — کاهش CLS (۰.۲۹۸ به ≤۰.۱) و LCP (۴.۰s) در مسیر عضو؛ و رفع `QUA-02`/`QUA-03`/`UX-04`. بازآزمایی محلی: `MP_AUDIT_DATE=2026-12-10 … tools/audit/run_audit.py --run-id 2026-12-10-audit`.
+- **اقدام بعدی:** بازآزمایی CI پس از دور اصلاحی LCP/CLS (بخش بعد) و بعد رفع `QUA-02`/`QUA-03`/`UX-04`.
+
+## دور اصلاحی LCP/CLS صفحهٔ عضو (۲۰۲۶-۱۲-۱۲)
+
+```text
+انگیزه: CI run 48980169566 → PER-04 fail (performance=66, LCP=4.0s) · PER-05 fail (CLS=0.298)
+وضعیت اعداد: هنوز اندازه‌گیری مجدد CI انجام نشده؛ بخش «شواهد» فقط build/تست محلی است
+```
+
+- **علت LCP (شفاه کد + اندازهٔ باندل):** `index.html` سه فایل را قبل از اولین رنگ preload می‌کرد: `vendor-antd` (۳۰۴KB gzip)، `vendor-motion` (۳۸KB) و app (۴۴KB). صفحهٔ عضو به antd و framer-motion نیاز ندارد. ریشه: (۱) `ConfigProvider`/`StyleProvider` در `main.tsx` بودند؛ (۲) `Feedback.tsx` (toast) از `antd`، `@ant-design/icons` و `framer-motion` استفاده می‌کرد؛ (۳) در فرم شیئی `manualChunks`، `react` داخل `vendor-antd` می‌افتاد و باندل ورودی برای `react` کل آن چانک را `import` می‌کرد.
+- **تغییر معماری (کوچک و درون‌دامنه):** پوستهٔ کارکنان به `src/components/StaffShell.tsx` رفت (lazy)؛ پوستهٔ antd (RTL + `faIR` + `StyleProvider layer`) فقط در سه سطحی ساخته می‌شود که واقعاً antd دارند (`StaffShell`، `ConfirmDialog`، `PhoneChangeDialog`)؛ `ConfirmDialog` از `Feedback.tsx` جدا شد؛ toast با SVG درون‌خطی و CSS (`animate-toast-in`) است؛ `DeviceSessions` و `MemberSecurity` بدون antd بازنویسی شدند (تأیید دو مرحله‌ای درون‌خطی)؛ `MemberChat`/`MemberInbox`/`MemberPayments`/`SetFeedbackForm`/`Login` تا زمان نیاز تنبل‌اند؛ آیکن‌های هدر عضو SVG درون‌خطی شدند.
+- **تغییر build:** `manualChunks` به فرم تابعی رفت (`vendor-react` جدا، `antd`/`rc-*`/`@rc-component` در `vendor-antd`) و `hoistTransitiveImports: false` شد. نتیجهٔ `index.html`: فقط `vendor-react` preload می‌شود؛ JS ورودی از ~۳۸۶KB gzip به **۲۹٫۷KB gzip** رسید (اندازه‌گیری با `gzip -c dist/assets/index-*.js`).
+- **علت CLS:** پس از `status=checking`، جای کارت حساب یک خط متن بود و با آمدن داده پنل ~۴۰۰px بلند می‌شد؛ فهرست اشتراک هم همین کار را می‌کرد. حالا `AccountSkeleton` (همان شش فیلد و همان کارت اشتراک) و اسکلتون کارت اشتراک در `MemberAccount` ارتفاع رزرو می‌کنند.
+- **گیت‌های به‌روزشده (منبع، نه محصول):** `tests/motion.test.tsx` (فایل‌های بدون motion حذف، `StaffShell` اضافه)، `tests/uiLibraryGate.test.ts` (RTL/locale روی سطوح antd)، `tests/staffRouteCompletenessGate.test.ts` (نقشهٔ `pages` در `StaffShell`)، `tests/a11y*.test.tsx` (مسیر `StaffShell` + انتظار بلندتر برای چانک تنبل)، `tests/setFeedback`/`authFlow`/`memberTodayProgram` (انتطار async برای چانک تنبل)، `scripts/knowledge_map.py` بازتولید شد.
+- **شواهد محلی:** `npx tsc -b` → exit 0؛ `npx vite build` → exit 0؛ `npx vitest run` → (نتیجه در بخش بعد). `python3 scripts/docs_gate.py` → پاس (۴۹ سند، ۸۳۴ پیوند).
+- **حذف stepهای اضافی workflow:** stepهای «Show member measurement in run summary» و «Publish measurement to ci-evidence branch» و `permissions: contents: write` از `audit.yml` حذف شدند؛ `Upload evidence` کافی است.
+- **اقدام بعدی:** push همین تغییر، صبر تا پایان اجرای audit، سپس خواندن `lighthouse-run.json` و `scores.json` از artifact/شاهد و ثبت PER-04/PER-05 تازه. اگر CLS هنوز >۰٫۱ بود، اولین شکاف: ارتفاع اسکلتون در برابر ارتفاع واقعی کارت امنیت و فهرست نشست‌ها.
 
 ## دور ۱۰ — فاز C
 

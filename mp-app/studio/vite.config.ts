@@ -44,11 +44,23 @@ export default defineConfig({
     // جدا می‌شود تا اندازه‌اش قابل سنجش بماند.
     rollupOptions: {
       output: {
-        manualChunks: {
-          "vendor-antd": ["antd", "@ant-design/icons", "@ant-design/cssinjs"],
-          "vendor-dates": ["react-multi-date-picker", "react-date-object"],
-          "vendor-charts": ["recharts"],
-          "vendor-motion": ["framer-motion"],
+        // ۲۰۲۶-۱۲-۱۲ — چرا false: پیش‌فرض Rollup وابستگی‌های چانک‌های تنبل را
+        // به باندل ورودی "hoist" می‌کرد؛ نتیجه این بود که index.html مسیر
+        // `/member` هم vendor-antd (۳۰۴KB gzip) و vendor-motion را preload
+        // می‌کرد، هرچند صفحهٔ عضو به هیچ‌کدام نیاز ندارد (CI: LCP=4.0s).
+        hoistTransitiveImports: false,
+        // فرم تابعی (نه شیء). در فرم شیء، همهٔ وابستگی‌های `antd` — از جمله
+        // `react` — داخل `vendor-antd` می‌افتادند؛entry برای گرفتن `react` کل آن
+        // چانک ۳۰۴KB را import می‌کرد و صفحهٔ عضو هم آن را دانلود می‌کرد.
+        manualChunks(id: string) {
+          if (!id.includes("node_modules/")) return undefined;
+          const pkg = id.slice(id.lastIndexOf("node_modules/") + "node_modules/".length);
+          if (/^(react|react-dom|scheduler)\//.test(pkg)) return "vendor-react";
+          if (/^(antd|@ant-design|@rc-component|rc-)/.test(pkg)) return "vendor-antd";
+          if (/^(react-multi-date-picker|react-date-object)\//.test(pkg)) return "vendor-dates";
+          if (/^recharts\//.test(pkg)) return "vendor-charts";
+          if (/^framer-motion\//.test(pkg)) return "vendor-motion";
+          return undefined;
         },
       },
     },
