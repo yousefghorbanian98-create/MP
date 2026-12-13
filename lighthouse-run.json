@@ -1,0 +1,40 @@
+{
+  "api": "http://127.0.0.1:8010",
+  "final_url": "http://127.0.0.1:4173/login?returnTo=%2F",
+  "lighthouse": "13.8.0",
+  "mode": "static",
+  "seeded_session": false,
+  "studio_url": "http://127.0.0.1:4173/"
+}
+{
+  "api": "http://127.0.0.1:8010",
+  "axe_exit": 0,
+  "axe_seeded": true,
+  "final_url": "http://127.0.0.1:4173/member",
+  "lighthouse": "13.8.0",
+  "lighthouse_runs": [
+    {
+      "cls": 0,
+      "lcp_ms": 2326.4747,
+      "performance": 0.86,
+      "tbt_ms": 490.5875500000001
+    },
+    {
+      "cls": 0,
+      "lcp_ms": 2087.5661,
+      "performance": 0.98,
+      "tbt_ms": 105
+    },
+    {
+      "cls": 0,
+      "lcp_ms": 2093.8822499999997,
+      "performance": 0.98,
+      "tbt_ms": 109
+    }
+  ],
+  "mode": "authenticated",
+  "runs_planned": 3,
+  "runs_scored": 3,
+  "seeded_session": true,
+  "studio_url": "http://127.0.0.1:4173/"
+}
