@@ -1538,10 +1538,99 @@ def phase6(reuse_only: bool = False) -> dict:
 # ---------------------------------------------------------------------------
 # Phase 7 — UX
 # ---------------------------------------------------------------------------
+CLIENT_LIB = ROOT / "mp-app" / "client" / "lib"
+
+# نشانه‌های UX-03. این‌ها وضعیت‌های واقعی کد صفحه‌اند، نه کلمه‌ای در مستند:
+# چرخان/`_busy` برای «در حال»، `_error`/`خطا`/SnackBar برای خطا، و متن فارسی
+# برای اینکه سطح کاربر فارسی است. عمداً هیچ‌کدام به SDK فلاتر نیاز ندارد.
+def _strip_dart_comments(src: str) -> str:
+    """کامنت‌های Dart را حذف می‌کند و رشته‌ها را دست‌نخورده نگه می‌دارد.
+
+    بدون این کار یک کامنت مثل `// loading:` یا `// خطا` گیت را پاس می‌کرد،
+    در حالی که صفحه هیچ حالت واقعی ندارد. متن فارسی داخل رشته‌ها می‌ماند،
+    چون همان چیزی است که کاربر می‌بیند. بلوک `/* */` تودرتو هم پشتیبانی می‌شود.
+    """
+    out: list[str] = []
+    i, n = 0, len(src)
+    while i < n:
+        ch = src[i]
+        if ch == "/" and src.startswith("//", i):
+            j = src.find("\n", i)
+            i = n if j == -1 else j
+            continue
+        if ch == "/" and src.startswith("/*", i):
+            depth, i = 1, i + 2
+            while i < n and depth:
+                if src.startswith("/*", i):
+                    depth, i = depth + 1, i + 2
+                elif src.startswith("*/", i):
+                    depth, i = depth - 1, i + 2
+                else:
+                    i += 1
+            continue
+        if ch in "'\"":
+            quote = ch * 3 if src.startswith(ch * 3, i) else ch
+            out.append(quote)
+            i += len(quote)
+            while i < n:
+                if src[i] == "\\":
+                    out.append(src[i:i + 2])
+                    i += 2
+                    continue
+                if src.startswith(quote, i):
+                    out.append(quote)
+                    i += len(quote)
+                    break
+                out.append(src[i])
+                i += 1
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+_FLUTTER_LOADING = re.compile(
+    r"CircularProgressIndicator|LinearProgressIndicator|loading:|_busy|isLoading|در حال|لطفاً صبر")
+# `error\b` هم `_error` و هم `String? error` را می‌گیرد (`_` کاراکتر کلمه است،
+# پس `\berror` آن را نمی‌گرفت). نسخهٔ اول فقط `_error`/`error:` را می‌دید و
+# `intake_page.dart` را بی‌دلیل رد می‌کرد.
+_FLUTTER_ERROR = re.compile(r"error\b|خطا|SnackBar")
+_PERSIAN_TEXT = re.compile(r"[\u0600-\u06FF]")
+
+
+def flutter_surface_checks() -> tuple[list[dict], int]:
+    """UX-03 — سطح فلاتر از روی درخت منبع، بدون Flutter SDK.
+
+    `flutter analyze` و اجرای ویجت به SDK گوگل نیاز دارند و در این محیط نیستند
+    (`flutter` و `dart` نصب نیستند؛ `tree-sitter-dart` هم در CI نیست). ولی آنچه
+    برای «سطح فارسی و حالت‌های صفحه» لازم است از خود فایل‌های Dart خوانده
+    می‌شود: locale/RTL در ریشهٔ اپ، و نشانهٔ «در حال»/«خطا»/متن فارسی در هر
+    صفحه. محدودیت واقعی (تحلیل زمان‌اجرا اجرا نشده) در detail گیت می‌آید.
+    """
+    out: list[dict] = []
+    main = CLIENT_LIB / "main.dart"
+    text = _strip_dart_comments(
+        main.read_text(encoding="utf-8", errors="replace")) if main.exists() else ""
+    out.append({
+        "name": "app-root: fa locale + supportedLocales + RTL",
+        "pass": ("Locale('fa'" in text and "supportedLocales" in text
+                 and "TextDirection.rtl" in text),
+        "detail": rel(main) if main.exists() else "mp-app/client/lib/main.dart",
+    })
+    for page in sorted((CLIENT_LIB / "features").rglob("*_page.dart")):
+        src = _strip_dart_comments(page.read_text(encoding="utf-8", errors="replace"))
+        for label, pattern in (("loading/busy marker", _FLUTTER_LOADING),
+                               ("error marker", _FLUTTER_ERROR),
+                               ("Persian user text", _PERSIAN_TEXT)):
+            out.append({"name": f"{page.stem}: {label}",
+                        "pass": bool(pattern.search(src)), "detail": rel(page)})
+    return out, len(out) // 3
+
+
 def phase7() -> dict:
     checks = {
         "UX-01": {"value": 0.0, "status": "not_run", "detail": "no axe artifact"},
-        "UX-03": {"value": 0.0, "status": "not_run", "detail": "flutter-surface-unavailable"},
+        "UX-03": {"value": 0.0, "status": "not_run", "detail": "flutter-source-not-read"},
     }
     axe = read_json(ART / "axe-member.json", None)
     if axe:
@@ -1606,6 +1695,28 @@ def phase7() -> dict:
                        "detail": f"{passed}/{len(rtl_checks)} RTL checks; overflow and bidi NOT_RUN"}
     checks["UX-04"] = {"value": stateful / max(1, len(pages)), "status": "pass" if stateful == len(pages) else "fail",
                        "detail": f"{stateful}/{len(pages)} pages with state marker"}
+
+    flutter, flutter_pages = flutter_surface_checks()
+    for item in flutter:
+        if item["pass"]:
+            continue
+        finding("ux", f"Flutter surface check failed: {item['name']}",
+                (f"{item['detail']} has no {item['name'].split(': ', 1)[-1]} in the "
+                 "Dart source, so the shipped mobile surface cannot show that state "
+                 "or is not Persian."),
+                [file_ev(item["detail"])],
+                "python3 tools/audit/run_audit.py --phase 7 (flutter_surface_checks)",
+                f"{item['detail']} contains a {item['name']} marker.",
+                "medium", "certain", "warns", created_by="ux-agent")
+    flutter_passed = sum(1 for c in flutter if c["pass"])
+    write_json(ART / "flutter-surface.json",
+               {"pages": flutter_pages, "checks": flutter})
+    checks["UX-03"] = {
+        "value": round(flutter_passed / max(1, len(flutter)), 3),
+        "status": "pass" if flutter and flutter_passed == len(flutter) else "fail",
+        "detail": (f"{flutter_passed}/{len(flutter)} source checks over {flutter_pages} "
+                   f"pages; flutter analyze and widget run NOT_RUN (no Flutter SDK)"),
+    }
     log("PHASE-7", "DONE", json.dumps({k: v["status"] for k, v in checks.items()}))
     return checks
 

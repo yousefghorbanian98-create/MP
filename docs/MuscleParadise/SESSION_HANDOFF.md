@@ -2,6 +2,37 @@
 
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
 
+## رفع UX-03 — کامل (۲۰۲۶-۱۲-۱۴)
+
+```text
+UX-03: pass — 46/46 بررسی منبع (۱۵ صفحه + ریشهٔ اپ)
+PHASE-7: UX-01 pass · UX-02 pass · UX-03 pass · UX-04 pass  → ux=100
+OVERALL (بازحساب از checks ذخیره‌شدهٔ audit-2026-12-10): 77.1 → 78.6 · G3 همچنان fail (<85)
+```
+
+- **چرا قبلاً not_run بود:** `tools/audit/run_audit.py` مقدار `UX-03` را سخت‌کد `not_run`/`flutter-surface-unavailable` داشت و هیچ بررسی‌ای انجام نمی‌شد. `flutter analyze` و اجرای ویجت واقعاً به SDK گوگل نیاز دارند (نه در این محیط، نه در CI؛ `tree-sitter-dart` هم در CI نیست).
+- **راه واقعی‌شدن بدون SDK:** تابع `flutter_surface_checks()` در فاز ۷ با stdlib روی درخت منبع اجرا می‌شود: (۱) ریشهٔ اپ (`lib/main.dart`) باید `Locale('fa'` + `supportedLocales` + `TextDirection.rtl` داشته باشد؛ (۲) هر `lib/features/**/*_page.dart` باید نشانهٔ «در حال» (`CircularProgressIndicator`/`loading:`/`_busy`/`isLoading`/«در حال»)، نشانهٔ خطا (`_error`/`error:`/«خطا»/`SnackBar`) و متن فارسی داشته باشد. یافته‌ها با `file_ev` در `ux` ثبت می‌شوند و artifact در `artifacts/flutter-surface.json` نوشته می‌شود.
+- **صداقت گیت:** این تحلیل **سطح منبع** است، نه `flutter analyze` و نه اجرای ویجت؛ همین محدودیت در `detail` مانده: `flutter analyze and widget run NOT_RUN (no Flutter SDK)`.
+- **کامنت‌ها پاس نمی‌کنند:** `_strip_dart_comments()` قبل از تطبیق، کامنت‌های `//` و `/* */` (تودرتو) را حذف می‌کند و رشته‌ها را نگه می‌دارد؛ پس `// loading:` یا `// خطا` گیت را پاس نمی‌کند. در تست منفی، صفحه‌ای که نشانه‌ها فقط در کامنت بودند `False` شد و متن فارسی داخل رشته حفظ شد.
+- **اصلاح دو مثبت/منفی کاذب که همین سخت‌گیری رو کرد:** `_FLUTTER_ERROR` اول `error:`/`_error` را می‌دید و `intake_page.dart` (`String? error`) را رد می‌کرد؛ حالا `error\b` است (چون `_` کاراکتر کلمه است، `\berror` قبلی `_error` را هم نمی‌گرفت).
+- **تست منفی:** با نسخهٔ موقت یک صفحهٔ بدون متن فارسی، گیت همان صفحه را `pass=false` داد (گیت قفل‌شده نیست، می‌تواند شکست بدهد).
+- **اثر روی overall:** `ux` از سقف ۷۰ آزاد شد؛ با بازحساب checks ذخیره‌شدهٔ `audit-2026-12-10` overall از 77.1 به 78.6 رفت. `correctness`/`data`/`quality`/`performance` هنوز ۷۰اند (`COR-02/03`، `DAT-03/04`، `QUA-05`، `PER-04/05`)، پس `G3` هنوز fail است.
+- **اقدام بعدی:** برای `G3` باید یکی از دامنه‌های قفل‌شده کامل شود (`COR-02` mutation، `COR-03` schemathesis، `DAT-03/04`، `QUA-05` یا `PER-04/05`)؛ `ux` دیگر مانع نیست.
+
+## رفع UX-04 — کامل (۲۰۲۶-۱۲-۱۴)
+
+```text
+UX-04: 15/15 صفحه با state marker — pass (قبلاً 14/15، Assessment جا افتاده بود)
+TSC: exit 0 · VITEST: 617 passed / 15 skipped (94 فایل)
+PHASE-7: UX-01 not_run · UX-02 pass · UX-03 not_run (بعداً در بخش بالا pass شد) · UX-04 pass
+OVERALL: بدون تغییر (۸۰٫۱) در آن اجرا — ux به‌خاطر UX-03 روی سقف ۷۰ بود
+```
+
+- **علت:** `mp-app/studio/src/pages/Assessment.tsx` هیچ حالت loading/error/empty در سطح صفحه نداشت؛ حالت‌ها داخل پنل‌ها بودند و گیت فقط متن همان صفحه را می‌خواند (یافتهٔ `AUD-UX-001`).
+- **رفع واقعی، نه فقط کلمه:** صفحه خودش `fetchJp7Trend` را با `useApi` می‌گیرد و `loading`/`error`/«عضو انتخاب نشده» را نشان می‌دهد. پنل به دو بخش شکست: `Jp7TrendCard` (فقط‌نمایشی، داده/`needsSession` از prop) و `Jp7TrendPanel` (پوستهٔ دریافت‌کننده برای مصرف مستقیم و تست‌ها). درخواست دوباره ساخته نشد.
+- **تست:** در `tests/jp7Trend.test.tsx` انتظار `calls[0]` به «وجود درخواست روند عضو ۵» تغییر کرد، چون حالا صفحه فراخوان اول است و ترتیب effectها تضمینی نیست.
+- **اقدام بعدی:** برای اثر روی overall باید یک دامنهٔ `not_run` واقعی شود: `QUA-05` (SonarQube/container)، `COR-02/03` (mutation + schemathesis) یا `DAT-03/04` (nplusone + sqltap). (`UX-03` در بخش بالای همین فایل واقعی و pass شد.)
+
 ## رفع QUA-02 / QUA-03 — کامل (۲۰۲۶-۱۲-۱۳)
 
 ```text
