@@ -818,8 +818,76 @@ def phase5() -> dict:
                 "All three commands exit 0.", "high", "certain", "blocks-release",
                 created_by="data-agent")
 
-    checks["DAT-03"] = {"value": 0.0, "status": "not_run", "detail": "nplusone-runtime-run-skipped"}
-    checks["DAT-04"] = {"value": 0.0, "status": "not_run", "detail": "sqltap-unavailable"}
+    # DAT-03/DAT-04 — سنجش زمانی‌اجرا، نه فقط مدل: nplusone و sqltap در این
+    # محیط و در CI نصب نیستند، پس همین دو پرسش با listener رسمی SQLAlchemy
+    # سنجیده می‌شود (tools/audit/query_probe.py): API واقعی روی SQLite دورریز،
+    # نشست واقعی عضو، شمار SQL هر درخواست و شناسایی shape تکراری (N+1).
+    probe_path = ART / "query-profile.json"
+    probe_path.unlink(missing_ok=True)
+    probe = run([PY, "tools/audit/query_probe.py", "--output", str(probe_path)],
+                timeout=field_timeout(900), log_name="query-probe")
+    prof = read_json(probe_path, {}) or {}
+    served = int(prof.get("served") or 0)
+    n_plus_one = int(prof.get("n_plus_one") or 0)
+    over_budget = int(prof.get("over_budget") or 0)
+    # دادهٔ واقعی شرط لازم است: روی دیتابیس نازک/خالی هیچ N+1 دیده نمی‌شود و
+    # «بودجهٔ کوئری» بی‌معنا پاس می‌شود. probe خودش کفایت داده را می‌سنجد و
+    # فهرست کوتاهی‌ها را در `insufficient_data` می‌گذارد؛ اگر کم باشد، FAIL.
+    data_sufficient = bool(prof.get("data_sufficient"))
+    insufficient = prof.get("insufficient_data") or []
+    counts = prof.get("data") or {}
+    breaches = [f"{e['path']}({e.get('queries')}q,{e.get('repeated_shapes')}rep)"
+                for e in prof.get("endpoints", [])
+                if e.get("repeated_shapes") or e.get("over_budget")]
+    data_detail = (f"seeded: members={counts.get('members')} programs_ex={counts.get('program_exercises_total')} "
+                   f"set_feedback={counts.get('set_feedbacks_total')} checkins={counts.get('checkins_total')} "
+                   f"jp7={counts.get('target_jp7_measurements')}")
+    if probe["code"] in (0, 1) and served >= 5 and data_sufficient:
+        checks["DAT-03"] = {
+            "value": 1.0 if n_plus_one == 0 else round(max(0.0, 1 - n_plus_one / (served * 4)), 3),
+            "status": "pass" if n_plus_one == 0 else "fail",
+            "detail": (f"runtime N+1 probe (SQLAlchemy before_cursor_execute): "
+                       f"repeated_select_shapes={n_plus_one} over {served} member requests; "
+                       f"detector=repeats>={prof.get('n_plus_one_repeats', 4)}; {data_detail}"
+                       + (f"; breaches={breaches}" if breaches else "")),
+        }
+        checks["DAT-04"] = {
+            "value": round(max(0.0, 1 - over_budget / served), 3),
+            "status": "pass" if over_budget == 0 else "fail",
+            "detail": (f"per-request SELECT budget<={prof.get('query_budget', 12)}: "
+                       f"over_budget={over_budget}/{served} requests; "
+                       f"max_queries={max((e.get('queries', 0) for e in prof.get('endpoints', [])), default=0)}; "
+                       f"{data_detail}" + (f"; breaches={breaches}" if breaches else "")),
+        }
+        for item in prof.get("endpoints", []):
+            if not item.get("repeated_shapes") and not item.get("over_budget"):
+                continue
+            finding("data", f"N+1 or query budget breach: {item['path']}",
+                    (f"Request ran {item.get('queries')} SQL statements with "
+                     f"{item.get('repeated_shapes')} repeated shapes "
+                     f"(budget {prof.get('query_budget', 12)})."),
+                    [art_ev("query-profile.json")],
+                    "python3 tools/audit/query_probe.py --output /tmp/qp.json",
+                    "Each member read request repeats no SELECT shape and stays within budget.",
+                    "medium", "certain", "warns", created_by="data-agent")
+    elif probe["code"] in (0, 1) and served >= 5:
+        # probe اجرا شد ولی داده کافی نبود ⇒ نتیجهٔ «پاس» ساختگی نمی‌پذیریم.
+        detail = (f"insufficient seeded data: {len(insufficient)} checks below floor "
+                  f"({'; '.join(str(i) for i in insufficient[:5])}); {data_detail}")
+        checks["DAT-03"] = {"value": 0.0, "status": "fail", "detail": detail}
+        checks["DAT-04"] = {"value": 0.0, "status": "fail", "detail": detail}
+        finding("data", "N+1 and query-budget probe ran without realistic data",
+                ("The runtime probe needs a non-trivial dataset; on thin data N+1 and the "
+                 f"per-request query budget are meaningless. Failed checks: {insufficient[:5]}."),
+                [art_ev("query-profile.json"), art_ev("query-probe.log")],
+                "python3 tools/audit/query_probe.py --output /tmp/qp.json",
+                "The probe seeds a realistic dataset and every data-sufficiency check passes.",
+                "high", "certain", "blocks-release", created_by="data-agent")
+    else:
+        checks["DAT-03"] = {"value": 0.0, "status": "not_run",
+                            "detail": f"query-probe exit={probe['code']} served={served} (needs >=5)"}
+        checks["DAT-04"] = {"value": 0.0, "status": "not_run",
+                            "detail": f"query-probe exit={probe['code']} served={served} (needs >=5)"}
 
     fk_cols: list[str] = []
     fk_without_index: list[str] = []
