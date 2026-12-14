@@ -2,21 +2,24 @@
 
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
 
-## DAT-03/DAT-04 با دادهٔ واقعی — probe اصلاح شد، گیت صادقانه fail است (۲۰۲۶-۱۲-۱۴)
+## DAT-03/DAT-04 با دادهٔ واقعی — سه N+1 رفع شد، data=100 (۲۰۲۶-۱۲-۱۴)
 
 ```text
 DATA SUFFICIENCY: pass — ۱۸/۱۸ بررسی (۴۰ عضو، ۱۷ حرکت، ۲۸۸ ردیف حرکت برنامه، ۱۹۷ بازخورد ست، ۴ اندازه‌گیری JP7، ۲۳۵ چک‌این)
-DAT-03: FAIL — repeated_select_shapes=3 روی ۱۰ درخواست عضو
-DAT-04: FAIL — over_budget=2/10، بیشترین queries=58 (بودجه ۱۲)
-DATA: 100 → 95.5 · OVERALL: 83.1 → 82.5 FINAL · G3 همچنان fail (<85)
+DAT-03: pass — repeated_select_shapes=0 روی ۱۰ درخواست عضو (بودجهٔ تکرار ≥۴)
+DAT-04: pass — over_budget=0/10، بیشترین queries=9 (بودجه ۱۲)
+DATA: 95.5 → 100 · OVERALL: 82.5 → 83.1 FINAL · G3 همچنان fail (<85)
 ```
+
+- **رفع، نه فقط گزارش:** سه N+1 واقعیِ دور قبل در کد محصول بسته شدند. `list_classes` شمارش `class_bookings` را با یک `GROUP BY class_id, status` می‌گیرد (نه دو `count(*)` در حلقه). `weekly_volume_report` حرکاتِ بازخورد را که در هفتهٔ جاری نیستند با یک `IN (...)` می‌خواند (نه `db.get` در حلقه). `list_member_programs` هفته‌ها و حرکات را با `selectinload(WorkoutProgram.weeks).selectinload(ProgramWeek.exercises)` بارگذاری می‌کند.
+- **سنجش:** `tests/integration/test_classes_finance.py` + `test_m45_programs_list.py` + `test_m48_volume_api.py` = ۱۵ تست pass؛ `py_compile` پاس؛ `ruff` روی دو فایل تغییرکرده تنها یک یافتهٔ از قبل موجود و بی‌ربط (`FURB162` در `programs/service.py:663`) دارد که تغییر داده نشد.
+- **اثر روی overall:** `data` از 95.5 به **100** رفت و overall از 82.5 به **83.1** (FINAL). `G1 pass · G2 pass · G3 fail · G4 pass · G5 pass · G6 pass`.
+- **اقدام بعدی:** overall فاصلهٔ ۱٫۹ نمره تا ۸۵ دارد؛ برای G3 یکی از دامنه‌های قفل‌شده لازم است: `PER-04/05` (Lighthouse روی `/member` با نشست) یا `COR-02`+`COR-03`.
 
 - **علت اصلاح:** نسخهٔ قبلی probe روی دیتابیس تازه با یک عضو اجرا می‌شد؛ با چند ردیف، N+1 دیده نمی‌شد و «بودجهٔ کوئری» بی‌معنا پاس می‌شد. آن pass معتبر نبود.
 - **کار تازه:** `tools/audit/query_probe.py` پیش از بالا آمدن API مجموعهٔ دادهٔ غیرساده می‌سازد (با ORM خود پروژه): ۴۰ عضو، حرکت‌های کتابخانه با شناسهٔ `LIBRARY`، یک برنامهٔ قبلی + برنامهٔ فعلی ۴ هفته‌ای (۵۴ ردیف حرکت)، ۸۰ بازخورد ست (۴۰ در ۷ روز اخیر و ۴۰ در ۷ روز قبل)، ۴ اندازه‌گیری JP7، ۳ ارزیابی ۱۴ دامنه، ۳ اشتراک، ۴۰ چک‌این برای عضو هدف و ۱۹۵ چک‌این دیگر، ۸ کلاس با رزرو.
 - **گیت کفایت داده:** آستانهٔ تعداد ردیف‌ها (`MIN_DATA`) + بررسی پاسخ مسیرهای داده‌محور (گزارش حجم باید ≥۳ گروه عضلانی بدهد، آمادگی باید محاسبه شود، روند JP7 نباید `insufficient_measurements` باشد، فهرست برنامه‌ها ≥۲، تاریخچهٔ چک‌این ≥۲۰، کلاس‌ها ≥۶، کتابخانه ≥۱۷). اگر یکی رد شود ⇒ `data_sufficient=false` و `DAT-03`/`DAT-04` **fail** می‌شوند (نه pass و نه not_run) با finding سطح `blocks-release`.
-- **سه بریچ واقعی که حالا دیده می‌شود:** `GET /api/v1/classes` = ۲۲ کوئری + یک shape تکراری (`select count(*) from class_bookings ... where class_id = ?` برای هر کلاس ⇒ N+1). `GET /api/v1/programs/member/{id}` = ۱۲ کوئری و شکل `program_exercises` تکرار می‌شود (چرخهٔ هفته‌ها). `GET /api/v1/programs/member/{id}/volume` = ۵۸ کوئری و `select ... from exercises` برای هر ردیف بازخورد تکرار می‌شود (همان الگوی N+1).
-- **اثر روی overall:** `data` از 100 به **95.5** رفت و overall از 83.1 به **82.5** (FINAL). `G1 pass · G2 pass · G3 fail · G4 pass · G5 pass · G6 pass`.
-- **اقدام بعدی دقیق برای سبز شدن:** (۱) `class_bookings` را برای همهٔ کلاس‌ها با یک `GROUP BY class_id` بشمار، نه در حلقه (`modules/classes/service.py`). (۲) در `weekly_volume_report` کاتالوگ حرکت‌ها را از روی `exercise_id` یک‌جا بخوان، نه `db.get(Exercise, ...)` در حلقهٔ بازخورد (این تنها منبع ۵۸ کوئری است). (۳) در `list_member_programs` هفته‌ها/حرکت‌ها را با `selectinload` یا یک کوئری گروهی بگیر. بعد فاز ۵ را دوباره اجرا کن؛ پیش‌بینی: `data=100` و overall 83.1. (۴) سپس برای رسیدن به 85 یکی از `PER-04/05` (Lighthouse روی `/member` با نشست) یا `COR-02`+`COR-03` لازم است.
+- **سه بریچی که دور قبل پیدا شد:** `GET /api/v1/classes` = ۲۲ کوئری (شمارش `class_bookings` برای هر کلاس)، `GET /api/v1/programs/member/{id}` = ۱۲ کوئری (تکرار شکل `program_exercises` در چرخهٔ هفته‌ها)، `GET /api/v1/programs/member/{id}/volume` = ۵۸ کوئری (`select ... from exercises` برای هر ردیف بازخورد).
 - **محدودیت باقی‌مانده:** دادهٔ seed ساختگی و قطعی است، نه دادهٔ تولیدی؛ N+1 وابسته به حجم ردیف داخل همان محدوده سنجیده می‌شود و مقیاس ۴۰۰ کاربر شبیه‌سازی نمی‌شود.
 
 ## UX-03 — گیت منبع، واقعی و سخت‌گیرانه + رفع بنر (۲۰۲۶-۱۲-۱۴)

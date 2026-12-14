@@ -4,7 +4,7 @@
   {
    "path": "/api/v1/members/me",
    "status": 200,
-   "ms": 15.1,
+   "ms": 7.2,
    "queries": 3,
    "distinct_shapes": 3,
    "repeated_shapes": 0,
@@ -14,17 +14,17 @@
   {
    "path": "/api/v1/classes",
    "status": 200,
-   "ms": 37.8,
-   "queries": 22,
+   "ms": 18.5,
+   "queries": 7,
    "distinct_shapes": 7,
-   "repeated_shapes": 1,
-   "over_budget": true,
-   "sample_repeat": "select count(*) as count_1 from class_bookings where class_bookings.class_id = ? and class_bookings.status = ?"
+   "repeated_shapes": 0,
+   "over_budget": false,
+   "sample_repeat": null
   },
   {
    "path": "/api/v1/library/exercises",
    "status": 200,
-   "ms": 17.6,
+   "ms": 20.0,
    "queries": 3,
    "distinct_shapes": 3,
    "repeated_shapes": 0,
@@ -34,7 +34,7 @@
   {
    "path": "/api/v1/members/memberships/plans",
    "status": 200,
-   "ms": 14.4,
+   "ms": 13.7,
    "queries": 2,
    "distinct_shapes": 2,
    "repeated_shapes": 0,
@@ -44,7 +44,7 @@
   {
    "path": "/api/v1/members/1/memberships",
    "status": 200,
-   "ms": 17.0,
+   "ms": 15.3,
    "queries": 4,
    "distinct_shapes": 4,
    "repeated_shapes": 0,
@@ -54,17 +54,17 @@
   {
    "path": "/api/v1/programs/member/1",
    "status": 200,
-   "ms": 40.1,
-   "queries": 12,
+   "ms": 26.0,
+   "queries": 6,
    "distinct_shapes": 6,
-   "repeated_shapes": 1,
+   "repeated_shapes": 0,
    "over_budget": false,
-   "sample_repeat": "select program_exercises.id, program_exercises.week_id, program_exercises.exercise_id, program_exercises.day, program_exercises.\"order\", program_exercises.sets,"
+   "sample_repeat": null
   },
   {
    "path": "/api/v1/programs/member/1/readiness",
    "status": 200,
-   "ms": 38.1,
+   "ms": 35.1,
    "queries": 5,
    "distinct_shapes": 5,
    "repeated_shapes": 0,
@@ -74,17 +74,17 @@
   {
    "path": "/api/v1/programs/member/1/volume",
    "status": 200,
-   "ms": 74.2,
-   "queries": 58,
+   "ms": 28.4,
+   "queries": 9,
    "distinct_shapes": 9,
-   "repeated_shapes": 1,
-   "over_budget": true,
-   "sample_repeat": "select exercises.id, exercises.external_id, exercises.name_fa, exercises.name_en, exercises.muscle_group, exercises.equipment, exercises.difficulty, exercises.c"
+   "repeated_shapes": 0,
+   "over_budget": false,
+   "sample_repeat": null
   },
   {
    "path": "/api/v1/assessments/jp7/member/1/trend",
    "status": 200,
-   "ms": 22.7,
+   "ms": 13.0,
    "queries": 4,
    "distinct_shapes": 4,
    "repeated_shapes": 0,
@@ -94,7 +94,7 @@
   {
    "path": "/api/v1/members/me/checkins",
    "status": 200,
-   "ms": 17.8,
+   "ms": 12.7,
    "queries": 4,
    "distinct_shapes": 4,
    "repeated_shapes": 0,
@@ -137,8 +137,8 @@
  },
  "served": 10,
  "requested": 10,
- "n_plus_one": 3,
- "over_budget": 2,
+ "n_plus_one": 0,
+ "over_budget": 0,
  "data_checks": [
   {
    "check": "exercises",

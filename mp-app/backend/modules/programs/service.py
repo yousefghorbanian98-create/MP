@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.errors import ApiError, NotFoundError
 from db.models import Member, ProgramExercise, ProgramWeek, WorkoutProgram
@@ -29,11 +29,15 @@ def list_member_programs(db: Session, member_id: int, user=None) -> list[Workout
     from app.security.ownership import ensure_member_scope
 
     ensure_member_scope(db, user, member_id)
+    # هفته‌ها و حرکت‌ها با دو کوئری `IN (...)` بارگذاری می‌شوند، نه یک کوئری
+    # به ازای هر برنامه. پیش‌تر سریال‌سازیِ پاسخ، همان شکل کوئری `program_exercises`
+    # را ۱۲ بار تکرار می‌کرد (N+1).
     return list(
         db.scalars(
             select(WorkoutProgram)
             .where(WorkoutProgram.member_id == member_id)
             .order_by(WorkoutProgram.id.desc())
+            .options(selectinload(WorkoutProgram.weeks).selectinload(ProgramWeek.exercises))
         )
     )
 
@@ -327,12 +331,27 @@ def weekly_volume_report(db, *, member_id: int, level: str = "intermediate") -> 
     feedback = list(
         db.scalars(select(SetFeedback).where(SetFeedback.program_id == program.id)).all()
     )
+    # حرکاتی که در هفتهٔ جاری نیستند (بازخورد از حرکت دیگری) با یک کوئری
+    # یک‌جا خوانده می‌شوند — پیش‌تر `db.get` داخل حلقهٔ بازخورد ۴۸ کوئری اضافه
+    # می‌زد.
+    feedback_ex_ids = {
+        ex_id
+        for fb in feedback
+        if (ex_id := resolve_exercise_id(fb.movement_id)) is not None
+    }
+    missing_ids = feedback_ex_ids - catalog.keys()
+    if missing_ids:
+        catalog.update(
+            {
+                e.id: e
+                for e in db.scalars(select(Exercise).where(Exercise.id.in_(missing_ids))).all()
+            }
+        )
+
     feedback_by_muscle: dict[str, list[dict]] = {}
     for fb in feedback:
         ex_id = resolve_exercise_id(fb.movement_id)
         ex = catalog.get(ex_id) if ex_id is not None else None
-        if ex is None and ex_id is not None:
-            ex = db.get(Exercise, ex_id)
         group = ex.muscle_group if ex is not None else "full_body"
         feedback_by_muscle.setdefault(group, []).append({"rir": fb.rir, "soreness": fb.soreness})
 
