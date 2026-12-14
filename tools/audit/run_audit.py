@@ -1589,13 +1589,90 @@ def _strip_dart_comments(src: str) -> str:
     return "".join(out)
 
 
+# نشانهٔ «در حال» به‌تنهایی کافی نیست: صفحه باید همان لحظه دادهٔ ناهمگام
+# بگیرد (`await` در خود صفحه) یا حالت loading یک provider را نشان دهد
+# (`...when(loading: ...)`). یک اسپینر تزئینی در صفحهٔ بدون fetch، یا کلمهٔ
+# «در حال» در متن ثابت، دیگر پاس نمی‌شود.
+_AWAIT_CALL = re.compile(r"\bawait\s+[A-Za-z_(]")
+_ASYNC_WHEN = re.compile(r"\.\s*when\s*\(")
+_WHEN_LOADING = re.compile(r"\bloading\s*:\s*\(")
 _FLUTTER_LOADING = re.compile(
-    r"CircularProgressIndicator|LinearProgressIndicator|loading:|_busy|isLoading|در حال|لطفاً صبر")
+    r"CircularProgressIndicator|LinearProgressIndicator|loading:|_busy|isLoading|_loading|در حال|لطفاً صبر")
 # `error\b` هم `_error` و هم `String? error` را می‌گیرد (`_` کاراکتر کلمه است،
 # پس `\berror` آن را نمی‌گرفت). نسخهٔ اول فقط `_error`/`error:` را می‌دید و
 # `intake_page.dart` را بی‌دلیل رد می‌کرد.
-_FLUTTER_ERROR = re.compile(r"error\b|خطا|SnackBar")
+# «ناموفق» هم متن خطای واقعی کاربر است (مثل «دریافت … ناموفق بود»).
+_FLUTTER_ERROR = re.compile(r"error\b|خطا|ناموفق|SnackBar")
+_WHEN_ERROR = re.compile(r"\berror\s*:\s*")
 _PERSIAN_TEXT = re.compile(r"[\u0600-\u06FF]")
+
+
+def _span(src: str, pos: int, opener: str, closer: str) -> tuple[str, int]:
+    """بلوک متوازن `opener…closer` را از `pos` برمی‌گرداند؛ `("", -1)` اگر نبود."""
+    while pos < len(src) and src[pos].isspace():
+        pos += 1
+    if pos >= len(src) or src[pos] != opener:
+        return "", -1
+    depth, start = 1, pos + 1
+    j = start
+    while j < len(src) and depth:
+        if src[j] == opener:
+            depth += 1
+        elif src[j] == closer:
+            depth -= 1
+        j += 1
+    return src[start:j - 1], j
+
+
+def _handled_regions(src: str) -> list[str]:
+    """بدنهٔ هر مسیر خطای واقعی: `catch`, `on Type` و `error:` در `.when(...)`.
+
+    بدون این کار یک `_error` که فقط تعریف شده (یا فقط نمایش داده می‌شود) بی‌آنکه
+    جایی گرفته شود گیت را پاس می‌کرد. `_` در `catch (_)` هم پشتیبانی می‌شود و
+    بدنهٔ تک‌عبارتی `catch (e) => ...;` هم.
+    """
+    regions: list[str] = []
+    for m in re.finditer(r"\bcatch\b|\bon\s+[A-Z]\w*", src):
+        pos = m.end()
+        _, end = _span(src, pos, "(", ")")
+        if end != -1:
+            pos = end
+        while pos < len(src) and src[pos].isspace():
+            pos += 1
+        if pos < len(src) and src[pos] == "{":
+            body, end = _span(src, pos, "{", "}")
+            if end != -1:
+                regions.append(body)
+        elif src.startswith("=>", pos):
+            end = src.find(";", pos)
+            regions.append(src[pos:end if end != -1 else len(src)])
+    for m in _WHEN_ERROR.finditer(src):
+        # `error: (e, _) => ...` یا `error: (e, _) { ... }`؛ بدنه تا کامای
+        # سطح صفر همان فراخوانی طول می‌کشد، پس پرانتز پارامترها را تمام نمی‌کند.
+        regions.append(_to_comma(src, m.end()))
+    return regions
+
+
+def _to_comma(src: str, pos: int) -> str:
+    """از `pos` تا اولین `,` در عمق صفر (یا بسته‌شدن پرانتز بیرونی)."""
+    depth, j = 0, pos
+    while j < len(src):
+        ch = src[j]
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            if depth == 0:
+                break
+            depth -= 1
+        elif ch == "," and depth == 0:
+            break
+        j += 1
+    return src[pos:j]
+
+
+def _has_fetch(src: str) -> bool:
+    """آیا این صفحه خودش دادهٔ ناهمگام می‌گیرد؟"""
+    return bool(_AWAIT_CALL.search(src)) or bool(_ASYNC_WHEN.search(src) and _WHEN_LOADING.search(src))
 
 
 def flutter_surface_checks() -> tuple[list[dict], int]:
@@ -1619,11 +1696,18 @@ def flutter_surface_checks() -> tuple[list[dict], int]:
     })
     for page in sorted((CLIENT_LIB / "features").rglob("*_page.dart")):
         src = _strip_dart_comments(page.read_text(encoding="utf-8", errors="replace"))
-        for label, pattern in (("loading/busy marker", _FLUTTER_LOADING),
-                               ("error marker", _FLUTTER_ERROR),
-                               ("Persian user text", _PERSIAN_TEXT)):
-            out.append({"name": f"{page.stem}: {label}",
-                        "pass": bool(pattern.search(src)), "detail": rel(page)})
+        fetch = _has_fetch(src)
+        loading = fetch and bool(_FLUTTER_LOADING.search(src))
+        handled = _handled_regions(src)
+        error = any(_FLUTTER_ERROR.search(region) for region in handled)
+        persian = bool(_PERSIAN_TEXT.search(src))
+        out.append({"name": f"{page.stem}: loading state on a real fetch",
+                    "pass": loading, "detail": rel(page)})
+        out.append({"name": f"{page.stem}: error state inside an error handler",
+                    "pass": error,
+                    "detail": f"{rel(page)} ({len(handled)} catch/on/when-error handler(s))"})
+        out.append({"name": f"{page.stem}: Persian user text",
+                    "pass": persian, "detail": rel(page)})
     return out, len(out) // 3
 
 
