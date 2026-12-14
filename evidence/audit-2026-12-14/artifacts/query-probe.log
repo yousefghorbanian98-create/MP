@@ -1,7 +1,7 @@
 $ /usr/bin/python3 tools/audit/query_probe.py --output /workspace/chats/a53d70c472c8a5e206f7266a/evidence/audit-2026-12-14/artifacts/query-profile.json
-exit=0 duration=5.5s
+exit=0 duration=4.2s
 --- stdout ---
-2026-12-14T07:53:43.270210Z [warning  ] effective_configuration        dev_otp_echo=True environment=development init_db_on_startup=True log_format=console rate_limit_storage=memory sms_provider=dev trusted_proxies_configured=False
+2026-12-14T09:31:54.464772Z [warning  ] effective_configuration        dev_otp_echo=True environment=development init_db_on_startup=True log_format=console rate_limit_storage=memory sms_provider=dev trusted_proxies_configured=False
 
 --- stderr ---
 

@@ -4,7 +4,7 @@
   {
    "path": "/api/v1/members/me",
    "status": 200,
-   "ms": 7.2,
+   "ms": 8.3,
    "queries": 3,
    "distinct_shapes": 3,
    "repeated_shapes": 0,
@@ -14,7 +14,7 @@
   {
    "path": "/api/v1/classes",
    "status": 200,
-   "ms": 18.5,
+   "ms": 22.0,
    "queries": 7,
    "distinct_shapes": 7,
    "repeated_shapes": 0,
@@ -24,7 +24,7 @@
   {
    "path": "/api/v1/library/exercises",
    "status": 200,
-   "ms": 20.0,
+   "ms": 15.0,
    "queries": 3,
    "distinct_shapes": 3,
    "repeated_shapes": 0,
@@ -34,7 +34,7 @@
   {
    "path": "/api/v1/members/memberships/plans",
    "status": 200,
-   "ms": 13.7,
+   "ms": 8.5,
    "queries": 2,
    "distinct_shapes": 2,
    "repeated_shapes": 0,
@@ -44,7 +44,7 @@
   {
    "path": "/api/v1/members/1/memberships",
    "status": 200,
-   "ms": 15.3,
+   "ms": 12.0,
    "queries": 4,
    "distinct_shapes": 4,
    "repeated_shapes": 0,
@@ -54,7 +54,7 @@
   {
    "path": "/api/v1/programs/member/1",
    "status": 200,
-   "ms": 26.0,
+   "ms": 22.3,
    "queries": 6,
    "distinct_shapes": 6,
    "repeated_shapes": 0,
@@ -64,7 +64,7 @@
   {
    "path": "/api/v1/programs/member/1/readiness",
    "status": 200,
-   "ms": 35.1,
+   "ms": 20.1,
    "queries": 5,
    "distinct_shapes": 5,
    "repeated_shapes": 0,
@@ -74,7 +74,7 @@
   {
    "path": "/api/v1/programs/member/1/volume",
    "status": 200,
-   "ms": 28.4,
+   "ms": 20.9,
    "queries": 9,
    "distinct_shapes": 9,
    "repeated_shapes": 0,
@@ -84,7 +84,7 @@
   {
    "path": "/api/v1/assessments/jp7/member/1/trend",
    "status": 200,
-   "ms": 13.0,
+   "ms": 13.5,
    "queries": 4,
    "distinct_shapes": 4,
    "repeated_shapes": 0,
@@ -94,7 +94,7 @@
   {
    "path": "/api/v1/members/me/checkins",
    "status": 200,
-   "ms": 12.7,
+   "ms": 11.4,
    "queries": 4,
    "distinct_shapes": 4,
    "repeated_shapes": 0,

@@ -1,0 +1,293 @@
+{
+ "domains": {
+  "security": {
+   "score": 88.8,
+   "checks": [
+    {
+     "id": "SEC-01",
+     "value": 0.55,
+     "status": "pass",
+     "weight": 0.25,
+     "detail": "critical=0 high=0 medium=1 low=5"
+    },
+    {
+     "id": "SEC-02",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.2,
+     "detail": "verified_secret_entries=0"
+    },
+    {
+     "id": "SEC-03",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.2,
+     "detail": "total_vulns=0 direct=0 critical_direct=0 high_direct=0"
+    },
+    {
+     "id": "SEC-04",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.25,
+     "detail": "conforming=167/167 mismatches=0"
+    },
+    {
+     "id": "SEC-05",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.1,
+     "detail": "mapped=6/6"
+    }
+   ],
+   "incomplete": false,
+   "runnable_weight": 1.0
+  },
+  "correctness": {
+   "score": 70.0,
+   "checks": [
+    {
+     "id": "COR-01",
+     "value": 0.937,
+     "status": "pass",
+     "weight": 0.2,
+     "detail": "line_coverage=93.7% pytest_exit=0"
+    },
+    {
+     "id": "COR-02",
+     "value": 0.0,
+     "status": "not_run",
+     "weight": 0.35,
+     "detail": "mutation-tools-exceed-wall-clock-budget"
+    },
+    {
+     "id": "COR-03",
+     "value": 0.0,
+     "status": "not_run",
+     "weight": 0.3,
+     "detail": "schemathesis-not-attempted"
+    },
+    {
+     "id": "COR-04",
+     "value": 0.5,
+     "status": "pass",
+     "weight": 0.15,
+     "detail": "no consumer pacts defined"
+    }
+   ],
+   "incomplete": true,
+   "runnable_weight": 0.35
+  },
+  "data": {
+   "score": 100.0,
+   "checks": [
+    {
+     "id": "DAT-01",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.3,
+     "detail": "alembic upgrade head ok; upgrade/downgrade/upgrade pass"
+    },
+    {
+     "id": "DAT-02",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.15,
+     "detail": "alembic check: no drift; mpdb_only=0 models_only=13"
+    },
+    {
+     "id": "DAT-03",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.2,
+     "detail": "runtime N+1 probe (SQLAlchemy before_cursor_execute): repeated_select_shapes=0 over 10 member requests; detector=repeats>=4; seeded: members=40 programs_ex=288 set_feedback=197 checkins=235 jp7=4"
+    },
+    {
+     "id": "DAT-04",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.15,
+     "detail": "per-request SELECT budget<=12: over_budget=0/10 requests; max_queries=9; seeded: members=40 programs_ex=288 set_feedback=197 checkins=235 jp7=4"
+    },
+    {
+     "id": "DAT-05",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.1,
+     "detail": "foreign_keys=85 without_index=0"
+    },
+    {
+     "id": "DAT-06",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.1,
+     "detail": "tables=65 unique_columns=20"
+    }
+   ],
+   "incomplete": false,
+   "runnable_weight": 1.0
+  },
+  "quality": {
+   "score": 70.0,
+   "checks": [
+    {
+     "id": "QUA-01",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.2,
+     "detail": "blocking_ruff_errors=0; full_config_open_findings=364; mypy and dart NOT_RUN; mypy=UNAVAILABLE"
+    },
+    {
+     "id": "QUA-02",
+     "value": 0.0,
+     "status": "fail",
+     "weight": 0.2,
+     "detail": "functions>15=35 functions>25=6"
+    },
+    {
+     "id": "QUA-03",
+     "value": 0.9484,
+     "status": "fail",
+     "weight": 0.2,
+     "detail": "duplication=5.1567143730371185% lines=94886"
+    },
+    {
+     "id": "QUA-04",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.25,
+     "detail": "import-linter=0 depcruise=0"
+    },
+    {
+     "id": "QUA-05",
+     "value": 0.0,
+     "status": "not_run",
+     "weight": 0.15,
+     "detail": "sonarqube/container-unavailable"
+    }
+   ],
+   "incomplete": true,
+   "runnable_weight": 0.85
+  },
+  "performance": {
+   "score": 95.0,
+   "checks": [
+    {
+     "id": "PER-01",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.35,
+     "detail": "p95=42.8ms (target <=500), failed=0.00% (target <=1%), requests=296"
+    },
+    {
+     "id": "PER-02",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.2,
+     "detail": "cProfile under k6 load: top app function get_current_user (app/deps.py:42) = 1.2% of CPU (target <=25%), total=38.38s"
+    },
+    {
+     "id": "PER-03",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.25,
+     "detail": "6/6 gzip budgets met"
+    },
+    {
+     "id": "PER-04",
+     "value": 0.71,
+     "status": "fail",
+     "weight": 0.2,
+     "detail": "performance=71 (target >=90.0, median of 3 runs), LCP=2.5 s, TBT=1374 ms, lighthouse=13.8.0; TBT range 1145-1546 ms"
+    },
+    {
+     "id": "PER-05",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.15,
+     "detail": "CLS=0.0 (target <= 0.1; median of 3 runs)"
+    }
+   ],
+   "incomplete": false,
+   "runnable_weight": 1.15
+  },
+  "ux": {
+   "score": 100.0,
+   "checks": [
+    {
+     "id": "UX-01",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.4,
+     "detail": "axe 4.14.1: rules=0 nodes=0 blocking=0 byImpact={}"
+    },
+    {
+     "id": "UX-02",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.35,
+     "detail": "2/2 RTL checks; overflow and bidi NOT_RUN"
+    },
+    {
+     "id": "UX-03",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.15,
+     "detail": "46/46 source checks over 15 pages; flutter analyze and widget run NOT_RUN (no Flutter SDK)"
+    },
+    {
+     "id": "UX-04",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.1,
+     "detail": "15/15 pages with state marker"
+    }
+   ],
+   "incomplete": false,
+   "runnable_weight": 1.0
+  },
+  "compliance": {
+   "score": 100.0,
+   "checks": [
+    {
+     "id": "COM-01",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.4,
+     "detail": "gpl_components=0"
+    },
+    {
+     "id": "COM-02",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.2,
+     "detail": "direct_deps_missing_from_notice=0"
+    },
+    {
+     "id": "COM-03",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.2,
+     "detail": "adrs=8 referenced=8"
+    },
+    {
+     "id": "COM-04",
+     "value": 1.0,
+     "status": "pass",
+     "weight": 0.2,
+     "detail": "release_no_go_stated=True todo_tracker=True"
+    }
+   ],
+   "incomplete": false,
+   "runnable_weight": 1.0
+  }
+ },
+ "overall": 85.6,
+ "overall_status": "FINAL",
+ "overall_bounds": {
+  "low": 85.6,
+  "high": 85.6
+ },
+ "scored_weight": 1.0,
+ "missing_weight": 0.0,
+ "unscored_domains": []
+}

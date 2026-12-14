@@ -1,0 +1,32 @@
+{
+ "G1": {
+  "result": "pass",
+  "status": "final",
+  "detail": "verified open critical=0"
+ },
+ "G2": {
+  "result": "pass",
+  "status": "final",
+  "detail": "verified high security=0"
+ },
+ "G3": {
+  "result": "pass",
+  "status": "final",
+  "detail": "overall=85.6"
+ },
+ "G4": {
+  "result": "pass",
+  "status": "final",
+  "detail": "domains_below_70=[]"
+ },
+ "G5": {
+  "result": "pass",
+  "status": "final",
+  "detail": "delta=-8.5"
+ },
+ "G6": {
+  "result": "pass",
+  "status": "final",
+  "detail": "needs_human_review=0"
+ }
+}

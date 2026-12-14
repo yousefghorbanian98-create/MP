@@ -2,6 +2,22 @@
 
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
 
+## PER-04/PER-05 روی `/member` با نشست واقعی — overall 85.6، G3 pass (۲۰۲۶-۱۲-۱۴)
+
+```text
+PER-04: fail — performance=71 میانهٔ ۳ اجرا (هدف ≥90)، LCP=2.5s، TBT=1374ms، lighthouse=13.8.0
+PER-05: pass — CLS=0.0 (هدف ≤0.1)
+PERFORMANCE: 70 (قفلِ not_run) → 95 · OVERALL: 83.1 → 85.6 FINAL · G3: fail → pass
+G1 pass · G2 pass · G3 pass · G4 pass · G5 pass (delta=-8.5) · G6 pass
+```
+
+- **مسیر انتخابی:** بین `PER-04/05` و `COR-02/03`، `PER` ارزان‌تر بود چون در `run_audit.py` کامل پیاده شده؛ `COR-02` (mutation) و `COR-03` (schemathesis) فقط `not_run` سخت‌کد شده‌اند و پیاده‌سازی ندارند.
+- **چرا سقف ۷۰ برداشته شد:** `compute_scores` هر دامنه‌ای را که یک check با وضعیت `not_run` دارد روی ۷۰ می‌بندد. با اندازه‌گیری واقعی هر دو check عدد گرفتند (یکی pass، یکی fail) و همین قفل برداشته شد. **PER-04 هنوز fail است** و یافتهٔ `AUD-PER-001` معتبر می‌ماند؛ pass شدن G3 از میانهٔ وزن‌ها می‌آید، نه از سبز شدن PER-04.
+- **چه سنجیده شد:** بیلد واقعی Studio (`npm run build`)، API واقعی روی SQLite موقت، `vite preview` با `MP_API_TARGET`، نشست OTP با `lighthouse_login.mjs` (`me=200`)، سپس ۳ اجرای Lighthouse روی `http://127.0.0.1:4173/` که در `http://127.0.0.1:4173/member` نشست. شاهد: `artifacts/lighthouse.json`، `lighthouse-run.json` (`mode=authenticated`)، `lighthouse-run{1,2,3}.json`.
+- **محیط:** این ماشین Chrome و فونت نداشت. Chrome 159 و lighthouse 13.8.0 دانلود شدند، کتابخانه‌های X/NSS/glib از deb به `/tmp/mp-sys` باز شد و `FONTCONFIG_FILE` به یک config با فونت‌های DejaVu/Liberation اشاره کرد. **بدون فونت، Chrome هنگام رندر این اپ `SIGABRT` می‌داد** و Lighthouse با `NO_FCP`/`Connection closed` تمام می‌شد — همان چیزی که در تلاش‌های اول `not_run` می‌ماند. این نصب‌ها در workspace نیستند و در نشست بعد باید تکرار شوند.
+- **اعداد این ماشین:** perf 0.71–0.74 در هر ۳ اجرا، TBT 1145–1546ms، CLS=0 در هر ۳ اجرا. رانر CI می‌تواند سریع‌تر باشد؛ این عدد اندازه‌گیری همین ماشین است.
+- **اقدام بعدی:** `PER-04` برای رسیدن به ۹۰ به کاهش vendor (antd 830KB) یا سبک‌کردن اولین رندر `/member` نیاز دارد. `quality=70` هنوز با `QUA-05` (SonarQube/container، بدون docker) قفل است و `correctness=70` با `COR-02/03`.
+
 ## DAT-03/DAT-04 با دادهٔ واقعی — سه N+1 رفع شد، data=100 (۲۰۲۶-۱۲-۱۴)
 
 ```text
@@ -14,7 +30,7 @@ DATA: 95.5 → 100 · OVERALL: 82.5 → 83.1 FINAL · G3 همچنان fail (<85)
 - **رفع، نه فقط گزارش:** سه N+1 واقعیِ دور قبل در کد محصول بسته شدند. `list_classes` شمارش `class_bookings` را با یک `GROUP BY class_id, status` می‌گیرد (نه دو `count(*)` در حلقه). `weekly_volume_report` حرکاتِ بازخورد را که در هفتهٔ جاری نیستند با یک `IN (...)` می‌خواند (نه `db.get` در حلقه). `list_member_programs` هفته‌ها و حرکات را با `selectinload(WorkoutProgram.weeks).selectinload(ProgramWeek.exercises)` بارگذاری می‌کند.
 - **سنجش:** `tests/integration/test_classes_finance.py` + `test_m45_programs_list.py` + `test_m48_volume_api.py` = ۱۵ تست pass؛ `py_compile` پاس؛ `ruff` روی دو فایل تغییرکرده تنها یک یافتهٔ از قبل موجود و بی‌ربط (`FURB162` در `programs/service.py:663`) دارد که تغییر داده نشد.
 - **اثر روی overall:** `data` از 95.5 به **100** رفت و overall از 82.5 به **83.1** (FINAL). `G1 pass · G2 pass · G3 fail · G4 pass · G5 pass · G6 pass`.
-- **اقدام بعدی:** overall فاصلهٔ ۱٫۹ نمره تا ۸۵ دارد؛ برای G3 یکی از دامنه‌های قفل‌شده لازم است: `PER-04/05` (Lighthouse روی `/member` با نشست) یا `COR-02`+`COR-03`.
+- **ادامه:** G3 با اندازه‌گیری `PER-04/05` پاس شد؛ بخش بالای همین فایل را ببین.
 
 - **علت اصلاح:** نسخهٔ قبلی probe روی دیتابیس تازه با یک عضو اجرا می‌شد؛ با چند ردیف، N+1 دیده نمی‌شد و «بودجهٔ کوئری» بی‌معنا پاس می‌شد. آن pass معتبر نبود.
 - **کار تازه:** `tools/audit/query_probe.py` پیش از بالا آمدن API مجموعهٔ دادهٔ غیرساده می‌سازد (با ORM خود پروژه): ۴۰ عضو، حرکت‌های کتابخانه با شناسهٔ `LIBRARY`، یک برنامهٔ قبلی + برنامهٔ فعلی ۴ هفته‌ای (۵۴ ردیف حرکت)، ۸۰ بازخورد ست (۴۰ در ۷ روز اخیر و ۴۰ در ۷ روز قبل)، ۴ اندازه‌گیری JP7، ۳ ارزیابی ۱۴ دامنه، ۳ اشتراک، ۴۰ چک‌این برای عضو هدف و ۱۹۵ چک‌این دیگر، ۸ کلاس با رزرو.
