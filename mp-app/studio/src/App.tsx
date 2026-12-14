@@ -34,6 +34,7 @@ import {
   useStudioLocation,
 } from "./lib/navigation";
 import { LiquidGlass } from "./components/LiquidGlass";
+import { BrandMark } from "./components/brand/BrandMark";
 import { useGlassPointer } from "./lib/liquidGlass";
 
 /** نشست پیش از هر route محافظت‌شده بررسی می‌شود؛ URL جای مجوز سمت سرور نیست. */
@@ -183,18 +184,12 @@ const memberSubtitles: Record<MemberPage, string> = {
 };
 
 /**
- * سه آیکن کوچک هدر عضو به‌صورت SVG درون‌خطی.
+ * دو آیکن کوچک هدر عضو به‌صورت SVG درون‌خطی.
  *
  * ۲۰۲۶-۱۲-۱۲ — پیش از این از `@ant-design/icons` می‌آمدند و چون آن بسته در
  * `manualChunks` کنار `antd` بود، صفحهٔ عضو کل باندل ۳۰۴KB را دانلود می‌کرد.
+ * ۲۰۲۶-۱۲-۱۴ — صاعقه به `BrandMark` رفت (T-28): یک منبع برای علامت.
  */
-function BoltIcon() {
-  return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M13 2 4.5 13.2c-.4.5 0 1.3.7 1.3H11l-1 7.5 8.5-11.2c.4-.5 0-1.3-.7-1.3H12l1-7.5Z" />
-    </svg>
-  );
-}
 
 function LogoutIcon() {
   return (
@@ -240,12 +235,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
               className="py-1.5 pe-4 ps-1.5"
             >
               <div className="flex items-center gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className="mp-brand-mark grid h-9 w-9 place-items-center rounded-full bg-[linear-gradient(140deg,#b06bff_0%,#7c3aed_55%,#4f46e5_100%)] text-[17px] text-white"
-                >
-                  <BoltIcon />
-                </span>
+                <BrandMark size="sm" />
                 <span className="leading-tight">
                   <span className="block text-[11px] font-medium tracking-[0.08em] text-[#8a8a95]">MUSCLE PARADISE</span>
                   <h1 className="mt-0.5 text-[15px] font-bold tracking-tight">فضای عضو</h1>

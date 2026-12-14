@@ -156,7 +156,7 @@
 | wallet | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-client-feature-wallet) |
 | core | ۱۹ | ۰ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-client-feature-core) |
 
-<sub>ساخته‌شده از کد: ۱۶۷ عملیات API · ۶۵ جدول · ۵۵ دروازه. بازتولید: `python3 scripts/knowledge_map.py` · گیت کهنگی: G55.</sub>
+<sub>ساخته‌شده از کد: ۱۶۷ عملیات API · ۶۵ جدول · ۵۶ دروازه. بازتولید: `python3 scripts/knowledge_map.py` · گیت کهنگی: G55.</sub>
 
 <!-- END:WIRING-TABLE -->
 

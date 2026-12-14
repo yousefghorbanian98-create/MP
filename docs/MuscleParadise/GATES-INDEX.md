@@ -61,6 +61,7 @@
 | G53 | `VISUAL_BASELINE_PINNED` | `mp-app/studio/tests/visualBaselineGate.test.ts` | ۵ | M117، M120 |
 | G54 | `RAW_PALETTE_RATCHET` | `mp-app/studio/tests/rawPaletteGate.test.ts` | ۲ | M119 |
 | G55 | `KNOWLEDGE_MAP_CURRENT` | `mp-app/studio/tests/knowledgeMapGate.test.ts` | ۳ | M121 |
+| G56 | `BRAND_SINGLE_SOURCE` | `mp-app/studio/tests/brandGate.test.ts` | ۴ | M122 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:
@@ -94,6 +95,14 @@
 > - **G53** — baseline بصری پین‌شده است: `profile.json` با `PROFILE` اسکریپت
 >   عکس‌گیری عدد‌به‌عدد یکی است و `screens_diff` مقایسهٔ دو پروفایل را رد می‌کند
 >   (M117: تغییر عرض دسکتاپ در اسکریپت).
+
+> **G56 (Wave 4.1، T-28/T-29): نشان برند یک منبع دارد و کپی، کلیشه ندارد.**
+> پیش از این علامت سه نسخه داشت (حرف «MP» در سایدبار، SVG صاعقه در پوستهٔ عضو،
+> آیکون antd در ورود) و یک کاشی سایدبار ادعای بی‌منبع «همه‌چیز فعال است» می‌کرد.
+> گیت: کلاس `mp-brand-mark` فقط در `src/components/brand/BrandMark.tsx` و
+> `src/styles/liquid-glass.css`، هیچ `>MP<`/`ThunderboltFilled` در سطوح، سه سطح
+> برند از همان ماژول، و فهرست عبارت‌های تزئینی در کد = ۰. اثبات: **M122** —
+> بازگرداندن `MP` به سایدبار، دروازه را قرمز می‌کند.
 
 > **G55 (دور ۲۷): نقشهٔ دانش از کد ساخته می‌شود، نه از حافظه.** صفحهٔ اصلی مخزن
 > ادعا می‌کند «هر دکمه، هر endpoint، هر جدول» را نشان می‌دهد؛ چنین ادعایی فقط وقتی

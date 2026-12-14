@@ -2,12 +2,12 @@
   "counts": {
     "client_features": 18,
     "contract_paths": 145,
-    "gates": 55,
+    "gates": 56,
     "modules": 23,
     "operations": 167,
     "studio_pages": 15,
     "tables": 65,
-    "test_files": 326
+    "test_files": 327
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
@@ -688,6 +688,13 @@
       "mutation": "M121",
       "name": "KNOWLEDGE_MAP_CURRENT",
       "tests": "۳"
+    },
+    {
+      "file": "mp-app/studio/tests/brandGate.test.ts",
+      "id": "G56",
+      "mutation": "M122",
+      "name": "BRAND_SINGLE_SOURCE",
+      "tests": "۴"
     }
   ],
   "member_routes": [
@@ -7762,6 +7769,6 @@
   "tests": {
     "backend": 201,
     "client": 30,
-    "studio": 95
+    "studio": 96
   }
 }

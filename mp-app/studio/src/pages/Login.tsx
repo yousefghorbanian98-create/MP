@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { ThunderboltFilled } from "@ant-design/icons";
 import { digitsOnly } from "../lib/digits";
 import { requestOtp } from "../lib/session";
 import { useAuth } from "../auth/AuthContext";
 import { LiquidGlass } from "../components/LiquidGlass";
+import { BrandMark } from "../components/brand/BrandMark";
 import { useGlassPointer } from "../lib/liquidGlass";
 
 /**
@@ -62,12 +62,7 @@ export function Login() {
     <main ref={glassRoot} dir="rtl" className="mp-app flex min-h-screen items-center justify-center px-4 py-10">
       <section className="w-full max-w-[420px]" aria-labelledby="login-title">
         <header className="mb-6 flex flex-col items-center text-center">
-          <span
-            aria-hidden="true"
-            className="mp-brand-mark mb-4 grid h-14 w-14 place-items-center rounded-full bg-[linear-gradient(140deg,#b06bff_0%,#7c3aed_55%,#4f46e5_100%)] text-2xl text-white"
-          >
-            <ThunderboltFilled />
-          </span>
+          <BrandMark size="lg" className="mb-4" />
           <h1 id="login-title" className="text-[1.75rem] font-bold leading-tight tracking-[-0.02em]">
             ورود به Muscle Paradise
           </h1>

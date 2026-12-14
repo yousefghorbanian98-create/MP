@@ -20,6 +20,7 @@ import type { PageId } from "../stores/appStore";
 import { navigateToPage, parseStudioRoute, useStudioLocation } from "../lib/navigation";
 import { useAuth } from "../auth/AuthContext";
 import { useMotionPreset } from "../lib/motion";
+import { BrandLockup } from "./brand/BrandMark";
 
 /**
  * آیکون‌ها SVG‌اند، نه کاراکتر.
@@ -80,14 +81,9 @@ export function Sidebar() {
       است؛ کلاس‌های `lg:` همان چیدمان قبلی را برمی‌گردانند.
     */
     <aside className="glass-card flex w-full flex-col gap-2 p-4 lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] lg:w-56">
-      <div className="mb-6 hidden items-center gap-3 px-2 lg:flex">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/20 text-lg text-primary-light shadow-glow">
-          MP
-        </div>
-        <div>
-          <p className="text-sm font-bold">Muscle Paradise</p>
-          <p className="text-xs text-ink-dim">پنل مربی / مدیر</p>
-        </div>
+      {/* نشان برند از یک منبع می‌آید (T-28). پیش‌تر حرف «MP» روی کاشی بنفش بود. */}
+      <div className="mb-6 hidden px-2 lg:block">
+        <BrandLockup subtitle="پنل مربی / مدیر" />
       </div>
 
       {/*
@@ -125,13 +121,12 @@ export function Sidebar() {
       </nav>
 
       <div className="mt-2 lg:mt-auto">
-        <div className="glass-card hidden p-3 text-xs text-ink-dim lg:block">
-          <div className="mb-1 flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-primary animate-pulse-soft motion-reduce:animate-none" />
-            <span>همه‌چیز فعال است</span>
-          </div>
-          <p>داده‌ها به‌طور زنده به‌روز می‌شوند</p>
-        </div>
+        {/*
+          T-29: این کاشی پیش‌تر می‌گفت «همه‌چیز فعال است» و «داده‌ها به‌طور زنده
+          به‌روز می‌شوند». هیچ منبعی این دو را نمی‌سنجید و صفحه با وب‌سوکت زنده
+          نبود؛ یک چراغ سبزِ همیشه‌روشن بود. حذف شد، نه بازنویسی: کارت تزئینی
+          بدون داده، طبق DESIGN.md §۷ همان چیزی است که نباید باشد.
+        */}
         <button
           type="button"
           className="mt-2 w-full rounded-xl px-3 py-2 text-right text-sm text-ink-dim hover:bg-surface/70 hover:text-ink"

@@ -435,14 +435,14 @@ diff <(cd /tmp/z1/mp-inv-redo/HANDOFF && find . -type f | sort) <(cd /tmp/z2/HAN
 |---|---|---|---|---|
 | **T-26** ✅ | BM-01: ساخت `DESIGN.md` + `preview.html` از الگوی VoltAgent/awesome-design-md + google-labs-code/design-md؛ ثبت در README/AGENTS.md | `mp-app/studio/DESIGN.md`, `mp-app/studio/preview.html` | فایل‌ها + لینک + ۹ بخش spec | — |
 | **T-27** ✅ | BM-02: Token unification (پاکسازی هاردکد + semantic surfaces + rename `emerald-*`) | `mp-app/shared/design-tokens.json`, `tailwind.config.js`, `src/styles/index.css`, `app_theme.g.dart` | grep ۰ + gen flutter بدون خطا | T-26 |
-| **T-28** | BM-03: کامپوننت `BrandMark` واحد و جایگزین badge پراکنده | `src/components/brand/BrandMark.tsx` (جدید), `Login.tsx`, `Sidebar.tsx`, `App.tsx` | یک منبع + grep ۰ | T-27 |
-| **T-29** | BM-04: پاکسازی کپی کلیشه‌ای به لحن محصول | `src/pages/*.tsx`, `src/App.tsx` | لیست رشته‌های تزئینی = ۰ | — |
+| **T-28** ✅ | BM-03: کامپوننت `BrandMark` واحد و جایگزین badge پراکنده | `src/components/brand/BrandMark.tsx` (جدید), `Login.tsx`, `Sidebar.tsx`, `App.tsx` | یک منبع + grep ۰ | T-27 |
+| **T-29** ✅ | BM-04: پاکسازی کپی کلیشه‌ای به لحن محصول | `src/pages/*.tsx`, `src/App.tsx` | لیست رشته‌های تزئینی = ۰ | — |
 | **T-30** | BM-05: vendored TechText + `BrandWordmark` در Login (تنظیمات بخش 6.1) + reduced-motion + aria-label | `src/components/brand/TechText.tsx`, `BrandWordmark.tsx`, `Login.tsx` | acceptance criteria بخش 7.1 | T-27, T-26 |
 | **T-31** | BM-06: KPI count-up برای دادهٔ واقعی (NumberTicker) + null ⇒ «نامعلوم» | `src/components/KpiCard.tsx`, `Dashboard.tsx` | تست null (بدون animate) | T-27 |
 | **T-32** | BM-07: سه سطح elevation + کلاس‌های `.mp-surface*` | `src/styles/index.css` | تست بصری قبل/بعد | T-27 |
 | **T-33** | BM-08: Motion tiers T1/T2/T3 در `motion.ts` + حذف duration/ease دستی | `src/lib/motion.ts`, صفحه‌ها | motionRespect سبز | — |
 | **T-34** | BM-09: reduced-motion + a11y wordmark (aria-label, focus, contrast) | `Login.tsx`, `index.css` | axe inventory بدون regression | T-30 |
-| **T-35** | BM-10: قانون «۱ signature در هر صفحه» + چک‌لیست PR | `AGENTS.md`/`MASTER-HANDOFF.md` + PR template | متن قانون + یک نمونه evidence | — |
+| **T-35** ✅ | BM-10: قانون «۱ signature در هر صفحه» + چک‌لیست PR | `AGENTS.md`/`MASTER-HANDOFF.md` + PR template | متن قانون + یک نمونه evidence | — |
 | **T-36** | Flutter parity: `motion.dart` + `gen_flutter_theme.py` از توکن مشترک (همسان‌سازی معنا، نه جلوه) | `mp-app/client/lib/src/theme/*` | خروجی تولیدشده + diff | T-27, T-23 |
 | **T-37** | (اختیاری/Phase 5) Landing hero با GetLayers/21st/animmaster — فقط یک hero + CTA + proof | `src/pages/Landing*` (در صورت وجود) | build + bundle impact کنترل‌شده | T-26..T-35 |
 | **T-38** | (اختیاری/آینده) WebGPU signature (vgpu) — فقط با fallback static و budget | — | — | پس از T-37 |
@@ -465,7 +465,7 @@ diff <(cd /tmp/z1/mp-inv-redo/HANDOFF && find . -type f | sort) <(cd /tmp/z2/HAN
 | موج | آیتم‌ها | ریسک | معیار خروج |
 |---|---|---|---|
 | **۴.۰ — Foundation** | T-26, T-27 | کم | DESIGN.md + preview.html + token grep ۰ |
-| **۴.۱ — Brand consistency** | T-28, T-29, T-35 | کم | BrandMark واحد + کپی پاک + قانون PR |
+| **۴.۱ — Brand consistency** | T-28 ✅, T-29 ✅, T-35 ✅ | کم | BrandMark واحد + کپی پاک + قانون PR — انجام‌شده؛ شاهد گیت G56 |
 | **۴.۲ — Signature** | T-30, T-34 | متوسط | Login wordmark + a11y + reduced-motion سبز |
 | **۴.۳ — Data & surfaces** | T-31, T-32, T-33 | متوسط | KPI count-up + ۳ سطح + motion tiers |
 | **۴.۴ — Parity/Optional** | T-36, T-37, T-38 | — | فقط پس از `D-1…D-6` و budget |
@@ -497,7 +497,7 @@ VISUAL DELTA: success بنفش (#C084FC) → سبز (#34D399) — ۲ نقطه؛ 
 
 - **بدهی باقی‌مانده (عمدی، خارج از دامنهٔ T-27):** ۸۳ کلاس رنگ خام (`rose`/`amber`/`red`/`sky`/`green`) در `src` مانده‌اند. تبدیل آن‌ها به `danger`/`warning`/`info` تغییر معنایی و بصری دارد، پس با D-6 یک‌جا انجام نشد؛ سقف G54 آن‌ها را نگه می‌دارد.
 - **آنچه سنجیده نشد:** `preview.html` در مرورگر باز و دیده نشد؛ فقط build و import توکن تست شد. `liquid-glass.css` (مفهوم بصری جدا) به توکن وصل نشد.
-- **اقدام بعدی:** Wave 4.1 — T-28 (`BrandMark` واحد)، T-29 (کپی)، T-35 (قانون ۱ امضا + PR).
+- **اقدام بعدی:** Wave 4.2 — T-30 (wordmark در Login) و T-34 (a11y/reduced-motion). Wave 4.1 (T-28/T-29/T-35) انجام شد؛ شاهد: گیت G56 `BRAND_SINGLE_SOURCE`.
 
 ---
 

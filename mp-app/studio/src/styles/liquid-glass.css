@@ -591,8 +591,11 @@ body:has(.mp-app) {
   display: none;
 }
 
-/* نشان برند — درخشش ملایم و پیوسته. */
+/* نشان برند — یک منبع (T-28): گرادیان و رنگ این‌جا، شکل در BrandMark.tsx.
+   گرادیان پیش‌تر در سه فایل JSX تکرار شده بود؛ حالا فقط این‌جاست. */
 .mp-brand-mark {
+  background: linear-gradient(140deg, #b06bff 0%, #7c3aed 55%, #4f46e5 100%);
+  color: #fff;
   animation: lg-brand-glow 6s ease-in-out infinite alternate;
 }
 @keyframes lg-brand-glow {

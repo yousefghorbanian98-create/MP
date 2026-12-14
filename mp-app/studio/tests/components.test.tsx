@@ -21,13 +21,16 @@ describe("UI components", () => {
     expect(screen.queryByText(/نسبت به هفتهٔ قبل/)).toBeNull();
   });
 
-  it("renders Sidebar navigation and guards its pulse indicator for reduced motion", () => {
+  it("renders Sidebar with one brand mark and no unbacked status claim (T-28/T-29)", () => {
+    // ۲۰۲۶-۱۲-۱۴: چراغ «همه‌چیز فعال است» حذف شد چون هیچ چیزی آن را نمی‌سنجید؛
+    // جای آن، نشان برند باید از یک منبع بیاید.
     const { container } = render(<Sidebar />);
     expect(screen.getByText("داشبورد")).toBeTruthy();
     expect(screen.getByText("اعضا")).toBeTruthy();
     expect(screen.getByText("Muscle Paradise")).toBeTruthy();
-    const pulse = container.querySelector(".animate-pulse-soft");
-    expect(pulse?.className.split(/\s+/)).toContain("motion-reduce:animate-none");
+    expect(container.querySelector(".mp-brand-mark")).toBeTruthy();
+    expect(container.querySelector(".animate-pulse-soft")).toBeNull();
+    expect(screen.queryByText("همه‌چیز فعال است")).toBeNull();
   });
 
   it("disables the skeleton pulse under prefers-reduced-motion", () => {
