@@ -1,4 +1,4 @@
-import { fetchJp7Trend } from "../lib/api";
+import { fetchJp7Trend, type Jp7Trend } from "../lib/api";
 import { fa, useApi } from "../lib/useApi";
 
 /**
@@ -52,12 +52,14 @@ function Sparkline({ values }: { values: number[] }) {
   );
 }
 
-export function Jp7TrendPanel({ memberId }: { memberId: number }) {
-  const { data, loading, error, needsSession } = useApi(
-    (s) => fetchJp7Trend(memberId, undefined, s),
-    [memberId],
-  );
-
+/**
+ * نمای فقط‌نمایشی پنل — حالت‌های loading/error عمداً این‌جا نیستند.
+ *
+ * صفحهٔ `Assessment` خودش `fetchJp7Trend` را صدا می‌زند تا این حالت‌ها در
+ * سطح صفحه دیده شوند و همان‌جا هم مدیریت شوند؛ این کامپوننت فقط یک بار
+ * داده دریافت می‌کند و آن را با `Jp7TrendPanel` به اشتراک می‌گذارد.
+ */
+export function Jp7TrendCard({ data, needsSession }: { data: Jp7Trend | null; needsSession: boolean }) {
   const interp = data?.interpretation;
   const meta = statusMap[interp?.status ?? "insufficient"];
 
@@ -74,12 +76,6 @@ export function Jp7TrendPanel({ memberId }: { memberId: number }) {
       </div>
 
       {needsSession && <p className="text-sm text-ink-dim">برای دیدن روند، وارد شوید.</p>}
-      {loading && <p className="text-sm text-ink-dim">در حال محاسبه…</p>}
-      {error && (
-        <p className="rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger" role="alert">
-          {error}
-        </p>
-      )}
 
       {data && (
         <>
@@ -182,5 +178,25 @@ export function Jp7TrendPanel({ memberId }: { memberId: number }) {
         </>
       )}
     </section>
+  );
+}
+
+/** پوستهٔ دریافت‌کننده برای مصرف مستقیم (`<Jp7TrendPanel memberId={…} />`). */
+export function Jp7TrendPanel({ memberId }: { memberId: number }) {
+  const { data, loading, error, needsSession } = useApi(
+    (s) => fetchJp7Trend(memberId, undefined, s),
+    [memberId],
+  );
+
+  return (
+    <>
+      {loading && <p className="text-sm text-ink-dim">در حال محاسبه…</p>}
+      {error && (
+        <p className="rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger" role="alert">
+          {error}
+        </p>
+      )}
+      <Jp7TrendCard data={data} needsSession={needsSession} />
+    </>
   );
 }

@@ -170,6 +170,9 @@ describe("Assessment page", () => {
     render(<Assessment />);
 
     await waitFor(() => expect(screen.getByText(/روند چین‌های پوستی/)).toBeTruthy());
-    expect(String(fetchMock.mock.calls[0][0])).toContain("/assessments/jp7/member/5/trend");
+    // صفحه خودش روند را می‌گیرد؛ پنل‌های دیگر هم درخواست دارند، پس ترتیب مهم نیست.
+    expect(fetchMock.mock.calls.map((c) => String(c[0]))).toContainEqual(
+      expect.stringContaining("/assessments/jp7/member/5/trend"),
+    );
   });
 });
