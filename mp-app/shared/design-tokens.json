@@ -1,13 +1,18 @@
 {
   "name": "Muscle Paradise",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Design tokens مشترک بین MP Studio (React) و MP Client (Flutter)",
   "color": {
     "background": "#08060D",
     "surface": "#15121E",
+    "surfaceBase": "#08060D",
+    "surfaceRaised": "#15121E",
+    "surfaceOverlay": "#1E1A2A",
     "surfaceGlass": "rgba(21, 18, 30, 0.55)",
     "border": "rgba(168, 85, 247, 0.20)",
     "borderStrong": "rgba(185, 140, 255, 0.60)",
+    "strokeSubtle": "rgba(168, 85, 247, 0.20)",
+    "strokeStrong": "rgba(185, 140, 255, 0.60)",
     "primary": "#A855F7",
     "primaryDark": "#8B3DFF",
     "primaryLight": "#C084FC",
@@ -17,7 +22,21 @@
     "textSecondary": "#A9A2BC",
     "danger": "#FF6B9D",
     "warning": "#FFC857",
-    "info": "#4DE8FF"
+    "info": "#4DE8FF",
+    "success": "#34D399",
+    "successSoft": "#6EE7B7",
+    "successDeep": "#10B981",
+    "successPale": "#A7F3D0"
+  },
+  "gradient": {
+    "brand": {
+      "from": "#A855F7",
+      "to": "#4DE8FF"
+    },
+    "accent": {
+      "from": "#FFD700",
+      "to": "#FDE68A"
+    }
   },
   "typography": {
     "fontFamily": "Vazirmatn Variable, Vazirmatn, system-ui, sans-serif",
@@ -40,11 +59,18 @@
     "lg": 16,
     "full": 999
   },
+  "elevation": {
+    "raised": "0 8px 32px rgba(2, 6, 12, 0.45)",
+    "overlay": "0 24px 64px rgba(2, 6, 12, 0.60)"
+  },
   "motion": {
     "fast": 150,
     "base": 250,
     "slow": 450,
     "spring": "stiffness 260, damping 24"
   },
-  "_palette_source": "پالت بیرونی از بستهٔ طراحی `Eminem.zip` (شاخهٔ main مخزن Chat2DB) — تصمیم مالک D-6. هستهٔ برند در آن بسته بنفش/سیان است (#7e14ff، #00ffe7، #ffd700) روی پس‌زمینهٔ تقریباً مشکی؛ روشنایی‌ها کمی بالا برده شد تا دروازهٔ کنتراست AA رد نشود (primary #7e14ff فقط ۳٫۲۹:۱ بود، متن تیره روی دکمه ۴٫۵:۱ لازم دارد ⇒ #A855F7 = ۵٫۰۹:۱)."
+  "_palette_source": "پالت بیرونی از بستهٔ طراحی `Eminem.zip` (شاخهٔ main مخزن Chat2DB) — تصمیم مالک D-6. هستهٔ برند در آن بسته بنفش/سیان است (#7e14ff، #00ffe7، #ffd700) روی پس‌زمینهٔ تقریباً مشکی؛ روشنایی‌ها کمی بالا برده شد تا دروازهٔ کنتراست AA رد نشود (primary #7e14ff فقط ۳٫۲۹:۱ بود، متن تیره روی دکمه ۴٫۵:۱ لازم دارد ⇒ #A855F7 = ۵٫۰۹:۱).",
+  "_semantic_additions": "نسخهٔ ۱٫۱٫۰ (T-27، Wave 4.0): سطوح معنایی (surfaceBase/Raised/Overlay)، خط معنایی (strokeSubtle/Strong، همان مقدار border/borderStrong برای سازگاری)، و خانوادهٔ success که جای کلاس‌های خام `emerald-*` در Studio را می‌گیرد. مقدارها عیناً همان ظاهر امروز را نگه می‌دارند (emerald-400/300/500/200 ⇒ success/Soft/Deep/Pale)، پس تصمیم D-6 دست‌نخورده می‌ماند.",
+  "_visual_delta": "T-27 یک تغییر بصری عمدی دارد، نه صفر: در Tailwind نسخهٔ ۱٫۰٫۰ نام `success` به `primaryLight` (#C084FC، بنفش) alias شده بود. حالا `success` رنگ معنایی سبز است (`#34D399`). دو مصرف‌کنندهٔ قبلی ظاهرشان عوض شد: (۱) توست موفقیت در `src/components/Feedback.tsx` (مرز/زمینهٔ بنفش → سبز)، (۲) badge وضعیت تأیید در `src/pages/Shop.tsx` (متن بنفش → سبز). هر ۳۹ کلاس `emerald-*` بدون تغییر ظاهر ماندند. سبز انتخاب شد چون ۳۹ نقطهٔ موفقیت از قبل سبز بودند و نام بنفش با معنای success نمی‌خواند.",
+  "_gradient_note": "گرادیان‌ها در Studio فقط از این مقادیر ساخته می‌شوند (brand-radial/accent-radial). نام قبلی `emerald-radial` با پالت بنفش نمی‌خواند و حذف شد."
 }

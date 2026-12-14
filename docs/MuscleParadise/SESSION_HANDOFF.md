@@ -2,6 +2,24 @@
 
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
 
+## Wave 4.0 (T-26/T-27) — قرارداد طراحی + یکسان‌سازی توکن (۲۰۲۶-۱۲-۱۴)
+
+```text
+T-26: DONE — mp-app/studio/DESIGN.md (۱۰ بخش) + mp-app/studio/preview.html + لینک در AGENTS.md/README
+T-27: DONE — emerald-* = 0 · رنگ خام Tailwind 122 → 83 · سقف G54 پایین آمد
+BUILD: npm run build = 0 · TEST: design-tokens + rawPaletteGate = 15/15 · flutter tokens --check = pass
+VISUAL DELTA: success از بنفش (#C084FC) به سبز (#34D399) رفت — ۲ نقطه (toast, Shop badge)
+```
+
+- **چه ساخته شد:** `mp-app/studio/DESIGN.md` قرارداد استودیو است (سطوح، رنگ، تایپ/فاصله، حرکت، تعامل، لحن، RTL/a11y، مرز فنی، تعریف انجام‌شده) و `mp-app/studio/preview.html` همان توکن‌ها را از `mp-app/shared/design-tokens.json` **import** می‌کند؛ عدد دستی در صفحه نیست، پس سند کهنه نمی‌شود. `AGENTS.md` (گام ۵) و `mp-app/studio/README.md` خواندن آن را الزام می‌کنند.
+- **توکن تازه (نسخهٔ ۱٫۱٫۰):** `surfaceBase/Raised/Overlay`، `strokeSubtle/Strong`، `success/Soft/Deep/Pale`، `gradient.brand/accent`، `elevation.raised/overlay`. در Tailwind: `surface-base|raised|overlay`، `stroke-subtle|strong`، `success.*`، `shadow-raised|overlay`، `brand-radial`/`accent-radial`/`shimmer`.
+- **چه چیزی حذف شد:** نام `emerald-radial` (با پالت بنفش نمی‌خواند) و ۵ مقدار سبزِ پالت قدیم + یک `#f3f6f8` از `src/styles/index.css`. کلاس‌های `emerald-200/300/400/500` در ۱۶ فایل با `success-pale/soft`/`success`/`success-deep` عوض شدند؛ مقدار رنگ عیناً همان قبلی است، پس D-6 (حفظ پالت) دست‌نخورده ماند. `primary`/`accent`/`danger`/`warning`/`info` هیچ تغییر نکردند.
+- **⚠ یک تغییر بصری عمدی (اصلاح ادعای قبلی):** گزارش اول این موج گفت «ظاهر بدون تغییر ماند»؛ این برای ۳۹ کلاس `emerald-*` درست بود، اما برای نام `success` نه. در `tailwind.config.js` نسخهٔ ۱٫۰٫۰، `success` به `primaryLight` (`#C084FC`، **بنفش**) alias شده بود. با آبجکت‌شدن `success.*`، آن دو نقطهٔ قدیمی سبز شدند: (۱) توست موفقیت در `src/components/Feedback.tsx:60` (مرز/زمینهٔ بنفش → سبز)، (۲) badge وضعیت تأیید در `src/pages/Shop.tsx:502` (متن بنفش → سبز). سبز انتخاب شد چون ۳۹ نقطهٔ موفقیتِ دیگر از قبل سبز بودند؛ مقدار بنفش برای نام «success» نادرست بود. ثبت‌شده در `mp-app/shared/design-tokens.json` (`_visual_delta`)، `mp-app/studio/DESIGN.md` §۱٫۴ و §۳، و §۱۳-۵ همین TODO. اگر مالک ظاهر بنفش را بخواهد، برگشت یک تغییر کوچک است: یک توکن بنفش تازه + بازگرداندن همان دو نقطه.
+- **گیت:** `PINNED_TOTAL` در `tests/rawPaletteGate.test.ts` از ۱۲۲ به **۸۳** آمد (ratchet فقط پایین می‌رود). بدهی باقی‌مانده: ۸۳ کلاس `rose`/`amber`/`red`/`sky`/`green` که تبدیلشان تغییر معنایی دارد و در T-27 عمداً انجام نشد.
+- **سند بالادستی:** بند ۷ `docs/MuscleParadise/design/DESIGN.md` که «shadcn/ui» می‌گفت با واقعیت (Ant Design 5) هم‌سو شد.
+- **سنجش واقعی:** `npm ci` + `npm run build` (exit 0)، `vitest` روی دو تست توکن/پالت (۱۵/۱۵ pass)، `python3 scripts/gen_flutter_theme.py --check` pass. **دیده نشد:** `preview.html` در مرورگر باز نشد؛ فقط build و import بررسی شد.
+- **اقدام بعدی:** Wave 4.1 — T-28 (`BrandMark`)، T-29 (کپی)، T-35 (قانون ۱ امضا). T-36 (parity فلاتر) به `motion.dart` نیاز دارد.
+
 ## PER-04/PER-05 روی `/member` با نشست واقعی — overall 85.6، G3 pass (۲۰۲۶-۱۲-۱۴)
 
 ```text

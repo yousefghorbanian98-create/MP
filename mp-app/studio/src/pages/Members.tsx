@@ -341,7 +341,7 @@ genderFilter === t.key
                 {readbackNote && (
                   <span
                     data-testid="member-save-note"
-                    className={`text-[11px] ${saveState === "saved" ? "text-emerald-300" : "text-gold"}`}
+                    className={`text-[11px] ${saveState === "saved" ? "text-success-soft" : "text-gold"}`}
                   >
                     {readbackNote}
                   </span>
@@ -372,7 +372,7 @@ genderFilter === t.key
                 </button>
               </div>
               {genMsg && (
-                <p className="rounded-lg bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
+                <p className="rounded-lg bg-success-deep/10 px-3 py-2 text-xs text-success-soft">
                   {genMsg}
                 </p>
               )}

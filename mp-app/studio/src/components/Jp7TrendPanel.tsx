@@ -11,7 +11,7 @@ import { fa, useApi } from "../lib/useApi";
  */
 
 const statusMap: Record<string, { label: string; cls: string; bar: string }> = {
-  decreasing: { label: "کاهش", cls: "pill-green", bar: "bg-emerald-400" },
+  decreasing: { label: "کاهش", cls: "pill-green", bar: "bg-success" },
   increasing: { label: "افزایش", cls: "pill-gold", bar: "bg-amber-400" },
   stable: { label: "بدون تغییر", cls: "pill-gold", bar: "bg-sky-400" },
   insufficient: { label: "داده ناکافی", cls: "pill-red", bar: "bg-rose-400" },
@@ -93,7 +93,7 @@ export function Jp7TrendCard({ data, needsSession }: { data: Jp7Trend | null; ne
                   <p className="text-[11px] text-ink-dim">تغییر کل</p>
                   <p
                     className={`text-lg font-bold ${
-                      data.trend.delta_mm < 0 ? "text-emerald-300" : "text-amber-300"
+                      data.trend.delta_mm < 0 ? "text-success-soft" : "text-amber-300"
                     }`}
                     dir="ltr"
                   >

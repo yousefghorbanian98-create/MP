@@ -52,7 +52,8 @@
 - لمس: هدف ≥۴۸dp؛ بازخورد لمسی (haptic) فقط برای اکشن‌های اصلی (تأیید/پرداخت).
 
 ## ۷. استودیو (وب) — قواعد سخت
-- shadcn/ui + Tailwind + Framer Motion (D-005)؛ **DaisyUI هم‌زمان نصب نشود** (تعارض سبک).
+- **قرارداد تفصیلی و توکن‌ها: `mp-app/studio/DESIGN.md` + `mp-app/studio/preview.html`** (T-26).
+- سیستم کنترل: **Ant Design 5** (`ConfigProvider` + `direction="rtl"` + `fa_IR`)؛ شادcn یک مدل مالکیت است، نه وابستگی (تعارض مستنداتی قدیمی در همین بند رفع شد). Tailwind + Framer Motion برای چیدمان و حرکت. **DaisyUI هم‌زمان نصب نشود** (تعارض سبک).
 - مرجع کامپوننت‌های پولیش: Skiper UI (رایگان) + Vengeance UI (رایگان/GitHub) — فقط با ذکر منبع و رعایت E12.
 - چک‌لیست نهایی هر PR وب: `web-interface-guidelines.checklist.md` (همین پوشه).
 

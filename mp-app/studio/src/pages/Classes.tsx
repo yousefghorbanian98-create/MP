@@ -129,7 +129,7 @@ export function Classes() {
                   <p>
                     ظرفیت {fa(c.capacity)} · تأییدشده {fa(c.confirmed)} · انتظار {fa(c.waitlisted)}
                   </p>
-                  <p className={full ? "text-gold" : "text-emerald-300"}>
+                  <p className={full ? "text-gold" : "text-success-soft"}>
                     {full ? "ظرفیت پر — فقط لیست انتظار" : `${fa(c.seats_left)} جای خالی`}
                   </p>
                   <div className="mt-2 flex items-center gap-1">
@@ -155,7 +155,7 @@ export function Classes() {
                       data-testid={`booking-status-${c.id}`}
                       className={
                         bookingResult.result.status === "confirmed"
-                          ? "mt-1 text-emerald-300"
+                          ? "mt-1 text-success-soft"
                           : "mt-1 text-gold"
                       }
                     >
@@ -201,7 +201,7 @@ export function Classes() {
               <div key={row.checkin_id} className="px-5 py-3 text-xs" data-testid={`checkin-${row.checkin_id}`}>
                 <div className="flex items-center justify-between gap-2">
                   <p className="truncate font-semibold">{row.member_name || `عضو #${fa(row.member_id)}`}</p>
-                  <span className={accepted ? "text-emerald-300" : "text-danger"}>
+                  <span className={accepted ? "text-success-soft" : "text-danger"}>
                     {accepted
                       ? row.is_open
                         ? "در باشگاه (باز)"

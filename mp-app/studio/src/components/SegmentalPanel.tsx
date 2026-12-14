@@ -41,8 +41,8 @@ const BAND_FA: Record<string, string> = {
 };
 
 const BAND_COLOR: Record<string, string> = {
-  normal: "text-emerald-300",
-  adequate: "text-emerald-300",
+  normal: "text-success-soft",
+  adequate: "text-success-soft",
   elevated: "text-amber-300",
   high: "text-amber-300",
   low: "text-amber-300",
@@ -152,7 +152,7 @@ export function SegmentalPanel() {
           {error}
         </p>
       )}
-      {notice && <p className="text-[11px] text-emerald-300">{notice}</p>}
+      {notice && <p className="text-[11px] text-success-soft">{notice}</p>}
       {loading && <p className="text-xs text-ink-dim">در حال بارگذاری…</p>}
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">

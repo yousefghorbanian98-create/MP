@@ -226,7 +226,7 @@ export function Nutrition() {
       <div className="glass-card space-y-3 p-5">
         <h3 className="font-semibold">ثبت وعده</h3>
 
-        {msg && <p className="rounded-lg bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">{msg}</p>}
+        {msg && <p className="rounded-lg bg-success-deep/10 px-3 py-2 text-xs text-success-soft">{msg}</p>}
         {err && (
           <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-300" role="alert">
             {err}

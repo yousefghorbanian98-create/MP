@@ -211,7 +211,7 @@ export function PaymentPanel() {
         <div className="space-y-2 rounded-lg bg-surface/60 p-3 text-xs">
           <p>
             تراکنش #{tx.id} — مبلغ <b>{fmt(tx.amount_rial)}</b> ریال · وضعیت:{" "}
-            <b className={tx.status === "paid" ? "text-emerald-400" : "text-ink"}>{tx.status}</b>
+            <b className={tx.status === "paid" ? "text-success" : "text-ink"}>{tx.status}</b>
           </p>
           {tx.reference_id && <p className="text-ink-dim">کد پیگیری: {tx.reference_id}</p>}
 
@@ -253,14 +253,14 @@ export function PaymentPanel() {
             <button
               onClick={() => void loadReceipt()}
               disabled={busy}
-              className="rounded-lg border border-emerald-500/40 px-3 py-1.5 text-emerald-300 disabled:opacity-50"
+              className="rounded-lg border border-success-deep/40 px-3 py-1.5 text-success-soft disabled:opacity-50"
             >
               نمایش رسید
             </button>
           )}
 
           {receipt && (
-            <div className="mt-2 rounded-lg border border-emerald-500/30 p-3 text-[11px] leading-6">
+            <div className="mt-2 rounded-lg border border-success-deep/30 p-3 text-[11px] leading-6">
               <p className="font-bold">{receipt.status === "refunded" ? "رسید بازگشت وجه" : "رسید پرداخت"} #{receipt.payment_id}</p>
               <p>مبلغ: {fmt(receipt.amount_rial)} ریال</p>
               <p>کد پیگیری پرداخت: {receipt.reference_id}</p>

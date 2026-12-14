@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MP Studio — پیش‌نمایش توکن‌های طراحی</title>
+    <!--
+      پیش‌نمایش زندهٔ توکن‌ها (T-26 / BM-01).
+      عدد صفر دستی نوشته نشده: همه‌چیز از mp-app/shared/design-tokens.json خوانده می‌شود،
+      پس اگر توکن عوض شود این صفحه هم عوض می‌شود و «سندِ کهنه» ساخته نمی‌شود.
+      اجرا: cd mp-app/studio && npm run dev → /preview.html
+    -->
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px;
+        font-family: "Vazirmatn Variable", Vazirmatn, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1 {
+        font-size: 32px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 40px 0 12px;
+        font-weight: 600;
+      }
+      p.hint {
+        margin: 0 0 24px;
+        opacity: 0.7;
+        font-size: 13px;
+      }
+      .grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      }
+      .swatch {
+        border-radius: 12px;
+        border: 1px solid var(--swatch-border);
+        overflow: hidden;
+      }
+      .swatch .chip {
+        height: 64px;
+      }
+      .swatch .meta {
+        padding: 8px 10px;
+        font-size: 12px;
+        line-height: 1.7;
+      }
+      .swatch code {
+        opacity: 0.65;
+        unicode-bidi: isolate;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: flex-end;
+      }
+      .bar {
+        background: var(--brand);
+        border-radius: 4px;
+      }
+      .card {
+        border-radius: 16px;
+        padding: 16px;
+        width: 220px;
+      }
+      .signature {
+        background: linear-gradient(120deg, var(--brand), var(--info));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 13px;
+        width: 100%;
+        max-width: 640px;
+      }
+      th,
+      td {
+        text-align: start;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--stroke-subtle);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>توکن‌های طراحی MP Studio</h1>
+    <p class="hint">
+      همهٔ مقادیر از <code>mp-app/shared/design-tokens.json</code> خوانده می‌شوند — نسخهٔ
+      <span id="version"></span>. قرارداد کامل: <code>DESIGN.md</code>.
+    </p>
+
+    <h2>۱. رنگ</h2>
+    <div class="grid" id="colors"></div>
+
+    <h2>۲. سطوح و ارتفاع</h2>
+    <div class="row" id="surfaces"></div>
+
+    <h2>۳. تایپوگرافی</h2>
+    <div id="type"></div>
+
+    <h2>۴. فاصله و شعاع</h2>
+    <div class="row" id="spacing"></div>
+    <div class="row" id="radius" style="margin-top: 16px"></div>
+
+    <h2>۵. حرکت</h2>
+    <table id="motion"></table>
+
+    <h2>۶. نقشهٔ معنایی (جایگزینی رنگ خام)</h2>
+    <table id="semantic"></table>
+
+    <!-- منطق در یک ماژول TS است؛ همان ماژولی که توکن مشترک را می‌خواند. -->
+    <script type="module" src="/src/preview/tokenPreview.ts"></script>
+  </body>
+</html>

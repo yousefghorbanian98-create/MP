@@ -89,7 +89,7 @@ export function ProgramReviewActions({
           data-testid="program-action-result"
           className={
             serverStatus === "approved"
-              ? "text-[11px] text-emerald-300"
+              ? "text-[11px] text-success-soft"
               : serverStatus === "rejected"
                 ? "text-[11px] text-gold"
                 : "text-[11px] text-rose-300"

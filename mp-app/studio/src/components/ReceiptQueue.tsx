@@ -100,7 +100,7 @@ export function ReceiptQueue() {
       {result && (
         <p
           data-testid={`review-result-${result.id}`}
-          className={result.action === "approve" ? "mt-3 text-xs text-emerald-300" : "mt-3 text-xs text-gold"}
+          className={result.action === "approve" ? "mt-3 text-xs text-success-soft" : "mt-3 text-xs text-gold"}
         >
           {result.action === "approve" ? "تأیید ثبت شد" : "رد ثبت شد"} · وضعیت سرور: {result.status} · فقط
           بازخوانی صف تعیین می‌کند ردیف مانده یا رفته است

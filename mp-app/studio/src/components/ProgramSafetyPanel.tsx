@@ -58,7 +58,7 @@ const CARD: Record<SafetyStatus, string> = {
   blocked: "border-danger/40 bg-danger/10 text-danger",
   needs_review: "border-amber-400/40 bg-amber-400/10 text-amber-100",
   unknown: "border-primary/15 bg-surface/70 text-ink-dim",
-  clear: "border-emerald-400/40 bg-emerald-400/10 text-emerald-200",
+  clear: "border-success/40 bg-success/10 text-success-pale",
 };
 
 function Reason({ text, id }: { text: string; id?: string }) {

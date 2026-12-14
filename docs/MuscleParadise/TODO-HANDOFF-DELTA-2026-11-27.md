@@ -169,6 +169,19 @@ cd /home/user/MP && for c in b8f3785 557937f 0d0b62b 8875164 32b8c4f; do
 | **D-5** | ۱۲ فیچر تعاملی (`P3-1..12`) و `container-queries` (`P2-4`) در دامنه‌اند؟ | تغییر دامنهٔ محصول | خارج از دامنه |
 | **D-6** | منبع طراحی خارجی (پالت `Eminem.zip` در شاخهٔ `main` چت۲دی‌بی، `PRC-1` قیمت) پذیرفته می‌شود؟ | مالکیت برند | هیچ تغییری در پالت |
 
+### ۴-۱) پاسخ‌های مالک (۲۰۲۶-۱۲-۱۴)
+
+| # | پاسخ مالک | پیامد |
+|---|---|---|
+| **D-1** | فقط سنجش؛ هیچ گیت تازه‌ای | T-01/T-18/T-21 فقط عدد ثبت می‌کنند؛ شمارهٔ G50 رزرو نمی‌شود |
+| **D-2** | خیر — با تست معمولی اثبات شوند | شمارهٔ M114 رزرو نمی‌شود؛ T-03/T-04 با تست معمولی اثبات می‌شوند |
+| **D-3** | DEFER | T-23 (theme.dart) عقب می‌افتد |
+| **D-4** | CDP خودمان + پروفایل پین‌شده؛ sloplint نه | T-20 با CDP + پروفایل؛ T-24 با slop_scan.py (پیش از این اجرا شده) |
+| **D-5** | خارج از دامنه | T-25 (container-queries) و ۱۲ فیچر تعاملی (P3-1..12) خارج از دامنه |
+| **D-6** | پالت فعلی حفظ شود | هیچ تغییری در پالت؛ امضای برند با TechText + موشن ساخته می‌شود |
+
+> این تصمیمات پاسخ داده شده‌اند؛ آیتم‌های وابستهٔ باز (T-07, T-18, T-20, T-21, T-22, T-25, T-37, T-38) با توجه به پاسخ‌ها به‌روز می‌شوند.
+
 ## ۵) نقص‌های خودِ بسته — با شاهد بازتولیدپذیر
 
 | # | نقص | شاهد | اثر بر اجرا |
@@ -392,3 +405,210 @@ diff <(cd /tmp/z1/mp-inv-redo/HANDOFF && find . -type f | sort) <(cd /tmp/z2/HAN
 قاعدهٔ ثابت: هیچ‌کدام از این پنج، مجوز «شل کردن گیت» نیست. `RELEASE` همچنان NO-GO
 تا وقتی QA دستی و فهرست تعامل‌ها بسته شود.
 
+
+---
+
+## ۱۳) Wave 4 — Brand & Motion World-Class (پیشنهاد `MP-BRAND-MOTION-WORLDCLASS-PROPOSAL.md`، ۲۰۲۶-۱۲-۱۴)
+
+> منبع: `docs/MuscleParadise/MP-BRAND-MOTION-WORLDCLASS-PROPOSAL.md` (v1.0 Draft-for-review).
+> قاعده: هر آیتم اول عدد/baseline می‌سنجد، بعد تغییر می‌دهد؛ هیچ گیتی ضعیف نمی‌شود؛ تصمیم‌های `D-1…D-6` پابرجا.
+> اعداد feasibility/necessity در ستون «رتبه» از ۱ (کم) تا ۱۰ (زیاد) است.
+
+### ۱۳-۱) رتبه‌بندی ۱۰ مورد برتر (feasibility × necessity)
+
+| رتبه | ID | کار | feasibility | necessity | خروجی قابل اندازه‌گیری |
+|---:|---|---|---:|---:|---|
+| 1 | **BM-01** | ساخت `mp-app/studio/DESIGN.md` + `preview.html` (الگو از `VoltAgent/awesome-design-md` + spec `google-labs-code/design-md`) | 9 | 10 | فایل‌ها موجود + لینک در README/AGENTS.md «قبل از هر کار UI، DESIGN.md خوانده شود» |
+| 2 | **BM-02** | Token unification: حذف هاردکدهای متناقض (`index.css` اسکرول‌بار سبز، `emerald-*` naming) + semantic surfaces (`surface.base/raised/overlay`، `stroke.subtle/strong`، `brand.gradient.*`) | 9 | 9 | `grep` رنگ هاردکد جدید = ۰؛ `gen_flutter_theme.py` بدون خطا |
+| 3 | **BM-03** | BrandMark واحد (جایگزین `MP` badge پراکنده در `Login.tsx`/`Sidebar.tsx`/`App.tsx`) | 9 | 8 | یک کامپوننت `src/components/brand/BrandMark.tsx`؛ grep `MP` badge پراکنده = ۰ |
+| 4 | **BM-04** | پاکسازی کپی کلیشه‌ای («ساخته‌شده با عشق به جزئیات» و مانند آن) به لحن محصول | 10 | 7 | لیست رشته‌های تزئینی = ۰ در src |
+| 5 | **BM-05** | Login Wordmark Signature با TechText (vendored از `DavidHDev/react-bits`، MIT) — تنظیمات بخش 6.1 پیشنهاد، `intro="metrics"` یک‌بار | 7 | 9 | wordmark یک‌بار intro؛ hover outline reveal؛ reduced-motion بدون اسکیل؛ aria-label؛ تست‌های login سبز |
+| 6 | **BM-06** | KPI count-up فقط برای دادهٔ واقعی (`magicuidesign/magicui` NumberTicker) + حالت `null` ⇒ «نامعلوم» | 8 | 8 | `KpiCard.tsx` + تست null (بدون animate) |
+| 7 | **BM-07** | سه سطح elevation (`mp-surface`/`raised`/`overlay`) + یک shadow profile در هر لحظه | 8 | 7 | کلاس‌ها در `index.css`؛ تست بصری قبل/بعد |
+| 8 | **BM-08** | Motion tiers T1/T2/T3 فرمال در `src/lib/motion.ts` (بدون `duration/ease` دستی در صفحه‌ها) | 8 | 7 | `motionGate`/`motionRespect` تست‌ها سبز (T-21) |
+| 9 | **BM-09** | reduced-motion + a11y wordmark (`aria-label`، focus ring، contrast ≥ 4.5) | 7 | 9 | axe inventory (T-01) بدون regression؛ Lighthouse/a11y پاس |
+| 10 | **BM-10** | قانون «حداکثر ۱ امضای بصری در هر صفحه» + ممیزی (Anti-AI) | 6 | 8 | چک‌لیست PR template + evidence |
+
+### ۱۳-۲) آیتم‌های TODO (ادامهٔ شماره‌گذاری T-xx)
+
+| ID | اقدام دقیق | فایل هدف | پذیرش | پیش‌نیاز |
+|---|---|---|---|---|
+| **T-26** ✅ | BM-01: ساخت `DESIGN.md` + `preview.html` از الگوی VoltAgent/awesome-design-md + google-labs-code/design-md؛ ثبت در README/AGENTS.md | `mp-app/studio/DESIGN.md`, `mp-app/studio/preview.html` | فایل‌ها + لینک + ۹ بخش spec | — |
+| **T-27** ✅ | BM-02: Token unification (پاکسازی هاردکد + semantic surfaces + rename `emerald-*`) | `mp-app/shared/design-tokens.json`, `tailwind.config.js`, `src/styles/index.css`, `app_theme.g.dart` | grep ۰ + gen flutter بدون خطا | T-26 |
+| **T-28** | BM-03: کامپوننت `BrandMark` واحد و جایگزین badge پراکنده | `src/components/brand/BrandMark.tsx` (جدید), `Login.tsx`, `Sidebar.tsx`, `App.tsx` | یک منبع + grep ۰ | T-27 |
+| **T-29** | BM-04: پاکسازی کپی کلیشه‌ای به لحن محصول | `src/pages/*.tsx`, `src/App.tsx` | لیست رشته‌های تزئینی = ۰ | — |
+| **T-30** | BM-05: vendored TechText + `BrandWordmark` در Login (تنظیمات بخش 6.1) + reduced-motion + aria-label | `src/components/brand/TechText.tsx`, `BrandWordmark.tsx`, `Login.tsx` | acceptance criteria بخش 7.1 | T-27, T-26 |
+| **T-31** | BM-06: KPI count-up برای دادهٔ واقعی (NumberTicker) + null ⇒ «نامعلوم» | `src/components/KpiCard.tsx`, `Dashboard.tsx` | تست null (بدون animate) | T-27 |
+| **T-32** | BM-07: سه سطح elevation + کلاس‌های `.mp-surface*` | `src/styles/index.css` | تست بصری قبل/بعد | T-27 |
+| **T-33** | BM-08: Motion tiers T1/T2/T3 در `motion.ts` + حذف duration/ease دستی | `src/lib/motion.ts`, صفحه‌ها | motionRespect سبز | — |
+| **T-34** | BM-09: reduced-motion + a11y wordmark (aria-label, focus, contrast) | `Login.tsx`, `index.css` | axe inventory بدون regression | T-30 |
+| **T-35** | BM-10: قانون «۱ signature در هر صفحه» + چک‌لیست PR | `AGENTS.md`/`MASTER-HANDOFF.md` + PR template | متن قانون + یک نمونه evidence | — |
+| **T-36** | Flutter parity: `motion.dart` + `gen_flutter_theme.py` از توکن مشترک (همسان‌سازی معنا، نه جلوه) | `mp-app/client/lib/src/theme/*` | خروجی تولیدشده + diff | T-27, T-23 |
+| **T-37** | (اختیاری/Phase 5) Landing hero با GetLayers/21st/animmaster — فقط یک hero + CTA + proof | `src/pages/Landing*` (در صورت وجود) | build + bundle impact کنترل‌شده | T-26..T-35 |
+| **T-38** | (اختیاری/آینده) WebGPU signature (vgpu) — فقط با fallback static و budget | — | — | پس از T-37 |
+
+### ۱۳-۳) چه چیزی از پیشنهاد **اضافه** است و باید کم شود (trim list)
+
+| قلم | دلیل کم‌کردن | حکم |
+|---|---|---|
+| `Anime.js` / `React Spring` / `Lottie Web` / `GSAP` / `AutoAnimate` | موتور دوم/هم‌پوشان با Motion؛ سنگینی و drift | **نبر** (فقط اگر asset واقعی After Effects داشتیم، Lottie) |
+| `DaisyUI` | تداخل با AntD/stack فعلی | **نبر** |
+| مهاجرت کامل به `shadcn/ui` | پرریسک، خارج از دامنه | **نبر** (فقط مدل copy-paste ownership به‌عنوان مرجع) |
+| `21st.dev` / `Animmaster` / `Skiper UI` / `VengeanceUI` / `Originkit` / `vgpu` | landing-only / premium؛ بودجه و fallback لازم | **فقط Phase 5 (T-37)**، نه MVP |
+| `Particles (Casberry)` | ذرات پررنگ در پنل روزمره = افت performance موبایل | **فقط یک hero ظریف** |
+| بخش 6.6 «Display components» کامل | collage افکت‌ها = حس AI | **یک signature در هر صفحه** (BM-10) |
+| `getdesign.md` collection (VoltAgent/design-md) | فقط نمونه/الهام؛ منبع اصلی `awesome-design-md` است | **مرجع**، نه وابستگی |
+| `Lucide Icons` | فقط در صورت نیاز یکدست‌سازی آیکون | **DEFER** (T-05 ایموجی‌ها قبلاً رفع شدند) |
+
+### ۱۳-۴) موج‌بندی پیشنهادی (Wave 4)
+
+| موج | آیتم‌ها | ریسک | معیار خروج |
+|---|---|---|---|
+| **۴.۰ — Foundation** | T-26, T-27 | کم | DESIGN.md + preview.html + token grep ۰ |
+| **۴.۱ — Brand consistency** | T-28, T-29, T-35 | کم | BrandMark واحد + کپی پاک + قانون PR |
+| **۴.۲ — Signature** | T-30, T-34 | متوسط | Login wordmark + a11y + reduced-motion سبز |
+| **۴.۳ — Data & surfaces** | T-31, T-32, T-33 | متوسط | KPI count-up + ۳ سطح + motion tiers |
+| **۴.۴ — Parity/Optional** | T-36, T-37, T-38 | — | فقط پس از `D-1…D-6` و budget |
+
+> قاعدهٔ توقف: هر موج که CI را قرمز کند، برمی‌گردد؛ هیچ موجی «نیمه‌سبز» تحویل نمی‌شود.
+> تصمیم‌های باز `D-1…D-6` پابرجا؛ T-37/T-38 نیازمند `D-5`/`D-6` هستند.
+
+### ۱۳-۵) وضعیت اجرا — Wave 4.0 انجام شد (۲۰۲۶-۱۲-۱۴)
+
+```text
+T-26: DONE — mp-app/studio/DESIGN.md (۱۰ بخش) + mp-app/studio/preview.html + لینک در AGENTS.md/README
+T-27: DONE — emerald-* = 0 (۳۹ مورد → success-*)، رنگ خام Tailwind: 122 → 83، سقف G54 پایین آمد
+BUILD: npm run build exit 0 · TESTS: design-tokens + rawPaletteGate = 15/15 pass · flutter tokens: --check pass
+VISUAL DELTA: success بنفش (#C084FC) → سبز (#34D399) — ۲ نقطه؛ ادعای «ظاهر بدون تغییر» درست نبود و اصلاح شد
+```
+
+| قلم | نتیجه | شاهد |
+|---|---|---|
+| `mp-app/studio/DESIGN.md` | ۱۰ بخش: اصل، سطوح/ارتفاع، رنگ، تایپ/فاصله، حرکت، تعامل، لحن، RTL/a11y، مرز فنی، تعریف انجام‌شده | فایل جدید |
+| `mp-app/studio/preview.html` | توکن‌ها را از `shared/design-tokens.json` import می‌کند (بدون عدد دستی، بدون drift)؛ با `npm run dev` روی `/preview.html` | فایل جدید |
+| توکن معنایی | `surfaceBase/Raised/Overlay`، `strokeSubtle/Strong`، `success/Soft/Deep/Pale`، `gradient.*`، `elevation.*` (نسخهٔ ۱٫۱٫۰) | `mp-app/shared/design-tokens.json` |
+| Tailwind | `surface-base|raised|overlay`، `stroke-subtle|strong`، `success.*`، `shadow-raised|overlay`، `brand-radial`/`accent-radial`/`shimmer`؛ نام `emerald-radial` حذف شد | `tailwind.config.js` |
+| هاردکد CSS | ۵ مقدار سبزِ پالت قدیم (`rgba(0,184,106,…)`) و یک `#f3f6f8` از `src/styles/index.css` رفتند؛ حالا `@apply`/`theme()` از توکن | `src/styles/index.css` |
+| کلاس‌های خام | `emerald-200/300/400/500` → `success-pale/soft/*/deep` در ۱۶ فایل؛ ظاهر عیناً حفظ شد (همان hex) | `git diff` + G54 |
+| تغییر بصری عمدی | نام `success` در Tailwind 1.0.0 به `primaryLight` (`#C084FC`، بنفش) alias بود؛ حالا سبز (`#34D399`) است. دو نقطه عوض شد: توست موفقیت (`Feedback.tsx:60`) و badge تأیید (`Shop.tsx:502`). سبز شد چون ۳۹ نقطهٔ موفقیت دیگر از قبل سبز بودند | `design-tokens.json` (`_visual_delta`)، `studio/DESIGN.md` §۱٫۴/§۳ |
+| گیت | `PINNED_TOTAL` از 122 به **83** پایین آمد (ratchet فقط پایین) | `tests/rawPaletteGate.test.ts` |
+| فلاتر | `design_tokens.g.dart` بازتولید شد (۷۸ خط، +۹ رنگ تازه)؛ `--check` pass | `mp-app/client/lib/core/design_tokens.g.dart` |
+| سند بالادستی | بند ۷ قرارداد کل محصول از «shadcn/ui» به **Ant Design 5** اصلاح شد و به DESIGN.md استودیو لینک می‌دهد | `docs/MuscleParadise/design/DESIGN.md` |
+
+- **بدهی باقی‌مانده (عمدی، خارج از دامنهٔ T-27):** ۸۳ کلاس رنگ خام (`rose`/`amber`/`red`/`sky`/`green`) در `src` مانده‌اند. تبدیل آن‌ها به `danger`/`warning`/`info` تغییر معنایی و بصری دارد، پس با D-6 یک‌جا انجام نشد؛ سقف G54 آن‌ها را نگه می‌دارد.
+- **آنچه سنجیده نشد:** `preview.html` در مرورگر باز و دیده نشد؛ فقط build و import توکن تست شد. `liquid-glass.css` (مفهوم بصری جدا) به توکن وصل نشد.
+- **اقدام بعدی:** Wave 4.1 — T-28 (`BrandMark` واحد)، T-29 (کپی)، T-35 (قانون ۱ امضا + PR).
+
+---
+
+## ۱۴) وضعیت ممیزی و پروژه — ۲۰۲۶-۱۲-۱۴ (به‌روزرسانی این نشست)
+
+> **این بخش چه می‌کند:** کارهایی که در نشست جاری (۲۰۲۶-۱۲-۱۴) واقعاً انجام شدند را با وضعیت و شاهد مکتوب می‌کند؛ سپس شفاف می‌گوید چه بخش‌هایی از **ممیزی** باقی مانده، چه بخش‌هایی از **کل پروژه** ناتمام‌اند، و چه بخش‌هایی با **فایل پیشنهاد برند/موشن** (`MP-BRAND-MOTION-WORLDCLASS-PROPOSAL.md`) به مسیر پیش رو اضافه شدند. همچنین به‌عنوان پاسخ به پرسش «آیا چیز دیگری در Todo list جا مانده؟» عمل می‌کند.
+
+### ۱۴-۰) داشبورد یک‌خطی (ممیزی، محلی)
+
+| دامنه | امتیاز | وضعیت | چه چیزی باقی است |
+|---|---:|---|---|
+| security | 88.8 | pass | — |
+| correctness | 70 | locked | `COR-02` (mutation) و `COR-03` (schemathesis) پیاده نشده‌اند |
+| data | 100 | pass | `DAT-03`/`DAT-04` با سه N+1 رفع شدند |
+| quality | 70 | locked | `QUA-05` (SonarQube/container) بدون docker اجرا نمی‌شود |
+| performance | 95 | `PER-04` fail | `PER-04`=71 (هدف ≥90)؛ `PER-05` pass (CLS=0.0) |
+| ux | 100 | pass | `UX-01`..`UX-04` همه pass |
+| compliance | 100 | pass | — |
+| **overall** | **85.6 FINAL** | **G1–G6 pass, G3 pass** | `G3` با میانهٔ وزن‌ها سبز شد، نه با سبز شدن `PER-04` |
+
+- شاهد محلی: `evidence/audit-2026-12-14/scores.json`, `gates.json`, `rescore-lighthouse.json`, `artifacts/lighthouse*.json`, `lighthouse-run*.json`, `axe-member.json`.
+- شاهد CI: run `49256863542` (AI Audit) و `49256863535` (pwa00-doc-quality) روی commit `03ecb87` — هر دو success.
+
+### ۱۴-۱) کارهای واقعاً انجام‌شده در این نشست (با وضعیت و شاهد)
+
+| ID | وضعیت | چه چیزی واقعاً انجام شد | شاهد |
+|---|---|---|---|
+| `PER-04/05` | `PER-04` fail (71) · `PER-05` pass (0.0) | اندازه‌گیری واقعی Lighthouse روی `/member` با نشست OTP (۳ اجرا، میانه). قفل ۷۰ دامنهٔ performance برداشته شد (۷۰→۹۵) | `artifacts/lighthouse-run{1,2,3}.json` (`mode=authenticated`) |
+| `DAT-03/04` | pass | سه N+1 رفع شد: `list_classes` (GROUP BY)، `weekly_volume_report` (IN)، `list_member_programs` (selectinload). `data` 95.5→100 | `tests/integration/test_classes_finance.py` + `test_m45_programs_list.py` + `test_m48_volume_api.py` = ۱۵ pass |
+| `UX-03` | pass | گیت منبع Flutter: ۴۶/۴۶ بررسی (ریشهٔ اپ + ۱۵ صفحه) با stdlib، بدون SDK | `artifacts/flutter-surface.json` |
+| `UX-04` | pass | ۱۵/۱۵ صفحه با state marker (Assessment اضافه شد) | `tests/jp7Trend.test.tsx` |
+| `QUA-02/03` | pass | radon over15=0 (۲۴ تابع اصلاح)؛ jscpd 4.68٪ (<۵٪) | ۱۰۸۶ تست pass |
+| commit `03ecb87` | pushed | ۲۲ فایل (handoff + evidence تازه) به `freebuff/a53d70c472c8a5e206f7266a` | CI success (runs بالا) |
+| `G3` | pass | overall 83.1→85.6 (FINAL)، `G3` fail→pass | `gates.json` |
+
+- **پیش از این در همین نشست انجام شده بود ولی در Todo list (T-xx) منعکس نشده بود:** `PER-04/05`, `DAT-03/04`, `UX-03`, `UX-04`, `QUA-02/03`. این کارها **ممیزی**‌اند، نه آیتم‌های بستهٔ handoff (T-xx)، بنابراین در `SESSION_HANDOFF.md` ثبت شده‌اند و این بخش آن‌ها را به Todo list (این فایل) اضافه می‌کند.
+
+### ۱۴-۲) چه بخش‌هایی از ممیزی باقی مانده‌اند (remaining audit)
+
+| check | دامنه | وضعیت | کار لازم | بلوکر |
+|---|---|---|---|---|
+| `PER-04` | performance | fail (71<90) | کاهش vendor (antd ~830KB) یا سبک‌کردن اولین رندر `/member` | — (CI با ماشین سریع‌تر 98 گرفته) |
+| `COR-02` (mutation) | correctness | not_run (سخت‌کد) | پیاده‌سازی واقعی در `run_audit.py` (mutmut یا معادل) | نیاز به کد جدید، نه فقط config |
+| `COR-03` (schemathesis) | correctness | not_run (سخت‌کد) | پیاده‌سازی واقعی property-based روی OpenAPI | نیاز به کد جدید |
+| `QUA-05` (SonarQube/container) | quality | not_run | اجرای SonarQube/container در CI | بدون docker در این ماشین |
+| correctness=70 | correctness | locked | وابسته به `COR-02`/`COR-03` | — |
+| quality=70 | quality | locked | وابسته به `QUA-05` | — |
+
+- **خلاصه:** ممیزی در ۵ دامنهٔ دیگر (security, data, performance-domain-minus-PER04, ux, compliance) سبز است. تنها **سه gap واقعی** مانده: `PER-04` (performance)، `COR-02/03` (correctness)، `QUA-05` (quality). از این سه، `QUA-05` بلوکر محیطی (docker) دارد و `COR-02/03` بلوکر پیاده‌سازی (کد ندارند) دارند.
+
+### ۱۴-۳) چه بخش‌هایی از کل پروژه ناتمام مانده‌اند (project-wide remaining)
+
+**A. آیتم‌های Todo بستهٔ handoff (T-01..T-25) که هنوز بسته نشده‌اند:**
+
+| ID | وضعیت | چرا باز مانده |
+|---|---|---|
+| T-07 | ⛔ BLOCKED | تغییر ظاهر محصول ⇒ `D-6` (پالت) |
+| T-18 | ⛔ BLOCKED | گیت/وابستگی تازه ⇒ `D-1` |
+| T-22 | ⛔ BLOCKED | آستانهٔ گیت ⇒ `D-1` |
+| T-09, T-10, T-19 | 📄 MEASURED | اندازه‌گیری شدند، اصلاح نشدند |
+| T-11, T-24 | ⛔ WONTFIX | توجیه ندارند (vite خودش اندازه می‌دهد؛ sloplint جایگزین شد) |
+| T-25 | ⏸ DEFER | `D-5` (دامنهٔ فیچر) |
+| T-23 | ✅ DONE | (تولید `theme.dart` + گیت کهنگی) |
+
+**B. تصمیم‌های باز مالک (`D-1..D-6`):** پاسخ داده شدند (۲۰۲۶-۱۲-۱۴) — جزئیات در بخش ۴-۱. پیامدها:
+
+- T-18, T-21, T-22: فقط سنجش (بدون گیت رسمی).
+- T-03, T-04: با تست معمولی اثبات می‌شوند (بدون میوتیشن نام‌گذاری‌شده).
+- T-23: DEFER (theme.dart عقب می‌افتد).
+- T-20: با CDP + پروفایل پین‌شده (پیش از این اجرا شده).
+- T-25 و ۱۲ فیچر تعاملی: خارج از دامنه.
+- T-07, T-37, T-38: پالت حفظ می‌شود؛ امضای برند با TechText + موشن.
+
+**C. Wave 4 (برند/موشن) — T-26..T-38:** هنوز شروع نشده (فقط Todo نوشته شده). جزئیات در بخش ۱۳ (۱۳-۲..۱۳-۴).
+
+**D. بخش‌های محصول/پروژه که در SESSION_HANDOFF بیان شده‌اند و بازند:**
+
+- **MEM close rounds:** `MEM-14` (PWA-3D) و `MEM-02` (PWA-31) = PARTIAL/NOT_ACCEPTED؛ `MEM-16` (policy آفلاین) = BLOCKED؛ `MEM-15` (اعلان‌ها) = PARTIAL.
+- **STAFF-01:** PARTIAL/NOT_ACCEPTED (تست‌های رفتاری بسته شدند).
+- **ADR-008:** Proposed (سیاست نساختیم، گیت دوطرفه ساختیم).
+- **تأیید حضور مربی** و **roster نام‌دار**: باز.
+- **۱۱ تابع تست با CC>۱۵** (QUA-02 باقی‌مانده): باید با الگوی `_assert_...` شکسته شوند.
+- **Release:** `RELEASE = NO-GO` (بدون تغییر).
+
+### ۱۴-۴) چه بخش‌هایی با فایل پیشنهاد (`MP-BRAND-MOTION-WORLDCLASS-PROPOSAL.md`) به مسیر پیش رو اضافه شدند
+
+فایل پیشنهاد (۲۰۲۶-۱۲-۱۴) خط به خط خوانده شد و در **بخش ۱۳ (Wave 4)** این فایل به Todo list اضافه شد. خلاصهٔ اضافه‌شده:
+
+- **BM-01..BM-10** (رتبه‌بندی feasibility×necessity) + **T-26..T-38** (آیتم‌های اجرایی) + **trim list** (چه چیزهایی کم شوند) + **waves 4.0..4.4**.
+- **هدف:** یک `DESIGN.md` + توکن واحد + قواعد Do/Don't؛ یک امضای برند (`MUSCLE PARADISE` با TechText)؛ موشن معنادار (۳ سطح T1/T2/T3)؛ کمتر AI-generated.
+- **منابع OSS رایگان GitHub** ثبت شدند (react-bits, magicui, motion-primitives, cult-ui, awesome-design-md, google-labs-code/design-md) با حکم استفاده/پرهیز.
+- **پرهیزها (trim):** Anime.js, React Spring, Lottie, GSAP, AutoAnimate, DaisyUI, مهاجرت کامل shadcn, 21st/Animmaster/Skiper/Vengeance/Originkit/vgpu (فقط Phase 5), Casberry particles (فقط یک hero), getdesign collection (فقط مرجع), Lucide (DEFER).
+- **گیت‌های پیشنهادی جدید** (T-21 motionGate, T-22 axe gate) فقط با تصمیم `D-1` (مالک) قفل می‌شوند.
+
+### ۱۴-۵) پاسخ به «آیا چیز دیگری در Todo list جا مانده است؟»
+
+**بله — سه دسته مانده که در بالا ثبت شدند:**
+
+1. **ممیزی (۱۴-۲):** `PER-04`, `COR-02`, `COR-03`, `QUA-05` + دو دامنهٔ قفل‌شده (correctness, quality).
+2. **پروژه (۱۴-۳):** آیتم‌های باز T-xx (T-07, T-09, T-10, T-18, T-19, T-22, T-25)، تصمیم‌های باز `D-1..D-6`، Wave 4 (T-26..T-38) شروع‌نشده، MEM close rounds باز، ADR-008 Proposed، ۱۱ تابع CC>۱۵، Release NO-GO.
+3. **پیشنهاد برند/موشن (۱۴-۴):** همهٔ Wave 4 هنوز اجرا نشده؛ فقط Todo نوشته شده.
+
+**اقدام پیشنهادی بعدی (به ترتیب اولویت):**
+
+1. **پاسخ مالک به `D-1..D-6`** (بدون آن، T-03/T-04/T-07/T-18/T-20/T-21/T-22/T-23/T-25/T-37/T-38 باز می‌مانند).
+2. **`PER-04`**: کاهش vendor (antd) یا سبک‌کردن اولین رندر `/member` (محیط CI سریع‌تر 98 گرفته؛ ماشین محلی 71).
+3. **`COR-02/03`**: پیاده‌سازی mutation + schemathesis در `run_audit.py` (نیاز به کد، نه config).
+4. **QUA-05**: نیاز به docker/SonarQube در CI؛ یا پذیرش قفل ۷۰.
+5. **Wave 4.0 (T-26/T-27)**: `DESIGN.md` + token unification (بیشترین اثر ضد-AI، کم‌ریسک).
+6. **Wave 4.2 (T-30)**: Login wordmark با TechText (امضای برند).
+7. **Wave 4.3 (T-31/T-32/T-33)**: KPI count-up + ۳ سطح + motion tiers.
+
+> قاعدهٔ توقف: هر موج که CI را قرمز کند، برمی‌گردد؛ هیچ موجی «نیمه‌سبز» تحویل نمی‌شود.
+> تصمیم‌های باز `D-1..D-6` پابرجا؛ T-37/T-38 نیازمند `D-5`/`D-6` هستند.
