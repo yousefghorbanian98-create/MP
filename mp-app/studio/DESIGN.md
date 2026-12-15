@@ -63,11 +63,18 @@
 | `surface-glass` | `rgba(21, 18, 30, 0.55)` | فقط لایهٔ شیشه‌ای روی تصویر/گرادیان |
 
 - کلاس‌های آمادهٔ امروز: `.surface-card` (کارت خنثی) و `.surface-inset` (سینی داخلی).
+- **سه سطح ارتفاع (T-32):** `.mp-surface` (`bg-surface-base`، بدون سایه)،
+  `.mp-surface-raised` (`bg-surface-raised` + `shadow-raised`) و `.mp-surface-overlay`
+  (`bg-surface-overlay` + `shadow-overlay`) در `src/styles/index.css`. هر سه مرز
+  `stroke-subtle` دارند و هر کدام **فقط یک** پروفایل سایه.
 - `.glass-card` برای ۸۶ نقطهٔ موجود است و **بدون تصمیم جدا تغییر نمی‌کند**؛ سطح تازه با
-  `.surface-card` ساخته می‌شود.
+  `.surface-card`/`.mp-surface*` ساخته می‌شود.
 - سه سطح ارتفاع، سه سایه: `shadow-raised` (`0 8px 32px rgba(2,6,12,.45)`)،
   `shadow-overlay` (`0 24px 64px rgba(2,6,12,.60)`)، و `shadow-glow` فقط برای اکشن اصلی.
 - در هر لحظه یک پروفایل سایه روی یک عنصر. سایه + border پررنگ هم‌زمان = تزئین زیاد.
+- **تغییر بصری عمدی (T-32):** کارت‌های KPI و جایگزین‌های بارگذاری‌شان در Dashboard از
+  `.surface-card` (بدون سایه، مرز سفید ۷٪) به `.mp-surface-raised` (سایهٔ `shadow-raised`،
+  مرز بنفش `stroke-subtle`) رفتند. بقیهٔ `.surface-card`ها دست‌نخورده ماندند.
 
 ## ۳. رنگ (Color)
 
@@ -119,10 +126,20 @@
 
 | رده | مدت | کاربرد | توکن |
 |---|---|---|---|
-| micro | ۱۵۰ms | hover، فشار دکمه، تغییر آیکون | `motion.fast` |
-| base | ۲۵۰ms | ورود کارت، تعویض تب، Toast | `motion.base` |
-| emphasis | ۴۵۰ms | ورود صفحه، مودال | `motion.slow` |
+| micro | ۱۵۰ms | hover، فشار دکمه، تغییر آیکون | `T1` / `motion.fast` |
+| base | ۲۵۰ms | ورود کارت، تعویض تب، Toast | `T2` / `motion.base` |
+| emphasis | ۳۴۰ms† | ورود صفحه، مودال، شمارش KPI | `T3` / `motion.slow` |
 
+> † در `src/lib/motion.ts` (T-33) منبع یکتا `MOTION_TIERS.T1/T2/T3` است و `DURATION`
+> alias همان‌هاست. T1=۰٫۱۵s و T2=۰٫۲۵s با توکن‌های `motion.fast`/`motion.base` یکی‌اند؛
+> T3=۰٫۳۴s است چون تست G52 سقف `DURATION.page ≤ 0.4s` را نگه می‌دارد و توکن
+> `motion.slow` برابر ۴۵۰ms است. هم‌سان‌سازی آن تغییر گیت و تصمیم جداست.
+- **مصرف:** فقط `motionPreset.tier("T1"|"T2"|"T3")`؛ `duration` عددی غیرصفر یا `ease`
+  رشته‌ای در JSX ممنوع است (گیت G52 اسکن می‌کند). در `buildPreset(true)` هر سه رده
+  `duration: 0` می‌دهند. حلقهٔ اسکن CheckIn از `SCAN_LOOP` در `motion.ts` می‌آید.
+- **شمارندهٔ KPI (T-31):** `KpiCard` در حالت عادی برای دادهٔ عددی با `requestAnimationFrame`
+  از ۰ تا مقدار نهایی می‌شمارد (مدت `T3`)؛ `value === null` هرگز شمارنده را شروع نمی‌کند
+  («نامعلوم»)، و در `prefers-reduced-motion` عدد نهایی بی‌انیمیشن می‌آید.
 - فقط `transform` و `opacity`؛ `transition-all` ممنوع (از `transition-colors`/`transition-transform` استفاده کنید).
 - ورود `ease-out`، خروج `ease-in`. فنر: `stiffness 260, damping 24`.
 - انیمیشن پایان‌دار است، نه ابدی؛ حرکت دائمی بعد از ۴ ثانیه «گران» دیده می‌شود.

@@ -258,11 +258,7 @@ genderFilter === t.key
                         <motion.div
                           initial={motionPreset.reduced ? false : { width: 0 }}
                           animate={{ width: `${axis.score}%` }}
-                          transition={
-                            motionPreset.reduced
-                              ? { duration: 0 }
-                              : { delay: motionPreset.stagger(i), duration: 0.5 }
-                          }
+                          transition={{ ...motionPreset.tier("T3"), delay: motionPreset.stagger(i) }}
                           className="h-full rounded-full bg-gradient-to-l from-primary to-primary-light"
                         />
                       )}

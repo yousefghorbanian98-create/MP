@@ -438,9 +438,9 @@ diff <(cd /tmp/z1/mp-inv-redo/HANDOFF && find . -type f | sort) <(cd /tmp/z2/HAN
 | **T-28** ✅ | BM-03: کامپوننت `BrandMark` واحد و جایگزین badge پراکنده | `src/components/brand/BrandMark.tsx` (جدید), `Login.tsx`, `Sidebar.tsx`, `App.tsx` | یک منبع + grep ۰ | T-27 |
 | **T-29** ✅ | BM-04: پاکسازی کپی کلیشه‌ای به لحن محصول | `src/pages/*.tsx`, `src/App.tsx` | لیست رشته‌های تزئینی = ۰ | — |
 | **T-30** ✅ | BM-05: `BrandWordmark` در Login + reduced-motion + aria-label. **انحراف:** `TechText` از react-bits vendor نشد چون مجوز upstream «MIT + Commons Clause» و غیر OSI است؛ کد داخلی با همان رفتار | `src/components/brand/BrandWordmark.tsx`, `Login.tsx` | وردمارک یک‌بار intro؛ hover outline؛ reduced-motion ساکن؛ aria-label؛ تست‌های login سبز | T-27, T-26 |
-| **T-31** | BM-06: KPI count-up برای دادهٔ واقعی (NumberTicker) + null ⇒ «نامعلوم» | `src/components/KpiCard.tsx`, `Dashboard.tsx` | تست null (بدون animate) | T-27 |
-| **T-32** | BM-07: سه سطح elevation + کلاس‌های `.mp-surface*` | `src/styles/index.css` | تست بصری قبل/بعد | T-27 |
-| **T-33** | BM-08: Motion tiers T1/T2/T3 در `motion.ts` + حذف duration/ease دستی | `src/lib/motion.ts`, صفحه‌ها | motionRespect سبز | — |
+| **T-31** ✅ | BM-06: KPI count-up برای دادهٔ واقعی (کد داخلی با rAF، بدون وابستگی تازه) + null ⇒ «نامعلوم» بدون شروع شمارش؛ reduced ⇒ عدد نهایی | `src/components/KpiCard.tsx`, `Dashboard.tsx` | تست null (بدون animate) + تست شمارش/کاهش حرکت | T-27 |
+| **T-32** ✅ | BM-07: سه سطح elevation + کلاس‌های `.mp-surface`/`.mp-surface-raised`/`.mp-surface-overlay` در `index.css`؛ کارت KPI و placeholder بارگذاری روی raised | `src/styles/index.css`, `KpiCard.tsx`, `Dashboard.tsx` | تست ساختاری کلاس‌ها؛ تست بصری قبل/بعد در مرورگر **دیده نشد** | T-27 |
+| **T-33** ✅ | BM-08: Motion tiers `T1/T2/T3` در `motion.ts` (`tier()`، در reduced صفر) + حذف `duration`/`ease` دستی از صفحه‌ها (`CheckIn` → `SCAN_LOOP`، `Members` → T3، `KpiCard` hover → T1) | `src/lib/motion.ts`, `Members.tsx`, `CheckIn.tsx`, `KpiCard.tsx` | motionRespect سبز؛ G52 حالا ۶ تست + جهش M124 | — |
 | **T-34** ✅ | BM-09: reduced-motion + a11y wordmark (aria-label، بدون tab stop، contrast ۱۵٫۸۵:۱، axe ورود = ۰) | `BrandWordmark.tsx`, `Login.tsx`, `liquid-glass.css` | axe inventory بدون regression | T-30 |
 | **T-35** ✅ | BM-10: قانون «۱ signature در هر صفحه» + چک‌لیست PR | `AGENTS.md`/`MASTER-HANDOFF.md` + PR template | متن قانون + یک نمونه evidence | — |
 | **T-36** | Flutter parity: `motion.dart` + `gen_flutter_theme.py` از توکن مشترک (همسان‌سازی معنا، نه جلوه) | `mp-app/client/lib/src/theme/*` | خروجی تولیدشده + diff | T-27, T-23 |
@@ -467,7 +467,7 @@ diff <(cd /tmp/z1/mp-inv-redo/HANDOFF && find . -type f | sort) <(cd /tmp/z2/HAN
 | **۴.۰ — Foundation** | T-26, T-27 | کم | DESIGN.md + preview.html + token grep ۰ |
 | **۴.۱ — Brand consistency** | T-28 ✅, T-29 ✅, T-35 ✅ | کم | BrandMark واحد + کپی پاک + قانون PR — انجام‌شده؛ شاهد گیت G56 |
 | **۴.۲ — Signature** | T-30 ✅, T-34 ✅ | متوسط | Login wordmark + a11y + reduced-motion سبز — انجام‌شده (کد داخلی، نه TechText)؛ شاهد: ۳ تست ورود + G56 (۶ تست) |
-| **۴.۳ — Data & surfaces** | T-31, T-32, T-33 | متوسط | KPI count-up + ۳ سطح + motion tiers |
+| **۴.۳ — Data & surfaces** | T-31 ✅, T-32 ✅, T-33 ✅ | متوسط | KPI count-up + ۳ سطح + motion tiers — انجام‌شده؛ شاهد: G52 (۶ تست) + تست‌های KpiCard/design-tokens
 | **۴.۴ — Parity/Optional** | T-36, T-37, T-38 | — | فقط پس از `D-1…D-6` و budget |
 
 > قاعدهٔ توقف: هر موج که CI را قرمز کند، برمی‌گردد؛ هیچ موجی «نیمه‌سبز» تحویل نمی‌شود.
@@ -497,7 +497,7 @@ VISUAL DELTA: success بنفش (#C084FC) → سبز (#34D399) — ۲ نقطه؛ 
 
 - **بدهی باقی‌مانده (عمدی، خارج از دامنهٔ T-27):** ۸۳ کلاس رنگ خام (`rose`/`amber`/`red`/`sky`/`green`) در `src` مانده‌اند. تبدیل آن‌ها به `danger`/`warning`/`info` تغییر معنایی و بصری دارد، پس با D-6 یک‌جا انجام نشد؛ سقف G54 آن‌ها را نگه می‌دارد.
 - **آنچه سنجیده نشد:** `preview.html` در مرورگر باز و دیده نشد؛ فقط build و import توکن تست شد. `liquid-glass.css` (مفهوم بصری جدا) به توکن وصل نشد.
-- **اقدام بعدی:** Wave 4.3 — T-31 (KPI count-up)، T-32 (سه سطح elevation)، T-33 (motion tiers). Wave 4.2 (T-30/T-34) انجام شد با `BrandWordmark` کد داخلی؛ `TechText` به‌دلیل مجوز غیر OSI وارد نشد.
+- **اقدام بعدی:** Wave 4.4 (اختیاری/فاز ۵) — T-36 (parity فلاتر motion)، T-37 (landing hero)، T-38 (WebGPU)؛ همه نیازمند تصمیم/بودجهٔ جدا. Wave 4.3 (T-31/T-32/T-33) انجام شد: count-up داخلی، سه سطح `.mp-surface*`، رده‌های `MOTION_TIERS` و G52 حالا ۶ تست.
 
 ---
 
@@ -607,7 +607,7 @@ VISUAL DELTA: success بنفش (#C084FC) → سبز (#34D399) — ۲ نقطه؛ 
 3. **`COR-02/03`**: پیاده‌سازی mutation + schemathesis در `run_audit.py` (نیاز به کد، نه config).
 4. **QUA-05**: نیاز به docker/SonarQube در CI؛ یا پذیرش قفل ۷۰.
 5. **Wave 4.0 (T-26/T-27)**: `DESIGN.md` + token unification (بیشترین اثر ضد-AI، کم‌ریسک).
-6. **Wave 4.2 (T-30)**: Login wordmark با TechText (امضای برند).
+6. **Wave 4.2 (T-30/T-34)**: انجام شد — `BrandWordmark` کد داخلی (نه TechText).
 7. **Wave 4.3 (T-31/T-32/T-33)**: KPI count-up + ۳ سطح + motion tiers.
 
 > قاعدهٔ توقف: هر موج که CI را قرمز کند، برمی‌گردد؛ هیچ موجی «نیمه‌سبز» تحویل نمی‌شود.

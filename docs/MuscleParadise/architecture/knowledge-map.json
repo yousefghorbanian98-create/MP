@@ -664,9 +664,9 @@
     {
       "file": "mp-app/studio/tests/motionRespectGate.test.ts",
       "id": "G52",
-      "mutation": "M116",
+      "mutation": "M116، M124",
       "name": "MOTION_REDUCED_RESPECTED",
-      "tests": "۴"
+      "tests": "۶"
     },
     {
       "file": "mp-app/studio/tests/visualBaselineGate.test.ts",

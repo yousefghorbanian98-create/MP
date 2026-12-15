@@ -89,6 +89,19 @@ body {
   .surface-inset {
     @apply rounded-xl border border-white/[0.06] bg-white/[0.03];
   }
+  /**
+   * سه سطح ارتفاع (T-32، DESIGN.md §۲): base / raised / overlay.
+   * هر کلاس یک پروفایل سایه دارد؛ سایه + border پررنگ همزمان ممنوع است.
+   */
+  .mp-surface {
+    @apply rounded-2xl border border-stroke-subtle bg-surface-base;
+  }
+  .mp-surface-raised {
+    @apply rounded-2xl border border-stroke-subtle bg-surface-raised shadow-raised;
+  }
+  .mp-surface-overlay {
+    @apply rounded-2xl border border-stroke-subtle bg-surface-overlay shadow-overlay;
+  }
   .skeleton {
     @apply rounded-lg bg-surface/80 bg-shimmer bg-[length:400px_100%] animate-shimmer;
   }

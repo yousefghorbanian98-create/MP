@@ -1,8 +1,23 @@
-import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { act, render, screen } from "@testing-library/react";
 import { KpiCard } from "../src/components/KpiCard";
 import { Sidebar } from "../src/components/Sidebar";
 import { Skeleton } from "../src/components/Feedback";
+
+function stubMotion(reduced: boolean) {
+  const queryList = {
+    matches: reduced,
+    media: "(prefers-reduced-motion: reduce)",
+    onchange: null,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  } as unknown as MediaQueryList;
+  vi.stubGlobal("matchMedia", vi.fn(() => queryList));
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe("UI components", () => {
   it("renders KpiCard with a real value", () => {
@@ -14,6 +29,42 @@ describe("UI components", () => {
   it("shows unknown instead of zero when value is null (E05)", () => {
     render(<KpiCard label="ضریب پرشدن" value={null} index={0} />);
     expect(screen.getByText("نامعلوم")).toBeTruthy();
+  });
+
+  it("never starts a count-up when value is null (T-31)", () => {
+    stubMotion(false);
+    const raf = vi.fn(() => 1);
+    vi.stubGlobal("requestAnimationFrame", raf);
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
+    render(<KpiCard label="ضریب پرشدن" value={null} index={0} />);
+    expect(screen.getByText("نامعلوم")).toBeTruthy();
+    expect(raf).not.toHaveBeenCalled();
+  });
+
+  it("counts up to a real value when motion is allowed (T-31)", () => {
+    stubMotion(false);
+    let frame: FrameRequestCallback | null = null;
+    vi.stubGlobal(
+      "requestAnimationFrame",
+      vi.fn((cb: FrameRequestCallback) => {
+        frame = cb;
+        return 1;
+      }),
+    );
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
+    render(<KpiCard label="اعضا" value={42} index={0} />);
+    expect(screen.getByText("۰")).toBeTruthy();
+    act(() => frame?.(performance.now() + 1000));
+    expect(screen.getByText("۴۲")).toBeTruthy();
+  });
+
+  it("shows the final value at once under reduced motion (T-31)", () => {
+    stubMotion(true);
+    const raf = vi.fn(() => 1);
+    vi.stubGlobal("requestAnimationFrame", raf);
+    render(<KpiCard label="اعضا" value={42} index={0} />);
+    expect(screen.getByText("۴۲")).toBeTruthy();
+    expect(raf).not.toHaveBeenCalled();
   });
 
   it("does not render a fabricated delta when there is no history", () => {

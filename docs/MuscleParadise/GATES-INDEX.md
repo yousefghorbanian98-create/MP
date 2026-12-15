@@ -57,7 +57,7 @@
 | G49 | `MUTATION_SCORE_READER_IS_HONEST` | `mp-app/backend/tests/integration/test_mutation_score_gate.py` | ۵ | M109, M110, M111 |
 | G50 | `CONTENT_SECURITY_POLICY` | `mp-app/studio/tests/contentSecurityGate.test.ts` | ۷ | M114 |
 | G51 | `A11Y_AXE_RATCHET` | `mp-app/studio/tests/a11yRatchetGate.test.tsx` | ۲ | M115 |
-| G52 | `MOTION_REDUCED_RESPECTED` | `mp-app/studio/tests/motionRespectGate.test.ts` | ۴ | M116 |
+| G52 | `MOTION_REDUCED_RESPECTED` | `mp-app/studio/tests/motionRespectGate.test.ts` | ۶ | M116، M124 |
 | G53 | `VISUAL_BASELINE_PINNED` | `mp-app/studio/tests/visualBaselineGate.test.ts` | ۵ | M117، M120 |
 | G54 | `RAW_PALETTE_RATCHET` | `mp-app/studio/tests/rawPaletteGate.test.ts` | ۲ | M119 |
 | G55 | `KNOWLEDGE_MAP_CURRENT` | `mp-app/studio/tests/knowledgeMapGate.test.ts` | ۳ | M121 |
@@ -91,7 +91,11 @@
 > - **G51** — ratchet دسترس‌پذیری: baseline فقط می‌تواند بهتر شود (M115: یک ردیف
 >   دروغ به baseline).
 > - **G52** — احترام به «کاهش حرکت»: هیچ فایل تازه‌ای `framer-motion` را بدون
->   پریست import نمی‌کند (M116: فایل تازه با import خام).
+>   پریست import نمی‌کند (M116: فایل تازه با import خام). **به‌روزرسانی Wave 4.3
+>   (T-33):** دو تست تازه (۶ در کل) — رده‌های `T1/T2/T3` منبع یکتای مدت‌اند و در
+>   reduced صفر می‌شوند، و هیچ صفحه/کامپوننتی `duration` عددی غیرصفر یا `ease`
+>   دستی ندارد. اثبات: **M124** — برگرداندن `duration: 0.5` به Members دروازه را
+>   قرمز می‌کند.
 > - **G53** — baseline بصری پین‌شده است: `profile.json` با `PROFILE` اسکریپت
 >   عکس‌گیری عدد‌به‌عدد یکی است و `screens_diff` مقایسهٔ دو پروفایل را رد می‌کند
 >   (M117: تغییر عرض دسکتاپ در اسکریپت).

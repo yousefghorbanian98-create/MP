@@ -1,6 +1,6 @@
 import { ScanOutlined } from "@ant-design/icons";
 import { motion } from "framer-motion";
-import { useMotionPreset } from "../lib/motion";
+import { SCAN_LOOP, useMotionPreset } from "../lib/motion";
 import { useState } from "react";
 import { fetchCheckinFeed } from "../lib/api";
 import { useApi } from "../lib/useApi";
@@ -53,7 +53,7 @@ export function CheckIn() {
                   data-testid="scan-motion"
                   className="absolute inset-x-4 top-4 h-px bg-gradient-to-l from-transparent via-primary to-transparent shadow-[0_0_18px_rgba(0,184,106,0.8)]"
                   animate={{ y: [0, 220, 0] }}
-                  transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                  transition={{ ...SCAN_LOOP, repeat: Infinity }}
                 />
               ))}
             <div className="absolute inset-0 flex items-center justify-center text-5xl opacity-30">

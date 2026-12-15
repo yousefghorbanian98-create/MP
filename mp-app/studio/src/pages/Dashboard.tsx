@@ -80,7 +80,7 @@ export function Dashboard() {
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((c, i) =>
           kpis.loading ? (
-            <div key={c.id} className="surface-card p-5">
+            <div key={c.id} className="mp-surface-raised p-5">
               <p className="text-sm text-ink-dim">{c.label}</p>
               <div className="mt-2 text-2xl font-semibold text-ink-dim">…</div>
             </div>

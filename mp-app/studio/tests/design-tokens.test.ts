@@ -111,6 +111,30 @@ describe("WCAG contrast gates", () => {
  * نمی‌دادند؛ فقط پوستهٔ نصب‌شده رنگ قدیمی داشت. این تست همان کلاس خطا را می‌بندد:
  * هر جا رنگ پس‌زمینه تکرار شده، باید با توکن یکی باشد.
  */
+describe("elevation levels (T-32)", () => {
+  const css = readFileSync(resolve(__dirname, "../src/styles/index.css"), "utf-8");
+  const block = (name: string) =>
+    new RegExp(`\\.${name}\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? "";
+
+  it("سه کلاس سطح در index.css هست و هر کدام یک پروفایل سایه دارد", () => {
+    expect(block("mp-surface")).toContain("bg-surface-base");
+    expect(block("mp-surface")).not.toContain("shadow-");
+    expect(block("mp-surface-raised")).toContain("bg-surface-raised");
+    expect(block("mp-surface-overlay")).toContain("bg-surface-overlay");
+    expect(block("mp-surface-raised").match(/shadow-/g) ?? []).toHaveLength(1);
+    expect(block("mp-surface-raised")).toContain("shadow-raised");
+    expect(block("mp-surface-overlay").match(/shadow-/g) ?? []).toHaveLength(1);
+    expect(block("mp-surface-overlay")).toContain("shadow-overlay");
+  });
+
+  it("کارت KPI و جایگزین بارگذاری آن از سطح raised می‌خوانند", () => {
+    const card = readFileSync(resolve(__dirname, "../src/components/KpiCard.tsx"), "utf-8");
+    const dashboard = readFileSync(resolve(__dirname, "../src/pages/Dashboard.tsx"), "utf-8");
+    expect(card).toContain("mp-surface-raised");
+    expect(dashboard).toContain("mp-surface-raised");
+  });
+});
+
 describe("palette drift — کپی‌های دستی رنگ", () => {
   const studio = resolve(__dirname, "..");
   const client = resolve(studio, "..", "client");

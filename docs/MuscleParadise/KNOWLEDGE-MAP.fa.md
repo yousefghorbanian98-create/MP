@@ -806,7 +806,7 @@
 | G49 | `MUTATION_SCORE_READER_IS_HONEST` | `test_mutation_score_gate.py` | ۵ | M109, M110, M111 |
 | G50 | `CONTENT_SECURITY_POLICY` | `contentSecurityGate.test.ts` | ۷ | M114 |
 | G51 | `A11Y_AXE_RATCHET` | `a11yRatchetGate.test.tsx` | ۲ | M115 |
-| G52 | `MOTION_REDUCED_RESPECTED` | `motionRespectGate.test.ts` | ۴ | M116 |
+| G52 | `MOTION_REDUCED_RESPECTED` | `motionRespectGate.test.ts` | ۶ | M116، M124 |
 | G53 | `VISUAL_BASELINE_PINNED` | `visualBaselineGate.test.ts` | ۵ | M117، M120 |
 | G54 | `RAW_PALETTE_RATCHET` | `rawPaletteGate.test.ts` | ۲ | M119 |
 | G55 | `KNOWLEDGE_MAP_CURRENT` | `knowledgeMapGate.test.ts` | ۳ | M121 |

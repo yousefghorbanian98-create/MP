@@ -2,6 +2,25 @@
 
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
 
+## Wave 4.3 (T-31/T-32/T-33) — شمارندهٔ KPI، سه سطح ارتفاع، رده‌های حرکت (۲۰۲۶-۱۲-۱۵)
+
+```text
+T-31: DONE — KpiCard count-up داخلی (rAF، T3) فقط برای عدد واقعی؛ null ⇒ «نامعلوم» بدون rAF؛ reduced ⇒ عدد نهایی
+T-32: DONE — .mp-surface/.mp-surface-raised/.mp-surface-overlay در index.css؛ KpiCard + placeholder داشبورد روی raised
+T-33: DONE — MOTION_TIERS (T1=0.15/T2=0.25/T3=0.34) + tier()؛ حذف duration/ease دستی از .tsx محصول
+GATE: G52 حالا ۶ تست (منبع T1/T2/T3 + اسکن duration/ease) · جهش M124 قرمز شد (۰ failed ⇒ ۱ failed)
+BUILD: npm run build = 0 (22.29s) · TEST: ۶۳۳ pass / ۱۵ skip در دو shard (۳۲۳+۳۱۰) · docs_gate pass · knowledge map بازتولید شد
+VISUAL DELTA: کارت‌های KPI سایهٔ raised + مرز بنفش گرفتند؛ T1 ۱۲۰→۱۵۰ms، T2 ۲۸۰→۲۵۰ms، نوار ارزیابی اعضا ۵۰۰→۳۴۰ms؛ اسکن CheckIn همان ۲٫۸s
+```
+
+- **T-31 (KPI count-up):** `KpiCard` با `useCountUp` داخلی (بدون وابستگی تازه؛ `requestAnimationFrame` + easing) از ۰ تا مقدار واقعی می‌شمارد و مدت را از `motionPreset.tier("T3")` می‌گیرد. `value === null` هرگز شمارنده را شروع نمی‌کند («نامعلوم») و در `prefers-reduced-motion` عدد نهایی بی‌انیمیشن است. تست‌های `components.test.tsx`: null بدون rAF، شمارش تا «۴۲»، و reduced فوری.
+- **T-32 (سه سطح ارتفاع):** کلاس‌های `.mp-surface` (`bg-surface-base`، بدون سایه)، `.mp-surface-raised` (`bg-surface-raised` + `shadow-raised`) و `.mp-surface-overlay` (`bg-surface-overlay` + `shadow-overlay`) در `index.css`؛ هر کدام فقط یک پروفایل سایه و مرز `stroke-subtle`. `KpiCard` و placeholder بارگذاری Dashboard از `mp-surface-raised` استفاده می‌کنند. تست ساختاری در `design-tokens.test.ts`. **تست بصری قبل/بعد در مرورگر انجام نشد.**
+- **T-33 (رده‌های حرکت):** `MOTION_TIERS` منبع یکتای مدت/منحنی است (`T1=0.15`، `T2=0.25`، `T3=0.34`) و `DURATION` alias آن‌هاست؛ `MotionPreset.tier(name)` در reduced `{duration: 0}` می‌دهد. `CheckIn` اسکن را از `SCAN_LOOP` می‌گیرد، `Members` نوار امتیاز را از `tier("T3")`، و hover کارت KPI از `tier("T1")`. `duration`/`ease` عددی دستی از `.tsx` محصول (به‌جز `duration: 0` در شاخهٔ reduced) صفر شد؛ VisualConcepts (آزمایشگاه طراحی) خارج از اسکن است.
+- **⚠ محدودیت هم‌سان‌سازی توکن:** `motion.slow` در `design-tokens.json` برابر ۴۵۰ms است، اما `T3` روی ۰٫۳۴s ماند چون تست G52 سقف `DURATION.page ≤ 0.4s` را نگه می‌دارد؛ این ناهم‌خوانی در `DESIGN.md` §۵ ثبت شد. تغییر T1/T2 از ۱۲۰/۲۸۰ به ۱۵۰/۲۵۰ms هم‌سان‌سازی با `motion.fast`/`motion.base` بود و تغییر بصری عمدی محسوب می‌شود.
+- **شاهد:** `tests/motionRespectGate.test.ts` (G52، ۶ تست) + `tests/design-tokens.test.ts` (۱۵ تست) + `tests/components.test.tsx` (۸ تست). جهش M124 (برگرداندن `duration: 0.5` در Members) گیت را قرمز کرد (۱ failed از ۶)، سپس برگشت.
+- **دیده نشد:** شمارش KPI، سایهٔ کارت‌ها و تغییر سرعت حرکت در مرورگر بازبینی نشد؛ فقط build، تست‌ها و اسکن استاتیک سنجیده شدند.
+- **اقدام بعدی:** Wave 4.4 (اختیاری/فاز ۵) — T-36 (parity فلاتر motion)، T-37 (landing hero)، T-38 (WebGPU)؛ نیازمند تصمیم/بودجهٔ جدا.
+
 ## Wave 4.2 (T-30/T-34) — وردمارک ورود، دسترس‌پذیری و کاهش حرکت (۲۰۲۶-۱۲-۱۵)
 
 ```text
