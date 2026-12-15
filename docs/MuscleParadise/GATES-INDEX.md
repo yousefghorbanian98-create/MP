@@ -61,7 +61,7 @@
 | G53 | `VISUAL_BASELINE_PINNED` | `mp-app/studio/tests/visualBaselineGate.test.ts` | ۵ | M117، M120 |
 | G54 | `RAW_PALETTE_RATCHET` | `mp-app/studio/tests/rawPaletteGate.test.ts` | ۲ | M119 |
 | G55 | `KNOWLEDGE_MAP_CURRENT` | `mp-app/studio/tests/knowledgeMapGate.test.ts` | ۳ | M121 |
-| G56 | `BRAND_SINGLE_SOURCE` | `mp-app/studio/tests/brandGate.test.ts` | ۴ | M122 |
+| G56 | `BRAND_SINGLE_SOURCE` | `mp-app/studio/tests/brandGate.test.ts` | ۶ | M122، M123 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:
@@ -103,6 +103,12 @@
 > `src/styles/liquid-glass.css`، هیچ `>MP<`/`ThunderboltFilled` در سطوح، سه سطح
 > برند از همان ماژول، و فهرست عبارت‌های تزئینی در کد = ۰. اثبات: **M122** —
 > بازگرداندن `MP` به سایدبار، دروازه را قرمز می‌کند.
+> **به‌روزرسانی Wave 4.2 (T-30/T-34):** دو تست تازه (۶ در کل) وردمارک ورود را قفل
+> می‌کنند: `BrandWordmark` از ماژول برند با `aria-label="Muscle Paradise"`، ورود
+> یک‌باره (iteration = 1) و outline روی hover، و خاموشی انیمیشن/ترنزیشن در
+> `prefers-reduced-motion`. `TechText` از react-bits vendor نشد چون مجوز upstream
+> «MIT + Commons Clause» و غیر OSI است. اثبات: **M123** — حذف شرط reduced-motion از
+> `BrandWordmark` دروازه را قرمز می‌کند.
 
 > **G55 (دور ۲۷): نقشهٔ دانش از کد ساخته می‌شود، نه از حافظه.** صفحهٔ اصلی مخزن
 > ادعا می‌کند «هر دکمه، هر endpoint، هر جدول» را نشان می‌دهد؛ چنین ادعایی فقط وقتی

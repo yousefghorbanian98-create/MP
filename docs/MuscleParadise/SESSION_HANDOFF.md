@@ -2,6 +2,24 @@
 
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
 
+## Wave 4.2 (T-30/T-34) — وردمارک ورود، دسترس‌پذیری و کاهش حرکت (۲۰۲۶-۱۲-۱۵)
+
+```text
+T-30: DONE — src/components/brand/BrandWordmark.tsx + Login.tsx (کد داخلی؛ TechText vendor نشد)
+T-34: DONE — aria-label="Muscle Paradise" · کنتراست ۱۵٫۸۵:۱ · reduced-motion ساکن · axe ورود = ۰ نقض
+GATE: G56 به ۶ تست رسید (منبع و aria-label + intro یک‌بار/hover/reduced) · جهش M123 قرمز شد
+BUILD: npm run build = 0 (19.56s) · TEST: ۶۲۶ pass / ۱۵ skip در دو shard (۳۱۸+۳۰۸) · docs_gate pass · knowledge map بازتولید شد (۵۶ دروازه)
+VISUAL DELTA: Login حالا وردمارک «MUSCLE PARADISE» زیر نشان دارد؛ درخشش نشان در Login خاموش شد (یک امضا)
+```
+
+- **چه ساخته شد:** `mp-app/studio/src/components/brand/BrandWordmark.tsx` — امضای صفحهٔ ورود با SVG دو لایه (متن توپر + outline خط‌چین). ورود یک‌باره ۴۵۰ms با `opacity`/`translateY` است و outline روی hover در ۲۵۰ms روشن می‌شود؛ همهٔ زمان‌ها در `.mp-wordmark*` در `src/styles/liquid-glass.css` است. `Login.tsx` آن را زیر `BrandMark` نشان می‌دهد.
+- **⚠ انحراف از T-30 (مجوز):** T-30 `TechText` را از `DavidHDev/react-bits` با فرض MIT می‌خواست. مجوز واقعی upstream (commit `c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3`) «MIT + Commons Clause» و غیر OSI است؛ سیاست `NOTICE-THIRD-PARTY.md` فقط OSI را می‌پذیرد. پس همان رفتار با کد داخلی ساخته شد و در `NOTICE-THIRD-PARTY.md` ثبت شد. اگر مالک Commons Clause را بپذیرد، جایگزینی با TechText یک تغییر کوچک است.
+- **T-34:** `role="img"` + `aria-label="Muscle Paradise"`، بدون tab stop؛ رنگ `--m-ink` روی `--m-bg` کنتراست ۱۵٫۸۵:۱ (محاسبهٔ خطی). در `prefers-reduced-motion` هوک `useMotionPreset` متن ساکن «MUSCLE PARADISE» را بدون SVG و انیمیشن نشان می‌دهد و CSS هم انیمیشن/ترنزیشن را خاموش می‌کند. تست axe روی فرم ورود بدون نقض است.
+- **⚠ تغییر بصری عمدی:** Login حالا وردمارک دارد؛ برای «یک امضای در صفحه» (T-35) درخشش مارک در Login با `BrandMark glow={false}` خاموش شد (سایدبار/هدر عضو تغییری نکردند). ثبت در `DESIGN.md` §۱٫۶.
+- **شاهد:** دو تست تازه در `tests/brandGate.test.ts` (G56، حالا ۶ تست) + سه تست در `tests/login.test.tsx` (نام دسترس‌پذیر، حالت عادی/reduced، axe). جهش M123 (حذف شرط `reduced` از `BrandWordmark`) دستی اجرا و قرمز شد، سپس برگشت.
+- **دیده نشد:** ظاهر وردمارک و intro/hover در مرورگر بازبینی نشد؛ فقط build، تست‌ها و کنتراست محاسباتی سنجیده شدند.
+- **اقدام بعدی:** Wave 4.3 — T-31 (KPI count-up با `null` ⇒ «نامعلوم»)، T-32 (سه سطح elevation)، T-33 (motion tiers).
+
 ## Wave 4.1 (T-28/T-29/T-35) — یک نشان، کپی پاک، قانون یک امضا (۲۰۲۶-۱۲-۱۴)
 
 ```text

@@ -64,6 +64,14 @@
 
 بازبینی نکرده (باقی‌مانده): SBOM کامل dependencyهای transitive استودیو؛ جدول بالا فقط زنجیرهٔ مستقیم و سهٔ پرریسک را قفل می‌کند.
 
+### وردمارک برند (T-30، ۲۰۲۶-۱۲-۱۵)
+
+`TechText` از `DavidHDev/react-bits` **وارد نشد**. طرح اولیه مجوز آن را MIT فرض کرده بود،
+اما بررسی upstream (commit `c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3`) نشان داد مجوز واقعی
+«MIT + Commons Clause License Condition v1.0» است. Commons Clause مجوز OSI نیست و
+سیاست این جدول فقط مجوز OSI را می‌پذیرد. `mp-app/studio/src/components/brand/BrandWordmark.tsx`
+کد داخلی همین مخزن است و هیچ کدی از react-bits توزیع نمی‌شود؛ پس attribution لازم نیست.
+
 ## ابزارهای ایجنت توسعه
 | جزء | مجوز | منشأ/ردیابی |
 |---|---|---|

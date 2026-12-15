@@ -810,7 +810,7 @@
 | G53 | `VISUAL_BASELINE_PINNED` | `visualBaselineGate.test.ts` | ۵ | M117، M120 |
 | G54 | `RAW_PALETTE_RATCHET` | `rawPaletteGate.test.ts` | ۲ | M119 |
 | G55 | `KNOWLEDGE_MAP_CURRENT` | `knowledgeMapGate.test.ts` | ۳ | M121 |
-| G56 | `BRAND_SINGLE_SOURCE` | `brandGate.test.ts` | ۴ | M122 |
+| G56 | `BRAND_SINGLE_SOURCE` | `brandGate.test.ts` | ۶ | M122، M123 |
 
 <a id="tooling"></a>
 

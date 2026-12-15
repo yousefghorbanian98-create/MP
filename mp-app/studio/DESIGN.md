@@ -33,6 +33,26 @@
 - گیت: `tests/brandGate.test.ts` (G56) — کلاس علامت فقط در یک کامپوننت، و
   `>MP<`/`ThunderboltFilled` در هیچ سطحی نیست.
 
+### ۱٫۶ وردمارک برند (T-30/T-34)
+
+- منبع: `src/components/brand/BrandWordmark.tsx` — امضای صفحهٔ ورود، «MUSCLE PARADISE».
+  کد داخلی است، نه vendor: مجوز `TechText` در `DavidHDev/react-bits` از MIT به
+  «MIT + Commons Clause» (غیر OSI) تغییر کرده و سیاست `NOTICE-THIRD-PARTY.md` فقط
+  مجوز OSI را می‌پذیرد.
+- رفتار حرکت: یک **ورود یک‌باره** ۴۵۰ms (`opacity` + `translateY`، `iteration = 1`)
+  و روی hover روشن‌شدن لایهٔ outline خط‌چین (۲۵۰ms، فقط `opacity`). همهٔ زمان‌ها در
+  `.mp-wordmark*` در `src/styles/liquid-glass.css` است، نه در JSX.
+- دسترس‌پذیری: `role="img"` + `aria-label="Muscle Paradise"`؛ وردمارک کنترل تعاملی
+  نیست و tab stop اضافه نمی‌کند. رنگ `--m-ink` (`#14141a`) روی `--m-bg` (`#eceef7`)
+  کنتراست ۱۵٫۸۵:۱ دارد. تست axe ورود در `tests/login.test.tsx` نقض = ۰ است.
+- `prefers-reduced-motion`: در JS (`useMotionPreset`) و CSS، وردمارک به متن ساکن
+  «MUSCLE PARADISE» (بدون SVG و انیمیشن) تبدیل می‌شود؛ هیچ مقیاس/جابه‌جایی نمی‌ماند.
+- **تغییر بصری عمدی (T-30):** صفحهٔ ورود حالا زیر نشان، وردمارک «MUSCLE PARADISE» دارد.
+  برای قانون «یک امضای در صفحه» (T-35)، درخشش نشان در ورود با `BrandMark glow={false}`
+  خاموش شد؛ در سایدبار و هدر عضو درخشش مثل قبل روشن است. اندازه/جای نشان عوض نشد.
+- گیت: دو تست تازه در `tests/brandGate.test.ts` (G56) — منبع و `aria-label`، و
+  یک‌باره‌بودن intro + hover outline + خاموشی در reduced-motion.
+
 ## ۲. سطوح و ارتفاع (Surfaces & elevation)
 
 | توکن | مقدار | کاربرد |

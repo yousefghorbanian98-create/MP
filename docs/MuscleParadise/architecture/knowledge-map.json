@@ -692,9 +692,9 @@
     {
       "file": "mp-app/studio/tests/brandGate.test.ts",
       "id": "G56",
-      "mutation": "M122",
+      "mutation": "M122، M123",
       "name": "BRAND_SINGLE_SOURCE",
-      "tests": "۴"
+      "tests": "۶"
     }
   ],
   "member_routes": [

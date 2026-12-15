@@ -4,6 +4,7 @@ import { requestOtp } from "../lib/session";
 import { useAuth } from "../auth/AuthContext";
 import { LiquidGlass } from "../components/LiquidGlass";
 import { BrandMark } from "../components/brand/BrandMark";
+import { BrandWordmark } from "../components/brand/BrandWordmark";
 import { useGlassPointer } from "../lib/liquidGlass";
 
 /**
@@ -62,7 +63,8 @@ export function Login() {
     <main ref={glassRoot} dir="rtl" className="mp-app flex min-h-screen items-center justify-center px-4 py-10">
       <section className="w-full max-w-[420px]" aria-labelledby="login-title">
         <header className="mb-6 flex flex-col items-center text-center">
-          <BrandMark size="lg" className="mb-4" />
+          <BrandMark size="lg" glow={false} className="mb-3" />
+          <BrandWordmark className="mb-2" />
           <h1 id="login-title" className="text-[1.75rem] font-bold leading-tight tracking-[-0.02em]">
             ورود به Muscle Paradise
           </h1>

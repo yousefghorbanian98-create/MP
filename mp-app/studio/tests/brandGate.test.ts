@@ -84,6 +84,32 @@ describe("G56 · نشان برند یک منبع + کپی پاک", () => {
     expect(source("components/Sidebar.tsx")).toContain("<BrandLockup");
   });
 
+  it("وردمارک ورود از ماژول برند می‌آید، نام دسترس‌پذیر دارد و vendor غیر-OSI ندارد", () => {
+    const login = readFileSync(join(SRC, "pages/Login.tsx"), "utf8");
+    expect(login).toContain('from "../components/brand/BrandWordmark"');
+    expect(login).toContain("<BrandWordmark");
+    expect(login).toContain("glow={false}");
+    expect(login).not.toContain("TechText");
+
+    const wordmark = code(join(SRC, "components/brand/BrandWordmark.tsx"));
+    expect(wordmark).toContain('const ACCESSIBLE_NAME = "Muscle Paradise"');
+    expect(wordmark).toContain("aria-label={ACCESSIBLE_NAME}");
+    expect(wordmark).toContain("useMotionPreset");
+    expect(wordmark).toContain("if (reduced)");
+    expect(wordmark).toContain('data-motion="static"');
+    expect(wordmark).not.toContain("TechText");
+  });
+
+  it("وردمارک یک‌بار intro دارد، outline را روی hover نشان می‌دهد و در reduced-motion ساکن است", () => {
+    const css = readFileSync(join(SRC, "styles", "liquid-glass.css"), "utf8");
+    expect(css).toMatch(/\.mp-wordmark\s*\{[^}]*animation:\s*mp-wordmark-intro 450ms[^;]*\s1 both/s);
+    expect(css).toMatch(/\.mp-wordmark:hover \.mp-wordmark-outline\s*\{[^}]*opacity:\s*1/s);
+    expect(css).toContain("@keyframes mp-wordmark-intro");
+    const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+    expect(reduced).toMatch(/\.mp-wordmark\s*\{[^}]*animation:\s*none !important/s);
+    expect(reduced).toMatch(/\.mp-wordmark-outline\s*\{[^}]*transition:\s*none !important/s);
+  });
+
   it("عبارت تزئینی فهرست‌شده در کد رابط نیست", () => {
     const hits: string[] = [];
     for (const file of files) {

@@ -39,18 +39,20 @@ function BoltGlyph() {
   );
 }
 
-/** علامت تنها — صفحهٔ ورود. */
+/** علامت تنها — صفحهٔ ورود. `glow={false}` درخشش را خاموش می‌کند (یک امضای صفحه، T-30). */
 export function BrandMark({
   size = "md",
+  glow = true,
   className = "",
 }: {
   size?: BrandMarkSize;
+  glow?: boolean;
   className?: string;
 }) {
   return (
     <span
       aria-hidden="true"
-      className={`mp-brand-mark grid shrink-0 place-items-center rounded-full ${SIZE[size]} ${className}`.trim()}
+      className={`mp-brand-mark${glow ? "" : " mp-brand-mark--still"} grid shrink-0 place-items-center rounded-full ${SIZE[size]} ${className}`.trim()}
     >
       <BoltGlyph />
     </span>
