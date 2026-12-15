@@ -6,6 +6,7 @@ import { LiquidGlass } from "../components/LiquidGlass";
 import { BrandMark } from "../components/brand/BrandMark";
 import { BrandWordmark } from "../components/brand/BrandWordmark";
 import { useGlassPointer } from "../lib/liquidGlass";
+import { navigateTo } from "../lib/navigation";
 
 /**
  * ورود با کد یک‌بارمصرف — همان جریان و همان متن‌های آزمون‌شده، با زبان طراحی
@@ -156,6 +157,19 @@ export function Login() {
 
         <p className="mt-5 px-2 text-center text-xs leading-6 text-[#8a8a95]">
           توکن نشست فقط در این مرورگر نگه‌داری می‌شود. کد آزمایشی فقط وقتی سرور در حالت development باشد نمایش داده می‌شود.
+        </p>
+        <p className="mt-3 text-center">
+          <a
+            href="/welcome"
+            onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              navigateTo("/welcome");
+            }}
+            className="focus-ring rounded text-xs font-semibold text-[#5c5d6d] hover:text-[#14141a]"
+          >
+            صفحهٔ اصلی
+          </a>
         </p>
       </section>
     </main>

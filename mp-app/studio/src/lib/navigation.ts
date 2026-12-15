@@ -22,6 +22,7 @@ export type MemberPage =
 
 export type StudioRoute =
   | { type: "home"; path: "/" }
+  | { type: "landing"; path: "/welcome" }
   | { type: "login"; path: "/login"; returnTo: string | null }
   | {
       type: "member";
@@ -58,6 +59,7 @@ function normalizePath(pathname: string): string {
 function routeForPath(pathname: string): StudioRoute {
   const path = normalizePath(pathname);
   if (path === "/") return { type: "home", path: "/" };
+  if (path === "/welcome") return { type: "landing", path: "/welcome" };
   if (path === "/login") return { type: "login", path: "/login", returnTo: null };
   if (path === "/member") return { type: "member", path: "/member", page: "home" };
   if (path === "/member/today") return { type: "member", path: "/member/today", page: "today" };

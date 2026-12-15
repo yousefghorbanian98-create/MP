@@ -67,6 +67,14 @@ abstract final class MpDurations {
   static const slow = Duration(milliseconds: 450);
 }
 
+/// رده‌های معنایی حرکت — هم‌نام و هم‌مقدار با `MOTION_TIERS` وب (T-36).
+/// `motion.dart` این مدت‌ها را می‌خواند و در reduced-motion صفر می‌کند.
+abstract final class MpMotionTiers {
+  static const t1 = Duration(milliseconds: 150);
+  static const t2 = Duration(milliseconds: 250);
+  static const t3 = Duration(milliseconds: 340);
+}
+
 /// تایپوگرافی — اندازه‌ها از توکن‌ها، خانوادهٔ فونت از همان رشته (اولین نام).
 abstract final class MpType {
   static const fontFamily = 'Vazirmatn Variable';

@@ -9,6 +9,8 @@ import { MemberSecurity } from "./components/MemberSecurity";
 // اندازه‌گیری CI پیش از این تغییر: LCP=4.0s، CLS=0.298.
 const StaffShell = lazy(() => import("./components/StaffShell").then((m) => ({ default: m.StaffShell })));
 const Login = lazy(() => import("./pages/Login").then((m) => ({ default: m.Login })));
+// T-37: لندینگ عمومی تنبل است تا باندل ورودی `/member` و `/login` سنگین نشود.
+const Landing = lazy(() => import("./pages/Landing").then((m) => ({ default: m.Landing })));
 import { MemberCheckin } from "./components/MemberCheckin";
 import { MemberClasses } from "./components/MemberClasses";
 import { MemberJp7Trend } from "./components/MemberJp7Trend";
@@ -77,6 +79,13 @@ function AppContent() {
   }, [role, route, status]);
 
   if (route.type === "not-found") return <NotFound />;
+  if (route.type === "landing") {
+    return (
+      <Suspense fallback={<RoutePending />}>
+        <Landing />
+      </Suspense>
+    );
+  }
   if (status === "checking") {
     return <main role="status" className="flex min-h-screen items-center justify-center text-ink-dim">در حال بررسی نشست…</main>;
   }

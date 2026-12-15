@@ -62,18 +62,20 @@ export function BrandMark({
 /** علامت + نام — سایدبار و پانوشت. نام، متن واقعی است، نه تصویر. */
 export function BrandLockup({
   size = "md",
+  glow = true,
   title = "Muscle Paradise",
   subtitle,
   className = "",
 }: {
   size?: BrandMarkSize;
+  glow?: boolean;
   title?: string;
   subtitle?: string;
   className?: string;
 }) {
   return (
     <span className={`flex items-center gap-3 ${className}`.trim()}>
-      <BrandMark size={size} />
+      <BrandMark size={size} glow={glow} />
       <span className="leading-tight">
         <span className="block text-sm font-bold">{title}</span>
         {subtitle ? <span className="mt-0.5 block text-xs text-ink-dim">{subtitle}</span> : null}

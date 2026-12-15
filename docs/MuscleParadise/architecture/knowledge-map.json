@@ -5,9 +5,9 @@
     "gates": 56,
     "modules": 23,
     "operations": 167,
-    "studio_pages": 15,
+    "studio_pages": 16,
     "tables": 65,
-    "test_files": 327
+    "test_files": 328
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
@@ -5739,6 +5739,28 @@
       "why": "درآمد باشگاه و CSV همهٔ پرداخت‌ها — reception/coach/member رد می‌شوند (rbac DENIES)"
     },
     {
+      "anchor": "surf-studio-page-landing",
+      "buttons": [],
+      "control_total": 0,
+      "controls": {
+        "buttons": 0,
+        "inputs": 0,
+        "modals": 0,
+        "numbers": 0,
+        "selects": 0
+      },
+      "endpoints": [],
+      "file": "mp-app/studio/src/pages/Landing.tsx",
+      "kind": "studio-page",
+      "lane": "استودیو",
+      "name": "Landing",
+      "roles": [],
+      "tests": [
+        "mp-app/studio/tests/landing.test.tsx"
+      ],
+      "why": ""
+    },
+    {
       "anchor": "surf-studio-page-login",
       "buttons": [],
       "control_total": 3,
@@ -7769,6 +7791,6 @@
   "tests": {
     "backend": 201,
     "client": 30,
-    "studio": 96
+    "studio": 97
   }
 }

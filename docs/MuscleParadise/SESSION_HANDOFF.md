@@ -2,6 +2,25 @@
 
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
 
+## Wave 4.4 (T-36/T-37/T-38) — parity حرکت فلاتر، لندینگ عمومی، WebGPU با fallback و بودجه (۲۰۲۶-۱۲-۱۵)
+
+```text
+T-36: DONE — motion.tiers مشترک (T1=150/T2=250/T3=340ms)؛ gen_flutter_theme → MpMotionTiers؛ MpMotion.tier/MpMotionTier در motion.dart؛ AppShell بدون میلی‌ثانیهٔ دستی
+T-37: DONE — /welcome عمومی و lazy: یک hero + یک CTA + سه proof؛ امضای صفحه HeroShader؛ BrandLockup glow={false}؛ لینک «صفحهٔ اصلی» در Login
+T-38: DONE — WebGPU داخلی فقط یک فریم ثابت 640×360؛ fallback ایستای همیشه‌حاضر؛ بدون حلقه/rAF؛ بدون dependency تازه (vgpu نه)
+BUILD: npm run build = 0 (20.12s) · Landing chunk 5.29KB (gzip 2.64KB) · index 100.29→100.63KB · CSS 54.91→56.35KB
+TEST: 640 pass / 15 skip در دو shard (325+5 و 315+10) · docs_gate pass · knowledge map بازتولید شد · gen_flutter_theme --check pass
+FLUTTER: Dart tests اضافه شدند ولی اجرا نشدند (Flutter SDK در این محیط نیست) · gen_flutter_theme --check pass
+VISUAL DELTA: صفحهٔ عمومی /welcome تازه + لینک «صفحهٔ اصلی» در Login؛ فلاتر: مقیاس آیکون تب 200→150ms (T1)
+```
+
+- **T-36 (parity حرکت):** `motion.tiers` در `mp-app/shared/design-tokens.json` منبع مشترک رده‌های `T1/T2/T3` است؛ وب `MOTION_TIERS` و فلاتر `MpMotionTiers` تولیدشده از همان JSON هستند. `mp-app/client/lib/core/motion.dart` حالا `enum MpMotionTier { t1, t2, t3 }` و `MpMotion.tier(context, tier)` دارد که در `MediaQuery.disableAnimations` مقدار صفر برمی‌گرداند. `AppShell` ترنزیشن تب/نشانگر را از T2 و مقیاس آیکون را از T1 می‌گیرد (۲۰۰→۱۵۰ms، تغییر بصری عمدی). `motion-spec.md` هم رده‌ها را ثبت کرد. تست‌های Dart در `design_tokens_generated_test.dart` و `motion_haptics_test.dart` به‌روز شدند اما **اجرا نشدند** چون Flutter SDK در این محیط نیست.
+- **T-37 (لندینگ):** `mp-app/studio/src/pages/Landing.tsx` در مسیر `/welcome` (lazy در `App.tsx`) با یک `h1`، یک CTA «ورود به حساب» → `/login` و سه proof کددار (ورود OTP، حضور QR، روند پیشرفت). صفحه قیمت/عدد/آمار ادعایی ندارد. یک امضای بصری: `HeroShader`؛ نشان هدر `BrandLockup glow={false}`. تست `tests/landing.test.tsx` (۵ تست) شامل axe با نقض = ۰. لینک متنی «صفحهٔ اصلی» در Login اضافه شد.
+- **T-38 (WebGPU):** `src/components/landing/HeroShader.tsx` فقط با `navigator.gpu` و وقتی `prefers-reduced-motion` خاموش است اجرا می‌شود؛ بوم ۶۴۰×۳۶۰، یک فریم ثابت، یک draw call، شیدر ≤۲۰۴۸ کاراکتر، بدون `requestAnimationFrame`/حلقه. رنگ شیدر از `gradient.brand` توکن مشترک می‌آید. fallback ایستا همیشه در DOM است و تا آماده‌شدن فریم بوم پنهان است؛ خطا یا نبود adapter ⇒ همان fallback. هیچ dependency تازه‌ای (vgpu نه) اضافه نشد.
+- **بودجهٔ اندازه (build قبل/بعد همین نشست):** چانک `Landing` ۵٫۲۹KB (gzip ۲٫۶۴KB)؛ ورودی `index` ۱۰۰٫۲۹→۱۰۰٫۶۳KB (gzip ۳۰٫۰۳→۳۰٫۱۲)؛ CSS ۵۴٫۹۱→۵۶٫۳۵KB (gzip ۱۱٫۴۳→۱۱٫۷۱) به‌خاطر کلاس‌های تازهٔ صفحه.
+- **دیده نشد:** `/welcome`، لینک «صفحهٔ اصلی» در Login، ظاهر fallback و اجرای واقعی WebGPU در مرورگر بازبینی نشدند. `flutter test` اجرا نشد (SDK نبود). فقط build، vitest، `gen_flutter_theme --check` و اسکن‌ها سنجیده شدند.
+- **اقدام بعدی:** بازبینی بصری مرورگر برای Wave 4.1–4.4؛ هم‌سان‌سازی `motion.slow` (۴۵۰ms) با T3 (۳۴۰ms) نیاز به تصمیم و تغییر گیت G52 دارد؛ بدهی ممیزی قبلی (`PER-04`=71، `COR-02/03`، `QUA-05`) باز است.
+
 ## Wave 4.3 (T-31/T-32/T-33) — شمارندهٔ KPI، سه سطح ارتفاع، رده‌های حرکت (۲۰۲۶-۱۲-۱۵)
 
 ```text

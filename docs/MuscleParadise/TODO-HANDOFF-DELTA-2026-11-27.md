@@ -443,9 +443,9 @@ diff <(cd /tmp/z1/mp-inv-redo/HANDOFF && find . -type f | sort) <(cd /tmp/z2/HAN
 | **T-33** ✅ | BM-08: Motion tiers `T1/T2/T3` در `motion.ts` (`tier()`، در reduced صفر) + حذف `duration`/`ease` دستی از صفحه‌ها (`CheckIn` → `SCAN_LOOP`، `Members` → T3، `KpiCard` hover → T1) | `src/lib/motion.ts`, `Members.tsx`, `CheckIn.tsx`, `KpiCard.tsx` | motionRespect سبز؛ G52 حالا ۶ تست + جهش M124 | — |
 | **T-34** ✅ | BM-09: reduced-motion + a11y wordmark (aria-label، بدون tab stop، contrast ۱۵٫۸۵:۱، axe ورود = ۰) | `BrandWordmark.tsx`, `Login.tsx`, `liquid-glass.css` | axe inventory بدون regression | T-30 |
 | **T-35** ✅ | BM-10: قانون «۱ signature در هر صفحه» + چک‌لیست PR | `AGENTS.md`/`MASTER-HANDOFF.md` + PR template | متن قانون + یک نمونه evidence | — |
-| **T-36** | Flutter parity: `motion.dart` + `gen_flutter_theme.py` از توکن مشترک (همسان‌سازی معنا، نه جلوه) | `mp-app/client/lib/src/theme/*` | خروجی تولیدشده + diff | T-27, T-23 |
-| **T-37** | (اختیاری/Phase 5) Landing hero با GetLayers/21st/animmaster — فقط یک hero + CTA + proof | `src/pages/Landing*` (در صورت وجود) | build + bundle impact کنترل‌شده | T-26..T-35 |
-| **T-38** | (اختیاری/آینده) WebGPU signature (vgpu) — فقط با fallback static و budget | — | — | پس از T-37 |
+| **T-36** ✅ | Flutter parity: `motion.dart` + `gen_flutter_theme.py` از توکن مشترک (هم‌سان‌سازی معنا، نه جلوه). `motion.tiers` در `design-tokens.json`؛ `MpMotionTiers` تولیدشده و `MpMotion.tier`/`MpMotionTier` در فلاتر؛ `AppShell` بدون میلی‌ثانیهٔ دستی (T2/T1) | `mp-app/shared/design-tokens.json`, `scripts/gen_flutter_theme.py`, `mp-app/client/lib/core/motion.dart`, `design_tokens.g.dart`, `app_shell.dart` | خروجی تولیدشده + `--check` pass + تست‌های Dart (اجرا نشد: بدون SDK) + تست استاتیک `design-tokens.test.ts` | T-27, T-23 |
+| **T-37** ✅ | (اختیاری/Phase 5) Landing hero: صفحهٔ عمومی `/welcome` تنبل با یک hero + یک CTA + ردیف proof (فقط قابلیت‌های موجود)؛ امضای صفحه `HeroShader`؛ لینک «صفحهٔ اصلی» در Login | `src/pages/Landing.tsx`, `src/lib/navigation.ts`, `src/App.tsx`, `src/pages/Login.tsx` | build سبز + چانک `Landing` ۵٫۲۹KB (gzip ۲٫۶۴KB) + تست `landing.test.tsx` (axe=۰) | T-26..T-35 |
+| **T-38** ✅ | (اختیاری/آینده) WebGPU signature: کد داخلی (vgpu نه)؛ fallback ایستای همیشه‌حاضر؛ فقط با `navigator.gpu` و بدون reduced-motion؛ یک فریم ثابت ۶۴۰×۳۶۰، یک draw call، شیدر ≤۲۰۴۸ کاراکتر، بدون حلقه/rAF | `src/components/landing/HeroShader.tsx` | تست بودجه/fallback در `landing.test.tsx`؛ **در مرورگر دیده نشد** | پس از T-37 |
 
 ### ۱۳-۳) چه چیزی از پیشنهاد **اضافه** است و باید کم شود (trim list)
 
@@ -468,7 +468,7 @@ diff <(cd /tmp/z1/mp-inv-redo/HANDOFF && find . -type f | sort) <(cd /tmp/z2/HAN
 | **۴.۱ — Brand consistency** | T-28 ✅, T-29 ✅, T-35 ✅ | کم | BrandMark واحد + کپی پاک + قانون PR — انجام‌شده؛ شاهد گیت G56 |
 | **۴.۲ — Signature** | T-30 ✅, T-34 ✅ | متوسط | Login wordmark + a11y + reduced-motion سبز — انجام‌شده (کد داخلی، نه TechText)؛ شاهد: ۳ تست ورود + G56 (۶ تست) |
 | **۴.۳ — Data & surfaces** | T-31 ✅, T-32 ✅, T-33 ✅ | متوسط | KPI count-up + ۳ سطح + motion tiers — انجام‌شده؛ شاهد: G52 (۶ تست) + تست‌های KpiCard/design-tokens
-| **۴.۴ — Parity/Optional** | T-36, T-37, T-38 | — | فقط پس از `D-1…D-6` و budget |
+| **۴.۴ — Parity/Optional** | T-36 ✅, T-37 ✅, T-38 ✅ | متوسط | فلاتر `MpMotionTiers`/`MpMotion.tier` · لندینگ `/welcome` با یک hero+CTA+proof · WebGPU فقط یک فریم ثابت با fallback ایستا و بودجه؛ شاهد: `landing.test.tsx` + `design-tokens.test.ts` |
 
 > قاعدهٔ توقف: هر موج که CI را قرمز کند، برمی‌گردد؛ هیچ موجی «نیمه‌سبز» تحویل نمی‌شود.
 > تصمیم‌های باز `D-1…D-6` پابرجا؛ T-37/T-38 نیازمند `D-5`/`D-6` هستند.
@@ -497,7 +497,7 @@ VISUAL DELTA: success بنفش (#C084FC) → سبز (#34D399) — ۲ نقطه؛ 
 
 - **بدهی باقی‌مانده (عمدی، خارج از دامنهٔ T-27):** ۸۳ کلاس رنگ خام (`rose`/`amber`/`red`/`sky`/`green`) در `src` مانده‌اند. تبدیل آن‌ها به `danger`/`warning`/`info` تغییر معنایی و بصری دارد، پس با D-6 یک‌جا انجام نشد؛ سقف G54 آن‌ها را نگه می‌دارد.
 - **آنچه سنجیده نشد:** `preview.html` در مرورگر باز و دیده نشد؛ فقط build و import توکن تست شد. `liquid-glass.css` (مفهوم بصری جدا) به توکن وصل نشد.
-- **اقدام بعدی:** Wave 4.4 (اختیاری/فاز ۵) — T-36 (parity فلاتر motion)، T-37 (landing hero)، T-38 (WebGPU)؛ همه نیازمند تصمیم/بودجهٔ جدا. Wave 4.3 (T-31/T-32/T-33) انجام شد: count-up داخلی، سه سطح `.mp-surface*`، رده‌های `MOTION_TIERS` و G52 حالا ۶ تست.
+- **اقدام بعدی:** Wave 4.4 (T-36/T-37/T-38) انجام شد: رده‌های حرکت مشترک فلاتر/وب، لندینگ `/welcome`، WebGPU یک‌فریمی با fallback و بودجه. بازبینی بصری در مرورگر انجام نشد. بدهی/پیگیری: `motion.slow` 450ms در برابر T3 340ms؛ `PER-04`=71؛ `COR-02/03`؛ `QUA-05` (docker)؛ release NO-GO.
 
 ---
 
@@ -569,9 +569,9 @@ VISUAL DELTA: success بنفش (#C084FC) → سبز (#34D399) — ۲ نقطه؛ 
 - T-23: DEFER (theme.dart عقب می‌افتد).
 - T-20: با CDP + پروفایل پین‌شده (پیش از این اجرا شده).
 - T-25 و ۱۲ فیچر تعاملی: خارج از دامنه.
-- T-07, T-37, T-38: پالت حفظ می‌شود؛ امضای برند با TechText + موشن.
+- T-07: پالت حفظ می‌شود (باز، نیازمند تصمیم ظاهر). T-37/T-38 اجرا شدند: لندینگ با گرادیان توکن‌دار، WebGPU یک‌فریمی با fallback؛ TechText و vgpu vendor نشدند.
 
-**C. Wave 4 (برند/موشن) — T-26..T-38:** هنوز شروع نشده (فقط Todo نوشته شده). جزئیات در بخش ۱۳ (۱۳-۲..۱۳-۴).
+**C. Wave 4 (برند/موشن) — T-26..T-38:** انجام شد (Wave 4.0 تا 4.4)؛ T-36/T-37/T-38 در ۲۰۲۶-۱۲-۱۵ بسته شدند. جزئیات در بخش ۱۳ (۱۳-۲..۱۳-۴) و `SESSION_HANDOFF.md`. بازبینی بصری مرورگر و هم‌سان‌سازی `motion.slow` با T3 باز مانده‌اند.
 
 **D. بخش‌های محصول/پروژه که در SESSION_HANDOFF بیان شده‌اند و بازند:**
 
@@ -597,18 +597,19 @@ VISUAL DELTA: success بنفش (#C084FC) → سبز (#34D399) — ۲ نقطه؛ 
 **بله — سه دسته مانده که در بالا ثبت شدند:**
 
 1. **ممیزی (۱۴-۲):** `PER-04`, `COR-02`, `COR-03`, `QUA-05` + دو دامنهٔ قفل‌شده (correctness, quality).
-2. **پروژه (۱۴-۳):** آیتم‌های باز T-xx (T-07, T-09, T-10, T-18, T-19, T-22, T-25)، تصمیم‌های باز `D-1..D-6`، Wave 4 (T-26..T-38) شروع‌نشده، MEM close rounds باز، ADR-008 Proposed، ۱۱ تابع CC>۱۵، Release NO-GO.
-3. **پیشنهاد برند/موشن (۱۴-۴):** همهٔ Wave 4 هنوز اجرا نشده؛ فقط Todo نوشته شده.
+2. **پروژه (۱۴-۳):** آیتم‌های باز T-xx (T-07, T-09, T-10, T-18, T-19, T-22, T-25)، پاسخ‌های `D-1..D-6`، MEM close rounds باز، ADR-008 Proposed، ۱۱ تابع CC>۱۵، Release NO-GO. Wave 4 (T-26..T-38) اجرا شد.
+3. **پیشنهاد برند/موشن (۱۴-۴):** Wave 4 اجرا شد (۴.۰ تا ۴.۴)؛ بازبینی بصری مرورگر و هم‌سان‌سازی `motion.slow` با T3 باز است.
 
 **اقدام پیشنهادی بعدی (به ترتیب اولویت):**
 
-1. **پاسخ مالک به `D-1..D-6`** (بدون آن، T-03/T-04/T-07/T-18/T-20/T-21/T-22/T-23/T-25/T-37/T-38 باز می‌مانند).
+1. **بازبینی بصری مرورگر** برای Wave 4.1–4.4 (لندینگ `/welcome`، WebGPU/fallback، وردمارک و سایه‌ها) — هنوز انجام نشده.
 2. **`PER-04`**: کاهش vendor (antd) یا سبک‌کردن اولین رندر `/member` (محیط CI سریع‌تر 98 گرفته؛ ماشین محلی 71).
 3. **`COR-02/03`**: پیاده‌سازی mutation + schemathesis در `run_audit.py` (نیاز به کد، نه config).
 4. **QUA-05**: نیاز به docker/SonarQube در CI؛ یا پذیرش قفل ۷۰.
-5. **Wave 4.0 (T-26/T-27)**: `DESIGN.md` + token unification (بیشترین اثر ضد-AI، کم‌ریسک).
+5. **Wave 4.0 (T-26/T-27)**: انجام شد — `DESIGN.md` + token unification.
 6. **Wave 4.2 (T-30/T-34)**: انجام شد — `BrandWordmark` کد داخلی (نه TechText).
-7. **Wave 4.3 (T-31/T-32/T-33)**: KPI count-up + ۳ سطح + motion tiers.
+7. **Wave 4.3 (T-31/T-32/T-33)**: انجام شد — KPI count-up + ۳ سطح + motion tiers.
+8. **Wave 4.4 (T-36/T-37/T-38)**: انجام شد — فلاتر `MpMotionTiers`/`MpMotion.tier`، لندینگ `/welcome`، WebGPU یک‌فریمی با fallback/بودجه؛ بازبینی مرورگر نشد.
 
 > قاعدهٔ توقف: هر موج که CI را قرمز کند، برمی‌گردد؛ هیچ موجی «نیمه‌سبز» تحویل نمی‌شود.
-> تصمیم‌های باز `D-1..D-6` پابرجا؛ T-37/T-38 نیازمند `D-5`/`D-6` هستند.
+> `D-1..D-6` پاسخ داده شدند؛ T-37/T-38 با همان پاسخ‌ها (بدون تغییر پالت/دامنه) اجرا شدند.

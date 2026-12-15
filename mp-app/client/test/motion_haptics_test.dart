@@ -41,6 +41,10 @@ void main() {
                 MpMotion.dur(context, const Duration(milliseconds: 250)),
                 Duration.zero,
               );
+              expect(
+                MpMotion.tier(context, MpMotionTier.t2),
+                Duration.zero,
+              );
               expect(MpMotion.target(context), 0);
               return const SizedBox.shrink();
             },
@@ -62,6 +66,10 @@ void main() {
                 MpMotion.dur(context, const Duration(milliseconds: 250)),
                 const Duration(milliseconds: 250),
               );
+              expect(
+                MpMotion.tier(context, MpMotionTier.t2),
+                MpMotionTiers.t2,
+              );
               expect(MpMotion.target(context), 1);
               return const SizedBox.shrink();
             },
@@ -79,6 +87,10 @@ void main() {
           child: Builder(
             builder: (context) {
               expect(MpMotion.reduced(context), isFalse);
+              expect(
+                MpMotion.tier(context, MpMotionTier.t3),
+                MpMotionTiers.t3,
+              );
               return const SizedBox.shrink();
             },
           ),

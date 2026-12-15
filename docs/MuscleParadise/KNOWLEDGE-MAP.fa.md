@@ -6,7 +6,7 @@
 
 ## ۰) در یک نگاه
 
-در این مخزن: **۱۶۷ عملیات API** در **۱۴۵ مسیر**، **۱۵ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۶ دروازهٔ کیفیت** و **۳۲۷ فایل تست** (استودیو ۹۶ · کلاینت ۳۰ · بک‌اند ۲۰۱).
+در این مخزن: **۱۶۷ عملیات API** در **۱۴۵ مسیر**، **۱۶ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۶ دروازهٔ کیفیت** و **۳۲۸ فایل تست** (استودیو ۹۷ · کلاینت ۳۰ · بک‌اند ۲۰۱).
 
 ### مسیرهای پیشنهادی خواندن
 
@@ -254,6 +254,7 @@
 | [Dashboard](#surf-studio-page-dashboard) | `Dashboard.tsx` | ۶ | ۲ | ۳ | ۱ |
 | [Expenses](#surf-studio-page-expenses) | `Expenses.tsx` | ۳ | ۹ | ۴ | ۳ |
 | [Finance](#surf-studio-page-finance) | `Finance.tsx` | ۳ | ۲۱ | ۱۲ | ۱ |
+| [Landing](#surf-studio-page-landing) | `Landing.tsx` | ۰ | ۰ | ۰ | ۱ |
 | [Login](#surf-studio-page-login) | `Login.tsx` | ۰ | ۳ | ۰ | ۱ |
 | [MemberAccount](#surf-studio-page-memberaccount) | `MemberAccount.tsx` | ۰ | ۴ | ۱ | ۱ |
 | [Members](#surf-studio-page-members) | `Members.tsx` | ۵ | ۱۰ | ۴ | ۱ |
@@ -408,6 +409,16 @@
 | `GET` | `/api/v1/payments/ledger/*` | permission | member, reception, manager, admin, super_admin |
 
 - تست‌ها: [`financePage.test.tsx`](../../mp-app/studio/tests/financePage.test.tsx)
+
+<a id="surf-studio-page-landing"></a>
+
+### Landing
+
+- فایل: [`mp-app/studio/src/pages/Landing.tsx](../../mp-app/studio/src/pages/Landing.tsx)
+- کنترل‌ها: — (فقط نمایش)
+- endpoint: — (بدون فراخوانی سرور)
+
+- تست‌ها: [`landing.test.tsx`](../../mp-app/studio/tests/landing.test.tsx)
 
 <a id="surf-studio-page-login"></a>
 

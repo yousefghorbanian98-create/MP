@@ -3,6 +3,7 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import tailwindConfig from "../tailwind.config.js";
 import { designTokens as runtimeTokens, mpTheme } from "../src/lib/designTokens";
+import { MOTION_TIERS } from "../src/lib/motion";
 
 /** Shared design tokens must reach the real Tailwind and Ant Design runtime themes. */
 describe("design tokens sync", () => {
@@ -132,6 +133,44 @@ describe("elevation levels (T-32)", () => {
     const dashboard = readFileSync(resolve(__dirname, "../src/pages/Dashboard.tsx"), "utf-8");
     expect(card).toContain("mp-surface-raised");
     expect(dashboard).toContain("mp-surface-raised");
+  });
+});
+
+describe("motion tiers parity (T-36)", () => {
+  const motionTiers = (tokens.motion as { tiers: Record<string, number> }).tiers;
+  const flutterRoot = resolve(__dirname, "../../client/lib");
+
+  it("shared motion.tiers matches web MOTION_TIERS and generated Flutter constants", () => {
+    expect(motionTiers.T1).toBe(Math.round(MOTION_TIERS.T1.duration * 1000));
+    expect(motionTiers.T2).toBe(Math.round(MOTION_TIERS.T2.duration * 1000));
+    expect(motionTiers.T3).toBe(Math.round(MOTION_TIERS.T3.duration * 1000));
+    expect(motionTiers.T1).toBeLessThan(motionTiers.T2);
+    expect(motionTiers.T2).toBeLessThan(motionTiers.T3);
+
+    const dart = readFileSync(join(flutterRoot, "core", "design_tokens.g.dart"), "utf-8");
+    expect(dart).toContain("abstract final class MpMotionTiers {");
+    for (const key of ["T1", "T2", "T3"] as const) {
+      expect(dart).toContain(
+        `static const ${key.toLowerCase()} = Duration(milliseconds: ${motionTiers[key]});`,
+      );
+    }
+  });
+
+  it("Flutter motion.dart reads shared tiers and AppShell uses tiers instead of manual milliseconds", () => {
+    const motion = readFileSync(join(flutterRoot, "core", "motion.dart"), "utf-8");
+    expect(motion).toContain("enum MpMotionTier");
+    expect(motion).toContain("static Duration tier(");
+    expect(motion).toContain("MpMotionTiers.t1");
+    expect(motion).toContain("MpMotionTiers.t3");
+
+    const shell = readFileSync(
+      join(flutterRoot, "features", "shell", "app_shell.dart"),
+      "utf-8",
+    );
+    expect(shell).toContain("MpMotion.tier(context, MpMotionTier.t2)");
+    expect(shell).toContain("MpMotion.tier(context, MpMotionTier.t1)");
+    expect(shell).not.toContain("Duration(milliseconds: 250)");
+    expect(shell).not.toContain("Duration(milliseconds: 200)");
   });
 });
 

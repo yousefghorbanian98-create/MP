@@ -110,6 +110,20 @@ def build(tokens: dict) -> str:
     lines.append("}")
     lines.append("")
 
+    tiers = motion.get("tiers") or {}
+    missing_tiers = [name for name in ("T1", "T2", "T3") if name not in tiers]
+    if missing_tiers:
+        raise ValueError("توکن ردهٔ حرکت ناقص است: " + ", ".join(missing_tiers))
+    lines.append("/// رده‌های معنایی حرکت — هم‌نام و هم‌مقدار با `MOTION_TIERS` وب (T-36).")
+    lines.append("/// `motion.dart` این مدت‌ها را می‌خواند و در reduced-motion صفر می‌کند.")
+    lines.append("abstract final class MpMotionTiers {")
+    for key in ("T1", "T2", "T3"):
+        lines.append(
+            f"  static const {key.lower()} = Duration(milliseconds: {int(tiers[key])});"
+        )
+    lines.append("}")
+    lines.append("")
+
     first_family = str(typography.get("fontFamily", "")).split(",")[0].strip()
     lines.append("/// تایپوگرافی — اندازه‌ها از توکن‌ها، خانوادهٔ فونت از همان رشته (اولین نام).")
     lines.append("abstract final class MpType {")
