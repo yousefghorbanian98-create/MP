@@ -1,0 +1,16 @@
+// استقرار روی Cloudflare Workers به‌عنوان سایت استاتیک.
+// چرا این فایل هست: بدون آن، `wrangler deploy` خودکار به دنبال
+// یکپارچه‌سازی Vite می‌رود که فقط Vite 6+ را قبول دارد و بیلد با
+// این خطا می‌شکند:
+//   The version of Vite used in the project ("5.4.21") cannot be
+//   automatically configured.
+// با این پیکربندی صریح، Wrangler فقط پوشهٔ dist را آپلود می‌کند.
+{
+  "name": "mp-studio",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    // استودیو یک SPA است؛ مسیرهایی مانند /login باید به index.html برگردند.
+    "not_found_handling": "single-page-application"
+  }
+}
