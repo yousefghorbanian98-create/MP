@@ -1,5 +1,19 @@
 # Handoff نشست — Muscle Paradise
 
+## رفع خطاهای PR #51 (۲۰۲۶-۱۲-۱۶)
+
+```text
+FIX-1: ESLint استودیو صفر خطا/صفر هشدار شد (antdShim تایپ‌شده بدون any؛ سه import بی‌استفاده حذف شد)
+FIX-2: flutter analyze و تست Dart — import گمشدهٔ design_tokens.g.dart در motion_haptics_test.dart اضافه شد
+FIX-3: interaction_map.py بازتولید شد (رانش قرارداد صفر)
+FIX-4: INV-05 در antdShim (?? 0 → مقدار صریح) و بازتولید crosswalk INV-02/INV-03 پس از commit
+FIX-5: workflowهای perf-budget و lighthouse-three-run — Node 22، مسیر درست lighthouse_login.mjs، بررسی آمادگی API/preview
+TEST: studio lint = 0 · tsc --noEmit = 0 · build = 0 · Vitest 7 فایل/44 تست pass · docs_gate · interaction_map --check · knowledge_map --check
+```
+
+- **علت خطاهای CI:** lint (۶ خطا و ۳۸ هشدار در antdShim/مصرف‌کننده‌ها)، نبود import در تست Dart، کهنه‌بودن نقشهٔ تعامل، ناسازگاری digestهای crosswalk و `?? 0` در Progress، و در دو workflow صدا زدن `lighthouse_login.mjs` از دایرکتوری اشتباه (بعد از `cd ../studio`) با Node 20.
+- **وضعیت:** `flutter analyze` در این محیط اجرا نشد (Flutter SDK نصب نیست)؛ نتیجهٔ آن و CI پس از push بررسی شود.
+
 ## ادغام در `main` و به‌روزرسانی صفحهٔ اصلی (۲۰۲۶-۱۲-۱۶)
 
 ```text

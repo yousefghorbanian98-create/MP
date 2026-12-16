@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 type AntdButtonVariant = "primary" | "default" | "link" | "text" | "dashed";
+type Bivariant<T> = { bivarianceHack(value: T): void }["bivarianceHack"];
+export type SelectValue = string | number;
 
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   type?: string;
@@ -8,7 +10,7 @@ export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   description?: React.ReactNode;
   showIcon?: boolean;
 }
-export const Alert: React.FC<AlertProps> = ({ type, message, description, showIcon, role, className, ...rest }) => (
+export const Alert: React.FC<AlertProps> = ({ type: _type, message, description, showIcon: _showIcon, role, className, ...rest }) => (
   <div role={role ?? "alert"} className={["rounded-xl border p-3 text-sm", className].filter(Boolean).join(" ")} {...rest}>
     {message && <div className="font-semibold">{message}</div>}
     {description && <div className="mt-1 text-ink-dim">{description}</div>}
@@ -25,7 +27,7 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
   htmlType?: React.ButtonHTMLAttributes<HTMLButtonElement>["type"];
   loading?: boolean;
 }
-export const Button: React.FC<ButtonProps> = ({ type, size, icon, block, shape, danger, children, className, onClick, disabled, htmlType, loading, ...rest }) => {
+export const Button: React.FC<ButtonProps> = ({ type, size: _size, icon, block, shape: _shape, danger, children, className, onClick, disabled, htmlType, loading, ...rest }) => {
   const base = "inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition";
   const variant =
     type === "primary"
@@ -76,7 +78,7 @@ export interface AvatarProps extends React.HTMLAttributes<HTMLSpanElement> {
   size?: number | "small" | "default" | "large";
   style?: React.CSSProperties;
 }
-export const Avatar: React.FC<AvatarProps> = ({ children, style, size, className, ...rest }) => (
+export const Avatar: React.FC<AvatarProps> = ({ children, style, size: _size, className, ...rest }) => (
   <span className={["inline-flex items-center justify-center rounded-full bg-surface text-ink", className].filter(Boolean).join(" ")} style={style} {...rest}>
     {children}
   </span>
@@ -86,7 +88,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   dot?: boolean;
   status?: string;
 }
-export const Badge: React.FC<BadgeProps> = ({ dot, children, status, className, ...rest }) => (
+export const Badge: React.FC<BadgeProps> = ({ dot, children, status: _status, className, ...rest }) => (
   <span className={["relative inline-flex", className].filter(Boolean).join(" ")} {...rest}>
     {children}
     {dot && <span className="absolute -top-1 -end-1 h-2 w-2 rounded-full bg-primary" />}
@@ -97,13 +99,13 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   bordered?: boolean;
   size?: "small" | "default";
 }
-export const Card: React.FC<CardProps> = ({ children, bordered, size, className, ...rest }) => (
+export const Card: React.FC<CardProps> = ({ children, bordered: _bordered, size: _size, className, ...rest }) => (
   <div className={["rounded-2xl border border-primary/10 bg-surface p-4", className].filter(Boolean).join(" ")} {...rest}>
     {children}
   </div>
 );
 
-export interface DividerProps extends React.HTMLAttributes<HTMLHRElement> {}
+export type DividerProps = React.HTMLAttributes<HTMLHRElement>;
 export const Divider: React.FC<DividerProps> = ({ className, ...rest }) => (
   <hr className={["my-3 border-primary/10", className].filter(Boolean).join(" ")} {...rest} />
 );
@@ -115,11 +117,11 @@ export interface DrawerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   placement?: string;
   width?: number | string;
 }
-export const Drawer: React.FC<DrawerProps> = ({ title, open, onClose, placement, width, children, className, ...rest }) => {
+export const Drawer: React.FC<DrawerProps> = ({ title, open, onClose, placement: _placement, width, children, className, ...rest }) => {
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex" {...rest}>
-      <div className="fixed inset-0 bg-black/50" onClick={onClose} />
+      <button type="button" aria-label="بستن" className="fixed inset-0 bg-black/50" onClick={onClose} />
       <div className={["relative z-10 h-full w-full max-w-md bg-surface p-4 shadow-lg", className].filter(Boolean).join(" ")} style={{ width }}>
         {title && <div className="mb-3 text-lg font-bold">{title}</div>}
         {children}
@@ -144,12 +146,20 @@ export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
   confirmLoading?: boolean;
   loading?: boolean;
 }
-export const Modal: React.FC<ModalProps> = ({ title, open, onOk, onCancel, footer, children, centered, className, okText, cancelText, okButtonProps, confirmLoading, loading: loadingProp, ...rest }) => {
+export const Modal: React.FC<ModalProps> = ({ title, open, onOk, onCancel, footer, children, centered: _centered, className, okText, cancelText, okButtonProps, confirmLoading, loading: loadingProp, ...rest }) => {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCancel?.();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, onCancel]);
   if (!open) return null;
   const disabled = okButtonProps?.disabled;
   const loading = okButtonProps?.loading || confirmLoading || loadingProp;
   return (
-    <div role="dialog" aria-modal="true" aria-label={typeof title === "string" ? title : undefined} tabIndex={-1} onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => { if (e.key === "Escape") onCancel?.(); }} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" {...rest}>
+    <div role="dialog" aria-modal="true" aria-label={typeof title === "string" ? title : undefined} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" {...rest}>
       <div className={["w-full max-w-lg rounded-2xl bg-surface p-5 shadow-lg", className].filter(Boolean).join(" ")}>
         {title && <div className="mb-3 text-lg font-bold">{title}</div>}
         <div>{children}</div>
@@ -185,6 +195,8 @@ export const Popconfirm: React.FC<PopconfirmProps> = ({ title, onConfirm, okText
   const [open, setOpen] = useState(false);
   return (
     <span className="relative inline-flex">
+      {/* children are interactive (usually a Button); its click/keyboard activation bubbles here */}
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
       <span onClick={() => setOpen(true)}>{children}</span>
       {open && (
         <span className="absolute z-10 mt-2 rounded-xl border border-primary/20 bg-surface p-3 shadow-lg">
@@ -213,13 +225,14 @@ export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
   format?: (percent?: number) => React.ReactNode;
   showInfo?: boolean;
 }
-export const Progress: React.FC<ProgressProps> = ({ type, percent, size, strokeColor, trailColor, strokeWidth, format, showInfo, className, ...rest }) => {
+export const Progress: React.FC<ProgressProps> = ({ type, percent, size, strokeColor, trailColor, strokeWidth, format, showInfo: _showInfo, className, ...rest }) => {
+  const pct = typeof percent === "number" ? percent : 0;
   if (type === "circle") {
     return (
       <div className={["relative inline-flex items-center justify-center", className].filter(Boolean).join(" ")} {...rest}>
         <svg width={typeof size === "number" ? size : 80} height={typeof size === "number" ? size : 80} viewBox="0 0 36 36">
           <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke={trailColor ?? "#eee"} strokeWidth={strokeWidth ?? 3} />
-          <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke={strokeColor ?? "#00B86A"} strokeWidth={strokeWidth ?? 3} strokeDasharray={`${percent ?? 0}, 100`} />
+          <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke={strokeColor ?? "#00B86A"} strokeWidth={strokeWidth ?? 3} strokeDasharray={`${pct}, 100`} />
         </svg>
         {format && <span className="absolute">{format(percent)}</span>}
       </div>
@@ -227,16 +240,16 @@ export const Progress: React.FC<ProgressProps> = ({ type, percent, size, strokeC
   }
   return (
     <div className={["h-2 w-full overflow-hidden rounded-full bg-primary/10", className].filter(Boolean).join(" ")} {...rest}>
-      <div className="h-full bg-primary" style={{ width: `${percent ?? 0}%` }} />
+      <div className="h-full bg-primary" style={{ width: `${pct}%` }} />
     </div>
   );
 };
 
-export interface SegmentedOption { label: React.ReactNode; value: unknown; }
-export interface SegmentedProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface SegmentedOption { label: React.ReactNode; value: SelectValue; }
+export interface SegmentedProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
   options?: Array<string | SegmentedOption>;
-  value?: any;
-  onChange?: (value: any) => void;
+  value?: SelectValue;
+  onChange?: Bivariant<SelectValue>;
   ariaLabel?: string;
 }
 export const Segmented: React.FC<SegmentedProps> = ({ options, value, onChange, ariaLabel, className, ...rest }) => {
@@ -258,22 +271,22 @@ export const Segmented: React.FC<SegmentedProps> = ({ options, value, onChange, 
   );
 };
 
-export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "size"> {
+export interface SelectProps<T extends SelectValue = SelectValue> extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "size" | "value" | "onChange"> {
   size?: "small" | "middle" | "large" | number;
-  value?: any;
-  onChange?: (value: any) => void;
-  options?: Array<{ value: any; label?: React.ReactNode }>;
+  value?: T | null;
+  onChange?: Bivariant<T>;
+  options?: Array<{ value: T; label?: React.ReactNode }>;
   placeholder?: React.ReactNode;
   children?: React.ReactNode;
 }
-export const Select: React.FC<SelectProps> = ({ value, onChange, options, children, placeholder, size, className, ...rest }) => {
-  let opts: Array<{ value: unknown; label: React.ReactNode }> = [];
+function SelectImpl<T extends SelectValue = SelectValue>({ value, onChange, options, children, placeholder, size: _size, className, ...rest }: SelectProps<T>): React.ReactElement {
+  let opts: Array<{ value: T; label: React.ReactNode }> = [];
   if (Array.isArray(options)) {
-    opts = options.map((o: { value: unknown; label?: React.ReactNode }) => ({ value: o.value, label: (o.label ?? o.value) as React.ReactNode }));
+    opts = options.map((o: { value: T; label?: React.ReactNode }) => ({ value: o.value, label: (o.label ?? o.value) as React.ReactNode }));
   }
-  const childOpts: Array<{ value: unknown; label: React.ReactNode }> = [];
+  const childOpts: Array<{ value: T; label: React.ReactNode }> = [];
   React.Children.forEach(children, (child) => {
-    const c = child as React.ReactElement<{ value?: unknown; children?: React.ReactNode }> | null;
+    const c = child as React.ReactElement<{ value?: T; children?: React.ReactNode }> | null;
     if (!c || c.props?.value === undefined) return;
     childOpts.push({ value: c.props.value, label: c.props.children });
     return;
@@ -283,7 +296,7 @@ export const Select: React.FC<SelectProps> = ({ value, onChange, options, childr
   function handleChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const raw = e.target.value;
     const found = opts.find((o) => String(o.value) === raw);
-    onChange?.(found ? found.value : raw);
+    onChange?.(found ? found.value : (raw as T));
   }
 
   return (
@@ -302,49 +315,44 @@ export const Select: React.FC<SelectProps> = ({ value, onChange, options, childr
       {!opts.length && children}
     </select>
   );
-};
-
-(Select as any).Option = ({ value, children }: { value: unknown; children?: React.ReactNode }) => <option value={value as React.ReactText}>{children}</option>;
-
-export interface TextAreaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
-  value?: any;
-  onChange?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
 }
-export const TextArea: React.FC<TextAreaProps> = ({ value, onChange, className, ...rest }) => (
-  <textarea className={["w-full rounded-xl border border-primary/20 bg-surface px-3 py-2 text-sm", className].filter(Boolean).join(" ")} value={value} onChange={onChange} {...rest} />
+const SelectOption: React.FC<{ value: SelectValue; children?: React.ReactNode }> = ({ value, children }) => <option value={value}>{children}</option>;
+export const Select = Object.assign(SelectImpl, { Option: SelectOption });
+
+export type TextAreaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement>;
+export const TextArea: React.FC<TextAreaProps> = ({ className, ...rest }) => (
+  <textarea className={["w-full rounded-xl border border-primary/20 bg-surface px-3 py-2 text-sm", className].filter(Boolean).join(" ")} {...rest} />
 );
 
 export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "prefix" | "size"> {
   size?: "small" | "middle" | "large" | number;
   prefix?: React.ReactNode;
   suffix?: React.ReactNode;
-  value?: any;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
-export const Input: React.FC<InputProps> = ({ prefix, suffix, size, value, onChange, className, ...rest }) => {
+export const Input: React.FC<InputProps> = ({ prefix, suffix, size: _size, className, ...rest }) => {
   if (prefix || suffix) {
     return (
       <span className="inline-flex w-full items-center gap-2 rounded-xl border border-primary/20 bg-surface px-3 py-2">
         {prefix}
-        <input className={["w-full bg-transparent text-sm outline-none", className].filter(Boolean).join(" ")} value={value} onChange={onChange} {...rest} />
+        <input className={["w-full bg-transparent text-sm outline-none", className].filter(Boolean).join(" ")} {...rest} />
         {suffix}
       </span>
     );
   }
-  return <input className={["w-full rounded-xl border border-primary/20 bg-surface px-3 py-2 text-sm", className].filter(Boolean).join(" ")} value={value} onChange={onChange} {...rest} />;
+  return <input className={["w-full rounded-xl border border-primary/20 bg-surface px-3 py-2 text-sm", className].filter(Boolean).join(" ")} {...rest} />;
 };
 
-export interface InputNumberProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "onChange" | "size"> {
+export interface InputNumberProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "onChange" | "size" | "value"> {
   size?: "small" | "middle" | "large" | number;
-  value?: any;
-  onChange?: (value: number | string | null) => void;
+  value?: string | number | null;
+  onChange?: Bivariant<string | number | null>;
   controls?: boolean;
   stringMode?: boolean;
   min?: number;
   max?: number;
   step?: number;
 }
-export const InputNumber: React.FC<InputNumberProps> = ({ value, onChange, size, stringMode, className, ...rest }) => {
+export const InputNumber: React.FC<InputNumberProps> = ({ value, onChange, size: _size, stringMode, className, ...rest }) => {
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const raw = e.target.value;
     if (raw === "") {
@@ -381,22 +389,27 @@ export const Statistic: React.FC<StatisticProps> = ({ title, value, suffix, clas
   </div>
 );
 
-export interface TableColumn { key?: string | number; dataIndex?: string; title?: React.ReactNode; render?: (value: any, row: any, index: number) => React.ReactNode; }
-export interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
-  columns?: TableColumn[];
-  dataSource?: any[];
-  rowKey?: string | ((row: any) => string | number);
-  pagination?: any;
+export interface TableColumn<T = unknown> { key?: string | number; dataIndex?: string; title?: React.ReactNode; render?: (value: unknown, row: T, index: number) => React.ReactNode; }
+export interface TableProps<T = unknown> extends React.HTMLAttributes<HTMLTableElement> {
+  columns?: TableColumn<T>[];
+  dataSource?: readonly T[];
+  rowKey?: string | ((row: T) => string | number);
+  pagination?: unknown;
   size?: string;
 }
-export const Table: React.FC<TableProps> = ({ columns, dataSource, rowKey, pagination, size, className, ...rest }) => {
-  const rows = Array.isArray(dataSource) ? dataSource : [];
-  const getKey = (row: unknown, i: number) => (typeof rowKey === "function" ? rowKey(row as never) : rowKey ? (row as Record<string, unknown>)?.[rowKey] ?? i : (row as { key?: unknown })?.key ?? i);
+export function Table<T = unknown>({ columns, dataSource, rowKey, pagination: _pagination, size: _size, className, ...rest }: TableProps<T>): React.ReactElement {
+  const rows: readonly T[] = Array.isArray(dataSource) ? dataSource : [];
+  const getKey = (row: T, i: number) => {
+    if (typeof rowKey === "function") return rowKey(row);
+    const obj = row as Record<string, unknown>;
+    if (rowKey) return (obj?.[rowKey] as string | number) ?? i;
+    return (obj?.key as string | number) ?? i;
+  };
   return (
     <table className={["w-full text-sm", className].filter(Boolean).join(" ")} {...rest}>
       <thead>
         <tr>
-          {(columns ?? []).map((c: TableColumn, i: number) => (
+          {(columns ?? []).map((c: TableColumn<T>, i: number) => (
             <th key={c.key ?? c.dataIndex ?? i} className="border-b border-primary/10 px-2 py-1 text-start font-semibold">
               {c.title}
             </th>
@@ -404,9 +417,9 @@ export const Table: React.FC<TableProps> = ({ columns, dataSource, rowKey, pagin
         </tr>
       </thead>
       <tbody>
-        {rows.map((row: unknown, ri: number) => (
+        {rows.map((row: T, ri: number) => (
           <tr key={getKey(row, ri) as React.Key}>
-            {(columns ?? []).map((c: TableColumn, ci: number) => {
+            {(columns ?? []).map((c: TableColumn<T>, ci: number) => {
               const val = c.dataIndex ? (row as Record<string, unknown>)?.[c.dataIndex] : undefined;
               const content = (c.render ? c.render(val, row, ri) : val) as React.ReactNode;
               return (
@@ -420,7 +433,7 @@ export const Table: React.FC<TableProps> = ({ columns, dataSource, rowKey, pagin
       </tbody>
     </table>
   );
-};
+}
 
 export interface TooltipProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "title"> {
   title?: React.ReactNode;
@@ -445,7 +458,7 @@ export interface UploadProps extends React.HTMLAttributes<HTMLLabelElement> {
   disabled?: boolean;
   children?: React.ReactNode;
 }
-export const Upload: React.FC<UploadProps> = ({ accept, beforeUpload, showUploadList, multiple, children, className, ...rest }) => {
+export const Upload: React.FC<UploadProps> = ({ accept, beforeUpload, showUploadList: _showUploadList, multiple, children, className, ...rest }) => {
   return (
     <label className={["inline-block", className].filter(Boolean).join(" ")} {...rest}>
       <input
@@ -481,13 +494,12 @@ export interface MessageApi {
 export const message = {
   useMessage: (): [MessageApi, React.ReactElement] => {
     const api: MessageApi = {
-      info: (opts: MessageOpts) => {},
-      success: (opts: MessageOpts) => {},
-      error: (opts: MessageOpts) => {},
-      warning: (opts: MessageOpts) => {},
+      info: (_opts: MessageOpts) => {},
+      success: (_opts: MessageOpts) => {},
+      error: (_opts: MessageOpts) => {},
+      warning: (_opts: MessageOpts) => {},
     };
     const holder = React.createElement("div", { "data-message-holder": true });
     return [api, holder];
   },
 };
-

@@ -9,7 +9,7 @@
  *     می‌شود و ردیف خوش‌بینانه حذف نمی‌شود.
  *   • دلیل رد اجباری است و از کنترل کتابخانه‌ای antd گرفته می‌شود (Q11).
  */
-import { Alert, Button, Empty, Input, TextArea, Modal, Popconfirm, Spin, Table, Tag } from "../lib/antdShim";
+import { Alert, Button, Empty, TextArea, Modal, Popconfirm, Spin, Table, Tag } from "../lib/antdShim";
 import { useCallback, useEffect, useState } from "react";
 import {
   approveReceipt,

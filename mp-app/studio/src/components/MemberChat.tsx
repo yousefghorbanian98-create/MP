@@ -24,7 +24,7 @@
  * - `status=closed` ⇒ ورودی پیام غیرفعال با دلیل؛ تصمیم بستن سمت سرور است.
  * - ۴۰۳ ⇒ fail-closed، صفر ردیف، صفر پیام.
  */
-import { Button, Empty, Input, TextArea, Spin, Tag } from "../lib/antdShim";
+import { Button, Empty, TextArea, Spin, Tag } from "../lib/antdShim";
 import { useCallback, useEffect, useState } from "react";
 import { formatShopDateTimeOr } from "../lib/format";
 import {

@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mp_client/core/design_tokens.g.dart';
 import 'package:mp_client/core/haptics.dart';
 import 'package:mp_client/core/motion.dart';
 

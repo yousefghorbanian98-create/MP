@@ -8,7 +8,7 @@
  *     اگر سرور وضعیت مورد انتظار را برنگرداند، هیچ ادعای «تأیید شد» ساخته نمی‌شود.
  *   • بعد از هر نوشتن `onSettled` صدا زده می‌شود تا فهرست از سرور بازخوانی شود.
  */
-import { Button, Input, TextArea, Modal } from "../lib/antdShim";
+import { Button, TextArea, Modal } from "../lib/antdShim";
 import { useState } from "react";
 import { approveProgram, rejectProgram, type ProgramSummaryRow } from "../lib/api";
 
