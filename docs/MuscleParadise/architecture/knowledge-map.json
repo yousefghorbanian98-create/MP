@@ -7,7 +7,7 @@
     "operations": 167,
     "studio_pages": 16,
     "tables": 65,
-    "test_files": 329
+    "test_files": 330
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
@@ -6135,16 +6135,19 @@
         "member"
       ],
       "tests": [
+        "mp-app/studio/tests/offlineCacheWiring.test.tsx",
         "mp-app/studio/tests/programsPage.test.tsx"
       ],
       "why": "عضو برنامهٔ خودش را می‌بیند"
     },
     {
       "anchor": "surf-studio-page-settings",
-      "buttons": [],
-      "control_total": 10,
+      "buttons": [
+        "قفل کردن کش آفلاین"
+      ],
+      "control_total": 12,
       "controls": {
-        "buttons": 6,
+        "buttons": 8,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -6273,6 +6276,7 @@
         "admin"
       ],
       "tests": [
+        "mp-app/studio/tests/offlineCacheWiring.test.tsx",
         "mp-app/studio/tests/settingsRole.test.tsx"
       ],
       "why": "تنظیمات و نقش‌ها — manager/coach/reception/member نمی‌بینند"
@@ -7792,6 +7796,6 @@
   "tests": {
     "backend": 201,
     "client": 30,
-    "studio": 98
+    "studio": 99
   }
 }

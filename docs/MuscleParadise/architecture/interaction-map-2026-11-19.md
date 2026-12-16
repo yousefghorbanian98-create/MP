@@ -206,11 +206,11 @@ python3 scripts/interaction_map.py --check
 | GET | `/api/v1/programs/member/*/readiness` | permission | member, coach, manager, admin, super_admin | بله |
 | GET | `/api/v1/programs/member/*/volume` | permission | member, coach, manager, admin, super_admin | بله |
 
-تست: `mp-app/studio/tests/programsPage.test.tsx`
+تست: `mp-app/studio/tests/offlineCacheWiring.test.tsx`، `mp-app/studio/tests/programsPage.test.tsx`
 
 ### Settings
 
-دکمه 6 · ورودی 0 · عدد 0 · انتخاب 4 · دیالوگ 0
+دکمه 8 · ورودی 0 · عدد 0 · انتخاب 4 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -224,7 +224,7 @@ python3 scripts/interaction_map.py --check
 | DELETE | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
 | POST | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
 
-تست: `mp-app/studio/tests/settingsRole.test.tsx`
+تست: `mp-app/studio/tests/offlineCacheWiring.test.tsx`، `mp-app/studio/tests/settingsRole.test.tsx`
 
 ### Shop
 

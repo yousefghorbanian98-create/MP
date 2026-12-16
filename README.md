@@ -132,8 +132,8 @@
 | MemberAccount | ۰ | ۴ | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-memberaccount) |
 | Members | ۵ | ۱۰ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-members) |
 | Nutrition | ۵ | ۷ | ۴ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-nutrition) |
-| Programs | ۵ | ۸ | ۶ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-programs) |
-| Settings | ۲ | ۱۰ | ۹ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-settings) |
+| Programs | ۵ | ۸ | ۶ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-programs) |
+| Settings | ۲ | ۱۲ | ۹ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-settings) |
 | Shop | ۶ | ۳۹ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-shop) |
 
 | ویژگی کلاینت | endpoint | تست | جزئیات |

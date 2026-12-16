@@ -1,5 +1,19 @@
 # Handoff نشست — Muscle Paradise
 
+## MEM-16 — کش آفلاین Programs، Settings و برنامهٔ عضو با پارتیشن‌بندی (۲۰۲۶-۱۲-۱۶)
+
+```text
+CHANGE: offlinePrograms.ts (پاکت پارتیشن‌بندی در همان mp-offline-program) · Programs.tsx کش هر فیلتر وضعیت جدا · MemberTodayProgram.tsx کش هر عضو جدا + خواندن آفلاین با برچسب · OfflineCachePanel در Settings.tsx
+TEST: vitest هدف 7 فایل/36 تست pass (offlineCacheWiring 7) · کل Studio: 98 فایل pass + 4 skip (655 pass / 15 skip) · tsc --noEmit = 0 · eslint = 0 · build = 0
+GATES: docs_gate (49 md/840 لینک) · knowledge_map.py --check · interaction_map.py --check · verify_release_readiness.py --sync (لازم=10، group1_open=0) · pytest release-readiness 15 pass
+DOC: RELEASE-READINESS MEM-16 بسته ماند؛ group1_open=0؛ BUILD-SATURATED=yes
+```
+
+- **چه تغییر کرد:** `offlinePrograms.ts` بدون کلید/محدودهٔ تازه (G42/G43 دست‌نخورده) داخل `mp-offline-program` پاکت `{staff، members، activeMemberId، activeAccount}` نگه می‌دارد: فیلتر هر وضعیت در `staff[status ?? "all"]` و هر عضو در `members[<member_id>]` با `profile`/`programs`/`readiness`. رکورد قدیمی فقط برای فیلتر «همه» خوانده می‌شود. `Programs.tsx` و `MemberTodayProgram.tsx` فقط در خطای شبکه (status=0؛ نه ۴۰۳/۴۰۴ و نه ۴۰۱) کش را می‌خوانند؛ کش قفل ⇒ راهنما به «تنظیمات»؛ برچسب «از کش رمز آفلاین همین دستگاه» نمایش داده می‌شود. گیت ایمنی MEM-06 و `SetFeedbackForm` دست‌نخورده‌اند.
+- **شاهد:** `evidence/2026-12-16/MEM-16/offline-cache-member-partition.md`، `evidence/2026-12-16/MEM-16/offline-cache-wiring.md` و `mp-app/studio/tests/offlineCacheWiring.test.tsx`.
+- **باقی‌ماندهٔ صادقانه:** نصب PWA و قطع واقعی شبکه روی دستگاه هدف همچنان در `WEB-03`/`WEB-10`/`QA-02` است؛ رفتار UI در مرورگر واقعی دیده نشد.
+- **اقدام بعدی:** بندهای محیطی/دستگاهی و تصمیم `OPS-01` (نام دامنه) طبق `RELEASE-READINESS.md` (۱۰ بند لازم باز).
+
 ## رفع خطاهای PR #51 (۲۰۲۶-۱۲-۱۶)
 
 ```text

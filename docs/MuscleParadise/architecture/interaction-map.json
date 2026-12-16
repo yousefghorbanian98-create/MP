@@ -1040,6 +1040,7 @@
         }
       ],
       "tests": [
+        "mp-app/studio/tests/offlineCacheWiring.test.tsx",
         "mp-app/studio/tests/programsPage.test.tsx"
       ]
     },
@@ -1050,10 +1051,11 @@
       "components": [
         "mp-app/studio/src/components/AdminPermissions.tsx",
         "mp-app/studio/src/components/DeviceSessions.tsx",
+        "mp-app/studio/src/components/OfflineCachePanel.tsx",
         "mp-app/studio/src/components/RoleManager.tsx"
       ],
       "controls": {
-        "buttons": 6,
+        "buttons": 8,
         "inputs": 0,
         "numbers": 0,
         "selects": 4,
@@ -1174,6 +1176,7 @@
         }
       ],
       "tests": [
+        "mp-app/studio/tests/offlineCacheWiring.test.tsx",
         "mp-app/studio/tests/settingsRole.test.tsx"
       ]
     },

@@ -6,7 +6,7 @@
 
 ## ۰) در یک نگاه
 
-در این مخزن: **۱۶۷ عملیات API** در **۱۴۵ مسیر**، **۱۶ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۶ دروازهٔ کیفیت** و **۳۲۹ فایل تست** (استودیو ۹۸ · کلاینت ۳۰ · بک‌اند ۲۰۱).
+در این مخزن: **۱۶۷ عملیات API** در **۱۴۵ مسیر**، **۱۶ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۶ دروازهٔ کیفیت** و **۳۳۰ فایل تست** (استودیو ۹۹ · کلاینت ۳۰ · بک‌اند ۲۰۱).
 
 ### مسیرهای پیشنهادی خواندن
 
@@ -259,8 +259,8 @@
 | [MemberAccount](#surf-studio-page-memberaccount) | `MemberAccount.tsx` | ۰ | ۴ | ۱ | ۱ |
 | [Members](#surf-studio-page-members) | `Members.tsx` | ۵ | ۱۰ | ۴ | ۱ |
 | [Nutrition](#surf-studio-page-nutrition) | `Nutrition.tsx` | ۵ | ۷ | ۴ | ۲ |
-| [Programs](#surf-studio-page-programs) | `Programs.tsx` | ۵ | ۸ | ۶ | ۱ |
-| [Settings](#surf-studio-page-settings) | `Settings.tsx` | ۲ | ۱۰ | ۹ | ۱ |
+| [Programs](#surf-studio-page-programs) | `Programs.tsx` | ۵ | ۸ | ۶ | ۲ |
+| [Settings](#surf-studio-page-settings) | `Settings.tsx` | ۲ | ۱۲ | ۹ | ۲ |
 | [Shop](#surf-studio-page-shop) | `Shop.tsx` | ۶ | ۳۹ | ۰ | ۱ |
 
 <a id="surf-studio-page-analytics"></a>
@@ -500,7 +500,7 @@
 | `GET` | `/api/v1/programs/member/*/readiness` | permission | member, coach, manager, admin, super_admin |
 | `GET` | `/api/v1/programs/member/*/volume` | permission | member, coach, manager, admin, super_admin |
 
-- تست‌ها: [`programsPage.test.tsx`](../../mp-app/studio/tests/programsPage.test.tsx)
+- تست‌ها: [`offlineCacheWiring.test.tsx`](../../mp-app/studio/tests/offlineCacheWiring.test.tsx) · [`programsPage.test.tsx`](../../mp-app/studio/tests/programsPage.test.tsx)
 
 <a id="surf-studio-page-settings"></a>
 
@@ -509,7 +509,8 @@
 - فایل: [`mp-app/studio/src/pages/Settings.tsx](../../mp-app/studio/src/pages/Settings.tsx)
 - نقش‌ها: `super_admin`, `admin`
 - چرا این نقش‌ها: تنظیمات و نقش‌ها — manager/coach/reception/member نمی‌بینند
-- کنترل‌ها: ۶ دکمه · ۴ انتخابی
+- کنترل‌ها: ۸ دکمه · ۴ انتخابی
+- دکمه‌ها: «قفل کردن کش آفلاین»
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
@@ -523,7 +524,7 @@
 | `DELETE` | `/api/v1/admin/users/*/role` | permission | super_admin |
 | `POST` | `/api/v1/admin/users/*/role` | permission | super_admin |
 
-- تست‌ها: [`settingsRole.test.tsx`](../../mp-app/studio/tests/settingsRole.test.tsx)
+- تست‌ها: [`offlineCacheWiring.test.tsx`](../../mp-app/studio/tests/offlineCacheWiring.test.tsx) · [`settingsRole.test.tsx`](../../mp-app/studio/tests/settingsRole.test.tsx)
 
 <a id="surf-studio-page-shop"></a>
 
