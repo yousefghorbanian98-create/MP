@@ -349,8 +349,6 @@ def test_matrix_covers_every_operation_of_the_artifact():
     _assert_ratchet_valid()
 
 
-
-
 @pytest.mark.parametrize(
     ("method", "path", "role", "expect"),
     [cell for cell in _CELLS if cell[3] == "deny" and f"{cell[0]} {cell[1]}" not in AUTH_STATE_OPS],

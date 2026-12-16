@@ -42,9 +42,7 @@ def _positive_int(value: object) -> bool:
     return type(value) is int and value > 0
 
 
-def _require_state(
-    state: TransferState, allowed: tuple[TransferState, ...], message: str
-) -> None:
+def _require_state(state: TransferState, allowed: tuple[TransferState, ...], message: str) -> None:
     if state not in allowed:
         raise TransferPolicyError(message)
 
@@ -86,9 +84,7 @@ def _approve(
     return TransferState.APPROVED
 
 
-def _reject(
-    state: TransferState, *, order_open: bool, rejection_reason: str
-) -> TransferState:
+def _reject(state: TransferState, *, order_open: bool, rejection_reason: str) -> TransferState:
     if state is not TransferState.PENDING_REVIEW or not order_open:
         raise TransferPolicyError("receipt cannot be rejected")
     reason = rejection_reason.strip() if isinstance(rejection_reason, str) else ""

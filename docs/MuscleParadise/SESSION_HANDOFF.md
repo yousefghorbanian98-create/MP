@@ -12,7 +12,8 @@ TEST: studio lint = 0 · tsc --noEmit = 0 · build = 0 · Vitest 7 فایل/44 �
 ```
 
 - **علت خطاهای CI:** lint (۶ خطا و ۳۸ هشدار در antdShim/مصرف‌کننده‌ها)، نبود import در تست Dart، کهنه‌بودن نقشهٔ تعامل، ناسازگاری digestهای crosswalk و `?? 0` در Progress، و در دو workflow صدا زدن `lighthouse_login.mjs` از دایرکتوری اشتباه (بعد از `cd ../studio`) با Node 20.
-- **وضعیت:** `flutter analyze` در این محیط اجرا نشد (Flutter SDK نصب نیست)؛ نتیجهٔ آن و CI پس از push بررسی شود.
+- **وضعیت:** `flutter analyze` در این محیط اجرا نشد (Flutter SDK نصب نیست)؛ CI سبز شد: studio، docs، client-flutter، client-pinned، live-contract، secret-scan.
+- **پیگیری:** perf-budget حالا ۳ اجرا می‌گیرد و میانه را با آستانه‌های قبلی می‌سنجد؛ هر اجرا قبل از Lighthouse دوباره seed می‌شود و URL باید `/member` باشد (اجراهای ۲ و ۳ قبلی بی‌نشست بودند). ruff/format بک‌اند هم پاک شد.
 
 ## ادغام در `main` و به‌روزرسانی صفحهٔ اصلی (۲۰۲۶-۱۲-۱۶)
 

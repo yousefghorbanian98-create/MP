@@ -30,9 +30,7 @@ def _iso(d: date | datetime | None) -> str | None:
 def _latest(db: Session, model, member_id: int):
     """آخرین ردیف یک جدول برای این عضو (یا None)."""
     return (
-        db.execute(
-            select(model).where(model.member_id == member_id).order_by(model.id.desc())
-        )
+        db.execute(select(model).where(model.member_id == member_id).order_by(model.id.desc()))
         .scalars()
         .first()
     )

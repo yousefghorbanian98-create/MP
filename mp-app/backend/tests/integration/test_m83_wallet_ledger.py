@@ -56,9 +56,7 @@ def _assert_first_page(first_page, member_id, rows) -> dict:
     assert [row["id"] for row in data["transactions"]] == [rows[0].id, rows[1].id]
     assert [row["kind"] for row in data["transactions"]] == ["credit", "debit"]
     assert [row["amount_rial"] for row in data["transactions"]] == [7_000, 30_000]
-    assert all(
-        row["member_id"] == member_id and row["created_at"] for row in data["transactions"]
-    )
+    assert all(row["member_id"] == member_id and row["created_at"] for row in data["transactions"])
     assert data["next_before_id"] == rows[1].id
     return data
 

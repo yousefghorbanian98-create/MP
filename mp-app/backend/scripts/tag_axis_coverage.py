@@ -122,9 +122,7 @@ MUSCLE_RULES: tuple[tuple[frozenset[str], Rule], ...] = (
 # --- تجهیزات ---
 EQUIPMENT_RULES: dict[str, Rule] = {
     "exercise ball": Rule("equip-ball", "توپ تعادل ← تعادل/مرکز", {"2": 0.4, "7": 0.3}),
-    "kettlebells": Rule(
-        "equip-kb", "کتل‌بل ← قدرت/هماهنگی/گرفتن", {"3": 0.2, "8": 0.2, "10": 0.2}
-    ),
+    "kettlebells": Rule("equip-kb", "کتل‌بل ← قدرت/هماهنگی/گرفتن", {"3": 0.2, "8": 0.2, "10": 0.2}),
     "foam roll": Rule(
         "equip-foam", "رول فوم ← بازیابی/تحرک/آگاهی بدن", {"12": 0.5, "1": 0.3, "13": 0.2}
     ),
@@ -177,9 +175,7 @@ def _match(row: dict) -> list[Rule]:
     if level:
         rules.append(level)
 
-    rules.extend(
-        rule for needles, rule in NAME_RULES if any(n in field["name"] for n in needles)
-    )
+    rules.extend(rule for needles, rule in NAME_RULES if any(n in field["name"] for n in needles))
     return rules
 
 

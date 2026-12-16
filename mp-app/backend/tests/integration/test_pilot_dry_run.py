@@ -181,7 +181,6 @@ def test_full_loop_dry_run(client, monkeypatch) -> None:
         headers=h,
     )
     _assert_suggestion(res)
-    suggestion = res.json()["suggestions"][0]
 
     # ۵) بازبینی ادمین (نقش‌های جدا)
     with get_session_factory()() as s:

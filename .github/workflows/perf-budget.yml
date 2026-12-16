@@ -84,28 +84,50 @@ jobs:
             CHROME="$(find "$RUNNER_TEMP/chrome" -type f -name chrome -path '*chrome-linux64*' | head -n1)"
           fi
           test -x "$CHROME"
-          echo "CHROME=$CHROME"
-          node "$ROOT/tools/audit/lighthouse_login.mjs" --api http://127.0.0.1:8010 \
-            --studio http://127.0.0.1:4173 --chrome "$CHROME" --port 9333 \
-            --profile /tmp/lh-profile
+          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+          seed() {
+            pkill -f "user-data-dir=/tmp/lh-profile" || true
+            rm -rf /tmp/lh-profile
+            node "$ROOT/tools/audit/lighthouse_login.mjs" --api http://127.0.0.1:8010 \
+              --studio http://127.0.0.1:4173 --chrome "$CHROME" --port 9333 \
+              --profile /tmp/lh-profile
+          }
+          seed
 
-      - name: Lighthouse on /member (authenticated)
+      - name: Lighthouse on /member (authenticated, 3 runs)
         working-directory: mp-app/studio
         run: |
           set -euo pipefail
-          npx lighthouse http://127.0.0.1:4173/member \
-            --port 9333 \
-            --only-categories=performance \
-            --output=json --output-path=/tmp/lighthouse-member.json \
-            --quiet --chrome-flags="--headless=new --no-sandbox"
+          ROOT="$GITHUB_WORKSPACE"
+          for i in 1 2 3; do
+            if [ "$i" != "1" ]; then
+              # هر تب نشست را مصرف می‌کند؛ قبل از هر اجرا دوباره seed کن.
+              pkill -f "user-data-dir=/tmp/lh-profile" || true
+              rm -rf /tmp/lh-profile
+              node "$ROOT/tools/audit/lighthouse_login.mjs" --api http://127.0.0.1:8010 \
+                --studio http://127.0.0.1:4173 --chrome "$CHROME" --port 9333 \
+                --profile /tmp/lh-profile
+            fi
+            npx lighthouse http://127.0.0.1:4173/member \
+              --port 9333 \
+              --only-categories=performance \
+              --output=json --output-path="/tmp/lighthouse-member-$i.json" \
+              --quiet --chrome-flags="--headless=new --no-sandbox"
+          done
 
-      - name: Enforce the budget
-        run: python3 tools/audit/perf_budget.py --lighthouse /tmp/lighthouse-member.json
+      - name: Enforce the budget (median of 3 runs)
+        run: python3 tools/audit/perf_budget.py \
+          --lighthouse /tmp/lighthouse-member-1.json \
+          --lighthouse /tmp/lighthouse-member-2.json \
+          --lighthouse /tmp/lighthouse-member-3.json
 
-      - name: Upload the report
+      - name: Upload the reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v4
         with:
           name: perf-budget-${{ github.run_id }}
-          path: /tmp/lighthouse-member.json
+          path: |
+            /tmp/lighthouse-member-1.json
+            /tmp/lighthouse-member-2.json
+            /tmp/lighthouse-member-3.json
           retention-days: 14

@@ -335,9 +335,7 @@ def weekly_volume_report(db, *, member_id: int, level: str = "intermediate") -> 
     # یک‌جا خوانده می‌شوند — پیش‌تر `db.get` داخل حلقهٔ بازخورد ۴۸ کوئری اضافه
     # می‌زد.
     feedback_ex_ids = {
-        ex_id
-        for fb in feedback
-        if (ex_id := resolve_exercise_id(fb.movement_id)) is not None
+        ex_id for fb in feedback if (ex_id := resolve_exercise_id(fb.movement_id)) is not None
     }
     missing_ids = feedback_ex_ids - catalog.keys()
     if missing_ids:

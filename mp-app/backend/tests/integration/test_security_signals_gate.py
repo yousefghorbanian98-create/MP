@@ -318,5 +318,3 @@ def test_gitleaks_judges_new_commits_only_and_walks_real_history():
     _assert_version_matches_policy(version, policy_script)
     _assert_script_content(script)
     _assert_baseline_reachable(baseline, REPO)
-
-

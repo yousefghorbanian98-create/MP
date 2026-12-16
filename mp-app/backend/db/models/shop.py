@@ -61,7 +61,9 @@ class Product(TimestampMixin, BranchMixin, Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     # عددی که در UI «موجود در انبار» نشان داده می‌شود؛ منفی = نامحدود/سرویس.
     stock_qty: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
-    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True, nullable=True)
+    created_by: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id"), index=True, nullable=True
+    )
 
 
 class ProductVariant(TimestampMixin, Base):
@@ -158,7 +160,9 @@ class PaymentGatewayConfig(TimestampMixin, Base):
     public_key: Mapped[str] = mapped_column(String(120), default="", nullable=False)
     secret_key: Mapped[str] = mapped_column(String(200), default="", nullable=False)
     instructions: Mapped[str] = mapped_column(Text, default="", nullable=False)
-    updated_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True, nullable=True)
+    updated_by: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id"), index=True, nullable=True
+    )
 
 
 class ChangeRequest(TimestampMixin, Base):
@@ -210,4 +214,6 @@ class PriceBook(TimestampMixin, Base):
     effective_from: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
-    updated_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True, nullable=True)
+    updated_by: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id"), index=True, nullable=True
+    )

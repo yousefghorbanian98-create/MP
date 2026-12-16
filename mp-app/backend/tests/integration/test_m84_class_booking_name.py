@@ -104,7 +104,9 @@ def _assert_other_member_is_denied(client, other, class_id, owner_id) -> None:
     assert _book(client, class_id, owner_id, other).status_code == 403
 
 
-def _assert_waitlist_and_privacy(client, other, staff, class_id, other_id, other_name, owner_name) -> None:
+def _assert_waitlist_and_privacy(
+    client, other, staff, class_id, other_id, other_name, owner_name
+) -> None:
     waiting = _book(client, class_id, other_id, other)
     assert waiting.status_code == 200, waiting.text
     assert waiting.json()["status"] == "waitlisted"

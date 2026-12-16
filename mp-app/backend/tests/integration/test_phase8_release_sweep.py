@@ -106,7 +106,6 @@ def _assert_retention_preview(preview, ran) -> None:
 
 
 def _assert_retention_db(s, payment_id) -> None:
-    from db.models import Expense, Payment
 
     assert s.query(Expense).count() >= 1
     assert s.query(Payment).filter(Payment.id == payment_id).count() == 1
@@ -179,7 +178,6 @@ def test_money_flow_permission_ledger_expense_report_retention(client: TestClien
 
     # ۵) دفتر و کیف‌پول منطبق
     from db.base import get_session_factory
-    from db.models import LedgerEntry
 
     with get_session_factory()() as s:
         wallet = wallet_balance(s, member_id)
@@ -216,5 +214,3 @@ def test_money_flow_permission_ledger_expense_report_retention(client: TestClien
         f"/api/v1/finance/reports/daily/{today.isoformat()}", headers=owner
     ).json()["net_rial"]
     _assert_reverse(reversed_res, after, report_net, numbers["net_rial"])
-
-

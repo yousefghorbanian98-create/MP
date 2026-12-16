@@ -72,39 +72,35 @@ jobs:
           fi
           test -x "$CHROME"
           echo "CHROME=$CHROME"
-          node "$ROOT/tools/audit/lighthouse_login.mjs" --api http://127.0.0.1:8010 \
-            --studio http://127.0.0.1:4173 --chrome "$CHROME" --port 9333 \
-            --profile /tmp/lh-profile
+          seed() {
+            pkill -f "user-data-dir=/tmp/lh-profile" || true
+            rm -rf /tmp/lh-profile
+            node "$ROOT/tools/audit/lighthouse_login.mjs" --api http://127.0.0.1:8010 \
+              --studio http://127.0.0.1:4173 --chrome "$CHROME" --port 9333 \
+              --profile /tmp/lh-profile
+          }
+          seed
 
-      - name: Lighthouse on /member (run 1)
+      - name: Lighthouse on /member (3 authenticated runs)
         working-directory: mp-app/studio
         run: |
           set -euo pipefail
-          npx lighthouse http://127.0.0.1:4173/member \
-            --port 9333 \
-            --only-categories=performance \
-            --output=json --output-path=/tmp/lighthouse-member-1.json \
-            --quiet --chrome-flags="--headless=new --no-sandbox"
-
-      - name: Lighthouse on /member (run 2)
-        working-directory: mp-app/studio
-        run: |
-          set -euo pipefail
-          npx lighthouse http://127.0.0.1:4173/member \
-            --port 9333 \
-            --only-categories=performance \
-            --output=json --output-path=/tmp/lighthouse-member-2.json \
-            --quiet --chrome-flags="--headless=new --no-sandbox"
-
-      - name: Lighthouse on /member (run 3)
-        working-directory: mp-app/studio
-        run: |
-          set -euo pipefail
-          npx lighthouse http://127.0.0.1:4173/member \
-            --port 9333 \
-            --only-categories=performance \
-            --output=json --output-path=/tmp/lighthouse-member-3.json \
-            --quiet --chrome-flags="--headless=new --no-sandbox"
+          ROOT="$GITHUB_WORKSPACE"
+          for i in 1 2 3; do
+            if [ "$i" != "1" ]; then
+              # هر تب نشست را مصرف می‌کند؛ قبل از هر اجرا دوباره seed کن.
+              pkill -f "user-data-dir=/tmp/lh-profile" || true
+              rm -rf /tmp/lh-profile
+              node "$ROOT/tools/audit/lighthouse_login.mjs" --api http://127.0.0.1:8010 \
+                --studio http://127.0.0.1:4173 --chrome "$CHROME" --port 9333 \
+                --profile /tmp/lh-profile
+            fi
+            npx lighthouse http://127.0.0.1:4173/member \
+              --port 9333 \
+              --only-categories=performance \
+              --output=json --output-path="/tmp/lighthouse-member-$i.json" \
+              --quiet --chrome-flags="--headless=new --no-sandbox"
+          done
 
       - name: Summarize perf numbers
         run: |
@@ -117,8 +113,12 @@ jobs:
               with open(p) as f:
                   d = json.load(f)
               a = d["audits"]
+              url = str(d.get("finalDisplayedUrl") or d.get("finalUrl") or "")
+              if "/member" not in url:
+                  raise SystemExit(f"run {i} measured {url!r}, not the authenticated /member page")
               runs.append({
                   "run": i,
+                  "url": url,
                   "performance": round(d["categories"]["performance"]["score"], 3),
                   "lcp_ms": round(a["largest-contentful-paint"]["numericValue"], 1),
                   "tbt_ms": round(a["total-blocking-time"]["numericValue"], 1),

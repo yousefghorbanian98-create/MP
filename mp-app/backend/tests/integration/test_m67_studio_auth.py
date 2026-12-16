@@ -52,9 +52,7 @@ def _assert_rotation(client, pair: dict) -> dict:
 
 
 def _assert_logout_revokes(client, next_pair: dict) -> None:
-    logout = client.post(
-        "/api/v1/auth/logout", json={"refresh_token": next_pair["refresh_token"]}
-    )
+    logout = client.post("/api/v1/auth/logout", json={"refresh_token": next_pair["refresh_token"]})
     assert logout.status_code == 200
     assert logout.json() == {"status": "logged_out"}
     assert _me(client, next_pair["access_token"]).status_code == 401

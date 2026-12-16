@@ -34,9 +34,19 @@ def _last_seen_signal(facts: dict) -> list[dict]:
     if last_seen is None:
         return []
     if last_seen >= INACTIVE_DAYS_HIGH:
-        return [{"weight": 5, "reason": f"بی‌فعالیتی شدید — {last_seen} روز بدون مراجعه (≥ {INACTIVE_DAYS_HIGH})"}]
+        return [
+            {
+                "weight": 5,
+                "reason": f"بی‌فعالیتی شدید — {last_seen} روز بدون مراجعه (≥ {INACTIVE_DAYS_HIGH})",
+            }
+        ]
     if last_seen >= INACTIVE_DAYS_MID:
-        return [{"weight": 3, "reason": f"بی‌فعالیتی — {last_seen} روز بدون مراجعه (≥ {INACTIVE_DAYS_MID})"}]
+        return [
+            {
+                "weight": 3,
+                "reason": f"بی‌فعالیتی — {last_seen} روز بدون مراجعه (≥ {INACTIVE_DAYS_MID})",
+            }
+        ]
     return []
 
 
@@ -47,7 +57,12 @@ def _expiry_signal(facts: dict) -> list[dict]:
     if expiry < 0:
         return [{"weight": 3, "reason": f"اشتراک منقضی شده ({-expiry} روز پیش)"}]
     if expiry <= EXPIRY_DAYS_NEAR:
-        return [{"weight": 2, "reason": f"انقضای نزدیک — {expiry} روز تا پایان اشتراک (≤ {EXPIRY_DAYS_NEAR})"}]
+        return [
+            {
+                "weight": 2,
+                "reason": f"انقضای نزدیک — {expiry} روز تا پایان اشتراک (≤ {EXPIRY_DAYS_NEAR})",
+            }
+        ]
     return []
 
 
@@ -65,7 +80,9 @@ def _visits_signal(facts: dict) -> list[dict]:
     vprev = facts.get("visits_prev_30d")
     signals = []
     if vprev is not None and vprev > 0 and v30 < LOW_VISITS_RATIO * vprev:
-        signals.append({"weight": 2, "reason": f"افت مراجعه — {v30} در برابر {vprev} در ۳۰ روز قبل"})
+        signals.append(
+            {"weight": 2, "reason": f"افت مراجعه — {v30} در برابر {vprev} در ۳۰ روز قبل"}
+        )
     if v30 >= ACTIVE_VISITS_30D:
         signals.append({"weight": -1, "reason": f"حضور منظم — {v30} مراجعه در ۳۰ روز (عامل محافظ)"})
     return signals
@@ -80,7 +97,12 @@ def _program_signal(facts: dict) -> list[dict]:
 def _feedback_signal(facts: dict) -> list[dict]:
     since_fb = facts.get("days_since_feedback")
     if since_fb is not None and since_fb <= 7:
-        return [{"weight": -1, "reason": f"بازخورد ست در {since_fb} روز اخیر (درگیری بالا — عامل محافظ)"}]
+        return [
+            {
+                "weight": -1,
+                "reason": f"بازخورد ست در {since_fb} روز اخیر (درگیری بالا — عامل محافظ)",
+            }
+        ]
     return []
 
 
@@ -97,8 +119,14 @@ def assess_member_risk(*, facts: dict) -> dict:
       days_since_feedback: int | None
     """
     signals: list[dict] = []
-    for signal in (_last_seen_signal, _expiry_signal, _overdue_signal,
-                   _visits_signal, _program_signal, _feedback_signal):
+    for signal in (
+        _last_seen_signal,
+        _expiry_signal,
+        _overdue_signal,
+        _visits_signal,
+        _program_signal,
+        _feedback_signal,
+    ):
         signals.extend(signal(facts))
     known = sum(1 for key in SIGNAL_FACTS if facts.get(key) is not None)
 

@@ -234,7 +234,6 @@ def jp7_trend(db: Session, *, member_id: int, user=None) -> dict:
     می‌تواند تحلیل عضله باشد — چون قدرت داده‌اش در دست نیست، این را
     نمی‌توان از JP7 تنها نتیجه گرفت؛ صریحاً گفته می‌شود.
     """
-    import json
 
     from app.security.ownership import ensure_member_scope
     from db.models import JacksonPollockMeasurement

@@ -46,7 +46,9 @@ def _finalize(pct: float, direction: str) -> float:
     return round(100.0 - pct, 1) if direction == "lower_better" else round(pct, 1)
 
 
-def _clamp_edge(raw_value, pts: list[tuple[float, float]], direction: str, sparse: bool) -> dict | None:
+def _clamp_edge(
+    raw_value, pts: list[tuple[float, float]], direction: str, sparse: bool
+) -> dict | None:
     """بیرون از پوشش جدول — لبه‌ها با برچسب کیفیت صریح."""
     quality = "range_estimate" if sparse else "clamped"
     below = raw_value < pts[0][0] if direction == "higher_better" else raw_value > pts[0][0]
