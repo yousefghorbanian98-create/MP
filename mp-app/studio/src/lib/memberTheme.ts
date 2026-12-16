@@ -6,9 +6,7 @@
  * هستند (`PhoneChangeDialog`، `DeviceSessions`) که خودشان را با
  * `AntdSurface` و همین تم می‌پیچند.
  */
-import type { ThemeConfig } from "antd";
-
-export const memberAntdTheme: ThemeConfig = {
+export const memberAntdTheme: { token: Record<string, unknown> } = {
   token: {
     colorPrimary: "#7c3aed",
     colorBgContainer: "#ffffff",

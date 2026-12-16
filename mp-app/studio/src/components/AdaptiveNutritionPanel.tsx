@@ -1,4 +1,4 @@
-import { WarningOutlined } from "@ant-design/icons";
+import { WarningOutlined } from "./icons";
 import { useState } from "react";
 import { fetchAdaptiveReport, logWeight } from "../lib/api";
 import { latinDecimal } from "../lib/digits";

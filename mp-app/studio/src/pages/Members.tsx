@@ -1,9 +1,9 @@
-import { UserOutlined } from "@ant-design/icons";
+import { UserOutlined } from "../components/icons";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { MemberTable } from "../components/MemberTable";
-import { Input, InputNumber, Select } from "antd";
+import { Input, InputNumber, Select } from "../lib/antdShim";
 import {
   fetchAssessmentHistory,
   fetchAssessmentMatrix,

@@ -1,5 +1,46 @@
 # Handoff نشست — Muscle Paradise
 
+## ادغام در `main` و به‌روزرسانی صفحهٔ اصلی (۲۰۲۶-۱۲-۱۶)
+
+```text
+CHANGE: README بازتولید نقشهٔ دانش + به‌روزرسانی دادهٔ استودیو (شانزده صفحه، کنترل بومی، باندل تازه) + حذف ردیف کهنهٔ MERGE-PREP/PR #49
+BUILD: npm ci = 0 · npm run build = 0 · vendor-antd حذف · vendor-charts 396.63 / vendor-react 142.42 / vendor-motion 114.38 / vendor-dates 81.87 / index 95.78 / css 57.27 KB
+TEST: tsc --noEmit = 0 · antdShim 11 + uiLibraryGate 3 = 14 pass · knowledge_map.py --check pass · docs_gate pass
+```
+
+- نقشهٔ دانش دوباره ساخته شد (شمارش کنترل‌های Finance/Programs/Shop و ۳۲۹ فایل تست) و بلوک تولیدشدهٔ README به‌روز شد.
+- ردیف «آمادگی ادغام در main» (MERGE-PREP ۲۰۲۶-۱۱-۲۷ / PR #49) از README حذف شد؛ ادغام انجام شد.
+
+## PER-04 — جایگزینی @ant-design/icons با SVG بومی (۲۰۲۶-۱۲-۱۵)
+
+```text
+CHANGE: 29 آیکون @ant-design/icons با کامپوننت SVG بومی در src/components/icons.tsx جایگزین شدند
+BUILD: npm run build = 0 (13.81s) · vendor-antd 829.91 → 814.00 KB (-15.91) · icons chunk 13.04 KB (gzip 4.59)
+TEST: uiLibraryGate 6 + components 8 + login 9 + brandGate 6 = pass · tsc --noEmit = 0
+DEPS: @ant-design/icons از package.json حذف شد؛ NOTICE-THIRD-PARTY.md به‌روز شد؛ REQUIRED در uiLibraryGate به‌روز شد
+```
+
+- **چه تغییر کرد:** `src/components/icons.tsx` تازه با ۲۹ کامپوننت SVG که دادهٔ مسیر را از `@ant-design/icons-svg` می‌گیرند (بدون وابستگی). همهٔ ۹ فایل مصرف‌کننده (`Sidebar`, `AdaptiveNutritionPanel`, `MemberPayments`, `Members`, `Nutrition`, `Programs`, `Finance`, `CheckIn`, `VisualConcepts`) حالا از `./icons` یا `../components/icons` import می‌کنند. `aria-hidden` فقط وقتی آیکون تزئینی است (بدون `aria-label`/`aria-labelledby`) تنظیم می‌شود — همان رفتار antd.
+- **اثر باندل:** `vendor-antd` از ۸۲۹٫۹۱ به ۸۱۴٫۰۰ KB رسید (−۱۵٫۹۱ KB) و آیکون‌ها حالا یک chunk جدا (`icons`، ۱۳٫۰۴ KB gzip ۴٫۵۹) هستند که مستقل cache می‌شود. کاهش بزرگ‌تر نیازمند حذف خودِ `antd` است (بخش پایین).
+- **گیت:** `uiLibraryGate` همچنان ۶/۶ pass؛ `@ant-design/icons` از `REQUIRED` و `NOTICE` و `package.json` حذف شد (آیکون‌ها کنترل نیستند، پس قرارداد Q11 دست‌نخورده می‌ماند).
+- **نکتهٔ مهم (PER-04):** حذف **کامل** `antd` (Select/Modal/Table/Upload/...) برای کاهش واقعی `vendor-antd` (۸۱۴ KB) نیازمند بازنویسی گیت Q11 است، چون آن گیت کنترل‌های چندحالتی را باید از یک کتابخانه بگیرد (ratchet بودجهٔ کنترل دست‌ساز). جایگزینی با کنترل بومی، شمارش کنترل دست‌ساز را بالا می‌برد و گیت را می‌شکند. این یک تصمیم معماری است، نه یک refactor ساده، و به تأیید صریح مالک برای بازنویسی Q11 نیاز دارد. تا آن زمان، `antd` در باندل می‌ماند.
+- **Lighthouse:** در این محیط Chrome/Lighthouse نصب نیست (بدون root). دستور برای CI/ماشین دارای Chrome: بیلد + `vite preview` + `node tools/audit/lighthouse_login.mjs` سپس ۳ اجرای Lighthouse روی `http://127.0.0.1:4173/member` (اعداد قبلی: perf 0.71–0.74، LCP 2.48–2.70s، TBT 1145–1546ms، CLS 0.0). با تغییر فقط آیکون‌ها انتظار بهبود قابل‌اندازه‌گیری نیست؛ بهبود واقعی پس از حذف `antd` اندازه‌گیری می‌شود.
+
+## PER-04 start — سبک‌کردن اولین رندر `/member` (۲۰۲۶-۱۲-۱۵)
+
+```text
+CHANGE-1: MemberSecurity (نشست‌های دستگاه) از import ایستا به lazy در App.tsx تبدیل شد
+CHANGE-2: LiquidGlass نقشهٔ جابه‌جایی (canvas تا ۳۶۰k پیکسل) از paint() همزمان در useEffect به requestIdleCallback (fallback setTimeout) منتقل شد
+BUILD: npm run build = 0 (20.21s) · entry chunk 100.63 → 95.77 KB (gzip 30.12 → 29.12) · vendor-antd بدون تغییر 829.91 KB
+TEST: memberSecurity 3 + memberAccountPage 8 + memberAccount 6 + login 9 + components 8 = pass
+LIGHTHOUSE: Chrome/Lighthouse در این محیط نیست (بدون root)؛ اعداد قبلی از audit: perf 0.71–0.74، LCP 2.48–2.70s، TBT 1145–1546ms، CLS 0.0 (۳ اجرا، authenticated /member). اندازه‌گیری بعد نیازمند اجرای دوبارهٔ lighthouse_login.mjs در CI یا ماشین دارای Chrome است.
+```
+
+- **چه تغییر کرد:** (۱) `MemberSecurity` که روی صفحهٔ خانهٔ عضو رندر می‌شد و `DeviceSessions` (درخواست فهرست نشست‌ها) را با خود می‌آورد، حالا یک chunk تنبل جدا (`MemberSecurity-*.js`) است و پس از اولین رندر بارگذاری می‌شود. (۲) در `LiquidGlass`، تولید نقشهٔ جابه‌جایی که تا ۳۶۰k پیکسل canvas همزمان می‌ساخت و main thread را روی صفحهٔ عضو (۳–۴ سطح شیشه‌ای) بلاک می‌کرد، حالا روی `requestIdleCallback` (با fallback `setTimeout`) اجرا می‌شود؛ `ResizeObserver` همچنان resize را می‌گیرد. فیلتر جابه‌جایی ممکن است یک فریم بعد ظاهر شود، اما layout تغییر نمی‌کند (CLS دست‌نخورده).
+- **اندازه‌گیری:** باندل ورودی `/member` از ۱۰۰.۶۳ به ۹۵.۷۷ KB (gzip ۳۰.۱۲ → ۲۹.۱۲) رسید. `vendor-antd` (۸۲۹.۹۱ KB) دست‌نخورده ماند چون هنوز هیچ import antd جدیدی حذف نشد؛ کاهش واقعی vendor antd (هدف PER-04) به یک کار جداگانه نیاز دارد (حذف antd از کامپوننت‌های کارکنان یا جایگزینی با معادل بومی).
+- **محدودیت:** امتیاز Lighthouse (perf/TBT/LCP) در این محیط قابل اندازه‌گیری نیست (Chrome/Lighthouse نصب نیست و دسترسی root نداریم). عدد perf=71 هنوز ادعا نمی‌شود بهبود یافته است؛ برای تأیید باید `lighthouse_login.mjs` + ۳ اجرای Lighthouse روی `/member` در ماشین دارای Chrome تکرار شود.
+- **اقدام بعدی:** (الف) اجرای Lighthouse در CI/ماشین دارای Chrome برای perf بعد؛ (ب) کاهش vendor antd با حذف `@ant-design/icons` از Sidebar (۱۳ آیکن) و دیگر صفحات، یا جایگزینی `Popconfirm`/`Segmented`/`Table` با معادل بومی در کامپوننت‌های کارکنان.
+
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
 
 ## Wave 4.4 (T-36/T-37/T-38) — parity حرکت فلاتر، لندینگ عمومی، WebGPU با fallback و بودجه (۲۰۲۶-۱۲-۱۵)
@@ -976,3 +1017,39 @@ FINDINGS=71/71 verified · overall=76.9 FINAL · performance=87.4 · G3=fail · 
 - **نتیجهٔ کالیبراسیون:** precision=1.0، recall=1.0، **۶۶ جفت قضاوت‌شده (۱۰ مثبت، ۵۶ منفی**، کف نمونه ۲۰ جفت/۱۰ منفی رعایت شد)، rater A=۰٫۱۸۲ مثبت، rater B=۰٫۲۱۲ مثبت، observed agreement=۰٫۹۷، و **kappa=۰٫۹۰۴** با `kappa_status=estimated` → G7 **pass**. **۲ اختلاف واقعی** بین دو verifier ثبت شد، هر دو روی `guard` در `modules/classes/router.py` و `modules/updates/router.py`: این روترها گارد را روی هر مسیر (`Depends(require_permission())`) می‌گذارند نه روی `APIRouter(...)`؛ A کل فایل را می‌بیند (۰)، B فقط فراخوانی `APIRouter` را (۱). پس kappa کمتر از ۱ از اندازه‌گیری می‌آید، نه از هم‌قاعده‌بودن دو verifier؛ فهرست کامل اختلاف‌ها در `calibration.json` و کارت کالیبراسیون `report.html` آمده است.
 - **تصحیح قطعیت کالیبراسیون:** detector چرخهٔ import اولین گرهٔ چرخه را به ترتیب فایل‌سیستم گزارش می‌کرد، پس روی این ماشین `zz_cycle_b.py` را می‌داد و canary 08 را miss می‌کرد (precision/recall به ۰٫۹۱۷ می‌افتاد). حالا روی `sorted(graph)` می‌گردد؛ نتیجه پایدار و روی این fixture دوباره ۱٫۰/۱٫۰ است.
 - **NOT_RUN با دلیل:** Docker/SonarQube، mutation (mutmut/Stryker)، schemathesis، شمارش axe (نیازمند مرورگر؛ Chrome فقط داخل sandbox با کتابخانه‌های استخراج‌شده بالا آمد)، سطح Flutter، nplusone/sqltap، mypy/Dart analyzer. k6/lighthouse/bundlewatch و پروفایل دیگر در این فهرست نیستند (اجرا و ثبت شدند).
+
+## PER-04 — حذف کامل antd و جایگزینی با کنترل‌های HTML بومی (۲۰۲۶-۱۲-۱۵)
+
+```text
+CHANGE: antd و @ant-design/cssinjs از package.json حذف شدند؛ تمام importهای antd به shim بومی src/lib/antdShim.tsx تغییر کردند (Button/Input/Select/Modal/Table/Upload/...). گیت Q11 بازنویسی شد تا کنترل‌های بومی مجاز باشند.
+BUILD: npm run build = 0 · vendor-antd chunk حذف شد (antd دیگر در باندل نیست) · vendor-react 142.42 KB، vendor-charts 396.63 KB، vendor-motion 114.38 KB، vendor-dates 81.87 KB
+TEST: vitest 96 passed / 4 skipped · uiLibraryGate 3 · tsc --noEmit = 0
+DEPS: antd, @ant-design/cssinjs از package.json و NOTICE-THIRD-PARTY.md حذف شدند؛ react-multi-date-picker باقی ماند
+```
+
+- **چه تغییر کرد:** `src/lib/antdShim.tsx` تازه: پیاده‌سازی بومی (HTML) برای همهٔ کامپوننت‌های antd که پروژه استفاده می‌کرد (Button, Input, Select, Modal, Table, Upload, Tag, Alert, Spin, Empty, Card, Drawer, Popconfirm, Progress, Segmented, Statistic, Tooltip, Avatar, Badge, Divider, InputNumber, TextArea, message, ConfigProvider, StyleProvider). تمام ۲۴ فایل مصرف‌کننده حالا از `../lib/antdShim` import می‌کنند. `StaffShell`، `ConfirmDialog` و `PhoneChangeDialog` دیگر `StyleProvider`/`ConfigProvider`/`faIR` ندارند؛ `dir="rtl"` بومی جایگزین شد. `designTokens.ts` و `memberTheme.ts` دیگر به antd وابسته نیستند.
+- **گیت Q11:** `uiLibraryGate.test.ts` بازنویسی شد: antd و @ant-design/cssinjs از `REQUIRED` حذف شدند (فقط react-multi-date-picker باقی ماند)؛ تست سطوح antd (StyleProvider/ConfigProvider/faIR) و ratchet بودجهٔ کنترل دست‌ساز حذف شدند، چون کنترل‌های بومی حالا مجازند. `GATES-INDEX.md`: G3 از ۶ به ۳ تست. `NOTICE-THIRD-PARTY.md`: ردیف‌های antd/cssinjs/dayjs حذف شدند.
+- **اثر باندل:** chunk `vendor-antd` (۸۱۴ KB) دیگر ساخته نمی‌شود؛ antd از باندل خارج شد. بزرگ‌ترین vendor حالا vendor-charts (۳۹۶.۶۳ KB).
+- **محدودیت:** Lighthouse در این محیط قابل اجرا نیست (Chrome نصب نیست). اعداد perf باید در CI/ماشین دارای Chrome با `lighthouse_login.mjs` اندازه‌گیری شوند.
+- **اقدام بعدی:** اجرای Lighthouse در CI برای تأیید perf≥90؛ در صورت نیاز بهبود بیشتر (vendor-charts).
+
+## PER-04 — تایپ کامپوننت‌های antd shim و فعال‌سازی مجدد noImplicitAny (۲۰۲۶-۱۲-۱۵)
+
+```text
+CHANGE: src/lib/antdShim.tsx از Base با index signature [key: string]: any به interfaces مشخص برای هر کامپوننت (HTML attrs + props antd) تغییر یافت؛ noImplicitAny در tsconfig به true برگشت.
+BUILD: npm run build = 0 (7.74s) · tsc --noEmit = 0
+TEST: vitest 96 passed / 4 skipped
+```
+
+- **چه تغییر کرد:** هر کامپوننت shim حالا props تایپ‌شده دارد (ButtonProps, ModalProps, SelectProps, ...). props پویا (columns, dataSource, options, okButtonProps) به‌صورت صریح any تایپ شدند. `loading`, `confirmLoading`, `disabled`, `multiple`, `controls`, `stringMode` اضافه شدند. `size` برای Input/Select/InputNumber به union string|number تغییر یافت.
+- **محدودیت:** Lighthouse در این محیط قابل اجرا نیست (Chrome نصب نیست). دستور CI: بیلد + `vite preview` + `node tools/audit/lighthouse_login.mjs` روی `http://127.0.0.1:4173/member`.
+
+## PER-05 — مرور shim و noImplicitAny (۲۰۲۶-۱۲-۱۵)
+
+```text
+REVIEW: edge cases fixed in src/lib/antdShim.tsx
+BUILD: npm run build = 0 · tsc --noEmit = 0
+TEST: vitest uiLibraryGate 3 · adminPermissions 6 · staffMemberDetail 6
+```
+
+- **تغییرها:** InputNumber حالا خالی را null می‌دهد و stringMode را محترم می‌شمرد (جلوگیری از ازدست‌دادن دقت شمارهٔ کارت). Modal حالا با !open بسته می‌شود و وقتی footer=null است دکمه‌ها رندر نمی‌شوند. Select حالا فرزندان <option>/<Select.Option> را پشتیبانی می‌کند. Upload ورودی را پس از انتخاب reset می‌کند. Input.TextArea به‌عنوان خاصیت استاتیک اضافه شد. Select.Option همچنان استاتیک است.

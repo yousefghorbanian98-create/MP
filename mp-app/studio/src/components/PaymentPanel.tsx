@@ -9,7 +9,7 @@ import {
   type PaymentRow,
   type Receipt,
 } from "../lib/api";
-import { Input, Popconfirm, Select } from "antd";
+import { Input, Popconfirm, Select } from "../lib/antdShim";
 import { toLatinDigits } from "../lib/digits";
 import { parseRial } from "../lib/money";
 import { toDate } from "../lib/clock";

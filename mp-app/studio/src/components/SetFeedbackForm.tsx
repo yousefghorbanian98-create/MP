@@ -14,7 +14,7 @@
  * - کنترل‌ها از کتابخانهٔ antd می‌آیند (Q11 — بودجهٔ ratchet: فایل تازه سهمیهٔ
  *   input خام ندارد).
  */
-import { Alert, Button, Input, Tag } from "antd";
+import { Alert, Button, Input, Tag } from "../lib/antdShim";
 import { useRef, useState } from "react";
 import { AuthError, syncSetFeedback, type MemberProgram } from "../lib/api";
 import { now } from "../lib/clock";

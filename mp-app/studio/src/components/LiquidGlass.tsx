@@ -76,10 +76,28 @@ export function LiquidGlass({
       const radius = parseFloat(getComputedStyle(host).borderTopLeftRadius) || 18;
       setMapUrl(glassDisplacementMap(rect.width, rect.height, radius));
     };
-    paint();
-    const observer = new ResizeObserver(paint);
+    // ۲۰۲۶-۱۲-۱۵ — نقشهٔ جابه‌جایی (canvas تا ۳۶۰k پیکسل) را از مسیر
+    // بحرانیِ اولین رندر بیرون می‌بریم: روی idle اجرا می‌شود تا اولین paint و
+    // interactivity بلاک نشود. ResizeObserver همچنان resize را می‌گیرد.
+    let idleHandle: number | undefined;
+    let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
+    const schedule = (cb: () => void) => {
+      if (typeof window.requestIdleCallback === "function") {
+        idleHandle = window.requestIdleCallback(cb, { timeout: 1500 });
+      } else {
+        timeoutHandle = setTimeout(cb, 0);
+      }
+    };
+    schedule(paint);
+    const observer = new ResizeObserver(() => schedule(paint));
     observer.observe(host);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (idleHandle !== undefined && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle !== undefined) clearTimeout(timeoutHandle);
+    };
   }, [refraction]);
 
   const showFilter = refraction && mapUrl !== "";

@@ -24,7 +24,7 @@
  * - `status=closed` ⇒ ورودی پیام غیرفعال با دلیل؛ تصمیم بستن سمت سرور است.
  * - ۴۰۳ ⇒ fail-closed، صفر ردیف، صفر پیام.
  */
-import { Button, Empty, Input, Spin, Tag } from "antd";
+import { Button, Empty, Input, TextArea, Spin, Tag } from "../lib/antdShim";
 import { useCallback, useEffect, useState } from "react";
 import { formatShopDateTimeOr } from "../lib/format";
 import {
@@ -238,7 +238,7 @@ export function MemberChat() {
           )}
 
           <div className="space-y-1">
-            <Input.TextArea
+            <TextArea
               rows={2}
               value={draft}
               onChange={(event) => setDraft(event.target.value)}

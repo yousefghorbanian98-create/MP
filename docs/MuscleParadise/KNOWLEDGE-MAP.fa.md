@@ -6,7 +6,7 @@
 
 ## ۰) در یک نگاه
 
-در این مخزن: **۱۶۷ عملیات API** در **۱۴۵ مسیر**، **۱۶ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۶ دروازهٔ کیفیت** و **۳۲۸ فایل تست** (استودیو ۹۷ · کلاینت ۳۰ · بک‌اند ۲۰۱).
+در این مخزن: **۱۶۷ عملیات API** در **۱۴۵ مسیر**، **۱۶ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۶ دروازهٔ کیفیت** و **۳۲۹ فایل تست** (استودیو ۹۸ · کلاینت ۳۰ · بک‌اند ۲۰۱).
 
 ### مسیرهای پیشنهادی خواندن
 
@@ -253,15 +253,15 @@
 | [Classes](#surf-studio-page-classes) | `Classes.tsx` | ۵ | ۱ | ۳ | ۱ |
 | [Dashboard](#surf-studio-page-dashboard) | `Dashboard.tsx` | ۶ | ۲ | ۳ | ۱ |
 | [Expenses](#surf-studio-page-expenses) | `Expenses.tsx` | ۳ | ۹ | ۴ | ۳ |
-| [Finance](#surf-studio-page-finance) | `Finance.tsx` | ۳ | ۲۱ | ۱۲ | ۱ |
+| [Finance](#surf-studio-page-finance) | `Finance.tsx` | ۳ | ۲۰ | ۱۲ | ۱ |
 | [Landing](#surf-studio-page-landing) | `Landing.tsx` | ۰ | ۰ | ۰ | ۱ |
 | [Login](#surf-studio-page-login) | `Login.tsx` | ۰ | ۳ | ۰ | ۱ |
 | [MemberAccount](#surf-studio-page-memberaccount) | `MemberAccount.tsx` | ۰ | ۴ | ۱ | ۱ |
 | [Members](#surf-studio-page-members) | `Members.tsx` | ۵ | ۱۰ | ۴ | ۱ |
 | [Nutrition](#surf-studio-page-nutrition) | `Nutrition.tsx` | ۵ | ۷ | ۴ | ۲ |
-| [Programs](#surf-studio-page-programs) | `Programs.tsx` | ۵ | ۹ | ۶ | ۱ |
+| [Programs](#surf-studio-page-programs) | `Programs.tsx` | ۵ | ۸ | ۶ | ۱ |
 | [Settings](#surf-studio-page-settings) | `Settings.tsx` | ۲ | ۱۰ | ۹ | ۱ |
-| [Shop](#surf-studio-page-shop) | `Shop.tsx` | ۶ | ۳۸ | ۰ | ۱ |
+| [Shop](#surf-studio-page-shop) | `Shop.tsx` | ۶ | ۳۹ | ۰ | ۱ |
 
 <a id="surf-studio-page-analytics"></a>
 
@@ -390,7 +390,7 @@
 - فایل: [`mp-app/studio/src/pages/Finance.tsx](../../mp-app/studio/src/pages/Finance.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`
 - چرا این نقش‌ها: درآمد باشگاه و CSV همهٔ پرداخت‌ها — reception/coach/member رد می‌شوند (rbac DENIES)
-- کنترل‌ها: ۱۰ دکمه · ۷ ورودی · ۲ انتخابی · ۲ دیالوگ
+- کنترل‌ها: ۱۰ دکمه · ۶ ورودی · ۲ انتخابی · ۲ دیالوگ
 - دکمه‌ها: «خلاصهٔ مالی» · «دانلود CSV حسابداری» · «محاسبه» · «بازگشت وجه» · «پاک کردن»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -488,7 +488,7 @@
 - فایل: [`mp-app/studio/src/pages/Programs.tsx](../../mp-app/studio/src/pages/Programs.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `member`
 - چرا این نقش‌ها: عضو برنامهٔ خودش را می‌بیند
-- کنترل‌ها: ۷ دکمه · ۱ ورودی · ۱ دیالوگ
+- کنترل‌ها: ۷ دکمه · ۱ دیالوگ
 - دکمه‌ها: «تلاش دوباره»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -532,8 +532,8 @@
 - فایل: [`mp-app/studio/src/pages/Shop.tsx](../../mp-app/studio/src/pages/Shop.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`, `member`
 - چرا این نقش‌ها: فروشگاه برای همه باز است؛ تب‌ها داخلش گیت می‌شوند
-- کنترل‌ها: ۱۷ دکمه · ۹ ورودی · ۵ عددی · ۵ انتخابی · ۲ دیالوگ
-- دکمه‌ها: «ساخت محصول» · «ثبت / به‌روزرسانی قیمت» · «ثبت درگاه» · «ارسال برای تأیید»
+- کنترل‌ها: ۱۹ دکمه · ۹ ورودی · ۵ عددی · ۵ انتخابی · ۱ دیالوگ
+- دکمه‌ها: «ساخت محصول» · «ثبت / به‌روزرسانی قیمت» · «ثبت درگاه» · «ارسال برای تأیید» · «انصراف»
 - endpoint: — (بدون فراخوانی سرور)
 
 - تست‌ها: [`shopPage.test.tsx`](../../mp-app/studio/tests/shopPage.test.tsx)
@@ -768,7 +768,7 @@
 |---|---|---|---|---|
 | G1 | `STAFF_WRITES_403` | `test_staff_ownership_gate.py` | ۷۰ | M1, M2, M16 |
 | G2 | `STAFF_ROUTE_COMPLETENESS` | `staffRouteCompletenessGate.test.ts` | ۴ | M7 |
-| G3 | `UI_LIBRARY_BUDGET` | `uiLibraryGate.test.ts` | ۶ | Q11-budget |
+| G3 | `UI_LIBRARY_BUDGET` | `uiLibraryGate.test.ts` | ۳ | Q11-budget |
 | G4 | `MEMBER_CHAT_NO_OPTIMISTIC` | `memberChatGate.test.tsx` | ۷ | M12b |
 | G5 | `PAYMENT_NO_APPROVE` | `paymentNoApproveGate.test.tsx` | ۳ | M13a, M13b |
 | G6 | `BOOKING_STATUS_FROM_SERVER` | `staffClassesGate.test.tsx` | ۹ | M14, M15b |

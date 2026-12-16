@@ -1,4 +1,4 @@
-import { WarningOutlined } from "@ant-design/icons";
+import { WarningOutlined } from "../components/icons";
 import { useCallback, useState } from "react";
 import { fetchDailyNutrition, logFood, searchFoods, type FoodRow } from "../lib/api";
 import { AdaptiveNutritionPanel } from "../components/AdaptiveNutritionPanel";
@@ -7,7 +7,7 @@ import { FoodLibrary } from "../components/FoodLibrary";
 import { useAppStore } from "../stores/appStore";
 import { fa, useApi } from "../lib/useApi";
 import { JalaliDateField } from "../components/ui/JalaliDateField";
-import { Select } from "antd";
+import { Select } from "../lib/antdShim";
 import { today } from "../lib/clock";
 
 /**

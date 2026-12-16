@@ -23,8 +23,8 @@
  * - هیچ مبلغی در کلاینت محاسبه نمی‌شود؛ مبلغ‌ها همان `amount_rial` سرور با واحد ریال.
  * - بررسی نوع/حجم در کلاینت فقط پیش‌فیلتر است؛ سرور هم می‌سنجد و خطایش نمایش داده می‌شود.
  */
-import { UploadOutlined } from "@ant-design/icons";
-import { Upload } from "antd";
+import { UploadOutlined } from "./icons";
+import { Upload } from "../lib/antdShim";
 import { useEffect, useState } from "react";
 import { formatShopDateTimeOr } from "../lib/format";
 import {

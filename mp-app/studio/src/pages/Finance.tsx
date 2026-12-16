@@ -1,4 +1,4 @@
-import { WarningOutlined } from "@ant-design/icons";
+import { WarningOutlined } from "../components/icons";
 import { motion } from "framer-motion";
 import { PaymentPanel } from "../components/PaymentPanel";
 import { CouponPanel } from "../components/CouponPanel";

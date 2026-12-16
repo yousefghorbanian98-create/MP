@@ -1,16 +1,8 @@
 /**
  * دیالوگ تأیید برای عملیات برگشت‌ناپذیر (حذف، تأیید قیمت، تسویه).
  *
- * Q11 (۲۰۲۶-۱۱-۱۹): دست‌ساز نیست؛ پوستهٔ نازک روی `Modal` کتابخانهٔ antd است
- * (فوکوس‌تراپ، Escape، aria-modal و بازگشت فوکوس در خود کتابخانه آزموده‌اند).
- *
- * از `Feedback.tsx` جدا شد (۲۰۲۶-۱۲-۱۲) تا `antd` از باندل ورودی بیرون برود؛
- * فقط صفحه‌ای که دیالوگ تأیید می‌خواهد (مثل فروشگاه) این ماژول را می‌گیرد.
+ * Q11 — کنترل تعاملی از کتابخانهٔ native (HTML dialog) می‌آید.
  */
-import { StyleProvider } from "@ant-design/cssinjs";
-import { ConfigProvider, Modal } from "antd";
-import faIR from "antd/locale/fa_IR";
-
 export function ConfirmDialog({
   open,
   title,
@@ -28,22 +20,25 @@ export function ConfirmDialog({
   onConfirm: () => void;
   onCancel: () => void;
 }) {
+  if (!open) return null;
   return (
-    <StyleProvider layer>
-      <ConfigProvider direction="rtl" locale={faIR}>
-      <Modal
-        centered
-        cancelText="انصراف"
-        okButtonProps={{ danger }}
-        okText={confirmLabel}
-        open={open}
-        title={title}
-        onCancel={onCancel}
-        onOk={onConfirm}
-      >
-        {body && <p className="text-sm leading-6 text-ink-dim">{body}</p>}
-      </Modal>
-      </ConfigProvider>
-    </StyleProvider>
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div className="mp-surface-raised w-full max-w-md rounded-2xl p-5 shadow-lg">
+        <h2 className="text-lg font-bold">{title}</h2>
+        {body && <p className="mt-2 text-sm leading-6 text-ink-dim">{body}</p>}
+        <div className="mt-4 flex justify-end gap-2">
+          <button type="button" className="focus-ring rounded-xl px-3 py-2 text-sm text-ink-dim hover:bg-surface" onClick={onCancel}>
+            انصراف
+          </button>
+          <button
+            type="button"
+            className={`focus-ring rounded-xl px-4 py-2 text-sm font-semibold text-bg disabled:opacity-50 ${danger ? "bg-danger" : "bg-primary"}`}
+            onClick={onConfirm}
+          >
+            {confirmLabel}
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }

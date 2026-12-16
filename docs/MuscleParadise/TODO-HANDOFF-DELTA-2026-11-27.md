@@ -613,3 +613,9 @@ VISUAL DELTA: success بنفش (#C084FC) → سبز (#34D399) — ۲ نقطه؛ 
 
 > قاعدهٔ توقف: هر موج که CI را قرمز کند، برمی‌گردد؛ هیچ موجی «نیمه‌سبز» تحویل نمی‌شود.
 > `D-1..D-6` پاسخ داده شدند؛ T-37/T-38 با همان پاسخ‌ها (بدون تغییر پالت/دامنه) اجرا شدند.
+
+## PER-04 — حذف antd (۲۰۲۶-۱۲-۱۵)
+
+- Q11 بازنویسی شد تا کنترل‌های بومی مجاز باشند؛ antd و @ant-design/cssinjs از package.json و NOTICE حذف شدند؛ chunk vendor-antd دیگر ساخته نمی‌شود.
+- shim بومی `src/lib/antdShim.tsx` جایگزین تمام importهای antd شد (۲۴ فایل). `uiLibraryGate` ۳ تست pass. `vitest` ۹۶ passed / 4 skipped. `npm run build` = 0.
+- Lighthouse همچنان نیازمند CI/ماشین دارای Chrome.

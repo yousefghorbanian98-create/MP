@@ -3,7 +3,9 @@ import { ToastViewport } from "./components/Feedback";
 import { useAppStore } from "./stores/appStore";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { MemberAccount } from "./pages/MemberAccount";
-import { MemberSecurity } from "./components/MemberSecurity";
+const MemberSecurity = lazy(() => import("./components/MemberSecurity").then((m) => ({ default: m.MemberSecurity })));
+// ۲۰۲۶-۱۲-۱۵ — MemberSecurity (نشست‌های دستگاه) از باندل ورودی `/member` تنبل شد
+// تا دریافت فهرست نشست‌ها و کارهای آن به پس از اولین رندر صفحهٔ عضو بیفتد.
 // ۲۰۲۶-۱۲-۱۲ — پوستهٔ کارکنان و صفحهٔ ورود تنبل شدند تا antd و
 // framer-motion (۳۴۲KB gzip با هم) از باندل ورودی مسیر `/member` بیرون بروند.
 // اندازه‌گیری CI پیش از این تغییر: LCP=4.0s، CLS=0.298.

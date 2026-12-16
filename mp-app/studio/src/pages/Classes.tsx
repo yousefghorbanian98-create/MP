@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { Button, Input } from "antd";
+import { Button, Input } from "../lib/antdShim";
 import { useMotionPreset } from "../lib/motion";
 import {
   bookClass,

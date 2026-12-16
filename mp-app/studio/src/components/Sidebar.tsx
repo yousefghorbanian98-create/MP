@@ -12,7 +12,7 @@ import {
   ShoppingOutlined,
   TeamOutlined,
   WalletOutlined,
-} from "@ant-design/icons";
+} from "./icons";
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { canSeePage, parseRole } from "../lib/roleNav";

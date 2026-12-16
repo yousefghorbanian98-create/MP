@@ -15,10 +15,6 @@ import { ToastViewport } from "./Feedback";
 import { canSeePage, type Role } from "../lib/roleNav";
 import type { PageId } from "../stores/appStore";
 import { useMotionPreset } from "../lib/motion";
-import { mpTheme } from "../lib/designTokens";
-import { StyleProvider } from "@ant-design/cssinjs";
-import { ConfigProvider } from "antd";
-import faIR from "antd/locale/fa_IR";
 
 const CheckIn = lazy(() => import("../pages/CheckIn").then((m) => ({ default: m.CheckIn })));
 const Classes = lazy(() => import("../pages/Classes").then((m) => ({ default: m.Classes })));
@@ -65,9 +61,7 @@ export function StaffShell({ page, role }: { page: PageId; role: Role }) {
   const pageAllowed = canSeePage(page, role);
 
   return (
-    <StyleProvider layer>
-      <ConfigProvider direction="rtl" locale={faIR} theme={mpTheme}>
-      <div className="flex min-h-screen flex-col gap-6 p-6 lg:flex-row">
+    <div dir="rtl" className="flex min-h-screen flex-col gap-6 p-6 lg:flex-row">
         {/* پوسته تا `lg` عمودی می‌شود: سایدبار ثابت ۲۲۴px در ۳۹۰px صفحه را سرریز می‌کرد. */}
         <Sidebar />
         <main className="min-w-0 flex-1">
@@ -100,7 +94,5 @@ export function StaffShell({ page, role }: { page: PageId; role: Role }) {
           </footer>
         </main>
       </div>
-      </ConfigProvider>
-    </StyleProvider>
   );
 }

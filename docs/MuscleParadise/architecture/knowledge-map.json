@@ -7,7 +7,7 @@
     "operations": 167,
     "studio_pages": 16,
     "tables": 65,
-    "test_files": 328
+    "test_files": 329
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
@@ -323,7 +323,7 @@
       "id": "G3",
       "mutation": "Q11-budget",
       "name": "UI_LIBRARY_BUDGET",
-      "tests": "۶"
+      "tests": "۳"
     },
     {
       "file": "mp-app/studio/tests/memberChatGate.test.tsx",
@@ -5526,10 +5526,10 @@
         "بازگشت وجه",
         "پاک کردن"
       ],
-      "control_total": 21,
+      "control_total": 20,
       "controls": {
         "buttons": 10,
-        "inputs": 7,
+        "inputs": 6,
         "modals": 2,
         "numbers": 0,
         "selects": 2
@@ -6019,10 +6019,10 @@
       "buttons": [
         "تلاش دوباره"
       ],
-      "control_total": 9,
+      "control_total": 8,
       "controls": {
         "buttons": 7,
-        "inputs": 1,
+        "inputs": 0,
         "modals": 1,
         "numbers": 0,
         "selects": 0
@@ -6283,13 +6283,14 @@
         "ساخت محصول",
         "ثبت / به‌روزرسانی قیمت",
         "ثبت درگاه",
-        "ارسال برای تأیید"
+        "ارسال برای تأیید",
+        "انصراف"
       ],
-      "control_total": 38,
+      "control_total": 39,
       "controls": {
-        "buttons": 17,
+        "buttons": 19,
         "inputs": 9,
-        "modals": 2,
+        "modals": 1,
         "numbers": 5,
         "selects": 5
       },
@@ -7791,6 +7792,6 @@
   "tests": {
     "backend": 201,
     "client": 30,
-    "studio": 97
+    "studio": 98
   }
 }

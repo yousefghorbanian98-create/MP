@@ -1,4 +1,4 @@
-import { ScanOutlined } from "@ant-design/icons";
+import { ScanOutlined } from "../components/icons";
 import { motion } from "framer-motion";
 import { SCAN_LOOP, useMotionPreset } from "../lib/motion";
 import { useState } from "react";

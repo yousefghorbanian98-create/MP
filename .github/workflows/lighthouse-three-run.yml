@@ -1,0 +1,130 @@
+# Muscle Paradise — Lighthouse روی /member احراز‌شده، سه اجرا (PER-04/PER-05)
+#
+# چرا: یک اجرا نوسان دارد؛ سه اجرا عدد قابل‌اعتمادتری برای perf/LCP/TBT/CLS می‌دهد.
+# خروجی: سه فایل JSON Lighthouse + یک خلاصهٔ perf-numbers.json در artifact.
+name: lighthouse-three-run
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - freebuff/a53d70c472c8a5e206f7266a
+
+permissions:
+  contents: read
+
+jobs:
+  member-page-three-run:
+    name: /member Lighthouse x3 (authenticated)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "20"
+
+      - name: Install backend and studio dependencies
+        run: |
+          set -euo pipefail
+          pip install -r mp-app/backend/requirements.txt
+          cd mp-app/studio
+          npm ci
+          npm rebuild esbuild
+          npm install --no-save lighthouse puppeteer-core @puppeteer/browsers
+
+      - name: Build the studio bundle
+        working-directory: mp-app/studio
+        run: npx vite build
+
+      - name: Start API and preview, seed a member session
+        run: |
+          set -euo pipefail
+          cd mp-app/backend
+          MP_ENVIRONMENT=development MP_ALLOW_DEV_OTP_ECHO=true \
+          MP_DATABASE_URL=sqlite:////tmp/mp-lh.db MP_SMS_PROVIDER=dev \
+            python -m uvicorn app.main:app --host 127.0.0.1 --port 8010 --workers 1 \
+            > /tmp/api.log 2>&1 &
+          cd ../studio
+          MP_API_TARGET=http://127.0.0.1:8010 \
+            node node_modules/vite/bin/vite.js preview --port 4173 --strictPort \
+            > /tmp/preview.log 2>&1 &
+          for _ in $(seq 1 60); do
+            curl -sf http://127.0.0.1:8010/health >/dev/null && \
+            curl -sf http://127.0.0.1:4173/ >/dev/null && break
+            sleep 2
+          done
+          CHROME=$(node -e "const {computeExecutablePath}=require('@puppeteer/browsers');console.log(computeExecutablePath({browser:'chrome',buildId:'stable',cacheDir:process.env.HOME+'/.cache/puppeteer'}))" 2>/dev/null || true)
+          if [ -z "$CHROME" ] || [ ! -x "$CHROME" ]; then
+            npx --yes @puppeteer/browsers install chrome@stable
+            CHROME=$(node -e "const {computeExecutablePath}=require('@puppeteer/browsers');console.log(computeExecutablePath({browser:'chrome',buildId:'stable',cacheDir:process.env.HOME+'/.cache/puppeteer'}))")
+          fi
+          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+          node tools/audit/lighthouse_login.mjs --api http://127.0.0.1:8010 \
+            --studio http://127.0.0.1:4173 --chrome "$CHROME" --port 9333 \
+            --profile /tmp/lh-profile
+
+      - name: Lighthouse on /member (run 1)
+        run: |
+          set -euo pipefail
+          npx lighthouse http://127.0.0.1:4173/member \
+            --port 9333 \
+            --only-categories=performance \
+            --output=json --output-path=/tmp/lighthouse-member-1.json \
+            --quiet --chrome-flags="--headless=new --no-sandbox"
+
+      - name: Lighthouse on /member (run 2)
+        run: |
+          set -euo pipefail
+          npx lighthouse http://127.0.0.1:4173/member \
+            --port 9333 \
+            --only-categories=performance \
+            --output=json --output-path=/tmp/lighthouse-member-2.json \
+            --quiet --chrome-flags="--headless=new --no-sandbox"
+
+      - name: Lighthouse on /member (run 3)
+        run: |
+          set -euo pipefail
+          npx lighthouse http://127.0.0.1:4173/member \
+            --port 9333 \
+            --only-categories=performance \
+            --output=json --output-path=/tmp/lighthouse-member-3.json \
+            --quiet --chrome-flags="--headless=new --no-sandbox"
+
+      - name: Summarize perf numbers
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          runs = []
+          for i in (1, 2, 3):
+              p = f"/tmp/lighthouse-member-{i}.json"
+              with open(p) as f:
+                  d = json.load(f)
+              a = d["audits"]
+              runs.append({
+                  "run": i,
+                  "performance": round(d["categories"]["performance"]["score"], 3),
+                  "lcp_ms": round(a["largest-contentful-paint"]["numericValue"], 1),
+                  "tbt_ms": round(a["total-blocking-time"]["numericValue"], 1),
+                  "cls": round(a["cumulative-layout-shift"]["numericValue"], 4),
+              })
+          with open("/tmp/perf-numbers.json", "w") as f:
+              json.dump(runs, f, indent=2)
+          print(json.dumps(runs, indent=2))
+          PY
+
+      - name: Upload the reports and summary
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lighthouse-three-run-${{ github.run_id }}
+          path: |
+            /tmp/lighthouse-member-1.json
+            /tmp/lighthouse-member-2.json
+            /tmp/lighthouse-member-3.json
+            /tmp/perf-numbers.json
+          retention-days: 30

@@ -9,7 +9,7 @@
  *     می‌شود و ردیف خوش‌بینانه حذف نمی‌شود.
  *   • دلیل رد اجباری است و از کنترل کتابخانه‌ای antd گرفته می‌شود (Q11).
  */
-import { Alert, Button, Empty, Input, Modal, Popconfirm, Spin, Table, Tag } from "antd";
+import { Alert, Button, Empty, Input, TextArea, Modal, Popconfirm, Spin, Table, Tag } from "../lib/antdShim";
 import { useCallback, useEffect, useState } from "react";
 import {
   approveReceipt,
@@ -114,7 +114,7 @@ export function ReceiptQueue() {
       ) : rows.length === 0 ? (
         <Empty className="mt-4" description="فیشی در انتظار بازبینی نیست" />
       ) : (
-        <Table<PaymentRow>
+        <Table
           className="mt-4"
           size="small"
           rowKey="id"
@@ -173,7 +173,7 @@ export function ReceiptQueue() {
         <p className="mb-2 text-xs text-ink-dim">
           دلیل رد برای عضو اعلان می‌شود و در لاگ ممیزی می‌ماند.
         </p>
-        <Input.TextArea
+        <TextArea
           aria-label="دلیل رد فیش"
           value={reason}
           onChange={(event) => setReason(event.target.value)}

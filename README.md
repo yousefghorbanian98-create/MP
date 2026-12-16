@@ -48,7 +48,7 @@
 <td width="50%" valign="top" dir="rtl">
 
 ### برای کادر باشگاه
-استودیو (React + TypeScript) پانزده صفحهٔ عملیاتی دارد: اعضا، برنامه، تغذیه، ارزیابی، کلاس و ظرفیت، حضور، مالی و هزینه، فروشگاه، تحلیل و تنظیمات. نقش‌ها در UI و در سرور جدا بررسی می‌شوند.
+استودیو (React + TypeScript) شانزده صفحه دارد (عملیاتی و عمومی): اعضا، برنامه، تغذیه، ارزیابی، کلاس و ظرفیت، حضور، مالی و هزینه، فروشگاه، تحلیل، تنظیمات، ورود و صفحهٔ عمومی. کنترل‌هایش بومی‌اند (`src/lib/antdShim.tsx`) و کتابخانهٔ UI خارجی در باندل نیست. نقش‌ها در UI و در سرور جدا بررسی می‌شوند.
 
 </td>
 </tr>
@@ -126,15 +126,15 @@
 | Classes | ۵ | ۱ | ۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-classes) |
 | Dashboard | ۶ | ۲ | ۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-dashboard) |
 | Expenses | ۳ | ۹ | ۴ | ۳ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-expenses) |
-| Finance | ۳ | ۲۱ | ۱۲ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-finance) |
+| Finance | ۳ | ۲۰ | ۱۲ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-finance) |
 | Landing | ۰ | ۰ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-landing) |
 | Login | ۰ | ۳ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-login) |
 | MemberAccount | ۰ | ۴ | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-memberaccount) |
 | Members | ۵ | ۱۰ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-members) |
 | Nutrition | ۵ | ۷ | ۴ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-nutrition) |
-| Programs | ۵ | ۹ | ۶ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-programs) |
+| Programs | ۵ | ۸ | ۶ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-programs) |
 | Settings | ۲ | ۱۰ | ۹ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-settings) |
-| Shop | ۶ | ۳۸ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-shop) |
+| Shop | ۶ | ۳۹ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-shop) |
 
 | ویژگی کلاینت | endpoint | تست | جزئیات |
 |---|---|---|---|
@@ -201,7 +201,6 @@ cd mp-app/backend && ../..//.venv/bin/python -m pytest -q   # تست‌های AP
 | فاصله تا انتشار و هزینهٔ هر بند | [RELEASE-READINESS](docs/MuscleParadise/RELEASE-READINESS.md) · [چک‌لیست](docs/MuscleParadise/RELEASE-CHECKLIST.md) |
 | استقرار و عملیات | [DEPLOYMENT](docs/MuscleParadise/DEPLOYMENT.md) · [OPS-RUNBOOK](docs/MuscleParadise/OPS-RUNBOOK.md) |
 | حریم خصوصی و نگهداری داده | [DATA-RETENTION](docs/MuscleParadise/DATA-RETENTION.md) · [ADR-008](docs/MuscleParadise/adr/008-phone-change-challenge-retention.md) |
-| آمادگی ادغام این شاخه در `main` | [MERGE-PREP](docs/MuscleParadise/MERGE-PREP-2026-11-27.md) — اندازه‌گیری رابطهٔ دو شاخه و چک‌لیست | [PR #49](https://github.com/yousefghorbanian98-create/MP/pull/49) |
 | دستور کار نشست بعد | [SESSION_HANDOFF](docs/MuscleParadise/SESSION_HANDOFF.md) · [HANDOVER](docs/MuscleParadise/HANDOVER.md) |
 | راهنمای مخزن و قواعد کار | [AGENTS.md](AGENTS.md) · [نقشهٔ مستندات](docs/README.md) |
 
@@ -218,6 +217,8 @@ cd mp-app/backend && ../..//.venv/bin/python -m pytest -q   # تست‌های AP
 | `G50 CONTENT_SECURITY_POLICY` | ضعیف‌شدن CSP در وب و Electron | M114 |
 
 فهرست کامل: [GATES-INDEX](docs/MuscleParadise/GATES-INDEX.md). اجرای همهٔ میوتیشن‌ها: `python3 scripts/quality/prove_mutations.py`.
+
+**باندل استودیو (build ۲۰۲۶-۱۲-۱۶، `npm run build` = 0):** `vendor-charts` ۳۹۶٫۶۳ KB · `vendor-react` ۱۴۲٫۴۲ KB · `vendor-motion` ۱۱۴٫۳۸ KB · `vendor-dates` ۸۱٫۸۷ KB · `index` ۹۵٫۷۸ KB · `css` ۵۷٫۲۷ KB. chunk `vendor-antd` حذف شد؛ antd از باندل خارج است.
 
 <a id="quickstart"></a>
 ## 🚀 شروع توسعه
@@ -282,6 +283,6 @@ Muscle Paradise نرم‌افزار اختصاصی است؛ [LICENSE](LICENSE) �
 <details>
   <summary><strong>English overview</strong></summary>
   <br />
-  Muscle Paradise is a Persian-first gym operations platform: a versioned FastAPI backend, a React + TypeScript staff/member Studio (the primary first-release client per ADR-007), and a Flutter member client that is preserved alongside it. Everything a newcomer needs is reachable from this page: the
+  Muscle Paradise is a Persian-first gym operations platform: a versioned FastAPI backend, a React + TypeScript staff/member Studio (the primary first-release client per ADR-007) with native UI controls (`src/lib/antdShim.tsx`, no external UI framework in the bundle), and a Flutter member client that is preserved alongside it. Everything a newcomer needs is reachable from this page: the
   <a href="docs/MuscleParadise/KNOWLEDGE-MAP.fa.md">engineering knowledge map</a> is generated from the code (every Studio page, member route, Flutter feature, API operation, database table and quality gate) and verified by gate G55, so it cannot silently drift. Release readiness is <strong>NO-GO</strong>; see <a href="docs/MuscleParadise/RELEASE-READINESS.md">RELEASE-READINESS</a> and <a href="LICENSE">LICENSE</a>.
 </details>

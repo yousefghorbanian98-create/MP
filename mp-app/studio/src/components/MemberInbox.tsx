@@ -21,7 +21,7 @@
  * - تعداد خوانده‌نشده از همان فهرست سرور شمرده می‌شود و منبعش نوشته شده است.
  * - ۴۰۳ ⇒ fail-closed، صفر ردیف.
  */
-import { Button, Empty, Spin, Tag } from "antd";
+import { Button, Empty, Spin, Tag } from "../lib/antdShim";
 import { useCallback, useEffect, useState } from "react";
 import { formatShopDateTimeOr } from "../lib/format";
 import {
