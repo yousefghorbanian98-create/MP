@@ -85,6 +85,7 @@ jobs:
           fi
           test -x "$CHROME"
           echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+          echo "CHROME_PATH=$CHROME" >> "$GITHUB_ENV"
           seed() {
             pkill -f "user-data-dir=/tmp/lh-profile" || true
             rm -rf /tmp/lh-profile
