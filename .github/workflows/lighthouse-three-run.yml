@@ -65,12 +65,13 @@ jobs:
             tail -40 /tmp/preview.log || true
             exit 1
           fi
-          CHROME=$(node -e "const {computeExecutablePath}=require('@puppeteer/browsers');console.log(computeExecutablePath({browser:'chrome',buildId:'stable',cacheDir:process.env.HOME+'/.cache/puppeteer'}))" 2>/dev/null || true)
-          if [ -z "$CHROME" ] || [ ! -x "$CHROME" ]; then
-            npx --yes @puppeteer/browsers install chrome@stable
-            CHROME=$(node -e "const {computeExecutablePath}=require('@puppeteer/browsers');console.log(computeExecutablePath({browser:'chrome',buildId:'stable',cacheDir:process.env.HOME+'/.cache/puppeteer'}))")
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -z "$CHROME" ]; then
+            npx --yes @puppeteer/browsers install chrome@stable --path "$RUNNER_TEMP/chrome"
+            CHROME="$(find "$RUNNER_TEMP/chrome" -type f -name chrome -path '*chrome-linux64*' | head -n1)"
           fi
-          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+          test -x "$CHROME"
+          echo "CHROME=$CHROME"
           node "$ROOT/tools/audit/lighthouse_login.mjs" --api http://127.0.0.1:8010 \
             --studio http://127.0.0.1:4173 --chrome "$CHROME" --port 9333 \
             --profile /tmp/lh-profile
