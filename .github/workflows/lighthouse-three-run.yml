@@ -71,7 +71,7 @@ jobs:
             CHROME="$(find "$RUNNER_TEMP/chrome" -type f -name chrome -path '*chrome-linux64*' | head -n1)"
           fi
           test -x "$CHROME"
-          echo "CHROME=$CHROME"
+          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
           seed() {
             pkill -f "user-data-dir=/tmp/lh-profile" || true
             rm -rf /tmp/lh-profile

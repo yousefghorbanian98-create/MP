@@ -116,10 +116,11 @@ jobs:
           done
 
       - name: Enforce the budget (median of 3 runs)
-        run: python3 tools/audit/perf_budget.py \
-          --lighthouse /tmp/lighthouse-member-1.json \
-          --lighthouse /tmp/lighthouse-member-2.json \
-          --lighthouse /tmp/lighthouse-member-3.json
+        run: |
+          python3 tools/audit/perf_budget.py \
+            --lighthouse /tmp/lighthouse-member-1.json \
+            --lighthouse /tmp/lighthouse-member-2.json \
+            --lighthouse /tmp/lighthouse-member-3.json
 
       - name: Upload the reports
         if: always()
