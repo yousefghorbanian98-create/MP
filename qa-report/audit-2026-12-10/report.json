@@ -1,0 +1,72 @@
+{
+  "calibration": {
+    "g7": "pass",
+    "judged_negatives": 59,
+    "judged_pairs": 69,
+    "judged_positives": 10,
+    "kappa": 0.919,
+    "kappa_status": "estimated",
+    "observed_agreement": 0.971,
+    "precision": 1.0,
+    "recall": 1.0,
+    "sample_floor": {
+      "control_sample_per_detector": 8,
+      "met": true,
+      "min_negatives": 10,
+      "min_pairs": 20
+    }
+  },
+  "calibration_disagreements": 2,
+  "commit": "99d5e8b6fea78fa8d4ed0dc6897b7778c4d8992b",
+  "date": "2026-12-12T11:33:07Z",
+  "domains": {
+    "compliance": 100.0,
+    "correctness": 70.0,
+    "data": 70.0,
+    "performance": 70.0,
+    "quality": 70.0,
+    "security": 88.8,
+    "ux": 70.0
+  },
+  "exit_code": 1,
+  "findings_summary": {
+    "by_severity": {
+      "critical": 0,
+      "high": 7,
+      "info": 0,
+      "low": 7,
+      "medium": 34
+    },
+    "needs_human_review": 0,
+    "rejected": 0,
+    "total": 48,
+    "verified": 48
+  },
+  "gates": {
+    "G1": "pass",
+    "G2": "pass",
+    "G3": "fail",
+    "G4": "pass",
+    "G5": "pass",
+    "G6": "pass",
+    "G7": "pass"
+  },
+  "gates_status": {
+    "G1": "final",
+    "G2": "final",
+    "G3": "final",
+    "G4": "final",
+    "G5": "final",
+    "G6": "final",
+    "G7": "final"
+  },
+  "overall": 77.1,
+  "overall_bounds": {
+    "high": 77.1,
+    "low": 77.1
+  },
+  "overall_status": "FINAL",
+  "partial": true,
+  "reliable": true,
+  "run_id": "2026-12-10-audit"
+}

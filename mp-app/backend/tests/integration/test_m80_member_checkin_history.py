@@ -88,6 +88,47 @@ def _seed_checkin(
         return row.id
 
 
+def _assert_denied_first_page(first, denied_id) -> dict:
+    assert first.status_code == 200, first.text
+    body = first.json()
+    assert body["rule_version"] == "member-checkin-history-1.0"
+    assert body["has_more"] is True
+    assert [item["checkin_id"] for item in body["items"]] == [denied_id]
+    denied = body["items"][0]
+    assert denied["result"] == "denied"
+    assert denied["denial_reason"] == "membership_expired"
+    assert denied["is_open"] is False
+    assert "member_id" not in denied and "member_name" not in denied
+    return body
+
+
+def _assert_second_page(second, own_ok_id, first_body) -> dict:
+    assert second.status_code == 200, second.text
+    body = second.json()
+    assert body["has_more"] is False
+    assert [item["checkin_id"] for item in body["items"]] == [own_ok_id]
+    assert body["items"][0]["checked_out_at"] is not None
+    assert body["items"][0]["is_open"] is False
+    return body
+
+
+def _assert_cross_scope_denied(client, own_headers, other_member_id) -> None:
+    # The self-history route explicitly rejects attempts to select another member.
+    spoofed = client.get(
+        f"/api/v1/members/me/checkins?member_id={other_member_id}&limit=100",
+        headers=own_headers,
+    )
+    assert spoofed.status_code == 403, spoofed.text
+    # ID-addressed member data and the staff-wide attendance feed are forbidden cross-scope.
+    assert client.get(f"/api/v1/members/{other_member_id}", headers=own_headers).status_code == 403
+    assert (
+        client.get(
+            f"/api/v1/admin/checkins?member_id={other_member_id}", headers=own_headers
+        ).status_code
+        == 403
+    )
+
+
 def test_member_history_is_self_scoped_paginated_and_keeps_denials(client: TestClient) -> None:
     own_headers, own_member_id = _new_user("member", with_member=True)
     _, other_member_id = _new_user("member", with_member=True)
@@ -97,44 +138,18 @@ def test_member_history_is_self_scoped_paginated_and_keeps_denials(client: TestC
     own_ok_id = _seed_checkin(own_member_id, minutes_ago=60, checked_out=True)
     other_id = _seed_checkin(other_member_id, minutes_ago=1)
 
-    first = client.get("/api/v1/members/me/checkins?limit=1", headers=own_headers)
-    assert first.status_code == 200, first.text
-    first_body = first.json()
-    assert first_body["rule_version"] == "member-checkin-history-1.0"
-    assert first_body["has_more"] is True
-    assert [item["checkin_id"] for item in first_body["items"]] == [denied_id]
-    denied = first_body["items"][0]
-    assert denied["result"] == "denied"
-    assert denied["denial_reason"] == "membership_expired"
-    assert denied["is_open"] is False
-    assert "member_id" not in denied and "member_name" not in denied
-
-    second = client.get("/api/v1/members/me/checkins?limit=1&offset=1", headers=own_headers)
-    assert second.status_code == 200, second.text
-    second_body = second.json()
-    assert second_body["has_more"] is False
-    assert [item["checkin_id"] for item in second_body["items"]] == [own_ok_id]
-    assert second_body["items"][0]["checked_out_at"] is not None
-    assert second_body["items"][0]["is_open"] is False
+    first_body = _assert_denied_first_page(
+        client.get("/api/v1/members/me/checkins?limit=1", headers=own_headers), denied_id
+    )
+    second_body = _assert_second_page(
+        client.get("/api/v1/members/me/checkins?limit=1&offset=1", headers=own_headers),
+        own_ok_id,
+        first_body,
+    )
     assert other_id not in {
         item["checkin_id"] for item in first_body["items"] + second_body["items"]
     }
-
-    # The self-history route explicitly rejects attempts to select another member.
-    spoofed = client.get(
-        f"/api/v1/members/me/checkins?member_id={other_member_id}&limit=100",
-        headers=own_headers,
-    )
-    assert spoofed.status_code == 403, spoofed.text
-
-    # ID-addressed member data and the staff-wide attendance feed are forbidden cross-scope.
-    assert client.get(f"/api/v1/members/{other_member_id}", headers=own_headers).status_code == 403
-    assert (
-        client.get(
-            f"/api/v1/admin/checkins?member_id={other_member_id}", headers=own_headers
-        ).status_code
-        == 403
-    )
+    _assert_cross_scope_denied(client, own_headers, other_member_id)
 
 
 def test_member_history_is_empty_for_member_without_visits(client: TestClient) -> None:

@@ -41,6 +41,21 @@ def test_qr_test_is_a_required_step_before_commit_and_push():
     assert commit["run"].index("git rev-parse") < commit["run"].index("git push")
 
 
+def _assert_guarded(result, lines, *, test_exit, mutate_after_test, bad_stage) -> None:
+    """هیچ `git push`/`git add` وقتی تست شکست خورده یا ورودی بعدش عوض شده."""
+    assert lines[0] == "test"
+    if not (test_exit or mutate_after_test or bad_stage):
+        assert result.returncode == 0, result.stderr.decode()
+        assert any(line.startswith("git push ") for line in lines)
+        return
+    assert result.returncode != 0
+    if test_exit:
+        assert result.returncode == test_exit
+    assert all(not line.startswith("git push ") for line in lines)
+    if test_exit or mutate_after_test:
+        assert all(not line.startswith("git ") for line in lines)
+
+
 @pytest.mark.parametrize(
     "test_exit,mutate_after_test,bad_stage",
     [(0, False, False), (3, False, False), (0, True, False), (0, False, True)],
@@ -107,14 +122,10 @@ def test_fake_runner_only_pushes_verified_inputs(tmp_path, test_exit, mutate_aft
         if step is test_step and mutate_after_test:
             (client / "lib/features/checkin/checkin_page.dart").write_text("changed after test\n")
     lines = events.read_text().splitlines()
-    assert lines[0] == "test"
-    if test_exit or mutate_after_test or bad_stage:
-        assert result.returncode != 0
-        if test_exit:
-            assert result.returncode == test_exit
-        assert all(not line.startswith("git push ") for line in lines)
-        if test_exit or mutate_after_test:
-            assert all(not line.startswith("git ") for line in lines)
-    else:
-        assert result.returncode == 0, result.stderr.decode()
-        assert any(line.startswith("git push ") for line in lines)
+    _assert_guarded(
+        result,
+        lines,
+        test_exit=test_exit,
+        mutate_after_test=mutate_after_test,
+        bad_stage=bad_stage,
+    )

@@ -1,0 +1,16 @@
+$ /tmp/mp-bin/gitleaks detect --source . --report-format json --report-path /workspace/chats/a53d70c472c8a5e206f7266a/evidence/audit-2026-12-10/sarif/gitleaks.json
+exit=0 duration=3.5s
+--- stdout ---
+
+--- stderr ---
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m11:02AM[0m [32mINF[0m [1m316 commits scanned.[0m
+[90m11:02AM[0m [32mINF[0m [1mscanned ~36375695 bytes (36.38 MB) in 3.22s[0m
+[90m11:02AM[0m [32mINF[0m [1mno leaks found[0m
+

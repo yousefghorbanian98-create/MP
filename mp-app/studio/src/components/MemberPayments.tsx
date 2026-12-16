@@ -23,8 +23,8 @@
  * - هیچ مبلغی در کلاینت محاسبه نمی‌شود؛ مبلغ‌ها همان `amount_rial` سرور با واحد ریال.
  * - بررسی نوع/حجم در کلاینت فقط پیش‌فیلتر است؛ سرور هم می‌سنجد و خطایش نمایش داده می‌شود.
  */
-import { UploadOutlined } from "@ant-design/icons";
-import { Upload } from "antd";
+import { UploadOutlined } from "./icons";
+import { Upload } from "../lib/antdShim";
 import { useEffect, useState } from "react";
 import { formatShopDateTimeOr } from "../lib/format";
 import {
@@ -36,8 +36,6 @@ import {
   type PaymentRow,
   type ReceiptUploadResult,
 } from "../lib/api";
-
-const SOURCE = "منبع: GET /api/v1/payments";
 
 /** `receipts.py:31` — همان سه قالبی که سرور می‌پذیرد. */
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -193,13 +191,13 @@ function PaymentCard({
             </button>
           </Upload>
           {busy ? (
-            <p role="status" className="text-[11px] text-ink-dim">
+            <p role="status" className="text-xs text-ink-dim">
               در حال ارسال فیش به سرور…
             </p>
           ) : null}
         </div>
       ) : (
-        <p className="text-[11px] text-ink-dim" data-upload-enabled="no">
+        <p className="text-xs text-ink-dim" data-upload-enabled="no">
           {row.method === "card_to_card"
             ? `ارسال فیش برای این ردیف باز نیست؛ وضعیت «${statusLabels[status] ?? status}» است.`
             : "فقط پرداخت کارت‌به‌کارت فیش می‌پذیرد."}
@@ -207,7 +205,7 @@ function PaymentCard({
       )}
 
       {message ? (
-        <p role="alert" className="text-[11px] text-danger" data-upload-error>
+        <p role="alert" className="text-xs text-danger" data-upload-error>
           {message}
         </p>
       ) : null}
@@ -279,9 +277,8 @@ export function MemberPayments() {
           پرداخت‌های من
         </h3>
         <p className="mt-1 text-xs text-ink-dim">
-          مبلغ‌ها همان مبلغ ثبت‌شدهٔ سرور است (عدد صحیح ریال)؛ کلاینت چیزی محاسبه نمی‌کند.
+          مبلغ هر ردیف همان مبلغ ثبت‌شده در سرور است؛ این صفحه مبلغی حساب نمی‌کند.
         </p>
-        <p className="text-[11px] text-ink-dim">{SOURCE}</p>
       </div>
 
       <p className="rounded-xl border border-primary/20 bg-surface/60 px-3 py-2 text-xs">
@@ -290,7 +287,7 @@ export function MemberPayments() {
       </p>
 
       {uploaded ? (
-        <p role="status" className="text-[11px] text-ink-dim" data-last-upload={uploaded.payment_id}>
+        <p role="status" className="text-xs text-ink-dim" data-last-upload={uploaded.payment_id}>
           آخرین ارسال: پرداخت #{uploaded.payment_id.toLocaleString("fa-IR")} · وضعیت سرور:{" "}
           {statusLabels[uploaded.status] ?? uploaded.status}
         </p>
@@ -316,9 +313,9 @@ export function MemberPayments() {
         بازخوانی از سرور
       </button>
 
-      <p className="text-[11px] text-ink-dim">
-        تأیید یا رد فیش در این صفحه نیست: آن کار به مجوز مالی (`finance.write`) و بررسی مستند بانکی
-        نیاز دارد و خارج از دسترس حساب عضو است.
+      <p className="text-xs text-ink-dim">
+        تأیید یا رد فیش در این صفحه نیست: بررسی فیش و مستند بانکی کار واحد مالی است و از حساب
+        عضو انجام نمی‌شود.
       </p>
     </section>
   );

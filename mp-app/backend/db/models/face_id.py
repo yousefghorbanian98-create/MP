@@ -20,7 +20,7 @@ class FaceTemplate(BranchMixin, Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     member_id: Mapped[int] = mapped_column(
-        ForeignKey("members.id", ondelete="CASCADE"), unique=True, nullable=False
+        ForeignKey("members.id", ondelete="CASCADE"), index=True, unique=True, nullable=False
     )
     embedding_encrypted: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
     algorithm: Mapped[str] = mapped_column(String(30), default="sface-v1", nullable=False)

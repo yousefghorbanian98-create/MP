@@ -1,4 +1,4 @@
-import { Alert, Segmented, Spin } from "antd";
+import { Alert, Segmented, Spin } from "../lib/antdShim";
 import { useEffect, useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { fetchPeriodReport, type PeriodReport } from "../lib/api";

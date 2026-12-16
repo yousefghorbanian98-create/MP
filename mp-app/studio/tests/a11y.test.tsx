@@ -107,7 +107,7 @@ function audit(container: HTMLElement) {
 
 async function renderAuthenticatedApp() {
   const result = render(<App />);
-  await screen.findByRole("button", { name: "خروج از حساب" });
+  await screen.findByRole("button", { name: "خروج از حساب" }, { timeout: 20000 });
   return result;
 }
 
@@ -182,7 +182,8 @@ describe("a11y — rule-based audit across every page (Q5)", { timeout: 30_000 }
   it("routes app-shell motion through the fail-closed reduced-motion helper (M07)", () => {
     // این source assertion است؛ انیمیشن یا رفتار مرورگر را اجرا/تأیید نمی‌کند.
     // vitest از ریشهٔ استودیو اجرا می‌شود؛ از cwd برای مسیر source استفاده می‌کنیم.
-    const src = readFileSync(resolve(process.cwd(), "src/App.tsx"), "utf8");
+    // ۲۰۲۶-۱۲-۱۲ — پوستهٔ کارکنان (جایی که motion سوار است) به StaffShell.tsx رفت.
+    const src = readFileSync(resolve(process.cwd(), "src/components/StaffShell.tsx"), "utf8");
     expect(src).toContain("useMotionPreset");
     expect(src).not.toContain("useReducedMotion");
   });

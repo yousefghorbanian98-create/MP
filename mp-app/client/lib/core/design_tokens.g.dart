@@ -13,9 +13,14 @@ import 'package:flutter/material.dart';
 abstract final class MpColors {
   static const background = Color(0xFF08060D);
   static const surface = Color(0xFF15121E);
+  static const surfaceBase = Color(0xFF08060D);
+  static const surfaceRaised = Color(0xFF15121E);
+  static const surfaceOverlay = Color(0xFF1E1A2A);
   static const surfaceGlass = Color(0x8C15121E);
   static const border = Color(0x33A855F7);
   static const borderStrong = Color(0x99B98CFF);
+  static const strokeSubtle = Color(0x33A855F7);
+  static const strokeStrong = Color(0x99B98CFF);
   static const primary = Color(0xFFA855F7);
   static const primaryDark = Color(0xFF8B3DFF);
   static const primaryLight = Color(0xFFC084FC);
@@ -26,6 +31,10 @@ abstract final class MpColors {
   static const danger = Color(0xFFFF6B9D);
   static const warning = Color(0xFFFFC857);
   static const info = Color(0xFF4DE8FF);
+  static const success = Color(0xFF34D399);
+  static const successSoft = Color(0xFF6EE7B7);
+  static const successDeep = Color(0xFF10B981);
+  static const successPale = Color(0xFFA7F3D0);
 }
 
 /// فاصله‌گذاری — از توکن‌های مشترک.
@@ -56,6 +65,14 @@ abstract final class MpDurations {
   static const fast = Duration(milliseconds: 150);
   static const base = Duration(milliseconds: 250);
   static const slow = Duration(milliseconds: 450);
+}
+
+/// رده‌های معنایی حرکت — هم‌نام و هم‌مقدار با `MOTION_TIERS` وب (T-36).
+/// `motion.dart` این مدت‌ها را می‌خواند و در reduced-motion صفر می‌کند.
+abstract final class MpMotionTiers {
+  static const t1 = Duration(milliseconds: 150);
+  static const t2 = Duration(milliseconds: 250);
+  static const t3 = Duration(milliseconds: 340);
 }
 
 /// تایپوگرافی — اندازه‌ها از توکن‌ها، خانوادهٔ فونت از همان رشته (اولین نام).

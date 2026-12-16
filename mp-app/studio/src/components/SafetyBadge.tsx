@@ -20,7 +20,7 @@ export interface SafetyFlags {
 const STYLE: Record<string, { cls: string; label: string }> = {
   blocked: { cls: "bg-danger/15 text-danger", label: "ناسازگار با محدودیت" },
   needs_review: { cls: "bg-amber-400/15 text-amber-200", label: "نیازمند بازبینی" },
-  clear: { cls: "bg-emerald-400/15 text-emerald-300", label: "بدون ناسازگاری" },
+  clear: { cls: "bg-success/15 text-success-soft", label: "بدون ناسازگاری" },
   unknown: { cls: "bg-surface/70 text-ink-dim", label: "غربالگری نشده" },
 };
 

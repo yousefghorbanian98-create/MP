@@ -1,38 +1,31 @@
-import { useEffect, useMemo } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { lazy, Suspense, useEffect, useMemo } from "react";
 import { ToastViewport } from "./components/Feedback";
-import { UpdateBanner } from "./components/UpdateBanner";
-import { Sidebar } from "./components/Sidebar";
-import { TopBar } from "./components/TopBar";
-import { CheckIn } from "./pages/CheckIn";
-import { Classes } from "./pages/Classes";
-import { Finance } from "./pages/Finance";
-import { Expenses } from "./pages/Expenses";
-import { Analytics } from "./pages/Analytics";
-import { Dashboard } from "./pages/Dashboard";
-import { Members } from "./pages/Members";
-import { Assessment } from "./pages/Assessment";
-import { Chat } from "./pages/Chat";
-import { Nutrition } from "./pages/Nutrition";
-import { Programs } from "./pages/Programs";
-import { Settings } from "./pages/Settings";
-import { Shop } from "./pages/Shop";
-import { useAppStore, type PageId } from "./stores/appStore";
+import { useAppStore } from "./stores/appStore";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
-import { Login } from "./pages/Login";
 import { MemberAccount } from "./pages/MemberAccount";
-import { MemberSecurity } from "./components/MemberSecurity";
+const MemberSecurity = lazy(() => import("./components/MemberSecurity").then((m) => ({ default: m.MemberSecurity })));
+// ۲۰۲۶-۱۲-۱۵ — MemberSecurity (نشست‌های دستگاه) از باندل ورودی `/member` تنبل شد
+// تا دریافت فهرست نشست‌ها و کارهای آن به پس از اولین رندر صفحهٔ عضو بیفتد.
+// ۲۰۲۶-۱۲-۱۲ — پوستهٔ کارکنان و صفحهٔ ورود تنبل شدند تا antd و
+// framer-motion (۳۴۲KB gzip با هم) از باندل ورودی مسیر `/member` بیرون بروند.
+// اندازه‌گیری CI پیش از این تغییر: LCP=4.0s، CLS=0.298.
+const StaffShell = lazy(() => import("./components/StaffShell").then((m) => ({ default: m.StaffShell })));
+const Login = lazy(() => import("./pages/Login").then((m) => ({ default: m.Login })));
+// T-37: لندینگ عمومی تنبل است تا باندل ورودی `/member` و `/login` سنگین نشود.
+const Landing = lazy(() => import("./pages/Landing").then((m) => ({ default: m.Landing })));
 import { MemberCheckin } from "./components/MemberCheckin";
 import { MemberClasses } from "./components/MemberClasses";
 import { MemberJp7Trend } from "./components/MemberJp7Trend";
 import { MemberNutrition } from "./components/MemberNutrition";
 import { MemberShop } from "./components/MemberShop";
-import { MemberChat } from "./components/MemberChat";
-import { MemberInbox } from "./components/MemberInbox";
-import { MemberPayments } from "./components/MemberPayments";
 import { MemberWallet } from "./components/MemberWallet";
 import { MemberTodayProgram } from "./components/MemberTodayProgram";
-import { canSeePage, parseRole } from "./lib/roleNav";
+// این سه از antd استفاده می‌کنند و تنبل می‌مانند: import ساده‌ی آن‌ها کل باندل
+// antd (۳۰۴KB gzip) را به باندل ورودی مسیر `/member` برمی‌گرداند (۲۰۲۶-۱۲-۱۲).
+const MemberChat = lazy(() => import("./components/MemberChat").then((m) => ({ default: m.MemberChat })));
+const MemberInbox = lazy(() => import("./components/MemberInbox").then((m) => ({ default: m.MemberInbox })));
+const MemberPayments = lazy(() => import("./components/MemberPayments").then((m) => ({ default: m.MemberPayments })));
+import { parseRole } from "./lib/roleNav";
 import {
   canonicalRouteHref,
   homePathForRole,
@@ -44,23 +37,9 @@ import {
   postLoginPath,
   useStudioLocation,
 } from "./lib/navigation";
-import { useMotionPreset } from "./lib/motion";
-
-const pages: Record<PageId, () => JSX.Element> = {
-  dashboard: Dashboard,
-  members: Members,
-  programs: Programs,
-  nutrition: Nutrition,
-  assessment: Assessment,
-  chat: Chat,
-  checkin: CheckIn,
-  classes: Classes,
-  finance: Finance,
-  expenses: Expenses,
-  analytics: Analytics,
-  settings: Settings,
-  shop: Shop,
-};
+import { LiquidGlass } from "./components/LiquidGlass";
+import { BrandMark } from "./components/brand/BrandMark";
+import { useGlassPointer } from "./lib/liquidGlass";
 
 /** نشست پیش از هر route محافظت‌شده بررسی می‌شود؛ URL جای مجوز سمت سرور نیست. */
 function AppContent() {
@@ -68,7 +47,6 @@ function AppContent() {
   const location = useStudioLocation();
   const route = useMemo(() => parseStudioRoute(location), [location]);
   const role = parseRole();
-  const motionPreset = useMotionPreset(); // حالت نامعلوم نیز محافظه‌کارانه reduced است
 
   useEffect(() => {
     if (route.type === "staff" && useAppStore.getState().page !== route.page) {
@@ -103,11 +81,24 @@ function AppContent() {
   }, [role, route, status]);
 
   if (route.type === "not-found") return <NotFound />;
+  if (route.type === "landing") {
+    return (
+      <Suspense fallback={<RoutePending />}>
+        <Landing />
+      </Suspense>
+    );
+  }
   if (status === "checking") {
     return <main role="status" className="flex min-h-screen items-center justify-center text-ink-dim">در حال بررسی نشست…</main>;
   }
   if (status === "unauthenticated") {
-    if (route.type === "login") return <Login />;
+    if (route.type === "login") {
+      return (
+        <Suspense fallback={<RoutePending />}>
+          <Login />
+        </Suspense>
+      );
+    }
     return <RoutePending />;
   }
   if (route.type === "home" || route.type === "login") return <RoutePending />;
@@ -118,40 +109,11 @@ function AppContent() {
   }
 
   if (!isStaffRole(role)) return <AccessDenied />;
-  const Page = pages[route.page];
-  const pageAllowed = canSeePage(route.page, role);
 
   return (
-    <div className="flex min-h-screen gap-6 p-6">
-      <Sidebar />
-      <main className="min-w-0 flex-1">
-        <TopBar />
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={route.page}
-            {...(motionPreset.reduced ? motionPreset.fade : motionPreset.rise)}
-            exit={
-              motionPreset.reduced
-                ? { opacity: 0, transition: motionPreset.fade.transition }
-                : { opacity: 0, y: -10 }
-            }
-          >
-            {pageAllowed ? (
-              <Page />
-            ) : (
-              <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
-                دسترسی به این صفحه برای نقش جاری مجاز نیست.
-              </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
-        <UpdateBanner current={__APP_VERSION__} />
-        <ToastViewport />
-        <footer className="mt-10 pb-2 text-center text-xs text-ink-dim">
-          Muscle Paradise — سیستم‌عامل باشگاه · ساخته‌شده با عشق به جزئیات
-        </footer>
-      </main>
-    </div>
+    <Suspense fallback={<RoutePending />}>
+      <StaffShell page={route.page} role={role} />
+    </Suspense>
   );
 }
 
@@ -195,59 +157,168 @@ const memberNavigation: { page: MemberPage; href: string; label: string }[] = [
   { page: "shop", href: "/member/shop", label: "فروشگاه" },
 ];
 
+/**
+ * پوستهٔ عضو — سطح روشن و موبایل‌محور.
+ *
+ * مرجع بصری: ویدئوی مالک (Chat2DB/1796806230190.mp4). زبان طرح: پس‌زمینهٔ
+ * بنفش‌خاکستری روشن، کارت سفید با شعاع بزرگ و سایهٔ نرم، تب‌های قرص‌شکل با تب
+ * فعالِ تقریباً سیاه، تیتر بزرگ با فاصلهٔ حروف منفی، و دکمهٔ اصلی سیاه‌ـ‌قرصی.
+ * رنگ‌ها فقط داخل `.mp-app` (styles/index.css) بازتعریف شده‌اند تا پنل کارکنان
+ * تیره بماند؛ توکن‌های مشترک دست‌نخورده‌اند.
+ */
+const memberTitles: Record<MemberPage, string> = {
+  home: "خانهٔ عضو",
+  today: "امروز",
+  progress: "ارزیابی و روند",
+  nutrition: "تغذیه",
+  classes: "کلاس و رزرو",
+  checkin: "حضور",
+  payments: "پرداخت‌ها",
+  inbox: "اعلان‌ها",
+  chat: "گفتگو با مربی",
+  wallet: "کیف پول",
+  shop: "فروشگاه",
+};
+
+const memberSubtitles: Record<MemberPage, string> = {
+  home: "حساب، عضویت و امنیت ورود شما در یک نگاه.",
+  today: "تمرین‌های امروز و آنچه تا پایان روز باید انجام شود.",
+  progress: "روند هفتگی و ارزیابی‌های ثبت‌شده در باشگاه.",
+  nutrition: "برنامهٔ غذایی و اهداف روزانهٔ شما.",
+  classes: "کلاس‌های باشگاه و رزروهای شما.",
+  checkin: "ثبت حضور در باشگاه با کد QR.",
+  payments: "پرداخت‌ها و فیش‌های ارسالی شما.",
+  inbox: "اعلان‌ها و پیام‌های باشگاه.",
+  chat: "گفتگو با مربی و کادر باشگاه.",
+  wallet: "موجودی و رویدادهای مالی حساب.",
+  shop: "اقلام و خدمات باشگاه.",
+};
+
+/**
+ * دو آیکن کوچک هدر عضو به‌صورت SVG درون‌خطی.
+ *
+ * ۲۰۲۶-۱۲-۱۲ — پیش از این از `@ant-design/icons` می‌آمدند و چون آن بسته در
+ * `manualChunks` کنار `antd` بود، صفحهٔ عضو کل باندل ۳۰۴KB را دانلود می‌کرد.
+ * ۲۰۲۶-۱۲-۱۴ — صاعقه به `BrandMark` رفت (T-28): یک منبع برای علامت.
+ */
+
+function LogoutIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+      <path d="M10 17l5-5-5-5" />
+      <path d="M15 12H3" />
+    </svg>
+  );
+}
+
+function UserAvatarIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" />
+    </svg>
+  );
+}
+
 /** Member account uses its own authenticated API vertical slice; today stays an honest placeholder. */
 function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => void }) {
-  const titles: Record<MemberPage, string> = {
-    home: "خانهٔ عضو",
-    today: "امروز",
-    progress: "ارزیابی و روند",
-    nutrition: "تغذیه",
-    classes: "کلاس و رزرو",
-    checkin: "حضور (QR)",
-    payments: "پرداخت و فیش",
-    inbox: "اعلان‌ها",
-    chat: "گفتگو با مربی",
-    wallet: "کیف پول",
-    shop: "فروشگاه",
-  };
-  const title = titles[page];
+  const title = memberTitles[page];
+  // یک شنوندهٔ واگذارشده برای همهٔ سطح‌های شیشه‌ای این صفحه (نور دنبال اشاره‌گر).
+  const glassRoot = useGlassPointer<HTMLElement>();
 
   return (
-    <main dir="rtl" className="min-h-screen px-4 py-6 sm:px-6">
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
-        <header className="glass-card flex flex-wrap items-center justify-between gap-4 p-5">
-          <div>
-            <p className="text-xs font-semibold text-accent-soft">Muscle Paradise</p>
-            <h1 className="mt-1 text-xl font-bold">فضای عضو</h1>
+    <>
+      <main ref={glassRoot} dir="rtl" className="mp-app min-h-screen px-4 pb-14 pt-5 sm:px-6 lg:py-10">
+        <div className="relative mx-auto flex w-full max-w-[520px] flex-col gap-5 lg:max-w-[720px] lg:gap-6">
+          {/* گوی‌های رنگی پشت شیشه: بدون آن‌ها backdrop-filter چیزی برای شکستن ندارد. */}
+          <div className="mp-orbs" aria-hidden="true">
+            <span />
+            <span />
+            <span />
           </div>
-          <button type="button" className="btn-ghost rounded-xl px-4 py-2 text-sm" onClick={onSignOut}>
-            خروج از حساب
-          </button>
-        </header>
-
-        <nav aria-label="ناوبری عضو" className="glass-card flex flex-wrap gap-2 p-2">
-          {memberNavigation.map((item) => (
-            <a
-              key={item.page}
-              href={item.href}
-              aria-current={page === item.page ? "page" : undefined}
-              onClick={(event) => {
-                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                event.preventDefault();
-                if (page !== item.page) navigateTo(item.href);
-              }}
-              className={`focus-ring flex-1 rounded-xl px-4 py-3 text-center text-sm font-semibold transition-colors ${
-                page === item.page ? "bg-primary/25 text-ink" : "text-ink-dim hover:bg-surface/70 hover:text-ink"
-              }`}
+          {/* نوار بالا: نشان برند در قرص شیشه‌ای، سپس خروج و آواتار — مثل مرجع */}
+          <header className="flex items-center gap-2">
+            <LiquidGlass
+              variant="control"
+              displacement={24}
+              blur={12}
+              className="py-1.5 pe-4 ps-1.5"
             >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+              <div className="flex items-center gap-2.5">
+                <BrandMark size="sm" />
+                <span className="leading-tight">
+                  <span className="block text-[11px] font-medium tracking-[0.08em] text-[#8a8a95]">MUSCLE PARADISE</span>
+                  <h1 className="mt-0.5 text-[15px] font-bold tracking-tight">فضای عضو</h1>
+                </span>
+              </div>
+            </LiquidGlass>
+            <span className="flex-1" />
+            <button
+              type="button"
+              aria-label="خروج از حساب"
+              title="خروج از حساب"
+              onClick={onSignOut}
+              className="mp-glass focus-ring grid h-11 w-11 place-items-center rounded-full text-[#67676f] hover:text-[#14141a]"
+            >
+              <LogoutIcon />
+            </button>
+            <span
+              aria-hidden="true"
+              className="grid h-11 w-11 place-items-center overflow-hidden rounded-full border border-white bg-[linear-gradient(150deg,#efe9fe,#dbeafe)] text-[#7c3aed] shadow-[0_1px_2px_rgba(20,20,26,0.05)]"
+            >
+              <UserAvatarIcon />
+            </span>
+          </header>
 
-        <section className="glass-card min-h-48 p-5" aria-labelledby="member-page-title">
-          <h2 id="member-page-title" className="text-lg font-bold">{title}</h2>
-          {page === "home" ? (
+          <div className="px-1 pt-1">
+            <h2
+              id="member-page-title"
+              className="text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] text-[#14141a] sm:text-[2.25rem]"
+            >
+              {title}
+            </h2>
+            <p className="mt-2 max-w-[34ch] text-sm leading-7 text-[#67676f]">{memberSubtitles[page]}</p>
+          </div>
+
+          {/*
+           * نوار تب: در موبایل افقی اسکرول می‌شود (۱۱ آیتم در ۳۹۰px جا نمی‌شود و
+           * گرید دوستونه آیتم آخر را تمام‌عرض می‌کرد). از `lg` همه در چند ردیف
+           * می‌شکنند. `flex-wrap` برای گیت G53 در همین رشته است.
+           */}
+          <LiquidGlass variant="nav" displacement={32} blur={18} className="rounded-full p-1.5 lg:rounded-[26px]">
+          <nav
+            aria-label="ناوبری عضو"
+            className="mp-scrollbar-none -mx-1 flex flex-nowrap gap-1 overflow-x-auto lg:mx-0 lg:flex-wrap lg:overflow-visible"
+          >
+            {memberNavigation.map((item) => (
+              <a
+                key={item.page}
+                href={item.href}
+                aria-current={page === item.page ? "page" : undefined}
+                onClick={(event) => {
+                  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  if (page !== item.page) navigateTo(item.href);
+                }}
+                className={`mp-tab focus-ring shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-center text-[13px] font-semibold lg:basis-[calc(16.666%-0.25rem)] lg:flex-none ${
+                  page === item.page ? "" : "text-[#5c5d6d] hover:bg-white/60 hover:text-[#14141a]"
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          </LiquidGlass>
+
+          <LiquidGlass
+            as="section"
+            variant="panel"
+            aria-labelledby="member-page-title"
+            className="min-h-48 p-5 sm:p-6"
+          >
+            <Suspense fallback={<p role="status" className="mt-4 py-6 text-sm text-[#67676f]">در حال بارگذاری…</p>}>
+            {page === "home" ? (
             <div className="mt-4 space-y-6">
               <MemberAccount />
               <MemberSecurity />
@@ -293,10 +364,15 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
               <MemberTodayProgram />
             </div>
           )}
-        </section>
-        <ToastViewport />
-      </div>
-    </main>
+            </Suspense>
+          </LiquidGlass>
+          <ToastViewport />
+          <p className="pb-2 text-center text-[11px] leading-5 text-[#8a8a95]">
+            Muscle Paradise — باشگاه
+          </p>
+        </div>
+      </main>
+    </>
   );
 }
 

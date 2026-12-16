@@ -203,13 +203,7 @@ describe("STAFF-02 — پروندهٔ عضو و ویرایش", () => {
     render(<Members />);
 
     await screen.findByTestId("member-goal");
-    fireEvent.mouseDown(screen.getByTestId("members-limit").querySelector(".ant-select-selector")!);
-    const option = await waitFor(() => {
-      const found = document.querySelector(".ant-select-item-option[title='۵۰']");
-      if (!found) throw new Error("limit option not open");
-      return found as HTMLElement;
-    });
-    fireEvent.click(option);
+    fireEvent.change(screen.getByTestId("members-limit"), { target: { value: "50" } });
 
     await waitFor(() =>
       expect(calls.some((c) => c.path === "/api/v1/admin/members-summary?limit=50")).toBe(true),

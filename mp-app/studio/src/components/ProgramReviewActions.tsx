@@ -8,7 +8,7 @@
  *     اگر سرور وضعیت مورد انتظار را برنگرداند، هیچ ادعای «تأیید شد» ساخته نمی‌شود.
  *   • بعد از هر نوشتن `onSettled` صدا زده می‌شود تا فهرست از سرور بازخوانی شود.
  */
-import { Button, Input, Modal } from "antd";
+import { Button, TextArea, Modal } from "../lib/antdShim";
 import { useState } from "react";
 import { approveProgram, rejectProgram, type ProgramSummaryRow } from "../lib/api";
 
@@ -89,7 +89,7 @@ export function ProgramReviewActions({
           data-testid="program-action-result"
           className={
             serverStatus === "approved"
-              ? "text-[11px] text-emerald-300"
+              ? "text-[11px] text-success-soft"
               : serverStatus === "rejected"
                 ? "text-[11px] text-gold"
                 : "text-[11px] text-rose-300"
@@ -127,7 +127,7 @@ export function ProgramReviewActions({
         <p className="mb-2 text-xs text-ink-dim">
           دلیل رد (حداقل ۳ کاراکتر) ثبت و با نام شما در ممیزی می‌ماند.
         </p>
-        <Input.TextArea
+        <TextArea
           aria-label="دلیل رد برنامه"
           value={reason}
           onChange={(e) => setReason(e.target.value)}

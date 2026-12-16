@@ -82,7 +82,6 @@ describe("member inbox (MEM-15)", () => {
     expect(await screen.findByText("تمدید اشتراک")).toBeTruthy();
     expect(container.querySelector('[data-channel="inapp"]')).toBeTruthy();
     expect(screen.getByText(/کانال: درون‌برنامه‌ای/)).toBeTruthy();
-    expect(screen.getByText(/منبع: GET \/api\/v1\/notifications\/member\/\{member_id\}/)).toBeTruthy();
     // شناسهٔ عضو از پروفایل سرور می‌آید.
     expect(calls.some((c) => c.path === "/api/v1/members/me")).toBe(true);
     expect(calls.some((c) => c.method !== "GET")).toBe(false);

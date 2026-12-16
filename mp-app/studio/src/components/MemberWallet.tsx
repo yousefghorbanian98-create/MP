@@ -34,8 +34,6 @@ import {
   type MemberLedger,
 } from "../lib/api";
 
-const SOURCE = "منبع: GET /api/v1/payments/ledger/{member_id}";
-
 // مقادیر واقعی `LedgerRow.kind` در تایپ کلاینت: charge | pay | refund | reversal
 // (`lib/api.ts:229`). نگاشت «بدهکار/بستانکار» برای این قرارداد غلط بود.
 const kindLabels: Record<string, string> = {
@@ -85,7 +83,7 @@ function EntryRow({ row }: { row: LedgerRow }) {
         </span>
       </div>
       <p className="mt-1 text-ink-dim">
-        منبع: {row.source_type}
+        {row.source_type}
         {row.source_id === null ? "" : ` #${row.source_id.toLocaleString("fa-IR")}`}
         {isReversal ? ` · این ردیف معکوس‌کنندهٔ #${row.reverses_entry_id?.toLocaleString("fa-IR")} است` : ""}
         {reversed ? ` · توسط #${row.reversed_by_entry_id?.toLocaleString("fa-IR")} معکوس شده` : ""}
@@ -154,19 +152,19 @@ export function MemberWallet({ memberId: memberIdProp }: { memberId?: number } =
           کیف پول
         </h3>
         <p className="mt-1 text-xs text-ink-dim">
-          همهٔ مبلغ‌ها از سرور می‌آیند (عدد صحیح ریال)؛ کلاینت چیزی جمع نمی‌زند و چیزی گرد نمی‌کند.
+          موجودی و مبلغ‌ها از سرور می‌آید و به ریال نمایش داده می‌شود؛ این صفحه چیزی جمع نمی‌زند
+          و مبلغی حساب نمی‌کند.
         </p>
       </div>
 
-      <div className="rounded-xl border border-primary/10 px-4 py-3" data-balance-rial={data.balance_rial}>
+      <div className="surface-inset px-4 py-3" data-balance-rial={data.balance_rial}>
         <p className="text-xs text-ink-dim">موجودی (از سرور)</p>
         <p className="mt-1 text-lg font-bold">{rial(data.balance_rial)}</p>
-        <p className="mt-1 text-[11px] text-ink-dim">
+        <p className="mt-1 text-xs text-ink-dim">
           {/* INV-05: نبودِ تطبیق یعنی «نامعلوم»، نه صفر ریال — عدد ساختگی ممنوع. */}
           کیف پول: {data.reconcile ? rial(data.reconcile.wallet_balance_rial) : "نامعلوم"} · دفتر:{" "}
           {data.reconcile ? rial(data.reconcile.ledger_balance_rial) : "نامعلوم"}
         </p>
-        <p className="text-[11px] text-ink-dim">{SOURCE}</p>
       </div>
 
       {mismatch ? (
@@ -189,7 +187,7 @@ export function MemberWallet({ memberId: memberIdProp }: { memberId?: number } =
             ))}
           </ul>
         )}
-        <p className="text-[11px] text-ink-dim">
+        <p className="text-xs text-ink-dim">
           ترتیب: جدیدترین اول (سرور `id desc`) · حداکثر ۲۰۰ ردیف آخر؛ سرور صفحه‌بندی (offset) ندارد، پس
           «صفحهٔ بعد» ساخته نمی‌شود.
         </p>

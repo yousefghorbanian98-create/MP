@@ -6,7 +6,7 @@
  * antd هستند (Q11: صفر کنترل دست‌ساز) و فقط مالک سیستم این بخش را می‌بیند —
  * سرور هم مستقل از UI همان را اعمال می‌کند (۴۰۳ برای ادمین).
  */
-import { Alert, Button, Empty, Popconfirm, Select, Spin, Table, Tag } from "antd";
+import { Alert, Button, Empty, Popconfirm, Select, Spin, Table, Tag } from "../lib/antdShim";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { roleFromToken } from "../lib/roleNav";
 import {
@@ -209,7 +209,7 @@ export function AdminPermissions() {
             {grants.length === 0 ? (
               <Empty description="برای این کاربر مجوزی ثبت نشده" />
             ) : (
-              <Table<PermissionGrant>
+              <Table
                 size="small"
                 rowKey="id"
                 pagination={false}
@@ -220,7 +220,7 @@ export function AdminPermissions() {
                     title: "وضعیت",
                     key: "status",
                     render: (_, row) => (
-                      <Tag color={STATUS_LABEL[row.status].color}>{STATUS_LABEL[row.status].label}</Tag>
+                      <Tag color={STATUS_LABEL[row.status as keyof typeof STATUS_LABEL]?.color}>{STATUS_LABEL[row.status as keyof typeof STATUS_LABEL]?.label}</Tag>
                     ),
                   },
                   {

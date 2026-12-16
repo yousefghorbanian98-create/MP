@@ -72,6 +72,19 @@ void main() {
     expect(MpDurations.base.inMilliseconds, lessThan(300));
   });
 
+  test('رده‌های حرکت T1/T2/T3 با توکن مشترک یکی‌اند (T-36)', () {
+    final tokens = _tokens();
+    final motion = tokens['motion'] as Map<String, dynamic>;
+    final tiers = motion['tiers'] as Map<String, dynamic>;
+    expect(MpMotionTiers.t1.inMilliseconds, tiers['T1']);
+    expect(MpMotionTiers.t2.inMilliseconds, tiers['T2']);
+    expect(MpMotionTiers.t3.inMilliseconds, tiers['T3']);
+    expect(MpMotionTiers.t1, MpDurations.fast);
+    expect(MpMotionTiers.t2, MpDurations.base);
+    expect(MpMotionTiers.t1, lessThan(MpMotionTiers.t2));
+    expect(MpMotionTiers.t2, lessThan(MpMotionTiers.t3));
+  });
+
   test('تم واقعاً از همین ثابت‌ها ساخته می‌شود (نه از رنگ تازه)', () {
     final theme = mpTheme();
     expect(theme.colorScheme.primary, MpColors.primary);

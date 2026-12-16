@@ -15,7 +15,7 @@ class GymClass(TimestampMixin, BranchMixin, Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(120), nullable=False)
-    coach_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    coach_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True, nullable=True)
     capacity: Mapped[int] = mapped_column(Integer, nullable=False, default=10)
     schedule_text: Mapped[str] = mapped_column(String(200), default="", nullable=False)
 

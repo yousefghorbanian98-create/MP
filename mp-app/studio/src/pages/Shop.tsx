@@ -15,7 +15,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
-import { ConfirmDialog, SkeletonCards, toast } from "../components/Feedback";
+import { SkeletonCards, toast } from "../components/Feedback";
+import { ConfirmDialog } from "../components/ConfirmDialog";
 import { fa } from "../lib/useApi";
 import {
   addCartItem,
@@ -55,7 +56,7 @@ import { parseRialOrThrow } from "../lib/money";
 /** InputNumber با stringMode مقدار رشته‌ای می‌دهد؛ stateها رشته‌ای می‌مانند. */
 const asText = (value: string | number | null | undefined): string =>
   value === null || value === undefined ? "" : String(value);
-import { Input, InputNumber, Modal, Select } from "antd";
+import { Input, InputNumber, Modal, Select } from "../lib/antdShim";
 
 const rial = (n: number) => `${fa(n)} ریال`;
 

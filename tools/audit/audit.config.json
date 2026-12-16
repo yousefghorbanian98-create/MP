@@ -1,0 +1,25 @@
+{
+  "auto_remediate": false,
+  "llm_endpoint": "OPERATOR_CONFIGURED",
+  "llm_model": "OPERATOR_CONFIGURED",
+  "wall_clock_budget_seconds": 21600,
+  "token_budget": 0,
+  "disk_budget_bytes": 5368709120,
+  "max_iterations": 3,
+  "canary_count": 12,
+  "verifier_sample_rate": 0.20,
+  "defectdojo_url": "",
+  "defectdojo_api_key_env": "DEFECTDOJO_API_KEY",
+  "api_base_url": "http://localhost:8000",
+  "test_db_url": "sqlite:///./audit-test.db",
+  "performance": {
+    "k6_bin": "",
+    "bundlewatch_cli": "",
+    "lighthouse_cli": "",
+    "chrome_path": "",
+    "lighthouse_debug_port": 9333,
+    "lighthouse_runs": 3,
+    "api_port": 8010,
+    "studio_port": 4173
+  }
+}

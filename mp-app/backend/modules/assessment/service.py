@@ -147,35 +147,9 @@ JP7_TREND_VERSION = "jp7-trend-1.0"
 JP7_SUM_CHANGE_MM = 2.0
 
 
-def jp7_trend(db: Session, *, member_id: int, user=None) -> dict:
-    """روند تغییر چین‌های پوستی + تفسیر خودکار (G6).
-
-    ## چرا روی «مجموع چین خام» و نه درصد چربی
-    `body_fat_pct` عمداً قفل است (E07/D-012): معادلهٔ جکسون-پولاک تا
-    تأیید مرجع مستقل ذخیره نمی‌شود. اگر روند را روی درصد چربیِ ساختگی
-    بسازیم، همان کار ممنوعه را در ظاهر دیگر انجام داده‌ایم. مجموع هفت چین
-    یک عدد خام، قابل بازبینی و بی‌ادعاست.
-
-    ## تفکیک مهم
-    کاهش مجموع ⇒ کاهش بافت زیرجلدی (خبر خوب برای کاهش وزن).
-    افزایش مجموع ⇒ افزایش بافت. ولی *کاهش* چین‌ها همراه با *افت قدرت*
-    می‌تواند تحلیل عضله باشد — چون قدرت داده‌اش در دست نیست، این را
-    نمی‌توان از JP7 تنها نتیجه گرفت؛ صریحاً گفته می‌شود.
-    """
+def _jp7_points(rows: list) -> list[dict]:
+    """ردیف‌های JP7 ← نقاط روند؛ ردیف خراب حذف می‌شود ولی بی‌صدا نیست."""
     import json
-
-    from app.security.ownership import ensure_member_scope
-    from db.models import JacksonPollockMeasurement
-
-    ensure_member_scope(db, user, member_id)
-
-    rows = list(
-        db.scalars(
-            select(JacksonPollockMeasurement)
-            .where(JacksonPollockMeasurement.member_id == member_id)
-            .order_by(JacksonPollockMeasurement.measured_at)
-        ).all()
-    )
 
     points = []
     for r in rows:
@@ -196,6 +170,85 @@ def jp7_trend(db: Session, *, member_id: int, user=None) -> dict:
                 "body_fat_pct": r.body_fat_pct,  # None = قفل، صادقانه برمی‌گردد
             }
         )
+    return points
+
+
+def _jp7_interpretation(
+    delta_mm: float, days: int, per_week: float | None
+) -> tuple[str, str, str, str]:
+    """تفسیر خودکار تغییر مجموع چین‌ها — با آستانهٔ خطای اندازه‌گیری."""
+    if abs(delta_mm) < JP7_SUM_CHANGE_MM:
+        return (
+            "stable",
+            "تغییر معناداری در چین‌های پوستی نیست",
+            f"اختلاف مجموع {delta_mm:+.1f} میلی‌متر است و کمتر از آستانهٔ "
+            f"{JP7_SUM_CHANGE_MM:.0f} میلی‌متر (خطای اندازه‌گیری کالیپر) — "
+            "به‌عنوان «بدون تغییر» تفسیر می‌شود.",
+            "high" if days >= 28 else "medium",
+        )
+    if delta_mm < 0:
+        return (
+            "decreasing",
+            "بافت زیرجلدی کاهش یافته است",
+            f"مجموع چین‌ها {abs(delta_mm):.1f} میلی‌متر کم شده"
+            + (f" ({abs(per_week):.2f} میلی‌متر در هفته)" if per_week is not None else "")
+            + ". این با کاهش چربی سازگار است — ولی کاهش چین همراه با افت قدرت "
+            "می‌تواند تحلیل عضله باشد؛ قدرت/حجم را جدا بررسی کنید.",
+            "high" if days >= 42 else "medium",
+        )
+    return (
+        "increasing",
+        "بافت زیرجلدی افزایش یافته است",
+        f"مجموع چین‌ها {delta_mm:.1f} میلی‌متر بیشتر شده"
+        + (f" ({per_week:.2f} میلی‌متر در هفته)" if per_week is not None else "")
+        + ". در هدف افزایش حجم این تا حدی طبیعی است؛ اگر سرعتش بیشتر از "
+        "حد انتظار است، کالری را بازبینی کنید.",
+        "high" if days >= 42 else "medium",
+    )
+
+
+def _site_deltas(first: dict, last: dict) -> dict[str, dict]:
+    """تغییر هر ناحیهٔ اندازه‌گیری‌شده — قابل اقدام برای مربی."""
+    return {
+        site: {
+            "first_mm": first["sites"].get(site),
+            "last_mm": last["sites"].get(site),
+            "delta_mm": round((last["sites"].get(site) or 0) - (first["sites"].get(site) or 0), 1),
+        }
+        for site in sorted(set(first["sites"]) | set(last["sites"]))
+    }
+
+
+def jp7_trend(db: Session, *, member_id: int, user=None) -> dict:
+    """روند تغییر چین‌های پوستی + تفسیر خودکار (G6).
+
+    ## چرا روی «مجموع چین خام» و نه درصد چربی
+    `body_fat_pct` عمداً قفل است (E07/D-012): معادلهٔ جکسون-پولاک تا
+    تأیید مرجع مستقل ذخیره نمی‌شود. اگر روند را روی درصد چربیِ ساختگی
+    بسازیم، همان کار ممنوعه را در ظاهر دیگر انجام داده‌ایم. مجموع هفت چین
+    یک عدد خام، قابل بازبینی و بی‌ادعاست.
+
+    ## تفکیک مهم
+    کاهش مجموع ⇒ کاهش بافت زیرجلدی (خبر خوب برای کاهش وزن).
+    افزایش مجموع ⇒ افزایش بافت. ولی *کاهش* چین‌ها همراه با *افت قدرت*
+    می‌تواند تحلیل عضله باشد — چون قدرت داده‌اش در دست نیست، این را
+    نمی‌توان از JP7 تنها نتیجه گرفت؛ صریحاً گفته می‌شود.
+    """
+
+    from app.security.ownership import ensure_member_scope
+    from db.models import JacksonPollockMeasurement
+
+    ensure_member_scope(db, user, member_id)
+
+    rows = list(
+        db.scalars(
+            select(JacksonPollockMeasurement)
+            .where(JacksonPollockMeasurement.member_id == member_id)
+            .order_by(JacksonPollockMeasurement.measured_at)
+        ).all()
+    )
+
+    points = _jp7_points(rows)
 
     if len(points) < 2:
         return {
@@ -227,46 +280,10 @@ def jp7_trend(db: Session, *, member_id: int, user=None) -> dict:
         days = max(0, (d1 - d0).days)
     per_week = round(delta_mm / (days / 7), 2) if days >= 7 else None
 
-    # تفسیر خودکار — با آستانهٔ خطای اندازه‌گیری
-    if abs(delta_mm) < JP7_SUM_CHANGE_MM:
-        status = "stable"
-        headline = "تغییر معناداری در چین‌های پوستی نیست"
-        detail = (
-            f"اختلاف مجموع {delta_mm:+.1f} میلی‌متر است و کمتر از آستانهٔ "
-            f"{JP7_SUM_CHANGE_MM:.0f} میلی‌متر (خطای اندازه‌گیری کالیپر) — "
-            "به‌عنوان «بدون تغییر» تفسیر می‌شود."
-        )
-        confidence = "high" if days >= 28 else "medium"
-    elif delta_mm < 0:
-        status = "decreasing"
-        headline = "بافت زیرجلدی کاهش یافته است"
-        detail = (
-            f"مجموع چین‌ها {abs(delta_mm):.1f} میلی‌متر کم شده"
-            + (f" ({abs(per_week):.2f} میلی‌متر در هفته)" if per_week is not None else "")
-            + ". این با کاهش چربی سازگار است — ولی کاهش چین همراه با افت قدرت "
-            "می‌تواند تحلیل عضله باشد؛ قدرت/حجم را جدا بررسی کنید."
-        )
-        confidence = "high" if days >= 42 else "medium"
-    else:
-        status = "increasing"
-        headline = "بافت زیرجلدی افزایش یافته است"
-        detail = (
-            f"مجموع چین‌ها {delta_mm:.1f} میلی‌متر بیشتر شده"
-            + (f" ({per_week:.2f} میلی‌متر در هفته)" if per_week is not None else "")
-            + ". در هدف افزایش حجم این تا حدی طبیعی است؛ اگر سرعتش بیشتر از "
-            "حد انتظار است، کالری را بازبینی کنید."
-        )
-        confidence = "high" if days >= 42 else "medium"
+    status, headline, detail, confidence = _jp7_interpretation(delta_mm, days, per_week)
 
     # کدام ناحیه بیشترین تغییر را داشت — قابل اقدام برای مربی
-    site_deltas = {
-        site: {
-            "first_mm": first["sites"].get(site),
-            "last_mm": last["sites"].get(site),
-            "delta_mm": round((last["sites"].get(site) or 0) - (first["sites"].get(site) or 0), 1),
-        }
-        for site in sorted(set(first["sites"]) | set(last["sites"]))
-    }
+    site_deltas = _site_deltas(first, last)
     biggest = max(site_deltas.items(), key=lambda kv: abs(kv[1]["delta_mm"]))
 
     return {

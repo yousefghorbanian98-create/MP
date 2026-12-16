@@ -18,13 +18,13 @@
  *   علامت می‌زند و تعداد واقعی را برمی‌گرداند.
  *
  * قاعده‌ها:
- * - هیچ realtime/WebSocket ادعا نمی‌شود: سرور فقط REST دارد؛ صفحه می‌گوید پیام
+ * - هیچ ادعای رسیدن فوری پیام نمی‌شود: سرور فقط REST دارد؛ صفحه می‌گوید پیام
  *   تازه با «بازخوانی» می‌آید. ارسال هم بعد از موفقیت **بازخوانی** می‌کند و پیام
  *   فقط از پاسخ سرور نمایش داده می‌شود (بدون افزودن خوش‌بینانه).
  * - `status=closed` ⇒ ورودی پیام غیرفعال با دلیل؛ تصمیم بستن سمت سرور است.
  * - ۴۰۳ ⇒ fail-closed، صفر ردیف، صفر پیام.
  */
-import { Button, Empty, Input, Spin, Tag } from "antd";
+import { Button, Empty, TextArea, Spin, Tag } from "../lib/antdShim";
 import { useCallback, useEffect, useState } from "react";
 import { formatShopDateTimeOr } from "../lib/format";
 import {
@@ -37,8 +37,6 @@ import {
   type ChatConversation,
   type ChatMessages,
 } from "../lib/api";
-
-const SOURCE = "منبع: GET /api/v1/chat/conversations";
 
 function stamp(iso: string | null): string {
   return formatShopDateTimeOr(iso, "بدون زمان");
@@ -155,10 +153,8 @@ export function MemberChat() {
       <div>
         {heading}
         <p className="mt-1 text-xs text-ink-dim">
-          پیام‌ها ذخیره‌شده روی سرورند و فقط با «بازخوانی» تازه می‌شوند؛ این صفحه realtime/WebSocket
-          ندارد و ادعای رسیدن فوری پیام نمی‌کند.
+          پیام‌ها ذخیره‌شده روی سرورند و فقط با «بازخوانی» تازه می‌شوند؛ رسیدن فوری پیام ادعا نمی‌شود.
         </p>
-        <p className="text-[11px] text-ink-dim">{SOURCE}</p>
       </div>
 
       {error ? (
@@ -167,7 +163,7 @@ export function MemberChat() {
         </p>
       ) : null}
       {notice ? (
-        <p role="status" className="text-[11px] text-ink-dim" data-chat-notice>
+        <p role="status" className="text-xs text-ink-dim" data-chat-notice>
           {notice}
         </p>
       ) : null}
@@ -211,9 +207,9 @@ export function MemberChat() {
             <Spin /> 
           ) : (
             <>
-              <p className="text-[11px] text-ink-dim" data-thread-meta>
+              <p className="text-xs text-ink-dim" data-thread-meta>
                 {thread.messages.length.toLocaleString("fa-IR")} پیام · خوانده‌نشده:{" "}
-                {thread.unread_count.toLocaleString("fa-IR")} · قاعدهٔ سرور: {thread.rule_version}
+                {thread.unread_count.toLocaleString("fa-IR")}
               </p>
               {thread.messages.length === 0 ? (
                 <p role="status" className="text-xs text-ink-dim">
@@ -242,7 +238,7 @@ export function MemberChat() {
           )}
 
           <div className="space-y-1">
-            <Input.TextArea
+            <TextArea
               rows={2}
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
@@ -262,7 +258,7 @@ export function MemberChat() {
                 ارسال
               </Button>
               {active.status === "closed" ? (
-                <span className="text-[11px] text-ink-dim">
+                <span className="text-xs text-ink-dim">
                   این گفتگو بسته است؛ سرور پیام تازه را رد می‌کند.
                 </span>
               ) : null}

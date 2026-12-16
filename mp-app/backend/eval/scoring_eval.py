@@ -18,12 +18,9 @@ from scripts.seed_norms import NORMS
 REPORTS = Path(__file__).resolve().parents[3] / "finn" / "reports" / "eval"
 
 
-def run_scoring_eval() -> dict:
-    checks: list[dict] = []
-    failed = 0
-
-    # (۱) قطعیت: هر نقطهٔ مستند باید دقیقاً همان درصدک را برگرداند
-    round_trip_errors = []
+def _round_trip_check() -> dict:
+    """(۱) قطعیت: هر نقطهٔ مستند باید دقیقاً همان درصدک را برگرداند."""
+    errors = []
     for row in NORMS:
         for key, value in row.percentiles.items():
             est = estimate_percentile(
@@ -31,20 +28,16 @@ def run_scoring_eval() -> dict:
             )
             expected = float(key) if row.direction == "higher_better" else 100.0 - float(key)
             if est["percentile"] != expected:
-                round_trip_errors.append(
+                errors.append(
                     f"{row.test_key}/{row.sex}/{row.age_min}-{row.age_max}: "
                     f"raw={value} → {est['percentile']} != {expected}"
                 )
-    checks.append(
-        {
-            "name": "round_trip_documented_points",
-            "passed": not round_trip_errors,
-            "errors": round_trip_errors[:5],
-        }
-    )
+    return {"name": "round_trip_documented_points", "passed": not errors, "errors": errors[:5]}
 
-    # (۲) محدوده‌ها و اکوتونی: نمره همیشه ۰..۱۰۰؛ برای higher_better صعودی، برای lower_better نزولی
-    bounds_errors = []
+
+def _bounds_check() -> dict:
+    """(۲) محدوده‌ها و اکوتونی: نمره ۰..۱۰۰؛ higher_better صعودی، lower_better نزولی."""
+    errors = []
     for row in NORMS:
         lo = min(float(v) for v in row.percentiles.values())
         hi = max(float(v) for v in row.percentiles.values())
@@ -55,45 +48,47 @@ def run_scoring_eval() -> dict:
                 raw_value=raw, percentiles=row.percentiles, direction=row.direction
             )
             if not 0 <= est["percentile"] <= 100:
-                bounds_errors.append(f"{row.test_key}: {est['percentile']} out of bounds")
+                errors.append(f"{row.test_key}: {est['percentile']} out of bounds")
             if row.direction == "higher_better" and est["percentile"] < prev:
-                bounds_errors.append(f"{row.test_key}: non-monotonic at raw={raw}")
+                errors.append(f"{row.test_key}: non-monotonic at raw={raw}")
             if row.direction == "lower_better" and prev >= 0 and est["percentile"] > prev:
-                bounds_errors.append(f"{row.test_key}: non-monotonic (lower_better) at raw={raw}")
+                errors.append(f"{row.test_key}: non-monotonic (lower_better) at raw={raw}")
             prev = est["percentile"]
-    checks.append(
-        {"name": "bounds_and_monotonic", "passed": not bounds_errors, "errors": bounds_errors[:5]}
-    )
+    return {"name": "bounds_and_monotonic", "passed": not errors, "errors": errors[:5]}
 
-    # (۳) صداقت کیفیت: جدول ناقص (فقط ۲۵/۷۵) هرگز exact نمی‌گوید
-    sparse_errors = []
+
+def _sparse_check() -> dict:
+    """(۳) صداقت کیفیت: جدول ناقص (فقط ۲۵/۷۵) هرگز exact نمی‌گوید."""
+    errors = []
     for row in NORMS:
-        if set(row.percentiles) == {"25", "75"}:
-            for raw in (row.percentiles["25"], (row.percentiles["25"] + row.percentiles["75"]) / 2):
-                est = estimate_percentile(raw_value=raw, percentiles=row.percentiles)
-                if est["quality"] in ("exact", "interpolated"):
-                    sparse_errors.append(f"{row.test_key}: sparse labeled {est['quality']}")
-    checks.append(
-        {"name": "sparse_never_exact", "passed": not sparse_errors, "errors": sparse_errors[:5]}
-    )
+        if set(row.percentiles) != {"25", "75"}:
+            continue
+        for raw in (row.percentiles["25"], (row.percentiles["25"] + row.percentiles["75"]) / 2):
+            est = estimate_percentile(raw_value=raw, percentiles=row.percentiles)
+            if est["quality"] in ("exact", "interpolated"):
+                errors.append(f"{row.test_key}: sparse labeled {est['quality']}")
+    return {"name": "sparse_never_exact", "passed": not errors, "errors": errors[:5]}
 
-    # (۴) گیت SDC
+
+def _sdc_check() -> dict:
+    """(۴) گیت SDC: تفاوت کمتر از SDC تغییر واقعی نیست."""
     sdc_pairs = [
         (20, 22, 9.0, False),
         (20, 30, 9.0, True),
         (20, 25, 5.0, True),
         (20, 23, 5.0, False),
     ]
-    sdc_errors = []
+    errors = []
     for old, new, sdc, expected in sdc_pairs:
         result = is_real_change(old_value=old, new_value=new, sdc=sdc)
         if result["real_change"] is not expected:
-            sdc_errors.append(f"{old}→{new} sdc={sdc}: {result['real_change']} != {expected}")
-    checks.append({"name": "sdc_gate", "passed": not sdc_errors, "errors": sdc_errors[:5]})
+            errors.append(f"{old}→{new} sdc={sdc}: {result['real_change']} != {expected}")
+    return {"name": "sdc_gate", "passed": not errors, "errors": errors[:5]}
 
-    for check in checks:
-        if not check["passed"]:
-            failed += 1
+
+def run_scoring_eval() -> dict:
+    checks = [_round_trip_check(), _bounds_check(), _sparse_check(), _sdc_check()]
+    failed = sum(1 for check in checks if not check["passed"])
     return {
         "checks": checks,
         "passed": len(checks) - failed,

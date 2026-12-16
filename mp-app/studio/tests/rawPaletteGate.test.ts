@@ -13,10 +13,13 @@ import { describe, expect, it } from "vitest";
  *
  * # چرا ratchet و نه صفر
  *
- * ۱۲۲ مورد در ۲۸ فایل هست؛ تبدیل یک‌شبه‌شان یعنی دست‌زدن به معنا (سبز در جایی
+ * ۱۲۲ مورد در ۲۸ فایل بود؛ تبدیل یک‌شبه‌شان یعنی دست‌زدن به معنا (سبز در جایی
  * «موفقیت» است، در جایی «امتیاز خوب»). قاعدهٔ این گیت همان قاعدهٔ دروازهٔ a11y
  * است: سقف پایین می‌آید، هیچ‌وقت بالا نمی‌رود. فایلی که کمتر می‌کند، سقفش را
  * پایین می‌آورد؛ فایلی که اضافه می‌کند، همین‌جا قرمز می‌شود.
+ *
+ * T-27 (Wave 4.0): خانوادهٔ `emerald-*` (۳۹ مورد) با توکن معنایی `success-*`
+ * جایگزین شد، پس سقف ۱۲۲ → ۸۳ آمد.
  *
  * # چه چیزی را نمی‌سنجد
  *
@@ -28,7 +31,7 @@ const STUDIO = resolve(__dirname, "..");
 const SRC = join(STUDIO, "src");
 
 /** سقف فعلی — هر کاهشی باید همین عدد را پایین بیاورد (و در PR توضیح داده شود). */
-const PINNED_TOTAL = 122;
+const PINNED_TOTAL = 83;
 
 const PALETTE =
   /\b(?:bg|text|border|from|to|via|ring|shadow|divide|placeholder|fill|stroke)-(emerald|green|indigo|violet|purple|pink|rose|amber|orange|sky|cyan|blue|slate|gray|zinc|neutral|stone|red|yellow|lime|teal|fuchsia)-[0-9]{2,3}\b/g;

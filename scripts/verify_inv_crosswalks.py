@@ -68,6 +68,10 @@ STAFF_CROSSWALK = EVIDENCE / "2026-11-27" / "INV-03" / "staff-page-crosswalk.jso
 SNAPSHOTS = (
     EVIDENCE / "2026-11-23" / "INV-01" / "current-snapshot.txt",
     EVIDENCE / "2026-11-27" / "INV-01" / "current-snapshot.txt",
+    # ۲۰۲۶-۱۲-۱۱: snapshot تازه از همین checkout. قبلی HEAD یک merge محلی
+    # push‌نشده را ثبت کرده بود که در این clone نیست؛ آن سند تاریخی می‌ماند و
+    # ادعای جاری این snapshot است (SHA همین شاخه).
+    EVIDENCE / "2026-12-11" / "INV-01" / "current-snapshot.txt",
 )
 BASELINE = EVIDENCE / "2026-11-27" / "BASELINE-CI" / "ci-baseline.md"
 REQUIRED_JOBS = (

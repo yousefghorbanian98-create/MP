@@ -1,4 +1,3 @@
-import { theme as antdTheme, type ThemeConfig } from "antd";
 import sharedTokens from "../../../shared/design-tokens.json";
 
 /** Studio consumes the shared palette instead of keeping a second runtime copy. */
@@ -6,9 +5,8 @@ export const designTokens = sharedTokens;
 
 const { color, typography, radius } = designTokens;
 
-/** Ant Design surfaces and controls use the same values as the Tailwind UI. */
-export const mpTheme: ThemeConfig = {
-  algorithm: antdTheme.darkAlgorithm,
+/** Design tokens surfaced as a plain theme object (native UI, no antd). */
+export const mpTheme: { token: Record<string, unknown> } = {
   token: {
     colorPrimary: color.primary,
     colorInfo: color.info,

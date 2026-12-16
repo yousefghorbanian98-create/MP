@@ -14,8 +14,8 @@ import { useApi } from "../lib/useApi";
 const statusMap: Record<string, { label: string; cls: string; bar: string }> = {
   below_mv: { label: "زیر MV", cls: "pill-red", bar: "bg-rose-400" },
   between_mv_mev: { label: "MV→MEV", cls: "pill-gold", bar: "bg-amber-400" },
-  mev: { label: "روی MEV", cls: "pill-green", bar: "bg-emerald-400" },
-  mav: { label: "در MAV", cls: "pill-green", bar: "bg-emerald-400" },
+  mev: { label: "روی MEV", cls: "pill-green", bar: "bg-success" },
+  mav: { label: "در MAV", cls: "pill-green", bar: "bg-success" },
   above_mav: { label: "بالای MAV", cls: "pill-gold", bar: "bg-amber-400" },
   mrv_exceeded: { label: "عبور از MRV", cls: "pill-red", bar: "bg-rose-500" },
 };
@@ -64,7 +64,7 @@ function Bar({ row }: { row: VolumeMuscleRow }) {
       )}
       <p className="text-[11px] text-ink-dim">
         پیشنهاد هفتهٔ بعد:{" "}
-        <b className={row.suggestion.delta_sets > 0 ? "text-emerald-300" : row.suggestion.delta_sets < 0 ? "text-rose-300" : "text-ink"}>
+        <b className={row.suggestion.delta_sets > 0 ? "text-success-soft" : row.suggestion.delta_sets < 0 ? "text-rose-300" : "text-ink"}>
           {row.suggestion.delta_sets > 0 ? `+${row.suggestion.delta_sets}` : row.suggestion.delta_sets} ست
         </b>{" "}
         — {row.suggestion.reason}

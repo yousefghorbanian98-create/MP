@@ -26,9 +26,6 @@ import { ApiError, ForbiddenError, fetchJp7Trend, fetchMe, type Jp7Trend } from 
 import { toDate } from "../lib/clock";
 import { formatMemberDateTime } from "../lib/memberAccount";
 
-const TREND_SOURCE = "منبع: GET /api/v1/assessments/jp7/member/{member_id}/trend";
-const ME_SOURCE = "منبع: GET /api/v1/members/me";
-
 const UNIT_MM = "میلیمتر";
 
 const statusLabels: Record<string, string> = {
@@ -153,38 +150,37 @@ export function MemberJp7Trend({ memberId: memberIdProp }: { memberId?: number }
           وضعیت داده: {data.data_state} · نسخهٔ قاعده: {data.rule_version}
           {interpretation?.confidence ? ` · اطمینان: ${interpretation.confidence}` : ""}
         </p>
-        <p className="text-ink-dim">{TREND_SOURCE}</p>
       </div>
 
       {/* عدد پیشرفت فقط وقتی `trend` واقعی و `data_state` قابل‌مقایسه است. */}
       {comparable && data.trend ? (
         <dl className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-primary/10 px-4 py-3">
+          <div className="surface-inset px-4 py-3">
             <dt className="text-xs text-ink-dim">تغییر مجموع چین</dt>
             <dd className="mt-1 text-sm font-semibold">
               {data.trend.delta_mm > 0 ? "+" : ""}
               {mm(data.trend.delta_mm)}
             </dd>
-            <p className="mt-1 text-[11px] text-ink-dim">
+            <p className="mt-1 text-xs text-ink-dim">
               از {mm(data.trend.first_sum_mm)} به {mm(data.trend.last_sum_mm)} در{" "}
               {data.trend.span_days.toLocaleString("fa-IR")} روز
             </p>
-            <p className="mt-1 text-[11px] text-ink-dim">
+            <p className="mt-1 text-xs text-ink-dim">
               آستانهٔ تغییر: {mm(interpretation?.threshold_mm ?? 2)} (خطای اندازه‌گیری کالیپر)
             </p>
           </div>
-          <div className="rounded-xl border border-primary/10 px-4 py-3">
+          <div className="surface-inset px-4 py-3">
             <dt className="text-xs text-ink-dim">سرعت تغییر</dt>
             <dd className="mt-1 text-sm font-semibold">
               {data.trend.delta_mm_per_week === null
                 ? "قابل محاسبه نیست — بازهٔ کمتر از یک هفته"
                 : `${mm(data.trend.delta_mm_per_week)} در هفته`}
             </dd>
-            <p className="mt-1 text-[11px] text-ink-dim">
+            <p className="mt-1 text-xs text-ink-dim">
               بیشترین تغییر: {data.trend.biggest_change_site} ({mm(data.trend.biggest_change_mm)})
             </p>
             {interpretation?.suggestion ? (
-              <p className="mt-1 text-[11px] text-ink-dim">{interpretation.suggestion}</p>
+              <p className="mt-1 text-xs text-ink-dim">{interpretation.suggestion}</p>
             ) : null}
           </div>
         </dl>
@@ -210,14 +206,12 @@ export function MemberJp7Trend({ memberId: memberIdProp }: { memberId?: number }
             ))}
           </ul>
         )}
-        <p className="text-[11px] text-ink-dim">{TREND_SOURCE}</p>
-        <p className="text-[11px] text-ink-dim">{data.body_fat_note}</p>
+          <p className="text-xs text-ink-dim">{data.body_fat_note}</p>
       </div>
 
-      <p className="text-[11px] text-ink-dim">
+      <p className="text-xs text-ink-dim">
         عکس پیشرفت بدن در این برش نه پیاده‌سازی شده و نه نمایش داده می‌شود.
       </p>
-      <p className="text-[11px] text-ink-dim">{ME_SOURCE}</p>
     </section>
   );
 }

@@ -1,0 +1,235 @@
+{
+  "checks": [
+    {
+      "detail": "mp-app/client/lib/main.dart",
+      "name": "app-root: fa locale + supportedLocales + RTL",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/assessment14/assessment14_page.dart",
+      "name": "assessment14_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/assessment14/assessment14_page.dart (1 catch/on/when-error handler(s))",
+      "name": "assessment14_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/assessment14/assessment14_page.dart",
+      "name": "assessment14_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/auth/otp_page.dart",
+      "name": "otp_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/auth/otp_page.dart (2 catch/on/when-error handler(s))",
+      "name": "otp_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/auth/otp_page.dart",
+      "name": "otp_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/bodycomp/bodycomp_page.dart",
+      "name": "bodycomp_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/bodycomp/bodycomp_page.dart (1 catch/on/when-error handler(s))",
+      "name": "bodycomp_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/bodycomp/bodycomp_page.dart",
+      "name": "bodycomp_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/chat/member_chat_page.dart",
+      "name": "member_chat_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/chat/member_chat_page.dart (5 catch/on/when-error handler(s))",
+      "name": "member_chat_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/chat/member_chat_page.dart",
+      "name": "member_chat_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/checkin/checkin_page.dart",
+      "name": "checkin_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/checkin/checkin_page.dart (4 catch/on/when-error handler(s))",
+      "name": "checkin_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/checkin/checkin_page.dart",
+      "name": "checkin_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/classes/classes_page.dart",
+      "name": "classes_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/classes/classes_page.dart (3 catch/on/when-error handler(s))",
+      "name": "classes_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/classes/classes_page.dart",
+      "name": "classes_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/home/home_page.dart",
+      "name": "home_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/home/home_page.dart (1 catch/on/when-error handler(s))",
+      "name": "home_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/home/home_page.dart",
+      "name": "home_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/intake/intake_page.dart",
+      "name": "intake_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/intake/intake_page.dart (2 catch/on/when-error handler(s))",
+      "name": "intake_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/intake/intake_page.dart",
+      "name": "intake_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/notifications/notifications_page.dart",
+      "name": "notifications_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/notifications/notifications_page.dart (2 catch/on/when-error handler(s))",
+      "name": "notifications_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/notifications/notifications_page.dart",
+      "name": "notifications_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/nutrition/nutrition_page.dart",
+      "name": "nutrition_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/nutrition/nutrition_page.dart (5 catch/on/when-error handler(s))",
+      "name": "nutrition_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/nutrition/nutrition_page.dart",
+      "name": "nutrition_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/profile/profile_page.dart",
+      "name": "profile_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/profile/profile_page.dart (6 catch/on/when-error handler(s))",
+      "name": "profile_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/profile/profile_page.dart",
+      "name": "profile_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/progress/progress_page.dart",
+      "name": "progress_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/progress/progress_page.dart (2 catch/on/when-error handler(s))",
+      "name": "progress_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/progress/progress_page.dart",
+      "name": "progress_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/shop/shop_page.dart",
+      "name": "shop_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/shop/shop_page.dart (6 catch/on/when-error handler(s))",
+      "name": "shop_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/shop/shop_page.dart",
+      "name": "shop_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/today/today_page.dart",
+      "name": "today_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/today/today_page.dart (1 catch/on/when-error handler(s))",
+      "name": "today_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/today/today_page.dart",
+      "name": "today_page: Persian user text",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/wallet/wallet_page.dart",
+      "name": "wallet_page: loading state on a real fetch",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/wallet/wallet_page.dart (1 catch/on/when-error handler(s))",
+      "name": "wallet_page: error state inside an error handler",
+      "pass": true
+    },
+    {
+      "detail": "mp-app/client/lib/features/wallet/wallet_page.dart",
+      "name": "wallet_page: Persian user text",
+      "pass": true
+    }
+  ],
+  "pages": 15
+}

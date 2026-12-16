@@ -132,8 +132,8 @@ describe("مجوز شخصی ادمین", () => {
 
     expect(await screen.findByText("finance.write")).toBeTruthy();
     expect(screen.getByText("reports.confidential")).toBeTruthy();
-    expect(screen.getByText("فعال")).toBeTruthy();
-    expect(screen.getByText("منقضی")).toBeTruthy();
+    expect(await screen.findByText("فعال")).toBeTruthy();
+    expect(await screen.findByText("منقضی")).toBeTruthy();
     expect(calls.some((c) => c.path === "/api/v1/admin/permissions?user_id=5")).toBe(true);
     // مالک در گزینه‌های هدف نیست (مجوز برای او معنا ندارد) — فقط ادمین.
     expect(screen.queryByText("مالک — super_admin")).toBeNull();
@@ -151,14 +151,7 @@ describe("مجوز شخصی ادمین", () => {
     );
 
     // انتخاب کلید از Select کتابخانه‌ای antd (نه کنترل دست‌ساز).
-    fireEvent.mouseDown(screen.getByTestId("permission-key").querySelector(".ant-select-selector")!);
-    // گزینهٔ داخل dropdown با کلاس ant-select-item انتخاب می‌شود (کلید در فهرست هم دیده می‌شود).
-    const option = await waitFor(() => {
-      const found = document.querySelector(".ant-select-item-option[title='finance.write']");
-      if (!found) throw new Error("option not open");
-      return found as HTMLElement;
-    });
-    fireEvent.click(option);
+    fireEvent.change(screen.getByTestId("permission-key"), { target: { value: "finance.write" } });
 
     fireEvent.click(screen.getByRole("button", { name: "اعطای مجوز" }));
 
@@ -205,26 +198,14 @@ describe("مجوز شخصی ادمین", () => {
       expect(calls.some((c) => c.path === "/api/v1/admin/permissions?user_id=5")).toBe(true),
     );
 
-    fireEvent.mouseDown(screen.getByTestId("permission-user").querySelector(".ant-select-selector")!);
-    const option = await waitFor(() => {
-      const found = document.querySelector(".ant-select-item-option[title='ادمین پشتیبانی — admin']");
-      if (!found) throw new Error("target option not open");
-      return found as HTMLElement;
-    });
-    fireEvent.click(option);
+    fireEvent.change(screen.getByTestId("permission-user"), { target: { value: "7" } });
 
     // گرنت‌های کاربر تازه از سرور خوانده می‌شود (نه از کش کاربر قبلی).
     await waitFor(() =>
       expect(calls.some((c) => c.path === "/api/v1/admin/permissions?user_id=7")).toBe(true),
     );
 
-    fireEvent.mouseDown(screen.getByTestId("permission-key").querySelector(".ant-select-selector")!);
-    const keyOption = await waitFor(() => {
-      const found = document.querySelector(".ant-select-item-option[title='finance.write']");
-      if (!found) throw new Error("key option not open");
-      return found as HTMLElement;
-    });
-    fireEvent.click(keyOption);
+    fireEvent.change(screen.getByTestId("permission-key"), { target: { value: "finance.write" } });
 
     fireEvent.click(screen.getByRole("button", { name: "اعطای مجوز" }));
 
@@ -248,21 +229,9 @@ describe("مجوز شخصی ادمین", () => {
       expect(calls.some((c) => c.path === "/api/v1/admin/permissions?user_id=5")).toBe(true),
     );
 
-    fireEvent.mouseDown(screen.getByTestId("permission-key").querySelector(".ant-select-selector")!);
-    const keyOption = await waitFor(() => {
-      const found = document.querySelector(".ant-select-item-option[title='reports.confidential']");
-      if (!found) throw new Error("key option not open");
-      return found as HTMLElement;
-    });
-    fireEvent.click(keyOption);
+    fireEvent.change(screen.getByTestId("permission-key"), { target: { value: "reports.confidential" } });
 
-    fireEvent.mouseDown(screen.getByTestId("permission-expiry").querySelector(".ant-select-selector")!);
-    const expiryOption = await waitFor(() => {
-      const found = document.querySelector(".ant-select-item-option[title='۷ روز']");
-      if (!found) throw new Error("expiry option not open");
-      return found as HTMLElement;
-    });
-    fireEvent.click(expiryOption);
+    fireEvent.change(screen.getByTestId("permission-expiry"), { target: { value: "168" } });
 
     fireEvent.click(screen.getByRole("button", { name: "اعطای مجوز" }));
 

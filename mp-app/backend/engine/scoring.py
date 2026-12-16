@@ -30,13 +30,7 @@ def _points(percentiles: dict, direction: str) -> list[tuple[float, float]]:
     return items
 
 
-def estimate_percentile(
-    *,
-    raw_value: float,
-    percentiles: dict,
-    direction: str = "higher_better",
-) -> dict:
-    """برآورد درصدک + کیفیت — جدول ناقص هرگز «دقیق» جعل نمی‌شود."""
+def _validate_estimate_inputs(raw_value, percentiles: dict, direction: str) -> None:
     if not percentiles:
         raise ApiError("جدول نُرم خالی است — داده ناشناخته است نه صفر", code="missing_norms")
     if not set(percentiles) <= VALID_PERCENTILE_KEYS:
@@ -46,48 +40,71 @@ def estimate_percentile(
     if direction not in ("higher_better", "lower_better"):
         raise ApiError("direction نامعتبر", code="invalid_direction")
 
-    pts = _points(percentiles, direction)
-    sparse = set(percentiles) == {"25", "75"}
-    exact_keys = {f"{value:g}" for value, _ in pts}
 
-    def clamp_quality() -> str:
-        return "range_estimate" if sparse else "clamped"
+def _finalize(pct: float, direction: str) -> float:
+    # نمره = درصدک «عملکرد»: برای lower_better (زمان/خطا)، درصدک توزیع خام وارون می‌شود
+    return round(100.0 - pct, 1) if direction == "lower_better" else round(pct, 1)
 
-    # بیرون از پوشش جدول
-    if (direction == "higher_better" and raw_value < pts[0][0]) or (
-        direction == "lower_better" and raw_value > pts[0][0]
-    ):
-        return {"percentile": 1.0 if not sparse else 5.0, "quality": clamp_quality()}
-    if (direction == "higher_better" and raw_value > pts[-1][0]) or (
-        direction == "lower_better" and raw_value < pts[-1][0]
-    ):
-        return {"percentile": 99.0 if not sparse else 95.0, "quality": clamp_quality()}
 
-    # روی یک نقطه یا بین دو نقطه
-    def finalize(pct: float) -> float:
-        # نمره = درصدک «عملکرد»: برای lower_better (زمان/خطا)، درصدک توزیع خام وارون می‌شود
-        return round(100.0 - pct, 1) if direction == "lower_better" else round(pct, 1)
+def _clamp_edge(
+    raw_value, pts: list[tuple[float, float]], direction: str, sparse: bool
+) -> dict | None:
+    """بیرون از پوشش جدول — لبه‌ها با برچسب کیفیت صریح."""
+    quality = "range_estimate" if sparse else "clamped"
+    below = raw_value < pts[0][0] if direction == "higher_better" else raw_value > pts[0][0]
+    above = raw_value > pts[-1][0] if direction == "higher_better" else raw_value < pts[-1][0]
+    if below:
+        return {"percentile": 1.0 if not sparse else 5.0, "quality": quality}
+    if above:
+        return {"percentile": 99.0 if not sparse else 95.0, "quality": quality}
+    return None
 
+
+def _interpolate(
+    raw_value, pts: list[tuple[float, float]], direction: str, sparse: bool
+) -> dict | None:
+    """روی یک نقطهٔ مستند یا بین دو نقطه."""
     for index, (value, pct) in enumerate(pts):
-        if raw_value == value and f"{value:g}" in exact_keys:
+        if raw_value == value:
             return {
                 "percentile": pct if direction == "higher_better" else 100.0 - pct,
                 "quality": "exact" if not sparse else "range_estimate",
             }
-        if index + 1 < len(pts):
-            low_val, low_pct = pts[index]
-            high_val, high_pct = pts[index + 1]
-            lo, hi = (low_val, high_val) if low_val <= high_val else (high_val, low_val)
-            if lo < raw_value < hi:
-                ratio = (raw_value - low_val) / (high_val - low_val)
-                pct = low_pct + ratio * (high_pct - low_pct)
-                return {
-                    "percentile": finalize(pct),
-                    "quality": "interpolated" if not sparse else "range_estimate",
-                }
+        if index + 1 >= len(pts):
+            continue
+        low_val, low_pct = pts[index]
+        high_val, high_pct = pts[index + 1]
+        lo, hi = (low_val, high_val) if low_val <= high_val else (high_val, low_val)
+        if lo < raw_value < hi:
+            ratio = (raw_value - low_val) / (high_val - low_val)
+            return {
+                "percentile": _finalize(low_pct + ratio * (high_pct - low_pct), direction),
+                "quality": "interpolated" if not sparse else "range_estimate",
+            }
+    return None
+
+
+def estimate_percentile(
+    *,
+    raw_value: float,
+    percentiles: dict,
+    direction: str = "higher_better",
+) -> dict:
+    """برآورد درصدک + کیفیت — جدول ناقص هرگز «دقیق» جعل نمی‌شود."""
+    _validate_estimate_inputs(raw_value, percentiles, direction)
+
+    pts = _points(percentiles, direction)
+    sparse = set(percentiles) == {"25", "75"}
+
+    edge = _clamp_edge(raw_value, pts, direction, sparse)
+    if edge is not None:
+        return edge
+    hit = _interpolate(raw_value, pts, direction, sparse)
+    if hit is not None:
+        return hit
     # مقدار دقیقاً برابر آخرین نقطه
     return {
-        "percentile": finalize(pts[-1][1]),
+        "percentile": _finalize(pts[-1][1], direction),
         "quality": "exact" if not sparse else "range_estimate",
     }
 

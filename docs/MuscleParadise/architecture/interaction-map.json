@@ -217,7 +217,9 @@
       "surface": "CheckIn",
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/CheckIn.tsx",
-      "components": [],
+      "components": [
+        "mp-app/studio/src/components/icons.tsx"
+      ],
       "controls": {
         "buttons": 1,
         "inputs": 0,
@@ -324,7 +326,7 @@
         "mp-app/studio/src/components/ScheduleTimeline.tsx"
       ],
       "controls": {
-        "buttons": 1,
+        "buttons": 2,
         "inputs": 0,
         "numbers": 0,
         "selects": 0,
@@ -471,11 +473,12 @@
         "mp-app/studio/src/components/LedgerPanel.tsx",
         "mp-app/studio/src/components/PaymentPanel.tsx",
         "mp-app/studio/src/components/PeriodReportPanel.tsx",
-        "mp-app/studio/src/components/ReceiptQueue.tsx"
+        "mp-app/studio/src/components/ReceiptQueue.tsx",
+        "mp-app/studio/src/components/icons.tsx"
       ],
       "controls": {
         "buttons": 10,
-        "inputs": 7,
+        "inputs": 6,
         "numbers": 0,
         "selects": 2,
         "modals": 2
@@ -675,10 +678,29 @@
       ]
     },
     {
+      "surface": "Landing",
+      "kind": "studio-page",
+      "file": "mp-app/studio/src/pages/Landing.tsx",
+      "components": [],
+      "controls": {
+        "buttons": 0,
+        "inputs": 0,
+        "numbers": 0,
+        "selects": 0,
+        "modals": 0
+      },
+      "endpoints": [],
+      "tests": [
+        "mp-app/studio/tests/landing.test.tsx"
+      ]
+    },
+    {
       "surface": "Login",
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Login.tsx",
-      "components": [],
+      "components": [
+        "mp-app/studio/src/components/LiquidGlass.tsx"
+      ],
       "controls": {
         "buttons": 3,
         "inputs": 0,
@@ -696,15 +718,14 @@
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/MemberAccount.tsx",
       "components": [
-        "mp-app/studio/src/components/Feedback.tsx",
-        "mp-app/studio/src/components/PhoneChangeDialog.tsx"
+        "mp-app/studio/src/components/Feedback.tsx"
       ],
       "controls": {
-        "buttons": 7,
+        "buttons": 4,
         "inputs": 0,
         "numbers": 0,
         "selects": 0,
-        "modals": 2
+        "modals": 0
       },
       "endpoints": [
         {
@@ -734,10 +755,11 @@
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Members.tsx",
       "components": [
-        "mp-app/studio/src/components/MemberTable.tsx"
+        "mp-app/studio/src/components/MemberTable.tsx",
+        "mp-app/studio/src/components/icons.tsx"
       ],
       "controls": {
-        "buttons": 5,
+        "buttons": 6,
         "inputs": 2,
         "numbers": 1,
         "selects": 1,
@@ -820,7 +842,8 @@
       "file": "mp-app/studio/src/pages/Nutrition.tsx",
       "components": [
         "mp-app/studio/src/components/AdaptiveNutritionPanel.tsx",
-        "mp-app/studio/src/components/FoodLibrary.tsx"
+        "mp-app/studio/src/components/FoodLibrary.tsx",
+        "mp-app/studio/src/components/icons.tsx"
       ],
       "controls": {
         "buttons": 6,
@@ -910,11 +933,12 @@
         "mp-app/studio/src/components/ProgramReviewActions.tsx",
         "mp-app/studio/src/components/ReadinessPanel.tsx",
         "mp-app/studio/src/components/SafetyBadge.tsx",
-        "mp-app/studio/src/components/VolumePanel.tsx"
+        "mp-app/studio/src/components/VolumePanel.tsx",
+        "mp-app/studio/src/components/icons.tsx"
       ],
       "controls": {
         "buttons": 7,
-        "inputs": 1,
+        "inputs": 0,
         "numbers": 0,
         "selects": 0,
         "modals": 1
@@ -1029,7 +1053,7 @@
         "mp-app/studio/src/components/RoleManager.tsx"
       ],
       "controls": {
-        "buttons": 2,
+        "buttons": 6,
         "inputs": 0,
         "numbers": 0,
         "selects": 4,
@@ -1158,14 +1182,15 @@
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Shop.tsx",
       "components": [
+        "mp-app/studio/src/components/ConfirmDialog.tsx",
         "mp-app/studio/src/components/Feedback.tsx"
       ],
       "controls": {
-        "buttons": 17,
+        "buttons": 19,
         "inputs": 9,
         "numbers": 5,
         "selects": 5,
-        "modals": 2
+        "modals": 1
       },
       "endpoints": [],
       "tests": [

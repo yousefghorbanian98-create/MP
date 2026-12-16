@@ -126,7 +126,7 @@ export function AutoregPanel() {
             <span
               className={
                 result.action === "increase"
-                  ? "text-emerald-400"
+                  ? "text-success"
                   : result.action === "decrease"
                     ? "text-rose-400"
                     : "text-ink-dim"

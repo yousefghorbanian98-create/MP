@@ -62,9 +62,38 @@ def test_deploy_workflow_bash_steps_are_syntactically_valid():
                 assert result.returncode == 0, f"{job_name} step {index}: {result.stderr}"
 
 
+def _run_tag_step(tmp_path, tag_step, *, sha, ref_type, ref_name) -> str:
+    output_path = tmp_path / f"{ref_type}.output"
+    env = os.environ.copy()
+    env.update(
+        {
+            "REGISTRY": "ghcr.io",
+            "IMAGE_OWNER": "ExampleOwner",
+            "GITHUB_SHA": sha,
+            "GITHUB_REF_TYPE": ref_type,
+            "GITHUB_REF_NAME": ref_name,
+            "GITHUB_OUTPUT": str(output_path),
+        }
+    )
+    result = subprocess.run(
+        ["bash", "-c", tag_step["run"]], env=env, capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stderr
+    return output_path.read_text(encoding="utf-8")
+
+
+def _assert_tags(output: str, sha: str, release_tag: str | None) -> None:
+    assert f"ghcr.io/exampleowner/mp-backend:{sha}" in output
+    assert f"ghcr.io/exampleowner/mp-studio:{sha}" in output
+    if release_tag:
+        assert f"ghcr.io/exampleowner/mp-backend:{release_tag}" in output
+        assert f"ghcr.io/exampleowner/mp-studio:{release_tag}" in output
+    else:
+        assert "main" not in output
+
+
 def test_container_workflow_uses_sha_and_release_tags_without_latest(tmp_path):
-    workflow_path = ROOT / ".github/workflows/container.yml"
-    workflow_text = workflow_path.read_text(encoding="utf-8")
+    workflow_text = (ROOT / ".github/workflows/container.yml").read_text(encoding="utf-8")
     data = yaml.safe_load(workflow_text)
     triggers = data.get("on", data.get(True, {}))
     assert set(triggers) == {"workflow_dispatch", "push"}
@@ -82,30 +111,8 @@ def test_container_workflow_uses_sha_and_release_tags_without_latest(tmp_path):
         ("branch", "main", None),
         ("tag", "v1.2.3", "v1.2.3"),
     ):
-        output_path = tmp_path / f"{ref_type}.output"
-        env = os.environ.copy()
-        env.update(
-            {
-                "REGISTRY": "ghcr.io",
-                "IMAGE_OWNER": "ExampleOwner",
-                "GITHUB_SHA": sha,
-                "GITHUB_REF_TYPE": ref_type,
-                "GITHUB_REF_NAME": ref_name,
-                "GITHUB_OUTPUT": str(output_path),
-            }
-        )
-        result = subprocess.run(
-            ["bash", "-c", tag_step["run"]], env=env, capture_output=True, text=True
-        )
-        assert result.returncode == 0, result.stderr
-        output = output_path.read_text(encoding="utf-8")
-        assert f"ghcr.io/exampleowner/mp-backend:{sha}" in output
-        assert f"ghcr.io/exampleowner/mp-studio:{sha}" in output
-        if release_tag:
-            assert f"ghcr.io/exampleowner/mp-backend:{release_tag}" in output
-            assert f"ghcr.io/exampleowner/mp-studio:{release_tag}" in output
-        else:
-            assert "main" not in output
+        output = _run_tag_step(tmp_path, tag_step, sha=sha, ref_type=ref_type, ref_name=ref_name)
+        _assert_tags(output, sha, release_tag)
 
 
 def test_dockerfile_exists_and_exposes_port():

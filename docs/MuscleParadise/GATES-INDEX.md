@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | G1 | `STAFF_WRITES_403` | `mp-app/backend/tests/integration/test_staff_ownership_gate.py` | ۷۰ | M1, M2, M16 |
 | G2 | `STAFF_ROUTE_COMPLETENESS` | `mp-app/studio/tests/staffRouteCompletenessGate.test.ts` | ۴ | M7 |
-| G3 | `UI_LIBRARY_BUDGET` | `mp-app/studio/tests/uiLibraryGate.test.ts` | ۶ | Q11-budget |
+| G3 | `UI_LIBRARY_BUDGET` | `mp-app/studio/tests/uiLibraryGate.test.ts` | ۳ | Q11-budget |
 | G4 | `MEMBER_CHAT_NO_OPTIMISTIC` | `mp-app/studio/tests/memberChatGate.test.tsx` | ۷ | M12b |
 | G5 | `PAYMENT_NO_APPROVE` | `mp-app/studio/tests/paymentNoApproveGate.test.tsx` | ۳ | M13a, M13b |
 | G6 | `BOOKING_STATUS_FROM_SERVER` | `mp-app/studio/tests/staffClassesGate.test.tsx` | ۹ | M14, M15b |
@@ -57,10 +57,11 @@
 | G49 | `MUTATION_SCORE_READER_IS_HONEST` | `mp-app/backend/tests/integration/test_mutation_score_gate.py` | ۵ | M109, M110, M111 |
 | G50 | `CONTENT_SECURITY_POLICY` | `mp-app/studio/tests/contentSecurityGate.test.ts` | ۷ | M114 |
 | G51 | `A11Y_AXE_RATCHET` | `mp-app/studio/tests/a11yRatchetGate.test.tsx` | ۲ | M115 |
-| G52 | `MOTION_REDUCED_RESPECTED` | `mp-app/studio/tests/motionRespectGate.test.ts` | ۴ | M116 |
+| G52 | `MOTION_REDUCED_RESPECTED` | `mp-app/studio/tests/motionRespectGate.test.ts` | ۶ | M116، M124 |
 | G53 | `VISUAL_BASELINE_PINNED` | `mp-app/studio/tests/visualBaselineGate.test.ts` | ۵ | M117، M120 |
 | G54 | `RAW_PALETTE_RATCHET` | `mp-app/studio/tests/rawPaletteGate.test.ts` | ۲ | M119 |
 | G55 | `KNOWLEDGE_MAP_CURRENT` | `mp-app/studio/tests/knowledgeMapGate.test.ts` | ۳ | M121 |
+| G56 | `BRAND_SINGLE_SOURCE` | `mp-app/studio/tests/brandGate.test.ts` | ۶ | M122، M123 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:
@@ -90,10 +91,28 @@
 > - **G51** — ratchet دسترس‌پذیری: baseline فقط می‌تواند بهتر شود (M115: یک ردیف
 >   دروغ به baseline).
 > - **G52** — احترام به «کاهش حرکت»: هیچ فایل تازه‌ای `framer-motion` را بدون
->   پریست import نمی‌کند (M116: فایل تازه با import خام).
+>   پریست import نمی‌کند (M116: فایل تازه با import خام). **به‌روزرسانی Wave 4.3
+>   (T-33):** دو تست تازه (۶ در کل) — رده‌های `T1/T2/T3` منبع یکتای مدت‌اند و در
+>   reduced صفر می‌شوند، و هیچ صفحه/کامپوننتی `duration` عددی غیرصفر یا `ease`
+>   دستی ندارد. اثبات: **M124** — برگرداندن `duration: 0.5` به Members دروازه را
+>   قرمز می‌کند.
 > - **G53** — baseline بصری پین‌شده است: `profile.json` با `PROFILE` اسکریپت
 >   عکس‌گیری عدد‌به‌عدد یکی است و `screens_diff` مقایسهٔ دو پروفایل را رد می‌کند
 >   (M117: تغییر عرض دسکتاپ در اسکریپت).
+
+> **G56 (Wave 4.1، T-28/T-29): نشان برند یک منبع دارد و کپی، کلیشه ندارد.**
+> پیش از این علامت سه نسخه داشت (حرف «MP» در سایدبار، SVG صاعقه در پوستهٔ عضو،
+> آیکون antd در ورود) و یک کاشی سایدبار ادعای بی‌منبع «همه‌چیز فعال است» می‌کرد.
+> گیت: کلاس `mp-brand-mark` فقط در `src/components/brand/BrandMark.tsx` و
+> `src/styles/liquid-glass.css`، هیچ `>MP<`/`ThunderboltFilled` در سطوح، سه سطح
+> برند از همان ماژول، و فهرست عبارت‌های تزئینی در کد = ۰. اثبات: **M122** —
+> بازگرداندن `MP` به سایدبار، دروازه را قرمز می‌کند.
+> **به‌روزرسانی Wave 4.2 (T-30/T-34):** دو تست تازه (۶ در کل) وردمارک ورود را قفل
+> می‌کنند: `BrandWordmark` از ماژول برند با `aria-label="Muscle Paradise"`، ورود
+> یک‌باره (iteration = 1) و outline روی hover، و خاموشی انیمیشن/ترنزیشن در
+> `prefers-reduced-motion`. `TechText` از react-bits vendor نشد چون مجوز upstream
+> «MIT + Commons Clause» و غیر OSI است. اثبات: **M123** — حذف شرط reduced-motion از
+> `BrandWordmark` دروازه را قرمز می‌کند.
 
 > **G55 (دور ۲۷): نقشهٔ دانش از کد ساخته می‌شود، نه از حافظه.** صفحهٔ اصلی مخزن
 > ادعا می‌کند «هر دکمه، هر endpoint، هر جدول» را نشان می‌دهد؛ چنین ادعایی فقط وقتی
@@ -108,3 +127,20 @@
 > سقف فقط پایین می‌آید. به‌همین‌دلیل G54 با هفت رنگِ خام «صفر» شروع نشد؛ مهاجرت
 > دسته‌ای، معنا (سبز = موفقیت در جایی، امتیاز خوب در جای دیگر) را قربانی می‌کرد.
 
+
+## فهرست تصمیم‌های معماری (ADR)
+
+هشت تصمیم پذیرفته‌شده در `docs/MuscleParadise/adr/`. این فهرست در ۲۰۲۶-۱۲-۱۱ اضافه شد چون `COM-03` نشان داد هیچ ADR از این سند ارجاع نمی‌گرفت؛ تصمیم بود و کسی مسیرش را پیدا نمی‌کرد.
+
+| شناسه | تصمیم | فایل |
+|---|---|---|
+| ADR-001 | مونولیت ماژولار به‌جای میکروسرویس | [001-modular-monolith.md](adr/001-modular-monolith.md) |
+| ADR-002 | SQLite در ابتدا، با مسیر مهاجرت به PostgreSQL | [002-sqlite-with-postgres-migration.md](adr/002-sqlite-with-postgres-migration.md) |
+| ADR-003 | موتور قواعد قطعی به‌جای LLM برای تصمیم بار تمرینی | [003-rules-engine-over-llm.md](adr/003-rules-engine-over-llm.md) |
+| ADR-004 | YuNet/SFace به‌جای InsightFace برای تشخیص چهره | [004-yunet-sface-face-recognition.md](adr/004-yunet-sface-face-recognition.md) |
+| ADR-005 | مرز محدود و غیرمحصولی n8n | [005-n8n-boundary.md](adr/005-n8n-boundary.md) |
+| ADR-006 | PWA مشترک React بر پایهٔ Studio | [006-shared-react-pwa.md](adr/006-shared-react-pwa.md) |
+| ADR-007 | PWA مشترک، رابط اصلی انتشار اول | [007-pwa-primary-release.md](adr/007-pwa-primary-release.md) |
+| ADR-008 | نگهداری و پاک‌سازی دادهٔ challenge تغییر شماره | [008-phone-change-challenge-retention.md](adr/008-phone-change-challenge-retention.md) |
+
+> تصمیم تازه = فایل تازه از [TEMPLATE.md](adr/TEMPLATE.md) و یک ردیف در همین جدول. ADR پذیرفته‌شده بی‌صدا ویرایش نمی‌شود؛ تصمیم جدید به‌صورت superseding ثبت می‌شود.

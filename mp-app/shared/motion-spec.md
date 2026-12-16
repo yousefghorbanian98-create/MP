@@ -11,6 +11,16 @@
 | `motion.base` | 250ms | ورود کارت، تغییر صفحه، tooltip |
 | `motion.slow` | 450ms | ورود پلکانی لیست‌ها، نمودارها، counterها |
 
+### ۱-۱. رده‌های معنایی (T-33/T-36)
+
+| رده | مدت | هم‌ارز توکن | کاربرد |
+|---|---:|---|---|
+| `T1` / micro | 150ms | `motion.fast` | hover، فشار دکمه، تغییر آیکون |
+| `T2` / base | 250ms | `motion.base` | ورود کارت، تعویض تب، Toast |
+| `T3` / emphasis | 340ms | `motion.tiers.T3` | ورود صفحه، مودال، شمارش KPI |
+
+منبع مشترک: `motion.tiers` در `design-tokens.json`. وب آن را در `MOTION_TIERS` و فلاتر در `MpMotionTiers` می‌خواند. `T3` عمداً 340ms است، نه `motion.slow` = 450ms، چون گیت G52 سقف `DURATION.page ≤ 0.4s` را نگه می‌دارد؛ هم‌سان‌سازی این دو تغییر گیت و تصمیم جداست. در reduced-motion هر دو سمت مدت صفر می‌دهند.
+
 ## ۲. easing استاندارد
 
 | نام | مقدار | کاربرد |

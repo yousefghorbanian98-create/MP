@@ -1,4 +1,4 @@
-import { Alert, Button, Empty, Input, InputNumber, Modal, Select, Spin, Table, Tag, Upload } from "antd";
+import { Alert, Button, Empty, Input, InputNumber, Modal, Select, Spin, Table, Tag, Upload } from "../lib/antdShim";
 import { useCallback, useEffect, useState } from "react";
 import {
   EXPENSE_CATEGORIES,
@@ -234,19 +234,19 @@ export function Expenses() {
         <div className="flex flex-wrap items-end gap-3">
           <label className="text-xs text-ink-dim">
             مبلغ (ریال)
-            <InputNumber<number>
+            <InputNumber
               aria-label="مبلغ هزینه"
               className="mt-1 block w-40"
               min={1000}
               step={1000}
               controls={false}
               value={amount}
-              onChange={(value) => setAmount(value)}
+              onChange={(value) => setAmount(typeof value === "number" ? value : null)}
             />
           </label>
           <label className="text-xs text-ink-dim">
             دسته
-            <Select<ExpenseCategory>
+            <Select
               aria-label="دستهٔ هزینه"
               className="mt-1 block w-40"
               value={category}
@@ -282,7 +282,7 @@ export function Expenses() {
       <div className="glass-card space-y-3 p-5">
         <h2 className="text-sm font-bold">ریز هزینه‌های دوره</h2>
         {period && period.items.length > 0 ? (
-          <Table<ExpenseRow>
+          <Table
             size="small"
             rowKey="id"
             pagination={false}
@@ -361,14 +361,14 @@ export function Expenses() {
         <p className="text-xs text-ink-dim">
           هر اصلاح در تاریخچه با دلیل ثبت می‌شود؛ مقدار قبلی حذف نمی‌شود.
         </p>
-        <InputNumber<number>
+        <InputNumber
           aria-label="مبلغ اصلاح‌شده"
           className="mt-3 block w-40"
           min={1000}
           step={1000}
           controls={false}
           value={editAmount}
-          onChange={(value) => setEditAmount(value)}
+          onChange={(value) => setEditAmount(typeof value === "number" ? value : null)}
         />
         <Input
           aria-label="دلیل اصلاح"

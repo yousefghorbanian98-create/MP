@@ -1,0 +1,8 @@
+{
+  "api": "http://127.0.0.1:8010",
+  "final_url": "http://127.0.0.1:4173/login?returnTo=%2F",
+  "lighthouse": "13.8.0",
+  "mode": "static",
+  "seeded_session": false,
+  "studio_url": "http://127.0.0.1:4173/"
+}

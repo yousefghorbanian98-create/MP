@@ -1,3 +1,4 @@
+import axe from "axe-core";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Login } from "../src/pages/Login";
@@ -32,6 +33,16 @@ afterEach(() => {
   vi.unstubAllEnvs();
   localStorage.clear();
 });
+
+function stubReducedMotion(matches: boolean) {
+  const media = {
+    matches,
+    media: "(prefers-reduced-motion: reduce)",
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  } as unknown as MediaQueryList;
+  vi.stubGlobal("matchMedia", vi.fn(() => media));
+}
 
 describe("Login OTP form", () => {
   it("rejects an invalid phone without making a request", async () => {
@@ -117,5 +128,41 @@ describe("Login OTP form", () => {
     expect(localStorage.getItem("mp_token")).toBeNull();
     expect(localStorage.getItem("mp_refresh")).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("Login brand wordmark (T-30/T-34)", () => {
+  it("has an accessible name and adds no tab stop", () => {
+    render(<Login />);
+    const wordmark = screen.getByRole("img", { name: "Muscle Paradise" });
+    expect(wordmark.getAttribute("aria-label")).toBe("Muscle Paradise");
+    expect(wordmark.getAttribute("tabindex")).toBeNull();
+  });
+
+  it("animates by default and becomes static text under reduced motion", () => {
+    stubReducedMotion(false);
+    render(<Login />);
+    const animated = screen.getByRole("img", { name: "Muscle Paradise" });
+    expect(animated.getAttribute("data-motion")).toBe("animated");
+    expect(animated.querySelector("svg")).toBeTruthy();
+
+    cleanup();
+    stubReducedMotion(true);
+    render(<Login />);
+    const still = screen.getByRole("img", { name: "Muscle Paradise" });
+    expect(still.getAttribute("data-motion")).toBe("static");
+    expect(still.querySelector("svg")).toBeNull();
+    expect(still.textContent).toBe("MUSCLE PARADISE");
+  });
+
+  it("has no axe violations (color-contrast is checked separately)", async () => {
+    stubReducedMotion(false);
+    const { container } = render(<Login />);
+    const results = await axe.run(container, {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa"] },
+      rules: { "color-contrast": { enabled: false } },
+      resultTypes: ["violations"],
+    });
+    expect(results.violations.map((violation) => violation.id)).toEqual([]);
   });
 });

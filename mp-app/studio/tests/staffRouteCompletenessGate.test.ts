@@ -28,7 +28,12 @@ import { PAGE_IDS, type PageId } from "../src/stores/appStore";
 import { parseStudioRoute, staffPath } from "../src/lib/navigation";
 
 const ROOT = resolve(__dirname, "..");
-const APP = readFileSync(join(ROOT, "src", "App.tsx"), "utf8");
+// ۲۰۲۶-۱۲-۱۲ — نقشهٔ `pages` و پوستهٔ کارکنان به `StaffShell.tsx` منتقل شد
+// (antd و motion باید از باندل ورودی مسیر `/member` بیرون بروند)؛ این تست هر
+// دو فایل را می‌خواند تا قاعدهٔ «هر صفحه واقعاً رندر می‌شود» دست‌نخورده بماند.
+const APP = ["App.tsx", "components/StaffShell.tsx"]
+  .map((file) => readFileSync(join(ROOT, "src", file), "utf8"))
+  .join("\n");
 const BASELINE = JSON.parse(
   readFileSync(join(ROOT, "tests", "staffRouteMapBaseline.json"), "utf8"),
 ) as { withoutDedicatedTest: PageId[] };
@@ -86,8 +91,16 @@ describe("STAFF-01 — نقشهٔ مسیر کارکنان", () => {
     const extra = [...map.keys()].filter((key) => !(PAGE_IDS as readonly string[]).includes(key));
     expect({ missing, extra }).toEqual({ missing: [], extra: [] });
     // نام کامپوننت هم باید واقعاً به یک import در App.tsx وصل باشد، نه اسم خالی.
+    // ۲۰۲۶-۱۲-۱۱: صفحه‌ها به lazy تغییر کردند تا باندل اولیه سبک شود، پس هر دو
+    // شکل معتبر است — `import { X } from "./pages/..."` و
+    // `const X = lazy(() => import("./pages/..."))`. قاعده همان است: صفحهٔ
+    // بی‌import (اسم خالی در نقشه) قرمز می‌شود.
+    // تطبیق ساده و مقاوم: نام کامپوننت باید کنار یک مسیر `./pages/<Name>` در
+    // App.tsx بنشیند. regex ظریف به تغییر شکل import وابسته بود، نه به قاعده.
     const unimported = [...map.values()].filter(
-      (name) => !new RegExp(`import \\{ ${name} \\} from "\\./pages/`).test(APP),
+      (name) =>
+        !APP.includes(`pages/${name}"`) &&
+        !APP.includes(`pages/${name}'`),
     );
     expect(unimported).toEqual([]);
   });

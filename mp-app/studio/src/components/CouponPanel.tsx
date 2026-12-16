@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Button, Input, Select } from "antd";
+import { Button, Input, Select } from "../lib/antdShim";
 import { createCoupon, listCoupons, type CouponRow } from "../lib/api";
 import { parseRial } from "../lib/money";
 import { JalaliDateField } from "./ui/JalaliDateField";

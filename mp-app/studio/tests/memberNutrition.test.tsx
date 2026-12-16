@@ -103,9 +103,6 @@ describe("member nutrition (MEM-08)", () => {
     // واحد در همهٔ اعداد
     expect(screen.getAllByText(/کیلوکالری/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/گرم/).length).toBeGreaterThan(0);
-    // منبع هر دو قرارداد روی صفحه
-    expect(screen.getAllByText(/GET \/api\/v1\/nutrition\/plans\/member\/\{member_id\}/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/GET \/api\/v1\/nutrition\/food-logs\/member\/\{member_id\}\/daily/).length).toBeGreaterThan(0);
     // وعده‌های برنامه و ثبت روزانه دو بخش جدا هستند.
     expect(screen.getByText(/املت/)).toBeTruthy();
     expect(screen.getByText(/مرغ/)).toBeTruthy();

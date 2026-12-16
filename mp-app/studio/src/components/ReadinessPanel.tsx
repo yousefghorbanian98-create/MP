@@ -11,7 +11,7 @@ import { fa, useApi } from "../lib/useApi";
  */
 
 const bandMap: Record<string, { label: string; cls: string; color: string }> = {
-  ready: { label: "آماده", cls: "pill-green", color: "bg-emerald-400" },
+  ready: { label: "آماده", cls: "pill-green", color: "bg-success" },
   monitor: { label: "مراقبت", cls: "pill-gold", color: "bg-amber-400" },
   fatigued: { label: "خسته", cls: "pill-red", color: "bg-rose-500" },
   insufficient: { label: "داده ناکافی", cls: "pill-red", color: "bg-surface" },
@@ -27,7 +27,7 @@ const signalLabels: Record<string, string> = {
 const recMap: Record<string, { label: string; cls: string }> = {
   deload: { label: "کاهش خودکار حجم (−۱ ست)", cls: "text-rose-300" },
   keep: { label: "حفظ حجم", cls: "text-ink" },
-  increase: { label: "افزایش حجم", cls: "text-emerald-300" },
+  increase: { label: "افزایش حجم", cls: "text-success-soft" },
   insufficient: { label: "تصمیمی نیست", cls: "text-ink-dim" },
 };
 

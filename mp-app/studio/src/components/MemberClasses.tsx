@@ -30,8 +30,6 @@ import {
   type GymClassRow,
 } from "../lib/api";
 
-const SOURCE = "منبع: GET /api/v1/classes";
-
 const bookingLabels: Record<string, string> = {
   confirmed: "رزرو شما: تأییدشده",
   waitlisted: "رزرو شما: در لیست انتظار",
@@ -150,13 +148,13 @@ export function MemberClasses({ memberId: memberIdProp }: { memberId?: number } 
           کلاس و رزرو
         </h3>
         <p className="mt-1 text-xs text-ink-dim">
-          ظرفیت و وضعیت رزرو از سرور خوانده می‌شود؛ دکمهٔ غیرفعال در این صفحه اثبات «بدون overbooking»
-          نیست — تصمیم نهایی با سرور است.
+          ظرفیت و وضعیت رزرو از سرور خوانده می‌شود. رزرو تکراری را سرور رد می‌کند و تصمیم
+          نهایی با سرور است؛ این صفحه خودش چیزی اضافه نمی‌کند.
         </p>
       </div>
 
       {notice ? (
-        <p role="status" className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs">
+        <p role="status" className="rounded-xl border border-success/30 bg-success/10 px-4 py-2 text-xs">
           {notice}
         </p>
       ) : null}
@@ -182,11 +180,11 @@ export function MemberClasses({ memberId: memberIdProp }: { memberId?: number } 
                 data-class-id={item.id}
                 data-seats-left={item.seats_left}
                 data-member-booking={booked ?? "none"}
-                className="rounded-xl border border-primary/10 px-4 py-3"
+                className="surface-inset px-4 py-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h4 className="text-sm font-semibold">{item.name}</h4>
-                  <span className="text-[11px] text-ink-dim">{item.schedule_text}</span>
+                  <span className="text-xs text-ink-dim">{item.schedule_text}</span>
                 </div>
 
                 <p className="mt-2 text-xs text-ink-dim">
@@ -197,7 +195,7 @@ export function MemberClasses({ memberId: memberIdProp }: { memberId?: number } 
                   {booked ? bookingLabels[booked] ?? `رزرو شما: ${booked}` : "رزرو شما: بدون رزرو"}
                 </p>
                 {full && !booked ? (
-                  <p className="mt-1 text-[11px] text-amber-200">
+                  <p className="mt-1 text-xs text-amber-200">
                     ظرفیت پر است؛ اگر رزرو کنید، سرور شما را در لیست انتظار قرار می‌دهد.
                   </p>
                 ) : null}
@@ -226,7 +224,6 @@ export function MemberClasses({ memberId: memberIdProp }: { memberId?: number } 
         </ul>
       )}
 
-      <p className="text-[11px] text-ink-dim">{SOURCE}</p>
     </section>
   );
 }

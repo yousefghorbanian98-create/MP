@@ -17,7 +17,7 @@ import {
   Tag,
   Tooltip,
   message,
-} from "antd";
+} from "../lib/antdShim";
 import {
   ArrowLeftOutlined,
   BarChartOutlined,
@@ -38,7 +38,7 @@ import {
   ThunderboltOutlined,
   UserOutlined,
   WalletOutlined,
-} from "@ant-design/icons";
+} from "../components/icons";
 
 type Direction = "arena" | "coach" | "precision";
 type Screen = "landing" | "member" | "studio";

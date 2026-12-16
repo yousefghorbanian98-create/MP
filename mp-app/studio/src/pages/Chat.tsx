@@ -197,7 +197,7 @@ export function Chat() {
             {error}
           </p>
         )}
-        {notice && <p className="text-[11px] text-emerald-300">{notice}</p>}
+        {notice && <p className="text-[11px] text-success-soft">{notice}</p>}
 
         {active === null ? (
           <p className="m-auto text-sm text-ink-dim">

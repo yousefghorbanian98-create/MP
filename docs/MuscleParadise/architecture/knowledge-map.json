@@ -2,12 +2,12 @@
   "counts": {
     "client_features": 18,
     "contract_paths": 145,
-    "gates": 55,
+    "gates": 56,
     "modules": 23,
     "operations": 167,
-    "studio_pages": 15,
+    "studio_pages": 16,
     "tables": 65,
-    "test_files": 326
+    "test_files": 329
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
@@ -323,7 +323,7 @@
       "id": "G3",
       "mutation": "Q11-budget",
       "name": "UI_LIBRARY_BUDGET",
-      "tests": "۶"
+      "tests": "۳"
     },
     {
       "file": "mp-app/studio/tests/memberChatGate.test.tsx",
@@ -664,9 +664,9 @@
     {
       "file": "mp-app/studio/tests/motionRespectGate.test.ts",
       "id": "G52",
-      "mutation": "M116",
+      "mutation": "M116، M124",
       "name": "MOTION_REDUCED_RESPECTED",
-      "tests": "۴"
+      "tests": "۶"
     },
     {
       "file": "mp-app/studio/tests/visualBaselineGate.test.ts",
@@ -688,6 +688,13 @@
       "mutation": "M121",
       "name": "KNOWLEDGE_MAP_CURRENT",
       "tests": "۳"
+    },
+    {
+      "file": "mp-app/studio/tests/brandGate.test.ts",
+      "id": "G56",
+      "mutation": "M122، M123",
+      "name": "BRAND_SINGLE_SOURCE",
+      "tests": "۶"
     }
   ],
   "member_routes": [
@@ -5348,9 +5355,9 @@
       "buttons": [
         "تلاش دوباره"
       ],
-      "control_total": 1,
+      "control_total": 2,
       "controls": {
-        "buttons": 1,
+        "buttons": 2,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -5519,10 +5526,10 @@
         "بازگشت وجه",
         "پاک کردن"
       ],
-      "control_total": 21,
+      "control_total": 20,
       "controls": {
         "buttons": 10,
-        "inputs": 7,
+        "inputs": 6,
         "modals": 2,
         "numbers": 0,
         "selects": 2
@@ -5732,6 +5739,28 @@
       "why": "درآمد باشگاه و CSV همهٔ پرداخت‌ها — reception/coach/member رد می‌شوند (rbac DENIES)"
     },
     {
+      "anchor": "surf-studio-page-landing",
+      "buttons": [],
+      "control_total": 0,
+      "controls": {
+        "buttons": 0,
+        "inputs": 0,
+        "modals": 0,
+        "numbers": 0,
+        "selects": 0
+      },
+      "endpoints": [],
+      "file": "mp-app/studio/src/pages/Landing.tsx",
+      "kind": "studio-page",
+      "lane": "استودیو",
+      "name": "Landing",
+      "roles": [],
+      "tests": [
+        "mp-app/studio/tests/landing.test.tsx"
+      ],
+      "why": ""
+    },
+    {
       "anchor": "surf-studio-page-login",
       "buttons": [],
       "control_total": 3,
@@ -5756,15 +5785,13 @@
     {
       "anchor": "surf-studio-page-memberaccount",
       "buttons": [
-        "تلاش دوباره",
-        "شروع دوباره",
-        "انصراف"
+        "تلاش دوباره"
       ],
-      "control_total": 9,
+      "control_total": 4,
       "controls": {
-        "buttons": 7,
+        "buttons": 4,
         "inputs": 0,
-        "modals": 2,
+        "modals": 0,
         "numbers": 0,
         "selects": 0
       },
@@ -5802,9 +5829,9 @@
       "buttons": [
         "تلاش دوباره"
       ],
-      "control_total": 9,
+      "control_total": 10,
       "controls": {
-        "buttons": 5,
+        "buttons": 6,
         "inputs": 2,
         "modals": 0,
         "numbers": 1,
@@ -5992,10 +6019,10 @@
       "buttons": [
         "تلاش دوباره"
       ],
-      "control_total": 9,
+      "control_total": 8,
       "controls": {
         "buttons": 7,
-        "inputs": 1,
+        "inputs": 0,
         "modals": 1,
         "numbers": 0,
         "selects": 0
@@ -6115,9 +6142,9 @@
     {
       "anchor": "surf-studio-page-settings",
       "buttons": [],
-      "control_total": 6,
+      "control_total": 10,
       "controls": {
-        "buttons": 2,
+        "buttons": 6,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -6256,13 +6283,14 @@
         "ساخت محصول",
         "ثبت / به‌روزرسانی قیمت",
         "ثبت درگاه",
-        "ارسال برای تأیید"
+        "ارسال برای تأیید",
+        "انصراف"
       ],
-      "control_total": 38,
+      "control_total": 39,
       "controls": {
-        "buttons": 17,
+        "buttons": 19,
         "inputs": 9,
-        "modals": 2,
+        "modals": 1,
         "numbers": 5,
         "selects": 5
       },
@@ -7764,6 +7792,6 @@
   "tests": {
     "backend": 201,
     "client": 30,
-    "studio": 95
+    "studio": 98
   }
 }

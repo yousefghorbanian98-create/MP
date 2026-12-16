@@ -1,0 +1,125 @@
+{
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mp-app/backend/app/config.py"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Possible hardcoded password: 'dev-secret-change-in-production-x'"
+          },
+          "properties": {
+            "issue_severity": "LOW"
+          },
+          "ruleId": "B105"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mp-app/backend/modules/auth/service.py"
+                },
+                "region": {
+                  "startLine": 105
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Possible hardcoded password: 'bearer'"
+          },
+          "properties": {
+            "issue_severity": "LOW"
+          },
+          "ruleId": "B105"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mp-app/backend/modules/auth/service.py"
+                },
+                "region": {
+                  "startLine": 135
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Possible hardcoded password: 'bearer'"
+          },
+          "properties": {
+            "issue_severity": "LOW"
+          },
+          "ruleId": "B105"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mp-app/backend/modules/payments/service.py"
+                },
+                "region": {
+                  "startLine": 285
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Possible hardcoded password: ''"
+          },
+          "properties": {
+            "issue_severity": "LOW"
+          },
+          "ruleId": "B107"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mp-app/backend/scripts/backup.py"
+                },
+                "region": {
+                  "startLine": 77
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Possible hardcoded password: 'MP_BACKUP_PASSPHRASE'"
+          },
+          "properties": {
+            "issue_severity": "LOW"
+          },
+          "ruleId": "B105"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "bandit",
+          "rules": []
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

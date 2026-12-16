@@ -345,6 +345,39 @@ def _like_pattern(needle: str) -> str:
     return f"%{escaped}%"
 
 
+def _membership_state(ms, now) -> tuple[str, int | None, str | None]:
+    """وضعیت، روز باقی‌مانده و تاریخ انقضای آخرین اشتراک (یا unknown)."""
+    if ms is None:
+        return "unknown", None, None
+    expires = ms.expires_at if ms.expires_at.tzinfo else ms.expires_at.replace(tzinfo=UTC)
+    # سقف نه کف: ۲٫۹ روز باقی‌مانده باید «۳ روز» گزارش شود، نه «۲ روز»
+    # (timedelta.days کف می‌گیرد و یک روز کامل کم‌نمایی می‌کند)
+    days_left = math.ceil((expires - now).total_seconds() / 86400)
+    if ms.status != "active" or days_left < 0:
+        return "expired", days_left, expires.isoformat()
+    if days_left <= EXPIRING_DAYS:
+        return "expiring", days_left, expires.isoformat()
+    return "active", days_left, expires.isoformat()
+
+
+def _member_row(m, user_row, ms, now) -> dict:
+    status, days_left, expires_at = _membership_state(ms, now)
+    return {
+        "member_id": m.id,
+        "user_id": m.user_id,
+        "full_name": user_row["full_name"] if user_row else "",
+        "phone": user_row["phone"] if user_row else "",
+        "goal": m.goal,
+        "gender": m.gender,
+        "membership_id": ms.id if ms else None,
+        "plan_name": ms.plan_name if ms else None,
+        "status": status,
+        "days_left": days_left,
+        "expires_at": expires_at,
+        "is_active": bool(user_row["is_active"]) if user_row else True,
+    }
+
+
 def members_summary(db: Session, *, limit: int = 200, q: str | None = None) -> dict:
     """خلاصهٔ اعضا برای جدول استودیو — نام، تلفن، هدف، وضعیت اشتراک، روز باقی‌مانده.
 
@@ -400,45 +433,7 @@ def members_summary(db: Session, *, limit: int = 200, q: str | None = None) -> d
     ).all():
         latest.setdefault(ms.member_id, ms)
 
-    items = []
-    for m in members:
-        user_row = users.get(m.user_id)
-        full_name = user_row["full_name"] if user_row else ""
-        phone = user_row["phone"] if user_row else ""
-        ms = latest.get(m.id)
-        if ms is None:
-            status = "unknown"
-            days_left = None
-            expires_at = None
-        else:
-            expires = ms.expires_at if ms.expires_at.tzinfo else ms.expires_at.replace(tzinfo=UTC)
-            # سقف نه کف: ۲٫۹ روز باقی‌مانده باید «۳ روز» گزارش شود، نه «۲ روز»
-            # (timedelta.days کف می‌گیرد و یک روز کامل کم‌نمایی می‌کند)
-            remaining = (expires - now).total_seconds()
-            days_left = math.ceil(remaining / 86400)
-            expires_at = expires.isoformat()
-            if ms.status != "active" or days_left < 0:
-                status = "expired"
-            elif days_left <= EXPIRING_DAYS:
-                status = "expiring"
-            else:
-                status = "active"
-        items.append(
-            {
-                "member_id": m.id,
-                "user_id": m.user_id,
-                "full_name": full_name,
-                "phone": phone,
-                "goal": m.goal,
-                "gender": m.gender,
-                "membership_id": ms.id if ms else None,
-                "plan_name": ms.plan_name if ms else None,
-                "status": status,
-                "days_left": days_left,
-                "expires_at": expires_at,
-                "is_active": bool(user_row["is_active"]) if user_row else True,
-            }
-        )
+    items = [_member_row(m, users.get(m.user_id), latest.get(m.id), now) for m in members]
     return {
         "items": items,
         "rule_version": MEMBERS_SUMMARY_VERSION,

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  نام نمایشی اپ روی لانچر اندروید.
+  قبلاً android:label مقدار «mp_client» (نام پکیج) بود و کاربر روی گوشی
+  شناسهٔ داخلی را می‌دید، نه نام محصول. حالا از یک resource خوانده می‌شود تا
+  ترجمه/تغییر برند بدون دست‌زدن به مانیفست انجام شود.
+-->
+<resources>
+    <string name="app_name">Muscle Paradise</string>
+</resources>

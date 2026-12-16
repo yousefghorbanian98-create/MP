@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildPreset, DURATION, EASE } from "../src/lib/motion";
+import { buildPreset, DURATION, EASE, MOTION_TIERS, SCAN_LOOP } from "../src/lib/motion";
 
 /**
  * حرکت — «کاهش حرکت» باید در کد قابل‌اثبات باشد، نه در حرف.
@@ -35,6 +35,10 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 const IMPORTS_MOTION = /from\s+"framer-motion"/;
+
+/** ردیف‌های source که در آن‌ها duration عددی غیرصفر یا ease رشته‌ای باشد. */
+const MANUAL_DURATION = /\bduration:\s*([0-9]*\.?[0-9]+)/g;
+const MANUAL_EASE = /\bease:\s*["']/;
 
 describe("حرکت — پریست و کاهش حرکت", () => {
   it("هر مصرف‌کنندهٔ framer-motion از پریست عبور می‌کند", () => {
@@ -77,5 +81,38 @@ describe("حرکت — پریست و کاهش حرکت", () => {
       expect(value).toBeLessThanOrEqual(0.6);
     }
     expect(EASE).toHaveLength(4);
+  });
+
+  it("رده‌های حرکت T1/T2/T3 منبع یکتای مدت‌اند و در reduced صفر می‌شوند (T-33)", () => {
+    expect(Object.keys(MOTION_TIERS)).toEqual(["T1", "T2", "T3"]);
+    expect(MOTION_TIERS.T1.duration).toBe(DURATION.press);
+    expect(MOTION_TIERS.T2.duration).toBe(DURATION.enter);
+    expect(MOTION_TIERS.T3.duration).toBe(DURATION.page);
+    expect(MOTION_TIERS.T1.duration).toBeLessThan(MOTION_TIERS.T2.duration);
+    expect(MOTION_TIERS.T2.duration).toBeLessThan(MOTION_TIERS.T3.duration);
+    for (const tier of Object.values(MOTION_TIERS)) {
+      expect(tier.ease).toEqual(EASE);
+    }
+    expect(buildPreset(true).tier("T3")).toEqual({ duration: 0 });
+    expect(buildPreset(false).tier("T2")).toEqual(MOTION_TIERS.T2);
+    expect(SCAN_LOOP.duration).toBeGreaterThan(0);
+  });
+
+  it("هیچ صفحه/کامپوننتی duration عددی غیرصفر یا ease دستی ندارد (T-33)", () => {
+    const offenders: string[] = [];
+    for (const file of walk(SRC)) {
+      const rel = relative(ROOT, file).split("\\").join("/");
+      // motion.ts خودِ منبع است؛ فایل‌های .tsx محصول باید از tier بخوانند.
+      if (!rel.endsWith(".tsx") || rel.endsWith("src/lib/motion.ts")) continue;
+      const lines = readFileSync(file, "utf8").split("\n");
+      lines.forEach((line, index) => {
+        MANUAL_DURATION.lastIndex = 0;
+        for (const match of line.matchAll(MANUAL_DURATION)) {
+          if (Number(match[1]) !== 0) offenders.push(`${rel}:${index + 1} duration=${match[1]}`);
+        }
+        if (MANUAL_EASE.test(line)) offenders.push(`${rel}:${index + 1} ease literal`);
+      });
+    }
+    expect(offenders).toEqual([]);
   });
 });

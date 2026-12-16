@@ -24,18 +24,43 @@
 
 import { useSyncExternalStore } from "react";
 
-/** زمان‌بندی‌ها — بیرون از کامپوننت‌ها، تا هر صفحه ریتم خودش را نسازد. */
-export const DURATION = {
-  /** بازخورد فوری فشار دکمه */
-  press: 0.12,
-  /** ورود کارت/ردیف */
-  enter: 0.28,
-  /** حرکت بزرگ (شیت، صفحه) */
-  page: 0.34,
-} as const;
-
 /** منحنی مشترک: خروج نرم، بدون پرش انتهایی. */
 export const EASE = [0.22, 1, 0.36, 1] as const;
+
+/**
+ * رده‌های حرکت (DESIGN.md §۵، T-33/BM-08) — منبع یکتای مدت و منحنی.
+ *
+ * هر صفحه/کامپوننت باید از `motionPreset.tier("T1"|"T2"|"T3")` بخواند؛
+ * `duration`/`ease` عددی در JSX ممنوع است (گیت G52).
+ */
+export const MOTION_TIERS = {
+  /** micro — hover، فشار دکمه، تغییر آیکون (motion.fast = 150ms) */
+  T1: { duration: 0.15, ease: EASE },
+  /** base — ورود کارت/ردیف، تعویض تب، Toast (motion.base = 250ms) */
+  T2: { duration: 0.25, ease: EASE },
+  /**
+   * emphasis — ورود صفحه/مودال. تست G52 سقف `DURATION.page ≤ 0.4s` را
+   * نگه می‌دارد، پس ۰٫۳۴s می‌ماند؛ توکن `motion.slow` برابر ۴۵۰ms است و
+   * هم‌سان‌سازی‌اش تغییر گیت و تصمیم جداست.
+   */
+  T3: { duration: 0.34, ease: EASE },
+} as const;
+
+export type MotionTier = keyof typeof MOTION_TIERS;
+export type MotionTierSpec = (typeof MOTION_TIERS)[MotionTier];
+
+/** زمان‌بندی‌های قدیمی — alias رده‌ها برای مصرف‌کننده‌های موجود. */
+export const DURATION = {
+  /** بازخورد فوری فشار دکمه */
+  press: MOTION_TIERS.T1.duration,
+  /** ورود کارت/ردیف */
+  enter: MOTION_TIERS.T2.duration,
+  /** حرکت بزرگ (شیت، صفحه) */
+  page: MOTION_TIERS.T3.duration,
+} as const;
+
+/** حلقهٔ اسکن CheckIn — عدد و منحنی از motion.ts، نه از صفحه. */
+export const SCAN_LOOP = { duration: 2.8, ease: "easeInOut" } as const;
 
 /**
  * شکل یک «ورودی حرکت». عمداً باز است (نه سه تایپ دقیق و جدا):
@@ -64,6 +89,8 @@ export interface MotionPreset {
   hover: { whileHover?: { y: number } };
   /** تأخیر پله‌ای مهارشده: فهرست بلند هرگز کند حس نمی‌شود */
   stagger: (i: number) => number;
+  /** مدت/منحنی یک رده؛ در حالت کاهش حرکت صفر (بدون حرکت) */
+  tier: (name: MotionTier) => { duration: number; ease?: readonly number[] };
 }
 
 /** سقف تأخیر پله‌ای — ۱۲ آیتم بعد از آن هم‌زمان می‌آیند. */
@@ -93,6 +120,7 @@ export function buildPreset(reduced: boolean): MotionPreset {
       press: {},
       hover: {},
       stagger: () => 0,
+      tier: () => ({ duration: 0 }),
     };
   }
 
@@ -116,6 +144,7 @@ export function buildPreset(reduced: boolean): MotionPreset {
     press: { whileTap: { scale: 0.97 } },
     hover: { whileHover: { y: -2 } },
     stagger: (i: number) => Math.min(i, STAGGER_CAP) * STAGGER_STEP,
+    tier: (name) => MOTION_TIERS[name],
   };
 }
 

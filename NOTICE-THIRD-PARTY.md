@@ -53,16 +53,20 @@
 ### کنترل‌های UI استودیو — گیت Q11 (۲۰۲۶-۱۱-۱۹)
 | جزء | نسخهٔ قفل‌شده | مجوز | کاربرد |
 |---|---|---|---|
-| antd | 5.29.3 | MIT | Select، Modal، Switch، Checkbox، Table، Upload، Tooltip، Steps و locale رسمی `fa_IR`؛ RTL با `ConfigProvider direction="rtl"` |
-| @ant-design/cssinjs | 1.24.0 | MIT | `StyleProvider layer` — هم‌زیستی استایل antd با Tailwind v3 |
-| @ant-design/icons | 5.6.1 | MIT | آیکون‌های آماده با `aria-hidden`/اندازهٔ استاندارد |
 | react-multi-date-picker | 4.5.2 | MIT | تقویم/دیت‌پیکر جلالی راست‌به‌چپ (`persian` + `persian_fa`) |
 | react-date-object | 2.1.9 (transitive) | MIT | تبدیل تاریخ میلادی↔جلالی زیر همان دیت‌پیکر |
-| dayjs | 1.11.x (transitive antd) | MIT | موتور تاریخ antd؛ هیچ درخواست شبکه‌ای ندارد |
 
 سیاست: فقط مجوز OSI، بدون نسخهٔ پولی/کلید لایسنس، بدون تلمتری. کتابخانه‌هایی که نسخهٔ Pro دارند (Mantine، AG Grid، MUI X) به‌عنوان «هستهٔ کنترل» انتخاب نشدند تا مرز رایگان/پولی مبهم نماند. `@base-ui-components/react` (نسخهٔ `1.0.0-rc.0`) رد شد: ناشر آن را به `@base-ui/react` تغییر نام داده و نسخهٔ منتشرشده deprecated است.
 
 بازبینی نکرده (باقی‌مانده): SBOM کامل dependencyهای transitive استودیو؛ جدول بالا فقط زنجیرهٔ مستقیم و سهٔ پرریسک را قفل می‌کند.
+
+### وردمارک برند (T-30، ۲۰۲۶-۱۲-۱۵)
+
+`TechText` از `DavidHDev/react-bits` **وارد نشد**. طرح اولیه مجوز آن را MIT فرض کرده بود،
+اما بررسی upstream (commit `c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3`) نشان داد مجوز واقعی
+«MIT + Commons Clause License Condition v1.0» است. Commons Clause مجوز OSI نیست و
+سیاست این جدول فقط مجوز OSI را می‌پذیرد. `mp-app/studio/src/components/brand/BrandWordmark.tsx`
+کد داخلی همین مخزن است و هیچ کدی از react-bits توزیع نمی‌شود؛ پس attribution لازم نیست.
 
 ## ابزارهای ایجنت توسعه
 | جزء | مجوز | منشأ/ردیابی |
@@ -81,3 +85,43 @@
 | منبع | مجوز | کاربرد | ردیابی |
 |---|---|---|---|
 | [yuhonas/free-exercise-db](https://github.com/yuhonas/free-exercise-db) | **The Unlicense** (مالکیت عمومی) | کاتالوگ ۸۷۶ حرکتی سامانهٔ ۱۴ توانایی (M33) | `mp-app/backend/data/external/free_exercise_db/SOURCE.md` — commit `f00c92c` + sha256. **G9:** ۱۷ حرکت × ۲ فریم (۳۰۰×۳۰۰، بازفشرده از همان commit) در `mp-app/backend/static/exercises/` — همان Unlicense |
+
+## Studio (mp-app/studio) — وابستگی‌های مستقیم npm
+
+این جدول در ۲۰۲۶-۱۲-۱۱ از `mp-app/studio/package.json` و فیلد `license` هر بستهٔ نصب‌شده در `node_modules` ساخته شد (نام و نسخهٔ نصب‌شده و متن مجوز از خود بسته، نه از حافظه). دلیل: `COM-02` نشان داد ۲۴ وابستگی مستقیم در این فایل نبودند.
+
+### وابستگی زمان اجرا
+
+| جزء | نسخه | مجوز |
+|---|---|---|
+| `@fontsource-variable/vazirmatn` | 5.3.0 | OFL-1.1 |
+| `framer-motion` | 11.18.2 | MIT |
+| `react` | 18.3.1 | MIT |
+| `react-dom` | 18.3.1 | MIT |
+| `react-multi-date-picker` | 4.5.2 | MIT |
+| `recharts` | 2.15.4 | MIT |
+| `zustand` | 5.1.0 | MIT |
+
+### وابستگی توسعه/ابزار
+
+| جزء | نسخه | مجوز |
+|---|---|---|
+| `@eslint/js` | 9.39.5 | MIT |
+| `@testing-library/react` | 16.3.3 | MIT |
+| `@testing-library/user-event` | 14.6.10 | MIT |
+| `@types/react` | 18.3.31 | MIT |
+| `@types/react-dom` | 18.3.7 | MIT |
+| `@vitejs/plugin-react` | 4.7.0 | MIT |
+| `autoprefixer` | 10.6.2 | MIT |
+| `axe-core` | 4.14.1 | MPL-2.0 |
+| `eslint` | 9.39.5 | MIT |
+| `eslint-plugin-jsx-a11y` | 6.10.2 | MIT |
+| `eslint-plugin-react-hooks` | 5.2.0 | MIT |
+| `globals` | 15.15.0 | MIT |
+| `jsdom` | 25.0.1 | MIT |
+| `postcss` | 8.5.33 | MIT |
+| `tailwindcss` | 3.4.19 | MIT |
+| `typescript` | 5.9.3 | Apache-2.0 |
+| `typescript-eslint` | 8.73.0 | MIT |
+| `vite` | 5.4.21 | MIT |
+| `vitest` | 3.2.7 | MIT |

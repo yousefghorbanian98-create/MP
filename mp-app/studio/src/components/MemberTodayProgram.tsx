@@ -16,6 +16,7 @@
  *   `safe_to_generate=true` برنامه را اجرایی می‌کند؛ در بقیهٔ وضعیت‌ها فهرست
  *   حرکات و فرم ثبت بازخورد رندر نمی‌شود و دلیلش متن دیده‌شدنی است.
  */
+import { lazy, Suspense } from "react";
 import type { MemberProgram, ReadinessReport } from "../lib/api";
 import {
   ProgramSafetyPanel,
@@ -23,14 +24,15 @@ import {
   isExecutable,
 } from "./ProgramSafetyPanel";
 import { parseSafety } from "./SafetyBadge";
-import { SetFeedbackForm } from "./SetFeedbackForm";
+// تنبل: `SetFeedbackForm` تنها مصرف antd در این صفحه است و فقط وقتی برنامه
+// اجرایی باشد نمایش داده می‌شود؛ import ساده‌اش antd را به باندل ورودی
+// `/member` برمی‌گرداند (۲۰۲۶-۱۲-۱۲).
+const SetFeedbackForm = lazy(() =>
+  import("./SetFeedbackForm").then((m) => ({ default: m.SetFeedbackForm })),
+);
 import { fetchMe, fetchMemberPrograms, fetchReadiness } from "../lib/api";
 import { formatMemberDateTime } from "../lib/memberAccount";
 import { fa, useApi } from "../lib/useApi";
-
-const PROGRAMS_SOURCE = "منبع: GET /api/v1/programs/member/{member_id}";
-const READINESS_SOURCE =
-  "منبع: GET /api/v1/programs/member/{member_id}/readiness";
 
 const bandLabels: Record<string, string> = {
   ready: "آماده",
@@ -46,24 +48,17 @@ const recommendationLabels: Record<string, string> = {
   insufficient: "بدون توصیه",
 };
 
-function SourceNote({ text }: { text: string }) {
-  return <p className="mt-1 text-[11px] text-ink-dim">{text}</p>;
-}
-
 function Field({
   label,
   value,
-  source,
 }: {
   label: string;
   value: string;
-  source: string;
 }) {
   return (
-    <div className="rounded-xl border border-primary/10 px-4 py-3">
+    <div className="surface-inset px-4 py-3">
       <dt className="text-xs text-ink-dim">{label}</dt>
       <dd className="mt-1 text-sm font-semibold">{value}</dd>
-      <SourceNote text={source} />
     </div>
   );
 }
@@ -80,18 +75,17 @@ function ReadinessBlock({ report }: { report: ReadinessReport }) {
   const readiness = report.readiness;
   if (!readiness) {
     return (
-      <div className="rounded-xl border border-primary/10 px-4 py-3">
+      <div className="surface-inset px-4 py-3">
         <p className="text-sm font-semibold">آمادگی: سنجیده نشد</p>
         <p role="status" className="mt-1 text-sm text-ink-dim">
           {report.reason}
         </p>
-        <SourceNote text={READINESS_SOURCE} />
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-primary/10 px-4 py-3">
+    <div className="surface-inset px-4 py-3">
       <p className="text-sm font-semibold">
         آمادگی:{" "}
         {readiness.score === null ? "امتیاز محاسبه نشد" : fa(readiness.score)}
@@ -115,9 +109,9 @@ function ReadinessBlock({ report }: { report: ReadinessReport }) {
           روز اخیر: {fa(report.data_counts.sets_last_7_days)})
         </p>
       ) : null}
-      <SourceNote
-        text={`${READINESS_SOURCE} · نسخهٔ قاعده: ${readiness.rule_version}`}
-      />
+      <p className="mt-1 text-xs text-ink-dim">
+        نسخهٔ قاعده: {readiness.rule_version}
+      </p>
     </div>
   );
 }
@@ -205,13 +199,13 @@ export function MemberTodayProgram() {
           کند.
         </p>
         {pendingCount > 0 ? (
-          <div className="rounded-xl border border-primary/10 px-4 py-3">
+          <div className="surface-inset px-4 py-3">
             <p className="text-sm font-semibold">
               برنامه‌های در انتظار تأیید: {fa(pendingCount)}
             </p>
-            <SourceNote
-              text={`${PROGRAMS_SOURCE} · وضعیت‌های draft/rejected برنامهٔ اجرایی نیستند`}
-            />
+            <p className="mt-1 text-xs text-ink-dim">
+              وضعیت‌های draft/rejected برنامهٔ اجرایی نیستند
+            </p>
           </div>
         ) : null}
       </section>
@@ -238,7 +232,6 @@ export function MemberTodayProgram() {
         <Field
           label="نسخهٔ موتور برنامه"
           value={program.engine_version}
-          source={PROGRAMS_SOURCE}
         />
         <Field
           label="تاریخ تأیید مربی"
@@ -247,17 +240,14 @@ export function MemberTodayProgram() {
               ? formatMemberDateTime(program.approved_at)
               : "تأیید نشده (تاریخ ثبت نشده)"
           }
-          source={PROGRAMS_SOURCE}
         />
         <Field
           label="هدف برنامه"
           value={program.goal}
-          source={PROGRAMS_SOURCE}
         />
         <Field
           label="وضعیت گردش‌کار"
           value={program.status}
-          source={PROGRAMS_SOURCE}
         />
       </dl>
 
@@ -285,11 +275,13 @@ export function MemberTodayProgram() {
       )}
 
       {executable ? (
-        <SetFeedbackForm
-          memberId={memberId ?? program.member_id}
-          program={program}
-          onRecorded={() => readiness.reload()}
-        />
+        <Suspense fallback={<p role="status" className="text-sm text-ink-dim">در حال آماده‌سازی فرم بازخورد…</p>}>
+          <SetFeedbackForm
+            memberId={memberId ?? program.member_id}
+            program={program}
+            onRecorded={() => readiness.reload()}
+          />
+        </Suspense>
       ) : null}
       {readiness.error ? (
         <p role="alert" className="text-sm text-danger">
@@ -307,7 +299,7 @@ export function MemberTodayProgram() {
             program.weeks.map((week) => (
               <article
                 key={week.id}
-                className="rounded-xl border border-primary/10 px-4 py-3"
+                className="surface-inset px-4 py-3"
               >
                 <h4 className="text-sm font-semibold">
                   هفتهٔ {fa(week.week_number)} — {week.focus}
@@ -328,7 +320,6 @@ export function MemberTodayProgram() {
                     ))}
                   </ul>
                 )}
-                <SourceNote text={PROGRAMS_SOURCE} />
               </article>
             ))
           )}

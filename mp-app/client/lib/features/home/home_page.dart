@@ -193,7 +193,8 @@ class _SearchBar extends StatelessWidget {
 /// حالت‌ها: active (با تاریخ پایان و روز باقی‌مانده)، expired (از status یا مرز
 /// expires_at)، بدون اشتراک، و unknown برای دادهٔ ناقص/نامعتبر. تا لحظهٔ پایان
 /// اعتبار مثبت است؛ در لحظهٔ `expires_at` یا پس از آن active نمایش داده نمی‌شود.
-/// Loading و خطا بنر را پنهان می‌کنند؛ هیچ روز، تاریخ یا پیشنهاد تجاری ساخته نمی‌شود.
+/// Loading نشانگر بارگذاری و خطا پیام کوتاه با «تلاش دوباره» می‌دهد؛ هیچ روز،
+/// تاریخ یا پیشنهاد تجاری در این دو حالت ساخته نمی‌شود.
 class _SubscriptionBanner extends ConsumerWidget {
   const _SubscriptionBanner();
 
@@ -201,8 +202,40 @@ class _SubscriptionBanner extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final memberships = ref.watch(myMembershipsProvider);
     return memberships.when(
-      loading: () => const SizedBox(height: 84),
-      error: (_, __) => const SizedBox.shrink(),
+      loading: () => const SizedBox(
+        height: 84,
+        child: Center(child: CircularProgressIndicator()),
+      ),
+      error: (error, _) => GlassCard(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'دریافت وضعیت اشتراک ناموفق بود',
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+                color: MpColors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'ارتباط با سرور برقرار نشد: $error',
+              style: const TextStyle(
+                fontSize: 12,
+                color: MpColors.textSecondary,
+                height: 1.6,
+              ),
+            ),
+            const SizedBox(height: 10),
+            OutlinedButton(
+              onPressed: () => ref.invalidate(myMembershipsProvider),
+              child: const Text('تلاش دوباره'),
+            ),
+          ],
+        ),
+      ),
       data: (rows) {
         final summary = summarizeMemberships(rows);
         final membership = summary.membership;

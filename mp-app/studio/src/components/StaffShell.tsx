@@ -1,0 +1,98 @@
+/**
+ * پوستهٔ کارکنان — تنها جایی که antd و framer-motion لازم‌اند.
+ *
+ * چرا از `App.tsx` جدا شد (۲۰۲۶-۱۲-۱۲): صفحهٔ عضو و صفحهٔ ورود به این پوسته
+ * نیازی ندارند. وقتی همه‌چیز در یک ماژول بود، باندل ورودی `vendor-antd`
+ * (۳۰۴KB gzip) و `vendor-motion` را همیشه دانلود می‌کرد و LCP صفحهٔ عضو در CI
+ * ۴.۰s شد. این فایل تنبل (lazy) بارگذاری می‌شود، پس مسیر عضو آن را نمی‌گیرد.
+ */
+import { lazy, Suspense, type ComponentType } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Sidebar } from "./Sidebar";
+import { TopBar } from "./TopBar";
+import { UpdateBanner } from "./UpdateBanner";
+import { ToastViewport } from "./Feedback";
+import { canSeePage, type Role } from "../lib/roleNav";
+import type { PageId } from "../stores/appStore";
+import { useMotionPreset } from "../lib/motion";
+
+const CheckIn = lazy(() => import("../pages/CheckIn").then((m) => ({ default: m.CheckIn })));
+const Classes = lazy(() => import("../pages/Classes").then((m) => ({ default: m.Classes })));
+const Finance = lazy(() => import("../pages/Finance").then((m) => ({ default: m.Finance })));
+const Expenses = lazy(() => import("../pages/Expenses").then((m) => ({ default: m.Expenses })));
+const Analytics = lazy(() => import("../pages/Analytics").then((m) => ({ default: m.Analytics })));
+const Dashboard = lazy(() => import("../pages/Dashboard").then((m) => ({ default: m.Dashboard })));
+const Members = lazy(() => import("../pages/Members").then((m) => ({ default: m.Members })));
+const Assessment = lazy(() => import("../pages/Assessment").then((m) => ({ default: m.Assessment })));
+const Chat = lazy(() => import("../pages/Chat").then((m) => ({ default: m.Chat })));
+const Nutrition = lazy(() => import("../pages/Nutrition").then((m) => ({ default: m.Nutrition })));
+const Programs = lazy(() => import("../pages/Programs").then((m) => ({ default: m.Programs })));
+const Settings = lazy(() => import("../pages/Settings").then((m) => ({ default: m.Settings })));
+const Shop = lazy(() => import("../pages/Shop").then((m) => ({ default: m.Shop })));
+
+const pages: Record<PageId, ComponentType> = {
+  dashboard: Dashboard,
+  members: Members,
+  programs: Programs,
+  nutrition: Nutrition,
+  assessment: Assessment,
+  chat: Chat,
+  checkin: CheckIn,
+  classes: Classes,
+  finance: Finance,
+  expenses: Expenses,
+  analytics: Analytics,
+  settings: Settings,
+  shop: Shop,
+};
+
+function PagePending() {
+  // ارتفاع رزرو می‌شود تا آمدن چانک صفحه، محتوا را جابه‌جا نکند (CLS).
+  return (
+    <div role="status" className="min-h-[60vh] animate-pulse rounded-2xl bg-white/5 p-6 text-sm text-ink-dim">
+      در حال بارگذاری صفحه…
+    </div>
+  );
+}
+
+export function StaffShell({ page, role }: { page: PageId; role: Role }) {
+  const motionPreset = useMotionPreset(); // حالت نامعلوم نیز محافظه‌کارانه reduced است
+  const Page = pages[page];
+  const pageAllowed = canSeePage(page, role);
+
+  return (
+    <div dir="rtl" className="flex min-h-screen flex-col gap-6 p-6 lg:flex-row">
+        {/* پوسته تا `lg` عمودی می‌شود: سایدبار ثابت ۲۲۴px در ۳۹۰px صفحه را سرریز می‌کرد. */}
+        <Sidebar />
+        <main className="min-w-0 flex-1">
+          <TopBar />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={page}
+              {...(motionPreset.reduced ? motionPreset.fade : motionPreset.rise)}
+              exit={
+                motionPreset.reduced
+                  ? { opacity: 0, transition: motionPreset.fade.transition }
+                  : { opacity: 0, y: -10 }
+              }
+            >
+              {pageAllowed ? (
+                <Suspense fallback={<PagePending />}>
+                  <Page />
+                </Suspense>
+              ) : (
+                <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+                  دسترسی به این صفحه برای نقش جاری مجاز نیست.
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+          <UpdateBanner current={__APP_VERSION__} />
+          <ToastViewport />
+          <footer className="mt-10 pb-2 text-center text-xs text-ink-dim">
+            Muscle Paradise — سیستم مدیریت باشگاه
+          </footer>
+        </main>
+      </div>
+  );
+}

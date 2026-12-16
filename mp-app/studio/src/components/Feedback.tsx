@@ -5,24 +5,20 @@
  * هیچ toast/skeleton/modal نبود؛ یعنی دکمه‌ای که کار می‌کرد و دکمه‌ای که
  * شکست می‌خورد **یک‌شکل** دیده می‌شدند.
  *
- * Q11 (۲۰۲۶-۱۱-۱۹): دیالوگ تأیید دیگر دست‌ساز نیست؛ `ConfirmDialog` پوستهٔ
- * نازک روی `Modal` کتابخانهٔ antd است (فوکوس‌تراپ، Escape، aria-modal و
- * بازگشت فوکوس در خود کتابخانه آزموده شده‌اند). toast و skeleton به‌عنوان
- * لایهٔ بازخورد باقی می‌مانند چون کامپوننت «کنترل ورودی» نیستند؛ انتقال آن‌ها
- * به `message`/`Alert` antd کار جدا و با تست جداگانه است.
+ * ۲۰۲۶-۱۲-۱۲ — این فایل دیگر `antd`، `@ant-design/icons` و `framer-motion`
+ * را import نمی‌کند. `ToastViewport` در هر صفحه (از جمله `/member`) سوار است و
+ * همین سه وابستگی کل باندل antd را به مسیر عضو می‌کشیدند؛ اندازه‌گیری CI روی
+ * `/member`: LCP=4.0s. حالا:
+ *   • آیکن‌ها SVG درون‌خطی‌اند (همان شکل و رنگ، بدون بستهٔ آیکن).
+ *   • ورود toast با کلاس CSS (`animate-toast-in`) است، نه `motion`؛ حالت
+ *     `prefers-reduced-motion` با `motion-reduce:animate-none` رعایت می‌شود.
+ *   • `ConfirmDialog` (که واقعاً `Modal` antd است) به `ConfirmDialog.tsx` رفت
+ *     و فقط صفحه‌ای که تأیید می‌خواهد آن را بار می‌کند.
  *
  * قواعد دسترس‌پذیری باقی‌مانده:
  * - toast در `role="status"` + `aria-live="polite"` (خطا: assertive)
  * - skeleton با `aria-busy` و احترام به `prefers-reduced-motion`
  */
-import {
-  CheckCircleFilled,
-  ExclamationCircleFilled,
-  InfoCircleFilled,
-} from "@ant-design/icons";
-import { Modal } from "antd";
-import { AnimatePresence, motion } from "framer-motion";
-import { useMotionPreset } from "../lib/motion";
 import { create } from "zustand";
 
 export type ToastKind = "success" | "error" | "info";
@@ -66,52 +62,56 @@ const KIND_STYLE: Record<ToastKind, string> = {
   info: "border-primary/40 bg-primary/15 text-ink",
 };
 
-const KIND_ICON: Record<ToastKind, React.ReactNode> = {
-  success: <CheckCircleFilled aria-hidden="true" />,
-  error: <ExclamationCircleFilled aria-hidden="true" />,
-  info: <InfoCircleFilled aria-hidden="true" />,
-};
+function ToastIcon({ kind }: { kind: ToastKind }) {
+  const common = { width: 16, height: 16, viewBox: "0 0 16 16", fill: "currentColor", "aria-hidden": true } as const;
+  if (kind === "success") {
+    return (
+      <svg {...common}>
+        <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm3.7 6.3a1 1 0 0 1 0 1.4l-3.6 3.6a1 1 0 0 1-1.4 0L4.3 8.9a1 1 0 1 1 1.4-1.4l1.7 1.7 2.9-2.9a1 1 0 0 1 1.4 0Z" />
+      </svg>
+    );
+  }
+  if (kind === "error") {
+    return (
+      <svg {...common}>
+        <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm1 11.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-.2-6.7-.3 4a.5.5 0 0 1-1 0l-.3-4a.8.8 0 0 1 .8-.9.8.8 0 0 1 .8.9Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0ZM7 7a1 1 0 1 1 2 0v4a1 1 0 1 1-2 0V7Zm1-2.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z" />
+    </svg>
+  );
+}
 
 export function ToastViewport() {
   const toasts = useToastStore((s) => s.toasts);
   const dismiss = useToastStore((s) => s.dismiss);
-  const motionPreset = useMotionPreset();
 
   return (
     <div className="pointer-events-none fixed bottom-5 left-1/2 z-[70] flex w-[min(92vw,26rem)] -translate-x-1/2 flex-col gap-2">
-      <AnimatePresence initial={false}>
-        {toasts.map((t) => (
-          <motion.div
-            key={t.id}
-            layout={!motionPreset.reduced}
-            role={t.kind === "error" ? "alert" : "status"}
-            aria-live={t.kind === "error" ? "assertive" : "polite"}
-            {...(motionPreset.reduced ? motionPreset.fade : motionPreset.rise)}
-            exit={
-              motionPreset.reduced
-                ? { opacity: 0, transition: motionPreset.fade.transition }
-                : { opacity: 0, y: 8, scale: 0.98 }
-            }
-            transition={
-              motionPreset.reduced ? motionPreset.fade.transition : { duration: 0.22, ease: "easeOut" }
-            }
-            className={`pointer-events-auto flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm shadow-glow backdrop-blur ${KIND_STYLE[t.kind]}`}
+      {toasts.map((t) => (
+        <div
+          key={t.id}
+          role={t.kind === "error" ? "alert" : "status"}
+          aria-live={t.kind === "error" ? "assertive" : "polite"}
+          className={`animate-toast-in pointer-events-auto flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm shadow-glow backdrop-blur motion-reduce:animate-none ${KIND_STYLE[t.kind]}`}
+        >
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs">
+            <ToastIcon kind={t.kind} />
+          </span>
+          <span className="flex-1 leading-6">{t.message}</span>
+          <button
+            type="button"
+            onClick={() => dismiss(t.id)}
+            aria-label="بستن پیام"
+            className="focus-ring rounded-lg px-2 text-ink-dim transition-colors hover:text-ink"
           >
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs">
-              {KIND_ICON[t.kind]}
-            </span>
-            <span className="flex-1 leading-6">{t.message}</span>
-            <button
-              type="button"
-              onClick={() => dismiss(t.id)}
-              aria-label="بستن پیام"
-              className="focus-ring rounded-lg px-2 text-ink-dim transition-colors hover:text-ink"
-            >
-              ×
-            </button>
-          </motion.div>
-        ))}
-      </AnimatePresence>
+            ×
+          </button>
+        </div>
+      ))}
     </div>
   );
 }
@@ -138,39 +138,5 @@ export function SkeletonCards({ count = 3 }: { count?: number }) {
         </div>
       ))}
     </div>
-  );
-}
-
-/** دیالوگ تأیید برای عملیات برگشت‌ناپذیر (حذف، تأیید قیمت، تسویه). */
-export function ConfirmDialog({
-  open,
-  title,
-  body,
-  confirmLabel = "تأیید",
-  danger = false,
-  onConfirm,
-  onCancel,
-}: {
-  open: boolean;
-  title: string;
-  body?: string;
-  confirmLabel?: string;
-  danger?: boolean;
-  onConfirm: () => void;
-  onCancel: () => void;
-}) {
-  return (
-    <Modal
-      centered
-      cancelText="انصراف"
-      okButtonProps={{ danger }}
-      okText={confirmLabel}
-      open={open}
-      title={title}
-      onCancel={onCancel}
-      onOk={onConfirm}
-    >
-      {body && <p className="text-sm leading-6 text-ink-dim">{body}</p>}
-    </Modal>
   );
 }

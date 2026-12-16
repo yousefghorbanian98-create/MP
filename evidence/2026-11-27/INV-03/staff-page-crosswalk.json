@@ -1,17 +1,17 @@
 {
   "meta": {
     "kind": "staff",
-    "sha": "fd3f68bf366c006ad282f0e4a1d207e33dd674a2",
-    "branch": "arena/3c08bfbd-mp",
+    "sha": "6892aa4313c2b32f0c6337e18037d487504bf908",
+    "branch": "freebuff/a53d70c472c8a5e206f7266a",
     "tracked_dirty": false,
-    "untracked": 0,
+    "untracked": 7,
     "sources": {
       "backend/api/routes.json": "sha256_b64:MXLyO2v4itesA54rB8u6o8DRPFoMMxEi9ajT_1BgwYA",
       "backend/security/rbac.py": "sha256_b64:VCqOPKQuMuHJM9LvunPEPWenNc-Ua8CG-vFSC5gFAZI",
       "studio/src/lib/roleNav.ts": "sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw",
       "studio/src/lib/api.ts": "sha256_b64:gAViH50UwBsMMmNKsBmoBuAfC00BXqCLsBkFUDSAlKM",
       "studio/src/lib/adminApi.ts": "sha256_b64:YSy9HomngwFUX2fIgmRRmnxJLRSO9Ed5BQ9QzBMn8s4",
-      "studio/src/lib/navigation.ts": "sha256_b64:jK8O-3bBVXFSK8npGcVssNEmheE1f94OgCModv8nwF4"
+      "studio/src/lib/navigation.ts": "sha256_b64:w2N_abs9EsTYrfSyAYYGhlYggaqlRwz4SotWt4hU7Ls"
     },
     "site_kinds": {
       "template-base": 29,

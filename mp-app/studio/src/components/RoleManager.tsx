@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { roleFromToken } from "../lib/roleNav";
-import { Select } from "antd";
+import { Select } from "../lib/antdShim";
 import {
   AuthError,
   fetchAudit,

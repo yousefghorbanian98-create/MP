@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
-import { PhoneChangeDialog } from "../components/PhoneChangeDialog";
-import { toast } from "../components/Feedback";
+import { Skeleton, toast } from "../components/Feedback";
 import { fetchMe, fetchMemberMemberships, type MemberMembership } from "../lib/api";
 import {
   formatMemberConstraints,
@@ -12,6 +11,12 @@ import {
 import { now } from "../lib/clock";
 import { fa, useApi } from "../lib/useApi";
 
+// تنبل: دیالوگ تغییر شماره تنها مصرف antd در این صفحه است و فقط با کلیک باز
+// می‌شود؛ آوردنش به باندل ورودی، کل antd را به مسیر `/member` می‌کشید.
+const PhoneChangeDialog = lazy(() =>
+  import("../components/PhoneChangeDialog").then((m) => ({ default: m.PhoneChangeDialog })),
+);
+
 const statusPresentation: Record<MemberMembershipState, { label: string; className: string }> = {
   active: { label: "فعال", className: "pill-green" },
   expiring: { label: "رو به پایان", className: "pill-gold" },
@@ -19,6 +24,46 @@ const statusPresentation: Record<MemberMembershipState, { label: string; classNa
   cancelled: { label: "لغوشده", className: "pill-muted" },
   unknown: { label: "نامعلوم", className: "pill-muted" },
 };
+
+/**
+ * اسکلتون با همان ارتفاع کارت واقعی.
+ *
+ * ۲۰۲۶-۱۲-۱۲ — پیش از این جای کارت حساب یک خط متن «در حال دریافت…» بود و
+ * وقتی داده می‌رسید، پنل ~۴۰۰px بلند می‌شد و فوتر پایین می‌رفت؛ CLS صفحهٔ عضو
+ * در CI ۰.۲۹۸ شد. اسکلتون همان شش فیلد و همان کارت اشتراک را رزرو می‌کند.
+ */
+function AccountSkeleton() {
+  return (
+    <div className="space-y-5" aria-busy="true" aria-labelledby="member-account-title">
+      <h3 id="member-account-title" className="text-lg font-bold">حساب و عضویت</h3>
+      <section className="rounded-xl border border-primary/10 p-4">
+        <Skeleton className="h-5 w-28" />
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i}>
+              <Skeleton className="h-3 w-20" />
+              <Skeleton className="mt-2 h-5 w-32" />
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="space-y-3">
+        <Skeleton className="h-5 w-40" />
+        <div className="rounded-xl border border-primary/10 p-4">
+          <div className="flex items-center justify-between gap-3">
+            <Skeleton className="h-5 w-32" />
+            <Skeleton className="h-6 w-16" />
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <Skeleton className="h-9 w-full" />
+            <Skeleton className="h-9 w-full" />
+          </div>
+        </div>
+      </section>
+      <p role="status" className="text-sm text-ink-dim">در حال دریافت حساب عضو…</p>
+    </div>
+  );
+}
 
 function RequestState({
   loading,
@@ -54,12 +99,14 @@ export function MemberAccount() {
   const { finishPhoneChange } = useAuth();
   const [phoneChangeOpen, setPhoneChangeOpen] = useState(false);
 
-  if (profile.loading || profile.error) {
+  if (profile.loading && !profile.error) return <AccountSkeleton />;
+
+  if (profile.error) {
     return (
       <div className="space-y-4" aria-labelledby="member-account-title">
         <h3 id="member-account-title" className="text-lg font-bold">حساب و عضویت</h3>
         <RequestState
-          loading={profile.loading}
+          loading={false}
           error={profile.error}
           needsSession={profile.needsSession}
           onRetry={profile.reload}
@@ -149,19 +196,21 @@ export function MemberAccount() {
       </section>
       <MemberMembershipHistory memberId={profile.data.id} />
       {phoneChangeOpen && (
-        <PhoneChangeDialog
-          currentPhone={profile.data.phone}
-          onClose={() => setPhoneChangeOpen(false)}
-          onCompleted={async (_phone, guard) => {
-            setPhoneChangeOpen(false);
-            const outcome = await finishPhoneChange(guard);
-            if (outcome === "different-account") {
-              toast.info(
-                "شمارهٔ حساب قبلی تغییر کرد؛ این مرورگر اکنون با حساب دیگری وارد شده و نشست آن دست‌نخورده ماند.",
-              );
-            }
-          }}
-        />
+        <Suspense fallback={null}>
+          <PhoneChangeDialog
+            currentPhone={profile.data.phone}
+            onClose={() => setPhoneChangeOpen(false)}
+            onCompleted={async (_phone, guard) => {
+              setPhoneChangeOpen(false);
+              const outcome = await finishPhoneChange(guard);
+              if (outcome === "different-account") {
+                toast.info(
+                  "شمارهٔ حساب قبلی تغییر کرد؛ این مرورگر اکنون با حساب دیگری وارد شده و نشست آن دست‌نخورده ماند.",
+                );
+              }
+            }}
+          />
+        </Suspense>
       )}
     </div>
   );
@@ -179,13 +228,29 @@ function MemberMembershipHistory({ memberId }: { memberId: number }) {
         <h4 id="member-membership-title" className="text-base font-semibold">وضعیت و تاریخچهٔ عضویت</h4>
         <p className="mt-1 text-xs text-ink-dim">تاریخ‌ها به تقویم فارسی و به وقت تهران نمایش داده می‌شوند.</p>
       </div>
-      <RequestState
-        loading={history.loading}
-        error={history.error}
-        needsSession={history.needsSession}
-        onRetry={history.reload}
-        loadingLabel="در حال دریافت سابقهٔ عضویت از سرور…"
-      />
+      {history.loading && !history.error ? (
+        // ارتفاع کارت اشتراک رزرو می‌شود؛ جای یک خط متن، همان کارت واقعی است
+        // تا آمدن داده پنل را بلند نکند (CLS — ۲۰۲۶-۱۲-۱۲).
+        <div className="rounded-xl border border-primary/10 p-4" aria-busy="true">
+          <div className="flex items-center justify-between gap-3">
+            <Skeleton className="h-5 w-32" />
+            <Skeleton className="h-6 w-16" />
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <Skeleton className="h-9 w-full" />
+            <Skeleton className="h-9 w-full" />
+          </div>
+          <p role="status" className="mt-3 text-xs text-ink-dim">در حال دریافت سابقهٔ عضویت از سرور…</p>
+        </div>
+      ) : (
+        <RequestState
+          loading={false}
+          error={history.error}
+          needsSession={history.needsSession}
+          onRetry={history.reload}
+          loadingLabel="در حال دریافت سابقهٔ عضویت از سرور…"
+        />
+      )}
       {!history.loading && !history.error && history.data?.length === 0 && (
         <p role="status" className="rounded-xl border border-primary/10 px-4 py-4 text-sm text-ink-dim">
           سابقهٔ اشتراکی در حساب شما ثبت نشده است؛ این وضعیت به معنی «منقضی» نیست.

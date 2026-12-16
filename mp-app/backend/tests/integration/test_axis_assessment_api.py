@@ -90,15 +90,7 @@ FULL_TESTS = [
 ]
 
 
-def test_full_assessment_flow_matrix(client, auth, member_ids):
-    h = auth("coach")
-    res = client.post(
-        "/api/v1/axis-assessments",
-        json={"member_id": member_ids["member_id"], "tests": FULL_TESTS, "notes": "ارزیابی اولیه"},
-        headers=h,
-    )
-    assert res.status_code == 200, res.text
-    body = res.json()
+def _assert_axes_body(body: dict) -> None:
     assert len(body["axes"]) == 14
     by_axis = {a["axis"]: a for a in body["axes"]}
     # محور ۱: نشست و رسیدن 30cm زن ۳۰ساله (بازهٔ ۲۵-۷۵: 22.0–39.3) ← درصدک میانهٔ بازه
@@ -108,11 +100,22 @@ def test_full_assessment_flow_matrix(client, auth, member_ids):
     # محور ۱۲: rubric_recovery=44 ← زیر ۴۰ نیست، پس covered نه direct
     assert by_axis[12]["score"] == 44.0
     assert by_axis[12]["decision_state"] == "covered"
-    assert "دلیل" not in by_axis[12]["decision_reason"] or by_axis[12]["decision_reason"]
     # تصمیم‌ها همیشه دلیل دارند
     for axis_row in body["axes"]:
         assert axis_row["decision_reason"]
     assert sum(body["summary"].values()) == 14
+
+
+def test_full_assessment_flow_matrix(client, auth, member_ids):
+    h = auth("coach")
+    res = client.post(
+        "/api/v1/axis-assessments",
+        json={"member_id": member_ids["member_id"], "tests": FULL_TESTS, "notes": "ارزیابی اولیه"},
+        headers=h,
+    )
+    assert res.status_code == 200, res.text
+    body = res.json()
+    _assert_axes_body(body)
 
     # تاریخچه
     res2 = client.get(f"/api/v1/axis-assessments/member/{member_ids['member_id']}", headers=h)

@@ -51,6 +51,51 @@ def resolve_exercise_id(movement_id: str) -> int | None:
     return None
 
 
+def _rows_for(db: Session, week_ids: list[int], ex_id: int) -> list:
+    from db.models import ProgramExercise
+
+    if not week_ids:
+        return []
+    return list(
+        db.scalars(
+            select(ProgramExercise).where(
+                ProgramExercise.week_id.in_(week_ids),
+                ProgramExercise.exercise_id == ex_id,
+            )
+        )
+    )
+
+
+def _apply_actions(rows: list, sugg: dict) -> tuple[int, set[int]]:
+    """تعدیل ست/بار ردیف‌ها؛ تعداد تغییر و هفته‌های دست‌خورده را برمی‌گرداند."""
+    volume_action = sugg.get("volume_action")
+    weight_action = sugg.get("weight_action")
+    changed = 0
+    weeks: set[int] = set()
+    for row in rows:
+        before = (row.sets, row.load_pct)
+        # حجم نسبت به ست‌های *برنامه* تعدیل می‌شود، نه نسبت به تعداد گزارش.
+        # `next_sets` موتور از تعداد ردیف‌های ارسالی می‌آید و اگر عضو فقط
+        # یک ست گزارش کند، برنامهٔ ۳ ستی را به ۱ ست سقوط می‌داد.
+        if volume_action == "deload":
+            row.sets = max(MIN_SETS, (row.sets or MIN_SETS) - 1)
+        elif volume_action == "keep":
+            # `next_sets` فقط وقتی «حقیقت» است که خودِ عضو تعداد ست را گزارش
+            # کرده باشد؛ وگرنه عددی است که از *تعداد ردیف‌های ارسالی* ساخته شده
+            # و برنامهٔ ۳ ستی را به ۱ ست می‌رساند (باگ ۱۹/۲۰).
+            reported = sugg.get("reported_sets")
+            if reported:
+                row.sets = max(MIN_SETS, int(reported))
+        if weight_action in ("increase", "increase_load", "up"):
+            row.load_pct = min(MAX_LOAD_PCT, (row.load_pct or 0) + LOAD_STEP_PCT)
+        elif weight_action in ("decrease", "decrease_load", "down"):
+            row.load_pct = max(1, (row.load_pct or 0) - LOAD_STEP_PCT)
+        if (row.sets, row.load_pct) != before:
+            changed += 1
+            weeks.add(row.week_id)
+    return changed, weeks
+
+
 def apply_suggestions(
     db: Session,
     *,
@@ -62,7 +107,7 @@ def apply_suggestions(
 
     خروجی همیشه گزارش می‌دهد چه اتفاقی افتاد — حتی وقتی هیچ ردیفی نبود.
     """
-    from db.models import ProgramExercise, ProgramWeek
+    from db.models import ProgramWeek
 
     matched: list[dict] = []
     unmatched: list[str] = []
@@ -99,45 +144,14 @@ def apply_suggestions(
             unmatched.append(str(movement_id))
             continue
 
-        rows = []
-        if week_ids:
-            rows = list(
-                db.scalars(
-                    select(ProgramExercise).where(
-                        ProgramExercise.week_id.in_(week_ids),
-                        ProgramExercise.exercise_id == ex_id,
-                    )
-                )
-            )
+        rows = _rows_for(db, week_ids, ex_id)
         if not rows:
             # حرکت معتبر است ولی در این برنامه نیست (مثلاً برنامهٔ دیگری)
             unmatched.append(str(movement_id))
             continue
 
-        volume_action = sugg.get("volume_action")
-        weight_action = sugg.get("weight_action")
-        changed_here = 0
-        for row in rows:
-            before = (row.sets, row.load_pct)
-            # حجم نسبت به ست‌های *برنامه* تعدیل می‌شود، نه نسبت به تعداد گزارش.
-            # `next_sets` موتور از تعداد ردیف‌های ارسالی می‌آید و اگر عضو فقط
-            # یک ست گزارش کند، برنامهٔ ۳ ستی را به ۱ ست سقوط می‌داد.
-            if volume_action == "deload":
-                row.sets = max(MIN_SETS, (row.sets or MIN_SETS) - 1)
-            elif volume_action == "keep":
-                # `next_sets` فقط وقتی «حقیقت» است که خودِ عضو تعداد ست را
-                # گزارش کرده باشد؛ وگرنه عددی است که از *تعداد ردیف‌های ارسالی*
-                # ساخته شده و برنامهٔ ۳ ستی را به ۱ ست می‌رساند (باگ ۱۹/۲۰).
-                reported = sugg.get("reported_sets")
-                if reported:
-                    row.sets = max(MIN_SETS, int(reported))
-            if weight_action in ("increase", "increase_load", "up"):
-                row.load_pct = min(MAX_LOAD_PCT, (row.load_pct or 0) + LOAD_STEP_PCT)
-            elif weight_action in ("decrease", "decrease_load", "down"):
-                row.load_pct = max(1, (row.load_pct or 0) - LOAD_STEP_PCT)
-            if (row.sets, row.load_pct) != before:
-                changed_here += 1
-                weeks_touched.add(row.week_id)
+        changed_here, touched = _apply_actions(rows, sugg)
+        weeks_touched |= touched
         if changed_here:
             rows_changed += changed_here
             matched.append(

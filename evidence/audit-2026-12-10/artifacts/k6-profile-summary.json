@@ -1,0 +1,143 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "class list answered 200": {
+                    "path": "::class list answered 200",
+                    "id": "a446fd278a1842316e3398654787fa5f",
+                    "passes": 145,
+                    "fails": 0,
+                    "name": "class list answered 200"
+                },
+                "health answered 200": {
+                    "fails": 0,
+                    "name": "health answered 200",
+                    "path": "::health answered 200",
+                    "id": "b3c632d4605b9e860e541a27b3c1c36a",
+                    "passes": 145
+                }
+            }
+    },
+    "metrics": {
+        "iteration_duration": {
+            "avg": 1050.6618194413793,
+            "min": 1013.171839,
+            "med": 1033.298928,
+            "max": 1225.446201,
+            "p(90)": 1106.8400972,
+            "p(95)": 1212.6533783999998
+        },
+        "http_req_blocked": {
+            "max": 0.936746,
+            "p(90)": 0.009369600000000002,
+            "p(95)": 0.013198649999999989,
+            "avg": 0.022272852739726026,
+            "min": 0.002324,
+            "med": 0.006385
+        },
+        "vus": {
+            "value": 2,
+            "min": 2,
+            "max": 5
+        },
+        "vus_max": {
+            "value": 5,
+            "min": 5,
+            "max": 5
+        },
+        "http_req_duration": {
+            "max": 207.70077,
+            "p(90)": 46.04261530000001,
+            "p(95)": 64.57597274999983,
+            "avg": 25.407644910958897,
+            "min": 5.069626,
+            "med": 15.1099845,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 292,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_reqs": {
+            "rate": 9.405720953699708,
+            "count": 292
+        },
+        "data_sent": {
+            "count": 72293,
+            "rate": 2328.6567976226474
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 290,
+            "value": 1
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+        },
+        "http_req_receiving": {
+            "min": 0.080417,
+            "med": 0.648798,
+            "max": 8.457965,
+            "p(90)": 2.4873670000000008,
+            "p(95)": 3.662148999999999,
+            "avg": 1.1489700753424645
+        },
+        "http_req_waiting": {
+            "avg": 24.22597533561646,
+            "min": 4.779052,
+            "med": 14.4094125,
+            "max": 206.408673,
+            "p(90)": 42.86718140000001,
+            "p(95)": 60.94988734999988
+        },
+        "data_received": {
+            "count": 181232,
+            "rate": 5837.731574934608
+        },
+        "http_req_sending": {
+            "min": 0.006742,
+            "med": 0.0206595,
+            "max": 0.743668,
+            "p(90)": 0.04972350000000002,
+            "p(95)": 0.061419599999999984,
+            "avg": 0.03269949999999999
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "max": 0.884434,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.012769414383561644,
+            "min": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 15.1099845,
+            "max": 207.70077,
+            "p(90)": 46.04261530000001,
+            "p(95)": 64.57597274999983,
+            "avg": 25.407644910958897,
+            "min": 5.069626
+        },
+        "iterations": {
+            "count": 145,
+            "rate": 4.670649103720746
+        }
+    },
+    "setup_data": {
+        "token": "[redacted-jwt]"
+    }
+}

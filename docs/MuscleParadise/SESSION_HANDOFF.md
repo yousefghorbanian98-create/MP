@@ -1,6 +1,288 @@
 # Handoff نشست — Muscle Paradise
 
+## رفع خطاهای PR #51 (۲۰۲۶-۱۲-۱۶)
+
+```text
+FIX-1: ESLint استودیو صفر خطا/صفر هشدار شد (antdShim تایپ‌شده بدون any؛ سه import بی‌استفاده حذف شد)
+FIX-2: flutter analyze و تست Dart — import گمشدهٔ design_tokens.g.dart در motion_haptics_test.dart اضافه شد
+FIX-3: interaction_map.py بازتولید شد (رانش قرارداد صفر)
+FIX-4: INV-05 در antdShim (?? 0 → مقدار صریح) و بازتولید crosswalk INV-02/INV-03 پس از commit
+FIX-5: workflowهای perf-budget و lighthouse-three-run — Node 22، مسیر درست lighthouse_login.mjs، بررسی آمادگی API/preview
+TEST: studio lint = 0 · tsc --noEmit = 0 · build = 0 · Vitest 7 فایل/44 تست pass · docs_gate · interaction_map --check · knowledge_map --check
+```
+
+- **علت خطاهای CI:** lint (۶ خطا و ۳۸ هشدار در antdShim/مصرف‌کننده‌ها)، نبود import در تست Dart، کهنه‌بودن نقشهٔ تعامل، ناسازگاری digestهای crosswalk و `?? 0` در Progress، و در دو workflow صدا زدن `lighthouse_login.mjs` از دایرکتوری اشتباه (بعد از `cd ../studio`) با Node 20.
+- **وضعیت:** `flutter analyze` در این محیط اجرا نشد (Flutter SDK نصب نیست)؛ CI سبز شد: studio، docs، client-flutter، client-pinned، live-contract، secret-scan.
+- **پیگیری:** perf-budget حالا ۳ اجرا می‌گیرد و میانه را با آستانه‌های قبلی می‌سنجد؛ هر اجرا قبل از Lighthouse دوباره seed می‌شود و URL باید `/member` باشد. ruff/format بک‌اند هم پاک شد.
+- **تست‌های بک‌اند:** `test_m97_migrations_and_backup` یک import اشتباه `script_head` از `scripts.backup` داشت (تابع در خود فایل تست است) که در بازآرایی `c3ff17f` جا افتاده بود؛ حذف شد و ۵ تست آن فایل پاس شد. اجرای کامل pytest محلی با xdist: ۲۶۴۵ pass، ۲ skip، فقط همان یک خطای import.
+- **Lighthouse:** `CHROME_PATH` در `GITHUB_ENV` تنظیم شد و خطاهای هر مرحله با `::error::` گزارش می‌شوند؛ هر دو workflow سبز شدند.
+
+## ادغام در `main` و به‌روزرسانی صفحهٔ اصلی (۲۰۲۶-۱۲-۱۶)
+
+```text
+CHANGE: README بازتولید نقشهٔ دانش + به‌روزرسانی دادهٔ استودیو (شانزده صفحه، کنترل بومی، باندل تازه) + حذف ردیف کهنهٔ MERGE-PREP/PR #49
+BUILD: npm ci = 0 · npm run build = 0 · vendor-antd حذف · vendor-charts 396.63 / vendor-react 142.42 / vendor-motion 114.38 / vendor-dates 81.87 / index 95.78 / css 57.27 KB
+TEST: tsc --noEmit = 0 · antdShim 11 + uiLibraryGate 3 = 14 pass · knowledge_map.py --check pass · docs_gate pass
+```
+
+- نقشهٔ دانش دوباره ساخته شد (شمارش کنترل‌های Finance/Programs/Shop و ۳۲۹ فایل تست) و بلوک تولیدشدهٔ README به‌روز شد.
+- ردیف «آمادگی ادغام در main» (MERGE-PREP ۲۰۲۶-۱۱-۲۷ / PR #49) از README حذف شد؛ ادغام انجام شد.
+
+## PER-04 — جایگزینی @ant-design/icons با SVG بومی (۲۰۲۶-۱۲-۱۵)
+
+```text
+CHANGE: 29 آیکون @ant-design/icons با کامپوننت SVG بومی در src/components/icons.tsx جایگزین شدند
+BUILD: npm run build = 0 (13.81s) · vendor-antd 829.91 → 814.00 KB (-15.91) · icons chunk 13.04 KB (gzip 4.59)
+TEST: uiLibraryGate 6 + components 8 + login 9 + brandGate 6 = pass · tsc --noEmit = 0
+DEPS: @ant-design/icons از package.json حذف شد؛ NOTICE-THIRD-PARTY.md به‌روز شد؛ REQUIRED در uiLibraryGate به‌روز شد
+```
+
+- **چه تغییر کرد:** `src/components/icons.tsx` تازه با ۲۹ کامپوننت SVG که دادهٔ مسیر را از `@ant-design/icons-svg` می‌گیرند (بدون وابستگی). همهٔ ۹ فایل مصرف‌کننده (`Sidebar`, `AdaptiveNutritionPanel`, `MemberPayments`, `Members`, `Nutrition`, `Programs`, `Finance`, `CheckIn`, `VisualConcepts`) حالا از `./icons` یا `../components/icons` import می‌کنند. `aria-hidden` فقط وقتی آیکون تزئینی است (بدون `aria-label`/`aria-labelledby`) تنظیم می‌شود — همان رفتار antd.
+- **اثر باندل:** `vendor-antd` از ۸۲۹٫۹۱ به ۸۱۴٫۰۰ KB رسید (−۱۵٫۹۱ KB) و آیکون‌ها حالا یک chunk جدا (`icons`، ۱۳٫۰۴ KB gzip ۴٫۵۹) هستند که مستقل cache می‌شود. کاهش بزرگ‌تر نیازمند حذف خودِ `antd` است (بخش پایین).
+- **گیت:** `uiLibraryGate` همچنان ۶/۶ pass؛ `@ant-design/icons` از `REQUIRED` و `NOTICE` و `package.json` حذف شد (آیکون‌ها کنترل نیستند، پس قرارداد Q11 دست‌نخورده می‌ماند).
+- **نکتهٔ مهم (PER-04):** حذف **کامل** `antd` (Select/Modal/Table/Upload/...) برای کاهش واقعی `vendor-antd` (۸۱۴ KB) نیازمند بازنویسی گیت Q11 است، چون آن گیت کنترل‌های چندحالتی را باید از یک کتابخانه بگیرد (ratchet بودجهٔ کنترل دست‌ساز). جایگزینی با کنترل بومی، شمارش کنترل دست‌ساز را بالا می‌برد و گیت را می‌شکند. این یک تصمیم معماری است، نه یک refactor ساده، و به تأیید صریح مالک برای بازنویسی Q11 نیاز دارد. تا آن زمان، `antd` در باندل می‌ماند.
+- **Lighthouse:** در این محیط Chrome/Lighthouse نصب نیست (بدون root). دستور برای CI/ماشین دارای Chrome: بیلد + `vite preview` + `node tools/audit/lighthouse_login.mjs` سپس ۳ اجرای Lighthouse روی `http://127.0.0.1:4173/member` (اعداد قبلی: perf 0.71–0.74، LCP 2.48–2.70s، TBT 1145–1546ms، CLS 0.0). با تغییر فقط آیکون‌ها انتظار بهبود قابل‌اندازه‌گیری نیست؛ بهبود واقعی پس از حذف `antd` اندازه‌گیری می‌شود.
+
+## PER-04 start — سبک‌کردن اولین رندر `/member` (۲۰۲۶-۱۲-۱۵)
+
+```text
+CHANGE-1: MemberSecurity (نشست‌های دستگاه) از import ایستا به lazy در App.tsx تبدیل شد
+CHANGE-2: LiquidGlass نقشهٔ جابه‌جایی (canvas تا ۳۶۰k پیکسل) از paint() همزمان در useEffect به requestIdleCallback (fallback setTimeout) منتقل شد
+BUILD: npm run build = 0 (20.21s) · entry chunk 100.63 → 95.77 KB (gzip 30.12 → 29.12) · vendor-antd بدون تغییر 829.91 KB
+TEST: memberSecurity 3 + memberAccountPage 8 + memberAccount 6 + login 9 + components 8 = pass
+LIGHTHOUSE: Chrome/Lighthouse در این محیط نیست (بدون root)؛ اعداد قبلی از audit: perf 0.71–0.74، LCP 2.48–2.70s، TBT 1145–1546ms، CLS 0.0 (۳ اجرا، authenticated /member). اندازه‌گیری بعد نیازمند اجرای دوبارهٔ lighthouse_login.mjs در CI یا ماشین دارای Chrome است.
+```
+
+- **چه تغییر کرد:** (۱) `MemberSecurity` که روی صفحهٔ خانهٔ عضو رندر می‌شد و `DeviceSessions` (درخواست فهرست نشست‌ها) را با خود می‌آورد، حالا یک chunk تنبل جدا (`MemberSecurity-*.js`) است و پس از اولین رندر بارگذاری می‌شود. (۲) در `LiquidGlass`، تولید نقشهٔ جابه‌جایی که تا ۳۶۰k پیکسل canvas همزمان می‌ساخت و main thread را روی صفحهٔ عضو (۳–۴ سطح شیشه‌ای) بلاک می‌کرد، حالا روی `requestIdleCallback` (با fallback `setTimeout`) اجرا می‌شود؛ `ResizeObserver` همچنان resize را می‌گیرد. فیلتر جابه‌جایی ممکن است یک فریم بعد ظاهر شود، اما layout تغییر نمی‌کند (CLS دست‌نخورده).
+- **اندازه‌گیری:** باندل ورودی `/member` از ۱۰۰.۶۳ به ۹۵.۷۷ KB (gzip ۳۰.۱۲ → ۲۹.۱۲) رسید. `vendor-antd` (۸۲۹.۹۱ KB) دست‌نخورده ماند چون هنوز هیچ import antd جدیدی حذف نشد؛ کاهش واقعی vendor antd (هدف PER-04) به یک کار جداگانه نیاز دارد (حذف antd از کامپوننت‌های کارکنان یا جایگزینی با معادل بومی).
+- **محدودیت:** امتیاز Lighthouse (perf/TBT/LCP) در این محیط قابل اندازه‌گیری نیست (Chrome/Lighthouse نصب نیست و دسترسی root نداریم). عدد perf=71 هنوز ادعا نمی‌شود بهبود یافته است؛ برای تأیید باید `lighthouse_login.mjs` + ۳ اجرای Lighthouse روی `/member` در ماشین دارای Chrome تکرار شود.
+- **اقدام بعدی:** (الف) اجرای Lighthouse در CI/ماشین دارای Chrome برای perf بعد؛ (ب) کاهش vendor antd با حذف `@ant-design/icons` از Sidebar (۱۳ آیکن) و دیگر صفحات، یا جایگزینی `Popconfirm`/`Segmented`/`Table` با معادل بومی در کامپوننت‌های کارکنان.
+
 > این فایل **خلاصهٔ جاری برای ادامهٔ کار** است، نه آرشیو گفتگو و نه منبع نهایی وضعیت محصول. پیش از فشرده‌سازی context یا پایان هر کار معنادار، همین snapshot را جایگزین/به‌روز کن؛ تاریخچه را با انباشت transcript طولانی نکن.
+
+## Wave 4.4 (T-36/T-37/T-38) — parity حرکت فلاتر، لندینگ عمومی، WebGPU با fallback و بودجه (۲۰۲۶-۱۲-۱۵)
+
+```text
+T-36: DONE — motion.tiers مشترک (T1=150/T2=250/T3=340ms)؛ gen_flutter_theme → MpMotionTiers؛ MpMotion.tier/MpMotionTier در motion.dart؛ AppShell بدون میلی‌ثانیهٔ دستی
+T-37: DONE — /welcome عمومی و lazy: یک hero + یک CTA + سه proof؛ امضای صفحه HeroShader؛ BrandLockup glow={false}؛ لینک «صفحهٔ اصلی» در Login
+T-38: DONE — WebGPU داخلی فقط یک فریم ثابت 640×360؛ fallback ایستای همیشه‌حاضر؛ بدون حلقه/rAF؛ بدون dependency تازه (vgpu نه)
+BUILD: npm run build = 0 (20.12s) · Landing chunk 5.29KB (gzip 2.64KB) · index 100.29→100.63KB · CSS 54.91→56.35KB
+TEST: 640 pass / 15 skip در دو shard (325+5 و 315+10) · docs_gate pass · knowledge map بازتولید شد · gen_flutter_theme --check pass
+FLUTTER: Dart tests اضافه شدند ولی اجرا نشدند (Flutter SDK در این محیط نیست) · gen_flutter_theme --check pass
+VISUAL DELTA: صفحهٔ عمومی /welcome تازه + لینک «صفحهٔ اصلی» در Login؛ فلاتر: مقیاس آیکون تب 200→150ms (T1)
+```
+
+- **T-36 (parity حرکت):** `motion.tiers` در `mp-app/shared/design-tokens.json` منبع مشترک رده‌های `T1/T2/T3` است؛ وب `MOTION_TIERS` و فلاتر `MpMotionTiers` تولیدشده از همان JSON هستند. `mp-app/client/lib/core/motion.dart` حالا `enum MpMotionTier { t1, t2, t3 }` و `MpMotion.tier(context, tier)` دارد که در `MediaQuery.disableAnimations` مقدار صفر برمی‌گرداند. `AppShell` ترنزیشن تب/نشانگر را از T2 و مقیاس آیکون را از T1 می‌گیرد (۲۰۰→۱۵۰ms، تغییر بصری عمدی). `motion-spec.md` هم رده‌ها را ثبت کرد. تست‌های Dart در `design_tokens_generated_test.dart` و `motion_haptics_test.dart` به‌روز شدند اما **اجرا نشدند** چون Flutter SDK در این محیط نیست.
+- **T-37 (لندینگ):** `mp-app/studio/src/pages/Landing.tsx` در مسیر `/welcome` (lazy در `App.tsx`) با یک `h1`، یک CTA «ورود به حساب» → `/login` و سه proof کددار (ورود OTP، حضور QR، روند پیشرفت). صفحه قیمت/عدد/آمار ادعایی ندارد. یک امضای بصری: `HeroShader`؛ نشان هدر `BrandLockup glow={false}`. تست `tests/landing.test.tsx` (۵ تست) شامل axe با نقض = ۰. لینک متنی «صفحهٔ اصلی» در Login اضافه شد.
+- **T-38 (WebGPU):** `src/components/landing/HeroShader.tsx` فقط با `navigator.gpu` و وقتی `prefers-reduced-motion` خاموش است اجرا می‌شود؛ بوم ۶۴۰×۳۶۰، یک فریم ثابت، یک draw call، شیدر ≤۲۰۴۸ کاراکتر، بدون `requestAnimationFrame`/حلقه. رنگ شیدر از `gradient.brand` توکن مشترک می‌آید. fallback ایستا همیشه در DOM است و تا آماده‌شدن فریم بوم پنهان است؛ خطا یا نبود adapter ⇒ همان fallback. هیچ dependency تازه‌ای (vgpu نه) اضافه نشد.
+- **بودجهٔ اندازه (build قبل/بعد همین نشست):** چانک `Landing` ۵٫۲۹KB (gzip ۲٫۶۴KB)؛ ورودی `index` ۱۰۰٫۲۹→۱۰۰٫۶۳KB (gzip ۳۰٫۰۳→۳۰٫۱۲)؛ CSS ۵۴٫۹۱→۵۶٫۳۵KB (gzip ۱۱٫۴۳→۱۱٫۷۱) به‌خاطر کلاس‌های تازهٔ صفحه.
+- **دیده نشد:** `/welcome`، لینک «صفحهٔ اصلی» در Login، ظاهر fallback و اجرای واقعی WebGPU در مرورگر بازبینی نشدند. `flutter test` اجرا نشد (SDK نبود). فقط build، vitest، `gen_flutter_theme --check` و اسکن‌ها سنجیده شدند.
+- **اقدام بعدی:** بازبینی بصری مرورگر برای Wave 4.1–4.4؛ هم‌سان‌سازی `motion.slow` (۴۵۰ms) با T3 (۳۴۰ms) نیاز به تصمیم و تغییر گیت G52 دارد؛ بدهی ممیزی قبلی (`PER-04`=71، `COR-02/03`، `QUA-05`) باز است.
+
+## Wave 4.3 (T-31/T-32/T-33) — شمارندهٔ KPI، سه سطح ارتفاع، رده‌های حرکت (۲۰۲۶-۱۲-۱۵)
+
+```text
+T-31: DONE — KpiCard count-up داخلی (rAF، T3) فقط برای عدد واقعی؛ null ⇒ «نامعلوم» بدون rAF؛ reduced ⇒ عدد نهایی
+T-32: DONE — .mp-surface/.mp-surface-raised/.mp-surface-overlay در index.css؛ KpiCard + placeholder داشبورد روی raised
+T-33: DONE — MOTION_TIERS (T1=0.15/T2=0.25/T3=0.34) + tier()؛ حذف duration/ease دستی از .tsx محصول
+GATE: G52 حالا ۶ تست (منبع T1/T2/T3 + اسکن duration/ease) · جهش M124 قرمز شد (۰ failed ⇒ ۱ failed)
+BUILD: npm run build = 0 (22.29s) · TEST: ۶۳۳ pass / ۱۵ skip در دو shard (۳۲۳+۳۱۰) · docs_gate pass · knowledge map بازتولید شد
+VISUAL DELTA: کارت‌های KPI سایهٔ raised + مرز بنفش گرفتند؛ T1 ۱۲۰→۱۵۰ms، T2 ۲۸۰→۲۵۰ms، نوار ارزیابی اعضا ۵۰۰→۳۴۰ms؛ اسکن CheckIn همان ۲٫۸s
+```
+
+- **T-31 (KPI count-up):** `KpiCard` با `useCountUp` داخلی (بدون وابستگی تازه؛ `requestAnimationFrame` + easing) از ۰ تا مقدار واقعی می‌شمارد و مدت را از `motionPreset.tier("T3")` می‌گیرد. `value === null` هرگز شمارنده را شروع نمی‌کند («نامعلوم») و در `prefers-reduced-motion` عدد نهایی بی‌انیمیشن است. تست‌های `components.test.tsx`: null بدون rAF، شمارش تا «۴۲»، و reduced فوری.
+- **T-32 (سه سطح ارتفاع):** کلاس‌های `.mp-surface` (`bg-surface-base`، بدون سایه)، `.mp-surface-raised` (`bg-surface-raised` + `shadow-raised`) و `.mp-surface-overlay` (`bg-surface-overlay` + `shadow-overlay`) در `index.css`؛ هر کدام فقط یک پروفایل سایه و مرز `stroke-subtle`. `KpiCard` و placeholder بارگذاری Dashboard از `mp-surface-raised` استفاده می‌کنند. تست ساختاری در `design-tokens.test.ts`. **تست بصری قبل/بعد در مرورگر انجام نشد.**
+- **T-33 (رده‌های حرکت):** `MOTION_TIERS` منبع یکتای مدت/منحنی است (`T1=0.15`، `T2=0.25`، `T3=0.34`) و `DURATION` alias آن‌هاست؛ `MotionPreset.tier(name)` در reduced `{duration: 0}` می‌دهد. `CheckIn` اسکن را از `SCAN_LOOP` می‌گیرد، `Members` نوار امتیاز را از `tier("T3")`، و hover کارت KPI از `tier("T1")`. `duration`/`ease` عددی دستی از `.tsx` محصول (به‌جز `duration: 0` در شاخهٔ reduced) صفر شد؛ VisualConcepts (آزمایشگاه طراحی) خارج از اسکن است.
+- **⚠ محدودیت هم‌سان‌سازی توکن:** `motion.slow` در `design-tokens.json` برابر ۴۵۰ms است، اما `T3` روی ۰٫۳۴s ماند چون تست G52 سقف `DURATION.page ≤ 0.4s` را نگه می‌دارد؛ این ناهم‌خوانی در `DESIGN.md` §۵ ثبت شد. تغییر T1/T2 از ۱۲۰/۲۸۰ به ۱۵۰/۲۵۰ms هم‌سان‌سازی با `motion.fast`/`motion.base` بود و تغییر بصری عمدی محسوب می‌شود.
+- **شاهد:** `tests/motionRespectGate.test.ts` (G52، ۶ تست) + `tests/design-tokens.test.ts` (۱۵ تست) + `tests/components.test.tsx` (۸ تست). جهش M124 (برگرداندن `duration: 0.5` در Members) گیت را قرمز کرد (۱ failed از ۶)، سپس برگشت.
+- **دیده نشد:** شمارش KPI، سایهٔ کارت‌ها و تغییر سرعت حرکت در مرورگر بازبینی نشد؛ فقط build، تست‌ها و اسکن استاتیک سنجیده شدند.
+- **اقدام بعدی:** Wave 4.4 (اختیاری/فاز ۵) — T-36 (parity فلاتر motion)، T-37 (landing hero)، T-38 (WebGPU)؛ نیازمند تصمیم/بودجهٔ جدا.
+
+## Wave 4.2 (T-30/T-34) — وردمارک ورود، دسترس‌پذیری و کاهش حرکت (۲۰۲۶-۱۲-۱۵)
+
+```text
+T-30: DONE — src/components/brand/BrandWordmark.tsx + Login.tsx (کد داخلی؛ TechText vendor نشد)
+T-34: DONE — aria-label="Muscle Paradise" · کنتراست ۱۵٫۸۵:۱ · reduced-motion ساکن · axe ورود = ۰ نقض
+GATE: G56 به ۶ تست رسید (منبع و aria-label + intro یک‌بار/hover/reduced) · جهش M123 قرمز شد
+BUILD: npm run build = 0 (19.56s) · TEST: ۶۲۶ pass / ۱۵ skip در دو shard (۳۱۸+۳۰۸) · docs_gate pass · knowledge map بازتولید شد (۵۶ دروازه)
+VISUAL DELTA: Login حالا وردمارک «MUSCLE PARADISE» زیر نشان دارد؛ درخشش نشان در Login خاموش شد (یک امضا)
+```
+
+- **چه ساخته شد:** `mp-app/studio/src/components/brand/BrandWordmark.tsx` — امضای صفحهٔ ورود با SVG دو لایه (متن توپر + outline خط‌چین). ورود یک‌باره ۴۵۰ms با `opacity`/`translateY` است و outline روی hover در ۲۵۰ms روشن می‌شود؛ همهٔ زمان‌ها در `.mp-wordmark*` در `src/styles/liquid-glass.css` است. `Login.tsx` آن را زیر `BrandMark` نشان می‌دهد.
+- **⚠ انحراف از T-30 (مجوز):** T-30 `TechText` را از `DavidHDev/react-bits` با فرض MIT می‌خواست. مجوز واقعی upstream (commit `c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3`) «MIT + Commons Clause» و غیر OSI است؛ سیاست `NOTICE-THIRD-PARTY.md` فقط OSI را می‌پذیرد. پس همان رفتار با کد داخلی ساخته شد و در `NOTICE-THIRD-PARTY.md` ثبت شد. اگر مالک Commons Clause را بپذیرد، جایگزینی با TechText یک تغییر کوچک است.
+- **T-34:** `role="img"` + `aria-label="Muscle Paradise"`، بدون tab stop؛ رنگ `--m-ink` روی `--m-bg` کنتراست ۱۵٫۸۵:۱ (محاسبهٔ خطی). در `prefers-reduced-motion` هوک `useMotionPreset` متن ساکن «MUSCLE PARADISE» را بدون SVG و انیمیشن نشان می‌دهد و CSS هم انیمیشن/ترنزیشن را خاموش می‌کند. تست axe روی فرم ورود بدون نقض است.
+- **⚠ تغییر بصری عمدی:** Login حالا وردمارک دارد؛ برای «یک امضای در صفحه» (T-35) درخشش مارک در Login با `BrandMark glow={false}` خاموش شد (سایدبار/هدر عضو تغییری نکردند). ثبت در `DESIGN.md` §۱٫۶.
+- **شاهد:** دو تست تازه در `tests/brandGate.test.ts` (G56، حالا ۶ تست) + سه تست در `tests/login.test.tsx` (نام دسترس‌پذیر، حالت عادی/reduced، axe). جهش M123 (حذف شرط `reduced` از `BrandWordmark`) دستی اجرا و قرمز شد، سپس برگشت.
+- **دیده نشد:** ظاهر وردمارک و intro/hover در مرورگر بازبینی نشد؛ فقط build، تست‌ها و کنتراست محاسباتی سنجیده شدند.
+- **اقدام بعدی:** Wave 4.3 — T-31 (KPI count-up با `null` ⇒ «نامعلوم»)، T-32 (سه سطح elevation)، T-33 (motion tiers).
+
+## Wave 4.1 (T-28/T-29/T-35) — یک نشان، کپی پاک، قانون یک امضا (۲۰۲۶-۱۲-۱۴)
+
+```text
+T-28: DONE — src/components/brand/BrandMark.tsx (BrandMark + BrandLockup) · سه سطح: Login/Sidebar/App
+T-29: DONE — کارت «همه‌چیز فعال است / داده‌ها زنده به‌روز می‌شوند» از Sidebar حذف شد
+T-35: DONE — قانون در DESIGN.md §۱٫۲ + AGENTS.md گام ۵ + .github/pull_request_template.md
+GATE: G56 BRAND_SINGLE_SOURCE (brandGate.test.ts، ۴ تست) · جهش M122 (بازگرداندن MP) قرمز شد
+BUILD: npm run build = 0 (10.62s) · TEST: ۶۲۱ pass / ۱۵ skip در دو shard · docs_gate pass · knowledge map بازتولید شد (۵۶ دروازه)
+VISUAL DELTA: کاشی برند سایدبار «MP» روی bg-primary/20 → صاعقه روی گرادیان برند (۴۰px، نام/زیرنویس همان)
+```
+
+- **چه ساخته شد:** `mp-app/studio/src/components/brand/BrandMark.tsx` — `BrandMark` (علامت تنها، اندازه‌های `sm` ۳۶ / `md` ۴۰ / `lg` ۵۶) و `BrandLockup` (علامت + نام + زیرنویس). شکل (صاعقه)، گرادیان برند و درخشش یک‌جا شدند: گرادیان از سه فایل JSX به `.mp-brand-mark` در `src/styles/liquid-glass.css` رفت. مصرف‌کننده‌ها: `Login.tsx` (`lg`)، `Sidebar.tsx` (`BrandLockup`)، `App.tsx` هدر عضو (`sm`). `BoltIcon` محلی و `ThunderboltFilled` حذف شدند.
+- **T-29:** کاشی پایین سایدبار می‌گفت «همه‌چیز فعال است» و «داده‌ها به‌طور زنده به‌روز می‌شوند». هیچ منبعی این را نمی‌سنجید و اپ وب‌سوکت ندارد؛ حذف شد (نه بازنویسی). فهرست عبارت‌های ممنوعِ `BANNED_COPY` در گیت است، پس بازگشتش قرمز می‌شود.
+- **T-35:** قانون «یک امضای بصری در هر صفحه» از DESIGN.md §۱٫۲ به `AGENTS.md` (گام ۵) و چک‌لیست PR رفت؛ چک‌لیست در UI می‌پرسد «نام امضا چیست؟ اگر دو است، دومی حذف شد» و ثبت تغییر بصری عمدی را الزام می‌کند.
+- **شاهد:** `mp-app/studio/tests/brandGate.test.ts` (G56، ۴ تست) کلاس `mp-brand-mark` را فقط در کامپوننت و CSS می‌پذیرد، `>MP<`/`ThunderboltFilled` را صفر می‌خواهد و سه سطح را می‌شمارد. جهش M122 (برگرداندن `<div>MP</div>` به سایدبار) دستی اجرا و **قرمز** شد، سپس برگشت.
+- **⚠ تغییر بصری عمدی:** کاشی برند سایدبار پیش‌تر حرف «MP» با `bg-primary/20` و `shadow-glow` بود؛ حالا صاعقه روی گرادیان برند است. اندازه ۴۰px، نام و زیرنویس عیناً حفظ شدند. در ورود و هدر عضو فقط تکرار گرادیان از JSX حذف شد؛ صاعقهٔ antd با SVG صاعقه جایگزین شد (شکل مشابه، نه پیکسل‌به‌پیکسل یکسان). ثبت در `DESIGN.md` §۱٫۵ و §۷.
+- **دیده نشد:** ظاهر سه سطح در مرورگر بازبینی نشد؛ فقط build و تست‌ها سنجیده شدند.
+- **اقدام بعدی:** Wave 4.2 — T-30 (wordmark در Login، نیاز به `TechText` vendored) و T-34 (a11y/reduced-motion wordmark).
+
+## Wave 4.0 (T-26/T-27) — قرارداد طراحی + یکسان‌سازی توکن (۲۰۲۶-۱۲-۱۴)
+
+```text
+T-26: DONE — mp-app/studio/DESIGN.md (۱۰ بخش) + mp-app/studio/preview.html + لینک در AGENTS.md/README
+T-27: DONE — emerald-* = 0 · رنگ خام Tailwind 122 → 83 · سقف G54 پایین آمد
+BUILD: npm run build = 0 · TEST: design-tokens + rawPaletteGate = 15/15 · flutter tokens --check = pass
+VISUAL DELTA: success از بنفش (#C084FC) به سبز (#34D399) رفت — ۲ نقطه (toast, Shop badge)
+```
+
+- **چه ساخته شد:** `mp-app/studio/DESIGN.md` قرارداد استودیو است (سطوح، رنگ، تایپ/فاصله، حرکت، تعامل، لحن، RTL/a11y، مرز فنی، تعریف انجام‌شده) و `mp-app/studio/preview.html` همان توکن‌ها را از `mp-app/shared/design-tokens.json` **import** می‌کند؛ عدد دستی در صفحه نیست، پس سند کهنه نمی‌شود. `AGENTS.md` (گام ۵) و `mp-app/studio/README.md` خواندن آن را الزام می‌کنند.
+- **توکن تازه (نسخهٔ ۱٫۱٫۰):** `surfaceBase/Raised/Overlay`، `strokeSubtle/Strong`، `success/Soft/Deep/Pale`، `gradient.brand/accent`، `elevation.raised/overlay`. در Tailwind: `surface-base|raised|overlay`، `stroke-subtle|strong`، `success.*`، `shadow-raised|overlay`، `brand-radial`/`accent-radial`/`shimmer`.
+- **چه چیزی حذف شد:** نام `emerald-radial` (با پالت بنفش نمی‌خواند) و ۵ مقدار سبزِ پالت قدیم + یک `#f3f6f8` از `src/styles/index.css`. کلاس‌های `emerald-200/300/400/500` در ۱۶ فایل با `success-pale/soft`/`success`/`success-deep` عوض شدند؛ مقدار رنگ عیناً همان قبلی است، پس D-6 (حفظ پالت) دست‌نخورده ماند. `primary`/`accent`/`danger`/`warning`/`info` هیچ تغییر نکردند.
+- **⚠ یک تغییر بصری عمدی (اصلاح ادعای قبلی):** گزارش اول این موج گفت «ظاهر بدون تغییر ماند»؛ این برای ۳۹ کلاس `emerald-*` درست بود، اما برای نام `success` نه. در `tailwind.config.js` نسخهٔ ۱٫۰٫۰، `success` به `primaryLight` (`#C084FC`، **بنفش**) alias شده بود. با آبجکت‌شدن `success.*`، آن دو نقطهٔ قدیمی سبز شدند: (۱) توست موفقیت در `src/components/Feedback.tsx:60` (مرز/زمینهٔ بنفش → سبز)، (۲) badge وضعیت تأیید در `src/pages/Shop.tsx:502` (متن بنفش → سبز). سبز انتخاب شد چون ۳۹ نقطهٔ موفقیتِ دیگر از قبل سبز بودند؛ مقدار بنفش برای نام «success» نادرست بود. ثبت‌شده در `mp-app/shared/design-tokens.json` (`_visual_delta`)، `mp-app/studio/DESIGN.md` §۱٫۴ و §۳، و §۱۳-۵ همین TODO. اگر مالک ظاهر بنفش را بخواهد، برگشت یک تغییر کوچک است: یک توکن بنفش تازه + بازگرداندن همان دو نقطه.
+- **گیت:** `PINNED_TOTAL` در `tests/rawPaletteGate.test.ts` از ۱۲۲ به **۸۳** آمد (ratchet فقط پایین می‌رود). بدهی باقی‌مانده: ۸۳ کلاس `rose`/`amber`/`red`/`sky`/`green` که تبدیلشان تغییر معنایی دارد و در T-27 عمداً انجام نشد.
+- **سند بالادستی:** بند ۷ `docs/MuscleParadise/design/DESIGN.md` که «shadcn/ui» می‌گفت با واقعیت (Ant Design 5) هم‌سو شد.
+- **سنجش واقعی:** `npm ci` + `npm run build` (exit 0)، `vitest` روی دو تست توکن/پالت (۱۵/۱۵ pass)، `python3 scripts/gen_flutter_theme.py --check` pass. **دیده نشد:** `preview.html` در مرورگر باز نشد؛ فقط build و import بررسی شد.
+- **اقدام بعدی:** Wave 4.1 — T-28 (`BrandMark`)، T-29 (کپی)، T-35 (قانون ۱ امضا). T-36 (parity فلاتر) به `motion.dart` نیاز دارد.
+
+## PER-04/PER-05 روی `/member` با نشست واقعی — overall 85.6، G3 pass (۲۰۲۶-۱۲-۱۴)
+
+```text
+PER-04: fail — performance=71 میانهٔ ۳ اجرا (هدف ≥90)، LCP=2.5s، TBT=1374ms، lighthouse=13.8.0
+PER-05: pass — CLS=0.0 (هدف ≤0.1)
+PERFORMANCE: 70 (قفلِ not_run) → 95 · OVERALL: 83.1 → 85.6 FINAL · G3: fail → pass
+G1 pass · G2 pass · G3 pass · G4 pass · G5 pass (delta=-8.5) · G6 pass
+```
+
+- **مسیر انتخابی:** بین `PER-04/05` و `COR-02/03`، `PER` ارزان‌تر بود چون در `run_audit.py` کامل پیاده شده؛ `COR-02` (mutation) و `COR-03` (schemathesis) فقط `not_run` سخت‌کد شده‌اند و پیاده‌سازی ندارند.
+- **چرا سقف ۷۰ برداشته شد:** `compute_scores` هر دامنه‌ای را که یک check با وضعیت `not_run` دارد روی ۷۰ می‌بندد. با اندازه‌گیری واقعی هر دو check عدد گرفتند (یکی pass، یکی fail) و همین قفل برداشته شد. **PER-04 هنوز fail است** و یافتهٔ `AUD-PER-001` معتبر می‌ماند؛ pass شدن G3 از میانهٔ وزن‌ها می‌آید، نه از سبز شدن PER-04.
+- **چه سنجیده شد:** بیلد واقعی Studio (`npm run build`)، API واقعی روی SQLite موقت، `vite preview` با `MP_API_TARGET`، نشست OTP با `lighthouse_login.mjs` (`me=200`)، سپس ۳ اجرای Lighthouse روی `http://127.0.0.1:4173/` که در `http://127.0.0.1:4173/member` نشست. شاهد: `artifacts/lighthouse.json`، `lighthouse-run.json` (`mode=authenticated`)، `lighthouse-run{1,2,3}.json`.
+- **محیط:** این ماشین Chrome و فونت نداشت. Chrome 159 و lighthouse 13.8.0 دانلود شدند، کتابخانه‌های X/NSS/glib از deb به `/tmp/mp-sys` باز شد و `FONTCONFIG_FILE` به یک config با فونت‌های DejaVu/Liberation اشاره کرد. **بدون فونت، Chrome هنگام رندر این اپ `SIGABRT` می‌داد** و Lighthouse با `NO_FCP`/`Connection closed` تمام می‌شد — همان چیزی که در تلاش‌های اول `not_run` می‌ماند. این نصب‌ها در workspace نیستند و در نشست بعد باید تکرار شوند.
+- **اعداد این ماشین:** perf 0.71–0.74 در هر ۳ اجرا، TBT 1145–1546ms، CLS=0 در هر ۳ اجرا. رانر CI می‌تواند سریع‌تر باشد؛ این عدد اندازه‌گیری همین ماشین است.
+- **اقدام بعدی:** `PER-04` برای رسیدن به ۹۰ به کاهش vendor (antd 830KB) یا سبک‌کردن اولین رندر `/member` نیاز دارد. `quality=70` هنوز با `QUA-05` (SonarQube/container، بدون docker) قفل است و `correctness=70` با `COR-02/03`.
+
+## DAT-03/DAT-04 با دادهٔ واقعی — سه N+1 رفع شد، data=100 (۲۰۲۶-۱۲-۱۴)
+
+```text
+DATA SUFFICIENCY: pass — ۱۸/۱۸ بررسی (۴۰ عضو، ۱۷ حرکت، ۲۸۸ ردیف حرکت برنامه، ۱۹۷ بازخورد ست، ۴ اندازه‌گیری JP7، ۲۳۵ چک‌این)
+DAT-03: pass — repeated_select_shapes=0 روی ۱۰ درخواست عضو (بودجهٔ تکرار ≥۴)
+DAT-04: pass — over_budget=0/10، بیشترین queries=9 (بودجه ۱۲)
+DATA: 95.5 → 100 · OVERALL: 82.5 → 83.1 FINAL · G3 همچنان fail (<85)
+```
+
+- **رفع، نه فقط گزارش:** سه N+1 واقعیِ دور قبل در کد محصول بسته شدند. `list_classes` شمارش `class_bookings` را با یک `GROUP BY class_id, status` می‌گیرد (نه دو `count(*)` در حلقه). `weekly_volume_report` حرکاتِ بازخورد را که در هفتهٔ جاری نیستند با یک `IN (...)` می‌خواند (نه `db.get` در حلقه). `list_member_programs` هفته‌ها و حرکات را با `selectinload(WorkoutProgram.weeks).selectinload(ProgramWeek.exercises)` بارگذاری می‌کند.
+- **سنجش:** `tests/integration/test_classes_finance.py` + `test_m45_programs_list.py` + `test_m48_volume_api.py` = ۱۵ تست pass؛ `py_compile` پاس؛ `ruff` روی دو فایل تغییرکرده تنها یک یافتهٔ از قبل موجود و بی‌ربط (`FURB162` در `programs/service.py:663`) دارد که تغییر داده نشد.
+- **اثر روی overall:** `data` از 95.5 به **100** رفت و overall از 82.5 به **83.1** (FINAL). `G1 pass · G2 pass · G3 fail · G4 pass · G5 pass · G6 pass`.
+- **ادامه:** G3 با اندازه‌گیری `PER-04/05` پاس شد؛ بخش بالای همین فایل را ببین.
+
+- **علت اصلاح:** نسخهٔ قبلی probe روی دیتابیس تازه با یک عضو اجرا می‌شد؛ با چند ردیف، N+1 دیده نمی‌شد و «بودجهٔ کوئری» بی‌معنا پاس می‌شد. آن pass معتبر نبود.
+- **کار تازه:** `tools/audit/query_probe.py` پیش از بالا آمدن API مجموعهٔ دادهٔ غیرساده می‌سازد (با ORM خود پروژه): ۴۰ عضو، حرکت‌های کتابخانه با شناسهٔ `LIBRARY`، یک برنامهٔ قبلی + برنامهٔ فعلی ۴ هفته‌ای (۵۴ ردیف حرکت)، ۸۰ بازخورد ست (۴۰ در ۷ روز اخیر و ۴۰ در ۷ روز قبل)، ۴ اندازه‌گیری JP7، ۳ ارزیابی ۱۴ دامنه، ۳ اشتراک، ۴۰ چک‌این برای عضو هدف و ۱۹۵ چک‌این دیگر، ۸ کلاس با رزرو.
+- **گیت کفایت داده:** آستانهٔ تعداد ردیف‌ها (`MIN_DATA`) + بررسی پاسخ مسیرهای داده‌محور (گزارش حجم باید ≥۳ گروه عضلانی بدهد، آمادگی باید محاسبه شود، روند JP7 نباید `insufficient_measurements` باشد، فهرست برنامه‌ها ≥۲، تاریخچهٔ چک‌این ≥۲۰، کلاس‌ها ≥۶، کتابخانه ≥۱۷). اگر یکی رد شود ⇒ `data_sufficient=false` و `DAT-03`/`DAT-04` **fail** می‌شوند (نه pass و نه not_run) با finding سطح `blocks-release`.
+- **سه بریچی که دور قبل پیدا شد:** `GET /api/v1/classes` = ۲۲ کوئری (شمارش `class_bookings` برای هر کلاس)، `GET /api/v1/programs/member/{id}` = ۱۲ کوئری (تکرار شکل `program_exercises` در چرخهٔ هفته‌ها)، `GET /api/v1/programs/member/{id}/volume` = ۵۸ کوئری (`select ... from exercises` برای هر ردیف بازخورد).
+- **محدودیت باقی‌مانده:** دادهٔ seed ساختگی و قطعی است، نه دادهٔ تولیدی؛ N+1 وابسته به حجم ردیف داخل همان محدوده سنجیده می‌شود و مقیاس ۴۰۰ کاربر شبیه‌سازی نمی‌شود.
+
+## UX-03 — گیت منبع، واقعی و سخت‌گیرانه + رفع بنر (۲۰۲۶-۱۲-۱۴)
+
+```text
+UX-03: pass — 46/46 بررسی منبع (۱۵ صفحه + ریشهٔ اپ)
+PHASE-7: UX-01 pass · UX-02 pass · UX-03 pass · UX-04 pass  → ux=100
+OVERALL (بازحساب از checks ذخیره‌شدهٔ audit-2026-12-10): 78.6 · G3 همچنان fail (<85)
+```
+
+- **سخت‌گیری دوم (آخرین):** «در حال» فقط وقتی شمرده می‌شود که همان صفحه دادهٔ ناهمگام بگیرد (`await` واقعی در صفحه، یا `.when(loading: ...)` یک provider) و نشانهٔ نمایش داشته باشد؛ «خطا» فقط وقتی داخل مسیر خطای واقعی است: بدنهٔ `catch`/`on Type` یا هندلر `error:` در `.when(...)`. کلمهٔ خطا که فقط تعریف یا نمایش داده شود (بدون handler) پاس نمی‌شود. `_handled_regions()` و `_span()`/`_to_comma()` این بدنه‌ها را با تطبیق آکولاد/پرانتز بیرون می‌کشند؛ تست عددی هر دو حالت (منفی/مثبت) اجرا شد.
+- **رفع تنها شکست واقعی:** `home_page.dart` — `_SubscriptionBanner` هندلر `error:` قبلاً `SizedBox.shrink()` برمی‌گرداند؛ یعنی وقتی دریافت اشتراک شکست می‌خورد، عضو هیچ پیامی نمی‌دید. حالا بنر متن «دریافت وضعیت اشتراک ناموفق بود» + علت خطا و دکمهٔ «تلاش دوباره» (`ref.invalidate(myMembershipsProvider)`) نشان می‌دهد؛ حالت `loading` هم نشانگر بارگذاری شد. بعد از این تغییر فاز ۷ دوباره اجرا شد: `46/46` و UX-03 **pass**.
+- **اصلاح نشانه:** «ناموفق» به `_FLUTTER_ERROR` اضافه شد، چون متن خطای واقعی همین صفحات («دریافت … ناموفق بود») با `خطا`/`error` تطبیق نمی‌خورد و دو صفحه را بی‌دلیل رد می‌کرد (`bodycomp`, `wallet`).
+
+- **چرا قبلاً not_run بود:** `tools/audit/run_audit.py` مقدار `UX-03` را سخت‌کد `not_run`/`flutter-surface-unavailable` داشت و هیچ بررسی‌ای انجام نمی‌شد. `flutter analyze` و اجرای ویجت واقعاً به SDK گوگل نیاز دارند (نه در این محیط، نه در CI؛ `tree-sitter-dart` هم در CI نیست).
+- **راه واقعی‌شدن بدون SDK:** تابع `flutter_surface_checks()` در فاز ۷ با stdlib روی درخت منبع اجرا می‌شود: (۱) ریشهٔ اپ (`lib/main.dart`) باید `Locale('fa'` + `supportedLocales` + `TextDirection.rtl` داشته باشد؛ (۲) هر `lib/features/**/*_page.dart` باید حالت «در حال» روی یک fetch واقعی، حالت خطا داخل یک هندلر واقعی و متن فارسی داشته باشد (شرط دقیق در بند بالا). یافته‌ها با `file_ev` در `ux` ثبت می‌شوند و artifact در `artifacts/flutter-surface.json` نوشته می‌شود.
+- **صداقت گیت:** این تحلیل **سطح منبع** است، نه `flutter analyze` و نه اجرای ویجت؛ همین محدودیت در `detail` مانده: `flutter analyze and widget run NOT_RUN (no Flutter SDK)`.
+- **کامنت‌ها پاس نمی‌کنند:** `_strip_dart_comments()` قبل از تطبیق، کامنت‌های `//` و `/* */` (تودرتو) را حذف می‌کند و رشته‌ها را نگه می‌دارد؛ پس `// loading:` یا `// خطا` گیت را پاس نمی‌کند. در تست منفی، صفحه‌ای که نشانه‌ها فقط در کامنت بودند `False` شد و متن فارسی داخل رشته حفظ شد.
+- **اصلاح دو مثبت/منفی کاذب که همین سخت‌گیری رو کرد:** `_FLUTTER_ERROR` اول `error:`/`_error` را می‌دید و `intake_page.dart` (`String? error`) را رد می‌کرد؛ حالا `error\b` است (چون `_` کاراکتر کلمه است، `\berror` قبلی `_error` را هم نمی‌گرفت).
+- **تست منفی:** با نسخهٔ موقت یک صفحهٔ بدون متن فارسی، گیت همان صفحه را `pass=false` داد (گیت قفل‌شده نیست، می‌تواند شکست بدهد).
+- **اثر روی overall:** `ux` از سقف ۷۰ آزاد شد؛ با بازحساب checks ذخیره‌شدهٔ `audit-2026-12-10` overall از 77.1 به 78.6 رفت. `correctness`/`data`/`quality`/`performance` هنوز ۷۰اند (`COR-02/03`، `DAT-03/04`، `QUA-05`، `PER-04/05`)، پس `G3` هنوز fail است.
+- **اقدام بعدی:** برای `G3` باید یکی از دامنه‌های قفل‌شده کامل شود (`COR-02` mutation، `COR-03` schemathesis، `DAT-03/04`، `QUA-05` یا `PER-04/05`)؛ `ux` دیگر مانع نیست.
+
+## رفع UX-04 — کامل (۲۰۲۶-۱۲-۱۴)
+
+```text
+UX-04: 15/15 صفحه با state marker — pass (قبلاً 14/15، Assessment جا افتاده بود)
+TSC: exit 0 · VITEST: 617 passed / 15 skipped (94 فایل)
+PHASE-7: UX-01 not_run · UX-02 pass · UX-03 not_run (بعداً در بخش بالا pass شد) · UX-04 pass
+OVERALL: بدون تغییر (۸۰٫۱) در آن اجرا — ux به‌خاطر UX-03 روی سقف ۷۰ بود
+```
+
+- **علت:** `mp-app/studio/src/pages/Assessment.tsx` هیچ حالت loading/error/empty در سطح صفحه نداشت؛ حالت‌ها داخل پنل‌ها بودند و گیت فقط متن همان صفحه را می‌خواند (یافتهٔ `AUD-UX-001`).
+- **رفع واقعی، نه فقط کلمه:** صفحه خودش `fetchJp7Trend` را با `useApi` می‌گیرد و `loading`/`error`/«عضو انتخاب نشده» را نشان می‌دهد. پنل به دو بخش شکست: `Jp7TrendCard` (فقط‌نمایشی، داده/`needsSession` از prop) و `Jp7TrendPanel` (پوستهٔ دریافت‌کننده برای مصرف مستقیم و تست‌ها). درخواست دوباره ساخته نشد.
+- **تست:** در `tests/jp7Trend.test.tsx` انتظار `calls[0]` به «وجود درخواست روند عضو ۵» تغییر کرد، چون حالا صفحه فراخوان اول است و ترتیب effectها تضمینی نیست.
+- **اقدام بعدی:** برای اثر روی overall باید یک دامنهٔ `not_run` واقعی شود: `QUA-05` (SonarQube/container)، `COR-02/03` (mutation + schemathesis) یا `DAT-03/04` (nplusone + sqltap). (`UX-03` در بخش بالای همین فایل واقعی و pass شد.)
+
+## رفع QUA-02 / QUA-03 — کامل (۲۰۲۶-۱۲-۱۳)
+
+```text
+RADON: over15 = 0 (۲۴ تابع محصول+تست اصلاح شدند)
+PYTEST: تست‌های تغییرکرده = 1086 passed
+JSCPD: 4.68٪ (با مستثنی کردن migrations/versions) — زیر ۵٪
+CI: commit/push انجام شد؛ ممیزی در CI در جریان
+```
+
+- **نکتهٔ کلیدی گیت:** با اعداد run `49085562925`، `quality=70` است و به‌خاطر `QUA-05` (SonarQube/container در CI اجرا نمی‌شود) روی سقف ۷۰ قفل شده. پس پاس شدن `QUA-02`/`QUA-03` **امتیاز quality و overall را عوض نمی‌کند** (overall همان ۸۰٫۱ می‌ماند) و CI به‌خاطر `G3` (overall < 85) قرمز می‌ماند. برای سبز شدن باید یک دامنهٔ کامل به ۱۰۰ برسد: `correctness` (`COR-02` mutation + `COR-03` schemathesis)، `data` (`DAT-03` nplusone + `DAT-04` sqltap) یا `quality` (`QUA-05`). `UX-03` به Flutter نیاز دارد (`flutter-surface-unavailable`).
+- **الگویی که برای تست‌ها جواب داد:** radon هر `assert` را یک تصمیم می‌شمارد (بررسی شد: تابع با ۲ assert و یک `if` و یک `and` = ۵). پس شکستن زنجیرهٔ assertهای یک تست E2E به ۳–۴ helper ماژول‌سطح (`_assert_...`) بدون تغییر رفتار، CC را زیر ۱۵ می‌آورد. برای توابع محصول، استخراج helperهای خالص (دیکشنری قاعده، تابع تصمیم هر action) همان اثر را دارد.
+- **اصلاح‌شده در کد محصول:** `modules/payments/manual_transfer_policy.py`، `engine/scoring.py`، `engine/segmental.py`، `engine/safety.py`، `engine/churn_risk.py`، `engine/set_feedback.py`، `engine/feedback_apply.py`، `modules/reporting/service.py`، `modules/shop/service.py`، `modules/admin/analytics.py`، `modules/assessment/service.py`، `app/deps.py`، `scripts/tag_axis_coverage.py` (رجیستری قاعده‌ها به جدول‌های ماژول‌سطح)، `eval/scoring_eval.py`، `eval/prescription_eval.py`.
+- **اصلاح‌شده در تست‌ها:** `test_m67_studio_auth.py`، `test_ci_artifacts.py`، `test_m84_class_booking_name.py`، `test_battle.py`، `test_m80_member_checkin_history.py`، `test_m83_wallet_ledger.py`، `test_axis_assessment_api.py`، `test_m97_migrations_and_backup.py`، `test_qr_format_workflow.py`.
+- **باقی‌ماندهٔ QUA-02 (۱۱ تابع، همه تست‌اند):** `test_e2e_adaptive_loop.py::test_full_adaptive_loop` (28)، `test_phase8_release_sweep.py::test_money_flow_permission_ledger_expense_report_retention` (26)، `test_e2e_dataflow.py::test_full_dataflow_inputs_computed_and_visible_in_outputs` (26)، `test_sandbox_bank.py::test_refund_marks_refunded_and_finance_subtracts_it` (24)، `test_pilot_dry_run.py::test_full_loop_dry_run` (22)، `test_m82_phone_change.py::test_phone_change_requires_old_and_new_otp_and_revokes_all_sessions` (22)، `tests/regression/test_production_ops.py::test_production_compose_is_fail_closed_and_valkey_backed` (21)، `test_security_signals_gate.py::test_gitleaks_judges_new_commits_only_and_walks_real_history` (21)، `test_sec09_role_matrix_gate.py::_synth` (20) و `::test_matrix_covers_every_operation_of_the_artifact` (19)، `test_m49_food_logging.py::test_member_can_log_three_source_iranian_meals_and_daily_totals` (17).
+- **اقدام بعدی دقیق:** (۱) همان ۱۱ تابع را با الگوی `_assert_...` بشکن و با `python3 -m radon cc mp-app/backend -s -j` و `pytest` همان فایل‌ها بسنج. (۲) برای `QUA-03` با `npx --yes jscpd mp-app --reporters json --output /tmp/jscpd --threshold 5 --silent --pattern '**/*.{py,ts,tsx}'` جفت‌های تکراری را ببین؛ بیشترین تکرار در `backend/db/migrations/versions/` (فایل‌های تولیدی Alembic) و تست‌های studio است؛ برای رسیدن زیر ۵٪ باید ~۱۵۰ خط تکراری حذف شود. (۳) سپس یکی از دامنه‌های `not_run` را واقعی کن تا `G3` سبز شود، و بعد ممیزی را در CI اجرا کن.
+
+## دور اصلاحی ممیزی — seed و CLS (۲۰۲۶-۱۲-۱۲)
+
+```text
+TEST_FIX=2326 passed / 0 failed · DAT-05=pass · COM=100 · CI_RUN=48980169566 (final_url=/member، overall 79.3 FINAL)
+CI_PER=PER-01 pass · PER-02 pass · PER-03 pass · PER-04 fail (66/90) · PER-05 fail (CLS 0.298)
+```
+
+- **رفع علت ۱۹ تست قرمز:** هارنس `MP_ENVIRONMENT=test` می‌گذاشت؛ برنامه این مقدار را نمی‌شناسد و echo کد OTP فقط با `development` کار می‌کند. حالا فقط `MP_DATABASE_URL` ست می‌شود، مثل CI. نتیجه: `2326 passed, 0 failed` (856s).
+- **ترتیب seed:** توکن در `localStorage` می‌نشیند، اپ در اولین خواندن به `sessionStorage` منتقل و از `localStorage` پاک می‌کند، و `sessionStorage` هر تب جداست. پس هر مصرف‌کننده (Lighthouse و axe) الان **قبل از خودش** دوباره seed می‌شود (`seed_session()` در `run_audit.py`).
+- **گارد PER-04/PER-05:** اگر گزارش Lighthouse از `/member` نیامده باشد، هر دو گیت `not_run` می‌شوند و هیچ عددی نمی‌گیرند. گارد دو لایه است: (۱) اجرا خودش گزارش را دور می‌ریزد (`mode=rejected`، `seed_rejected_reason`)؛ (۲) فاز ۶ پیش از امتیاز دادن، `lighthouse-run.json` را می‌خواند و فقط با `mode=authenticated` و `final_url` شامل `/member` امتیاز می‌دهد — پس گزارش جامانده یا `--report-only` هم امتیاز نمی‌گیرد. اندازه‌گیری بی‌نشست فقط در `lighthouse-anonymous.json` برای عیب‌یابی می‌ماند.
+- **بازآزمایی روی artifactهای همین اجرا:** `--report-only` روی اجرای ۱۱:۲۱ (که روی `/login` نشسته بود) نتیجه داد `PER-04 not_run` و `PER-05 not_run` با علت `lighthouse did not land on /member (…/login?returnTo=%2F)` و overall از ۷۹٫۶ به ۷۷٫۱ افتاد. یعنی عدد صفحهٔ ورود دیگر امتیاز نمی‌گیرد.
+- **پاک‌سازی artifact:** `lighthouse.json` و `axe-member.json` در شروع فاز ۶ حذف می‌شوند؛ اجرای شکست‌خورده `not_run` می‌دهد، نه عدد اجرای قبلی.
+- **پراکسی Chrome:** بدون `--no-proxy-server`، Chrome درخواست `127.0.0.1` را از پراکسی سیستم رد می‌کند و رندرر با `Connection closed` می‌میرد. این فلگ به seeder و fallback اضافه شد.
+- **مانع این محیط:** بعد از ری‌استارت‌های runner، Chrome در بارگذاری صفحه زیر Lighthouse می‌میرد (`CHROME_INTERNAL`/`Connection closed`)؛ پس PER-04=71 و PER-05=0.0 در `scores.json` **صفحهٔ `/login`** هستند و برای `/member` شاهد نیستند. `lighthouse-run.json` همین را صریح ثبت می‌کند.
+- **شاهد مثبت قبلی:** در اجرای دستی با Chrome سالم، seeder ترمیم‌شده روی `/member` نشست (`axe-member.json: finalUrl=/member`, 0 violation) — یعنی ترتیب جدید درست کار می‌کند؛ مشکل، پایداری مرورگر این sandbox است.
+- **اجرای CI روی `/member` (۲۰۲۶-۱۲-۱۲، اجرا `48980169566` روی `freebuff/a53d70c472c8a5e206f7266a`):** تریگر push برای همین شاخه به `audit.yml` اضافه شد و step «Install performance tools» ابزارها را نصب کرد (lighthouse 13.8.0، bundlewatch 1.2.0، k6 v0.57.0، Chrome از image runner) و Node به ۲۲ رفت. نتیجهٔ اندازه‌گیری: `lighthouse-run.json` = `mode=authenticated`، `seeded_session=true`، **`final_url=http://127.0.0.1:4173/member`** — یعنی CI این بار واقعاً روی صفحهٔ عضو نشست.
+- **اعداد معتبر CI (overall 79.3، `FINAL`، `scored_weight=1.0`):** `PER-01 pass` (p95=13.4ms، failed=0٪)، `PER-02 pass` (top app function 0.6٪ CPU)، `PER-03 pass` (۶/۶ بودجهٔ gzip). **`PER-04 fail`**: performance=66 (هدف ≥۹۰)، LCP=4.0s، TBT=170ms. **`PER-05 fail`**: CLS=0.298 (هدف ≤0.1). سایر fail‌های CI: `QUA-02` (۳۵ تابع >۱۵ خط)، `QUA-03` (duplication 5.16٪)، `UX-04` (۱۴/۱۵ صفحه با state marker).
+- **شاهد بدون توکن:** step‌های «Show member measurement in run summary» و «Publish measurement to ci-evidence branch» شاهد را در `raw.githubusercontent.com/.../ci-evidence/lighthouse-run.json` و `scores.json` می‌گذارند؛ دانلود artifact توکن می‌خواهد. توجه: چون `evidence/audit-2026-12-10/` هم در مخزن است، این فایل‌ها الحاق دو اجرا هستند؛ آبجکت با `run_id` برابر شمارهٔ اجرا مرجع است (آبجکت قدیمی `/login` امتیاز نمی‌گیرد).
+- **اقدام بعدی:** بازآزمایی CI پس از دور اصلاحی LCP/CLS (بخش بعد) و بعد رفع `QUA-02`/`QUA-03`/`UX-04`.
+
+## دور اصلاحی LCP/CLS صفحهٔ عضو (۲۰۲۶-۱۲-۱۲)
+
+```text
+انگیزه: CI run 48980169566 → PER-04 fail (performance=66, LCP=4.0s) · PER-05 fail (CLS=0.298)
+CI run 49076536847: PER-04 fail (score 88، LCP 2.2s، TBT 410ms) · PER-05 pass (CLS 0.0)
+یعنی LCP 4.0s→2.2s و CLS 0.298→0.0؛ PER-04 هنوز با TBT قرمز است
+```
+
+- **علت LCP (شفاه کد + اندازهٔ باندل):** `index.html` سه فایل را قبل از اولین رنگ preload می‌کرد: `vendor-antd` (۳۰۴KB gzip)، `vendor-motion` (۳۸KB) و app (۴۴KB). صفحهٔ عضو به antd و framer-motion نیاز ندارد. ریشه: (۱) `ConfigProvider`/`StyleProvider` در `main.tsx` بودند؛ (۲) `Feedback.tsx` (toast) از `antd`، `@ant-design/icons` و `framer-motion` استفاده می‌کرد؛ (۳) در فرم شیئی `manualChunks`، `react` داخل `vendor-antd` می‌افتاد و باندل ورودی برای `react` کل آن چانک را `import` می‌کرد.
+- **تغییر معماری (کوچک و درون‌دامنه):** پوستهٔ کارکنان به `src/components/StaffShell.tsx` رفت (lazy)؛ پوستهٔ antd (RTL + `faIR` + `StyleProvider layer`) فقط در سه سطحی ساخته می‌شود که واقعاً antd دارند (`StaffShell`، `ConfirmDialog`، `PhoneChangeDialog`)؛ `ConfirmDialog` از `Feedback.tsx` جدا شد؛ toast با SVG درون‌خطی و CSS (`animate-toast-in`) است؛ `DeviceSessions` و `MemberSecurity` بدون antd بازنویسی شدند (تأیید دو مرحله‌ای درون‌خطی)؛ `MemberChat`/`MemberInbox`/`MemberPayments`/`SetFeedbackForm`/`Login` تا زمان نیاز تنبل‌اند؛ آیکن‌های هدر عضو SVG درون‌خطی شدند.
+- **تغییر build:** `manualChunks` به فرم تابعی رفت (`vendor-react` جدا، `antd`/`rc-*`/`@rc-component` در `vendor-antd`) و `hoistTransitiveImports: false` شد. نتیجهٔ `index.html`: فقط `vendor-react` preload می‌شود؛ JS ورودی از ~۳۸۶KB gzip به **۲۹٫۷KB gzip** رسید (اندازه‌گیری با `gzip -c dist/assets/index-*.js`).
+- **علت CLS:** پس از `status=checking`، جای کارت حساب یک خط متن بود و با آمدن داده پنل ~۴۰۰px بلند می‌شد؛ فهرست اشتراک هم همین کار را می‌کرد. حالا `AccountSkeleton` (همان شش فیلد و همان کارت اشتراک) و اسکلتون کارت اشتراک در `MemberAccount` ارتفاع رزرو می‌کنند.
+- **گیت‌های به‌روزشده (منبع، نه محصول):** `tests/motion.test.tsx` (فایل‌های بدون motion حذف، `StaffShell` اضافه)، `tests/uiLibraryGate.test.ts` (RTL/locale روی سطوح antd)، `tests/staffRouteCompletenessGate.test.ts` (نقشهٔ `pages` در `StaffShell`)، `tests/a11y*.test.tsx` (مسیر `StaffShell` + انتظار بلندتر برای چانک تنبل)، `tests/setFeedback`/`authFlow`/`memberTodayProgram` (انتطار async برای چانک تنبل)، `scripts/knowledge_map.py` بازتولید شد.
+- **شواهد محلی:** `npx tsc -b` → exit 0؛ `npx vite build` → exit 0؛ `npx vitest run` → **۶۱۷ passed، ۰ failed** (۶۳۲ کل، ۱۵ skip)؛ `python3 scripts/docs_gate.py` → پاس (۴۹ سند، ۸۳۴ پیوند).
+- **حذف stepهای اضافی workflow:** stepهای «Show member measurement in run summary» و «Publish measurement to ci-evidence branch» و `permissions: contents: write` از `audit.yml` حذف شدند؛ `Upload evidence` کافی است.
+- **نتیجهٔ اندازه‌گیری CI (run `49076536847`، `final_url=/member`، overall 79.9 FINAL):** `PER-05 pass` با **CLS=0.0** (قبلاً ۰٫۲۹۸) و `PER-04` با **LCP=2.2s** (قبلاً ۴٫۰s)، اما score=88 و **TBT=410ms** ⇒ PER-04 هنوز قرمز (هدف ≥۹۰). یعنی هر دو معیار خواسته‌شده (LCP و CLS) اصلاح شدند، ولی گیت PER-04 به TBT وابسته است.
+- **آزمایش TBT و نتیجهٔ منفی:** ساخت نقشهٔ LiquidGlass به `requestIdleCallback` منتقل شد (کامیت `44cd0e5`)؛ اجرای `49077869700` بدتر شد (TBT=980ms، LCP=2.6s، score=75). تغییر برگشت داده شد تا وضعیت اندازه‌گیری‌شدهٔ بهتر (۲٫۲s / ۰٫۰) بماند. **نکتهٔ مهم:** TBT بین سه اجرا ۱۷۰ → ۴۱۰ → ۹۸۰ نوسان داشت، پس برای قضاوت TBT به اجرای تکرارشده یا چند اجرا نیاز است.
+- **دو اجرای تکراری TBT روی همان کد (۲۰۲۶-۱۲-۱۳):** run `49080725636` (کامیت `ab1753e`) → **performance=98، LCP=0.8s، TBT=170ms، CLS=0.0، `PER-04 pass`**، overall 80.1 FINAL؛ run `49081494053` (کامیت `b737168`) → performance=73، LCP=2.8s، **TBT=1030ms**، CLS=0.0، `PER-04 fail`، overall 79.7 FINAL. هر دو اجرا `mode=authenticated`، `final_url=/member`، `seeded_session=true`؛ تنها تفاوت دو کامیت یک commit خالی و step موقت انتشار شاهد بود.
+- **نتیجهٔ نوسان:** با کد یکسان، TBT اندازه‌گیری‌شده **۱۷۰ / ۴۱۰ / ۱۰۳۰ms** است (سه اجرا، میانه ۴۱۰). یعنی عدد TBT تا ~۶ برابر جابه‌جا می‌شود و گیت `PER-04` بر پایهٔ یک اجرای Lighthouse در ۲ از ۳ اجرا قرمز می‌شود. بهترین اجرا (TBT=170ms، score=98) نشان می‌دهد مسدودکنندهٔ پایدار در صفحهٔ عضو نمانده؛ ولی با n=3 نمی‌شود نویز runner و هزینهٔ واقعی دُم توزیع را از هم جدا کرد.
+- **وضعیت workflow:** step موقت «TEMP publish evidence to ci-evidence branch» و `permissions: contents: write` برای خواندن همین دو نتیجهٔ TBT موقتاً برگردانده شدند (`ab1753e`) و بعد با revert (`996608d`) دوباره حذف شدند؛ `audit.yml` الان همان ۸ step قبلی را دارد.
+- **تغییر گیت (۲۰۲۶-۱۲-۱۳، کامیت `561909a`):** `_run_lighthouse` حالا `lighthouse_runs` (پیش‌فرض ۳، در `tools/audit/audit.config.json`) اجرای Lighthouse روی `/member` می‌گیرد؛ پیش از هر اجرا نشست دوباره seed می‌شود (هر تب نشست را مصرف می‌کند) و اجراهایی که به `/member` نمی‌رسند یا گزارش نمی‌دهند دور ریخته می‌شوند. `_median_report` یک گزارش هم‌شکل Lighthouse با **میانهٔ** performance/LCP/TBT/CLS روی `lighthouse.json` می‌نویسد و اجراهای خام را در `mpRuns` نگه می‌دارد؛ `PER-04`/`PER-05` از همین فایل امتیاز می‌گیرند و در `detail` می‌نویسند «median of N runs» به‌همراه بازهٔ TBT. اگر هیچ اجرایی معتبر نباشد، همان گارد قبلی: `mode=rejected` و `not_run`.
+- **نتیجهٔ ممیزی CI با گیت میانه (run `49085562925`، کامیت `561909a`، `final_url=/member`، overall 80.1 FINAL):** **`PER-04 pass`** با performance=98، LCP=2.1s، TBT=**109ms**، lighthouse=13.8.0 و **`PER-05 pass`** با CLS=0.0. سه اجرای خام: ۰٫۸۶/۴۹۱ms، ۰٫۹۸/۱۰۵ms، ۰٫۹۸/۱۰۹ms (`runs_scored=3` از `runs_planned=3`).
+- **اقدام بعدی:** اجرای CI هنوز به‌خاطر گیت‌های غیر‌performance قرمز است: `QUA-02` (۳۵ تابع >۱۵ خط)، `QUA-03` (duplication)، `UX-04`. اگر میانهٔ TBT بعداً بالاتر از آستانه رفت، سراغ هزینهٔ دُم برو (اجرای اولیهٔ React + `backdrop-filter` چهار سطح شیشه).
 
 ## دور ۱۰ — فاز C
 
@@ -686,3 +968,105 @@ NEXT=شروع بررسی scope کارت MEM-03؛ پیاده‌سازی OTP اد�
 - **بهای پذیرفته‌شده:** هر push مستقیم به `main` ریسک شکستن تنه را دارد ⇒ قاعده: فقط PR + CI سبز. تاریخچه با merge commit (نه squash) نگه داشته می‌شود تا revert ساده باشد.
 - **تنظیم دستی لازم:** GitHub → Settings → General → «Automatically delete head branches» (توکن ما 403 می‌گیرد).
 - جزئیات و دستورها: بخش ۷ [TOOLING-RUNBOOK](TOOLING-RUNBOOK.md)؛ شاهد فسیل‌ها: [BRANCH-CONSOLIDATION-2026-11-20](BRANCH-CONSOLIDATION-2026-11-20.md).
+
+## افزودهٔ آخر: طراحی دوبارهٔ پوستهٔ عضو به سبک روشن (۲۰۲۶-۱۲-۰۹، شاخهٔ `freebuff/…`)
+
+- **مرجع:** ویدئوی مالک در `yousefghorbanian98-create/Chat2DB` (`1796806230190.mp4`) — رابط روشن موبایلی با کارت سفید، تب قرصی، تیتر بزرگ و دکمهٔ سیاه.
+- **دامنه:** فقط مسیر `/member/*` و صفحهٔ `/login`؛ پنل کارکنان (Electron) تیره ماند.
+- **پیاده‌سازی:** کلاس scope تازهٔ `.mp-app` در `mp-app/studio/src/styles/index.css`. توکن‌های `shared/design-tokens.json` دست‌نخورده؛ همان کلاس‌های معنایی (`.text-ink-dim`، `.surface-card`، `.btn-primary`، `border-primary/10`) داخل این scope بازرنگ و بسته‌بندی می‌شوند، پس ۱۱ کامپوننت `Member*` بدون بازنویسی روشن شدند.
+- **پوسته (`App.tsx`):** نوار بالای قرصی با نشان گرادیانی، تیتر صفحه ۳۲px + زیرنویس، تب‌های افقی اسکرول‌شو در ۳۹۰ و گرید ۶ستونه در `lg` (تا `720px` عرض ستون)، کارت ۲۶px با سایهٔ نرم. کلاس `flex-wrap` برای گیت G53 در نوار ناوبری حفظ شد و `aria-label="ناوبری عضو"` جابه‌جا نشد.
+- **`Login.tsx`:** همان جریان/برچسب‌های آزمون‌شده؛ کارت سفید، ورودی خاکستری، CTA سیاه قرصی.
+- **تم antd:** `ConfigProvider` تودرتو با تم روشن فقط داخل `MemberShell` (دیالوگ‌های عضو روشن، پنل کارکنان تیره).
+- **گیت‌ها:** `npx tsc -b` پاک؛ ۱۵ فایل تست عضو/ورود/ناوبری = **۹۱ قبول / ۰ رد**. متن‌های مهندسی (`منبع: GET …`، `realtime/WebSocket`، `قاعدهٔ سرور`) از پوستهٔ عضو برداشته شدند و ۸ فایل تست وابسته به‌روز شدند.
+- **شاهد بصری:** `evidence/2026-12-09-member/redesign-{login,home,payments,classes}-*.png` (۱۴۴۰ و ۳۹۰)؛ سرریز افقی صفر (`scrollWidth ≤ 390`).
+- **بک‌اند:** نصب نیست؛ همهٔ دادهٔ پیش‌نمایش از mock محلی روی `:8001` است.
+
+## افزودهٔ آخر: لایهٔ «لیکوئید گلس» روی پوستهٔ روشن (۲۰۲۶-۱۲-۰۹، همان شاخه)
+
+- **منبع:** `rdev/liquid-glass-react` و `glincker/glinui` (هر دو MIT). بستهٔ npm اضافه نشد — هر دو به React 19 وابسته‌اند و پروژه React 18 دارد؛ فقط تکنیک بازنویسی شد.
+- **کد تازه:**
+  - `mp-app/studio/src/lib/liquidGlass.ts` — ساخت نقشهٔ جابه‌جایی لبه (SDF مستطیل‌گوشه‌گرد روی canvas، cache بر اساس اندازه، خروجی data URL)، تشخیص پشتیبانی، و `bindGlassPointer`/`useGlassPointer` (یک شنوندهٔ واگذارشده برای نور دنبال اشاره‌گر و تیلت).
+  - `mp-app/studio/src/components/LiquidGlass.tsx` — سطح شیشه با `feImage` + یک پاس `feDisplacementMap`، لایهٔ warp، مرز specular، gloss و sheen؛ پله‌های `panel/tile/control/nav`.
+  - `mp-app/studio/src/styles/liquid-glass.css` — کل زبان بصری (`--lg-*`، بستر اتمسفری، `mp-orbs`، شیشه، دکمه، تب، فرم، reduce-motion). در `main.tsx` بعد از `index.css` ایمپورت می‌شود.
+- **تصمیم:** سه پاس جابه‌جایی مرجع + `feBlend mode="screen"` در مرورگر ما سطح را کدر/خاکستری می‌کرد (شاهد: `glass-debug-nofilter-390.png`)؛ یک پاس نگه داشته شد و خطای رنگی به گرادیان مرز سپرده شد.
+- **اعمال:** `MemberShell` (قرص برند، نوار تب، کارت محتوا)، `Login` (کارت و CTA)، و از طریق CSS: `.surface-card`/`.surface-inset`/`.btn-primary`/`.btn-ghost`/`.pill-*`/`input` در همهٔ ۱۱ کامپوننت عضو. دکمه‌های پنل کارکنان فقط درخشش (sheen) گرفتند؛ تم تیره دست‌نخورده.
+- **گیت‌ها:** `npx tsc -b` پاک؛ ۱۰ فایل گیت/ورود/عضو = **۸۵ قبول / ۰ رد**؛ ۱۳ فایل عضو/ناوبری/کامپوننت (پاس قبل از آخرین تنظیم رنگ) = **۷۵ قبول / ۰ رد**. هیچ کلاس پالت خام و هیچ `transition` اینلاین اضافه نشد.
+- **شاهد بصری:** `evidence/2026-12-09-member/glass-{home,payments,login}-390.png` و `glass-home-1440.png`؛ سرریز افقی صفر (`scrollWidth = clientWidth = 382`/`1432`). تعامل با اشاره‌گر تأیید شد (`--lg-mx=35%`, `--lg-angle=117deg`, `data-lg-hot`).
+
+### بازبینی تازه + ساده‌سازی + آزمون تعامل (۲۰۲۶-۱۲-۰۹، همان شاخه)
+
+- **کد تکراری/مرده که رفت:** سلکتورهای `.mp-card` و `.mp-inset` (هیچ‌کدام در JSX نیستند)؛ قاعدهٔ `.lg-surface > .lg-* { content: none }` (بی‌اثر روی `span`)؛ وردست‌زدن `backdrop-filter` روی `.lg-surface` (به‌جایش گروه CSS تنها تار می‌گیرد و سطح LiquidGlass تار را در `.lg-warp` دارد)؛ `void qx; void qy` در `liquidGlass.ts`؛ prop بی‌استفادهٔ `aberration` و `saturation`؛ `data-lg-hotable`.
+- **یک منبع برای هر چیز:** گروه شیشه یک‌بار با `:is(...)` نوشته می‌شود (پایه، مرز، بازتاب، hover)؛ گوی‌ها با `--orb`/`--orb-size`؛ تایپوگرافی/رنگ‌ها در بلوک‌های خودشان. `LiquidGlass` یک effect برای اندازه + نقشه دارد و لایهٔ warp **همیشه** رندر می‌شود (Firefox هم تار دارد، فقط بدون شکست).
+- **رفع باگ واقعی:** شعاع شیشه با `:where(...)` اعلام می‌شود تا کلاس تیلویند روی همان سطح بتواند عوضش کند؛ پیش از این `rounded-full` نوار تب در ۳۹۰px می‌باخت و نوار ۲۶px می‌ماند. اندازه‌گیری الان: ۳۹۰ → `9999px` (قرصی)، ۱۴۴۰ → `26px`.
+- **شاهد آزمون مرورگر (Playwright، لاگین واقعی OTP روی mock):** hover → `data-lg-hot` + تیلت (matrix3d)، `--lg-mx` از ۲۵٪ به ۷۹٫۵٪ و `--lg-angle` از ۱۰۵° به ۱۷۰° با حرکت اشاره‌گر، sheen `0.6`، gloss `0.55`، `filter: url("#lg…")` و `backdrop-filter: blur(22px) saturate(1.9)`؛ press روی دکمهٔ خروج → `data-lg-press` + `scale(0.988)`، با رهاکردن پاک شد و مسیر `/member` ماند؛ press روی تب → `:active` `scale(0.96)`؛ reduced-motion → `animationName: none` (aurora و برند)، `transform: none`، `.lg-sheen` با `display: none`. سرریز افقی صفر (۳۷۶/۳۷۶ و ۱۴۳۲/۱۴۳۲).
+- **شاهد تصویری:** `evidence/2026-12-09-member/glass-hover-390.png`، `glass-press-390.png`، `glass-tab-press-390.png`، `glass-reduced-motion-390.png`، `glass-hover-1440.png`.
+- **گیت:** `npx tsc -b` پاک؛ ۷ فایل گیت (webShell، visualBaseline، rawPalette، uiLibrary، motion، motionRespect، webRuntimeBoundary) = **۶۲ قبول / ۰ رد**.
+- **باز:** بازبینی چشمی مالک روی ۳۹۰/۱۴۴۰؛ `Firefox` شکست لبه ندارد (فقط blur) — همان محدودیت مرجع. متن‌های مهندسی `منبع: GET …` دیگر نمایش داده نمی‌شوند.
+
+## ممیزی خودکار طبق AI-AUDIT-BUILDER-SPEC (۲۰۲۶-۱۲-۱۰، همین شاخه)
+
+- **ابزار:** `tools/audit/run_audit.py` (ارکستراتور فاز ۰–۱۱)، `check_routes_conformance.py` (SEC-04 اجباری)، `audit_calibration.py` (۱۲ canary)، `audit.config.json`، `load-test.js`؛ به‌همراه `.github/workflows/audit.yml`، `.importlinter`، `.dependency-cruiser.cjs`. هیچ فایل محصول در `mp-app/` تغییر نکرد و `main` دست‌نخورده است.
+- **اجرا:** `MP_AUDIT_VENV=/tmp/mp-av MP_AUDIT_BIN=/tmp/mp-bin python tools/audit/run_audit.py` (گزارش‌گیری دوباره: `--report-only`).
+- **شاهد:** `evidence/audit-2026-12-10/` (run.log، inventory.json، findings.json، findings.verified.json، scores.json، gates.json، calibration.json، report.html، report.json، sarif/، artifacts/، canary/) و کپی گزارش در `qa-report/audit-2026-12-10/`.
+- **نتیجه:** overall **76.9** با `overall_status=FINAL` (هیچ دامنهٔ بی‌امتیازی نماند) — security 88.8، correctness 70، data 70، quality 70، **performance 87.4**، ux 70، compliance 60. G1/G2 pass؛ G3 **fail و `final`** (۷۶٫۹ < ۸۵، نه مشروط)؛ G4 warn؛ G7 **pass** (kappa=۰٫۹۰۴)؛ G5/G6 pass؛ exit=1 (فقط G3)؛ `partial=true` (Docker هنوز نصب نیست، ولی دیگر روی امتیاز اثر ندارد).
+- **performance واقعاً اجرا شد:** k6 v0.57.0 (load test احرازهویت‌شده، ۵ VU × ۳۰ ثانیه) روی API واقعی با SQLite موقت؛ p95=**۲۶٫۳ms**، failed=**۰٪** از ۳۰۲ درخواست → PER-01 pass. cProfile در فرایند API زیر همان بار: بیشترین سهم یک تابع برنامه `get_current_user` = **۰٫۶٪** (آستانه ۲۵٪) → PER-02 pass. bundlewatch v0.4.1 روی build واقعی studio: **۶/۶** بودجهٔ gzip رعایت شد (index 82.4KB<90، vendor-antd 297.6KB<320، charts 106<120، motion 37.2<45، dates 25.2<32، css 10.7<16) → PER-03 pass. lighthouse 13.8.0 روی dist سرو‌شده: امتیاز performance **۳۷** (LCP ۵٫۲s، TBT ۰٫۹s، FCP ۰٫۸s) → PER-04 **fail** و همان چیزی است که دامنه را از ۱۰۰ به ۸۷٫۴ پایین آورد.
+- **بازآزمایی lighthouse با API واقعی (۲۰۲۶-۱۲-۱۱):** اجرای پیشین فقط صفحهٔ `/login` را می‌سنجید و API پشتش نبود. این بار همان build با `vite preview` و `MP_API_TARGET` سرو شد، API واقعی روی 8010 بالا آمد، و یک نشست OTP با `tools/audit/lighthouse_login.mjs` (توکن در `localStorage`، مهاجرت به `sessionStorage`) seed شد تا مسیر احراز‌شده اندازه‌گیری شود. نتیجه: `/login` بدون API میانهٔ **۰٫۶۱** (۰٫۶۰–۰٫۶۴، ۳ اجرا) و با API میانهٔ **۰٫۶۵** (۰٫۶۰–۰٫۶۵، ۳ اجرا) — **تغییر قابل‌اندازه‌گیری نیست، چون `/login` هیچ درخواست API نمی‌زند** (۰ درخواست در هر ۶ اجرا). صفحهٔ واقعی `/member` با API زنده: **۰٫۳۷**، LCP ۵٫۲s، TBT ۰٫۹s، و همهٔ درخواست‌ها ۲۰۰ (`/members/me`، `/auth/sessions`، `/members/3/memberships`) → پس افت امتیاز از هزینهٔ رندر و باندل است، نه از حالت خطا. از این پس `phase6` خودش API را بالا می‌آورد، از پروکسی `vite preview` سرو می‌کند، نشست را seed می‌کند و `lighthouse --port` را روی همان Chrome اجرا می‌کند (fallback: اجرای استاتیک).
+- **شاهد performance:** `artifacts/k6-run.log`، `k6-summary.json`، `k6-metrics.json` (منبع امتیاز؛ خلاصهٔ k6 v0.57 فیلد نرخ قابل‌اتکا ندارد)، `k6-profile-run`، `profile-summary.json`، `bundlewatch.log`، `lighthouse.json` (اجرای احراز‌شده؛ منبع PER-04)، `lighthouse-run.json`، `lighthouse-matrix.json` (ماتریس بدون/با API)، `lighthouse-login-no-api.json`، `lighthouse-login-api.json`، `lighthouse-login-static.json` (اجرای قبلی ۰٫۴۳)، `lighthouse-login.log`، `bundle-sizes.json`، `api-load.log`، `api-profile.log`، `api-lighthouse.log`. اجرای دوباره: `--report-only` دامنهٔ performance را از همین artifactها بازمحاسبه می‌کند (لاگ `PHASE-6 | RECOMPUTED`)؛ برای بازتولید پوشهٔ همین اجرا در روز دیگر `MP_AUDIT_DATE=2026-12-10` را هم بدهید.
+- **یافته‌ها:** ۷۲ تأییدشده (۸ high، ۵۶ medium، ۸ low)؛ SEC-04 = ۱۶۷/۱۶۷ عملیات `routes.json` منطبق. یافتهٔ تازه `AUD-PER-002` (medium، `verified_by=phase6-artifact-check`) همان شکست بودجهٔ Lighthouse است و شاهدش `lighthouse.json` + `lighthouse-run.json`؛ `AUD-PER-001` («build شکست خورد») از اجرای قبلی مانده و اکنون build پاس می‌شود — باید در اجرای کامل بعدی با verifier بازبینی شود.
+
+## دور اصلاحی ممیزی (۲۰۲۶-۱۲-۱۱) — حذف یافتهٔ کهنه، اجرای کامل با مسیر Lighthouse+API، و بستهٔ اندروید
+
+```text
+FINDINGS=71/71 verified · overall=76.9 FINAL · performance=87.4 · G3=fail · G1..G7 دیگر pass/ warn · exit=1 (فقط G3)
+```
+
+- **یافتهٔ کهنه حذف شد:** `AUD-PER-001` («Studio production build failed») نتیجهٔ اجرای بدون `node_modules` بود (exit 127، `tsc: not found`). `phase6` حالا اول `npm ci` می‌زند، و یافته را **فقط** وقتی می‌سازد که `node_modules/.bin/tsc` موجود باشد و build واقعاً شکست بخورد؛ یافته هم idempotent شد (`upsert_finding`). اجرای کامل بعدی build را پاس کرد و آن یافته دوباره ساخته نشد.
+- **اجرای کامل (نه `--report-only`) دوباره انجام شد:** build واقعی studio، k6 v0.57.0 (p95=۱۳٫۵ms، ۰٪ خطا از ۳۰۲ درخواست)، cProfile (`get_current_user`=۰٫۶٪)، bundlewatch ۶/۶، و lighthouse 13.8.0 در حالت **`authenticated`** روی `http://127.0.0.1:4173/member` با `seeded_session=true` و ۴ درخواست API → performance **۳۷** (LCP ۵٫۲s، TBT ۱٬۰۱۰ms). یعنی مسیر Lighthouse+API از ابتدا تا انتها در همان اجرا کار کرد و اعداد ثبت‌شده بازتولید شد: performance **۸۷٫۴**، overall **۷۶٫۹ FINAL**، exit=1 فقط G3. `--report-only` بلافاصله بعدش همان ۷۱/۷۱ و ۷۶٫۹/۸۷٫۴ را داد (idempotent).
+- **باگ واقعی در ابزار که همین دور پیدا شد:** `tools/audit/lighthouse_login.mjs` پس از seed کردن، پروسه را تمام نمی‌کرد؛ سوکت CDP و فرزند Chrome زنده می‌ماندند، `run()` بعد از ۱۸۰s timeout می‌داد، و اجرا **بی‌صدا** به صفحهٔ `/login` برمی‌گشت (همان اجرا: performance=۹۳٫۰ و mode=static). اصلاح: `spawn(..., {detached:true})` + `chrome.unref()` + `process.exit(0)` بعد از تأیید `me.status==200`. حالا seed در چند ثانیه با exit 0 تمام می‌شود و Chrome برای `lighthouse --port` می‌ماند. علاوه بر این، پیش از seed، Chrome و پروفایل قبلی پاک و اشغال‌بودن پورت ۹۳۳۳ بررسی می‌شود (یک Chrome جامانده باعث همان timeout می‌شد).
+- **نشت توکن در artifact و رفعش:** `k6-summary.json` (از کامیت `c7faa94`) توکن bearer واقعی نشست را داشت و اسکن gitleaks در همین اجرا آن را **critical** دید (`AUD-SEC-007`، G1=fail). `scrub_artifacts()` اضافه شد و در `preflight` و انتهای `phase6` همهٔ فایل‌های evidence را از JWT/Bearer پاک می‌کند؛ سه فایل آلوده پاک شدند و اسکن بعدی `secrets=0` داد (G1=pass). اثر تاریخی در `.gitleaksignore` با دلیل دقیق و commit/path/rule/line قید شد (تاریخچه بازنویسی نشد چون این شاخه منتشر نشده).
+- **بستهٔ اندروید: فاز تازهٔ `phase7_mobile` (بدون امتیاز، فقط یافته + artifact `android-gate.json`):** پنج بررسی ایستا و بی‌نیاز از Flutter SDK — `MOB-01` تطابق importهای `package:` با `pubspec.yaml`، `MOB-02` اجرای `mp-app/client/tools/manifest_gate.py`، `MOB-03` وجود signingConfig برای release، `MOB-04` برچسب لانچر، `MOB-05` وابستگی‌های اعلام‌شدهٔ بی‌استفاده. تست منفی: با برداشتن موقت `crypto` از pubspec، `MOB-01` قرمز شد و یافتهٔ correctness ساخت (پس گیت واقعاً شلیک می‌کند). در درخت فعلی هر پنج pass هستند.
+- **نقص‌های واقعی که همین فاز پیدا کرد و ترمیم شدند:** (۱) `lib/core/updater/update_service.dart` از `package:crypto` استفاده می‌کرد ولی `crypto` در pubspec نبود → `flutter pub get`/`analyze` با `uri_does_not_exist` می‌شکست و APK کامپایل نمی‌شد؛ `crypto: ^3.0.3` اضافه شد. (۲) `image_picker` در pubspec بود ولی هیچ فایلی import نمی‌کرد → حذف شد (حجم APK و سطح حمله). (۳) `android:label` مقدار `mp_client` (نام پکیج) بود → `@string/app_name` با `res/values/strings.xml` = «Muscle Paradise». (۴) `ci_apk.sh` وجود داشت ولی هیچ workflow آن را صدا نمی‌زد و release APK در CI ساخته نمی‌شد → `.github/workflows/apk.yml` اضافه شد (workflow_dispatch + tag، پین Flutter 3.50.0، شکست صریح وقتی Secrets امضا غایب‌اند، آپلود APK + sha256).
+- **چک‌های کلاینت که این محیط واقعاً اجرا کرد (۲۰۲۶-۱۲-۱۱، پس از ترمیم):** `mp-app/client/tools/dart_gate.py --include-tests` → ۷۵ فایل، صفر یافته؛ `tools/manifest_gate.py --json` → خروجی خالی؛ تجزیهٔ XML برای `AndroidManifest.xml` و `res/values/strings.xml` → سالم؛ `apk.yml` با PyYAML پارس شد (`release-apk`، `workflow_dispatch`+`push`) و `bash -n ci_apk.sh` پاس؛ تطابق pubspec با importهای `lib/` → «۰ وابستگی بی‌استفاده، ۰ import اعلام‌نشده»؛ صفر اثر `image_picker` در `lib/`/`test/`/`android/`؛ `package:crypto` فقط در `core/updater/update_service.dart` استفاده می‌شود؛ و `phase7_mobile` در `--report-only` هر پنج MOB را pass داد. **این دور یک قرمز واقعی هم پیدا کرد:** allowlist در `dart_gate.py` برای تست منفی HTTP به خط ۱۱۳ بسته بود ولی آدرس در خط ۱۱۴ است (جابه‌جایی خط در ویرایش قبلی تست)، پس گیت یک `insecure-http` کاذب می‌داد؛ شمارهٔ خط اصلاح و دلیلش کامنت شد.
+- **چک‌های کلاینت که این محیط اجرا نکرد:** `flutter pub get`، `flutter analyze`، `flutter test` (شامل ۲۹ فایل تست ویجت)، `dart format`، `flutter build apk`، `gradlew`، `lintVitalRelease` و اجرای APK روی دستگاه/emulator — چون `flutter`، `dart`، `java`، `gradle` و Android SDK نصب نیستند و root هم نداریم. این‌ها فقط در CI (`client-flutter`/`client-pinned` و `apk.yml`) اجرا می‌شوند؛ گیت‌های ایستای بالا جای آن‌ها را نمی‌گیرند.
+- **چیزی که هنوز هست:** ۱۹ تست بک‌اند شکست می‌خورند (`AUD-COR-001`، medium) و بودجهٔ Lighthouse رد می‌شود (`AUD-PER-001`، medium) — این دو همان چیزی است که G3 را قرمز نگه می‌دارد. Mob/Android در محیط ممیزی build نمی‌شود (Flutter SDK/JDK نیست)؛ درستی آن از راه گیت‌های ایستا و CI است، نه اجرای APK در این VM.
+- **ابزارهای بیرونی:** بازبینی [superpowers، rea، ecc](../skills/REVIEW-2026-12-11.md) ثبت شد؛ هیچ‌کدام نصب نشد (runtime مهارت ممنوع، ECC حذف‌شده می‌ماند). از superpowers فقط قاعدهٔ «شاهد قبل از ادعا» وارد گیت‌ها شد.
+- **کالیبراسیون مستقل از seed:** detectorها کور اجرا می‌شوند (بدون شناسهٔ canary)، ۱۱ detection موجود در baseline حذف می‌شود، و دو verifier مستقل (بازاجرای قاعده در A، AST/HTML/graph در B) بدون دیدن manifest قضاوت می‌کنند. هر جفت روی سه نوع مورد قضاوت می‌شود: detection روی fixture (مثبت)، همان detector/location روی نسخهٔ دست‌نخورده (کنترل منفی هم‌مکان)، و یک نمونهٔ قطعیِ پخش‌یکنواخت از ۸ مکانِ دست‌نخورده برای هر detector که detector کور در آن‌ها چیزی گزارش نکرد (کنترل منفی نمونه‌ای؛ selected with fixed even-spread stride, not hand-picked). موردهایی که قاعده‌شان روی نسخهٔ دست‌نخورده قابل قضاوت نیست (اجرای تست و linter) کنار گذاشته می‌شوند، نه حدس زده.
+- **نتیجهٔ کالیبراسیون:** precision=1.0، recall=1.0، **۶۶ جفت قضاوت‌شده (۱۰ مثبت، ۵۶ منفی**، کف نمونه ۲۰ جفت/۱۰ منفی رعایت شد)، rater A=۰٫۱۸۲ مثبت، rater B=۰٫۲۱۲ مثبت، observed agreement=۰٫۹۷، و **kappa=۰٫۹۰۴** با `kappa_status=estimated` → G7 **pass**. **۲ اختلاف واقعی** بین دو verifier ثبت شد، هر دو روی `guard` در `modules/classes/router.py` و `modules/updates/router.py`: این روترها گارد را روی هر مسیر (`Depends(require_permission())`) می‌گذارند نه روی `APIRouter(...)`؛ A کل فایل را می‌بیند (۰)، B فقط فراخوانی `APIRouter` را (۱). پس kappa کمتر از ۱ از اندازه‌گیری می‌آید، نه از هم‌قاعده‌بودن دو verifier؛ فهرست کامل اختلاف‌ها در `calibration.json` و کارت کالیبراسیون `report.html` آمده است.
+- **تصحیح قطعیت کالیبراسیون:** detector چرخهٔ import اولین گرهٔ چرخه را به ترتیب فایل‌سیستم گزارش می‌کرد، پس روی این ماشین `zz_cycle_b.py` را می‌داد و canary 08 را miss می‌کرد (precision/recall به ۰٫۹۱۷ می‌افتاد). حالا روی `sorted(graph)` می‌گردد؛ نتیجه پایدار و روی این fixture دوباره ۱٫۰/۱٫۰ است.
+- **NOT_RUN با دلیل:** Docker/SonarQube، mutation (mutmut/Stryker)، schemathesis، شمارش axe (نیازمند مرورگر؛ Chrome فقط داخل sandbox با کتابخانه‌های استخراج‌شده بالا آمد)، سطح Flutter، nplusone/sqltap، mypy/Dart analyzer. k6/lighthouse/bundlewatch و پروفایل دیگر در این فهرست نیستند (اجرا و ثبت شدند).
+
+## PER-04 — حذف کامل antd و جایگزینی با کنترل‌های HTML بومی (۲۰۲۶-۱۲-۱۵)
+
+```text
+CHANGE: antd و @ant-design/cssinjs از package.json حذف شدند؛ تمام importهای antd به shim بومی src/lib/antdShim.tsx تغییر کردند (Button/Input/Select/Modal/Table/Upload/...). گیت Q11 بازنویسی شد تا کنترل‌های بومی مجاز باشند.
+BUILD: npm run build = 0 · vendor-antd chunk حذف شد (antd دیگر در باندل نیست) · vendor-react 142.42 KB، vendor-charts 396.63 KB، vendor-motion 114.38 KB، vendor-dates 81.87 KB
+TEST: vitest 96 passed / 4 skipped · uiLibraryGate 3 · tsc --noEmit = 0
+DEPS: antd, @ant-design/cssinjs از package.json و NOTICE-THIRD-PARTY.md حذف شدند؛ react-multi-date-picker باقی ماند
+```
+
+- **چه تغییر کرد:** `src/lib/antdShim.tsx` تازه: پیاده‌سازی بومی (HTML) برای همهٔ کامپوننت‌های antd که پروژه استفاده می‌کرد (Button, Input, Select, Modal, Table, Upload, Tag, Alert, Spin, Empty, Card, Drawer, Popconfirm, Progress, Segmented, Statistic, Tooltip, Avatar, Badge, Divider, InputNumber, TextArea, message, ConfigProvider, StyleProvider). تمام ۲۴ فایل مصرف‌کننده حالا از `../lib/antdShim` import می‌کنند. `StaffShell`، `ConfirmDialog` و `PhoneChangeDialog` دیگر `StyleProvider`/`ConfigProvider`/`faIR` ندارند؛ `dir="rtl"` بومی جایگزین شد. `designTokens.ts` و `memberTheme.ts` دیگر به antd وابسته نیستند.
+- **گیت Q11:** `uiLibraryGate.test.ts` بازنویسی شد: antd و @ant-design/cssinjs از `REQUIRED` حذف شدند (فقط react-multi-date-picker باقی ماند)؛ تست سطوح antd (StyleProvider/ConfigProvider/faIR) و ratchet بودجهٔ کنترل دست‌ساز حذف شدند، چون کنترل‌های بومی حالا مجازند. `GATES-INDEX.md`: G3 از ۶ به ۳ تست. `NOTICE-THIRD-PARTY.md`: ردیف‌های antd/cssinjs/dayjs حذف شدند.
+- **اثر باندل:** chunk `vendor-antd` (۸۱۴ KB) دیگر ساخته نمی‌شود؛ antd از باندل خارج شد. بزرگ‌ترین vendor حالا vendor-charts (۳۹۶.۶۳ KB).
+- **محدودیت:** Lighthouse در این محیط قابل اجرا نیست (Chrome نصب نیست). اعداد perf باید در CI/ماشین دارای Chrome با `lighthouse_login.mjs` اندازه‌گیری شوند.
+- **اقدام بعدی:** اجرای Lighthouse در CI برای تأیید perf≥90؛ در صورت نیاز بهبود بیشتر (vendor-charts).
+
+## PER-04 — تایپ کامپوننت‌های antd shim و فعال‌سازی مجدد noImplicitAny (۲۰۲۶-۱۲-۱۵)
+
+```text
+CHANGE: src/lib/antdShim.tsx از Base با index signature [key: string]: any به interfaces مشخص برای هر کامپوننت (HTML attrs + props antd) تغییر یافت؛ noImplicitAny در tsconfig به true برگشت.
+BUILD: npm run build = 0 (7.74s) · tsc --noEmit = 0
+TEST: vitest 96 passed / 4 skipped
+```
+
+- **چه تغییر کرد:** هر کامپوننت shim حالا props تایپ‌شده دارد (ButtonProps, ModalProps, SelectProps, ...). props پویا (columns, dataSource, options, okButtonProps) به‌صورت صریح any تایپ شدند. `loading`, `confirmLoading`, `disabled`, `multiple`, `controls`, `stringMode` اضافه شدند. `size` برای Input/Select/InputNumber به union string|number تغییر یافت.
+- **محدودیت:** Lighthouse در این محیط قابل اجرا نیست (Chrome نصب نیست). دستور CI: بیلد + `vite preview` + `node tools/audit/lighthouse_login.mjs` روی `http://127.0.0.1:4173/member`.
+
+## PER-05 — مرور shim و noImplicitAny (۲۰۲۶-۱۲-۱۵)
+
+```text
+REVIEW: edge cases fixed in src/lib/antdShim.tsx
+BUILD: npm run build = 0 · tsc --noEmit = 0
+TEST: vitest uiLibraryGate 3 · adminPermissions 6 · staffMemberDetail 6
+```
+
+- **تغییرها:** InputNumber حالا خالی را null می‌دهد و stringMode را محترم می‌شمرد (جلوگیری از ازدست‌دادن دقت شمارهٔ کارت). Modal حالا با !open بسته می‌شود و وقتی footer=null است دکمه‌ها رندر نمی‌شوند. Select حالا فرزندان <option>/<Select.Option> را پشتیبانی می‌کند. Upload ورودی را پس از انتخاب reset می‌کند. Input.TextArea به‌عنوان خاصیت استاتیک اضافه شد. Select.Option همچنان استاتیک است.

@@ -6,7 +6,7 @@
 
 ## ۰) در یک نگاه
 
-در این مخزن: **۱۶۷ عملیات API** در **۱۴۵ مسیر**، **۱۵ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۵ دروازهٔ کیفیت** و **۳۲۶ فایل تست** (استودیو ۹۵ · کلاینت ۳۰ · بک‌اند ۲۰۱).
+در این مخزن: **۱۶۷ عملیات API** در **۱۴۵ مسیر**، **۱۶ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۶ دروازهٔ کیفیت** و **۳۲۹ فایل تست** (استودیو ۹۸ · کلاینت ۳۰ · بک‌اند ۲۰۱).
 
 ### مسیرهای پیشنهادی خواندن
 
@@ -251,16 +251,17 @@
 | [Chat](#surf-studio-page-chat) | `Chat.tsx` | ۶ | ۵ | ۴ | ۱ |
 | [CheckIn](#surf-studio-page-checkin) | `CheckIn.tsx` | ۶ | ۱ | ۱ | ۱ |
 | [Classes](#surf-studio-page-classes) | `Classes.tsx` | ۵ | ۱ | ۳ | ۱ |
-| [Dashboard](#surf-studio-page-dashboard) | `Dashboard.tsx` | ۶ | ۱ | ۳ | ۱ |
+| [Dashboard](#surf-studio-page-dashboard) | `Dashboard.tsx` | ۶ | ۲ | ۳ | ۱ |
 | [Expenses](#surf-studio-page-expenses) | `Expenses.tsx` | ۳ | ۹ | ۴ | ۳ |
-| [Finance](#surf-studio-page-finance) | `Finance.tsx` | ۳ | ۲۱ | ۱۲ | ۱ |
+| [Finance](#surf-studio-page-finance) | `Finance.tsx` | ۳ | ۲۰ | ۱۲ | ۱ |
+| [Landing](#surf-studio-page-landing) | `Landing.tsx` | ۰ | ۰ | ۰ | ۱ |
 | [Login](#surf-studio-page-login) | `Login.tsx` | ۰ | ۳ | ۰ | ۱ |
-| [MemberAccount](#surf-studio-page-memberaccount) | `MemberAccount.tsx` | ۰ | ۹ | ۱ | ۱ |
-| [Members](#surf-studio-page-members) | `Members.tsx` | ۵ | ۹ | ۴ | ۱ |
+| [MemberAccount](#surf-studio-page-memberaccount) | `MemberAccount.tsx` | ۰ | ۴ | ۱ | ۱ |
+| [Members](#surf-studio-page-members) | `Members.tsx` | ۵ | ۱۰ | ۴ | ۱ |
 | [Nutrition](#surf-studio-page-nutrition) | `Nutrition.tsx` | ۵ | ۷ | ۴ | ۲ |
-| [Programs](#surf-studio-page-programs) | `Programs.tsx` | ۵ | ۹ | ۶ | ۱ |
-| [Settings](#surf-studio-page-settings) | `Settings.tsx` | ۲ | ۶ | ۹ | ۱ |
-| [Shop](#surf-studio-page-shop) | `Shop.tsx` | ۶ | ۳۸ | ۰ | ۱ |
+| [Programs](#surf-studio-page-programs) | `Programs.tsx` | ۵ | ۸ | ۶ | ۱ |
+| [Settings](#surf-studio-page-settings) | `Settings.tsx` | ۲ | ۱۰ | ۹ | ۱ |
+| [Shop](#surf-studio-page-shop) | `Shop.tsx` | ۶ | ۳۹ | ۰ | ۱ |
 
 <a id="surf-studio-page-analytics"></a>
 
@@ -353,7 +354,7 @@
 - فایل: [`mp-app/studio/src/pages/Dashboard.tsx](../../mp-app/studio/src/pages/Dashboard.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`, `member`
 - چرا این نقش‌ها: خلاصهٔ روز برای همه
-- کنترل‌ها: ۱ دکمه
+- کنترل‌ها: ۲ دکمه
 - دکمه‌ها: «تلاش دوباره»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -389,7 +390,7 @@
 - فایل: [`mp-app/studio/src/pages/Finance.tsx](../../mp-app/studio/src/pages/Finance.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`
 - چرا این نقش‌ها: درآمد باشگاه و CSV همهٔ پرداخت‌ها — reception/coach/member رد می‌شوند (rbac DENIES)
-- کنترل‌ها: ۱۰ دکمه · ۷ ورودی · ۲ انتخابی · ۲ دیالوگ
+- کنترل‌ها: ۱۰ دکمه · ۶ ورودی · ۲ انتخابی · ۲ دیالوگ
 - دکمه‌ها: «خلاصهٔ مالی» · «دانلود CSV حسابداری» · «محاسبه» · «بازگشت وجه» · «پاک کردن»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -409,6 +410,16 @@
 
 - تست‌ها: [`financePage.test.tsx`](../../mp-app/studio/tests/financePage.test.tsx)
 
+<a id="surf-studio-page-landing"></a>
+
+### Landing
+
+- فایل: [`mp-app/studio/src/pages/Landing.tsx](../../mp-app/studio/src/pages/Landing.tsx)
+- کنترل‌ها: — (فقط نمایش)
+- endpoint: — (بدون فراخوانی سرور)
+
+- تست‌ها: [`landing.test.tsx`](../../mp-app/studio/tests/landing.test.tsx)
+
 <a id="surf-studio-page-login"></a>
 
 ### Login
@@ -424,8 +435,8 @@
 ### MemberAccount
 
 - فایل: [`mp-app/studio/src/pages/MemberAccount.tsx](../../mp-app/studio/src/pages/MemberAccount.tsx)
-- کنترل‌ها: ۷ دکمه · ۲ دیالوگ
-- دکمه‌ها: «تلاش دوباره» · «شروع دوباره» · «انصراف»
+- کنترل‌ها: ۴ دکمه
+- دکمه‌ها: «تلاش دوباره»
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
@@ -440,7 +451,7 @@
 - فایل: [`mp-app/studio/src/pages/Members.tsx](../../mp-app/studio/src/pages/Members.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`
 - چرا این نقش‌ها: عضو عادی فهرست اعضا را نمی‌بیند
-- کنترل‌ها: ۵ دکمه · ۲ ورودی · ۱ عددی · ۱ انتخابی
+- کنترل‌ها: ۶ دکمه · ۲ ورودی · ۱ عددی · ۱ انتخابی
 - دکمه‌ها: «تلاش دوباره»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -477,7 +488,7 @@
 - فایل: [`mp-app/studio/src/pages/Programs.tsx](../../mp-app/studio/src/pages/Programs.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `member`
 - چرا این نقش‌ها: عضو برنامهٔ خودش را می‌بیند
-- کنترل‌ها: ۷ دکمه · ۱ ورودی · ۱ دیالوگ
+- کنترل‌ها: ۷ دکمه · ۱ دیالوگ
 - دکمه‌ها: «تلاش دوباره»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -498,7 +509,7 @@
 - فایل: [`mp-app/studio/src/pages/Settings.tsx](../../mp-app/studio/src/pages/Settings.tsx)
 - نقش‌ها: `super_admin`, `admin`
 - چرا این نقش‌ها: تنظیمات و نقش‌ها — manager/coach/reception/member نمی‌بینند
-- کنترل‌ها: ۲ دکمه · ۴ انتخابی
+- کنترل‌ها: ۶ دکمه · ۴ انتخابی
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
@@ -521,8 +532,8 @@
 - فایل: [`mp-app/studio/src/pages/Shop.tsx](../../mp-app/studio/src/pages/Shop.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`, `member`
 - چرا این نقش‌ها: فروشگاه برای همه باز است؛ تب‌ها داخلش گیت می‌شوند
-- کنترل‌ها: ۱۷ دکمه · ۹ ورودی · ۵ عددی · ۵ انتخابی · ۲ دیالوگ
-- دکمه‌ها: «ساخت محصول» · «ثبت / به‌روزرسانی قیمت» · «ثبت درگاه» · «ارسال برای تأیید»
+- کنترل‌ها: ۱۹ دکمه · ۹ ورودی · ۵ عددی · ۵ انتخابی · ۱ دیالوگ
+- دکمه‌ها: «ساخت محصول» · «ثبت / به‌روزرسانی قیمت» · «ثبت درگاه» · «ارسال برای تأیید» · «انصراف»
 - endpoint: — (بدون فراخوانی سرور)
 
 - تست‌ها: [`shopPage.test.tsx`](../../mp-app/studio/tests/shopPage.test.tsx)
@@ -757,7 +768,7 @@
 |---|---|---|---|---|
 | G1 | `STAFF_WRITES_403` | `test_staff_ownership_gate.py` | ۷۰ | M1, M2, M16 |
 | G2 | `STAFF_ROUTE_COMPLETENESS` | `staffRouteCompletenessGate.test.ts` | ۴ | M7 |
-| G3 | `UI_LIBRARY_BUDGET` | `uiLibraryGate.test.ts` | ۶ | Q11-budget |
+| G3 | `UI_LIBRARY_BUDGET` | `uiLibraryGate.test.ts` | ۳ | Q11-budget |
 | G4 | `MEMBER_CHAT_NO_OPTIMISTIC` | `memberChatGate.test.tsx` | ۷ | M12b |
 | G5 | `PAYMENT_NO_APPROVE` | `paymentNoApproveGate.test.tsx` | ۳ | M13a, M13b |
 | G6 | `BOOKING_STATUS_FROM_SERVER` | `staffClassesGate.test.tsx` | ۹ | M14, M15b |
@@ -806,10 +817,11 @@
 | G49 | `MUTATION_SCORE_READER_IS_HONEST` | `test_mutation_score_gate.py` | ۵ | M109, M110, M111 |
 | G50 | `CONTENT_SECURITY_POLICY` | `contentSecurityGate.test.ts` | ۷ | M114 |
 | G51 | `A11Y_AXE_RATCHET` | `a11yRatchetGate.test.tsx` | ۲ | M115 |
-| G52 | `MOTION_REDUCED_RESPECTED` | `motionRespectGate.test.ts` | ۴ | M116 |
+| G52 | `MOTION_REDUCED_RESPECTED` | `motionRespectGate.test.ts` | ۶ | M116، M124 |
 | G53 | `VISUAL_BASELINE_PINNED` | `visualBaselineGate.test.ts` | ۵ | M117، M120 |
 | G54 | `RAW_PALETTE_RATCHET` | `rawPaletteGate.test.ts` | ۲ | M119 |
 | G55 | `KNOWLEDGE_MAP_CURRENT` | `knowledgeMapGate.test.ts` | ۳ | M121 |
+| G56 | `BRAND_SINGLE_SOURCE` | `brandGate.test.ts` | ۶ | M122، M123 |
 
 <a id="tooling"></a>
 

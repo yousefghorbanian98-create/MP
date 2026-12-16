@@ -177,24 +177,22 @@ def list_classes(db: Session, *, member_id: int | None = None) -> list[dict]:
         for booking in rows:
             member_bookings.setdefault(booking.class_id, booking.status)
 
+    # شمارش همهٔ کلاس‌ها با یک GROUP BY — پیش‌تر دو کوئری `count(*)` به ازای هر
+    # کلاس زده می‌شد (۲۲ کوئری برای ۱۱ کلاس) و همان الگو در هر بار بازخوانی
+    # فهرست تکرار می‌شد.
+    seat_counts = {
+        (class_id, status): total
+        for class_id, status, total in db.execute(
+            select(ClassBooking.class_id, ClassBooking.status, func.count())
+            .where(ClassBooking.status.in_(("confirmed", "waitlisted")))
+            .group_by(ClassBooking.class_id, ClassBooking.status)
+        )
+    }
+
     out = []
     for c in db.execute(select(GymClass).order_by(GymClass.id)).scalars():
-        confirmed = (
-            db.execute(
-                select(func.count())
-                .select_from(ClassBooking)
-                .where(ClassBooking.class_id == c.id, ClassBooking.status == "confirmed")
-            ).scalar()
-            or 0
-        )
-        waiting = (
-            db.execute(
-                select(func.count())
-                .select_from(ClassBooking)
-                .where(ClassBooking.class_id == c.id, ClassBooking.status == "waitlisted")
-            ).scalar()
-            or 0
-        )
+        confirmed = seat_counts.get((c.id, "confirmed"), 0)
+        waiting = seat_counts.get((c.id, "waitlisted"), 0)
         item = {
             "id": c.id,
             "name": c.name,

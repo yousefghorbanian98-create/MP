@@ -1,0 +1,57 @@
+{
+  "audits": {
+    "cumulative-layout-shift": {
+      "displayValue": "0.000",
+      "numericValue": 0
+    },
+    "largest-contentful-paint": {
+      "displayValue": "2.5 s",
+      "numericValue": 2491.1459999999997
+    },
+    "total-blocking-time": {
+      "displayValue": "1374 ms",
+      "numericValue": 1373.5259999999998
+    }
+  },
+  "categories": {
+    "performance": {
+      "score": 0.71
+    }
+  },
+  "fetchTime": "2026-12-14T09:30:52.472Z",
+  "finalDisplayedUrl": "http://127.0.0.1:4173/member",
+  "lighthouseVersion": "13.8.0",
+  "mpRuns": [
+    {
+      "cls": 0,
+      "fetch_time": "2026-12-14T09:30:52.472Z",
+      "final_url": "http://127.0.0.1:4173/member",
+      "lcp_ms": 2491.1459999999997,
+      "lighthouse_version": "13.8.0",
+      "performance": 0.74,
+      "run": 1,
+      "tbt_ms": 1145.4999999999995
+    },
+    {
+      "cls": 0,
+      "fetch_time": "2026-12-14T09:31:08.170Z",
+      "final_url": "http://127.0.0.1:4173/member",
+      "lcp_ms": 2483.1618,
+      "lighthouse_version": "13.8.0",
+      "performance": 0.71,
+      "run": 2,
+      "tbt_ms": 1545.7794000000001
+    },
+    {
+      "cls": 0,
+      "fetch_time": "2026-12-14T09:31:23.054Z",
+      "final_url": "http://127.0.0.1:4173/member",
+      "lcp_ms": 2696.9220000000005,
+      "lighthouse_version": "13.8.0",
+      "performance": 0.71,
+      "run": 3,
+      "tbt_ms": 1373.5259999999998
+    }
+  ],
+  "mpRunsScored": 3
+}

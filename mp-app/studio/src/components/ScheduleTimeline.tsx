@@ -34,9 +34,9 @@ export function ScheduleTimeline() {
       signal: ctrl.signal,
     })
       .then(async (r) => {
-        if (r.status === 401) throw new AuthError("نشست معتبر نیست — با کد یک‌بارمصرف دوباره وارد شوید");
-        if (r.status === 403) throw new ForbiddenError("نقش شما اجازهٔ دیدن کلاس‌ها را ندارد");
-        if (!r.ok) throw new Error(`خطای ${r.status}`);
+        if (r.status === 401) throw new AuthError("برای دیدن کلاس‌ها وارد حساب خود شوید");
+        if (r.status === 403) throw new ForbiddenError("اجازهٔ دیدن کلاس‌ها را ندارید");
+        if (!r.ok) throw new Error("برنامهٔ کلاس‌ها دریافت نشد");
         // قرارداد: این endpoint آرایهٔ کلاس‌هاست. اگر سرور شکل دیگری بدهد
         // (مثلاً `{items: []}` بعد از تغییر قرارداد)، پیش‌تر `rows.length` روی
         // شیء اجرا می‌شد و `undefined.toLocaleString` کل صفحه را می‌انداخت.
@@ -53,40 +53,46 @@ export function ScheduleTimeline() {
     return () => ctrl.abort();
   }, []);
 
+  /*
+   * پاس فاصله/رنگ unslop: خط عمودی ۱px در این سطح دیده نمی‌شد و نقطه‌ها از متن
+   * جدا می‌افتادند. نقطه حالا هم‌ردیف متن است (گپ ۱۲px از مقیاس ۴px).
+   */
   return (
-    <div className="glass-card p-5">
+    <div className="surface-card p-5">
       <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-base font-semibold">کلاس‌های باشگاه</h3>
+        <h3 className="text-lg font-semibold">کلاس‌های باشگاه</h3>
         <span className="text-xs text-ink-dim">
           {rows ? `${rows.length.toLocaleString("fa-IR")} کلاس` : ""}
         </span>
       </div>
 
       {error ? (
-        <p className="rounded-lg bg-surface/60 p-3 text-xs text-danger">{error}</p>
+        <p className="surface-inset p-4 text-sm text-danger">{error}</p>
       ) : rows === null ? (
         <p className="text-xs text-ink-dim">در حال دریافت…</p>
       ) : rows.length === 0 ? (
-        <p className="rounded-lg bg-surface/60 p-3 text-xs text-ink-dim">
-          هیچ کلاسی تعریف نشده — برنامهٔ نمایشی ساخته نمی‌شود.
+        <p className="surface-inset p-4 text-xs text-ink-dim">
+          هنوز هیچ کلاسی تعریف نشده است.
         </p>
       ) : (
-        <ol className="relative space-y-4 border-r border-primary/15 pr-4">
+        <ol className="space-y-4">
           {rows.slice(0, 6).map((c, i) => (
             <motion.li
               key={c.id}
               {...motionPreset.slide}
               transition={{ ...motionPreset.slide.transition, delay: motionPreset.stagger(i) }}
-              className="relative"
+              className="flex gap-3"
             >
-              <span className="absolute -right-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-primary shadow-glow" />
-              <p className="text-xs text-ink-dim">{c.schedule_text ?? "زمان نامشخص"}</p>
-              <p className="text-sm font-semibold">{c.name}</p>
-              <p className="text-[11px] text-ink-dim">
-                ظرفیت {c.capacity.toLocaleString("fa-IR")}
-                {c.confirmed != null ? ` · ثبت‌نام ${c.confirmed.toLocaleString("fa-IR")}` : ""}
-                {c.waitlisted ? ` · انتظار ${c.waitlisted.toLocaleString("fa-IR")}` : ""}
-              </p>
+              <span aria-hidden className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-ink-dim/60" />
+              <div className="min-w-0">
+                <p className="text-xs text-ink-dim">{c.schedule_text ?? "زمان نامشخص"}</p>
+                <p className="text-sm font-semibold">{c.name}</p>
+                <p className="text-xs leading-5 tabular-nums text-ink-dim">
+                  ظرفیت {c.capacity.toLocaleString("fa-IR")}
+                  {c.confirmed != null ? ` · ثبت‌نام ${c.confirmed.toLocaleString("fa-IR")}` : ""}
+                  {c.waitlisted ? ` · انتظار ${c.waitlisted.toLocaleString("fa-IR")}` : ""}
+                </p>
+              </div>
             </motion.li>
           ))}
         </ol>

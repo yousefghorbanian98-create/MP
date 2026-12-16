@@ -25,7 +25,7 @@ body,
 
 body {
   @apply bg-bg text-ink font-vazir antialiased;
-  background-image: theme("backgroundImage.emerald-radial"), theme("backgroundImage.gold-radial");
+  background-image: theme("backgroundImage.brand-radial"), theme("backgroundImage.accent-radial");
   background-attachment: fixed;
 }
 
@@ -38,11 +38,13 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 184, 106, 0.28);
+  /* رنگ از توکن primary؛ پیش‌تر rgba سبزِ پالت قدیم دستی نوشته شده بود. */
+  background: theme("colors.primary.DEFAULT");
+  opacity: 0.28;
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 184, 106, 0.5);
+  opacity: 0.5;
 }
 
 @layer components {
@@ -73,8 +75,35 @@ body {
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-xl border border-primary/20 px-4 py-2 text-sm text-ink-dim transition-all duration-200 hover:border-primary/45 hover:text-ink;
   }
+  /**
+   * سطح خنثی برای صفحه‌هایی که پاس رنگ unslop گرفته‌اند (اول: Dashboard).
+   *
+   * چرا کلاس تازه و نه تغییر `.glass-card`: `.glass-card` در ۸۶ جای ۳۷ فایل
+   * مصرف می‌شود. عوض‌کردنش یک‌شبه کل محصول را جابه‌جا می‌کند، در حالی که دامنهٔ
+   * این تغییر فقط Dashboard است. عمق از پلهٔ سطح و hairline می‌آید، نه از
+   * blur و سایهٔ رنگی.
+   */
+  .surface-card {
+    @apply rounded-2xl border border-white/[0.07] bg-surface;
+  }
+  .surface-inset {
+    @apply rounded-xl border border-white/[0.06] bg-white/[0.03];
+  }
+  /**
+   * سه سطح ارتفاع (T-32، DESIGN.md §۲): base / raised / overlay.
+   * هر کلاس یک پروفایل سایه دارد؛ سایه + border پررنگ همزمان ممنوع است.
+   */
+  .mp-surface {
+    @apply rounded-2xl border border-stroke-subtle bg-surface-base;
+  }
+  .mp-surface-raised {
+    @apply rounded-2xl border border-stroke-subtle bg-surface-raised shadow-raised;
+  }
+  .mp-surface-overlay {
+    @apply rounded-2xl border border-stroke-subtle bg-surface-overlay shadow-overlay;
+  }
   .skeleton {
-    @apply rounded-lg bg-surface/80 bg-[linear-gradient(90deg,transparent,rgba(0,184,106,0.12),transparent)] bg-[length:400px_100%] animate-shimmer;
+    @apply rounded-lg bg-surface/80 bg-shimmer bg-[length:400px_100%] animate-shimmer;
   }
   .focus-ring {
     @apply outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
@@ -126,8 +155,7 @@ body {
 }
 
 .rmdp-wrapper .rmdp-day.rmdp-today span {
-  background-color: rgba(0, 184, 106, 0.28);
-  color: #f3f6f8;
+  @apply bg-primary/25 text-ink;
 }
 
 .rmdp-wrapper .rmdp-day.rmdp-selected span:not(.highlight) {
@@ -135,6 +163,6 @@ body {
 }
 
 .rmdp-wrapper .rmdp-arrow-container:hover {
-  background-color: rgba(0, 184, 106, 0.2);
+  @apply bg-primary/20;
   box-shadow: none;
 }

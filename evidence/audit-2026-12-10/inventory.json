@@ -1,0 +1,4838 @@
+{
+  "commit": "99d5e8b6fea78fa8d4ed0dc6897b7778c4d8992b",
+  "files": {
+    "count": 723,
+    "list": "artifacts/file-list.txt",
+    "loc": {
+      "python": 61654,
+      "dart": 17344,
+      "tsx": 23440,
+      "typescript": 9723
+    }
+  },
+  "dependencies": {
+    "studio": {
+      "packages": 29
+    },
+    "backend": {
+      "packages": 166
+    },
+    "flutter": "NOT_RUN flutter-sdk-unavailable"
+  },
+  "contracts": [
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/analytics/churn-risk",
+      "operationId": "_churn_risk_api_v1_admin_analytics_churn_risk_get",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/analytics/leaderboards",
+      "operationId": "_leaderboards_api_v1_admin_analytics_leaderboards_get",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/attendance",
+      "operationId": "attendance_api_v1_admin_attendance_get",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/audit",
+      "operationId": "list_audit_api_v1_admin_audit_get",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/checkins",
+      "operationId": "checkins_api_v1_admin_checkins_get",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/flags",
+      "operationId": "list_flags_api_v1_admin_flags_get",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/flags",
+      "operationId": "set_flag_api_v1_admin_flags_put",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/flags/{key}",
+      "operationId": "get_flag_api_v1_admin_flags__key__get",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/kpis",
+      "operationId": "_kpis_api_v1_admin_kpis_get",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/members-summary",
+      "operationId": "members_summary_api_v1_admin_members_summary_get",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/permissions",
+      "operationId": "permissions_list_api_v1_admin_permissions_get",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/permissions",
+      "operationId": "permissions_grant_api_v1_admin_permissions_post",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/permissions/known",
+      "operationId": "permissions_known_api_v1_admin_permissions_known_get",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/admin/permissions/{grant_id}",
+      "operationId": "permissions_revoke_api_v1_admin_permissions__grant_id__delete",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "operationId": "get_profile_api_v1_admin_profile_get",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/retention",
+      "operationId": "preview_api_v1_admin_retention_get",
+      "tags": [
+        "privacy"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/retention/run",
+      "operationId": "run_api_v1_admin_retention_run_post",
+      "tags": [
+        "privacy"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "operationId": "users_list_api_v1_admin_users_get",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/admin/users/{user_id}/role",
+      "operationId": "revoke_role_api_v1_admin_users__user_id__role_delete",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/role",
+      "operationId": "grant_role_api_v1_admin_users__user_id__role_post",
+      "tags": [
+        "admin"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai/nutrition/generate",
+      "operationId": "generate_nutrition_api_v1_ai_nutrition_generate_post",
+      "tags": [
+        "ai-engine"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai/program/generate",
+      "operationId": "generate_program_api_v1_ai_program_generate_post",
+      "tags": [
+        "ai-engine"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai/suggest-weight",
+      "operationId": "suggest_weight_api_v1_ai_suggest_weight_post",
+      "tags": [
+        "ai"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/assessments",
+      "operationId": "create_assessment_api_v1_assessments_post",
+      "tags": [
+        "assessment"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/assessments/jp7",
+      "operationId": "record_jp7_api_v1_assessments_jp7_post",
+      "tags": [
+        "assessment"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assessments/jp7/member/{member_id}/trend",
+      "operationId": "jp7_trend_api_v1_assessments_jp7_member__member_id__trend_get",
+      "tags": [
+        "assessment"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/assessments/limb",
+      "operationId": "record_limb_api_v1_assessments_limb_post",
+      "tags": [
+        "assessment"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assessments/limb/member/{member_id}/report",
+      "operationId": "segmental_report_api_v1_assessments_limb_member__member_id__report_get",
+      "tags": [
+        "assessment"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assessments/member/{member_id}",
+      "operationId": "list_member_assessments_api_v1_assessments_member__member_id__get",
+      "tags": [
+        "assessment"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assessments/{assessment_id}",
+      "operationId": "get_assessment_api_v1_assessments__assessment_id__get",
+      "tags": [
+        "assessment"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "operationId": "logout_api_v1_auth_logout_post",
+      "tags": [
+        "auth"
+      ],
+      "guards": [],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "always"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout-all",
+      "operationId": "logout_all_api_v1_auth_logout_all_post",
+      "tags": [
+        "auth"
+      ],
+      "guards": [
+        "authenticated"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/request",
+      "operationId": "otp_request_api_v1_auth_otp_request_post",
+      "tags": [
+        "auth"
+      ],
+      "guards": [],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "always"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/otp/verify",
+      "operationId": "otp_verify_api_v1_auth_otp_verify_post",
+      "tags": [
+        "auth"
+      ],
+      "guards": [],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "always"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/phone-change/confirm",
+      "operationId": "phone_change_confirm_api_v1_auth_phone_change_confirm_post",
+      "tags": [
+        "auth"
+      ],
+      "guards": [
+        "authenticated"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/phone-change/request",
+      "operationId": "phone_change_request_api_v1_auth_phone_change_request_post",
+      "tags": [
+        "auth"
+      ],
+      "guards": [
+        "authenticated"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/phone-change/verify-old",
+      "operationId": "phone_change_verify_old_api_v1_auth_phone_change_verify_old_post",
+      "tags": [
+        "auth"
+      ],
+      "guards": [
+        "authenticated"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/refresh",
+      "operationId": "refresh_api_v1_auth_refresh_post",
+      "tags": [
+        "auth"
+      ],
+      "guards": [],
+      "scopes": [
+        "body_credential"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "may"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/sessions",
+      "operationId": "sessions_api_v1_auth_sessions_get",
+      "tags": [
+        "auth"
+      ],
+      "guards": [
+        "authenticated"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/auth/sessions/{session_id}",
+      "operationId": "revoke_session_api_v1_auth_sessions__session_id__delete",
+      "tags": [
+        "auth"
+      ],
+      "guards": [
+        "authenticated"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/axis-assessments",
+      "operationId": "create_assessment_api_v1_axis_assessments_post",
+      "tags": [
+        "axis-assessment"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/axis-assessments/member/{member_id}",
+      "operationId": "list_member_history_api_v1_axis_assessments_member__member_id__get",
+      "tags": [
+        "axis-assessment"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/axis-assessments/{assessment_id}/matrix",
+      "operationId": "get_matrix_api_v1_axis_assessments__assessment_id__matrix_get",
+      "tags": [
+        "axis-assessment"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/axis-assessments/{assessment_id}/review",
+      "operationId": "review_assessment_api_v1_axis_assessments__assessment_id__review_post",
+      "tags": [
+        "axis-assessment"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/chat/conversations",
+      "operationId": "list_conversations_api_v1_chat_conversations_get",
+      "tags": [
+        "chat"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/conversations",
+      "operationId": "open_conversation_api_v1_chat_conversations_post",
+      "tags": [
+        "chat"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/chat/conversations/{conversation_id}/messages",
+      "operationId": "list_messages_api_v1_chat_conversations__conversation_id__messages_get",
+      "tags": [
+        "chat"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{conversation_id}/messages",
+      "operationId": "send_message_api_v1_chat_conversations__conversation_id__messages_post",
+      "tags": [
+        "chat"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/chat/conversations/{conversation_id}/read",
+      "operationId": "mark_read_api_v1_chat_conversations__conversation_id__read_post",
+      "tags": [
+        "chat"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/classes",
+      "operationId": "list_classes_api_v1_classes_get",
+      "tags": [
+        "classes"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/classes",
+      "operationId": "create_class_api_v1_classes_post",
+      "tags": [
+        "classes"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/classes/book",
+      "operationId": "book_api_v1_classes_book_post",
+      "tags": [
+        "classes"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/classes/cancel",
+      "operationId": "cancel_api_v1_classes_cancel_post",
+      "tags": [
+        "classes"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/expenses",
+      "operationId": "list_expenses_api_v1_expenses_get",
+      "tags": [
+        "expenses"
+      ],
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/expenses",
+      "operationId": "create_expense_api_v1_expenses_post",
+      "tags": [
+        "expenses"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/expenses/{expense_id}",
+      "operationId": "delete_expense_api_v1_expenses__expense_id__delete",
+      "tags": [
+        "expenses"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/expenses/{expense_id}",
+      "operationId": "update_expense_api_v1_expenses__expense_id__patch",
+      "tags": [
+        "expenses"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/expenses/{expense_id}/receipt",
+      "operationId": "read_expense_receipt_api_v1_expenses__expense_id__receipt_get",
+      "tags": [
+        "expenses"
+      ],
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/expenses/{expense_id}/receipt",
+      "operationId": "upload_expense_receipt_api_v1_expenses__expense_id__receipt_post",
+      "tags": [
+        "expenses"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/face/checkin",
+      "operationId": "check_in_api_v1_face_checkin_post",
+      "tags": [
+        "face-id"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/face/checkin-qr",
+      "operationId": "checkin_qr_api_v1_face_checkin_qr_post",
+      "tags": [
+        "face-id"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/face/checkins/{checkin_id}/exit",
+      "operationId": "checkin_exit_api_v1_face_checkins__checkin_id__exit_post",
+      "tags": [
+        "face-id"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/face/consent",
+      "operationId": "grant_consent_api_v1_face_consent_post",
+      "tags": [
+        "face-id"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/face/consent/revoke",
+      "operationId": "revoke_consent_api_v1_face_consent_revoke_post",
+      "tags": [
+        "face-id"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/face/deep-status",
+      "operationId": "deep_status_api_v1_face_deep_status_get",
+      "tags": [
+        "face-id"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/face/enroll",
+      "operationId": "enroll_api_v1_face_enroll_post",
+      "tags": [
+        "face-id"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/face/enroll/{member_id}",
+      "operationId": "delete_face_api_v1_face_enroll__member_id__delete",
+      "tags": [
+        "face-id"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/face/privacy-notice",
+      "operationId": "privacy_notice_api_v1_face_privacy_notice_get",
+      "tags": [
+        "face-id"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/face/qr-token",
+      "operationId": "qr_token_api_v1_face_qr_token_get",
+      "tags": [
+        "face-id"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/finance/reports/daily/{run_date}",
+      "operationId": "daily_api_v1_finance_reports_daily__run_date__get",
+      "tags": [
+        "reports"
+      ],
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/finance/reports/period",
+      "operationId": "period_api_v1_finance_reports_period_get",
+      "tags": [
+        "reports"
+      ],
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/finance/reports/schedule",
+      "operationId": "schedule_status_api_v1_finance_reports_schedule_get",
+      "tags": [
+        "reports"
+      ],
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/finance/reports/schedule/{job_key}/run",
+      "operationId": "run_job_api_v1_finance_reports_schedule__job_key__run_post",
+      "tags": [
+        "reports"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "operationId": "ready_api_v1_health_ready_get",
+      "tags": [
+        "health"
+      ],
+      "guards": [],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "always"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/library/exercises",
+      "operationId": "list_exercises_api_v1_library_exercises_get",
+      "tags": [
+        "library"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/library/exercises/{exercise_id}",
+      "operationId": "get_exercise_api_v1_library_exercises__exercise_id__get",
+      "tags": [
+        "library"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/members",
+      "operationId": "list_members_api_v1_members_get",
+      "tags": [
+        "members"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/members",
+      "operationId": "create_member_api_v1_members_post",
+      "tags": [
+        "members"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/members/me",
+      "operationId": "get_me_api_v1_members_me_get",
+      "tags": [
+        "members"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/members/me",
+      "operationId": "update_me_api_v1_members_me_put",
+      "tags": [
+        "members"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/members/me/checkins",
+      "operationId": "my_checkins_api_v1_members_me_checkins_get",
+      "tags": [
+        "members"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/members/me/face-consent",
+      "operationId": "my_face_consent_api_v1_members_me_face_consent_get",
+      "tags": [
+        "members"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/members/memberships",
+      "operationId": "create_membership_api_v1_members_memberships_post",
+      "tags": [
+        "members"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/members/memberships/from-plan",
+      "operationId": "create_from_plan_api_v1_members_memberships_from_plan_post",
+      "tags": [
+        "members"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/members/memberships/plans",
+      "operationId": "list_plans_api_v1_members_memberships_plans_get",
+      "tags": [
+        "members"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/members/memberships/{membership_id}/invoice",
+      "operationId": "get_invoice_api_v1_members_memberships__membership_id__invoice_get",
+      "tags": [
+        "members"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/members/{member_id}",
+      "operationId": "get_member_api_v1_members__member_id__get",
+      "tags": [
+        "members"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/members/{member_id}",
+      "operationId": "update_member_api_v1_members__member_id__patch",
+      "tags": [
+        "members"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/members/{member_id}/memberships",
+      "operationId": "member_memberships_api_v1_members__member_id__memberships_get",
+      "tags": [
+        "members"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/metrics",
+      "operationId": "prometheus_metrics_api_v1_metrics_get",
+      "tags": [
+        "health"
+      ],
+      "guards": [
+        "metrics_token"
+      ],
+      "scopes": [],
+      "roles": [],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications",
+      "operationId": "send_api_v1_notifications_post",
+      "tags": [
+        "notifications"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/member/{member_id}",
+      "operationId": "list_notifications_api_v1_notifications_member__member_id__get",
+      "tags": [
+        "notifications"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/reminders/member/{member_id}",
+      "operationId": "member_reminders_api_v1_notifications_reminders_member__member_id__get",
+      "tags": [
+        "notifications"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/{notification_id}/read",
+      "operationId": "mark_read_api_v1_notifications__notification_id__read_post",
+      "tags": [
+        "notifications"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/nutrition/food-logs",
+      "operationId": "log_food_api_v1_nutrition_food_logs_post",
+      "tags": [
+        "nutrition"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/nutrition/food-logs/member/{member_id}/daily",
+      "operationId": "daily_summary_api_v1_nutrition_food_logs_member__member_id__daily_get",
+      "tags": [
+        "nutrition"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/nutrition/foods",
+      "operationId": "search_foods_api_v1_nutrition_foods_get",
+      "tags": [
+        "nutrition"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/nutrition/member/{member_id}/adaptive",
+      "operationId": "adaptive_report_api_v1_nutrition_member__member_id__adaptive_get",
+      "tags": [
+        "nutrition"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/nutrition/plans",
+      "operationId": "create_plan_api_v1_nutrition_plans_post",
+      "tags": [
+        "nutrition"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/nutrition/plans/member/{member_id}",
+      "operationId": "list_member_plans_api_v1_nutrition_plans_member__member_id__get",
+      "tags": [
+        "nutrition"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/nutrition/plans/{plan_id}/approve",
+      "operationId": "approve_plan_api_v1_nutrition_plans__plan_id__approve_post",
+      "tags": [
+        "nutrition"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/nutrition/weight-logs",
+      "operationId": "log_weight_api_v1_nutrition_weight_logs_post",
+      "tags": [
+        "nutrition"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments",
+      "operationId": "list_payments_api_v1_payments_get",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments",
+      "operationId": "create_payment_api_v1_payments_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/coupons",
+      "operationId": "list_coupons_api_v1_payments_coupons_get",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/coupons",
+      "operationId": "create_coupon_api_v1_payments_coupons_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/finance/commission",
+      "operationId": "_commission_api_v1_payments_finance_commission_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/finance/export.csv",
+      "operationId": "_finance_csv_api_v1_payments_finance_export_csv_get",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/finance/summary",
+      "operationId": "_finance_summary_api_v1_payments_finance_summary_get",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "grant:finance.read",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/invoice/{member_id}",
+      "operationId": "invoice_api_v1_payments_invoice__member_id__get",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/ledger/{entry_id}/reverse",
+      "operationId": "ledger_reverse_api_v1_payments_ledger__entry_id__reverse_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/ledger/{member_id}",
+      "operationId": "ledger_list_api_v1_payments_ledger__member_id__get",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/wallet/charge",
+      "operationId": "wallet_charge_api_v1_payments_wallet_charge_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/wallet/pay",
+      "operationId": "wallet_pay_api_v1_payments_wallet_pay_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/wallet/{member_id}",
+      "operationId": "wallet_balance_api_v1_payments_wallet__member_id__get",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/wallet/{member_id}/transactions",
+      "operationId": "wallet_transactions_api_v1_payments_wallet__member_id__transactions_get",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/approve",
+      "operationId": "approve_receipt_api_v1_payments__payment_id__approve_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/callback",
+      "operationId": "gateway_callback_api_v1_payments__payment_id__callback_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/fail",
+      "operationId": "fail_payment_api_v1_payments__payment_id__fail_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/{payment_id}/gateway-return",
+      "operationId": "gateway_return_api_v1_payments__payment_id__gateway_return_get",
+      "tags": [
+        "payments"
+      ],
+      "guards": [],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "always"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/{payment_id}/receipt",
+      "operationId": "receipt_api_v1_payments__payment_id__receipt_get",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/receipt",
+      "operationId": "upload_receipt_api_v1_payments__payment_id__receipt_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/refund",
+      "operationId": "refund_payment_endpoint_api_v1_payments__payment_id__refund_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission",
+        "roles"
+      ],
+      "scopes": [],
+      "roles": [
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/reject",
+      "operationId": "reject_receipt_api_v1_payments__payment_id__reject_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/start",
+      "operationId": "start_payment_api_v1_payments__payment_id__start_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/{payment_id}/verify",
+      "operationId": "verify_payment_api_v1_payments__payment_id__verify_post",
+      "tags": [
+        "payments"
+      ],
+      "guards": [
+        "grant:finance.write",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/population/gate-check",
+      "operationId": "gate_check_api_v1_population_gate_check_post",
+      "tags": [
+        "programs"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/population/intake/next",
+      "operationId": "intake_next_api_v1_population_intake_next_post",
+      "tags": [
+        "programs"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/population/paths",
+      "operationId": "paths_api_v1_population_paths_get",
+      "tags": [
+        "programs"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/programs",
+      "operationId": "list_programs_api_v1_programs_get",
+      "tags": [
+        "programs"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/programs/from-engine",
+      "operationId": "create_from_engine_api_v1_programs_from_engine_post",
+      "tags": [
+        "programs"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/programs/member/{member_id}",
+      "operationId": "list_member_programs_api_v1_programs_member__member_id__get",
+      "tags": [
+        "programs"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/programs/member/{member_id}/readiness",
+      "operationId": "member_readiness_api_v1_programs_member__member_id__readiness_get",
+      "tags": [
+        "programs"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/programs/member/{member_id}/volume",
+      "operationId": "member_volume_api_v1_programs_member__member_id__volume_get",
+      "tags": [
+        "programs"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/programs/set-feedback",
+      "operationId": "set_feedback_api_v1_programs_set_feedback_post",
+      "tags": [
+        "programs"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/programs/sync/set-feedback",
+      "operationId": "sync_set_feedback_api_v1_programs_sync_set_feedback_post",
+      "tags": [
+        "programs"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "owner_scope"
+      ],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/programs/{program_id}",
+      "operationId": "get_program_api_v1_programs__program_id__get",
+      "tags": [
+        "programs"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/programs/{program_id}/approve",
+      "operationId": "approve_program_api_v1_programs__program_id__approve_post",
+      "tags": [
+        "programs"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/programs/{program_id}/reject",
+      "operationId": "reject_program_api_v1_programs__program_id__reject_post",
+      "tags": [
+        "programs"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/push/public-key",
+      "operationId": "public_key_api_v1_push_public_key_get",
+      "tags": [
+        "push"
+      ],
+      "guards": [],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "always"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/push/subscribe",
+      "operationId": "subscribe_api_v1_push_subscribe_post",
+      "tags": [
+        "push"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/push/unsubscribe",
+      "operationId": "unsubscribe_api_v1_push_unsubscribe_post",
+      "tags": [
+        "push"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reports/confidential/{member_id}",
+      "operationId": "confidential_report_api_v1_reports_confidential__member_id__get",
+      "tags": [
+        "reports"
+      ],
+      "guards": [
+        "grant:reports.confidential",
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "coach",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "coach",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/cart",
+      "operationId": "cart_api_v1_shop_cart_get",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/cart",
+      "operationId": "cart_add_api_v1_shop_cart_post",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/shop/cart/{item_id}",
+      "operationId": "cart_remove_api_v1_shop_cart__item_id__delete",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/shop/cart/{item_id}",
+      "operationId": "cart_update_api_v1_shop_cart__item_id__patch",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/categories",
+      "operationId": "categories_api_v1_shop_categories_get",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/change-requests",
+      "operationId": "change_requests_api_v1_shop_change_requests_get",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/change-requests",
+      "operationId": "change_request_create_api_v1_shop_change_requests_post",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/change-requests/{request_id}/review",
+      "operationId": "change_request_review_api_v1_shop_change_requests__request_id__review_post",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/checkout",
+      "operationId": "checkout_api_v1_shop_checkout_post",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/gateways",
+      "operationId": "gateways_api_v1_shop_gateways_get",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/gateways",
+      "operationId": "gateway_create_api_v1_shop_gateways_post",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/shop/gateways/{gateway_id}",
+      "operationId": "gateway_update_api_v1_shop_gateways__gateway_id__put",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/orders",
+      "operationId": "orders_api_v1_shop_orders_get",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/shop/orders/{order_id}",
+      "operationId": "order_status_api_v1_shop_orders__order_id__patch",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/orders/{order_id}/receipt",
+      "operationId": "order_receipt_api_v1_shop_orders__order_id__receipt_get",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/prices",
+      "operationId": "prices_api_v1_shop_prices_get",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/prices",
+      "operationId": "price_upsert_api_v1_shop_prices_post",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products",
+      "operationId": "products_api_v1_shop_products_get",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/products",
+      "operationId": "create_product_api_v1_shop_products_post",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/{product_id}",
+      "operationId": "product_detail_api_v1_shop_products__product_id__get",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/shop/products/{product_id}",
+      "operationId": "update_product_api_v1_shop_products__product_id__patch",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [
+        "super_admin_only"
+      ],
+      "roles": [
+        "super_admin"
+      ],
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/status",
+      "operationId": "status_api_v1_shop_status_get",
+      "tags": [
+        "shop"
+      ],
+      "guards": [
+        "permission"
+      ],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/updates/manifest",
+      "operationId": "manifest_api_v1_updates_manifest_get",
+      "tags": [
+        "updates"
+      ],
+      "guards": [],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "always"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "operationId": "health_health_get",
+      "tags": [
+        "health"
+      ],
+      "guards": [],
+      "scopes": [],
+      "roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "always_roles": [
+        "member",
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "always"
+    }
+  ],
+  "models": [
+    {
+      "name": "AuditLog",
+      "file": "mp-app/backend/db/models/admin.py"
+    },
+    {
+      "name": "FeatureFlag",
+      "file": "mp-app/backend/db/models/admin.py"
+    },
+    {
+      "name": "Campaign",
+      "file": "mp-app/backend/db/models/admin.py"
+    },
+    {
+      "name": "Offer",
+      "file": "mp-app/backend/db/models/admin.py"
+    },
+    {
+      "name": "RuleRun",
+      "file": "mp-app/backend/db/models/ai.py"
+    },
+    {
+      "name": "Assessment14Domain",
+      "file": "mp-app/backend/db/models/assessment.py"
+    },
+    {
+      "name": "DomainScore",
+      "file": "mp-app/backend/db/models/assessment.py"
+    },
+    {
+      "name": "JacksonPollockMeasurement",
+      "file": "mp-app/backend/db/models/assessment.py"
+    },
+    {
+      "name": "NormEntry",
+      "file": "mp-app/backend/db/models/assessment.py"
+    },
+    {
+      "name": "AxisAssessment",
+      "file": "mp-app/backend/db/models/assessment.py"
+    },
+    {
+      "name": "AxisScore",
+      "file": "mp-app/backend/db/models/assessment.py"
+    },
+    {
+      "name": "FieldTestResult",
+      "file": "mp-app/backend/db/models/assessment.py"
+    },
+    {
+      "name": "User",
+      "file": "mp-app/backend/db/models/auth.py"
+    },
+    {
+      "name": "OtpCode",
+      "file": "mp-app/backend/db/models/auth.py"
+    },
+    {
+      "name": "PhoneChangeChallenge",
+      "file": "mp-app/backend/db/models/auth.py"
+    },
+    {
+      "name": "RefreshToken",
+      "file": "mp-app/backend/db/models/auth.py"
+    },
+    {
+      "name": "AdminPermission",
+      "file": "mp-app/backend/db/models/auth.py"
+    },
+    {
+      "name": "Conversation",
+      "file": "mp-app/backend/db/models/chat.py"
+    },
+    {
+      "name": "Message",
+      "file": "mp-app/backend/db/models/chat.py"
+    },
+    {
+      "name": "GymClass",
+      "file": "mp-app/backend/db/models/classes.py"
+    },
+    {
+      "name": "ClassBooking",
+      "file": "mp-app/backend/db/models/classes.py"
+    },
+    {
+      "name": "Exercise",
+      "file": "mp-app/backend/db/models/content.py"
+    },
+    {
+      "name": "CatalogSource",
+      "file": "mp-app/backend/db/models/content.py"
+    },
+    {
+      "name": "CatalogExercise",
+      "file": "mp-app/backend/db/models/content.py"
+    },
+    {
+      "name": "ProgressionLadder",
+      "file": "mp-app/backend/db/models/content.py"
+    },
+    {
+      "name": "ProgressionStep",
+      "file": "mp-app/backend/db/models/content.py"
+    },
+    {
+      "name": "FoodItem",
+      "file": "mp-app/backend/db/models/content.py"
+    },
+    {
+      "name": "FaceTemplate",
+      "file": "mp-app/backend/db/models/face_id.py"
+    },
+    {
+      "name": "BiometricConsent",
+      "file": "mp-app/backend/db/models/face_id.py"
+    },
+    {
+      "name": "CheckIn",
+      "file": "mp-app/backend/db/models/face_id.py"
+    },
+    {
+      "name": "Expense",
+      "file": "mp-app/backend/db/models/finance.py"
+    },
+    {
+      "name": "ExpenseRevision",
+      "file": "mp-app/backend/db/models/finance.py"
+    },
+    {
+      "name": "ReportRun",
+      "file": "mp-app/backend/db/models/finance.py"
+    },
+    {
+      "name": "ExpenseReceipt",
+      "file": "mp-app/backend/db/models/finance.py"
+    },
+    {
+      "name": "Member",
+      "file": "mp-app/backend/db/models/membership.py"
+    },
+    {
+      "name": "Membership",
+      "file": "mp-app/backend/db/models/membership.py"
+    },
+    {
+      "name": "Notification",
+      "file": "mp-app/backend/db/models/notification.py"
+    },
+    {
+      "name": "PushSubscription",
+      "file": "mp-app/backend/db/models/notification.py"
+    },
+    {
+      "name": "NutritionPlan",
+      "file": "mp-app/backend/db/models/nutrition.py"
+    },
+    {
+      "name": "MealItem",
+      "file": "mp-app/backend/db/models/nutrition.py"
+    },
+    {
+      "name": "FoodLog",
+      "file": "mp-app/backend/db/models/nutrition.py"
+    },
+    {
+      "name": "BodyWeightLog",
+      "file": "mp-app/backend/db/models/nutrition.py"
+    },
+    {
+      "name": "OutboxEvent",
+      "file": "mp-app/backend/db/models/outbox.py"
+    },
+    {
+      "name": "OutboxDeadLetter",
+      "file": "mp-app/backend/db/models/outbox.py"
+    },
+    {
+      "name": "InboxMessage",
+      "file": "mp-app/backend/db/models/outbox.py"
+    },
+    {
+      "name": "Payment",
+      "file": "mp-app/backend/db/models/payments.py"
+    },
+    {
+      "name": "PaymentReceipt",
+      "file": "mp-app/backend/db/models/payments.py"
+    },
+    {
+      "name": "WalletTransaction",
+      "file": "mp-app/backend/db/models/payments.py"
+    },
+    {
+      "name": "LedgerEntry",
+      "file": "mp-app/backend/db/models/payments.py"
+    },
+    {
+      "name": "Coupon",
+      "file": "mp-app/backend/db/models/payments.py"
+    },
+    {
+      "name": "WorkoutProgram",
+      "file": "mp-app/backend/db/models/programs.py"
+    },
+    {
+      "name": "ProgramWeek",
+      "file": "mp-app/backend/db/models/programs.py"
+    },
+    {
+      "name": "ProgramExercise",
+      "file": "mp-app/backend/db/models/programs.py"
+    },
+    {
+      "name": "SetFeedback",
+      "file": "mp-app/backend/db/models/programs.py"
+    },
+    {
+      "name": "LimbMeasurement",
+      "file": "mp-app/backend/db/models/segment.py"
+    },
+    {
+      "name": "ProductCategory",
+      "file": "mp-app/backend/db/models/shop.py"
+    },
+    {
+      "name": "Product",
+      "file": "mp-app/backend/db/models/shop.py"
+    },
+    {
+      "name": "ProductVariant",
+      "file": "mp-app/backend/db/models/shop.py"
+    },
+    {
+      "name": "CartItem",
+      "file": "mp-app/backend/db/models/shop.py"
+    },
+    {
+      "name": "Order",
+      "file": "mp-app/backend/db/models/shop.py"
+    },
+    {
+      "name": "OrderItem",
+      "file": "mp-app/backend/db/models/shop.py"
+    },
+    {
+      "name": "PaymentGatewayConfig",
+      "file": "mp-app/backend/db/models/shop.py"
+    },
+    {
+      "name": "ChangeRequest",
+      "file": "mp-app/backend/db/models/shop.py"
+    },
+    {
+      "name": "PriceBook",
+      "file": "mp-app/backend/db/models/shop.py"
+    },
+    {
+      "name": "WorkerHeartbeat",
+      "file": "mp-app/backend/db/models/worker.py"
+    }
+  ],
+  "migrations": [
+    {
+      "file": "mp-app/backend/db/migrations/versions/0691adce99d0_m51_c1_chat.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/39f0cd2d8531_initial_schema.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/445c5b70864b_m56_c1_safety_flags.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/632164e8c647_qf06_expense_receipts.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/67f8b00508eb_q6_c1_gateway_authority.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/74fd2b754c43_m57_c2_client_id.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/8a1f2c3d4e5b_m58_drop_orphan_indexes.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/97e2ddab2431_m49_c3_body_weight_logs.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/98e17b2e5f08_qf10_refunded_at.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/a1b2c3d4e5f6_m23_jp_quality_and_locked_equation.py",
+      "revision": "a1b2c3d4e5f6"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/a5b6c7d8e9f0_qf05_ledger.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/a7b8c9d0e1f2_m35_norm_tables.py",
+      "revision": "a7b8c9d0e1f2"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/a7c3d9e1f2b4_g2_coupons.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/b0770716f820_m49_c1_food_logs.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/b19c28d37e46_m111_refund_reference.py",
+      "revision": "b19c28d37e46"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/b2c3d4e5f6a1_m27_classes_finance.py",
+      "revision": "b2c3d4e5f6a1"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/b6c7d8e9f0a1_qf06_expenses.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/b7c8d9e0f1a2_m36_axis_assessment.py",
+      "revision": "b7c8d9e0f1a2"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/b7c9d1e2f3a4_m59_shop.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/b8d4e0f2a3c5_ops13_push_subscriptions.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/c1d2e3f4a5b6_qf03_admin_permissions.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/c3d4e5f6a1b2_m33_exercise_catalog.py",
+      "revision": "c3d4e5f6a1b2"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/c3f01ab129e2_m47_c1_align_indexes_and_nullability_.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/c5d6e7f8a9b0_m65_qr_replay_guard.py",
+      "revision": "c5d6e7f8a9b0"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/c7d8e9f0a1b2_qf23_report_runs.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/c8d9e0f1a2b3_m36_norm_direction.py",
+      "revision": "c8d9e0f1a2b3"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/d2e3f4a5b6c7_qf09_card_to_card.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/d4e5f6a1b2c3_m33_axis_schema.py",
+      "revision": "d4e5f6a1b2c3"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/d8e9f0a1b2c3_qf27_worker_heartbeats.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/d9e0f1a2b3c4_m82_phone_change_challenges.py",
+      "revision": "d9e0f1a2b3c4"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/e0f1a2b3c4d5_m38_set_feedback.py",
+      "revision": "e0f1a2b3c4d5"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/e3f4a5b6c7d8_qf20_outbox.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/e5f6a1b2c3d4_m33_review_columns.py",
+      "revision": "e5f6a1b2c3d4"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/f1a2b3c4d5e6_m42_checkout.py",
+      "revision": "f1a2b3c4d5e6"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/f3eaefb13ae2_m54_c1_limb.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/f4a5b6c7d8e9_qf21_inbox.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/f603fe744993_m57_c1_sync_fields.py",
+      "revision": null
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/f6a1b2c3d4e5_m34_progressions.py",
+      "revision": "f6a1b2c3d4e5"
+    },
+    {
+      "file": "mp-app/backend/db/migrations/versions/f9b0c1d2e3f4_merge_heads_unique_gateway_authority.py",
+      "revision": null
+    }
+  ],
+  "surfaces": [
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/Analytics.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/Assessment.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/Chat.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/CheckIn.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/Classes.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/Dashboard.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/Expenses.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/Finance.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/Login.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/MemberAccount.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/Members.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/Nutrition.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/Programs.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/Settings.tsx"
+    },
+    {
+      "kind": "studio",
+      "path": "mp-app/studio/src/pages/Shop.tsx"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/core/api_client.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/core/app_state.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/core/design_tokens.g.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/core/haptics.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/core/membership.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/core/motion.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/core/offline_feedback_outbox.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/core/persian_format.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/core/router.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/core/session.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/core/theme.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/core/updater/update_service.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/assessment14/assessment14_page.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/assessment14/assessment14_providers.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/auth/otp_page.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/bodycomp/bodycomp_page.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/chat/member_chat_data.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/chat/member_chat_page.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/checkin/checkin_page.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/checkin/member_checkin_history.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/classes/classes_page.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/feedback/feedback_providers.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/feedback/offline_feedback_queue_card.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/feedback/set_feedback_sheet.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/home/home_page.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/intake/intake_page.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/intake/program_result.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/notifications/notifications_page.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/nutrition/adaptive_nutrition_card.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/nutrition/nutrition_page.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/profile/phone_change_dialog.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/profile/profile_page.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/progress/progress_page.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/shell/app_shell.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/shop/my_orders_sheet.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/shop/order_receipt_sheet.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/shop/shop_page.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/today/readiness_card.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/today/today_controller.dart"
+    },
+    {
+      "kind": "flutter",
+      "path": "mp-app/client/lib/features/today/today_page.dart"
+    }
+  ],
+  "baseline_metrics": {
+    "source_files": 723,
+    "loc": {
+      "python": 61654,
+      "dart": 17344,
+      "tsx": 23440,
+      "typescript": 9723
+    },
+    "test_files": 313
+  }
+}

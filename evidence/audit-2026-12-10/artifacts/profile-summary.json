@@ -1,0 +1,126 @@
+{
+  "max_app_cum_share": 0.0118,
+  "top_app_functions": [
+    {
+      "calls": 145,
+      "cum_s": 0.4528,
+      "cum_share": 0.0118,
+      "file": "app/deps.py",
+      "func": "get_current_user",
+      "line": 42
+    },
+    {
+      "calls": 145,
+      "cum_s": 0.288,
+      "cum_share": 0.0075,
+      "file": "modules/classes/router.py",
+      "func": "list_classes",
+      "line": 27
+    },
+    {
+      "calls": 1,
+      "cum_s": 0.2753,
+      "cum_share": 0.0072,
+      "file": "db/models/outbox.py",
+      "func": "OutboxEvent",
+      "line": 18
+    },
+    {
+      "calls": 1,
+      "cum_s": 0.1944,
+      "cum_share": 0.0051,
+      "file": "modules/auth/router.py",
+      "func": "otp_request",
+      "line": 60
+    },
+    {
+      "calls": 1,
+      "cum_s": 0.1931,
+      "cum_share": 0.005,
+      "file": "modules/auth/service.py",
+      "func": "request_otp",
+      "line": 36
+    },
+    {
+      "calls": 145,
+      "cum_s": 0.1609,
+      "cum_share": 0.0042,
+      "file": "modules/classes/service.py",
+      "func": "list_classes",
+      "line": 165
+    },
+    {
+      "calls": 145,
+      "cum_s": 0.151,
+      "cum_share": 0.0039,
+      "file": "app/security/ownership.py",
+      "func": "get_own_member",
+      "line": 18
+    },
+    {
+      "calls": 145,
+      "cum_s": 0.146,
+      "cum_share": 0.0038,
+      "file": "app/deps.py",
+      "func": "_guard",
+      "line": 133
+    },
+    {
+      "calls": 145,
+      "cum_s": 0.1313,
+      "cum_share": 0.0034,
+      "file": "security/rbac.py",
+      "func": "enforce",
+      "line": 370
+    },
+    {
+      "calls": 3,
+      "cum_s": 0.1231,
+      "cum_share": 0.0032,
+      "file": "security/rbac.py",
+      "func": "_decide",
+      "line": 359
+    },
+    {
+      "calls": 3,
+      "cum_s": 0.1231,
+      "cum_share": 0.0032,
+      "file": "security/rbac.py",
+      "func": "_decide_raw",
+      "line": 347
+    },
+    {
+      "calls": 879,
+      "cum_s": 0.0854,
+      "cum_share": 0.0022,
+      "file": "app/id_guard.py",
+      "func": "_id_ceiling",
+      "line": 60
+    },
+    {
+      "calls": 879,
+      "cum_s": 0.0858,
+      "cum_share": 0.0022,
+      "file": "app/security/headers.py",
+      "func": "dispatch",
+      "line": 31
+    },
+    {
+      "calls": 879,
+      "cum_s": 0.0819,
+      "cum_share": 0.0021,
+      "file": "app/main.py",
+      "func": "record_http_metrics",
+      "line": 127
+    },
+    {
+      "calls": 145,
+      "cum_s": 0.0674,
+      "cum_share": 0.0018,
+      "file": "app/security/jwt.py",
+      "func": "decode_access_token",
+      "line": 96
+    }
+  ],
+  "total_cpu_s": 38.38
+}

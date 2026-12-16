@@ -63,7 +63,7 @@ class Payment(TimestampMixin, BranchMixin, Base):
     paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     # QF-09: تأییدکننده نباید پرداختی را که خودش ساخته تأیید کند.
     created_by_user_id: Mapped[int | None] = mapped_column(
-        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("users.id", ondelete="SET NULL"), index=True, nullable=True
     )
     # QF-09: پلنی که با تأیید همین پرداخت فعال می‌شود (در همان تراکنش).
     plan_key: Mapped[str | None] = mapped_column(String(40), nullable=True)
@@ -101,12 +101,12 @@ class PaymentReceipt(Base):
     size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
     sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     uploaded_by_user_id: Mapped[int | None] = mapped_column(
-        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("users.id", ondelete="SET NULL"), index=True, nullable=True
     )
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="in_review")
     reject_reason: Mapped[str] = mapped_column(Text, default="", nullable=False)
     reviewed_by_user_id: Mapped[int | None] = mapped_column(
-        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("users.id", ondelete="SET NULL"), index=True, nullable=True
     )
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
@@ -161,13 +161,13 @@ class LedgerEntry(Base):
     source_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     idempotency_key: Mapped[str | None] = mapped_column(String(80), nullable=True)
     reverses_entry_id: Mapped[int | None] = mapped_column(
-        ForeignKey("ledger_entries.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("ledger_entries.id", ondelete="SET NULL"), index=True, nullable=True
     )
     reversed_by_entry_id: Mapped[int | None] = mapped_column(
         ForeignKey("ledger_entries.id", ondelete="SET NULL"), nullable=True
     )
     created_by_user_id: Mapped[int | None] = mapped_column(
-        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+        ForeignKey("users.id", ondelete="SET NULL"), index=True, nullable=True
     )
     note: Mapped[str] = mapped_column(String(200), default="", nullable=False)
     created_at: Mapped[datetime] = mapped_column(

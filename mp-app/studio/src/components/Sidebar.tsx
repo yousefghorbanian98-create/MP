@@ -12,7 +12,7 @@ import {
   ShoppingOutlined,
   TeamOutlined,
   WalletOutlined,
-} from "@ant-design/icons";
+} from "./icons";
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { canSeePage, parseRole } from "../lib/roleNav";
@@ -20,6 +20,7 @@ import type { PageId } from "../stores/appStore";
 import { navigateToPage, parseStudioRoute, useStudioLocation } from "../lib/navigation";
 import { useAuth } from "../auth/AuthContext";
 import { useMotionPreset } from "../lib/motion";
+import { BrandLockup } from "./brand/BrandMark";
 
 /**
  * آیکون‌ها SVG‌اند، نه کاراکتر.
@@ -74,25 +75,30 @@ export function Sidebar() {
     : items.filter((i) => !NEEDS_ROLE.has(i.id));
 
   return (
-    <aside className="glass-card sticky top-6 flex h-[calc(100vh-3rem)] w-56 flex-col gap-2 p-4">
-      <div className="mb-6 flex items-center gap-3 px-2">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/20 text-lg text-primary-light shadow-glow">
-          MP
-        </div>
-        <div>
-          <p className="text-sm font-bold">Muscle Paradise</p>
-          <p className="text-xs text-ink-dim">پنل مربی / مدیر</p>
-        </div>
+    /*
+      پاسخ‌گویی: تا `lg` سایدبار یک نوار افقی بالای محتوا است، نه ستون ۲۲۴px.
+      دلیل: در ۳۹۰px ستون ثابت، صفحه را سرریز می‌کرد. در دسکتاپ همه‌چیز مثل قبل
+      است؛ کلاس‌های `lg:` همان چیدمان قبلی را برمی‌گردانند.
+    */
+    <aside className="glass-card flex w-full flex-col gap-2 p-4 lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] lg:w-56">
+      {/* نشان برند از یک منبع می‌آید (T-28). پیش‌تر حرف «MP» روی کاشی بنفش بود. */}
+      <div className="mb-6 hidden px-2 lg:block">
+        <BrandLockup subtitle="پنل مربی / مدیر" />
       </div>
 
-      <nav className="relative flex flex-col gap-1">
+      {/*
+        منوی موبایل: گرید کامل، نه نوار اسکرولی. پیش‌تر `overflow-x-auto` بود و فقط
+        چهار آیتم دیده می‌شد؛ حالا همهٔ آیتم‌های مجاز در ۳ یا ۴ ستون می‌نشینند و هیچ
+        آیتمی بیرون از دید نمی‌ماند. در `lg` همان ستون عمودی قبلی است.
+      */}
+      <nav className="relative grid grid-cols-3 gap-1 sm:grid-cols-4 lg:flex lg:flex-col lg:gap-1">
         {allowed.map((item) => {
           const active = page === item.id;
           return (
             <button
               key={item.id}
               onClick={() => navigateToPage(item.id)}
-              className={`focus-ring relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors duration-200 ${
+              className={`focus-ring relative flex items-center justify-start gap-2 rounded-xl px-2 py-2.5 text-xs transition-colors duration-200 lg:gap-3 lg:px-3 lg:text-sm ${
                 active ? "text-white" : "text-ink-dim hover:bg-surface/70 hover:text-ink"
               }`}
             >
@@ -108,20 +114,19 @@ export function Sidebar() {
                 />
               )}
               <span className="relative z-10 text-base">{item.icon}</span>
-              <span className="relative z-10 font-medium">{item.label}</span>
+              <span className="relative z-10 truncate font-medium">{item.label}</span>
             </button>
           );
         })}
       </nav>
 
-      <div className="mt-auto">
-        <div className="glass-card p-3 text-xs text-ink-dim">
-          <div className="mb-1 flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-primary animate-pulse-soft motion-reduce:animate-none" />
-            <span>سیستم فعال — گیت ورود متصل</span>
-          </div>
-          <p>نسخهٔ ۱.۰ · ساخت M06</p>
-        </div>
+      <div className="mt-2 lg:mt-auto">
+        {/*
+          T-29: این کاشی پیش‌تر می‌گفت «همه‌چیز فعال است» و «داده‌ها به‌طور زنده
+          به‌روز می‌شوند». هیچ منبعی این دو را نمی‌سنجید و صفحه با وب‌سوکت زنده
+          نبود؛ یک چراغ سبزِ همیشه‌روشن بود. حذف شد، نه بازنویسی: کارت تزئینی
+          بدون داده، طبق DESIGN.md §۷ همان چیزی است که نباید باشد.
+        */}
         <button
           type="button"
           className="mt-2 w-full rounded-xl px-3 py-2 text-right text-sm text-ink-dim hover:bg-surface/70 hover:text-ink"

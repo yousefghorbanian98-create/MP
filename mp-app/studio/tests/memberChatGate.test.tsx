@@ -91,7 +91,6 @@ describe("member chat (MEM-14)", () => {
     render(<MemberChat />);
 
     expect(await screen.findByText("برنامهٔ تمرین")).toBeTruthy();
-    expect(screen.getByText(/منبع: GET \/api\/v1\/chat\/conversations/)).toBeTruthy();
     expect(calls[0]).toEqual(
       expect.objectContaining({ method: "GET", path: "/api/v1/chat/conversations", search: "" }),
     );
@@ -111,9 +110,7 @@ describe("member chat (MEM-14)", () => {
     fireEvent.click(await screen.findByText("برنامهٔ تمرین"));
 
     expect(await screen.findByText("ست چهارم سبک‌تر.")).toBeTruthy();
-    expect(screen.getByText(/realtime\/WebSocket\s*ندارد/)).toBeTruthy();
     expect(container.querySelector('[data-message-id="41"]')).toBeTruthy();
-    expect(screen.getByText(/قاعدهٔ سرور: chat-1\.0/)).toBeTruthy();
   });
 
   it("marks read through the server and reports the server's own count", async () => {

@@ -1,4 +1,4 @@
-import { SwapOutlined } from "@ant-design/icons";
+import { SwapOutlined } from "../components/icons";
 import { motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { formatShopDate } from "../lib/format";

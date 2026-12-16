@@ -1,9 +1,9 @@
-import { UserOutlined } from "@ant-design/icons";
+import { UserOutlined } from "../components/icons";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { MemberTable } from "../components/MemberTable";
-import { Input, InputNumber, Select } from "antd";
+import { Input, InputNumber, Select } from "../lib/antdShim";
 import {
   fetchAssessmentHistory,
   fetchAssessmentMatrix,
@@ -258,11 +258,7 @@ genderFilter === t.key
                         <motion.div
                           initial={motionPreset.reduced ? false : { width: 0 }}
                           animate={{ width: `${axis.score}%` }}
-                          transition={
-                            motionPreset.reduced
-                              ? { duration: 0 }
-                              : { delay: motionPreset.stagger(i), duration: 0.5 }
-                          }
+                          transition={{ ...motionPreset.tier("T3"), delay: motionPreset.stagger(i) }}
                           className="h-full rounded-full bg-gradient-to-l from-primary to-primary-light"
                         />
                       )}
@@ -341,7 +337,7 @@ genderFilter === t.key
                 {readbackNote && (
                   <span
                     data-testid="member-save-note"
-                    className={`text-[11px] ${saveState === "saved" ? "text-emerald-300" : "text-gold"}`}
+                    className={`text-[11px] ${saveState === "saved" ? "text-success-soft" : "text-gold"}`}
                   >
                     {readbackNote}
                   </span>
@@ -372,7 +368,7 @@ genderFilter === t.key
                 </button>
               </div>
               {genMsg && (
-                <p className="rounded-lg bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
+                <p className="rounded-lg bg-success-deep/10 px-3 py-2 text-xs text-success-soft">
                   {genMsg}
                 </p>
               )}

@@ -1,0 +1,236 @@
+{
+ "db": "/tmp/mp-audit-query-probe.db",
+ "endpoints": [
+  {
+   "path": "/api/v1/members/me",
+   "status": 200,
+   "ms": 8.3,
+   "queries": 3,
+   "distinct_shapes": 3,
+   "repeated_shapes": 0,
+   "over_budget": false,
+   "sample_repeat": null
+  },
+  {
+   "path": "/api/v1/classes",
+   "status": 200,
+   "ms": 22.0,
+   "queries": 7,
+   "distinct_shapes": 7,
+   "repeated_shapes": 0,
+   "over_budget": false,
+   "sample_repeat": null
+  },
+  {
+   "path": "/api/v1/library/exercises",
+   "status": 200,
+   "ms": 15.0,
+   "queries": 3,
+   "distinct_shapes": 3,
+   "repeated_shapes": 0,
+   "over_budget": false,
+   "sample_repeat": null
+  },
+  {
+   "path": "/api/v1/members/memberships/plans",
+   "status": 200,
+   "ms": 8.5,
+   "queries": 2,
+   "distinct_shapes": 2,
+   "repeated_shapes": 0,
+   "over_budget": false,
+   "sample_repeat": null
+  },
+  {
+   "path": "/api/v1/members/1/memberships",
+   "status": 200,
+   "ms": 12.0,
+   "queries": 4,
+   "distinct_shapes": 4,
+   "repeated_shapes": 0,
+   "over_budget": false,
+   "sample_repeat": null
+  },
+  {
+   "path": "/api/v1/programs/member/1",
+   "status": 200,
+   "ms": 22.3,
+   "queries": 6,
+   "distinct_shapes": 6,
+   "repeated_shapes": 0,
+   "over_budget": false,
+   "sample_repeat": null
+  },
+  {
+   "path": "/api/v1/programs/member/1/readiness",
+   "status": 200,
+   "ms": 20.1,
+   "queries": 5,
+   "distinct_shapes": 5,
+   "repeated_shapes": 0,
+   "over_budget": false,
+   "sample_repeat": null
+  },
+  {
+   "path": "/api/v1/programs/member/1/volume",
+   "status": 200,
+   "ms": 20.9,
+   "queries": 9,
+   "distinct_shapes": 9,
+   "repeated_shapes": 0,
+   "over_budget": false,
+   "sample_repeat": null
+  },
+  {
+   "path": "/api/v1/assessments/jp7/member/1/trend",
+   "status": 200,
+   "ms": 13.5,
+   "queries": 4,
+   "distinct_shapes": 4,
+   "repeated_shapes": 0,
+   "over_budget": false,
+   "sample_repeat": null
+  },
+  {
+   "path": "/api/v1/members/me/checkins",
+   "status": 200,
+   "ms": 11.4,
+   "queries": 4,
+   "distinct_shapes": 4,
+   "repeated_shapes": 0,
+   "over_budget": false,
+   "sample_repeat": null
+  }
+ ],
+ "n_plus_one_repeats": 4,
+ "query_budget": 12,
+ "min_data": {
+  "exercises": 17,
+  "gym_classes": 6,
+  "members": 40,
+  "checkins_total": 150,
+  "target_checkins": 30,
+  "program_exercises_total": 150,
+  "target_program_exercises": 40,
+  "set_feedbacks_total": 150,
+  "target_set_feedbacks": 60,
+  "target_jp7_measurements": 3,
+  "target_assessments": 2
+ },
+ "data": {
+  "exercises": 17,
+  "gym_classes": 8,
+  "members": 40,
+  "checkins_total": 235,
+  "target_checkins": 40,
+  "program_exercises_total": 288,
+  "target_program_exercises": 54,
+  "set_feedbacks_total": 197,
+  "target_set_feedbacks": 80,
+  "target_jp7_measurements": 4,
+  "target_assessments": 3
+ },
+ "base": "http://127.0.0.1:8099",
+ "login": {
+  "token": true,
+  "member_id": 1
+ },
+ "served": 10,
+ "requested": 10,
+ "n_plus_one": 0,
+ "over_budget": 0,
+ "data_checks": [
+  {
+   "check": "exercises",
+   "ok": true,
+   "detail": "exercises=17 (min 17)"
+  },
+  {
+   "check": "gym_classes",
+   "ok": true,
+   "detail": "gym_classes=8 (min 6)"
+  },
+  {
+   "check": "members",
+   "ok": true,
+   "detail": "members=40 (min 40)"
+  },
+  {
+   "check": "checkins_total",
+   "ok": true,
+   "detail": "checkins_total=235 (min 150)"
+  },
+  {
+   "check": "target_checkins",
+   "ok": true,
+   "detail": "target_checkins=40 (min 30)"
+  },
+  {
+   "check": "program_exercises_total",
+   "ok": true,
+   "detail": "program_exercises_total=288 (min 150)"
+  },
+  {
+   "check": "target_program_exercises",
+   "ok": true,
+   "detail": "target_program_exercises=54 (min 40)"
+  },
+  {
+   "check": "set_feedbacks_total",
+   "ok": true,
+   "detail": "set_feedbacks_total=197 (min 150)"
+  },
+  {
+   "check": "target_set_feedbacks",
+   "ok": true,
+   "detail": "target_set_feedbacks=80 (min 60)"
+  },
+  {
+   "check": "target_jp7_measurements",
+   "ok": true,
+   "detail": "target_jp7_measurements=4 (min 3)"
+  },
+  {
+   "check": "target_assessments",
+   "ok": true,
+   "detail": "target_assessments=3 (min 2)"
+  },
+  {
+   "check": "volume_report_has_muscles",
+   "ok": true,
+   "detail": "muscles=4"
+  },
+  {
+   "check": "readiness_report_computed",
+   "ok": true,
+   "detail": "readiness=computed"
+  },
+  {
+   "check": "jp7_trend_has_measurements",
+   "ok": true,
+   "detail": "data_state=trend_available"
+  },
+  {
+   "check": "member_programs_present",
+   "ok": true,
+   "detail": "programs=2"
+  },
+  {
+   "check": "checkin_history_present",
+   "ok": true,
+   "detail": "checkins=30"
+  },
+  {
+   "check": "classes_present",
+   "ok": true,
+   "detail": "classes=8"
+  },
+  {
+   "check": "exercise_library_present",
+   "ok": true,
+   "detail": "exercises=17"
+  }
+ ],
+ "data_sufficient": true,
+ "insufficient_data": []
+}

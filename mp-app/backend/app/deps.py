@@ -39,6 +39,42 @@ MAX_SAFE_ID = 9_007_199_254_740_991
 PathId = Annotated[int, Path(ge=1, le=MAX_SAFE_ID)]
 
 
+def _check_auth_version(user: User, payload: dict) -> None:
+    """هر تغییر نسخهٔ per-user حتی JWTهای قدیمی بدون `sid` را باطل می‌کند."""
+    auth_version = payload.get("ver")
+    if auth_version is None:
+        if user.auth_version != 0:
+            raise UnauthorizedError("نشست معتبر نیست")
+        return
+    if (
+        not isinstance(auth_version, int)
+        or isinstance(auth_version, bool)
+        or auth_version != user.auth_version
+    ):
+        raise UnauthorizedError("نشست معتبر نیست")
+
+
+def _check_session(db: DbSession, user: User, session_id: object) -> None:
+    """توکن‌های OTP به ردیف refresh هش‌شده گره خورده‌اند؛ چرخش/خروج آن را باطل می‌کند."""
+    if session_id is None:
+        return
+    if not isinstance(session_id, str) or not session_id:
+        raise UnauthorizedError("نشست معتبر نیست")
+    session = db.scalar(
+        select(RefreshToken).where(
+            RefreshToken.user_id == user.id,
+            RefreshToken.token_hash == session_id,
+        )
+    )
+    if session is None or session.revoked_at is not None:
+        raise UnauthorizedError("نشست معتبر نیست")
+    expires_at = session.expires_at
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=UTC)
+    if expires_at <= datetime.now(UTC):
+        raise UnauthorizedError("نشست معتبر نیست")
+
+
 def get_current_user(
     db: DbSession,
     authorization: Annotated[str | None, Header()] = None,
@@ -61,38 +97,13 @@ def get_current_user(
     # Versionless tokens remain compatible until the account explicitly bumps
     # its version (phone change); after that, only tokens carrying the new
     # version are accepted.
-    auth_version = payload.get("ver")
-    if auth_version is None:
-        if user.auth_version != 0:
-            raise UnauthorizedError("نشست معتبر نیست")
-    elif (
-        not isinstance(auth_version, int)
-        or isinstance(auth_version, bool)
-        or auth_version != user.auth_version
-    ):
-        raise UnauthorizedError("نشست معتبر نیست")
+    _check_auth_version(user, payload)
 
     # New OTP access tokens are bound to the hashed refresh-token row. Rotating
     # or logging out that refresh session then revokes its access JWTs as well.
     # Tokens without `sid` are kept temporarily compatible with older callers;
     # they remain stateless until their short access-token expiry.
-    session_id = payload.get("sid")
-    if session_id is not None:
-        if not isinstance(session_id, str) or not session_id:
-            raise UnauthorizedError("نشست معتبر نیست")
-        session = db.scalar(
-            select(RefreshToken).where(
-                RefreshToken.user_id == user.id,
-                RefreshToken.token_hash == session_id,
-            )
-        )
-        if session is None or session.revoked_at is not None:
-            raise UnauthorizedError("نشست معتبر نیست")
-        expires_at = session.expires_at
-        if expires_at.tzinfo is None:
-            expires_at = expires_at.replace(tzinfo=UTC)
-        if expires_at <= datetime.now(UTC):
-            raise UnauthorizedError("نشست معتبر نیست")
+    _check_session(db, user, payload.get("sid"))
     return user
 
 

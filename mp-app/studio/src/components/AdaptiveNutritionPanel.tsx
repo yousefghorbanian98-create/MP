@@ -1,4 +1,4 @@
-import { WarningOutlined } from "@ant-design/icons";
+import { WarningOutlined } from "./icons";
 import { useState } from "react";
 import { fetchAdaptiveReport, logWeight } from "../lib/api";
 import { latinDecimal } from "../lib/digits";
@@ -21,7 +21,7 @@ const confidenceMap: Record<string, { label: string; cls: string }> = {
 };
 
 const actionMap: Record<string, { label: string; cls: string }> = {
-  increase: { label: "افزایش کالری", cls: "text-emerald-300" },
+  increase: { label: "افزایش کالری", cls: "text-success-soft" },
   decrease: { label: "کاهش کالری", cls: "text-rose-300" },
   keep: { label: "بدون تغییر", cls: "text-ink" },
   none: { label: "پیشنهادی نیست", cls: "text-ink-dim" },
@@ -170,7 +170,7 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
       )}
 
       <div className="border-t border-white/10 pt-3">
-        {msg && <p className="mb-2 text-xs text-emerald-300">{msg}</p>}
+        {msg && <p className="mb-2 text-xs text-success-soft">{msg}</p>}
         {err && (
           <p className="mb-2 rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-300" role="alert">
             {err}

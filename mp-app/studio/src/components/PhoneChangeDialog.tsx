@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Modal } from "antd";
 import { digitsOnly } from "../lib/digits";
 import {
   captureSessionGuard,
@@ -112,17 +111,11 @@ export function PhoneChangeDialog({
         : "تأیید و تغییر شماره";
 
   return (
-    <Modal
-      centered
-      cancelText="انصراف"
-      closable={!busy}
-      keyboard={!busy}
-      maskClosable={false}
-      open
-      title={title}
-      footer={null}
-      onCancel={onClose}
-    >
+    // پوستهٔ antd این‌جاست، نه در ریشه: این دیالوگ تنبل بار می‌شود و فقط وقتی
+    // باز شود به antd نیاز دارد.
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div className="mp-surface-raised w-full max-w-md rounded-2xl p-5 shadow-lg">
+        <h2 className="text-lg font-bold">{title}</h2>
       <div className="space-y-4">
         <p className="text-sm text-ink-dim">
           {step === "request"
@@ -160,11 +153,11 @@ export function PhoneChangeDialog({
                 onChange={(event) => setCode(digitsOnly(event.target.value))}
                 value={code}
               />
-              {devCode && <span className="block text-xs text-amber-300">کد آزمایشی: {devCode}</span>}
+              {devCode && <span className="block text-xs text-warning">کد آزمایشی: {devCode}</span>}
             </label>
           )}
 
-          {error && <p className="text-sm text-rose-300" role="alert">{error}</p>}
+          {error && <p className="text-sm text-danger" role="alert">{error}</p>}
 
           <div className="flex flex-wrap justify-end gap-2">
             {step !== "request" && (
@@ -195,6 +188,7 @@ export function PhoneChangeDialog({
           </div>
         </form>
       </div>
-    </Modal>
+      </div>
+    </div>
   );
 }

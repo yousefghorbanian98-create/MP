@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mp_client/core/design_tokens.g.dart';
 import 'package:mp_client/core/haptics.dart';
 import 'package:mp_client/core/motion.dart';
 
@@ -41,6 +42,10 @@ void main() {
                 MpMotion.dur(context, const Duration(milliseconds: 250)),
                 Duration.zero,
               );
+              expect(
+                MpMotion.tier(context, MpMotionTier.t2),
+                Duration.zero,
+              );
               expect(MpMotion.target(context), 0);
               return const SizedBox.shrink();
             },
@@ -62,6 +67,10 @@ void main() {
                 MpMotion.dur(context, const Duration(milliseconds: 250)),
                 const Duration(milliseconds: 250),
               );
+              expect(
+                MpMotion.tier(context, MpMotionTier.t2),
+                MpMotionTiers.t2,
+              );
               expect(MpMotion.target(context), 1);
               return const SizedBox.shrink();
             },
@@ -79,6 +88,10 @@ void main() {
           child: Builder(
             builder: (context) {
               expect(MpMotion.reduced(context), isFalse);
+              expect(
+                MpMotion.tier(context, MpMotionTier.t3),
+                MpMotionTiers.t3,
+              );
               return const SizedBox.shrink();
             },
           ),

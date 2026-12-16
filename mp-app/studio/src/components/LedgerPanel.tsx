@@ -8,7 +8,7 @@
  * رفتار عمدی: هیچ درخواستی هنگام mount فرستاده نمی‌شود. کاربر اول شناسهٔ عضو
  * را می‌دهد؛ این‌طور صفحهٔ مالی با یک درخواست اضافی و بدون مقصد شلوغ نمی‌شود.
  */
-import { Alert, Button, Empty, Input, Modal, Spin, Table, Tag } from "antd";
+import { Alert, Button, Empty, Input, Modal, Spin, Table, Tag } from "../lib/antdShim";
 import { useState } from "react";
 import { digitsOnly } from "../lib/digits";
 import {
@@ -133,7 +133,7 @@ export function LedgerPanel() {
           {ledger.entries.length === 0 ? (
             <Empty description="رویدادی برای این عضو ثبت نشده است" />
           ) : (
-            <Table<LedgerRow>
+            <Table
               size="small"
               rowKey="id"
               pagination={false}
@@ -143,7 +143,7 @@ export function LedgerPanel() {
                 {
                   title: "نوع",
                   key: "kind",
-                  render: (_, row) => <Tag>{KIND_LABELS[row.kind] ?? row.kind}</Tag>,
+                  render: (_, row) => <Tag>{KIND_LABELS[row.kind as keyof typeof KIND_LABELS] ?? row.kind}</Tag>,
                 },
                 {
                   title: "مبلغ",
