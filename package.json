@@ -1,0 +1,7 @@
+{
+  "name": "muscle-paradise-deploy",
+  "private": true,
+  "scripts": {
+    "build": "cd mp-app/studio && npm ci --no-audit --no-fund && npm run build"
+  }
+}
