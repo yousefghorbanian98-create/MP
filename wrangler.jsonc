@@ -1,0 +1,15 @@
+// پیکربندی استقرار Cloudflare — نسخهٔ ریشهٔ مخزن.
+// چرا این فایل همین‌جاست: بسته به اینکه دستور `wrangler deploy` از
+// ریشهٔ مخزن یا از mp-app/studio اجرا شود، Wrangler پیکربندی را از
+// پوشهٔ جاری به بالا جست‌وجو می‌کند؛ این فایل حالت «اجرای از ریشه»
+// را پوشش می‌دهد. نسخهٔ mp-app/studio/wrangler.jsonc حالت «اجرای از
+// پوشهٔ استودیو» را. هر دو به یک خروجی اشاره می‌کنند.
+{
+  "name": "mp-studio",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./mp-app/studio/dist",
+    // استودیو یک SPA است؛ مسیرهایی مانند /login باید به index.html برگردند.
+    "not_found_handling": "single-page-application"
+  }
+}
