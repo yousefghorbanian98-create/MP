@@ -126,11 +126,20 @@ describe("G43 — کش آفلاین رمز می‌شود", () => {
     await unlockOfflineCache(PASS);
     await saveOffline("program", { title: MARKER });
 
-    const dumpAll = bothDumps();
-    // هیچ کلید/مواد کلیدی، نه با نام، نه base64، نه hex.
-    expect(dumpAll.toLowerCase()).not.toContain("aes");
-    expect(dumpAll.toLowerCase()).not.toContain("key");
-    expect(dumpAll.toLowerCase()).not.toContain("crypto");
+    // نام هیچ کلید storage یا فیلد رکورد نباید به کلید/مواد کلیدی اشاره کند.
+    // (خود ciphertext تصادفی است و ممکن است به‌طور تصادفی زیررشتهٔ «key» داشته باشد.)
+    const names = [localStorage, sessionStorage].flatMap((storage) =>
+      Array.from({ length: storage.length }, (_, index) => storage.key(index) ?? ""),
+    );
+    for (const name of names) {
+      expect(name.toLowerCase()).not.toMatch(/aes|key|crypto/);
+    }
+    for (const entry of OFFLINE_ALLOWLIST) {
+      const record = JSON.parse(localStorage.getItem(entry.key) ?? "{}") as Record<string, unknown>;
+      for (const field of Object.keys(record)) {
+        expect(field.toLowerCase()).not.toMatch(/aes|key|crypto/);
+      }
+    }
     // و کلید راه خروج از ماژول ندارد: نه export می‌شود، نه accessor.
     const moduleSource = readFileSync(resolve(root, "src/lib/offlineCache.ts"), "utf8");
     expect(moduleSource).toContain("deriveKey");

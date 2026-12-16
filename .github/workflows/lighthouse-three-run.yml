@@ -75,6 +75,10 @@ jobs:
           seed() {
             pkill -f "user-data-dir=/tmp/lh-profile" || true
             rm -rf /tmp/lh-profile
+            for _ in $(seq 1 20); do
+              curl -sf http://127.0.0.1:9333/json/version >/dev/null 2>&1 || break
+              sleep 0.5
+            done
             node "$ROOT/tools/audit/lighthouse_login.mjs" --api http://127.0.0.1:8010 \
               --studio http://127.0.0.1:4173 --chrome "$CHROME" --port 9333 \
               --profile /tmp/lh-profile
@@ -91,6 +95,10 @@ jobs:
               # هر تب نشست را مصرف می‌کند؛ قبل از هر اجرا دوباره seed کن.
               pkill -f "user-data-dir=/tmp/lh-profile" || true
               rm -rf /tmp/lh-profile
+              for _ in $(seq 1 20); do
+                curl -sf http://127.0.0.1:9333/json/version >/dev/null 2>&1 || break
+                sleep 0.5
+              done
               node "$ROOT/tools/audit/lighthouse_login.mjs" --api http://127.0.0.1:8010 \
                 --studio http://127.0.0.1:4173 --chrome "$CHROME" --port 9333 \
                 --profile /tmp/lh-profile
