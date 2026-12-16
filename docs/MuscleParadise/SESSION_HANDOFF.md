@@ -13,7 +13,9 @@ TEST: studio lint = 0 · tsc --noEmit = 0 · build = 0 · Vitest 7 فایل/44 �
 
 - **علت خطاهای CI:** lint (۶ خطا و ۳۸ هشدار در antdShim/مصرف‌کننده‌ها)، نبود import در تست Dart، کهنه‌بودن نقشهٔ تعامل، ناسازگاری digestهای crosswalk و `?? 0` در Progress، و در دو workflow صدا زدن `lighthouse_login.mjs` از دایرکتوری اشتباه (بعد از `cd ../studio`) با Node 20.
 - **وضعیت:** `flutter analyze` در این محیط اجرا نشد (Flutter SDK نصب نیست)؛ CI سبز شد: studio، docs، client-flutter، client-pinned، live-contract، secret-scan.
-- **پیگیری:** perf-budget حالا ۳ اجرا می‌گیرد و میانه را با آستانه‌های قبلی می‌سنجد؛ هر اجرا قبل از Lighthouse دوباره seed می‌شود و URL باید `/member` باشد (اجراهای ۲ و ۳ قبلی بی‌نشست بودند). ruff/format بک‌اند هم پاک شد.
+- **پیگیری:** perf-budget حالا ۳ اجرا می‌گیرد و میانه را با آستانه‌های قبلی می‌سنجد؛ هر اجرا قبل از Lighthouse دوباره seed می‌شود و URL باید `/member` باشد. ruff/format بک‌اند هم پاک شد.
+- **تست‌های بک‌اند:** `test_m97_migrations_and_backup` یک import اشتباه `script_head` از `scripts.backup` داشت (تابع در خود فایل تست است) که در بازآرایی `c3ff17f` جا افتاده بود؛ حذف شد و ۵ تست آن فایل پاس شد. اجرای کامل pytest محلی با xdist: ۲۶۴۵ pass، ۲ skip، فقط همان یک خطای import.
+- **Lighthouse:** `CHROME_PATH` در `GITHUB_ENV` تنظیم شد و خطاهای هر مرحله با `::error::` گزارش می‌شوند؛ هر دو workflow سبز شدند.
 
 ## ادغام در `main` و به‌روزرسانی صفحهٔ اصلی (۲۰۲۶-۱۲-۱۶)
 
