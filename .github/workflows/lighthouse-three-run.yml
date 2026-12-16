@@ -91,30 +91,42 @@ jobs:
         run: |
           set -euo pipefail
           ROOT="$GITHUB_WORKSPACE"
-          for i in 1 2 3; do
-            if [ "$i" != "1" ]; then
-              # هر تب نشست را مصرف می‌کند؛ قبل از هر اجرا دوباره seed کن.
-              pkill -f "user-data-dir=/tmp/lh-profile" || true
-              rm -rf /tmp/lh-profile
-              for _ in $(seq 1 20); do
-                curl -sf http://127.0.0.1:9333/json/version >/dev/null 2>&1 || break
-                sleep 0.5
-              done
-              if ! node "$ROOT/tools/audit/lighthouse_login.mjs" --api http://127.0.0.1:8010 \
-                --studio http://127.0.0.1:4173 --chrome "$CHROME" --port 9333 \
-                --profile /tmp/lh-profile > "/tmp/seed-$i.log" 2>&1; then
-                echo "::error::seed $i failed: $(tail -c 1200 /tmp/seed-$i.log | tr '\n' ' ')"
-                exit 1
+          seed_fresh() {
+            local i="$1"
+            pkill -f "user-data-dir=/tmp/lh-profile" || true
+            rm -rf /tmp/lh-profile
+            for _ in $(seq 1 20); do
+              curl -sf http://127.0.0.1:9333/json/version >/dev/null 2>&1 || break
+              sleep 0.5
+            done
+            sleep 1
+            if ! node "$ROOT/tools/audit/lighthouse_login.mjs" --api http://127.0.0.1:8010 \
+              --studio http://127.0.0.1:4173 --chrome "$CHROME" --port 9333 \
+              --profile /tmp/lh-profile > "/tmp/seed-$i.log" 2>&1; then
+              echo "::warning::seed $i failed: $(tail -c 800 "/tmp/seed-$i.log" | tr '\n' ' ')"
+              return 1
+            fi
+          }
+          run_lh() {
+            local i="$1"
+            local attempt
+            for attempt in 1 2 3; do
+              if [ "$i" != "1" ] || [ "$attempt" != "1" ]; then
+                if ! seed_fresh "$i"; then sleep 2; continue; fi
               fi
-            fi
-            if ! npx lighthouse http://127.0.0.1:4173/member \
-              --port 9333 \
-              --only-categories=performance \
-              --output=json --output-path="/tmp/lighthouse-member-$i.json" \
-              --quiet --chrome-flags="--headless=new --no-sandbox" > "/tmp/lh-$i.log" 2>&1; then
-              echo "::error::lighthouse run $i failed: $(tail -c 1500 /tmp/lh-$i.log | tr '\n' ' ')"
-              exit 1
-            fi
+              if npx lighthouse http://127.0.0.1:4173/member \
+                --port 9333 \
+                --only-categories=performance \
+                --output=json --output-path="/tmp/lighthouse-member-$i.json" \
+                --quiet --chrome-flags="--headless=new --no-sandbox" > "/tmp/lh-$i.log" 2>&1; then return 0; fi
+              echo "::warning::lighthouse run $i attempt $attempt failed: $(tail -c 1000 "/tmp/lh-$i.log" | tr '\n' ' ')"
+              sleep 2
+            done
+            echo "::error::lighthouse run $i failed after 3 attempts: $(tail -c 1500 "/tmp/lh-$i.log" | tr '\n' ' ')"
+            return 1
+          }
+          for i in 1 2 3; do
+            run_lh "$i" || exit 1
           done
 
       - name: Summarize perf numbers
