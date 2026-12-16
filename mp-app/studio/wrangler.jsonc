@@ -8,6 +8,8 @@
 {
   "name": "mp-studio",
   "compatibility_date": "2026-12-16",
+  // برای Buildهای Preview روی شاخه‌های غیرتولیدی Cloudflare.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     // استودیو یک SPA است؛ مسیرهایی مانند /login باید به index.html برگردند.

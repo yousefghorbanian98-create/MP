@@ -7,6 +7,9 @@
 {
   "name": "mp-studio",
   "compatibility_date": "2026-12-16",
+  // Cloudflare builds روی شاخه‌های غیرتولیدی از `wrangler preview` استفاده می‌کنند.
+  // این بخش برای ساخت Preview لازم است؛ نسخهٔ تولیدی همچنان با `wrangler deploy` منتشر می‌شود.
+  "previews": {},
   "assets": {
     "directory": "./mp-app/studio/dist",
     // استودیو یک SPA است؛ مسیرهایی مانند /login باید به index.html برگردند.
