@@ -201,8 +201,6 @@ def test_migration_history_has_one_head_and_no_broken_links() -> None:
 
 
 def _assert_archive(summary: dict, migrated_db) -> None:
-    from scripts.backup import script_head
-
     assert summary["tables"] == len(_schema(migrated_db))
     assert summary["alembic_revision"] == script_head(), (
         "آرشیو باید نسخهٔ مهاجرت head را حمل کند، وگرنه restore به schema قدیمی می‌برد"
