@@ -2,8 +2,10 @@ import { SwapOutlined } from "../components/icons";
 import { motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { formatShopDate } from "../lib/format";
-import { useState } from "react";
-import { fetchProgramsSummary } from "../lib/api";
+import { useEffect, useState } from "react";
+import { fetchProgramsSummary, type ProgramsSummary } from "../lib/api";
+import { isOfflineCacheUnlocked } from "../lib/offlineCache";
+import { loadStaffPrograms, saveStaffPrograms } from "../lib/offlinePrograms";
 import { ProgramReviewActions } from "../components/ProgramReviewActions";
 import { SafetyBadge, parseSafety } from "../components/SafetyBadge";
 import { ReadinessPanel } from "../components/ReadinessPanel";
@@ -32,6 +34,17 @@ const filters = [
   { key: "rejected", label: "ردشده" },
 ];
 
+function isProgramsSummary(value: unknown): value is ProgramsSummary {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Partial<ProgramsSummary>;
+  return (
+    Array.isArray(candidate.items) &&
+    typeof candidate.rule_version === "string" &&
+    typeof candidate.counts_by_status === "object" &&
+    candidate.counts_by_status !== null
+  );
+}
+
 export function Programs() {
   const motionPreset = useMotionPreset();
   // STAFF-03: تأیید/رد در کامپوننت اختصاصی است (دلیل با antd Modal، نتیجه از سرور).
@@ -41,12 +54,81 @@ export function Programs() {
   // می‌کرد و گزارش حجم عضو A را می‌دید، در حالی که ReadinessPanel کنارش
   // درست از B می‌خواند. دو پنل هم‌سایه با دو عضو = دادهٔ آموزشی غلط.
   const selectedMemberId = useAppStore((s) => s.selectedMemberId);
-  const { data, loading, error, needsSession, reload } = useApi(
-    (s) => fetchProgramsSummary(status, undefined, s),
+  const [offlineData, setOfflineData] = useState<ProgramsSummary | null>(null);
+  const [offlineNote, setOfflineNote] = useState<string | null>(null);
+  const { data: liveData, loading, error, needsSession, reload } = useApi(
+    async (s) => {
+      const fresh = await fetchProgramsSummary(status, undefined, s);
+      // MEM-16: فقط فهرست کامل و رمز‌شده ذخیره می‌شود؛ قفل‌بودن کش مانع نمایش
+      // دادهٔ تازهٔ سرور نیست.
+      // MEM-16: هر فیلتر وضعیت پارتیشن خودش را دارد تا پاسخ یک فیلتر دادهٔ
+      // فیلتر دیگر را بازنویسی نکند؛ قفل‌بودن کش مانع نمایش دادهٔ تازهٔ سرور نیست.
+      if (isOfflineCacheUnlocked()) {
+        try {
+          await saveStaffPrograms(status, fresh);
+        } catch {
+          // ذخیرهٔ کش بهترین‌تلاش است؛ خطای آن نباید دادهٔ سرور را پنهان کند.
+        }
+      }
+      return fresh;
+    },
     [status],
   );
 
-  const items = data?.items ?? [];
+  useEffect(() => {
+    if (liveData) {
+      setOfflineData(null);
+      setOfflineNote(null);
+      return;
+    }
+    if (!error || needsSession) {
+      if (!liveData) {
+        setOfflineData(null);
+        setOfflineNote(null);
+      }
+      return;
+    }
+    let alive = true;
+    if (!isOfflineCacheUnlocked()) {
+      setOfflineData(null);
+      setOfflineNote(
+        "اتصال به سرور برقرار نشد و کش آفلاین قفل است؛ رمز کش را در «تنظیمات» وارد کنید.",
+      );
+      return;
+    }
+    void loadStaffPrograms(status)
+      .then((value) => {
+        if (!alive) return;
+        if (isProgramsSummary(value)) {
+          setOfflineData(value);
+          setOfflineNote(
+            "اتصال به سرور برقرار نشد؛ این فهرست از کش رمز آفلاین همین دستگاه خوانده شد.",
+          );
+        } else {
+          setOfflineData(null);
+          setOfflineNote(
+            "اتصال به سرور برقرار نشد و کش آفلاین داده‌ای برای این فیلتر ندارد.",
+          );
+        }
+      })
+      .catch(() => {
+        if (!alive) return;
+        setOfflineData(null);
+        setOfflineNote("اتصال به سرور برقرار نشد و خواندن کش آفلاین ناموفق بود.");
+      });
+    return () => {
+      alive = false;
+    };
+  }, [liveData, error, needsSession, status]);
+
+  const data = liveData ?? offlineData;
+  // پارتیشن هر فیلتر جداست؛ فقط رکورد قدیمیِ فیلتر «همه» ممکن است فهرست کامل
+  // باشد، پس فیلتر محلی فقط روی همان رکورد قدیمی لازم است.
+  const items = liveData
+    ? data?.items ?? []
+    : status
+      ? (data?.items ?? []).filter((p) => p.status === status)
+      : data?.items ?? [];
 
   return (
     <>
@@ -89,7 +171,12 @@ export function Programs() {
           نشست معتبر نیست — برای ادامه با کد یک‌بارمصرف وارد شوید.
         </div>
       )}
-      {error && !needsSession && (
+      {offlineNote && (
+        <div role="status" className="glass-card border border-gold/30 p-4 text-sm text-gold">
+          {offlineNote}
+        </div>
+      )}
+      {error && !needsSession && !offlineData && (
         <div className="glass-card flex items-center justify-between border border-danger/30 p-4">
           <p className="text-sm text-danger">{error}</p>
           <button onClick={reload} className="text-xs text-primary-light underline">

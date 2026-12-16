@@ -16,7 +16,7 @@
  *   `safe_to_generate=true` برنامه را اجرایی می‌کند؛ در بقیهٔ وضعیت‌ها فهرست
  *   حرکات و فرم ثبت بازخورد رندر نمی‌شود و دلیلش متن دیده‌شدنی است.
  */
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import type { MemberProgram, ReadinessReport } from "../lib/api";
 import {
   ProgramSafetyPanel,
@@ -31,6 +31,13 @@ const SetFeedbackForm = lazy(() =>
   import("./SetFeedbackForm").then((m) => ({ default: m.SetFeedbackForm })),
 );
 import { fetchMe, fetchMemberPrograms, fetchReadiness } from "../lib/api";
+import { isOfflineCacheUnlocked } from "../lib/offlineCache";
+import {
+  loadActiveMemberProgram,
+  loadMemberProgram,
+  saveMemberProgram,
+  type OfflineMemberProgram,
+} from "../lib/offlinePrograms";
 import { formatMemberDateTime } from "../lib/memberAccount";
 import { fa, useApi } from "../lib/useApi";
 
@@ -116,6 +123,12 @@ function ReadinessBlock({ report }: { report: ReadinessReport }) {
   );
 }
 
+function isNetworkFailure(error: string | null, needsSession: boolean): boolean {
+  // `api.ts` خطای شبکه را ApiError با status=0 و همین آغاز رشته می‌سازد؛ ۴۰۳/۴۰۴
+  // عمداً این‌جا نیستند تا خطای دسترسی هرگز با کش آفلاین دور زده نشود.
+  return Boolean(error && !needsSession && error.startsWith("اتصال به سرور برقرار نشد"));
+}
+
 export function MemberTodayProgram() {
   const profile = useApi((signal) => fetchMe(undefined, signal), []);
   const memberId = profile.data?.id ?? null;
@@ -134,7 +147,75 @@ export function MemberTodayProgram() {
     [memberId],
   );
 
-  if (profile.loading) {
+  const [offline, setOffline] = useState<OfflineMemberProgram | null>(null);
+  const [offlineNote, setOfflineNote] = useState<string | null>(null);
+
+  // MEM-16: ذخیرهٔ رمزشده فقط وقتی کش باز است؛ هر عضو پارتیشن خودش را دارد.
+  useEffect(() => {
+    if (!profile.data || programs.loading || programs.error) return;
+    if (!Array.isArray(programs.data)) return;
+    if (!isOfflineCacheUnlocked()) return;
+    const patch: OfflineMemberProgram = {
+      profile: profile.data,
+      programs: programs.data,
+    };
+    if (readiness.data) patch.readiness = readiness.data;
+    void saveMemberProgram(profile.data.id, patch).catch(() => {});
+  }, [profile.data, programs.data, programs.loading, programs.error, readiness.data]);
+
+  const profileNetworkFailure = isNetworkFailure(profile.error, profile.needsSession);
+  const programsNetworkFailure = isNetworkFailure(programs.error, programs.needsSession);
+
+  // MEM-16: در قطع شبکه، فقط پارتیشن همین عضو (اگر پروفایل آمده) یا آخرین عضو فعال
+  // همین دستگاه خوانده می‌شود؛ کش قفل ⇒ دادهٔ حدسی نشان نمی‌دهیم.
+  useEffect(() => {
+    if (!profileNetworkFailure && !programsNetworkFailure) {
+      setOffline(null);
+      setOfflineNote(null);
+      return;
+    }
+    let alive = true;
+    if (!isOfflineCacheUnlocked()) {
+      setOffline(null);
+      setOfflineNote(
+        "اتصال به سرور برقرار نشد و کش آفلاین قفل است؛ رمز کش را در «تنظیمات» وارد کنید.",
+      );
+      return;
+    }
+    const load = memberId !== null ? loadMemberProgram(memberId) : loadActiveMemberProgram();
+    void load
+      .then((cached) => {
+        if (!alive) return;
+        if (cached) {
+          setOffline(cached);
+          setOfflineNote(
+            "اتصال به سرور برقرار نشد؛ این برنامه از کش رمز آفلاین همین دستگاه خوانده شد.",
+          );
+        } else {
+          setOffline(null);
+          setOfflineNote("اتصال به سرور برقرار نشد و کش آفلاین برنامه‌ای برای این عضو ندارد.");
+        }
+      })
+      .catch(() => {
+        if (!alive) return;
+        setOffline(null);
+        setOfflineNote("اتصال به سرور برقرار نشد و خواندن کش آفلاین ناموفق بود.");
+      });
+    return () => {
+      alive = false;
+    };
+  }, [profileNetworkFailure, programsNetworkFailure, memberId]);
+
+  const offlineActive = offline !== null && (profileNetworkFailure || programsNetworkFailure);
+  const shownPrograms = offlineActive ? (offline.programs ?? null) : programs.data;
+  const shownReadiness = offlineActive ? (offline.readiness ?? null) : readiness.data;
+  const offlineBanner = offlineNote ? (
+    <p role="status" className="glass-card border border-gold/30 p-4 text-sm text-gold">
+      {offlineNote}
+    </p>
+  ) : null;
+
+  if (profile.loading && !offlineActive) {
     return (
       <p role="status" className="text-sm text-ink-dim">
         در حال دریافت برنامهٔ عضو از سرور…
@@ -142,17 +223,20 @@ export function MemberTodayProgram() {
     );
   }
 
-  if (profile.error) {
+  if (profile.error && !offlineActive) {
     return (
-      <p role="alert" className="text-sm text-danger">
-        {profile.needsSession
-          ? "نشست معتبر نیست؛ دوباره با کد یک‌بارمصرف وارد شوید."
-          : "برنامهٔ عضو قابل دریافت نیست. اتصال را بررسی کنید و دوباره تلاش کنید."}
-      </p>
+      <>
+        <p role="alert" className="text-sm text-danger">
+          {profile.needsSession
+            ? "نشست معتبر نیست؛ دوباره با کد یک‌بارمصرف وارد شوید."
+            : "برنامهٔ عضو قابل دریافت نیست. اتصال را بررسی کنید و دوباره تلاش کنید."}
+        </p>
+        {offlineBanner}
+      </>
     );
   }
 
-  if (programs.loading) {
+  if (programs.loading && !offlineActive) {
     return (
       <p role="status" className="text-sm text-ink-dim">
         در حال دریافت برنامه‌های تأییدشده…
@@ -160,17 +244,20 @@ export function MemberTodayProgram() {
     );
   }
 
-  if (programs.error) {
+  if (programs.error && !offlineActive) {
     return (
-      <p role="alert" className="text-sm text-danger">
-        {programs.needsSession
-          ? "نشست معتبر نیست؛ دوباره با کد یک‌بارمصرف وارد شوید."
-          : "فهرست برنامه‌ها از سرور دریافت نشد؛ هیچ برنامه‌ای نمایش داده نمی‌شود."}
-      </p>
+      <>
+        <p role="alert" className="text-sm text-danger">
+          {programs.needsSession
+            ? "نشست معتبر نیست؛ دوباره با کد یک‌بارمصرف وارد شوید."
+            : "فهرست برنامه‌ها از سرور دریافت نشد؛ هیچ برنامه‌ای نمایش داده نمی‌شود."}
+        </p>
+        {offlineBanner}
+      </>
     );
   }
 
-  if (programs.data !== null && !Array.isArray(programs.data)) {
+  if (!offlineActive && programs.data !== null && !Array.isArray(programs.data)) {
     // پاسخ سرور با قرارداد فهرست برنامه نمی‌خواند؛ نمایش «فهرست خالی» در این حالت
     // همان دروغِ «برنامه‌ای ندارید» است، پس fail-closed با پیام صریح.
     return (
@@ -181,7 +268,7 @@ export function MemberTodayProgram() {
     );
   }
 
-  const all = Array.isArray(programs.data) ? programs.data : [];
+  const all = Array.isArray(shownPrograms) ? shownPrograms : [];
   const program = newestApproved(all);
   const pendingCount = all.filter(
     (entry) => entry.status !== "approved",
@@ -193,6 +280,7 @@ export function MemberTodayProgram() {
         <h3 id="member-today-title" className="text-base font-semibold">
           برنامهٔ تأییدشده
         </h3>
+        {offlineBanner}
         <p role="status" className="text-sm leading-7 text-ink-dim">
           هیچ برنامهٔ تأییدشده‌ای برای شما از سرور دریافت نشد. برنامهٔ تمرین،
           آمادگی، کالری یا عدد دیگری نمایش داده نمی‌شود تا مربی برنامه را تأیید
@@ -228,6 +316,8 @@ export function MemberTodayProgram() {
         </p>
       </div>
 
+      {offlineBanner}
+
       <dl className="grid gap-3 sm:grid-cols-2">
         <Field
           label="نسخهٔ موتور برنامه"
@@ -253,7 +343,7 @@ export function MemberTodayProgram() {
 
       <ProgramSafetyPanel flags={safetyFlags} />
 
-      {readiness.data ? <ReadinessBlock report={readiness.data} /> : null}
+      {shownReadiness ? <ReadinessBlock report={shownReadiness} /> : null}
 
       {executable ? null : (
         <div className="rounded-xl border border-danger/30 bg-danger/5 px-4 py-3">
@@ -283,7 +373,7 @@ export function MemberTodayProgram() {
           />
         </Suspense>
       ) : null}
-      {readiness.error ? (
+      {!offlineActive && readiness.error ? (
         <p role="alert" className="text-sm text-danger">
           آمادگی از سرور دریافت نشد؛ امتیازی نمایش داده نمی‌شود.
         </p>
