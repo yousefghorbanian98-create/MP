@@ -14,6 +14,21 @@ DOC: RELEASE-READINESS MEM-16 بسته ماند؛ group1_open=0؛ BUILD-SATURATE
 - **باقی‌ماندهٔ صادقانه:** نصب PWA و قطع واقعی شبکه روی دستگاه هدف همچنان در `WEB-03`/`WEB-10`/`QA-02` است؛ رفتار UI در مرورگر واقعی دیده نشد.
 - **اقدام بعدی:** بندهای محیطی/دستگاهی و تصمیم `OPS-01` (نام دامنه) طبق `RELEASE-READINESS.md` (۱۰ بند لازم باز).
 
+## MEM-16 در شاخهٔ جاری + نصب متن مهارت‌های بیرونی در `docs/skills/` (۲۰۲۶-۱۲-۱۹)
+
+```text
+MERGE: fast-forward شاخهٔ freebuff/c97621d2232973110ae83d6c روی commit 19d9474 (MEM-16)؛ درخت 19d9474 = درخت origin/freebuff/a53d70c472c8a5e206f7266a (111fca9) + سه فایل wrangler/package.json از main
+CHANGE: ۲۰ بستهٔ مهارت متنی از GitHub در docs/skills/ قفل شد (۱۷ بستهٔ قبلی + fullstack-specialists Jeffallan/claude-skills 423e1cf، scientific-skills K-Dense-AI/scientific-agent-skills 157fc7b، python-patterns wshobson/agents ec7a90c) + UPSTREAM.md هر پوشه
+DOC: docs/skills/README.md و NOTICE-THIRD-PARTY.md به‌روز شدند · scripts/dev/sandbox/skills_inventory.sh همهٔ پوشه‌ها/مخزن‌ها را می‌شمارد
+TEST: bash scripts/dev/sandbox/skills_inventory.sh = exit 0 · python3 scripts/docs_gate.py = pass · python3 scripts/knowledge_map.py --check · python3 scripts/interaction_map.py --check · verify_release_readiness.py --check · vitest/tsc/eslint استودیو (نتیجه پایین)
+```
+
+- **فقط متن مرجع:** طبق `AGENTS.md` هیچ plugin، `.claude/`، `plugin.json`/`marketplace.json`، MCP، hook یا subagent نصب نشد؛ هیچ اسکریپتی در CI/محصول اجرا نمی‌شود. `plugin.json`/`marketplace.json` عمداً حذف شدند.
+- **سه بستهٔ تازه (با لینک مالک):** `fullstack-specialists/` (۷۱ مهارت + commands + references؛ ۵۷۷ فایل) · `scientific-skills/` (۱۷۷ پوشه، ۱۷۴ `SKILL.md`؛ ۳ مهارت `autoskill`/`hypogenic`/`neuropixels-analysis` چون `SKILL.md`شان نام کلید ابری داشت ناقص‌اند) · `python-patterns/` (۱۶ مهارت). همه MIT با `LICENSE` کپی‌شده.
+- **مجوز Supabase و Vercel:** هر دو MIT را در مخزن اعلام کرده‌اند (Supabase در ۷ manifest + frontmatter؛ Vercel در README)، پس OSI هستند و حذف نشدند. هیچ‌کدام فایل `LICENSE` جداگانه و متن کامل مجوز ندارند و GitHub API مجوز را تشخیص نمی‌دهد؛ این محدودیت در UPSTREAM.md هر دو ثبت شد.
+- **پیدا نشد:** Commit messages (`/commit`, `/pr`) هنوز منبع تأییدشده ندارد؛ «Explain a codebase / Write tests / Code review» ساخت خود FreeAI هستند نه مخزن GitHub. **نصب نشد:** Learning opportunities و Unslop (مجوز CC-BY، غیر OSI).
+- **اقدام بعدی:** (الف) تغییرات `docs/skills` در این شاخه commit شد و push نشد؛ push فقط با درخواست مالک؛ (ب) ۱۰ بند باز لازم در [RELEASE-READINESS](RELEASE-READINESS.md): OPS-01، WEB-03/10/11، QA-01/02/03/04/05، OPS-02 (و deferredها).
+
 ## رفع خطاهای PR #51 (۲۰۲۶-۱۲-۱۶)
 
 ```text
