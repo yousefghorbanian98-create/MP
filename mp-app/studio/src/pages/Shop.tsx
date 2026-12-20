@@ -50,7 +50,7 @@ import {
   type OrderReceipt,
 } from "../lib/api";
 
-import { roleFromToken } from "../lib/roleNav";
+import { parseRole } from "../lib/roleNav";
 import { parseRialOrThrow } from "../lib/money";
 
 /** InputNumber با stringMode مقدار رشته‌ای می‌دهد؛ stateها رشته‌ای می‌مانند. */
@@ -65,7 +65,7 @@ type Tab = "store" | "cart" | "orders" | "manage" | "requests";
 export function Shop() {
   const motionPreset = useMotionPreset();
   // M60/R3: منبع حقیقت مشترک (lib/roleNav) — قبلاً هر صفحه نسخهٔ خودش را داشت.
-  const role = roleFromToken();
+  const role = parseRole();
   const isOwner = role === "super_admin";
   const isAdmin = isOwner || role === "admin";
 

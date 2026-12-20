@@ -342,11 +342,11 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 | F4-08 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S | تست‌های سبز | انجام شد |
 | F4-09 | Simplify: جاروی کد | ML-C13, ML-C14 | K/A/S | گزارش | انجام شد |
 | F4-10 | Next: docs_gate | ML-G01 | K/A/S | docs_gate pass | انجام شد |
-| F4-11 | Forge: میز پذیرش (CheckIn) | ML-D01, ML-F01, ML-E01 | پذیرش/A/S | تست + اسکرین‌شات | باز |
-| F4-12 | Review: بازبینی با uiux + taste + performance + a11y | ML-C01, ML-C11, ML-C12, ML-B06, ML-B07 | پذیرش/A/S | یافته‌ها | باز |
-| F4-13 | Debug & Reheal: اصلاح | ML-B04, ML-B06, ML-B07 | پذیرش/A/S | تست‌های سبز | باز |
-| F4-14 | Simplify: جاروی کد | ML-C13, ML-C14 | پذیرش/A/S | گزارش | باز |
-| F4-15 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | پذیرش/A/S | docs_gate pass | باز |
+| F4-11 | Forge: میز پذیرش (CheckIn) | ML-D01, ML-F01, ML-E01 | پذیرش/A/S | تست + اسکرین‌شات | انجام شد (StateView + گیت نقش) |
+| F4-12 | Review: بازبینی با uiux + taste + performance + a11y | ML-C01, ML-C11, ML-C12, ML-B06, ML-B07 | پذیرش/A/S | یافته‌ها | انجام شد |
+| F4-13 | Debug & Reheal: اصلاح | ML-B04, ML-B06, ML-B07 | پذیرش/A/S | تست‌های سبز | انجام شد |
+| F4-14 | Simplify: جاروی کد | ML-C13, ML-C14 | پذیرش/A/S | گزارش | انجام شد |
+| F4-15 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | پذیرش/A/S | docs_gate pass | انجام شد |
 | F4-16 | Forge: کلاس‌ها | ML-D01, ML-F01 | K/A/S | تست نقش + اسکرین‌شات | باز |
 | F4-17 | Review: بازبینی با uiux + taste + a11y | ML-C01, ML-C11, ML-C12, ML-B07 | K/A/S | یافته‌ها | باز |
 | F4-18 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S | تست‌های سبز | باز |

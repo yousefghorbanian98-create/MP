@@ -1,3 +1,14 @@
+## فاز ۴ — CheckIn + یکپارچه‌سازی گیت نقش (۲۰۲۶-۱۲-۲۰)
+
+```text
+STATE: F4-11..F4-15 DONE (CheckIn) · یکپارچه‌سازی گیت نقش در Members/Finance/Settings/Shop (parseRole)
+CHECK: tsc -b 0 · vitest checkInPage 2/2 · financePage 7/7 · settingsRole 2/2 · shopPage 11/11 · staffMemberDetail 6/6 · roleNav 13/13 · rawPaletteGate 0/8 · build pass
+```
+
+- CheckIn: بخش «ورودهای اخیر» از StateView استفاده می‌کند (loading/empty/error)؛ گیت نقش با parseRole/canSeePage اضافه شد.
+- Shop: roleFromToken → parseRole (یکپارچه با Members/Finance/Settings)؛ گیت‌های owner/admin بدون تغییر رفتار برای توکن‌های معتبر.
+- Members/Finance/Settings: از قبل parseRole استفاده می‌کردند؛ بدون تغییر رفتار.
+
 ## فاز ۳/۴ — F3-06/F3-11 + داشبورد (۲۰۲۶-۱۲-۲۰)
 
 ```text

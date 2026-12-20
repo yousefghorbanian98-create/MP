@@ -5,6 +5,8 @@ import { useState } from "react";
 import { fetchCheckinFeed } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { toDate } from "../lib/clock";
+import { StateView } from "../components/StateView";
+import { canSeePage, parseRole } from "../lib/roleNav";
 
 /**
  * نمای زندهٔ چک‌این (M45-c2) — جریان ورودها از `GET /admin/checkins`.
@@ -22,9 +24,18 @@ const methodLabel: Record<string, string> = {
 
 export function CheckIn() {
   const motionPreset = useMotionPreset();
+  const role = parseRole();
   const [scanning, setScanning] = useState(true);
   const { data, loading, error } = useApi((s) => fetchCheckinFeed(20, undefined, s), []);
   const feed = data?.items ?? [];
+
+  if (role && !canSeePage("checkin", role)) {
+    return (
+      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+        حضور برای نقش شما مجاز نیست.
+      </div>
+    );
+  }
 
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-5">
@@ -81,15 +92,14 @@ export function CheckIn() {
             <span>ورودهای اخیر</span>
             {data && <span className="text-[11px] font-normal text-ink-dim">{data.rule_version}</span>}
           </h3>
-          {loading && <p className="text-xs text-ink-dim">در حال دریافت…</p>}
-          {error && <p className="rounded-lg bg-surface/60 p-3 text-xs text-danger">{error}</p>}
-          {!loading && !error && feed.length === 0 && (
-            <p className="rounded-lg bg-surface/60 p-3 text-xs text-ink-dim">
-              هیچ ورودی ثبت نشده — دادهٔ نمایشی ساخته نمی‌شود.
-            </p>
-          )}
-          <div className="space-y-3">
-            {feed.map((f, i) => (
+          <StateView
+            loading={loading}
+            error={error}
+            empty={!loading && !error && feed.length === 0}
+            emptyMessage="هیچ ورودی ثبت نشده — دادهٔ نمایشی ساخته نمی‌شود."
+          >
+            <div className="space-y-3">
+              {feed.map((f, i) => (
               <motion.div
                 key={f.checkin_id}
                 {...motionPreset.slide}
@@ -124,6 +134,7 @@ export function CheckIn() {
               </motion.div>
             ))}
           </div>
+          </StateView>
         </div>
 
         <div className="glass-card border-accent/25 p-5">
