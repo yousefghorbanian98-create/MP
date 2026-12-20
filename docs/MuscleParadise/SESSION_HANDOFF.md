@@ -1,7 +1,7 @@
 ## فاز ۴ — Finance/Expenses (۲۰۲۶-۱۲-۲۰)
 
 ```text
-STATE: F4-26..F4-30 DONE (Finance + Expenses) — StateView + گیت نقش parseRole/canSeePage
+STATE: F4-31..F4-35 DONE (History/Assessment) — StateView + گیت نقش parseRole/canSeePage
 CHECK: tsc -b 0 · vitest financePage 7/7 · expensesPage 8/8 · staffAuthGuardGate 5/5 · roleNav 13/13 · rawPaletteGate 2/2 · a11yRatchet 2/2 · build pass
 ```
 

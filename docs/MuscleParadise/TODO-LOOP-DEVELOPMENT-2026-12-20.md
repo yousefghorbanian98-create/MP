@@ -362,7 +362,7 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 | F4-28 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | A/S/سرپرست | تست‌های سبز | انجام شد |
 | F4-29 | Simplify: جاروی کد | ML-C13, ML-C14 | A/S/سرپرست | گزارش | انجام شد |
 | F4-30 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | A/S/سرپرست | docs_gate pass | انجام شد |
-| F4-31 | Forge: تاریخچه یکپارچه | ML-D01, ML-F01, ML-H01 | K/A/S | تست بازه‌های مجاز/غیرمجاز | باز |
+| F4-31 | Forge: تاریخچه یکپارچه | ML-D01, ML-F01, ML-H01 | K/A/S | تست بازه‌های مجاز/غیرمجاز | انجام شد (StateView + گیت نقش parseRole/canSeePage در Assessment) |
 | F4-32 | Review: بازبینی با security + i18n + a11y | ML-B04, ML-F03, ML-B07 | K/A/S | یافته‌ها | باز |
 | F4-33 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S | تست‌های سبز | باز |
 | F4-34 | Simplify: جاروی کد | ML-C13, ML-C14 | K/A/S | گزارش | باز |
