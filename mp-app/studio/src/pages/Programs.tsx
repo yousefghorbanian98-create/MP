@@ -14,6 +14,8 @@ import { ExerciseLibrary } from "../components/ExerciseLibrary";
 import { AutoregPanel } from "../components/AutoregPanel";
 import { fa, useApi } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
+import { StateView } from "../components/StateView";
+import { canSeePage, parseRole } from "../lib/roleNav";
 
 /**
  * برنامه‌ها (M45-c2) — از `GET /programs` واقعی، نه mock.
@@ -47,6 +49,7 @@ function isProgramsSummary(value: unknown): value is ProgramsSummary {
 
 export function Programs() {
   const motionPreset = useMotionPreset();
+  const role = parseRole();
   // STAFF-03: تأیید/رد در کامپوننت اختصاصی است (دلیل با antd Modal، نتیجه از سرور).
   const [status, setStatus] = useState<string | null>(null);
   // M61/D7 — عضو انتخاب‌شده در صفحهٔ «اعضا» منبع حقیقت پنل‌های پایین صفحه است.
@@ -130,6 +133,15 @@ export function Programs() {
       ? (data?.items ?? []).filter((p) => p.status === status)
       : data?.items ?? [];
 
+  if (role && !canSeePage("programs", role)) {
+    return (
+      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+        برنامه‌ها برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
+        توضیح می‌دهد چرا صفحه خالی است.
+      </div>
+    );
+  }
+
   return (
     <>
       <motion.div
@@ -176,22 +188,15 @@ export function Programs() {
           {offlineNote}
         </div>
       )}
-      {error && !needsSession && !offlineData && (
-        <div className="glass-card flex items-center justify-between border border-danger/30 p-4">
-          <p className="text-sm text-danger">{error}</p>
-          <button onClick={reload} className="text-xs text-primary-light underline">
-            تلاش دوباره
-          </button>
-        </div>
-      )}
-      {loading && <p className="text-sm text-ink-dim">در حال دریافت…</p>}
-      {!loading && !error && items.length === 0 && (
-        <p className="glass-card p-10 text-center text-sm text-ink-dim">
-          هیچ برنامه‌ای با این فیلتر ثبت نشده — دادهٔ نمایشی ساخته نمی‌شود.
-        </p>
-      )}
+      <StateView
+        loading={loading && !offlineData}
+        error={error && !needsSession && !offlineData ? error : null}
+        empty={!loading && !error && items.length === 0 && !offlineData}
+        emptyMessage="هیچ برنامه‌ای با این فیلتر ثبت نشده — دادهٔ نمایشی ساخته نمی‌شود."
+        onRetry={reload}
+        className="grid grid-cols-1 gap-4 lg:grid-cols-2"
+      >
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {items.map((p, i) => (
           <motion.div
             key={p.id}
@@ -253,7 +258,7 @@ export function Programs() {
             </div>
           </motion.div>
         ))}
-      </div>
+      </StateView>
     </motion.div>
 
     <div className="mt-4 space-y-4">

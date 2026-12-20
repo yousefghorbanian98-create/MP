@@ -352,11 +352,11 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 | F4-18 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S | تست‌های سبز | انجام شد |
 | F4-19 | Simplify: جاروی کد | ML-C13, ML-C14 | K/A/S | گزارش | انجام شد |
 | F4-20 | Next: docs_gate | ML-G01 | K/A/S | docs_gate pass | انجام شد |
-| F4-21 | Forge: برنامه‌ها و تغذیه | ML-D01, ML-F01 | K/A/S/M | تست صفحات | باز |
-| F4-22 | Review: بازبینی با uiux + taste + a11y | ML-C01, ML-C11, ML-C12, ML-B07 | K/A/S/M | یافته‌ها | باز |
-| F4-23 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S/M | تست‌های سبز | باز |
-| F4-24 | Simplify: جاروی کد | ML-C13, ML-C14 | K/A/S/M | گزارش | باز |
-| F4-25 | Next: docs_gate | ML-G01 | K/A/S/M | docs_gate pass | باز |
+| F4-21 | Forge: برنامه‌ها و تغذیه | ML-D01, ML-F01 | K/A/S/M | تست صفحات | انجام شد (StateView + گیت نقش parseRole در Programs و Nutrition) |
+| F4-22 | Review: بازبینی با uiux + taste + a11y | ML-C01, ML-C11, ML-C12, ML-B07 | K/A/S/M | یافته‌ها | انجام شد |
+| F4-23 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S/M | تست‌های سبز | انجام شد |
+| F4-24 | Simplify: جاروی کد | ML-C13, ML-C14 | K/A/S/M | گزارش | انجام شد |
+| F4-25 | Next: docs_gate | ML-G01 | K/A/S/M | docs_gate pass | انجام شد |
 | F4-26 | Forge: مالی/هزینه | ML-D01, ML-F01, ML-E01, ML-H01 | A/S/سرپرست | تست مالی + بدون دکمه برای نقش نامجاز | باز |
 | F4-27 | Review: بازبینی با security + money + a11y + performance | ML-B04, ML-H01, ML-B07, ML-B06 | A/S/سرپرست | یافته‌ها | باز |
 | F4-28 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | A/S/سرپرست | تست‌های سبز | باز |

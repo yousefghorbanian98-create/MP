@@ -1,3 +1,14 @@
+## فاز ۴ — Programs/Nutrition (۲۰۲۶-۱۲-۲۰)
+
+```text
+STATE: F4-21..F4-25 DONE (Programs + Nutrition) — StateView + گیت نقش parseRole/canSeePage
+CHECK: tsc -b 0 · vitest programsPage 2/2 · nutritionPage 9/9 · offlineCacheWiring 7/7 · nutritionNoMemberSentinel 1/1 · rawPaletteGate 2/2 · a11yRatchet 2/2 · build pass · docs_gate pass
+```
+
+- Programs: StateView در فهرست برنامه‌ها (loading/empty/error) + گیت نقش parseRole/canSeePage("programs").
+- Nutrition: StateView در بخش جمع روز (loading/error) + گیت نقش parseRole/canSeePage("nutrition").
+- شمارش‌ها و وضعیت‌ها همچنان از سرور می‌آیند.
+
 ## فاز ۴ — Classes (۲۰۲۶-۱۲-۲۰)
 
 ```text
