@@ -134,7 +134,7 @@ export function FoodLibrary() {
                   <td className="py-1.5">
                     {f.name_fa}
                     {f.dry_or_raw && (
-                      <span className="mr-1 text-[10px] text-amber-300">[خشک/خام]</span>
+                      <span className="mr-1 text-[10px] text-warning">[خشک/خام]</span>
                     )}
                   </td>
                   <td className="py-1.5 text-ink-dim">{f.category}</td>

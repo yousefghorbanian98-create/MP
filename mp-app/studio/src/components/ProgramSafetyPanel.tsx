@@ -56,7 +56,7 @@ export function executionBlockReason(flags: SafetyFlags | null): string {
 
 const CARD: Record<SafetyStatus, string> = {
   blocked: "border-danger/40 bg-danger/10 text-danger",
-  needs_review: "border-amber-400/40 bg-amber-400/10 text-amber-100",
+  needs_review: "border-warning/40 bg-warning/10 text-warning",
   unknown: "border-primary/15 bg-surface/70 text-ink-dim",
   clear: "border-success/40 bg-success/10 text-success-pale",
 };
@@ -162,7 +162,7 @@ export function ProgramSafetyPanel({ flags }: { flags: SafetyFlags | null }) {
       ) : null}
 
       {highRisk.length > 0 ? (
-        <p className="text-[11px] text-amber-200">
+        <p className="text-[11px] text-warning">
           حرکات پرخطر در برنامه: {highRisk.join("، ")}
         </p>
       ) : null}

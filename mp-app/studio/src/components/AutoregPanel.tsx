@@ -114,7 +114,7 @@ export function AutoregPanel() {
       </div>
 
       {error && (
-        <p role="alert" className="text-xs text-rose-400">
+        <p role="alert" className="text-xs text-danger">
           {error}
         </p>
       )}
@@ -128,7 +128,7 @@ export function AutoregPanel() {
                 result.action === "increase"
                   ? "text-success"
                   : result.action === "decrease"
-                    ? "text-rose-400"
+                    ? "text-danger"
                     : "text-ink-dim"
               }
             >

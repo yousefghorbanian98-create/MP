@@ -210,7 +210,7 @@ genderFilter === t.key
                 <h2 className="text-lg font-bold">{member.full_name || "بدون نام"}</h2>
                 <p className="text-xs text-ink-dim">
                   {member.phone || "—"} · هدف: {member.goal} ·{" "}
-                  <span className={member.gender === "female" ? "text-pink-400" : "text-sky-400"}>
+                  <span className={member.gender === "female" ? "text-danger" : "text-info"}>
                     {member.gender === "female" ? "بانو" : "آقا"}
                   </span>
                 </p>
@@ -343,7 +343,7 @@ genderFilter === t.key
                   </span>
                 )}
                 {saveError && (
-                  <span role="alert" className="text-[11px] text-rose-300">
+                  <span role="alert" className="text-[11px] text-danger">
                     {saveError}
                   </span>
                 )}
@@ -373,7 +373,7 @@ genderFilter === t.key
                 </p>
               )}
               {genError && (
-                <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-300" role="alert">
+                <p className="rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger" role="alert">
                   {genError}
                 </p>
               )}

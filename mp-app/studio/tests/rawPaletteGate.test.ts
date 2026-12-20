@@ -30,8 +30,34 @@ import { describe, expect, it } from "vitest";
 const STUDIO = resolve(__dirname, "..");
 const SRC = join(STUDIO, "src");
 
-/** سقف فعلی — هر کاهشی باید همین عدد را پایین بیاورد (و در PR توضیح داده شود). */
-const PINNED_TOTAL = 83;
+/**
+ * سقف فعلی — ۸ کلاس رنگ خام Tailwind برای موارد مشروع (مثل نمودارهای
+ * چند-سری، برچسب‌های رنگ‌کد‌دار دامنه‌ای، گرادیان‌های تزئینی).
+ *
+ * # معیارهای استثنا (Exception Criteria)
+ *
+ * کلاس‌های رنگ خام Tailwind (bg-red-500 و…) فقط در این موارد مجازند:
+ *
+ * ۱. **نمایش داده (Data Visualization):** نمودارها با ۳+ سری که هر سری
+ *    نیاز به رنگ متمایز دارد و توکن‌های معنایی (success/warning/danger/info)
+ *    کافی نیستند.
+ * ۲. **برچسب‌های رنگ‌کد‌دار دامنه‌ای:** رنگ نشان‌دهندهٔ مفهوم دامنه‌ای
+ *    (مثل گروه عضلانی، ناحیهٔ بدن) که معنای وضعیتی (خوب/بد) ندارد.
+ * ۳. **گرادیان‌های تزئینی:** گرادیان‌های برند/پس‌زمینه که از توکن‌ها
+ *    قابل بیان نیستند.
+ *
+ * در این موارد مجاز نیستند:
+ *
+ * - وضعیت‌ها (success/warning/danger/info) — از توکن‌های معنایی استفاده کن.
+ * - هشدارها، بنرها، بج‌ها — از توکن‌های معنایی استفاده کن.
+ * - هر جایی که رنگ معنای "خوب/بد/احتیاط" دارد.
+ *
+ * # ratchet
+ *
+ * هر کاهشی باید همین عدد را پایین بیاورد (و در PR توضیح داده شود).
+ * بالا بردن سقف فقط با تصمیم مالک و مستندسازی مجاز است.
+ */
+const PINNED_TOTAL = 8;
 
 const PALETTE =
   /\b(?:bg|text|border|from|to|via|ring|shadow|divide|placeholder|fill|stroke)-(emerald|green|indigo|violet|purple|pink|rose|amber|orange|sky|cyan|blue|slate|gray|zinc|neutral|stone|red|yellow|lime|teal|fuchsia)-[0-9]{2,3}\b/g;

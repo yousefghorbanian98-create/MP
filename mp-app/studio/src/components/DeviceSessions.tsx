@@ -84,13 +84,13 @@ export function DeviceSessions() {
       </p>
 
       {needsSession && (
-        <p className="mt-3 rounded-xl border border-amber-500/30 p-3 text-xs text-amber-300">
+        <p className="mt-3 rounded-xl border border-warning/30 p-3 text-xs text-warning">
           نشست معتبر نیست؛ با کد یک‌بارمصرف دوباره وارد شوید.
         </p>
       )}
 
       {error && (
-        <p role="alert" className="mt-3 rounded-xl border border-rose-500/30 p-3 text-xs text-rose-300">
+        <p role="alert" className="mt-3 rounded-xl border border-danger/30 p-3 text-xs text-danger">
           {error}
         </p>
       )}

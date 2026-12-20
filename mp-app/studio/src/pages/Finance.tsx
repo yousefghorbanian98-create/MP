@@ -174,7 +174,7 @@ export function Finance() {
       </div>
 
       {error && (
-        <motion.p {...motionPreset.fade} className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2 text-sm text-red-400">
+        <motion.p {...motionPreset.fade} className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-2 text-sm text-danger">
           <WarningOutlined aria-hidden className="ml-1" /> {error}
         </motion.p>
       )}

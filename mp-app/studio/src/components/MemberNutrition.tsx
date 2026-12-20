@@ -97,7 +97,7 @@ function PlanCard({ plan }: { plan: NutritionPlan }) {
           ))}
         </ul>
       ) : (
-        <p role="status" className="mt-2 text-xs text-amber-200">
+        <p role="status" className="mt-2 text-xs text-warning">
           برنامهٔ کامل نیست: سرور برای این برنامه هیچ وعده‌ای برنگرداند (`meals: []`). اعداد بالا هدف
           روزانه‌اند، نه وعده‌های قابل‌اجرا.
         </p>
@@ -150,7 +150,7 @@ function DailyLogCard({ log }: { log: DailyFoodLog }) {
           {logged ? " — مقایسهٔ مصرف با هدف مجاز است." : ""}
         </p>
       ) : (
-        <p role="status" className="mt-2 text-xs text-amber-200">
+        <p role="status" className="mt-2 text-xs text-warning">
           هدفی از برنامهٔ تأییدشده نیامده (`target_source=none`)؛ پس هیچ «درصد رسیدن به هدف» یا مقایسه‌ای
           ساخته نمی‌شود.
         </p>
@@ -236,7 +236,7 @@ export function MemberNutrition({ memberId: memberIdProp }: { memberId?: number 
           state.plans.map((plan) => <PlanCard key={plan.id} plan={plan} />)
         )}
         {state.plans.length > 0 && approved.length === 0 ? (
-          <p role="status" className="text-xs text-amber-200">
+          <p role="status" className="text-xs text-warning">
             هیچ برنامهٔ تأییدشده‌ای بین این‌ها نیست؛ اهداف روزانه به‌عنوان هدفِ معتبر نمایش داده نمی‌شوند.
           </p>
         ) : null}

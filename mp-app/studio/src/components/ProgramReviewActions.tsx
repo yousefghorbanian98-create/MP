@@ -79,7 +79,7 @@ export function ProgramReviewActions({
       </div>
 
       {error && (
-        <p role="alert" className="text-[11px] text-rose-300">
+        <p role="alert" className="text-[11px] text-danger">
           {error}
         </p>
       )}
@@ -92,7 +92,7 @@ export function ProgramReviewActions({
               ? "text-[11px] text-success-soft"
               : serverStatus === "rejected"
                 ? "text-[11px] text-gold"
-                : "text-[11px] text-rose-300"
+                : "text-[11px] text-danger"
           }
         >
           {result.action === "approve"

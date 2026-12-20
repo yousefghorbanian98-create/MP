@@ -93,7 +93,7 @@ export function RemindersPanel() {
                 <li
                   key={r.key}
                   className={`rounded-lg px-3 py-2 text-xs ${
-                    r.priority === "high" ? "bg-amber-400/10" : "bg-surface/60"
+                    r.priority === "high" ? "bg-warning/10" : "bg-surface/60"
                   }`}
                 >
                   <div className="flex items-center justify-between">

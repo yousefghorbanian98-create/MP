@@ -248,7 +248,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
               <div className="flex items-center gap-2.5">
                 <BrandMark size="sm" />
                 <span className="leading-tight">
-                  <span className="block text-[11px] font-medium tracking-[0.08em] text-[#8a8a95]">MUSCLE PARADISE</span>
+                  <span className="block text-[11px] font-medium tracking-[0.08em] text-[var(--m-subtle)]">MUSCLE PARADISE</span>
                   <h1 className="mt-0.5 text-[15px] font-bold tracking-tight">فضای عضو</h1>
                 </span>
               </div>
@@ -259,13 +259,13 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
               aria-label="خروج از حساب"
               title="خروج از حساب"
               onClick={onSignOut}
-              className="mp-glass focus-ring grid h-11 w-11 place-items-center rounded-full text-[#67676f] hover:text-[#14141a]"
+              className="mp-glass focus-ring grid h-11 w-11 place-items-center rounded-full text-[var(--m-soft)] hover:text-ink"
             >
               <LogoutIcon />
             </button>
             <span
               aria-hidden="true"
-              className="grid h-11 w-11 place-items-center overflow-hidden rounded-full border border-white bg-[linear-gradient(150deg,#efe9fe,#dbeafe)] text-[#7c3aed] shadow-[0_1px_2px_rgba(20,20,26,0.05)]"
+              className="grid h-11 w-11 place-items-center overflow-hidden rounded-full border border-white bg-[linear-gradient(150deg,var(--m-avatar-from),var(--m-avatar-to))] text-[var(--m-avatar-icon)] shadow-[0_1px_2px_rgba(20,20,26,0.05)]"
             >
               <UserAvatarIcon />
             </span>
@@ -274,11 +274,11 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
           <div className="px-1 pt-1">
             <h2
               id="member-page-title"
-              className="text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] text-[#14141a] sm:text-[2.25rem]"
+              className="text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[2.25rem]"
             >
               {title}
             </h2>
-            <p className="mt-2 max-w-[34ch] text-sm leading-7 text-[#67676f]">{memberSubtitles[page]}</p>
+            <p className="mt-2 max-w-[34ch] text-sm leading-7 text-[var(--m-soft)]">{memberSubtitles[page]}</p>
           </div>
 
           {/*
@@ -302,7 +302,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
                   if (page !== item.page) navigateTo(item.href);
                 }}
                 className={`mp-tab focus-ring shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-center text-[13px] font-semibold lg:basis-[calc(16.666%-0.25rem)] lg:flex-none ${
-                  page === item.page ? "" : "text-[#5c5d6d] hover:bg-white/60 hover:text-[#14141a]"
+                  page === item.page ? "" : "text-ink-dim hover:bg-white/60 hover:text-ink"
                 }`}
               >
                 {item.label}
@@ -317,7 +317,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
             aria-labelledby="member-page-title"
             className="min-h-48 p-5 sm:p-6"
           >
-            <Suspense fallback={<p role="status" className="mt-4 py-6 text-sm text-[#67676f]">در حال بارگذاری…</p>}>
+            <Suspense fallback={<p role="status" className="mt-4 py-6 text-sm text-[var(--m-soft)]">در حال بارگذاری…</p>}>
             {page === "home" ? (
             <div className="mt-4 space-y-6">
               <MemberAccount />
@@ -367,7 +367,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
             </Suspense>
           </LiquidGlass>
           <ToastViewport />
-          <p className="pb-2 text-center text-[11px] leading-5 text-[#8a8a95]">
+          <p className="pb-2 text-center text-[11px] leading-5 text-[var(--m-subtle)]">
             Muscle Paradise — باشگاه
           </p>
         </div>

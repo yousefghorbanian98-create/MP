@@ -202,7 +202,7 @@ export function Nutrition() {
                     <td className="py-1.5">
                       {it.name_fa}
                       {it.warning && (
-                        <span className="mr-2 inline-flex items-center gap-1 text-[10px] text-amber-300">
+                        <span className="mr-2 inline-flex items-center gap-1 text-[10px] text-warning">
                       <WarningOutlined aria-hidden /> {it.warning}
                     </span>
                       )}
@@ -228,7 +228,7 @@ export function Nutrition() {
 
         {msg && <p className="rounded-lg bg-success-deep/10 px-3 py-2 text-xs text-success-soft">{msg}</p>}
         {err && (
-          <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-300" role="alert">
+          <p className="rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger" role="alert">
             {err}
           </p>
         )}
@@ -266,7 +266,7 @@ export function Nutrition() {
                 <span>
                   {f.name_fa}
                   {f.dry_or_raw && (
-                    <span className="mr-2 text-[10px] text-amber-300">وزن خشک/خام</span>
+                    <span className="mr-2 text-[10px] text-warning">وزن خشک/خام</span>
                   )}
                 </span>
                 <span className="text-ink-dim">

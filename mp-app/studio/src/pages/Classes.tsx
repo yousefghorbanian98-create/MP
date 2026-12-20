@@ -163,7 +163,7 @@ export function Classes() {
                     </p>
                   )}
                   {bookingError?.classId === c.id && (
-                    <p role="alert" className="mt-1 text-rose-300">
+                    <p role="alert" className="mt-1 text-danger">
                       {bookingError.message}
                     </p>
                   )}

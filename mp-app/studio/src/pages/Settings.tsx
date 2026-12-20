@@ -74,8 +74,8 @@ export function Settings() {
   return (
     <motion.div {...motionPreset.rise} className="space-y-4">
       {needsSession && (
-        <div className="glass-card border border-amber-500/30 p-4 text-sm">
-          <p className="font-semibold text-amber-300">نشست معتبر نیست؛ با کد یک‌بارمصرف دوباره وارد شوید</p>
+        <div className="glass-card border border-warning/30 p-4 text-sm">
+          <p className="font-semibold text-warning">نشست معتبر نیست؛ با کد یک‌بارمصرف دوباره وارد شوید</p>
           <p className="mt-1 text-xs text-ink-dim">
             وضعیت واقعی از سرور خوانده می‌شود؛ دادهٔ نمایشی ساخته نمی‌شود.
           </p>
@@ -83,7 +83,7 @@ export function Settings() {
       )}
 
       {error && (
-        <div className="glass-card border border-rose-500/30 p-4 text-sm text-rose-300" role="alert">
+        <div className="glass-card border border-danger/30 p-4 text-sm text-danger" role="alert">
           {error}
         </div>
       )}

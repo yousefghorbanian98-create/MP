@@ -49,7 +49,7 @@ export function Analytics() {
         )}
       </div>
 
-      {error && <div role="alert" className="glass-card p-4 text-sm text-red-400">{error}</div>}
+      {error && <div role="alert" className="glass-card p-4 text-sm text-danger">{error}</div>}
 
       <motion.div {...motionPreset.rise} className="glass-card p-5">
         <h3 className="text-sm font-bold">در خطر ریزش (churn)</h3>
@@ -62,10 +62,10 @@ export function Analytics() {
             <div key={row.member_id} className="flex items-start gap-3 rounded-xl bg-surface/60 px-3 py-2">
               <span
                 className={`mt-0.5 rounded-full px-2 py-0.5 text-[10px] ${
-                  row.band === "high" ? "bg-red-500/15 text-red-400"
-                  : row.band === "medium" ? "bg-amber-500/15 text-amber-400"
+                  row.band === "high" ? "bg-danger/15 text-danger"
+                  : row.band === "medium" ? "bg-warning/15 text-warning"
                   : row.band === "unknown" ? "bg-surface text-ink-dim"
-                  : "bg-green-500/15 text-green-400"
+                  : "bg-success/15 text-success"
                 }`}
               >
                 {row.band === "high" ? "ریسک بالا" : row.band === "medium" ? "ریسک متوسط" : row.band === "unknown" ? "نامعلوم" : "ریسک پایین"}

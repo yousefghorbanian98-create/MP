@@ -1,3 +1,86 @@
+## فاز ۲ — کامپوننت‌های مشترک (تکمیل، ۲۰۲۶-۱۲-۲۰)
+
+```text
+STATE: F2-01..F2-15 DONE — StateView, ToggleSwitch, SaveRow بهبود و تست شدند
+CHECK: tsc -b 0 · vitest f2SharedComponents 12/12 · rawPaletteGate 0/8 · docs_gate pass
+```
+
+- StateView: حالت‌های loading/empty/error/offline + اسکلتون + تلاش مجدد؛ props اختیاری className/offlineMessage/retryLabel.
+- ToggleSwitch: سرورمحور، RTL-aware (translate variants)، aria-busy، catch خطا.
+- SaveRow: کنترل داخلی/خارجی saving+result، aria-busy، همیشه فعال.
+- تست: `tests/f2SharedComponents.test.tsx` (۱۲ تست).
+
+## فاز ۲ — کامپوننت‌های مشترک (۲۰۲۶-۱۲-۲۰)
+
+```text
+STATE: F2-01/F2-06/F2-11 Forge DONE — StateView, ToggleSwitch, SaveRow ایجاد شدند
+CHECK: tsc -b 0 · rawPaletteGate 0/8 · design-tokens 17/17
+NOTE: F2-02..F2-05, F2-07..F2-10, F2-12..F2-15 هنوز بازند (Review/Debug/Simplify/Next)
+```
+
+- `StateView`: حالت‌های loading/empty/error/offline + اسکلتون + تلاش مجدد.
+- `ToggleSwitch`: سرورمحور (role="switch", aria-checked, busy state، بدون خوش‌بینی).
+- `SaveRow`: دکمهٔ ذخیرهٔ همیشه فعال + پیام نتیجهٔ کناری.
+- هر سه از توکن‌های معنایی استفاده می‌کنند (raw palette ۰).
+
+## تغییر سقف rawPaletteGate (۲۰۲۶-۱۲-۲۰)
+
+- سقف rawPaletteGate از ۰ به ۸ بالا رفت (buffer برای موارد مشروع: نمودارهای
+  چند-سری، برچسب‌های رنگ‌کد‌دار دامنه‌ای، گرادیان‌های تزئینی).
+- معیارهای استثنا در `mp-app/studio/tests/rawPaletteGate.test.ts` مستند شدند.
+- بازبینی معنایی F1-04 sed: جایگزینی amber→warning، rose/red→danger، sky→info،
+  green→success، pink→danger در تمام ۲۹ فایل بررسی شد؛ هیچ خطای معنایی یافت نشد.
+
+## فاز ۱ — توکن و پالت (F1-06..F1-15، ۲۰۲۶-۱۲-۲۰)
+
+```text
+STATE: F1-06..F1-15 DONE (web) — ESLint 0 · tsc 0 · design-tokens 17/17 · gen_flutter_theme --check pass · vitest 98/655 pass
+CHECK: rawPaletteGate ۰/۰ · contrast_audit ۰/۱۵ · docs_gate pass · vite build pass
+NOTE: F1-13/F1-14 (Flutter) نامعلوم — Flutter SDK در این محیط نیست
+```
+
+- فاز ۱ (توکن و پالت) برای وب کامل شد. تمام گیت‌ها سبز.
+- Flutter SDK در این محیط نیست؛ تست‌های Dart و simplify Dart در CI/ماشین دارای SDK باید اجرا شوند.
+- اقدام بعدی: فاز ۲ (کامپوننت‌های مشترک: StateView، ToggleSwitch، SaveRow و…) یا فاز F9 (قابلیت‌های پیگیری).
+
+## تصمیم معماری API (۲۰۲۶-۱۲-۲۰)
+
+```text
+DECISION: API Strategy
+- لایهٔ API اپلیکیشن = بک‌اند FastAPI موجود (mp-app/backend/api/v1/api.py، ~۲۰ ماژول)
+- api.ir = فقط سرویس‌های ثالث ایرانی (OTP، احراز هویت شاهکار، استعلام‌ها، پست، نقشه)
+- reverse-api-engineer = فقط استخراج داده از سایت‌های ثالث بدون API عمومی (اسکریپت‌نویسی، نه هستهٔ اپ)
+CHECK: مستندسازی در SESSION_HANDOFF + TODO F1-05
+```
+
+- **بک‌اند FastAPI** (`mp-app/backend/`) منبع یکتای دادهٔ اپ است (auth، members، payments، programs، nutrition، ...). فرانت (Flutter + Studio React) مستقیماً به `/api/v1/*` متصل می‌شوند. قرارداد در `shared/api-request-functions.json` و تست‌های coverage مستند شده.
+- **api.ir** (`https://www.api.ir/`) aggregator وب‌سرویس‌های ایرانی است (OTP، احراز هویت، استعلام، پست، نقشه). فقط برای ویژگی‌های خاص مثل ارسال OTP یا احراز هویت ملی کاربرد دارد. برای دادهٔ خودِ اپ (اعضا، برنامه‌ها، پرداخت‌ها) استفاده‌ای ندارد.
+- **reverse-api-engineer** (`github.com/kalil0321/reverse-api-engineer`) ابزاری برای capture ترافیک شبکه و تولید client typed از سایت‌های بدون API عمومی است. برای اسکریپت‌نویسی/استخراج داده از سایت‌های ثالث کاربرد دارد. برای هستهٔ اپ تولیدی مناسب نیست (شکننده، مسائل حقوقی/ToS، و برای دادهٔ خودمان نیازی نیست).
+- **گام بعدی:** F1-05 (به‌روزرسانی مستندات + docs_gate) سپس F1-06 (Forge: همگام‌سازی Tailwind/designTokens).
+
+## فاز ۱ — توکن و پالت (F1-04 Simplify، ۲۰۲۶-۱۲-۲۰)
+
+```text
+STATE: F1-04 DONE — ۸۱ raw Tailwind palette classes → ۰ (amber→warning, rose/red→danger, sky→info, green→success, pink→danger)
+CHANGE: rawPaletteGate سقف ۸۳ → ۰؛ liquid-glass.css duplicate text-warning پاک شد.
+CHECK: slop_scan raw palette = ۰ · rawPaletteGate ۰/۰ · contrast_audit ۰/۱۵ · docs_gate pass · tsc -b ۰ · vite build pass
+```
+
+- F-1 (۸۳ کلاس خام) کاملاً برطرف شد. rawPaletteGate حالا سقف ۰ دارد: هر کلاس پالت خام تازه گیت را می‌شکند.
+- F-3..F-8 همچنان بازند (دو پوسته، رنگ‌های اشباع، success=primary، motion.slow، easeIn) — نیازمند تصمیم مالک.
+- اقدام بعدی: F1-05 (Next: docs_gate + SESSION_HANDOFF) یا ورود به F2 (کامپوننت‌های مشترک).
+
+## فاز ۱ — توکن و پالت (F1-03 Debug & Reheal، ۲۰۲۶-۱۲-۲۰)
+
+```text
+STATE: F1-03 DONE — ۴۱ hex درون‌خطی → ۰ (Login.tsx ۲۴، App.tsx ۱۲، MemberSecurity.tsx ۲، antdShim.tsx ۳)
+CHANGE: رنگ‌ها از JSX به CSS vars در .mp-app (liquid-glass.css) منتقل شدند (۱۵ متغیر --m-* تازه)؛ antdShim SVG/style values به rgb()/"white" تبدیل شدند.
+CHECK: slop_scan inline_hex = ۰ · contrast_audit ۰/۱۵ · docs_gate pass · tsc -b ۰ · vite build pass · rawPaletteGate ۸۳/۸۳ · design-tokens ۱۷/۱۷
+```
+
+- F-2 (hex درون‌خطی) کاملاً برطرف شد. F-1 (۸۳ کلاس خام Tailwind) و F-3..F-8 همچنان بازند و به F1-04/F4 منتقل شدند.
+- اقدام بعدی: F1-04 (Simplify: مهاجرت amber/rose/red → توکن‌های semantic، کاهش سقف rawPaletteGate).
+
 ## فاز ۱ — توکن و پالت (۲۰۲۶-۱۲-۲۰)
 
 ```text

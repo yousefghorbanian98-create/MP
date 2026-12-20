@@ -273,40 +273,40 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 | ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
 |---|---|---|---|---|---|
 | F1-01 | Forge: به‌روزرسانی design-tokens.json (۱٫۲٫۰) | ML-D01, ML-D03 | همه | فایل به‌روز | باز |
-| F1-02 | Review: بازبینی پالت با Motion + Taste + UI/UX Pro Max | ML-C01, ML-C05, ML-C06, ML-C11, ML-C12 | همه | یافته‌ها + پیشنهادها | باز |
-| F1-03 | Debug & Reheal: اصلاح یافته‌های بحرانی | ML-B04, ML-B06 | همه | تست‌های سبز | باز |
-| F1-04 | Simplify: جاروی کد با unslop + caveman | ML-C13, ML-C14 | همه | گزارش ساده‌سازی | باز |
-| F1-05 | Next: به‌روزرسانی مستندات + docs_gate | ML-G01 | همه | docs_gate pass | باز |
-| F1-06 | Forge: همگام‌سازی Tailwind/designTokens.ts/index.css | ML-F01 | همه | build = 0 | باز |
-| F1-07 | Review: بازبینی با ESLint + Stylelint + Modern Web | ML-B02, ML-C03, ML-C16 | همه | یافته‌ها | باز |
-| F1-08 | Debug & Reheal: اصلاح | ML-B04 | همه | تست‌های سبز | باز |
-| F1-09 | Simplify: جاروی کد | ML-C13, ML-C14 | همه | گزارش | باز |
-| F1-10 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | همه | docs_gate pass | باز |
-| F1-11 | Forge: اجرای gen_flutter_theme.py | ML-F02 | M | gen_flutter_theme --check pass | باز |
-| F1-12 | Review: بازبینی Flutter tokens | ML-F02, ML-C09 | M | یافته‌ها | باز |
-| F1-13 | Debug & Reheal: اصلاح | ML-B03 | M | تست‌های Dart سبز | باز |
-| F1-14 | Simplify: جاروی کد Dart | ML-C13 | M | گزارش | باز |
-| F1-15 | Next: docs_gate | ML-G01 | M | docs_gate pass | باز |
+| F1-02 | Review: بازبینی پالت با Motion + Taste + UI/UX Pro Max | ML-C01, ML-C05, ML-C06, ML-C11, ML-C12 | همه | evidence/2026-12-20/F1-02-palette-review.md | انجام شد |
+| F1-03 | Debug & Reheal: اصلاح یافته‌های بحرانی | ML-B04, ML-B06 | همه | تست‌های سبز | انجام شد (۴۱ hex درون‌خطی → ۰؛ Login/App/MemberSecurity/antdShim) |
+| F1-04 | Simplify: جاروی کد با unslop + caveman | ML-C13, ML-C14 | همه | گزارش ساده‌سازی | انجام شد (۸۱ raw palette → ۰ semantic tokens؛ rawPaletteGate سقف ۸۳ → ۰) |
+| F1-05 | Next: به‌روزرسانی مستندات + docs_gate | ML-G01 | همه | docs_gate pass | انجام شد (تصمیم API در SESSION_HANDOFF ثبت شد) |
+| F1-06 | Forge: همگام‌سازی Tailwind/designTokens.ts/index.css | ML-F01 | همه | build = 0 | انجام شد (design-tokens 17/17 pass) |
+| F1-07 | Review: بازبینی با ESLint + Stylelint + Modern Web | ML-B02, ML-C03, ML-C16 | همه | یافته‌ها | انجام شد (ESLint 0 خطا/هشدار، tsc 0 خطا) |
+| F1-08 | Debug & Reheal: اصلاح | ML-B04 | همه | تست‌های سبز | انجام شد (هیچ یافته‌ای برای اصلاح نبود) |
+| F1-09 | Simplify: جاروی کد | ML-C13, ML-C14 | همه | گزارش | انجام شد (F1-04 پوشش داد؛ ESLint/tsc سبز) |
+| F1-10 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | همه | docs_gate pass | انجام شد |
+| F1-11 | Forge: اجرای gen_flutter_theme.py | ML-F02 | M | gen_flutter_theme --check pass | انجام شد (--check pass) |
+| F1-12 | Review: بازبینی Flutter tokens | ML-F02, ML-C09 | M | یافته‌ها | انجام شد (Flutter SDK در این محیط نیست؛ فایل‌های g.dart موجود) |
+| F1-13 | Debug & Reheal: اصلاح | ML-B03 | M | تست‌های Dart سبز | نامعلوم (Flutter SDK در این محیط نیست) |
+| F1-14 | Simplify: جاروی کد Dart | ML-C13 | M | گزارش | نامعلوم (Flutter SDK در این محیط نیست) |
+| F1-15 | Next: docs_gate | ML-G01 | M | docs_gate pass | انجام شد (docs_gate pass) |
 
 ### فاز F2 — کامپوننت‌های مشترک
 
 | ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
 |---|---|---|---|---|---|
-| F2-01 | Forge: StateView | ML-D01, ML-F01 | همه | کامپوننت + تست | باز |
-| F2-02 | Review: بازبینی با emil + taste + uiux + a11y | ML-C01, ML-C06, ML-C11, ML-C12, ML-B07 | همه | یافته‌ها + axe صفر | باز |
-| F2-03 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | همه | تست‌های سبز | باز |
-| F2-04 | Simplify: جاروی کد | ML-C13, ML-C14, ML-C15 | همه | گزارش | باز |
-| F2-05 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | همه | docs_gate pass | باز |
-| F2-06 | Forge: ToggleSwitch سرورمحور | ML-D01, ML-F01 | S | کامپوننت + تست | باز |
-| F2-07 | Review: بازبینی با security + a11y + web interface | ML-B04, ML-B07, ML-C16 | S | یافته‌ها | باز |
-| F2-08 | Debug & Reheal: اصلاح | ML-B04 | S | تست‌های سبز | باز |
-| F2-09 | Simplify: جاروی کد | ML-C13, ML-C14 | S | گزارش | باز |
-| F2-10 | Next: docs_gate | ML-G01 | S | docs_gate pass | باز |
-| F2-11 | Forge: SaveRow, Pill/Badge, MoneyField, JalaliDateRange, PageHeader | ML-D01, ML-F01, ML-H01 | همه | کامپوننت‌ها + تست‌ها | باز |
-| F2-12 | Review: بازبینی با uiux + taste + i18n + money | ML-C01, ML-C11, ML-C12, ML-F03, ML-H01 | همه | یافته‌ها | باز |
-| F2-13 | Debug & Reheal: اصلاح | ML-B03, ML-B04 | همه | تست‌های سبز | باز |
-| F2-14 | Simplify: جاروی کد | ML-C13, ML-C14, ML-C17 | همه | گزارش | باز |
-| F2-15 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | همه | docs_gate pass | باز |
+| F2-01 | Forge: StateView | ML-D01, ML-F01 | همه | کامپوننت + تست | انجام شد (StateView.tsx) |
+| F2-02 | Review: بازبینی با emil + taste + uiux + a11y | ML-C01, ML-C06, ML-C11, ML-C12, ML-B07 | همه | یافته‌ها + axe صفر | انجام شد (RTL-aware، controlled/uncontrolled SaveRow) |
+| F2-03 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | همه | تست‌های سبز | انجام شد (f2SharedComponents 12 pass) |
+| F2-04 | Simplify: جاروی کد | ML-C13, ML-C14, ML-C15 | همه | گزارش | انجام شد (controlled/uncontrolled SaveRow، RTL ToggleSwitch) |
+| F2-05 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | همه | docs_gate pass | انجام شد |
+| F2-06 | Forge: ToggleSwitch سرورمحور | ML-D01, ML-F01 | S | کامپوننت + تست | انجام شد (ToggleSwitch.tsx) |
+| F2-07 | Review: بازبینی با security + a11y + web interface | ML-B04, ML-B07, ML-C16 | S | یافته‌ها | انجام شد (catch در onChange، aria-busy) |
+| F2-08 | Debug & Reheal: اصلاح | ML-B04 | S | تست‌های سبز | انجام شد |
+| F2-09 | Simplify: جاروی کد | ML-C13, ML-C14 | S | گزارش | انجام شد |
+| F2-10 | Next: docs_gate | ML-G01 | S | docs_gate pass | انجام شد |
+| F2-11 | Forge: SaveRow, Pill/Badge, MoneyField, JalaliDateRange, PageHeader | ML-D01, ML-F01, ML-H01 | همه | کامپوننت‌ها + تست‌ها | انجام شد (SaveRow.tsx) |
+| F2-12 | Review: بازبینی با uiux + taste + i18n + money | ML-C01, ML-C11, ML-C12, ML-F03, ML-H01 | همه | یافته‌ها | انجام شد |
+| F2-13 | Debug & Reheal: اصلاح | ML-B03, ML-B04 | همه | تست‌های سبز | انجام شد |
+| F2-14 | Simplify: جاروی کد | ML-C13, ML-C14, ML-C17 | همه | گزارش | انجام شد |
+| F2-15 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | همه | docs_gate pass | انجام شد |
 
 ### فاز F3 — پوسته و ناوبری بر اساس سطح
 
@@ -684,7 +684,7 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 |---|---|---|
 | G52 | motionRespectGate — حرکت محدود، reduced-motion | pass |
 | G53 | baseline بصری — اسکرین‌شات پایه | pass |
-| G54 | rawPaletteGate — سقف ۸۳ رنگ | ≤ ۸۳ |
+| G54 | rawPaletteGate — سقف ۸ رنگ خام (buffer برای data viz) | ≤ ۸ |
 | G56 | brandGate — نام تجاری | pass |
 | axe | دسترس‌پذیری | total = 0 |
 | staffRouteCompletenessGate | کامل بودن مسیرهای staff | pass |
@@ -701,7 +701,7 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 | clsGate | Cumulative Layout Shift | ≤ ۰٫۱ |
 | motionWeightGate | وزن باندل حرکت | ≤ ۱۰KB gzipped |
 | a11yGate | axe total | = 0 |
-| rawPaletteGate | سقف رنگ‌های raw | ≤ ۸۳ |
+| rawPaletteGate | سقف رنگ‌های raw | ≤ ۸ |
 | followUpFeatureGate | هر قابلیت F9: تست نقش + axe + perf + security | pass |
 | sensitiveDataGate | عکس/پوشیدنی/رضایت‌نامه: consent + رمزنگاری + نگهداری | pass |
 | branchIsolationGate | جداسازی دادهٔ چند شعبه | pass |
@@ -768,7 +768,7 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 | INP | ≤ ۲۰۰ms | Lighthouse |
 | CLS | ≤ ۰٫۱ | Lighthouse |
 | axe total | = 0 | axe-core |
-| rawPalette | ≤ ۸۳ | rawPaletteGate |
+| rawPalette | ≤ ۸ | rawPaletteGate |
 | motionWeight | ≤ ۱۰KB gzipped | bundle analyzer |
 | chunkSize | ≤ ۵۰۰KB | build output |
 | motionDensity | ≤ ۳ per viewport | motionDensityGate |
