@@ -8,7 +8,7 @@
 
 ## ۰. خلاصهٔ اجرایی
 
-۱. **لوپ اصلی:** توسعهٔ MP در ۹ فاز (F0–F8) انجام می‌شود. هر فاز شامل **میکرو-لوپ‌هایی** است که بر اساس **سرتیترهای منابع اوپن‌سورس** (فهرست کاربر) طراحی شده‌اند.
+۱. **لوپ اصلی:** توسعهٔ MP در ۱۰ فاز (F0–F9) انجام می‌شود. F0–F8 هستهٔ محصول و پوستهٔ کلاس جهانی‌اند؛ F9 قابلیت‌های پیگیری ارزشمند (۱۵ مورد) را می‌سازد. هر فاز شامل **میکرو-لوپ‌هایی** است که بر اساس **سرتیترهای منابع اوپن‌سورس** (فهرست کاربر) طراحی شده‌اند.
 ۲. **میکرو-لوپ:** هر میکرو-لوپ ۵ گام دارد: **Forge (کد)** → **Review (بازبینی توسط بهترین پروژهٔ هر سرتیتر)** → **Debug & Reheal** → **Simplify** → **Next (گام بعد)**.
 ۳. **اولویت زیرساخت:** برای هر پیش‌نیاز، اگر **GitHub** یا **Cloudflare** (سطح رایگان) آن را پوشش می‌دهند، از دیگر منابع اوپن‌سورس صرف‌نظر می‌شود و زیرساخت GitHub + Cloudflare در اولویت قرار می‌گیرد.
 ۴. **تضمین کیفیت:** هر میکرو-لوپ از مهارت‌های موجود در `docs/skills/` (unslop، emil، taste، uiux، superpowers، addyosmani و…) به‌عنوان چک‌لیست بازبینی استفاده می‌کند. هیچ مهارتی runtime نصب نمی‌شود.
@@ -30,6 +30,7 @@ F5 — مرکز کنترل سوپر ادمین (toggle switchها)
 F6 — پیکرسنجی و فرمول‌ها (فقط مربی/سطوح ادمین)
 F7 — اپ عضو (فلاتر) هم‌راستایی
 F8 — قابلیت‌های الهام‌گرفته از Gym-Management
+F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 ```
 
 ### ۱.۲ آناتومی میکرو-لوپ (۵ گام)
@@ -95,6 +96,8 @@ F8 — قابلیت‌های الهام‌گرفته از Gym-Management
 | صف پیام | GitHub/Cloudflare ندارند | NATS یا بدون صف (همگام) |
 | احراز هویت | GitHub/Cloudflare OAuth فقط | better-auth یا fastapi-users (موجود) |
 | پایگاه دادهٔ موبایل | — | SQLite (drift) — موجود |
+| پیام‌رسانی SMS/WhatsApp | Cloudflare/GitHub پوشش نمی‌دهند | ارائه‌دهندهٔ third-party (Twilio/Vonage) — بررسی مجوز OSI و هزینه |
+| تولید PDF | Cloudflare Browser Rendering ممکن است پوشش دهد | Cloudflare Browser Rendering یا کتابخانهٔ OSS (WeasyPrint) — بررسی مجوز |
 
 ---
 
@@ -497,6 +500,182 @@ F8 — قابلیت‌های الهام‌گرفته از Gym-Management
 
 ---
 
+### فاز F9 — قابلیت‌های پیگیری (Follow-up Value)
+
+> ۱۵ پیشنهاد پیگیری ارزشمند (churn-risk scoring، class waitlist، referral/loyalty، nutrition photo logging، progress photo comparison، self-service program adjustments، wearable sync، equipment tracking، scheduling optimization، multi-branch، digital waiver، PDF invoices، delivery channel SMS/WhatsApp، trainer performance analytics، offline-first app). هر کدام یک زیر-فاز با ۵ گام میکرو-لوپ است. ترتیب بر اساس وابستگی و ارزش: نگهداری/رشد → تجربهٔ عضو → عملیات → انطباق/زیرساخت. هیچ کدی تا تأیید مالک تغییر نمی‌کند.
+
+#### رتبه‌بندی ارزش
+
+| رتبه | قابلیت | ارزش | وابستگی | سطح |
+|---|---|---|---|---|
+| 1 | churn-risk scoring | نگهداری عضو و درآمد | F4/F6 | A/S |
+| 2 | class waitlist | درآمد و UX | F4 | M/P/K/A |
+| 3 | referral/loyalty | رشد | F4 | M/A |
+| 4 | PDF invoices | مالی و انطباق | F4 | A/P/M |
+| 5 | delivery channel SMS/WhatsApp | تعامل | F4/F5 | A/S |
+| 6 | nutrition photo logging | ارزش عضو | F4 | M/K |
+| 7 | progress photo comparison | ارزش عضو | F6 | M/K |
+| 8 | equipment tracking | عملیات | F4 | P/A |
+| 9 | digital waiver | انطباق حقوقی | F4 | M/P/A |
+| 10 | trainer performance analytics | مدیریت کارکنان | F4/F6 | K/A/S |
+| 11 | scheduling optimization | کارایی | F4 | K/A |
+| 12 | self-service program adjustments | خودمختاری عضو | F4/F6 | M/K |
+| 13 | offline-first app | قابلیت اطمینان | F7 | M |
+| 14 | multi-branch | مقیاس | F8 | S/A |
+| 15 | wearable sync | premium و ادغام | F6/F7 | M/K |
+
+#### F9-1 — churn-risk scoring
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-01 | Forge: مدل امتیاز ریزش + endpoint | ML-E01, ML-E03 | A/S | تست بک‌اند مثبت/منفی | باز |
+| F9-02 | Review: بازبینی با security + data + a11y | ML-B04, ML-E03, ML-B07 | A/S | یافته‌ها | باز |
+| F9-03 | Debug & Reheal: اصلاح | ML-B04 | A/S | تست‌های سبز | باز |
+| F9-04 | Simplify: جاروی کد | ML-C13, ML-C14 | A/S | گزارش | باز |
+| F9-05 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | A/S | docs_gate pass | باز |
+
+#### F9-2 — class waitlist
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-06 | Forge: لیست انتظار کلاس + اعلان | ML-F01, ML-E01, ML-F02 | M/P/K/A | تست نقش + اسکرین‌شات | باز |
+| F9-07 | Review: بازبینی با uiux + a11y + mobile | ML-C01, ML-C12, ML-B07, ML-F02 | M/P/K/A | یافته‌ها | باز |
+| F9-08 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | M/P/K/A | تست‌های سبز | باز |
+| F9-09 | Simplify: جاروی کد | ML-C13, ML-C14 | M/P/K/A | گزارش | باز |
+| F9-10 | Next: docs_gate | ML-G01 | M/P/K/A | docs_gate pass | باز |
+
+#### F9-3 — referral/loyalty
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-11 | Forge: کد معرف + امتیاز وفاداری | ML-F01, ML-E01, ML-H01 | M/A | تست + money | باز |
+| F9-12 | Review: بازبینی با security + money + a11y | ML-B04, ML-H01, ML-B07 | M/A | یافته‌ها | باز |
+| F9-13 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | M/A | تست‌های سبز | باز |
+| F9-14 | Simplify: جاروی کد | ML-C13, ML-C14 | M/A | گزارش | باز |
+| F9-15 | Next: docs_gate | ML-G01 | M/A | docs_gate pass | باز |
+
+#### F9-4 — PDF invoices
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-16 | Forge: تولید فاکتور PDF | ML-F01, ML-E01, ML-H01 | A/P/M | تست رندر + فایل | باز |
+| F9-17 | Review: بازبینی با security + money + a11y | ML-B04, ML-H01, ML-B07 | A/P/M | یافته‌ها | باز |
+| F9-18 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | A/P/M | تست‌های سبز | باز |
+| F9-19 | Simplify: جاروی کد | ML-C13, ML-C14 | A/P/M | گزارش | باز |
+| F9-20 | Next: docs_gate | ML-G01 | A/P/M | docs_gate pass | باز |
+
+#### F9-5 — delivery channel SMS/WhatsApp
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-21 | Forge: کانال ارسال SMS/WhatsApp | ML-F01, ML-E01, ML-A07 | A/S | تست delivery + fallback | باز |
+| F9-22 | Review: بازبینی با security + privacy + a11y | ML-B04, ML-B07, ML-C16 | A/S | یافته‌ها | باز |
+| F9-23 | Debug & Reheal: اصلاح | ML-B04 | A/S | تست‌های سبز | باز |
+| F9-24 | Simplify: جاروی کد | ML-C13, ML-C14 | A/S | گزارش | باز |
+| F9-25 | Next: docs_gate | ML-G01 | A/S | docs_gate pass | باز |
+
+#### F9-6 — nutrition photo logging
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-26 | Forge: ثبت عکس تغذیه + ذخیرهٔ R2 | ML-F02, ML-F01, ML-E03 | M/K | تست upload + consent | باز |
+| F9-27 | Review: بازبینی با security + privacy + a11y | ML-B04, ML-B07, ML-C16 | M/K | یافته‌ها | باز |
+| F9-28 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | M/K | تست‌های سبز | باز |
+| F9-29 | Simplify: جاروی کد | ML-C13, ML-C14 | M/K | گزارش | باز |
+| F9-30 | Next: docs_gate | ML-G01 | M/K | docs_gate pass | باز |
+
+#### F9-7 — progress photo comparison
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-31 | Forge: مقایسهٔ عکس پیشرفت | ML-F01, ML-F02, ML-B07 | M/K | تست + axe صفر | باز |
+| F9-32 | Review: بازبینی با uiux + a11y + mobile | ML-C01, ML-C12, ML-B07, ML-F02 | M/K | یافته‌ها | باز |
+| F9-33 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | M/K | تست‌های سبز | باز |
+| F9-34 | Simplify: جاروی کد | ML-C13, ML-C14 | M/K | گزارش | باز |
+| F9-35 | Next: docs_gate | ML-G01 | M/K | docs_gate pass | باز |
+
+#### F9-8 — equipment tracking
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-36 | Forge: مدل تجهیزات + صفحهٔ ردیابی | ML-F01, ML-E01, ML-E03 | P/A | تست + اسکرین‌شات | باز |
+| F9-37 | Review: بازبینی با uiux + a11y + security | ML-C01, ML-C12, ML-B07, ML-B04 | P/A | یافته‌ها | باز |
+| F9-38 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | P/A | تست‌های سبز | باز |
+| F9-39 | Simplify: جاروی کد | ML-C13, ML-C14 | P/A | گزارش | باز |
+| F9-40 | Next: docs_gate | ML-G01 | P/A | docs_gate pass | باز |
+
+#### F9-9 — digital waiver
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-41 | Forge: امضای دیجیتال رضایت‌نامه | ML-F01, ML-F02, ML-E01 | M/P/A | تست consent + ذخیره | باز |
+| F9-42 | Review: بازبینی با security + legal + a11y | ML-B04, ML-B07, ML-C16 | M/P/A | یافته‌ها | باز |
+| F9-43 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | M/P/A | تست‌های سبز | باز |
+| F9-44 | Simplify: جاروی کد | ML-C13, ML-C14 | M/P/A | گزارش | باز |
+| F9-45 | Next: docs_gate | ML-G01 | M/P/A | docs_gate pass | باز |
+
+#### F9-10 — trainer performance analytics
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-46 | Forge: تحلیل عملکرد مربی | ML-F01, ML-E01, ML-B06 | K/A/S | تست نقش + اسکرین‌شات | باز |
+| F9-47 | Review: بازبینی با uiux + performance + a11y | ML-C01, ML-C11, ML-C12, ML-B06, ML-B07 | K/A/S | یافته‌ها | باز |
+| F9-48 | Debug & Reheal: اصلاح | ML-B04, ML-B06, ML-B07 | K/A/S | تست‌های سبز | باز |
+| F9-49 | Simplify: جاروی کد | ML-C13, ML-C14 | K/A/S | گزارش | باز |
+| F9-50 | Next: docs_gate | ML-G01 | K/A/S | docs_gate pass | باز |
+
+#### F9-11 — scheduling optimization
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-51 | Forge: بهینه‌سازی زمان‌بندی کلاس‌ها | ML-F01, ML-E01, ML-B06 | K/A | تست + اسکرین‌شات | باز |
+| F9-52 | Review: بازبینی با uiux + performance + a11y | ML-C01, ML-C11, ML-C12, ML-B06, ML-B07 | K/A | یافته‌ها | باز |
+| F9-53 | Debug & Reheal: اصلاح | ML-B04, ML-B06, ML-B07 | K/A | تست‌های سبز | باز |
+| F9-54 | Simplify: جاروی کد | ML-C13, ML-C14 | K/A | گزارش | باز |
+| F9-55 | Next: docs_gate | ML-G01 | K/A | docs_gate pass | باز |
+
+#### F9-12 — self-service program adjustments
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-56 | Forge: تنظیم برنامه توسط عضو | ML-F01, ML-E06, ML-F02 | M/K | تست RBAC + axe صفر | باز |
+| F9-57 | Review: بازبینی با security + RBAC + a11y | ML-B04, ML-E06, ML-B07 | M/K | یافته‌ها | باز |
+| F9-58 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | M/K | تست‌های سبز | باز |
+| F9-59 | Simplify: جاروی کد | ML-C13, ML-C14 | M/K | گزارش | باز |
+| F9-60 | Next: docs_gate | ML-G01 | M/K | docs_gate pass | باز |
+
+#### F9-13 — offline-first app
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-61 | Forge: آفلاین‌محور کردن اپ عضو | ML-F02, ML-D01, ML-B03 | M | تست Dart یا UNKNOWN | باز |
+| F9-62 | Review: بازبینی با mobile + a11y + performance | ML-F02, ML-B07, ML-B06 | M | یافته‌ها | باز |
+| F9-63 | Debug & Reheal: اصلاح | ML-B03 | M | flutter test / UNKNOWN | باز |
+| F9-64 | Simplify: جاروی کد Dart | ML-C13 | M | گزارش | باز |
+| F9-65 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | M | docs_gate pass | باز |
+
+#### F9-14 — multi-branch
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-66 | Forge: مدل چند شعبه + جداسازی داده | ML-E01, ML-E03, ML-E06 | S/A | تست isolation + migration | باز |
+| F9-67 | Review: بازبینی با security + DB + a11y | ML-B04, ML-E03, ML-B07 | S/A | یافته‌ها | باز |
+| F9-68 | Debug & Reheal: اصلاح | ML-B04, ML-E01 | S/A | تست‌های سبز | باز |
+| F9-69 | Simplify: جاروی کد | ML-C13, ML-C14 | S/A | گزارش | باز |
+| F9-70 | Next: docs_gate + تصمیم مالک | ML-G01, ML-G03 | S/A | docs_gate pass + پاسخ مالک | باز |
+
+#### F9-15 — wearable sync
+
+| ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
+|---|---|---|---|---|---|
+| F9-71 | Forge: همگام‌سازی پوشیدنی (consent) | ML-F02, ML-E01, ML-B04 | M/K | تست consent + privacy | باز |
+| F9-72 | Review: بازبینی با security + privacy + a11y | ML-B04, ML-B07, ML-C16 | M/K | یافته‌ها | باز |
+| F9-73 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | M/K | تست‌های سبز | باز |
+| F9-74 | Simplify: جاروی کد | ML-C13, ML-C14 | M/K | گزارش | باز |
+| F9-75 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | M/K | docs_gate pass | باز |
+
+---
+
 ## ۶. گیت‌های کیفیت (Quality Gates)
 
 ### ۶.۱ گیت‌های موجود (G52, G53, G54, G56)
@@ -523,6 +702,10 @@ F8 — قابلیت‌های الهام‌گرفته از Gym-Management
 | motionWeightGate | وزن باندل حرکت | ≤ ۱۰KB gzipped |
 | a11yGate | axe total | = 0 |
 | rawPaletteGate | سقف رنگ‌های raw | ≤ ۸۳ |
+| followUpFeatureGate | هر قابلیت F9: تست نقش + axe + perf + security | pass |
+| sensitiveDataGate | عکس/پوشیدنی/رضایت‌نامه: consent + رمزنگاری + نگهداری | pass |
+| branchIsolationGate | جداسازی دادهٔ چند شعبه | pass |
+| offlineSyncGate | همگام‌سازی آفلاین/آنلاین | pass |
 
 ---
 
@@ -727,6 +910,15 @@ F8 — قابلیت‌های الهام‌گرفته از Gym-Management
 - bundle size ≤ ۵۰۰KB per chunk
 - motion weight ≤ ۱۰KB gzipped
 
+### ۱۲.۵ تضمین بی‌نقص بودن قابلیت‌های F9 (گام ۲/۳/۴)
+
+- هر قابلیت F9 باید `followUpFeatureGate` را pass کند: تست نقش (RBAC) + axe total=0 + perf (LCP/INP/CLS) + security (OWASP).
+- قابلیت‌های دارای دادهٔ حساس (عکس تغذیه/پیشرفت، پوشیدنی، رضایت‌نامه) باید `sensitiveDataGate` را pass کنند: consent صریح، رمزنگاری at-rest/in-transit، سیاست نگهداری و حذف.
+- multi-branch باید `branchIsolationGate` را pass کند: عدم نشت داده بین شعبه‌ها در تست‌های isolation.
+- offline-first باید `offlineSyncGate` را pass کند: همگام‌سازی بدون از دست‌رفتن داده و حل تعارض.
+- هر باگ = یک تست رگریشن (L3)؛ حداکثر ۳ تلاش (L4)؛ unslop در پایان هر میکرو-لوپ (L7).
+- هیچ قابلیتی بدون شاهد اجرایی (تست/اسکرین‌شات/CI) «done» اعلام نمی‌شود.
+
 ---
 
 ## ۱۳. توجه به مهارت‌های کاربر
@@ -758,10 +950,10 @@ F8 — قابلیت‌های الهام‌گرفته از Gym-Management
 
 | مورد | تعداد |
 |---|---|
-| فاز | ۹ (F0–F8) |
-| Todo item | ۱۵۲ |
+| فاز | ۱۰ (F0–F9) |
+| Todo item | ۲۲۷ (۱۵۲ هسته + ۷۵ F9) |
 | میکرو-لوپ | ۵۵ (ML-A01..ML-H03) |
-| گیت کیفیت | ۱۵ (G52, G53, G54, G56 + ۱۱ تازه) |
+| گیت کیفیت | ۱۹ (G52, G53, G54, G56 + ۱۱ تازه + ۴ F9) |
 | مهارت | ۲۲ (موجود) + ۱۰ (کاربر) |
 | تصمیم باز | ۱۱ (WC-001..WC-005, D-M1..D-M6) |
 

@@ -35,6 +35,19 @@ CHECK: python3 scripts/docs_gate.py = pass
 - باقی‌ماندهٔ صادقانه: تأیید مالک (WC-001..WC-005, D-M1..D-M6) گرفته نشده؛ Flutter SDK/Lighthouse در این محیط نیستند؛ تغییرات commit‌نشدهٔ دورهای قبل دست‌نخورده‌اند.
 - اقدام بعدی: پس از پاسخ مالک به تصمیم‌ها، فاز ۱ (توکن‌ها) طبق طرح و Todo لوپ اجرا شود.
 
+## قابلیت‌های پیگیری ارزشمند — جای‌گذاری در لوپ (۲۰۲۶-۱۲-۲۰)
+
+```
+DOC: docs/MuscleParadise/TODO-LOOP-DEVELOPMENT-2026-12-20.md (فاز F9)
+STATE: PLANNED / NOT APPLIED — هیچ کد/توکن/صفحه/وابستگی/فایل محصولی تغییر نکرد
+CHECK: python3 scripts/docs_gate.py = pass (در ادامه)
+```
+
+- محتوا: ۱۵ پیشنهاد پیگیری ارزشمند (churn-risk، waitlist، referral/loyalty، nutrition photo، progress photo، self-service program، wearable sync، equipment tracking، scheduling optimization، multi-branch، digital waiver، PDF invoice، delivery channel SMS/WhatsApp، trainer analytics، offline-first) به‌عنوان فاز F9 با ۷۵ Todo item (F9-01..F9-75)، هر کدام ۵ گام میکرو-لوپ. رتبه‌بندی ارزش در سند TODO. تضمین کیفیت با `followUpFeatureGate` + ۴ گیت تازه (`sensitiveDataGate`, `branchIsolationGate`, `offlineSyncGate`) و بخش ۱۲.۵. زیرساخت: SMS/WhatsApp و PDF به بخش ۲.۳ اضافه شدند (GitHub/Cloudflare پوشش نمی‌دهند → third-party/OSS با بررسی مجوز).
+- قوانین لوپ: L1-L7 بدون تغییر. هیچ قابلیتی بدون شاهد اجرایی «done» اعلام نمی‌شود.
+- باقی‌ماندهٔ صادقانه: تأیید مالک (WC-001..WC-005, D-M1..D-M6) همچنان گرفته نشده؛ F9 نیز نیازمند تأیید مالک برای شروع است؛ Flutter SDK/Lighthouse در این محیط نیستند.
+- اقدام بعدی: پس از پاسخ مالک، فاز ۱ (توکن‌ها) سپس F9 طبق طرح اجرا شود.
+
 # Handoff نشست — Muscle Paradise
 
 ## سند بستهٔ پیشنهادی حرکت وب و اپ (۲۰۲۶-۱۲-۲۰)
