@@ -9,7 +9,8 @@
  */
 import { motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
-import { parseRole } from "../lib/roleNav";
+import { canSeePage, parseRole } from "../lib/roleNav";
+import { StateView } from "../components/StateView";
 import { useCallback, useEffect, useState } from "react";
 import { AdminPermissions } from "../components/AdminPermissions";
 import { DeviceSessions } from "../components/DeviceSessions";
@@ -74,6 +75,14 @@ export function Settings() {
     }
   }
 
+  if (role && !canSeePage("settings", role)) {
+    return (
+      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+        تنظیمات برای نقش شما مجاز نیست.
+      </div>
+    );
+  }
+
   return (
     <motion.div {...motionPreset.rise} className="space-y-4">
       {needsSession && (
@@ -85,12 +94,12 @@ export function Settings() {
         </div>
       )}
 
-      {error && (
-        <div className="glass-card border border-danger/30 p-4 text-sm text-danger" role="alert">
-          {error}
-        </div>
-      )}
-
+      <StateView
+        loading={isOwner && loading}
+        error={isOwner ? error : null}
+        empty={false}
+        onRetry={isOwner ? () => void load() : undefined}
+      >
       <div className="glass-card divide-y divide-primary/10">
         {!isOwner && (
           <p className="px-5 py-6 text-sm text-ink-dim">
@@ -98,9 +107,7 @@ export function Settings() {
           </p>
         )}
 
-        {isOwner && loading && <p className="px-5 py-6 text-sm text-ink-dim">در حال خواندن پرچم‌ها از سرور…</p>}
-
-        {isOwner && !loading && !needsSession && flags.length === 0 && (
+        {isOwner && !needsSession && flags.length === 0 && (
           <p className="px-5 py-6 text-sm text-ink-dim">
             هنوز هیچ پرچمی روی سرور تعریف نشده — دادهٔ نمایشی ساخته نمی‌شود.
           </p>
@@ -148,6 +155,7 @@ export function Settings() {
           );
         })}
       </div>
+      </StateView>
 
       <div className="glass-card p-5">
         <h3 className="text-sm font-semibold">اطلاعات سیستم (از سرور)</h3>

@@ -11,6 +11,8 @@ import {
 import { useAppStore } from "../stores/appStore";
 import { fa } from "../lib/useApi";
 import { toDate } from "../lib/clock";
+import { StateView } from "../components/StateView";
+import { canSeePage, parseRole } from "../lib/roleNav";
 
 /**
  * G8 — چت مربی–شاگرد.
@@ -30,6 +32,7 @@ function timeFa(iso: string | null): string {
 }
 
 export function Chat() {
+  const role = parseRole();
   const selectedMemberId = useAppStore((s) => s.selectedMemberId);
   const [conversations, setConversations] = useState<ChatConversation[]>([]);
   const [activeId, setActiveId] = useState<number | null>(null);
@@ -138,6 +141,14 @@ export function Chat() {
 
   const active = conversations.find((c) => c.id === activeId) ?? null;
 
+  if (role && !canSeePage("chat", role)) {
+    return (
+      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+        چت برای نقش شما مجاز نیست.
+      </div>
+    );
+  }
+
   return (
     <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
       <aside className="glass-card flex max-h-[36rem] flex-col gap-3 p-4">
@@ -160,14 +171,13 @@ export function Chat() {
           </button>
         </div>
 
-        {loading && <p className="text-xs text-ink-dim">در حال بارگذاری…</p>}
-        {!loading && conversations.length === 0 && (
-          <p className="rounded-lg bg-surface/50 p-3 text-xs text-ink-dim">
-            هیچ گفتگویی نیست. گفتگو با موضوع مشخص شروع می‌شود — گفتگوی خالی ساخته نمی‌شود.
-          </p>
-        )}
-
-        <div className="flex-1 space-y-1 overflow-auto">
+        <StateView
+          loading={loading}
+          empty={!loading && conversations.length === 0}
+          emptyMessage="هیچ گفتگویی نیست. گفتگو با موضوع مشخص شروع می‌شود — گفتگوی خالی ساخته نمی‌شود."
+          className="flex-1"
+        >
+        <div className="space-y-1 overflow-auto">
           {conversations.map((c) => (
             <button
               key={c.id}
@@ -189,6 +199,7 @@ export function Chat() {
             </button>
           ))}
         </div>
+        </StateView>
       </aside>
 
       <section className="glass-card flex max-h-[36rem] flex-col gap-3 p-4">

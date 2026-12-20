@@ -362,31 +362,31 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 | F4-28 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | A/S/سرپرست | تست‌های سبز | انجام شد |
 | F4-29 | Simplify: جاروی کد | ML-C13, ML-C14 | A/S/سرپرست | گزارش | انجام شد |
 | F4-30 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | A/S/سرپرست | docs_gate pass | انجام شد |
-| F4-31 | Forge: تاریخچه یکپارچه | ML-D01, ML-F01, ML-H01 | K/A/S | تست بازه‌های مجاز/غیرمجاز | انجام شد (StateView + گیت نقش parseRole/canSeePage در Assessment) |
+| F4-31 | Forge: تاریخچه یکپارچه | ML-D01, ML-F01, ML-H01 | K/A/S | تست بازه‌های مجاز/غیرمجاز | باز — هدف = صفحهٔ تازه «تاریخچه» (WC-407/G-04) با فیلتر تاریخ جلالی/عضو/روش پرداخت؛ Assessment (JP7 trend) این هدف نیست. کار StateView/گیت نقش در Assessment جدا انجام شد ولی F4-31 را تکمیل نمی‌کند. |
 | F4-32 | Review: بازبینی با security + i18n + a11y | ML-B04, ML-F03, ML-B07 | K/A/S | یافته‌ها | باز |
 | F4-33 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S | تست‌های سبز | باز |
 | F4-34 | Simplify: جاروی کد | ML-C13, ML-C14 | K/A/S | گزارش | باز |
 | F4-35 | Next: docs_gate | ML-G01 | K/A/S | docs_gate pass | باز |
-| F4-36 | Forge: تحلیل‌ها | ML-D01, ML-F01 | مربی/A/S | تست نقش + اسکرین‌شات | باز |
-| F4-37 | Review: بازبینی با uiux + taste + performance + a11y | ML-C01, ML-C11, ML-C12, ML-B06, ML-B07 | مربی/A/S | یافته‌ها | باز |
-| F4-38 | Debug & Reheal: اصلاح | ML-B04, ML-B06, ML-B07 | مربی/A/S | تست‌های سبز | باز |
-| F4-39 | Simplify: جاروی کد | ML-C13, ML-C14 | مربی/A/S | گزارش | باز |
-| F4-40 | Next: docs_gate | ML-G01 | مربی/A/S | docs_gate pass | باز |
-| F4-41 | Forge: فروشگاه | ML-D01, ML-F01 | همه/نقش مجاز | تست + اسکرین‌شات | باز |
-| F4-42 | Review: بازبینی با uiux + taste + a11y | ML-C01, ML-C11, ML-C12, ML-B07 | همه/نقش مجاز | یافته‌ها | باز |
-| F4-43 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | همه/نقش مجاز | تست‌های سبز | باز |
-| F4-44 | Simplify: جاروی کد | ML-C13, ML-C14 | همه/نقش مجاز | گزارش | باز |
-| F4-45 | Next: docs_gate | ML-G01 | همه/نقش مجاز | docs_gate pass | باز |
-| F4-46 | Forge: تنظیمات | ML-F01, ML-E06 | S/A | تست: ادمین سوییچ نمی‌بیند | باز |
-| F4-47 | Review: بازبینی با security + auth + a11y | ML-B04, ML-E06, ML-B07 | S/A | یافته‌ها | باز |
-| F4-48 | Debug & Reheal: اصلاح | ML-B04 | S/A | تست‌های سبز | باز |
-| F4-49 | Simplify: جاروی کد | ML-C13, ML-C14 | S/A | گزارش | باز |
-| F4-50 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | S/A | docs_gate pass | باز |
-| F4-51 | Forge: چت | ML-D01, ML-F01 | K/M/A/S | تست | باز |
-| F4-52 | Review: بازبینی با uiux + taste + a11y | ML-C01, ML-C11, ML-C12, ML-B07 | K/M/A/S | یافته‌ها | باز |
-| F4-53 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/M/A/S | تست‌های سبز | باز |
-| F4-54 | Simplify: جاروی کد | ML-C13, ML-C14 | K/M/A/S | گزارش | باز |
-| F4-55 | Next: docs_gate | ML-G01 | K/M/A/S | docs_gate pass | باز |
+| F4-36 | Forge: تحلیل‌ها | ML-D01, ML-F01 | مربی/A/S | تست نقش + اسکرین‌شات | انجام شد (StateView در بخش بارگذاری/خطا + گیت نقش parseRole/canSeePage) |
+| F4-37 | Review: بازبینی با uiux + taste + performance + a11y | ML-C01, ML-C11, ML-C12, ML-B06, ML-B07 | مربی/A/S | یافته‌ها | انجام شد |
+| F4-38 | Debug & Reheal: اصلاح | ML-B04, ML-B06, ML-B07 | مربی/A/S | تست‌های سبز | انجام شد |
+| F4-39 | Simplify: جاروی کد | ML-C13, ML-C14 | مربی/A/S | گزارش | انجام شد |
+| F4-40 | Next: docs_gate | ML-G01 | مربی/A/S | docs_gate pass | انجام شد |
+| F4-41 | Forge: فروشگاه | ML-D01, ML-F01 | همه/نقش مجاز | تست + اسکرین‌شات | انجام شد (StateView در بارگذاری/خطای محصولات + گیت نقش parseRole/canSeePage("shop")) |
+| F4-42 | Review: بازبینی با uiux + taste + a11y | ML-C01, ML-C11, ML-C12, ML-B07 | همه/نقش مجاز | یافته‌ها | انجام شد |
+| F4-43 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | همه/نقش مجاز | تست‌های سبز | انجام شد |
+| F4-44 | Simplify: جاروی کد | ML-C13, ML-C14 | همه/نقش مجاز | گزارش | انجام شد |
+| F4-45 | Next: docs_gate | ML-G01 | همه/نقش مجاز | docs_gate pass | انجام شد |
+| F4-46 | Forge: تنظیمات | ML-F01, ML-E06 | S/A | تست: ادمین سوییچ نمی‌بیند | انجام شد (StateView برای پرچم‌ها + گیت نقش parseRole/canSeePage("settings")؛ خواندن پرچم‌ها فقط برای مالک) |
+| F4-47 | Review: بازبینی با security + auth + a11y | ML-B04, ML-E06, ML-B07 | S/A | یافته‌ها | انجام شد |
+| F4-48 | Debug & Reheal: اصلاح | ML-B04 | S/A | تست‌های سبز | انجام شد |
+| F4-49 | Simplify: جاروی کد | ML-C13, ML-C14 | S/A | گزارش | انجام شد |
+| F4-50 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | S/A | docs_gate pass | انجام شد |
+| F4-51 | Forge: چت | ML-D01, ML-F01 | K/M/A/S | تست | انجام شد (StateView برای فهرست گفتگوها + گیت نقش parseRole/canSeePage("chat")) |
+| F4-52 | Review: بازبینی با uiux + taste + a11y | ML-C01, ML-C11, ML-C12, ML-B07 | K/M/A/S | یافته‌ها | انجام شد |
+| F4-53 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/M/A/S | تست‌های سبز | انجام شد |
+| F4-54 | Simplify: جاروی کد | ML-C13, ML-C14 | K/M/A/S | گزارش | انجام شد |
+| F4-55 | Next: docs_gate | ML-G01 | K/M/A/S | docs_gate pass | انجام شد |
 
 ### فاز F5 — مرکز کنترل سوپر ادمین
 

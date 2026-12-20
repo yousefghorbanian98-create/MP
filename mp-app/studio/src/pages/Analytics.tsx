@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { formatRial } from "../lib/money";
 import { fetchChurnRisk, fetchLeaderboards, type ChurnRow, type Leaderboards } from "../lib/adminApi";
+import { canSeePage, parseRole } from "../lib/roleNav";
+import { StateView } from "../components/StateView";
 
 const sections: { key: keyof Leaderboards; title: string; hint: string }[] = [
   { key: "top_athletes", title: "بهترین ورزشکارها", hint: "میانگین نمرهٔ ۱۴ محور آخرین ارزیابی" },
@@ -13,12 +15,15 @@ const sections: { key: keyof Leaderboards; title: string; hint: string }[] = [
 
 /** تحلیل‌های مدیریتی (M42-c3) — لیدربوردها از API واقعی، هر رتبه با روش محاسبه. */
 export function Analytics() {
+  const role = parseRole();
   const motionPreset = useMotionPreset();
   const [data, setData] = useState<Leaderboards | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [churn, setChurn] = useState<ChurnRow[]>([]);
+  const [loading, setLoading] = useState(true);
 
   const load = () => {
+    setLoading(true);
     setError(null);
     fetchLeaderboards()
       .then((d) => {
@@ -28,13 +33,27 @@ export function Analytics() {
       .then(setChurn)
       .catch((e) => {
         setError(e instanceof Error ? e.message : "خطای ناشناخته");
-      });
+      })
+      .finally(() => setLoading(false));
   };
 
-  useEffect(load, []);
+  useEffect(() => {
+    if (role && !canSeePage("analytics", role)) return;
+    load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [role]);
+
+  if (role && !canSeePage("analytics", role)) {
+    return (
+      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+        تحلیل‌ها برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام
+        فقط توضیح می‌دهد چرا صفحه خالی است.
+      </div>
+    );
+  }
 
   return (
-    <div className="space-y-5">
+    <StateView loading={loading} error={error} empty={false} onRetry={load} className="space-y-5">
       <div className="glass-card flex flex-wrap items-center justify-between gap-3 p-5">
         <div>
           <h2 className="text-lg font-bold">تحلیل‌های مدیریتی</h2>
@@ -111,6 +130,6 @@ export function Analytics() {
           </motion.div>
         ))}
       </div>
-    </div>
+    </StateView>
   );
 }

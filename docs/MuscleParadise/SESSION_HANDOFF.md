@@ -1,7 +1,29 @@
+## فاز ۴ — Shop / Settings / Chat (۲۰۲۶-۱۲-۲۰)
+
+```text
+STATE: F4-41..F4-55 DONE (Shop + Settings + Chat) — StateView + role gate via parseRole/canSeePage. F4-31..F4-35 remain OPEN (History/WC-407).
+CHECK: tsc -b 0 · build pass · vitest focused 57/57 · docs_gate pass · contrast_audit 0/15
+```
+
+- Shop: StateView در بارگذاری/خطای محصولات (onRetry) + گیت نقش parseRole/canSeePage("shop")
+- Settings: StateView برای بخش پرچم‌ها + گیت نقش parseRole/canSeePage("settings")؛ سوییچ‌ها و خطای سرور فقط برای مالک دیده می‌شود و ادمین همچنان `/admin/flags` را صدا می‌زند (قرارداد تست settingsRole).
+- Chat: StateView برای فهرست گفتگوها + گیت نقش parseRole/canSeePage("chat")
+- صفحات باقی‌ماندهٔ F4: فقط F4-31..F4-35 (History/WC-407) باز است.
+
+## فاز ۴ — Analytics (۲۰۲۶-۱۲-۲۰)
+
+```text
+STATE: F4-36..F4-40 DONE (Analytics) — StateView in loading/error + role gate via parseRole/canSeePage("analytics"). F4-31..F4-35 remain OPEN (History/WC-407).
+CHECK: tsc -b 0 · rawPaletteGate 2/2 · a11yRatchet 2/2 · build pass · docs_gate pass
+```
+
+- Analytics: StateView در بارگذاری/خطا (loading/error) + گیت نقش parseRole/canSeePage("analytics") (نقش‌های غیرمجاز پیام «مجاز نیست» می‌بینند).
+- شمارش‌ها و وضعیت‌ها همچنان از سرور می‌آیند؛ هیچ عدد کلاینتی ساخته نمی‌شود.
+
 ## فاز ۴ — Finance/Expenses (۲۰۲۶-۱۲-۲۰)
 
 ```text
-STATE: F4-31..F4-35 DONE (History/Assessment) — StateView + گیت نقش parseRole/canSeePage
+STATE: F4-31..F4-35 OPEN — History/WC-407 targets a new unified History page (date-range filter), not Assessment. Assessment StateView work done but does not close F4-31.
 CHECK: tsc -b 0 · vitest financePage 7/7 · expensesPage 8/8 · staffAuthGuardGate 5/5 · roleNav 13/13 · rawPaletteGate 2/2 · a11yRatchet 2/2 · build pass
 ```
 
