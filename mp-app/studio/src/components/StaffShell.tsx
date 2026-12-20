@@ -4,7 +4,11 @@
  * چرا از `App.tsx` جدا شد (۲۰۲۶-۱۲-۱۲): صفحهٔ عضو و صفحهٔ ورود به این پوسته
  * نیازی ندارند. وقتی همه‌چیز در یک ماژول بود، باندل ورودی `vendor-antd`
  * (۳۰۴KB gzip) و `vendor-motion` را همیشه دانلود می‌کرد و LCP صفحهٔ عضو در CI
- * ۴.۰s شد. این فایل تنبل (lazy) بارگذاری می‌شود، پس مسیر عضو آن را نمی‌گیرد.
+ * ۴٫۰s شد. این فایل تنبل (lazy) بارگذاری می‌شود، پس مسیر عضو آن را نمی‌گیرد.
+ *
+ * بازطراحی ۲۰۲۶-۱۲-۱۹: لایهٔ پس‌زمینهٔ شفق‌دار، ریل چسبان ۲۵۶px، محتوای
+ * هم‌عرض با `max-w-[1440px]` و سربرگ تازهٔ TopBar. منطق مسیر/نقش/حرکت تغییر
+ * نکرده است.
  */
 import { lazy, Suspense, type ComponentType } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -49,8 +53,17 @@ const pages: Record<PageId, ComponentType> = {
 function PagePending() {
   // ارتفاع رزرو می‌شود تا آمدن چانک صفحه، محتوا را جابه‌جا نکند (CLS).
   return (
-    <div role="status" className="min-h-[60vh] animate-pulse rounded-2xl bg-white/5 p-6 text-sm text-ink-dim">
-      در حال بارگذاری صفحه…
+    <div role="status" className="surface-card min-h-[60vh] p-6">
+      <div className="skeleton h-8 w-40" />
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="surface-inset h-24 p-4">
+            <div className="skeleton h-3 w-20" />
+            <div className="skeleton mt-3 h-6 w-24" />
+          </div>
+        ))}
+      </div>
+      <p className="mt-5 text-sm text-ink-dim">در حال بارگذاری صفحه…</p>
     </div>
   );
 }
@@ -61,10 +74,12 @@ export function StaffShell({ page, role }: { page: PageId; role: Role }) {
   const pageAllowed = canSeePage(page, role);
 
   return (
-    <div dir="rtl" className="flex min-h-screen flex-col gap-6 p-6 lg:flex-row">
-        {/* پوسته تا `lg` عمودی می‌شود: سایدبار ثابت ۲۲۴px در ۳۹۰px صفحه را سرریز می‌کرد. */}
+    <div dir="rtl" className="relative min-h-screen">
+      <div aria-hidden="true" className="mp-shell-bg pointer-events-none fixed inset-0 -z-10" />
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 p-4 sm:p-6 lg:flex-row lg:gap-8 lg:p-8">
+        {/* پوسته تا `lg` عمودی می‌شود: ریل ۲۵۶px در ۳۹۰px صفحه را سرریز می‌کرد. */}
         <Sidebar />
-        <main className="min-w-0 flex-1">
+        <main className="relative min-w-0 flex-1 pb-4">
           <TopBar />
           <AnimatePresence mode="wait">
             <motion.div
@@ -81,7 +96,7 @@ export function StaffShell({ page, role }: { page: PageId; role: Role }) {
                   <Page />
                 </Suspense>
               ) : (
-                <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+                <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
                   دسترسی به این صفحه برای نقش جاری مجاز نیست.
                 </div>
               )}
@@ -94,5 +109,6 @@ export function StaffShell({ page, role }: { page: PageId; role: Role }) {
           </footer>
         </main>
       </div>
+    </div>
   );
 }

@@ -78,6 +78,15 @@ export function KpiCard({
       }
       className="mp-surface-raised p-5"
     >
+      <span
+        aria-hidden="true"
+        className={`mb-4 block h-1 w-9 rounded-full bg-gradient-to-l ${[
+          "from-primary to-primary-light",
+          "from-info to-primary-light",
+          "from-accent to-accent-soft",
+          "from-success to-success-soft",
+        ][index % 4]}`}
+      />
       <p className="text-sm text-ink-dim">{label}</p>
       <div className="mt-2 text-2xl font-semibold tracking-tight tabular-nums">
         {value == null || shown == null ? (

@@ -85,6 +85,41 @@ export const ROLE_LABELS: Record<Role, string> = {
   guest: "مهمان",
 };
 
+/**
+ * سه سطح اصلی دسترسی (خواستهٔ مالک، ۲۰۲۶-۱۲-۱۹):
+ *   • owner  → سوپر ادمین (`super_admin`) — همهٔ بخش‌ها
+ *   • admin  → ادمین (`admin`) — مدیریت باشگاه
+ *   • staff  → نقش‌های عملیاتی (`manager`/`coach`/`reception`)
+ *   • member → کاربر عادی (اپ عضو)
+ *   • guest  → بدون نشست
+ * این نگاشت فقط **نمایش** است؛ مرز واقعی همان `PAGE_RULES` و RBAC سرور است.
+ */
+export type AccessTier = "owner" | "admin" | "staff" | "member" | "guest";
+
+export const TIER_LABELS: Record<AccessTier, string> = {
+  owner: "سوپر ادمین",
+  admin: "ادمین",
+  staff: "کارکنان",
+  member: "کاربر عادی",
+  guest: "مهمان",
+};
+
+/** سطح دسترسی را از نقش می‌سازد (نقش نامعلوم → مهمان، fail-closed). */
+export function roleTier(role: Role | null): AccessTier {
+  if (role === "super_admin") return "owner";
+  if (role === "admin") return "admin";
+  if (role === "manager" || role === "coach" || role === "reception") return "staff";
+  if (role === "member") return "member";
+  return "guest";
+}
+
+/** برچسب کوتاه نقش برای نشان‌دادن در پوسته و سربرگ. */
+export function roleBadgeLabel(role: Role | null): string {
+  if (role === null) return TIER_LABELS.guest;
+  if (role === "super_admin" || role === "admin") return TIER_LABELS[roleTier(role)];
+  return ROLE_LABELS[role];
+}
+
 /** نقش را از payload توکن می‌خواند. بدون توکن → guest (نه member). */
 export function roleFromToken(token: string | null | undefined = readToken()): Role {
   if (!token) return "guest";

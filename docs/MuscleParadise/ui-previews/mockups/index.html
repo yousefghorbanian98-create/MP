@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muscle Paradise — ماکاپ طرح پیشنهادی</title>
+<style>
+  @font-face { font-family: "Vazir"; src: url("../../../../mp-app/client/assets/fonts/Vazirmatn-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Vazir"; src: url("../../../../mp-app/client/assets/fonts/Vazirmatn-Bold.ttf") format("truetype"); font-weight: 700; }
+  :root{
+    --bg:#070B0A; --surface:#101714; --overlay:#16211C; --glass:rgba(16,23,20,.62);
+    --border:rgba(52,211,153,.20); --border-strong:rgba(52,211,153,.55);
+    --primary:#10B981; --primary-dark:#059669; --primary-light:#34D399;
+    --accent:#F5C451; --accent-soft:#FDE68A;
+    --ink:#F2F7F4; --ink-dim:#9DB0A7; --ink-on-primary:#04120C;
+    --danger:#FB7185; --warning:#FBBF24; --info:#38BDF8;
+    --r-sm:8px; --r-md:12px; --r-lg:16px; --r-full:999px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:"Vazir",system-ui,sans-serif;font-size:14px;line-height:1.75}
+  body{display:flex;flex-direction:column;align-items:center;gap:24px;padding:0}
+  .screen{display:none;position:relative;overflow:hidden;background:var(--bg);width:1440px;min-height:900px}
+  body[data-screen="login"] #s-login,
+  body[data-screen="owner"] #s-owner,
+  body[data-screen="control"] #s-control,
+  body[data-screen="admin"] #s-admin,
+  body[data-screen="desk"] #s-desk,
+  body[data-screen="coach"] #s-coach,
+  body[data-screen="member"] #s-member{display:block}
+  .bg-glow{position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(700px 420px at 88% -10%, rgba(16,185,129,.20), transparent 65%),
+      radial-gradient(560px 380px at 4% 108%, rgba(56,189,248,.10), transparent 65%),
+      radial-gradient(420px 300px at 60% 60%, rgba(168,85,247,.05), transparent 70%);}
+  .dot-grid{position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:radial-gradient(rgba(242,247,244,.10) 1px, transparent 1px);background-size:26px 26px}
+  .shell{position:relative;display:flex;gap:24px;max-width:1400px;margin:0 auto;padding:28px 32px 36px;min-height:900px}
+  /* sidebar */
+  .side{width:248px;flex:0 0 248px;display:flex;flex-direction:column;gap:18px;padding:20px 16px;
+    background:linear-gradient(180deg, rgba(22,33,28,.82), rgba(16,23,20,.82));
+    border:1px solid var(--border);border-radius:20px;align-self:flex-start;min-height:840px;position:sticky;top:28px}
+  .brand{display:flex;align-items:center;gap:10px;padding:2px 4px 6px}
+  .mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#10B981,#38BDF8);box-shadow:0 0 22px rgba(16,185,129,.35)}
+  .mark svg{width:22px;height:22px;fill:#04120C}
+  .brand b{display:block;font-size:15px;line-height:1.3}
+  .brand small{display:block;color:var(--ink-dim);font-size:10px}
+  .tier{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+  .tier span{font-size:11px;color:var(--ink-dim)}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-full);font-size:11px;font-weight:700;white-space:nowrap}
+  .pill.gold{background:rgba(245,196,81,.14);color:var(--accent);border:1px solid rgba(245,196,81,.35)}
+  .pill.green{background:rgba(16,185,129,.14);color:var(--primary-light);border:1px solid rgba(16,185,129,.35)}
+  .pill.muted{background:rgba(255,255,255,.06);color:var(--ink-dim);border:1px solid rgba(255,255,255,.10)}
+  .pill.danger{background:rgba(251,113,133,.12);color:var(--danger);border:1px solid rgba(251,113,133,.30)}
+  .pill.info{background:rgba(56,189,248,.12);color:var(--info);border:1px solid rgba(56,189,248,.30)}
+  .pill.warn{background:rgba(251,191,36,.12);color:var(--warning);border:1px solid rgba(251,191,36,.30)}
+  .nav-title{font-size:10px;letter-spacing:.14em;color:rgba(157,176,167,.65);padding:4px 8px 2px;font-weight:700}
+  .nav{display:flex;flex-direction:column;gap:4px}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;color:var(--ink-dim);font-size:13px}
+  .nav-item svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+  .nav-item.active{color:#fff;background:linear-gradient(270deg, rgba(16,185,129,.30), rgba(16,185,129,.10) 65%, transparent);box-shadow:inset 0 0 0 1px rgba(52,211,153,.40)}
+  .nav-item.active svg{color:var(--primary-light);opacity:1}
+  .nav-item.owner-active{color:#fff;background:linear-gradient(270deg, rgba(245,196,81,.26), rgba(245,196,81,.07) 65%, transparent);box-shadow:inset 0 0 0 1px rgba(245,196,81,.38)}
+  .nav-item.owner-active svg{color:var(--accent);opacity:1}
+  .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+  .logout{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 12px;color:var(--ink-dim);font-size:12px;text-align:right;background:transparent}
+  /* main */
+  .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .crumb{font-size:11px;color:var(--ink-dim);display:flex;align-items:center;gap:6px}
+  .crumb i{width:6px;height:6px;border-radius:50%;background:var(--primary);display:inline-block}
+  .topbar h1{font-size:22px;font-weight:700;line-height:1.4;margin-top:2px}
+  .topbar p{font-size:12px;color:var(--ink-dim)}
+  .who{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:14px;border:1px solid var(--border);background:rgba(16,23,20,.7)}
+  .avatar{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#10B981,#38BDF8);display:grid;place-items:center;color:#04120C;font-weight:700;font-size:13px}
+  .who b{display:block;font-size:12px;line-height:1.35}
+  .who small{display:block;font-size:10px;color:var(--ink-dim)}
+  .grid{display:grid;gap:16px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:1.55fr 1fr}
+  .g2e{grid-template-columns:1fr 1fr}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px 18px;box-shadow:0 8px 32px rgba(2,6,12,.35);position:relative}
+  .card.overlay{background:var(--overlay);box-shadow:0 24px 64px rgba(2,6,12,.55)}
+  .card h3{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .card .sub{font-size:11px;color:var(--ink-dim);margin-top:2px}
+  .kpi .lbl{font-size:11px;color:var(--ink-dim)}
+  .kpi .val{font-size:26px;font-weight:700;line-height:1.35;margin-top:4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .kpi .val small{font-size:11px;font-weight:400;color:var(--ink-dim);margin-inline-start:4px}
+  .kpi .delta{font-size:11px;margin-top:2px;display:inline-flex;align-items:center;gap:4px}
+  .up{color:var(--primary-light)} .down{color:var(--danger)}
+  .bar{height:3px;width:34px;border-radius:99px;background:var(--primary);margin-bottom:10px}
+  .bar.gold{background:var(--accent)} .bar.info{background:var(--info)} .bar.danger{background:var(--danger)}
+  .attn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);font-size:12px}
+  .attn+.attn{margin-top:8px}
+  .attn .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 30px}
+  .attn .ic svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .attn b{display:block;font-size:12px}
+  .attn small{display:block;font-size:10px;color:var(--ink-dim)}
+  .chart{display:flex;align-items:flex-end;gap:9px;height:150px;padding-top:8px}
+  .chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+  .chart .col i{width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg, rgba(52,211,153,.95), rgba(16,185,129,.30));min-height:4px}
+  .chart .col.hot i{background:linear-gradient(180deg, rgba(245,196,81,.95), rgba(245,196,81,.25))}
+  .chart .col span{font-size:9px;color:var(--ink-dim)}
+  /* tables/lists */
+  .row{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}
+  .row:last-child{border-bottom:0}
+  .row .grow{flex:1;min-width:0}
+  .row b{font-size:12.5px}
+  .row small{display:block;font-size:10px;color:var(--ink-dim)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;padding:8px 14px;font-family:inherit;font-size:12px;font-weight:700;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+  .btn.primary{background:var(--primary);color:var(--ink-on-primary);box-shadow:0 6px 20px rgba(16,185,129,.25)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--border)}
+  .btn.gold{background:var(--accent);color:#211a05}
+  .btn.danger{background:rgba(251,113,133,.12);color:var(--danger);border-color:rgba(251,113,133,.35)}
+  .btn.sm{padding:6px 10px;font-size:11px;border-radius:9px}
+  /* toggle */
+  .sw{position:relative;width:44px;height:24px;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.10);flex:0 0 44px}
+  .sw::after{content:"";position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:none}
+  .sw.on{background:var(--primary-dark);border-color:var(--primary-light)}
+  .sw.on::after{right:22px;background:#eafff7}
+  .sw.gold.on{background:rgba(245,196,81,.85);border-color:var(--accent)}
+  .sw.gold.on::after{background:#fff9e8}
+  .switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.05)}
+  .switch-row:last-child{border-bottom:0}
+  .switch-row b{font-size:12.5px;display:flex;align-items:center;gap:8px}
+  .switch-row small{display:block;font-size:10.5px;color:var(--ink-dim);margin-top:1px}
+  .code{font-family:ui-monospace,monospace;font-size:10px;color:var(--ink-dim);direction:ltr;display:inline-block}
+  /* tabs */
+  .tabs{display:flex;gap:6px;padding:5px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);width:max-content}
+  .tab{padding:7px 14px;border-radius:10px;font-size:12px;color:var(--ink-dim)}
+  .tab.on{background:rgba(245,196,81,.14);color:var(--accent);box-shadow:inset 0 0 0 1px rgba(245,196,81,.35);font-weight:700}
+  /* matrix */
+  table.matrix{width:100%;border-collapse:separate;border-spacing:0;font-size:11.5px}
+  table.matrix th{font-weight:400;color:var(--ink-dim);font-size:10.5px;padding:6px 8px;text-align:right}
+  table.matrix td{padding:9px 8px;border-top:1px solid rgba(255,255,255,.055);vertical-align:middle}
+  table.matrix td:first-child{font-weight:700;font-size:12px}
+  /* formula */
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:10.5px;color:var(--ink-dim)}
+  .field .inp{background:var(--bg);border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:8px 10px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center}
+  .field .inp b{font-variant-numeric:tabular-nums}
+  .field .inp small{font-size:10px;color:var(--ink-dim)}
+  .seg{display:flex;gap:5px;padding:4px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+  .seg span{padding:5px 10px;border-radius:8px;font-size:11px;color:var(--ink-dim)}
+  .seg span.on{background:rgba(16,185,129,.16);color:var(--primary-light);box-shadow:inset 0 0 0 1px rgba(52,211,153,.35);font-weight:700}
+  .result{margin-top:12px;border-radius:14px;padding:14px 16px;background:linear-gradient(135deg, rgba(16,185,129,.16), rgba(56,189,248,.07));border:1px solid rgba(52,211,153,.35);display:flex;align-items:center;justify-content:space-between}
+  .result b{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .result small{display:block;font-size:10.5px;color:var(--ink-dim);margin-top:2px}
+  .note{font-size:10.5px;color:var(--ink-dim);line-height:1.9;margin-top:10px}
+  .locked{border:1px dashed rgba(52,211,153,.35);border-radius:14px;padding:18px;text-align:center;background:rgba(255,255,255,.02)}
+  .locked .lock{width:38px;height:38px;border-radius:12px;margin:0 auto 8px;display:grid;place-items:center;background:rgba(255,255,255,.05);color:var(--ink-dim)}
+  .locked .lock svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .locked b{font-size:12.5px;display:block}
+  .locked p{font-size:11px;color:var(--ink-dim);margin-top:4px;line-height:1.9}
+  .divider{height:1px;background:rgba(255,255,255,.06);margin:12px 0}
+  .kv{display:flex;justify-content:space-between;font-size:11.5px;padding:5px 0}
+  .kv span{color:var(--ink-dim)} .kv b{font-variant-numeric:tabular-nums}
+  .total{border-top:1px dashed rgba(52,211,153,.30);margin-top:6px;padding-top:8px}
+  .total b{color:var(--primary-light);font-size:13px}
+  .search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:9px 12px;font-size:12px;color:var(--ink-dim)}
+  .search svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
+  .timer{font-variant-numeric:tabular-nums;font-size:12px;color:var(--primary-light);font-weight:700}
+  /* login */
+  .login-wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;min-height:900px;max-width:1400px;margin:0 auto}
+  .stage{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:48px 52px;overflow:hidden;border-radius:0 0 0 0}
+  .stage::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(520px 420px at 20% 15%, rgba(16,185,129,.28), transparent 65%),
+    radial-gradient(420px 380px at 90% 90%, rgba(56,189,248,.20), transparent 65%);opacity:.9}
+  .stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(242,247,244,.12) 1px, transparent 1px);background-size:28px 28px;opacity:.35;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  .stage>*{position:relative;z-index:1}
+  .wordmark{font-size:42px;font-weight:700;letter-spacing:.04em;line-height:1.15;direction:ltr;text-align:left}
+  .wordmark span{display:block;color:transparent;-webkit-text-stroke:1px rgba(242,247,244,.45);font-size:42px}
+  .stage h2{font-size:30px;line-height:1.5;font-weight:700;max-width:430px}
+  .stage h2 em{font-style:normal;color:var(--accent)}
+  .proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;max-width:470px}
+  .proof{padding:14px;border-radius:14px;background:rgba(7,11,10,.5);border:1px solid rgba(52,211,153,.22);backdrop-filter:blur(8px)}
+  .proof svg{width:18px;height:18px;stroke:var(--primary-light);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .proof b{display:block;font-size:12px;margin-top:8px}
+  .proof small{display:block;font-size:10px;color:var(--ink-dim);line-height:1.8;margin-top:2px}
+  .login-panel{display:flex;align-items:center;justify-content:center;padding:48px 56px}
+  .login-card{width:100%;max-width:390px;background:rgba(16,23,20,.82);border:1px solid var(--border);border-radius:22px;padding:30px 28px;box-shadow:0 24px 64px rgba(2,6,12,.55);backdrop-filter:blur(14px)}
+  .login-card h3{font-size:20px}
+  .login-card p.sub{font-size:12px;color:var(--ink-dim);margin-top:4px;margin-bottom:22px}
+  .otp{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 18px;direction:ltr}
+  .otp span{height:48px;border-radius:12px;background:var(--bg);border:1px solid rgba(255,255,255,.10);display:grid;place-items:center;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+  .otp span.on{border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(16,185,129,.14)}
+  .input{background:var(--bg);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:11px 13px;font-size:13px;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+  .input small{color:var(--ink-dim);font-size:11px}
+  .login-card .btn{width:100%;padding:11px;font-size:13px;border-radius:12px;margin-top:16px}
+  .link{text-align:center;font-size:11px;color:var(--ink-dim);margin-top:14px}
+  .link b{color:var(--primary-light)}
+  /* phone */
+  .phone-stage{position:relative;width:430px;min-height:860px;display:flex;align-items:center;justify-content:center;padding:22px 0}
+  .phone{width:382px;height:820px;border-radius:46px;background:#050807;border:1px solid rgba(52,211,153,.35);box-shadow:0 30px 80px rgba(0,0,0,.65), 0 0 0 8px #0c1512;position:relative;overflow:hidden;padding:18px 16px 14px;display:flex;flex-direction:column;gap:12px}
+  .phone::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(260px 220px at 80% 0%, rgba(16,185,129,.30), transparent 70%),
+    radial-gradient(220px 200px at 0% 100%, rgba(56,189,248,.10), transparent 70%);pointer-events:none}
+  .phone>*{position:relative;z-index:1}
+  .p-status{display:flex;justify-content:space-between;font-size:10px;color:var(--ink-dim);padding:2px 8px}
+  .p-head{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 0}
+  .p-head small{display:block;font-size:10.5px;color:var(--ink-dim)}
+  .p-head b{font-size:16px}
+  .p-card{background:rgba(16,23,20,.86);border:1px solid var(--border);border-radius:18px;padding:14px}
+  .p-card h4{font-size:12.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .p-card h4 span{font-size:10px;color:var(--primary-light);font-weight:400}
+  .p-big{background:linear-gradient(135deg, rgba(16,185,129,.26), rgba(56,189,248,.12));border:1px solid rgba(52,211,153,.40)}
+  .p-big b{font-size:26px;font-variant-numeric:tabular-nums}
+  .p-big small{font-size:10.5px;color:var(--ink-dim);display:block}
+  .p-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .p-ex{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.035);font-size:11.5px}
+  .p-ex small{display:block;font-size:9.5px;color:var(--ink-dim)}
+  .p-ex .dot{width:22px;height:22px;border-radius:7px;background:rgba(16,185,129,.16);color:var(--primary-light);display:grid;place-items:center;font-size:10px;font-weight:700}
+  .p-nav{margin-top:auto;display:flex;justify-content:space-around;align-items:center;padding:10px 6px 2px;border-top:1px solid rgba(255,255,255,.06)}
+  .p-nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:var(--ink-dim)}
+  .p-nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .p-nav .on{color:var(--primary-light);font-weight:700}
+  .trend{width:100%;height:84px;margin-top:8px}
+  .p-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-size:9.5px;background:rgba(245,196,81,.14);color:var(--accent);border:1px solid rgba(245,196,81,.30)}
+  .caption{font-size:12px;color:var(--ink-dim);margin-top:6px}
+</style>
+</head>
+<body data-screen="owner">
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 20c0-2.4-1-4.2-2.6-5.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.6 2.6L16 9.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M17 7.5h2v12.5h-2M8.5 9h5M8.5 12.5h4"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 9.5h2a2.5 2.5 0 0 1 0 5h-2M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10 3.5v5L4.8 18a2 2 0 0 0 1.8 3h10.8a2 2 0 0 0 1.8-3L14 8.5v-5"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H10l-5 4v-4a3 3 0 0 1-1-2.2z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/><path d="M6 6V5a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4.5a2 2 0 0 1 0 4H9"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M6 16v-5M11 16V6M16 16v-8M20 16V9"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v5.5c0 4.6-3.3 8-8 9.5-4.7-1.5-8-4.9-8-9.5V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2v2M14 18h2v2h2v-2M18 20h2v-2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 13.5h6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 3.5L16 11H5"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M6 6h12M4 14a3.5 3.5 0 0 0 7 0L8 7zM13 14a3.5 3.5 0 0 0 7 0l-3-7z"/></symbol>
+</svg>
+
+<!-- ============ 1) LOGIN ============ -->
+<section class="screen" id="s-login">
+  <div class="bg-glow"></div>
+  <div class="login-wrap">
+    <div class="stage">
+      <div>
+        <div class="brand" style="gap:12px">
+          <div class="mark"><svg><use href="#i-bolt"/></svg></div>
+          <div><b style="font-size:16px">Muscle Paradise</b><small>باشگاه و برنامهٔ تمرین هوشمند</small></div>
+        </div>
+      </div>
+      <div>
+        <div class="wordmark">MUSCLE<span>PARADISE</span></div>
+        <h2 style="margin-top:22px">باشگاه شما، یک قدم <em>جلوتر</em> از دیروز.</h2>
+        <div class="proofs">
+          <div class="proof"><svg><use href="#i-qr"/></svg><b>ورود با کد یک‌بارمصرف</b><small>بدون رمز روی دستگاه عمومی</small></div>
+          <div class="proof"><svg><use href="#i-check"/></svg><b>حضور با QR</b><small>ثبت ورود در چند ثانیه</small></div>
+          <div class="proof"><svg><use href="#i-chart"/></svg><b>روند پیشرفت</b><small>وزن، پیکرسنجی و جلسات</small></div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--ink-dim)">© Muscle Paradise · ورود امن برای کادر باشگاه</div>
+    </div>
+    <div class="login-panel">
+      <div class="login-card">
+        <span class="pill green" style="margin-bottom:12px">سطح کارکنان و مدیران</span>
+        <h3>ورود به پنل مدیریت</h3>
+        <p class="sub">شمارهٔ موبایل خود را وارد کنید. کد یک‌بارمصرف برای شما پیامک می‌شود.</p>
+        <div class="field"><label>شمارهٔ موبایل</label><div class="input"><b style="direction:ltr">۰۹۱۲ ۳۴۵ ۶۷۸۹</b><small>تغییر شماره</small></div></div>
+        <div class="otp"><span>۴</span><span>۷</span><span>۱</span><span class="on">۵</span><span></span></div>
+        <button class="btn primary">تأیید و ورود</button>
+        <div class="link">حساب عضو دارید؟ <b>اپ عضو</b> را باز کنید · <b>صفحهٔ اصلی</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2) OWNER / SUPER ADMIN DASHBOARD ============ -->
+<section class="screen" id="s-owner">
+  <div class="bg-glow"></div><div class="dot-grid"></div>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><div class="mark"><svg><use href="#i-bolt"/></svg></div><div><b>Muscle Paradise</b><small>پنل مدیریت باشگاه</small></div></div>
+      <div class="tier"><span>سطح دسترسی</span><span class="pill gold">سوپر ادمین</span></div>
+      <div>
+        <div class="nav-title">نگاه کلی</div>
+        <div class="nav">
+          <div class="nav-item active"><svg><use href="#i-home"/></svg>داشبورد</div>
+          <div class="nav-item"><svg><use href="#i-chart"/></svg>تحلیل‌ها</div>
+        </div>
+      </div>
+      <div>
+        <div class="nav-title">اعضا و عملیات</div>
+        <div class="nav">
+          <div class="nav-item"><svg><use href="#i-users"/></svg>اعضا</div>
+          <div class="nav-item"><svg><use href="#i-check"/></svg>میز پذیرش</div>
+          <div class="nav-item"><svg><use href="#i-cal"/></svg>کلاس‌ها</div>
+          <div class="nav-item"><svg><use href="#i-book"/></svg>برنامه‌ها</div>
+          <div class="nav-item"><svg><use href="#i-flask"/></svg>ارزیابی</div>
+          <div class="nav-item"><svg><use href="#i-cup"/></svg>تغذیه</div>
+          <div class="nav-item"><svg><use href="#i-chat"/></svg>چت</div>
+          <div class="nav-item"><svg><use href="#i-box"/></svg>فروشگاه</div>
+        </div>
+      </div>
+      <div>
+        <div class="nav-title">مدیریت باشگاه</div>
+        <div class="nav">
+          <div class="nav-item"><svg><use href="#i-wallet"/></svg>مالی</div>
+          <div class="nav-item"><svg><use href="#i-coin"/></svg>هزینه‌ها</div>
+          <div class="nav-item owner-active"><svg><use href="#i-shield"/></svg>مرکز کنترل</div>
+        </div>
+      </div>
+      <div class="side-foot"><button class="logout">خروج از حساب</button></div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <div class="crumb"><i></i>نمای کلی باشگاه</div>
+          <h1>داشبورد مالک</h1>
+          <p>شنبه ۲۹ آذر ۱۴۰۵ · باشگاه در حال فعالیت</p>
+        </div>
+        <div class="who"><div class="avatar">م</div><div><b>مهدی رضایی</b><small>سوپر ادمین</small></div><span class="pill gold">سوپر ادمین</span></div>
+      </div>
+
+      <div class="grid g4">
+        <div class="card kpi"><div class="bar"></div><div class="lbl">اعضای فعال</div><div class="val">۲۴۸<small>نفر</small></div><div class="delta up">▲ ۶ نفر نسبت به ماه قبل</div></div>
+        <div class="card kpi"><div class="bar info"></div><div class="lbl">حضور امروز</div><div class="val">۶۷<small>نفر</small></div><div class="delta up">▲ ۱۲٪ نسبت به میانگین</div></div>
+        <div class="card kpi"><div class="bar gold"></div><div class="lbl">درآمد این ماه</div><div class="val">۴۸۲٫۵<small>میلیون تومان</small></div><div class="delta up">▲ ۸٫۲٪ رشد</div></div>
+        <div class="card kpi"><div class="bar danger"></div><div class="lbl">بدهی معوق</div><div class="val">۱۲٫۴<small>میلیون تومان</small></div><div class="delta down">۲۱ عضو بدهکار</div></div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><h3>حضور امروز ساعت‌به‌ساعت</h3><p class="sub">بر اساس ثبت‌های واقعی میز پذیرش</p></div>
+            <span class="pill green">امروز · ۶۷ ورود</span>
+          </div>
+          <div class="chart">
+            <div class="col"><i style="height:18%"></i><span>۶</span></div>
+            <div class="col"><i style="height:34%"></i><span>۷</span></div>
+            <div class="col"><i style="height:62%"></i><span>۸</span></div>
+            <div class="col"><i style="height:78%"></i><span>۹</span></div>
+            <div class="col"><i style="height:52%"></i><span>۱۰</span></div>
+            <div class="col"><i style="height:30%"></i><span>۱۱</span></div>
+            <div class="col"><i style="height:26%"></i><span>۱۲</span></div>
+            <div class="col"><i style="height:22%"></i><span>۱۳</span></div>
+            <div class="col"><i style="height:24%"></i><span>۱۴</span></div>
+            <div class="col"><i style="height:46%"></i><span>۱۵</span></div>
+            <div class="col"><i style="height:80%"></i><span>۱۶</span></div>
+            <div class="col hot"><i style="height:100%"></i><span>۱۷</span></div>
+            <div class="col"><i style="height:88%"></i><span>۱۸</span></div>
+            <div class="col"><i style="height:64%"></i><span>۱۹</span></div>
+            <div class="col"><i style="height:42%"></i><span>۲۰</span></div>
+            <div class="col"><i style="height:26%"></i><span>۲۱</span></div>
+          </div>
+          <div class="divider"></div>
+          <div style="display:flex;gap:18px;font-size:11px;color:var(--ink-dim)">
+            <span><b style="color:var(--ink)">اوج امروز:</b> ۱۷ تا ۱۸</span>
+            <span><b style="color:var(--ink)">میانگین هفته:</b> ۵۸ ورود</span>
+            <span><b style="color:var(--ink)">ظرفیت:</b> ۱۲۰ نفر</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>نیازمند توجه شما</h3>
+          <p class="sub">فقط کارهای مالک؛ بقیهٔ کارها برای ادمین است</p>
+          <div style="margin-top:12px">
+            <div class="attn"><div class="ic" style="background:rgba(245,196,81,.14);color:var(--accent)"><svg><use href="#i-shield"/></svg></div><div class="grow"><b>۳ درخواست تغییر نقش</b><small>در انتظار تصمیم شما · لاگ ممیزی ثبت می‌شود</small></div><button class="btn gold sm">بررسی</button></div>
+            <div class="attn"><div class="ic" style="background:rgba(251,113,133,.12);color:var(--danger)"><svg><use href="#i-clock"/></svg></div><div class="grow"><b>۲ مجوز در شرف انقضا</b><small>مجوز مالی «فاطمه احمدی» تا ۳ روز دیگر</small></div><button class="btn ghost sm">تمدید</button></div>
+            <div class="attn"><div class="ic" style="background:rgba(56,189,248,.12);color:var(--info)"><svg><use href="#i-flag"/></svg></div><div class="grow"><b>پرچم‌های سرور فعال</b><small>۳ پرچم روشن · دیشب به‌روزرسانی شد</small></div><button class="btn ghost sm">مرکز کنترل</button></div>
+            <div class="attn"><div class="ic" style="background:rgba(16,185,129,.14);color:var(--primary-light)"><svg><use href="#i-check"/></svg></div><div class="grow"><b>سلامت سیستم: سبز</b><small>API و پایگاه داده در دسترس‌اند</small></div><span class="pill green">سالم</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g3">
+        <div class="card"><div class="bar info"></div><h3>عضویت‌های نزدیک انقضا</h3><p class="sub">تا ۷ روز آینده</p><div style="margin-top:8px">
+          <div class="row"><div class="grow"><b>سارا محمدی</b><small>۳ جلسه مانده · یکشنبه تمام می‌شود</small></div><button class="btn ghost sm">تمدید</button></div>
+          <div class="row"><div class="grow"><b>امیر کریمی</b><small>۵ روز مانده · بدون جلسهٔ باقی‌مانده</small></div><button class="btn ghost sm">تمدید</button></div>
+          <div class="row"><div class="grow"><b>نگار مرادی</b><small>۲ جلسه مانده · چهارشنبه تمام می‌شود</small></div><button class="btn ghost sm">تمدید</button></div>
+        </div></div>
+        <div class="card"><div class="bar"></div><h3>آخرین پرداخت‌ها</h3><p class="sub">امروز</p><div style="margin-top:8px">
+          <div class="row"><div class="grow"><b>رضا نوری</b><small>تمدید اشتراک · ۴٫۵ میلیون تومان</small></div><span class="pill green">موفق</span></div>
+          <div class="row"><div class="grow"><b>سمیرا فتاحی</b><small>بوفه · ۱۸۵ هزار تومان</small></div><span class="pill green">موفق</span></div>
+          <div class="row"><div class="grow"><b>حسین اکبری</b><small>تک‌جلسه · ۲۵۰ هزار تومان</small></div><span class="pill warn">در انتظار</span></div>
+        </div></div>
+        <div class="card overlay"><div class="bar gold"></div><h3>مرکز کنترل</h3><p class="sub">میان‌بُرهای مالک</p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+            <button class="btn gold" style="justify-content:space-between"><span>پرچم‌های سرور</span><span>۴ کلید</span></button>
+            <button class="btn ghost" style="justify-content:space-between"><span>مجوزهای شخصی</span><span>۵ کلید</span></button>
+            <button class="btn ghost" style="justify-content:space-between"><span>نقش‌ها و لاگ ممیزی</span><span>۱٬۲۴۰ رویداد</span></button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ============ 3) OWNER CONTROL CENTER ============ -->
+<section class="screen" id="s-control">
+  <div class="bg-glow"></div><div class="dot-grid"></div>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><div class="mark"><svg><use href="#i-bolt"/></svg></div><div><b>Muscle Paradise</b><small>پنل مدیریت باشگاه</small></div></div>
+      <div class="tier"><span>سطح دسترسی</span><span class="pill gold">سوپر ادمین</span></div>
+      <div><div class="nav-title">نگاه کلی</div><div class="nav">
+        <div class="nav-item"><svg><use href="#i-home"/></svg>داشبورد</div>
+        <div class="nav-item"><svg><use href="#i-chart"/></svg>تحلیل‌ها</div></div></div>
+      <div><div class="nav-title">اعضا و عملیات</div><div class="nav">
+        <div class="nav-item"><svg><use href="#i-users"/></svg>اعضا</div>
+        <div class="nav-item"><svg><use href="#i-check"/></svg>میز پذیرش</div>
+        <div class="nav-item"><svg><use href="#i-cal"/></svg>کلاس‌ها</div>
+        <div class="nav-item"><svg><use href="#i-book"/></svg>برنامه‌ها</div>
+        <div class="nav-item"><svg><use href="#i-flask"/></svg>ارزیابی</div>
+        <div class="nav-item"><svg><use href="#i-cup"/></svg>تغذیه</div>
+        <div class="nav-item"><svg><use href="#i-chat"/></svg>چت</div>
+        <div class="nav-item"><svg><use href="#i-box"/></svg>فروشگاه</div></div></div>
+      <div><div class="nav-title">مدیریت باشگاه</div><div class="nav">
+        <div class="nav-item"><svg><use href="#i-wallet"/></svg>مالی</div>
+        <div class="nav-item"><svg><use href="#i-coin"/></svg>هزینه‌ها</div>
+        <div class="nav-item owner-active"><svg><use href="#i-shield"/></svg>مرکز کنترل</div></div></div>
+      <div class="side-foot"><button class="logout">خروج از حساب</button></div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <div class="crumb"><i style="background:var(--accent)"></i>مدیریت باشگاه · فقط سوپر ادمین</div>
+          <h1>مرکز کنترل</h1>
+          <p>هر کلید از سرور خوانده می‌شود؛ وضعیت تا پاسخ سرور تغییر نمی‌کند.</p>
+        </div>
+        <div class="who"><div class="avatar">م</div><div><b>مهدی رضایی</b><small>سوپر ادمین</small></div><span class="pill gold">سوپر ادمین</span></div>
+      </div>
+
+      <div class="tabs">
+        <span class="tab on">پرچم‌های سرور</span>
+        <span class="tab">مجوزهای شخصی</span>
+        <span class="tab">نقش‌ها</span>
+        <span class="tab">لاگ ممیزی</span>
+        <span class="tab">سلامت سیستم</span>
+      </div>
+
+      <div class="grid g2e">
+        <div class="card">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px">
+            <div><h3>پرچم‌های سرور</h3><p class="sub">روشن/خاموش‌کردن ویژگی‌ها در محیط تولید</p></div>
+            <span class="pill muted">GET/PUT /admin/flags</span>
+          </div>
+          <div class="switch-row">
+            <div><b>گیت تشخیص چهره <span class="code">face_gate</span></b><small>ورود با چهره در کیوسک</small></div>
+            <span class="sw gold on"></span>
+          </div>
+          <div class="switch-row">
+            <div><b>توضیحات هوش مصنوعی <span class="code">llm_explanations</span></b><small>متن توضیحی برای برنامه‌ها (فقط متن)</small></div>
+            <span class="sw gold"></span>
+          </div>
+          <div class="switch-row">
+            <div><b>داشبورد جدید <span class="code">new_dashboard</span></b><small>تجربهٔ آزمایشی داشبورد KPI</small></div>
+            <span class="sw gold on"></span>
+          </div>
+          <div class="switch-row">
+            <div><b>ارسال پیامک <span class="code">sms_provider</span></b><small>کد یک‌بارمصرف و یادآوری‌ها</small></div>
+            <span class="sw gold on"></span>
+          </div>
+          <div class="note">هر تغییر پس از تأیید به سرور می‌رود، در لاگ ممیزی ثبت می‌شود و سپس دکمه‌ها از پاسخ سرور بازخوانی می‌شوند.</div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px">
+            <div><h3>مجوزهای شخصی</h3><p class="sub">اعطای موقت دسترسی‌های حساس به ادمین یا سرپرست</p></div>
+            <span class="pill muted">۵ کلید شناخته‌شده</span>
+          </div>
+          <table class="matrix">
+            <thead><tr><th>کاربر</th><th>finance.read</th><th>finance.write</th><th>reports.confidential</th></tr></thead>
+            <tbody>
+              <tr><td>فاطمه احمدی<br><small style="color:var(--ink-dim);font-weight:400">ادمین · تا ۳ روز دیگر</small></td><td><span class="sw on"></span></td><td><span class="sw"></span></td><td><span class="sw"></span></td></tr>
+              <tr><td>علی موسوی<br><small style="color:var(--ink-dim);font-weight:400">سرپرست · بدون انقضا</small></td><td><span class="sw on"></span></td><td><span class="sw on"></span></td><td><span class="sw"></span></td></tr>
+              <tr><td>زهرا حسینی<br><small style="color:var(--ink-dim);font-weight:400">ادمین · سلب‌شده</small></td><td><span class="sw"></span></td><td><span class="sw"></span></td><td><span class="sw"></span></td></tr>
+            </tbody>
+          </table>
+          <div class="divider"></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="pill info">اعطا با مدت: ۲۴ ساعت</span>
+            <span class="pill muted">سلب با تأیید</span>
+            <span class="pill muted">هر تغییر در لاگ ممیزی</span>
+          </div>
+          <div class="note">کلید ناشناخته هرگز مجاز نیست. ردیف منقضی یا سلب‌شده حذف نمی‌شود و برای ممیزی می‌ماند.</div>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px">
+            <div><h3>لاگ ممیزی</h3><p class="sub">آخرین تغییرهای حساس سیستم</p></div>
+            <span class="pill muted">GET /admin/audit</span>
+          </div>
+          <div class="row"><span class="pill gold">نقش</span><div class="grow"><b>علی موسوی از پذیرش به سرپرست تغییر کرد</b><small>امروز ۱۴:۲۲ · مهدی رضایی</small></div></div>
+          <div class="row"><span class="pill green">پرچم</span><div class="grow"><b>ارسال پیامک روشن شد</b><small>امروز ۱۲:۰۵ · مهدی رضایی</small></div></div>
+          <div class="row"><span class="pill info">مجوز</span><div class="grow"><b>finance.read به فاطمه احمدی اعطا شد (۷۲ ساعت)</b><small>دیروز ۰۹:۴۰ · مهدی رضایی</small></div></div>
+          <div class="row"><span class="pill danger">سلب</span><div class="grow"><b>finance.write از زهرا حسینی سلب شد</b><small>۲ روز پیش ۱۶:۱۵ · مهدی رضایی</small></div></div>
+        </div>
+        <div class="card overlay">
+          <h3>سلامت سیستم و نقش‌ها</h3>
+          <p class="sub">مقادیر از /health و /admin/users خوانده می‌شوند</p>
+          <div style="margin-top:10px">
+            <div class="kv"><span>وضعیت سرویس</span><b><span class="pill green">سالم</span></b></div>
+            <div class="kv"><span>نسخهٔ سرویس</span><b class="code">0.9.x</b></div>
+            <div class="kv"><span>کاربران دارای نقش مدیریتی</span><b>۴ نفر</b></div>
+            <div class="kv"><span>مجوزهای فعال</span><b>۳ ردیف</b></div>
+          </div>
+          <div class="divider"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="pill gold">سوپر ادمین: ۱</span>
+            <span class="pill green">ادمین: ۲</span>
+            <span class="pill muted">سرپرست: ۱</span>
+            <span class="pill muted">مربی: ۴</span>
+            <span class="pill muted">پذیرش: ۲</span>
+          </div>
+          <div class="note">دکمهٔ «اعطای نقش» فقط اینجا دیده می‌شود. تغییر نقش خودِ مالک ممنوع است و هر تغییر ممیزی می‌شود.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ============ 4) ADMIN DASHBOARD ============ -->
+<section class="screen" id="s-admin">
+  <div class="bg-glow"></div><div class="dot-grid"></div>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><div class="mark"><svg><use href="#i-bolt"/></svg></div><div><b>Muscle Paradise</b><small>پنل مدیریت باشگاه</small></div></div>
+      <div class="tier"><span>سطح دسترسی</span><span class="pill green">ادمین</span></div>
+      <div><div class="nav-title">نگاه کلی</div><div class="nav">
+        <div class="nav-item active"><svg><use href="#i-home"/></svg>داشبورد</div>
+        <div class="nav-item"><svg><use href="#i-chart"/></svg>تحلیل‌ها</div></div></div>
+      <div><div class="nav-title">اعضا و عملیات</div><div class="nav">
+        <div class="nav-item"><svg><use href="#i-users"/></svg>اعضا</div>
+        <div class="nav-item"><svg><use href="#i-check"/></svg>میز پذیرش</div>
+        <div class="nav-item"><svg><use href="#i-cal"/></svg>کلاس‌ها</div>
+        <div class="nav-item"><svg><use href="#i-book"/></svg>برنامه‌ها</div>
+        <div class="nav-item"><svg><use href="#i-flask"/></svg>ارزیابی</div>
+        <div class="nav-item"><svg><use href="#i-cup"/></svg>تغذیه</div>
+        <div class="nav-item"><svg><use href="#i-chat"/></svg>چت</div>
+        <div class="nav-item"><svg><use href="#i-box"/></svg>فروشگاه</div></div></div>
+      <div><div class="nav-title">مدیریت باشگاه</div><div class="nav">
+        <div class="nav-item"><svg><use href="#i-wallet"/></svg>مالی</div>
+        <div class="nav-item"><svg><use href="#i-coin"/></svg>هزینه‌ها</div>
+        <div class="nav-item"><svg><use href="#i-gear"/></svg>تنظیمات</div></div></div>
+      <div class="side-foot"><button class="logout">خروج از حساب</button></div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <div class="crumb"><i></i>نمای عملیات باشگاه</div>
+          <h1>داشبورد ادمین</h1>
+          <p>شنبه ۲۹ آذر ۱۴۰۵ · بدون کنترل‌های مخصوص مالک</p>
+        </div>
+        <div class="who"><div class="avatar" style="background:linear-gradient(135deg,#10B981,#059669)">ف</div><div><b>فاطمه احمدی</b><small>ادمین</small></div><span class="pill green">ادمین</span></div>
+      </div>
+
+      <div class="grid g4">
+        <div class="card kpi"><div class="bar"></div><div class="lbl">اعضای فعال</div><div class="val">۲۴۸<small>نفر</small></div><div class="delta up">▲ ۶ نفر نسبت به ماه قبل</div></div>
+        <div class="card kpi"><div class="bar info"></div><div class="lbl">حضور امروز</div><div class="val">۶۷<small>نفر</small></div><div class="delta up">▲ ۱۲٪ نسبت به میانگین</div></div>
+        <div class="card kpi"><div class="bar"></div><div class="lbl">کلاس‌های امروز</div><div class="val">۵<small>کلاس</small></div><div class="delta">۳ ظرفیت باقی‌مانده</div></div>
+        <div class="card kpi"><div class="bar gold"></div><div class="lbl">بدهی قابل پیگیری</div><div class="val">۱۲٫۴<small>میلیون تومان</small></div><div class="delta down">۲۱ عضو بدهکار</div></div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><h3>کارهای امروز تیم</h3><p class="sub">همهٔ اکشن‌ها به مجوز نقش شما وصل‌اند</p></div>
+            <span class="pill green">ادمین</span>
+          </div>
+          <div style="margin-top:10px">
+            <div class="row"><span class="pill warn">تمدید</span><div class="grow"><b>سارا محمدی</b><small>۳ جلسه مانده · یکشنبه تمام می‌شود</small></div><button class="btn primary sm">تمدید اشتراک</button></div>
+            <div class="row"><span class="pill danger">بدهی</span><div class="grow"><b>حسین اکبری</b><small>۲۵۰ هزار تومان بوفه + ۱۵۰ هزار تومان آنالیز</small></div><button class="btn ghost sm">ثبت پرداخت</button></div>
+            <div class="row"><span class="pill info">حضور</span><div class="grow"><b>۶۷ نفر داخل باشگاه</b><small>آخرین ورود ۱۷:۴۲</small></div><button class="btn ghost sm">میز پذیرش</button></div>
+            <div class="row"><span class="pill green">کلاس</span><div class="grow"><b>کلاس ایروبیک ۱۸:۳۰</b><small>۱۲ از ۱۵ نفر ثبت‌نام کرده‌اند</small></div><button class="btn ghost sm">فهرست کلاس</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="bar danger"></div>
+          <h3>گزارش مالی</h3>
+          <p class="sub">فقط با مجوز فعال finance.read</p>
+          <div class="locked" style="margin-top:12px">
+            <div class="lock"><svg><use href="#i-lock"/></svg></div>
+            <b>برای دیدن گزارش مالی مجوز لازم است</b>
+            <p>مجوز شما فعال نیست. از سوپر ادمین بخواهید مجوز <span class="code">finance.read</span> را برای شما فعال کند. هر دسترسی در لاگ ممیزی ثبت می‌شود.</p>
+          </div>
+          <div class="divider"></div>
+          <div class="locked" style="text-align:right;display:flex;gap:10px;align-items:center">
+            <div class="lock" style="margin:0;flex:0 0 38px"><svg><use href="#i-gear"/></svg></div>
+            <div><b>تنظیمات فقط خواندنی است</b><p style="margin-top:2px">تغییر پرچم‌ها، نقش‌ها و قیمت‌ها فقط از مالک سیستم است؛ شما فقط وضعیت را می‌بینید.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g3">
+        <div class="card"><div class="bar"></div><h3>حضور هفته</h3><p class="sub">روند روزانه</p>
+          <div class="chart" style="height:110px;margin-top:4px">
+            <div class="col"><i style="height:46%"></i><span>ش</span></div>
+            <div class="col"><i style="height:62%"></i><span>ی</span></div>
+            <div class="col"><i style="height:54%"></i><span>د</span></div>
+            <div class="col"><i style="height:70%"></i><span>س</span></div>
+            <div class="col"><i style="height:58%"></i><span>چ</span></div>
+            <div class="col hot"><i style="height:86%"></i><span>پ</span></div>
+            <div class="col"><i style="height:38%"></i><span>ج</span></div>
+          </div>
+        </div>
+        <div class="card"><div class="bar info"></div><h3>عضویت‌های نزدیک انقضا</h3><p class="sub">تا ۷ روز آینده</p>
+          <div style="margin-top:6px">
+            <div class="row"><div class="grow"><b>سارا محمدی</b><small>۳ جلسه مانده</small></div><span class="pill warn">۱ روز</span></div>
+            <div class="row"><div class="grow"><b>امیر کریمی</b><small>۵ روز مانده</small></div><span class="pill warn">۵ روز</span></div>
+            <div class="row"><div class="grow"><b>نگار مرادی</b><small>۲ جلسه مانده</small></div><span class="pill info">۴ روز</span></div>
+          </div>
+        </div>
+        <div class="card"><div class="bar gold"></div><h3>فروش امروز</h3><p class="sub">پذیرش و بوفه</p>
+          <div style="margin-top:8px">
+            <div class="kv"><span>اشتراک</span><b>۳ فروش · ۹٫۲ میلیون</b></div>
+            <div class="kv"><span>تک‌جلسه</span><b>۴ فروش · ۱٫۰ میلیون</b></div>
+            <div class="kv"><span>بوفه</span><b>۱۱ سفارش · ۱٫۳ میلیون</b></div>
+            <div class="kv total"><span><b>جمع امروز</b></span><b>۱۱٫۵ میلیون تومان</b></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ============ 5) STAFF DESK (RECEPTION) ============ -->
+<section class="screen" id="s-desk">
+  <div class="bg-glow"></div><div class="dot-grid"></div>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><div class="mark"><svg><use href="#i-bolt"/></svg></div><div><b>Muscle Paradise</b><small>پنل مدیریت باشگاه</small></div></div>
+      <div class="tier"><span>سطح دسترسی</span><span class="pill muted">پذیرش</span></div>
+      <div><div class="nav-title">نگاه کلی</div><div class="nav">
+        <div class="nav-item"><svg><use href="#i-home"/></svg>داشبورد</div></div></div>
+      <div><div class="nav-title">اعضا و عملیات</div><div class="nav">
+        <div class="nav-item"><svg><use href="#i-users"/></svg>اعضا</div>
+        <div class="nav-item active"><svg><use href="#i-check"/></svg>میز پذیرش</div>
+        <div class="nav-item"><svg><use href="#i-cal"/></svg>کلاس‌ها</div>
+        <div class="nav-item"><svg><use href="#i-chat"/></svg>چت</div>
+        <div class="nav-item"><svg><use href="#i-box"/></svg>فروشگاه</div></div></div>
+      <div class="side-foot"><button class="logout">خروج از حساب</button></div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <div class="crumb"><i></i>اعضا و عملیات · میز پذیرش</div>
+          <h1>میز پذیرش</h1>
+          <p>امروز ۶۷ نفر داخل باشگاه‌اند · آخرین به‌روزرسانی همین حالا</p>
+        </div>
+        <div class="who"><div class="avatar" style="background:linear-gradient(135deg,#9DB0A7,#5f7a70)">ز</div><div><b>زهرا کریمی</b><small>پذیرش</small></div><span class="pill muted">پذیرش</span></div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3>ورود سریع عضو</h3>
+          <p class="sub">نام، شمارهٔ موبایل یا ۴ رقم آخر کافی است</p>
+          <div class="search" style="margin-top:10px"><svg><use href="#i-search"/></svg>جست‌وجوی عضو… <b style="color:var(--ink);margin-inline-start:auto">۰۹۱۲ ۳۴۵ ۶۷۸۹</b></div>
+          <div class="divider"></div>
+          <div class="row">
+            <div class="avatar" style="width:36px;height:36px">س</div>
+            <div class="grow"><b>سارا محمدی</b><small>اشتراک فعال · ۳ جلسه مانده · بدهی ۴۵۰٬۰۰۰ تومان</small></div>
+            <button class="btn primary sm">ثبت ورود</button>
+          </div>
+          <div class="row">
+            <div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#38BDF8,#0ea5e9)">ا</div>
+            <div class="grow"><b>امیر کریمی</b><small>اشتراک فعال · ۵ روز مانده · بدون بدهی</small></div>
+            <button class="btn primary sm">ثبت ورود</button>
+          </div>
+          <div class="row">
+            <div class="avatar" style="width:36px;height:36px;background:linear-gradient(135deg,#9DB0A7,#5f7a70)">ن</div>
+            <div class="grow"><b>نگار مرادی</b><small>اشتراک فعال · ۲ جلسه مانده · عضو جدید</small></div>
+            <button class="btn ghost sm">ورود مهمان</button>
+          </div>
+          <div class="note">اگر عضو اشتراک قابل استفاده ندارد، این کارت پیشنهاد «ورود فقط هوازی» یا «فروش اشتراک» را نشان می‌دهد. هیچ دکمه‌ای که سرور رد کند، دیده نمی‌شود.</div>
+        </div>
+
+        <div class="card overlay">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><h3>کارت عضو — سارا محمدی</h3><p class="sub">حالت جزئیات هنگام ورود</p></div>
+            <span class="pill danger">بدهکار</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <span class="pill green">اشتراک فعال</span>
+            <span class="pill info">۳ جلسه مانده</span>
+            <span class="pill muted">یکشنبه تمام می‌شود</span>
+          </div>
+          <div class="divider"></div>
+          <div class="kv"><span>بوفه — ۲ سفارش</span><b>۲۵۰٬۰۰۰ تومان</b></div>
+          <div class="kv"><span>آنالیز ترکیب بدن</span><b>۱۵۰٬۰۰۰ تومان</b></div>
+          <div class="kv"><span>خدمات باشگاه</span><b>۵۰٬۰۰۰ تومان</b></div>
+          <div class="kv total"><span><b>جمع بدهی</b></span><b>۴۵۰٬۰۰۰ تومان</b></div>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <button class="btn primary" style="flex:1">تسویهٔ یکجا — ۴۵۰٬۰۰۰</button>
+            <button class="btn ghost">ثبت پرداخت جزئی</button>
+          </div>
+          <div class="note">پرداخت‌های ثبت‌شده هرگز ویرایش یا حذف نمی‌شوند؛ خطا فقط با «ابطال + دلیل» برمی‌گردد.</div>
+        </div>
+      </div>
+
+      <div class="grid g2e">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><h3>داخل باشگاه الان</h3><p class="sub">۶۷ نفر · مرتب‌شده بر اساس زمان ورود</p></div>
+            <span class="pill green">زنده</span>
+          </div>
+          <div style="margin-top:8px">
+            <div class="row"><div class="avatar" style="width:32px;height:32px;font-size:11px">ر</div><div class="grow"><b>رضا نوری</b><small>ورود ۱۷:۰۵ · جلسه ۲ از ۱۲</small></div><span class="timer">۰۰:۵۲:۱۴</span><button class="btn ghost sm">خروج</button></div>
+            <div class="row"><div class="avatar" style="width:32px;height:32px;font-size:11px;background:linear-gradient(135deg,#38BDF8,#0ea5e9)">م</div><div class="grow"><b>مریم صادقی</b><small>ورود ۱۷:۲۰ · جلسه ۵ از ۱۰</small></div><span class="timer">۰۰:۳۷:۰۹</span><button class="btn ghost sm">خروج</button></div>
+            <div class="row"><div class="avatar" style="width:32px;height:32px;font-size:11px;background:linear-gradient(135deg,#F5C451,#d9a72e);color:#211a05">ا</div><div class="grow"><b>علی رستمی</b><small>مهمان · ورود ۱۷:۳۵ · بدون بدهی</small></div><span class="timer">۰۰:۲۲:۳۱</span><button class="btn ghost sm">خروج</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><h3>ورود امروز ساعت‌به‌ساعت</h3><p class="sub">فقط ورود اعضا با اشتراک</p></div>
+            <span class="pill muted">تا ساعت ۱۷</span>
+          </div>
+          <div class="chart" style="height:118px">
+            <div class="col"><i style="height:22%"></i><span>۶</span></div>
+            <div class="col"><i style="height:36%"></i><span>۷</span></div>
+            <div class="col"><i style="height:58%"></i><span>۸</span></div>
+            <div class="col"><i style="height:74%"></i><span>۹</span></div>
+            <div class="col"><i style="height:50%"></i><span>۱۰</span></div>
+            <div class="col"><i style="height:30%"></i><span>۱۱</span></div>
+            <div class="col"><i style="height:26%"></i><span>۱۲</span></div>
+            <div class="col"><i style="height:22%"></i><span>۱۳</span></div>
+            <div class="col"><i style="height:24%"></i><span>۱۴</span></div>
+            <div class="col"><i style="height:44%"></i><span>۱۵</span></div>
+            <div class="col"><i style="height:78%"></i><span>۱۶</span></div>
+            <div class="col hot"><i style="height:96%"></i><span>۱۷</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ============ 6) COACH ASSESSMENT ============ -->
+<section class="screen" id="s-coach">
+  <div class="bg-glow"></div><div class="dot-grid"></div>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><div class="mark"><svg><use href="#i-bolt"/></svg></div><div><b>Muscle Paradise</b><small>پنل مدیریت باشگاه</small></div></div>
+      <div class="tier"><span>سطح دسترسی</span><span class="pill muted">مربی</span></div>
+      <div><div class="nav-title">نگاه کلی</div><div class="nav">
+        <div class="nav-item"><svg><use href="#i-home"/></svg>داشبورد</div>
+        <div class="nav-item"><svg><use href="#i-chart"/></svg>تحلیل‌ها</div></div></div>
+      <div><div class="nav-title">اعضا و عملیات</div><div class="nav">
+        <div class="nav-item"><svg><use href="#i-users"/></svg>اعضا</div>
+        <div class="nav-item"><svg><use href="#i-cal"/></svg>کلاس‌ها</div>
+        <div class="nav-item"><svg><use href="#i-book"/></svg>برنامه‌ها</div>
+        <div class="nav-item active"><svg><use href="#i-flask"/></svg>ارزیابی</div>
+        <div class="nav-item"><svg><use href="#i-cup"/></svg>تغذیه</div>
+        <div class="nav-item"><svg><use href="#i-chat"/></svg>چت</div></div></div>
+      <div class="side-foot"><button class="logout">خروج از حساب</button></div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <div class="crumb"><i></i>اعضا و عملیات · ارزیابی</div>
+          <h1>ارزیابی — سارا محمدی</h1>
+          <p>روند شاخص‌های بدنی و محاسبه‌گر پیکرسنجی · فقط نقش‌های مجاز (مربی، ادمین، سوپر ادمین)</p>
+        </div>
+        <div class="who"><div class="avatar" style="background:linear-gradient(135deg,#9DB0A7,#5f7a70)">ع</div><div><b>علی موسوی</b><small>مربی</small></div><span class="pill muted">مربی</span></div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><h3>روند چین‌های پوستی (JP7)</h3><p class="sub">۷ نقطه · مقایسه با اندازه‌گیری قبلی</p></div>
+            <span class="pill info">محدودهٔ مطلوب: ≥ ۲٫۰ میلی‌متر تغییر</span>
+          </div>
+          <svg class="trend" viewBox="0 0 520 90" preserveAspectRatio="none" style="height:120px;margin-top:14px">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34D399" stop-opacity=".35"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/></linearGradient></defs>
+            <path d="M10 70 L90 62 L170 66 L250 48 L330 42 L410 32 L500 24 L500 88 L10 88 Z" fill="url(#g1)"/>
+            <path d="M10 70 L90 62 L170 66 L250 48 L330 42 L410 32 L500 24" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="70" r="4" fill="#10B981"/><circle cx="170" cy="66" r="4" fill="#10B981"/><circle cx="330" cy="42" r="4" fill="#10B981"/><circle cx="500" cy="24" r="5" fill="#F5C451"/>
+          </svg>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--ink-dim);direction:ltr;padding:0 4px"><span>مهر</span><span>آبان</span><span>آذر</span><span>دی</span></div>
+          <div class="divider"></div>
+          <div class="grid g3" style="gap:10px">
+            <div class="p-ex" style="padding:10px"><div><small>مجموع JP7</small><b style="font-size:14px;font-variant-numeric:tabular-nums">۸۴٫۲ mm</b></div><span class="pill green">↓ ۶٫۱</span></div>
+            <div class="p-ex" style="padding:10px"><div><small>درصد چربی</small><b style="font-size:14px;font-variant-numeric:tabular-nums">۲۶٫۴٪</b></div><span class="pill info">کاهش ۲٫۱</span></div>
+            <div class="p-ex" style="padding:10px"><div><small>تفسیر</small><b style="font-size:12px">روند نزولی پیوسته</b></div><span class="pill green">مطلوب</span></div>
+          </div>
+          <div class="note">تفسیر از قاعدهٔ سرور می‌آید (آستانهٔ ۲٫۰ میلی‌متر). دادهٔ ناقص یعنی پیام دلیل، نه عدد حدسی.</div>
+        </div>
+
+        <div class="card overlay">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><h3>محاسبه‌گر پیکرسنجی</h3><p class="sub">اعداد را جای‌گذاری کنید؛ نتیجه از فرمول‌های موتور محاسبه می‌شود</p></div>
+            <span class="pill warn">فقط نقش‌های مجاز</span>
+          </div>
+          <div class="seg" style="margin-top:12px;width:max-content">
+            <span class="on">سیری</span><span>جکسون–پولاک ۳ نقطه</span><span>۷ نقطه</span>
+          </div>
+          <div class="grid g2e" style="gap:10px;margin-top:12px">
+            <div class="field"><label>قد</label><div class="inp"><b>۱۶۵</b><small>سانتی‌متر</small></div></div>
+            <div class="field"><label>وزن</label><div class="inp"><b>۶۲٫۵</b><small>کیلوگرم</small></div></div>
+            <div class="field"><label>دور کمر</label><div class="inp"><b>۷۸</b><small>سانتی‌متر</small></div></div>
+            <div class="field"><label>دور باسن</label><div class="inp"><b>۹۶</b><small>سانتی‌متر</small></div></div>
+            <div class="field"><label>چین شکمی</label><div class="inp"><b>۲۴</b><small>میلی‌متر</small></div></div>
+            <div class="field"><label>چین ران</label><div class="inp"><b>۳۲</b><small>میلی‌متر</small></div></div>
+          </div>
+          <div class="result">
+            <div><small>درصد چربی تخمینی (Siri)</small><b style="margin-top:2px;display:block">۲۶٫۴٪</b></div>
+            <div style="text-align:left"><small>جرم بدون چربی</small><b style="font-size:18px;display:block;direction:ltr">۴۶٫۰ kg</b></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn primary" style="flex:1">ثبت اندازه‌گیری</button>
+            <button class="btn ghost">پاک‌کردن فرم</button>
+          </div>
+          <div class="note">پذیرش و عضو این فرم و دکمه‌ها را نمی‌بینند؛ عضو فقط روند و تفسیر خودش را می‌بیند. درخواست مستقیم نقش‌های نامجاز در سرور ۴۰۳ می‌گیرد.</div>
+        </div>
+      </div>
+
+      <div class="grid g3">
+        <div class="card"><div class="bar"></div><h3>سگمنتال</h3><p class="sub">ترکیب بدن (دستگاه)</p><div style="margin-top:8px">
+          <div class="kv"><span>چربی بدن</span><b>۲۶٫۴٪</b></div><div class="kv"><span>تودهٔ عضلانی</span><b>۲۸٫۱ kg</b></div><div class="kv"><span>آب بدن</span><b>۵۲٫۳٪</b></div></div></div>
+        <div class="card"><div class="bar info"></div><h3>یادآورها</h3><p class="sub">برای اندازه‌گیری بعدی</p><div style="margin-top:8px">
+          <div class="row"><div class="grow"><b>اندازه‌گیری بعدی</b><small>۲۸ روز دیگر · ۲۶ دی</small></div><span class="pill info">فعال</span></div>
+          <div class="row"><div class="grow"><b>پیامک یادآوری</b><small>۲ روز قبل از موعد</small></div><span class="pill green">روشن</span></div></div></div>
+        <div class="card"><div class="bar gold"></div><h3>یادداشت مربی</h3><p class="sub">فقط برای کادر</p>
+          <div style="margin-top:8px;font-size:12px;line-height:2;color:var(--ink)">کاهش چربی پیوسته است؛ برنامهٔ تمرین فعلی را حفظ کنید و کالری را ۱۰٪ کاهش دهید.</div>
+          <div class="note">مشاهدهٔ عضو: فقط روند و تفسیر خودش</div></div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ============ 7) MEMBER APP (PHONE) ============ -->
+<section class="screen" id="s-member" style="width:430px;min-height:860px;background:#050807">
+  <div class="bg-glow" style="opacity:.7"></div>
+  <div class="phone-stage">
+    <div class="phone">
+      <div class="p-status"><span>۱۷:۴۵</span><span>●●● ۵G</span></div>
+      <div class="p-head">
+        <div><small>شنبه ۲۹ آذر</small><b>سلام، سارا 👋</b></div>
+        <div class="mark" style="width:34px;height:34px;border-radius:11px"><svg style="width:18px;height:18px"><use href="#i-bolt"/></svg></div>
+      </div>
+
+      <div class="p-card p-big">
+        <h4>برنامهٔ امروز <span>روز ۳ از ۷</span></h4>
+        <b>پا و سرشانه</b>
+        <small style="margin-top:2px">۵ حرکت · حدود ۵۵ دقیقه</small>
+        <div class="p-list">
+          <div class="p-ex"><div style="display:flex;align-items:center;gap:8px"><span class="dot">۱</span><div>اسکات پا<small>۴ ست × ۱۰ تکرار · RIR ۲</small></div></div><span class="pill green">شروع</span></div>
+          <div class="p-ex"><div style="display:flex;align-items:center;gap:8px"><span class="dot">۲</span><div>پرس سرشانه<small>۳ ست × ۱۲ تکرار · RIR ۲</small></div><span></span></div>
+        </div>
+        <button class="btn primary" style="width:100%;margin-top:12px">شروع تمرین امروز</button>
+      </div>
+
+      <div class="p-card">
+        <h4>روند من <span>۶ ماه گذشته</span></h4>
+        <div style="display:flex;gap:14px;margin-top:8px">
+          <div><small style="color:var(--ink-dim);font-size:9.5px">درصد چربی</small><b style="font-size:17px;display:block;font-variant-numeric:tabular-nums">۲۶٫۴٪</b><span class="pill green" style="font-size:9px;padding:1px 7px">↓ ۲٫۱</span></div>
+          <div><small style="color:var(--ink-dim);font-size:9.5px">وزن</small><b style="font-size:17px;display:block;font-variant-numeric:tabular-nums">۶۲٫۵ kg</b><span class="pill info" style="font-size:9px;padding:1px 7px">↓ ۱٫۸</span></div>
+          <div><small style="color:var(--ink-dim);font-size:9.5px">جلسات این ماه</small><b style="font-size:17px;display:block;font-variant-numeric:tabular-nums">۱۴</b><span class="pill muted" style="font-size:9px;padding:1px 7px">از ۱۶</span></div>
+        </div>
+      </div>
+
+      <div class="grid g2e" style="gap:10px">
+        <div class="p-card" style="display:flex;align-items:center;gap:10px;padding:12px"><div class="p-ex" style="padding:0;background:transparent"><span class="dot" style="width:32px;height:32px;border-radius:10px"><svg style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9"><use href="#i-qr"/></svg></span></div><div><b style="font-size:11.5px">حضور با QR</b><small style="display:block;font-size:9.5px;color:var(--ink-dim)">ورود سریع به باشگاه</small></div></div>
+        <div class="p-card" style="display:flex;align-items:center;gap:10px;padding:12px"><div class="p-ex" style="padding:0;background:transparent"><span class="dot" style="width:32px;height:32px;border-radius:10px;background:rgba(245,196,81,.14);color:var(--accent)"><svg style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9"><use href="#i-wallet"/></svg></span></div><div><b style="font-size:11.5px">کیف پول</b><small style="display:block;font-size:9.5px;color:var(--ink-dim)">۲ جلسه مانده</small></div></div>
+      </div>
+
+      <div class="p-card" style="padding:12px 14px">
+        <h4>پیام مربی <span class="p-badge">جدید</span></h4>
+        <p style="font-size:10.5px;color:var(--ink-dim);line-height:1.9;margin-top:4px">«کاهش چربی‌ات عالی بوده؛ همین روند را ادامه بده. برنامهٔ هفتهٔ بعد را دیدم و تأیید کردم.»</p>
+      </div>
+
+      <div class="p-nav">
+        <div class="on"><svg><use href="#i-home"/></svg>خانه</div>
+        <div><svg><use href="#i-book"/></svg>برنامه</div>
+        <div><svg><use href="#i-cup"/></svg>تغذیه</div>
+        <div><svg><use href="#i-chart"/></svg>پیشرفت</div>
+        <div><svg><use href="#i-chat"/></svg>چت</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  var s = new URLSearchParams(location.search).get("s") || "owner";
+  document.body.dataset.screen = s;
+</script>
+</body>
+</html>

@@ -1,4 +1,68 @@
+## طراحی لوپ توسعهٔ کلاس جهانی MP (2026-12-20)
+
+```
+DOC: docs/MuscleParadise/TODO-LOOP-DEVELOPMENT-2026-12-20.md (تازه)
+STATE: PLANNED / NOT APPLIED
+CHECK: python3 scripts/docs_gate.py = pass
+```
+
+- محتوا: لوپ اصلی 9 فاز (F0-F8)؛ هر فاز شامل میکرو-لوپ‌هایی با 5 گام (Forge -> Review -> Debug & Reheal -> Simplify -> Next)؛ 55 میکرو-لوپ (ML-A01..ML-H03) نگاشته‌شده به سرتیترهای منابع اوپن‌سورس کاربر؛ اولویت زیرساخت GitHub + Cloudflare (سطح رایگان) برای هر پیش‌نیاز؛ تضمین کیفیت با unslop + 22 مهارت موجود + 10 مهارت کاربر (فقط مرجع)؛ 15 گیت کیفیت (G52/G53/G54/G56 + 11 تازه)؛ 11 تصمیم باز (WC-001..WC-005, D-M1..D-M6).
+- قوانین لوپ: L1 بدون مکث نظارتی روتین · L2 هیچ گیت قرمزی رد نمی‌شود · L3 هر باگ = یک تست رگریشن · L4 حداکثر 3 تلاش · L5 Anti-Dup · L6 Ledger اجباری · L7 unslop در پایان هر میکرو-لوپ.
+- محدودیت صریح: تا تأیید صریح مالک، هیچ کد/توکن/صفحه/وابستگی/فایل محصولی تغییر یا نصب نمی‌شود. این سند فقط طراحی است.
+- باقی‌ماندهٔ صادقانه: تأیید مالک (WC-001..WC-005, D-M1..D-M6) گرفته نشده؛ Flutter SDK/Lighthouse در این محیط نیستند؛ تغییرات commit‌نشدهٔ دورهای قبل دست‌نخورده‌اند.
+- اقدام بعدی: پس از پاسخ مالک به تصمیم‌ها، فاز 1 (توکن‌ها) طبق طرح و Todo لوپ اجرا شود.
+
+## طراحی لوپ توسعهٔ کلاس جهانی MP (۲۰۲۶-۱۲-۲۰)
+
+
+
+- محتوا: لوپ اصلی ۹ فاز (F0–F8)؛ هر فاز شامل میکرو-لوپ‌هایی با ۵ گام (Forge → Review → Debug & Reheal → Simplify → Next)؛ ۵۵ میکرو-لوپ (ML-A01..ML-H03) نگاشته‌شده به سرتیترهای منابع اوپن‌سورس کاربر؛ اولویت زیرساخت GitHub + Cloudflare (سطح رایگان) برای هر پیش‌نیاز؛ تضمین کیفیت با unslop + ۲۲ مهارت موجود + ۱۰ مهارت کاربر (فقط مرجع)؛ ۱۵ گیت کیفیت (G52/G53/G54/G56 + ۱۱ تازه)؛ ۱۱ تصمیم باز (WC-001..WC-005, D-M1..D-M6).
+- قوانین لوپ: L1 بدون مکث نظارتی روتین · L2 هیچ گیت قرمزی رد نمی‌شود · L3 هر باگ = یک تست رگریشن · L4 حداکثر ۳ تلاش · L5 Anti-Dup · L6 Ledger اجباری · L7 unslop در پایان هر میکرو-لوپ.
+- محدودیت صریح: تا تأیید صریح مالک، هیچ کد/توکن/صفحه/وابستگی/فایل محصولی تغییر یا نصب نمی‌شود. این سند فقط طراحی است.
+- باقی‌ماندهٔ صادقانه: تأیید مالک (WC-001..WC-005, D-M1..D-M6) گرفته نشده؛ Flutter SDK/Lighthouse در این محیط نیستند؛ تغییرات commit‌نشدهٔ دورهای قبل دست‌نخورده‌اند.
+- اقدام بعدی: پس از پاسخ مالک به تصمیم‌ها، فاز ۱ (توکن‌ها) طبق طرح و Todo لوپ اجرا شود.
+
 # Handoff نشست — Muscle Paradise
+
+## سند بستهٔ پیشنهادی حرکت وب و اپ (۲۰۲۶-۱۲-۲۰)
+
+```text
+DOC: docs/MuscleParadise/PROPOSAL-MOTION-PACKAGE-2026-12-20.md (تازه) · لینک در بالای بخش طرح بازسازی
+STATE: PROPOSED / NOT APPLIED — هیچ وابستگی/کد/توکنی تغییر نکرد و چیزی نصب نشد
+CHECK: python3 scripts/docs_gate.py = pass
+```
+
+- محتوا: پنج اصل حرکت (اصول بنیادین، میکرو-اینتراکشن، لودینگ/اسکلتون، لندینگ/هیرو، عملکرد/دسترس‌پذیری) جدا برای سایت (Studio + لندینگ) و اپ (Flutter)؛ بررسی مجوز/وضعیت ۴۰ منبع مالک؛ منابع تازهٔ اوپن‌سورس؛ پکیج پیشنهادی الف (صفر وابستگی تازه، پیشنهاد من) / ب (هسته + حداکثر دو افزودنی اختیاری) / ج (رد)؛ چک‌لیست ۷گانهٔ ورود و دروازه‌ها؛ تصمیم‌های D-M1..D-M6.
+- نکته‌های کلیدی مجوز: Motion و Anime.js و AutoAnimate و Lottie و Motion Primitives و Cult UI و Magic UI و shadcn/ui و Eldora UI و Vengeance UI و BoardUI و 21st.dev (مخزن) و Hairline = MIT؛ vercel-labs/ui = Apache-2.0؛ **React Bits = MIT + Commons Clause (غیر OSI ⇒ رد کد)**؛ Animmaster Lib / GetLayers / Originkit / Particles Casberry / Skiper UI = بدون مخزن یا مجوز عمومی/پولی ⇒ رد؛ DaisyUI ⇒ تعارض با Tailwind 3.4 و AntD.
+- اپ: هسته = flutter_animate موجود + `MpMotion`؛ اختیاری با قید SDK: animations 2.0.x، skeletonizer 2.x یا shimmer 3.0.0، lottie 2.7.0، fl_chart؛ `rive` رد (نشان Rive در خروجی رایگان).
+- باقی‌ماندهٔ صادقانه: تأیید مالک (D-M1..D-M6) گرفته نشده؛ Flutter SDK/Lighthouse در این محیط نیستند؛ مجوزها باید هنگام نصب از نسخهٔ قفل‌شده دوباره تأیید شوند؛ تغییرات commit‌نشدهٔ دورهای قبل دست‌نخورده‌اند.
+- اقدام بعدی: پس از پاسخ مالک به D-M1..D-M6، توکن‌های حرکت در نسخهٔ ۱٫۲٫۰ توکن‌ها همراه فاز ۱ (پالت) یا به‌عنوان بخشی از فاز ۲ طبق طرح بازسازی اعمال شود.
+
+## بازنویسی دو سند طرح بازسازی فرانت‌اند و TODO کلاس جهانی (۲۰۲۶-۱۲-۲۰)
+
+```text
+DOC: docs/MuscleParadise/PLAN-REBUILD-FRONTEND-2026-12-17.md · docs/MuscleParadise/TODO-WORLDCLASS-UIUX-2026-12-17.md (تازه، از صفر)
+STATE: PLANNED / NOT APPLIED — هیچ کد/توکن/صفحه‌ای تغییر نکرد؛ منتظر تأیید مالک
+CHECK: python3 scripts/docs_gate.py = pass
+```
+
+- محتوا: پالت پیشنهادی «گرافیت + زمرد + طلا»، طراحی جدا برای سوپر ادمین/ادمین/کارکنان/کاربر عادی، مرکز کنترل سوپر ادمین با toggle switchهای سرورمحور، گیت نقش برای پیکرسنجی و فرمول‌ها (فقط مربی/سطوح ادمین)، و ۱۴ الهام مستقیم از `shahramdevops-rgb/Gym-Management` (README/BUSINESS_RULES/ROADMAP/ARCHITECTURE).
+- مجوز Gym-Management: فایل `LICENSE` ندارد و API گیت‌هاب 404 داد ⇒ همهٔ حقوق محفوظ؛ فقط الهام از مستندات، بدون کپی کد/متن/تصویر.
+- باقی‌ماندهٔ صادقانه: تأیید مالک (WC-001..WC-005) گرفته نشده؛ بک‌اند محلی و Flutter SDK در این محیط نیستند؛ تغییرات commit‌نشدهٔ دور قبل دست‌نخورده‌اند.
+- اقدام بعدی: پس از تأیید مالک، فاز ۱ (توکن‌ها) طبق طرح اجرا شود.
+
+## بازطراحی پوستهٔ استودیو + سطح دسترسی سه‌سطحی + ورود دوپنلی (۲۰۲۶-۱۲-۱۹)
+
+```text
+CHANGE: Sidebar.tsx (ریل گروه‌بندی‌شده + قرص سطح دسترسی) · TopBar.tsx (برچسب بخش + کارت هویت) · StaffShell.tsx (لایهٔ شفق + max-w-[1440px]) · Login.tsx (چیدمان دوپنلی) · roleNav.ts (roleTier/roleBadgeLabel/TIER_LABELS) · KpiCard.tsx (خط تأکید) · styles/index.css (.mp-shell-bg) · styles/liquid-glass.css (.mp-auth-stage)
+TEST: vitest هدف 15 فایل/120 تست pass (roleNav، topbarTitles، login، components، brandGate، rawPaletteGate، motionRespectGate، webShellContractGate، design-tokens، staffRouteCompletenessGate، landing، a11y، a11yRatchetGate، authFlow، navigation) · npm run build = 0
+DOC: mp-app/studio/DESIGN.md §۱٫۸ + docs/MuscleParadise/ui-previews/09-studio-login-redesign.png و 10-studio-dashboard-redesign.png
+```
+
+- **سه سطح دسترسی:** نمایش «سوپر ادمین / ادمین / کاربر عادی» (و «کارکنان» برای `manager`/`coach`/`reception`) از `roleTier` و `roleBadgeLabel`؛ قواعد `PAGE_RULES` و RBAC سرور دست‌نخورده‌اند. سایدبار برای پذیرش همچنان «مالی/تنظیمات» را نشان نمی‌دهد.
+- **شاهد تصویری:** صفحهٔ ورود از مرورگر واقعی (نمای ۱۴۴۰px) و داشبورد با پاسخ نمونهٔ API (بک‌اند محلی اجرا نیست، پس عددهای داشبورد نمونه‌اند).
+- **باقی‌ماندهٔ صادقانه:** بازبینی چشمی صفحه‌های داخلی دیگر (اعضا، چک‌این، کلاس‌ها، مالی، …) در این دور انجام نشد؛ پوستهٔ تازه از طریق `StaffShell` روی همه اعمال شده ولی محتوای هر صفحه جداگانه بازطراحی نشده. فایل‌های تازه در شاخهٔ جاری commit/push نشده‌اند.
+- **اقدام بعدی:** در صورت تأیید مالک، همان زبان بصری روی صفحه‌های داخلی (Members/CheckIn/Finance/Classes) ادامه یابد و سپس commit.
 
 ## MEM-16 — کش آفلاین Programs، Settings و برنامهٔ عضو با پارتیشن‌بندی (۲۰۲۶-۱۲-۱۶)
 
