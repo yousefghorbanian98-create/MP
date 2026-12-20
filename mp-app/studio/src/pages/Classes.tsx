@@ -12,6 +12,8 @@ import {
 import { useApi } from "../lib/useApi";
 import { fa } from "../lib/useApi";
 import { toDate } from "../lib/clock";
+import { StateView } from "../components/StateView";
+import { canSeePage, parseRole } from "../lib/roleNav";
 
 /**
  * STAFF-04 (PWA-43) — کلاس‌ها و حضور برای کارکنان، همه از سرور.
@@ -37,6 +39,7 @@ import { toDate } from "../lib/clock";
  */
 export function Classes() {
   const motionPreset = useMotionPreset();
+  const role = parseRole();
   const classes = useApi((s) => fetchClasses(undefined, s), []);
   const feed = useApi((s) => fetchCheckinFeed(15, undefined, s), []);
 
@@ -79,6 +82,15 @@ export function Classes() {
           : `وضعیت سرور: ${status}`;
   const recent = useMemo(() => feed.data?.items ?? [], [feed.data]);
 
+  if (role && !canSeePage("classes", role)) {
+    return (
+      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+        کلاس‌ها برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
+        توضیح می‌دهد چرا صفحه خالی است.
+      </div>
+    );
+  }
+
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
       <motion.div {...motionPreset.fade} className="glass-card overflow-hidden xl:col-span-2">
@@ -101,20 +113,14 @@ export function Classes() {
           </span>
         </div>
 
-        {classes.error && (
-          <p role="alert" className="border-b border-danger/20 px-5 py-3 text-xs text-danger">
-            {classes.error}
-          </p>
-        )}
-
-        {!classes.loading && !classes.error && rows.length === 0 && (
-          <p className="px-5 py-10 text-center text-sm text-ink-dim">
-            هیچ کلاسی ثبت نشده — دادهٔ نمایشی ساخته نمی‌شود.
-          </p>
-        )}
-
-        <div className="divide-y divide-primary/5">
-          {rows.map((c) => {
+        <StateView
+          loading={classes.loading}
+          error={classes.error}
+          empty={!classes.loading && !classes.error && rows.length === 0}
+          emptyMessage="هیچ کلاسی ثبت نشده — دادهٔ نمایشی ساخته نمی‌شود."
+        >
+          <div className="divide-y divide-primary/5">
+            {rows.map((c) => {
             const full = c.seats_left <= 0;
             return (
               <div key={c.id} className="flex flex-wrap items-center gap-3 px-5 py-3" data-testid={`class-${c.id}`}>
@@ -172,6 +178,7 @@ export function Classes() {
             );
           })}
         </div>
+        </StateView>
 
         <p className="border-t border-primary/10 px-5 py-3 text-[11px] text-ink-dim">
           GAP: فهرست نام‌دار رزروهای هر کلاس endpoint ندارد (نه در `api/routes.json`، نه در
@@ -184,18 +191,14 @@ export function Classes() {
           <h2 className="text-base font-semibold">آخرین ورودها</h2>
           <span className="text-xs text-ink-dim">{feed.loading ? "…" : `${fa(recent.length)} ردیف`}</span>
         </div>
-        {feed.error && (
-          <p role="alert" className="px-5 py-3 text-xs text-danger">
-            {feed.error}
-          </p>
-        )}
-        {!feed.loading && !feed.error && recent.length === 0 && (
-          <p className="px-5 py-10 text-center text-sm text-ink-dim">
-            ورودی ثبت نشده — «حاضر» ادعا نمی‌شود.
-          </p>
-        )}
-        <div className="divide-y divide-primary/5">
-          {recent.map((row) => {
+        <StateView
+          loading={feed.loading}
+          error={feed.error}
+          empty={!feed.loading && !feed.error && recent.length === 0}
+          emptyMessage="ورودی ثبت نشده — «حاضر» ادعا نمی‌شود."
+        >
+          <div className="divide-y divide-primary/5">
+            {recent.map((row) => {
             const accepted = row.result === "ok";
             return (
               <div key={row.checkin_id} className="px-5 py-3 text-xs" data-testid={`checkin-${row.checkin_id}`}>
@@ -219,6 +222,7 @@ export function Classes() {
             );
           })}
         </div>
+        </StateView>
         <p className="border-t border-primary/10 px-5 py-3 text-[11px] text-ink-dim">
           تأیید حضور توسط مربی endpoint ندارد؛ دکمه‌ای ساخته نمی‌شود. وضعیت هر ردیف از
           `GET /admin/checkins` خوانده می‌شود.

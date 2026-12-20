@@ -1,3 +1,14 @@
+## فاز ۴ — Classes (۲۰۲۶-۱۲-۲۰)
+
+```text
+STATE: F4-16..F4-20 DONE (Classes) — StateView در بخش «کلاس‌ها» و «آخرین ورودها» + گیت نقش parseRole/canSeePage
+CHECK: tsc -b 0 · vitest staffClassesGate 9/9 · authFlow 9/9 · a11yRatchet 2/2 · rawPaletteGate 2/2 · build pass
+```
+
+- Classes: بخش فهرست کلاس‌ها و بخش «آخرین ورودها» از StateView استفاده می‌کنند (loading/empty/error).
+- گیت نقش: parseRole + canSeePage("classes") در ابتدای کامپوننت؛ نقش‌های غیرمجاز پیام «مجاز نیست» می‌بینند.
+- شمارش‌ها و وضعیت‌ها همچنان از سرور می‌آیند؛ هیچ عدد کلاینتی ساخته نمی‌شود.
+
 ## فاز ۴ — CheckIn + یکپارچه‌سازی گیت نقش (۲۰۲۶-۱۲-۲۰)
 
 ```text
