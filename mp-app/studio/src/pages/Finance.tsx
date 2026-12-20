@@ -36,6 +36,7 @@ export function Finance() {
   // سرور است. منطق: پنهان‌کردن صفحه بر پایهٔ حدس، کاربر را قفل می‌کند؛
   // سرور همچنان ۴۰۳ می‌دهد و پیامش نمایش داده می‌شود.
   const role = parseRole();
+  const canExport = role === null || role === "admin" || role === "super_admin";
   const motionPreset = useMotionPreset();
   const [coachId, setCoachId] = useState("");
   const [rate, setRate] = useState("10");
@@ -108,9 +109,11 @@ export function Finance() {
           <button onClick={fetchSummary} disabled={busy} className="focus-ring rounded-xl bg-primary px-4 py-2 text-sm text-bg transition-transform hover:scale-[1.02] active:scale-95 motion-reduce:hover:transform-none motion-reduce:active:transform-none">
             خلاصهٔ مالی
           </button>
-          <button onClick={downloadCsv} disabled={busy} className="focus-ring rounded-xl border border-primary/40 px-4 py-2 text-sm text-primary-light transition-colors hover:bg-primary/10">
-            دانلود CSV حسابداری
-          </button>
+          {canExport && (
+            <button onClick={downloadCsv} disabled={busy} className="focus-ring rounded-xl border border-primary/40 px-4 py-2 text-sm text-primary-light transition-colors hover:bg-primary/10">
+              دانلود CSV حسابداری
+            </button>
+          )}
         </div>
         {summary && (
           <motion.div {...motionPreset.rise} className="grid grid-cols-3 gap-3 text-center">

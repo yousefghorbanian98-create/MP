@@ -15,6 +15,8 @@ import {
 import { now, toDate } from "../lib/clock";
 import { fa, useApi } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
+import { StateView } from "../components/StateView";
+import { parseRole } from "../lib/roleNav";
 import { navigateToPage } from "../lib/navigation";
 
 /** اعضا + پنل جزئیات با ورود/خروج انیمیشنی (AnimatePresence). */
@@ -26,6 +28,8 @@ const genderTabs = [
 
 export function Members() {
   const motionPreset = useMotionPreset();
+  const role = parseRole();
+  const canEditMember = role === null || role !== "reception";
   const { selectedMemberId, selectMember, genderFilter, setGenderFilter } = useAppStore();
   const [busy, setBusy] = useState(false);
   const [genMsg, setGenMsg] = useState<string | null>(null);
@@ -240,38 +244,38 @@ genderFilter === t.key
                 </span>
               )}
             </h3>
-            {historyLoading ? (
-              <p className="mt-3 text-xs text-ink-dim">در حال دریافت…</p>
-            ) : !latestAssessment ? (
-              <p className="mt-3 rounded-lg bg-surface/50 p-3 text-xs text-ink-dim">
-                این عضو هیچ ارزیابی ثبت‌شده‌ای ندارد — نمره‌ای نمایش داده نمی‌شود.
-              </p>
-            ) : matrix ? (
-              <div className="mt-3 space-y-2">
-                {matrix.axes.map((axis, i) => (
-                  <div key={axis.axis} className="flex items-center gap-2">
-                    <span className="w-28 shrink-0 text-[11px] text-ink-dim">{axis.name_fa}</span>
-                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface">
-                      {axis.score == null ? (
-                        <div className="h-full w-full bg-[repeating-linear-gradient(45deg,rgba(156,163,175,0.25)_0_4px,transparent_4px_8px)]" />
-                      ) : (
-                        <motion.div
-                          initial={motionPreset.reduced ? false : { width: 0 }}
-                          animate={{ width: `${axis.score}%` }}
-                          transition={{ ...motionPreset.tier("T3"), delay: motionPreset.stagger(i) }}
-                          className="h-full rounded-full bg-gradient-to-l from-primary to-primary-light"
-                        />
-                      )}
+            <StateView
+              loading={historyLoading}
+              empty={!historyLoading && !latestAssessment}
+              emptyMessage="این عضو هیچ ارزیابی ثبت‌شده‌ای ندارد — نمره‌ای نمایش داده نمی‌شود."
+              error={!historyLoading && !!latestAssessment && !matrix ? matrixError : null}
+              className="mt-3"
+            >
+              {matrix && (
+                <div className="space-y-2">
+                  {matrix.axes.map((axis, i) => (
+                    <div key={axis.axis} className="flex items-center gap-2">
+                      <span className="w-28 shrink-0 text-[11px] text-ink-dim">{axis.name_fa}</span>
+                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface">
+                        {axis.score == null ? (
+                          <div className="h-full w-full bg-[repeating-linear-gradient(45deg,rgba(156,163,175,0.25)_0_4px,transparent_4px_8px)]" />
+                        ) : (
+                          <motion.div
+                            initial={motionPreset.reduced ? false : { width: 0 }}
+                            animate={{ width: `${axis.score}%` }}
+                            transition={{ ...motionPreset.tier("T3"), delay: motionPreset.stagger(i) }}
+                            className="h-full rounded-full bg-gradient-to-l from-primary to-primary-light"
+                          />
+                        )}
+                      </div>
+                      <span className="w-10 text-left text-[11px] text-ink-dim">
+                        {axis.score == null ? "نامعلوم" : fa(axis.score)}
+                      </span>
                     </div>
-                    <span className="w-10 text-left text-[11px] text-ink-dim">
-                      {axis.score == null ? "نامعلوم" : fa(axis.score)}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="mt-3 text-xs text-danger">{matrixError}</p>
-            )}
+                  ))}
+                </div>
+              )}
+            </StateView>
 
             <div className="mt-5 rounded-xl border border-primary/15 bg-surface/40 p-3">
               <h3 className="text-sm font-semibold">
@@ -327,13 +331,15 @@ genderFilter === t.key
                 </label>
               </div>
               <div className="mt-2 flex items-center gap-2">
-                <button
-                  onClick={() => void saveProfile()}
-                  disabled={saveState === "saving" || !detail.data}
-                  className="btn-ghost text-xs disabled:opacity-50"
-                >
-                  {saveState === "saving" ? "در حال ذخیره…" : "ذخیره و بازخوانی از سرور"}
-                </button>
+                {canEditMember && (
+                  <button
+                    onClick={() => void saveProfile()}
+                    disabled={saveState === "saving" || !detail.data}
+                    className="btn-ghost text-xs disabled:opacity-50"
+                  >
+                    {saveState === "saving" ? "در حال ذخیره…" : "ذخیره و بازخوانی از سرور"}
+                  </button>
+                )}
                 {readbackNote && (
                   <span
                     data-testid="member-save-note"
@@ -352,13 +358,15 @@ genderFilter === t.key
 
             <div className="mt-5 space-y-2">
               <div className="flex gap-2">
-                <button
-                  onClick={() => void buildProgram()}
-                  disabled={busy || !member}
-                  className="btn-primary flex-1 disabled:opacity-50"
-                >
-                  {busy ? "در حال ساخت…" : "ساخت برنامه از موتور قواعد"}
-                </button>
+                {canEditMember && (
+                  <button
+                    onClick={() => void buildProgram()}
+                    disabled={busy || !member}
+                    className="btn-primary flex-1 disabled:opacity-50"
+                  >
+                    {busy ? "در حال ساخت…" : "ساخت برنامه از موتور قواعد"}
+                  </button>
+                )}
                 <button
                   onClick={() => navigateToPage("programs")}
                   className="btn-ghost flex-1"
