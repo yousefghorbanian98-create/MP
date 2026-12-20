@@ -1,3 +1,14 @@
+## فاز ۳ — پوسته و ناوبری (بازبینی، ۲۰۲۶-۱۲-۲۰)
+
+```text
+STATE: F3-01..F3-05, F3-07..F3-10, F3-12..F3-15 DONE (review/debug/simplify/next)
+CHECK: tsc -b 0 · roleNav 13/13 · topbarTitles 12/12 · a11y ratchet pass · build pass
+NOTE: F3-06 (منوی مرکز کنترل فقط super_admin) و F3-11 (مخفی‌کردن دکمه‌های نامجاز در صفحات) باز ماندند — نیازمند پاس اختصاصی.
+```
+
+- TopBar: fetchMe با guard active (جلوگیری از setState بعد از unmount).
+- Sidebar/TopBar/roleNav بازبینی شدند؛ گیت‌ها سبز.
+
 ## فاز ۲ — کامپوننت‌های مشترک (تکمیل، ۲۰۲۶-۱۲-۲۰)
 
 ```text

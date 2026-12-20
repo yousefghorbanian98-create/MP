@@ -82,12 +82,18 @@ export function TopBar() {
 
   useEffect(() => {
     const ctrl = new AbortController();
+    let active = true;
     fetchMe(undefined, ctrl.signal)
-      .then(setMe)
+      .then((result) => {
+        if (active) setMe(result);
+      })
       .catch((e: Error) => {
-        if (e.name !== "AbortError") setMeError(e.message);
+        if (active && e.name !== "AbortError") setMeError(e.message);
       });
-    return () => ctrl.abort();
+    return () => {
+      active = false;
+      ctrl.abort();
+    };
   }, []);
 
   const initials = me?.full_name

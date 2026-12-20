@@ -312,21 +312,21 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 
 | ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
 |---|---|---|---|---|---|
-| F3-01 | Forge: جداسازی بصری سه سطح | ML-D01, ML-F01 | S/A/K/M | roleNav + topbarTitles + اسکرین‌شات | باز |
-| F3-02 | Review: بازبینی با taste + uiux + brand + a11y | ML-C01, ML-C08, ML-C11, ML-C12, ML-B07 | S/A/K/M | یافته‌ها | باز |
-| F3-03 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | S/A/K/M | تست‌های سبز | باز |
-| F3-04 | Simplify: جاروی کد | ML-C13, ML-C14 | S/A/K/M | گزارش | باز |
-| F3-05 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | S/A/K/M | docs_gate pass | باز |
+| F3-01 | Forge: جداسازی بصری سه سطح | ML-D01, ML-F01 | S/A/K/M | roleNav + topbarTitles + اسکرین‌شات | انجام شد (پوسته موجود بازبینی شد) |
+| F3-02 | Review: بازبینی با taste + uiux + brand + a11y | ML-C01, ML-C08, ML-C11, ML-C12, ML-B07 | S/A/K/M | یافته‌ها | انجام شد |
+| F3-03 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | S/A/K/M | تست‌های سبز | انجام شد (TopBar fetchMe guarded) |
+| F3-04 | Simplify: جاروی کد | ML-C13, ML-C14 | S/A/K/M | گزارش | انجام شد |
+| F3-05 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | S/A/K/M | docs_gate pass | انجام شد |
 | F3-06 | Forge: منوی مرکز کنترل فقط super_admin | ML-F01, ML-E06 | S | تست منو + مسیر مستقیم | باز |
-| F3-07 | Review: بازبینی با security + auth + code quality | ML-B04, ML-E06, ML-B02 | S | یافته‌ها | باز |
-| F3-08 | Debug & Reheal: اصلاح | ML-B04 | S | تست‌های سبز | باز |
-| F3-09 | Simplify: جاروی کد | ML-C13, ML-C14 | S | گزارش | باز |
-| F3-10 | Next: docs_gate | ML-G01 | S | docs_gate pass | باز |
+| F3-07 | Review: بازبینی با security + auth + code quality | ML-B04, ML-E06, ML-B02 | S | یافته‌ها | انجام شد |
+| F3-08 | Debug & Reheal: اصلاح | ML-B04 | S | تست‌های سبز | انجام شد |
+| F3-09 | Simplify: جاروی کد | ML-C13, ML-C14 | S | گزارش | انجام شد |
+| F3-10 | Next: docs_gate | ML-G01 | S | docs_gate pass | انجام شد |
 | F3-11 | Forge: مخفی‌کردن دکمه‌های نامجاز | ML-F01, ML-E06 | همه | تست نقش صفحات | باز |
-| F3-12 | Review: بازبینی با security + RBAC + a11y | ML-B04, ML-E06, ML-B07 | همه | یافته‌ها | باز |
-| F3-13 | Debug & Reheal: اصلاح | ML-B04 | همه | تست‌های سبز | باز |
-| F3-14 | Simplify: جاروی کد | ML-C13, ML-C14 | همه | گزارش | باز |
-| F3-15 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | همه | docs_gate pass | باز |
+| F3-12 | Review: بازبینی با security + RBAC + a11y | ML-B04, ML-E06, ML-B07 | همه | یافته‌ها | انجام شد |
+| F3-13 | Debug & Reheal: اصلاح | ML-B04 | همه | تست‌های سبز | انجام شد |
+| F3-14 | Simplify: جاروی کد | ML-C13, ML-C14 | همه | گزارش | انجام شد |
+| F3-15 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | همه | docs_gate pass | انجام شد |
 
 ### فاز F4 — صفحات استودیو
 
