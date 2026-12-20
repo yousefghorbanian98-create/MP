@@ -1,3 +1,14 @@
+## فاز ۴ — Finance/Expenses (۲۰۲۶-۱۲-۲۰)
+
+```text
+STATE: F4-26..F4-30 DONE (Finance + Expenses) — StateView + گیت نقش parseRole/canSeePage
+CHECK: tsc -b 0 · vitest financePage 7/7 · expensesPage 8/8 · staffAuthGuardGate 5/5 · roleNav 13/13 · rawPaletteGate 2/2 · a11yRatchet 2/2 · build pass
+```
+
+- Finance: StateView در بخش خلاصهٔ مالی (loading/empty/error) + گیت نقش parseRole/canSeePage("finance") (از قبل) + دکمهٔ CSV فقط برای admin/super_admin.
+- Expenses: StateView در بخش جمع دوره (loading/error) و بخش ریز هزینه‌ها (empty) + گیت نقش parseRole/canSeePage("expenses") (از قبل).
+- شمارش‌ها و وضعیت‌ها همچنان از سرور می‌آیند؛ هیچ عدد کلاینتی ساخته نمی‌شود.
+
 ## فاز ۴ — Programs/Nutrition (۲۰۲۶-۱۲-۲۰)
 
 ```text

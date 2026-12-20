@@ -16,6 +16,7 @@ import {
 } from "../lib/api";
 import { useMotionPreset } from "../lib/motion";
 import { canSeePage, parseRole } from "../lib/roleNav";
+import { StateView } from "../components/StateView";
 import { fa } from "../lib/useApi";
 
 const fmt = (n: number) => fa(n);
@@ -42,6 +43,8 @@ export function Finance() {
   const [rate, setRate] = useState("10");
   const [commission, setCommission] = useState<CommissionResult | null>(null);
   const [summary, setSummary] = useState<FinanceSummary | null>(null);
+  const [summaryError, setSummaryError] = useState("");
+  const [summaryLoading, setSummaryLoading] = useState(true);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -57,10 +60,19 @@ export function Finance() {
     }
   };
 
-  const fetchSummary = () =>
-    call(async () => {
+  const fetchSummary = async () => {
+    setSummaryError("");
+    setBusy(true);
+    setSummaryLoading(true);
+    try {
       setSummary(await fetchFinanceSummary());
-    });
+    } catch (e) {
+      setSummaryError(e instanceof Error ? e.message : "خطای ناشناخته");
+    } finally {
+      setBusy(false);
+      setSummaryLoading(false);
+    }
+  };
 
   // خلاصه هنگام باز شدن صفحه بارگذاری می‌شود — صفحهٔ مالی نباید تا کلیک
   // کاربر خالی بماند و «خراب» به نظر برسد.
@@ -115,8 +127,15 @@ export function Finance() {
             </button>
           )}
         </div>
-        {summary && (
-          <motion.div {...motionPreset.rise} className="grid grid-cols-3 gap-3 text-center">
+        <StateView
+          loading={summaryLoading}
+          error={summaryError || null}
+          empty={!summaryLoading && !summaryError && !summary}
+          emptyMessage="هیچ گزارش مالی ثبت نشده — دادهٔ نمایشی ساخته نمی‌شود."
+          onRetry={fetchSummary}
+        >
+          {summary && (
+            <motion.div {...motionPreset.rise} className="grid grid-cols-3 gap-3 text-center">
             <div className="rounded-xl bg-primary/10 p-3">
               <p className="text-xs text-ink-dim">پرداخت‌شده (ریال)</p>
               <p className="text-lg font-bold">{fmt(summary.total_paid_rial)}</p>
@@ -130,7 +149,8 @@ export function Finance() {
               <p className="text-lg font-bold">{fmt(summary.paid_count)}</p>
             </div>
           </motion.div>
-        )}
+          )}
+        </StateView>
       </div>
 
       <PaymentPanel />

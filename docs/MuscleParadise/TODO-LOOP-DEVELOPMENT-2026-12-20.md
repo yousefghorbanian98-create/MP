@@ -357,11 +357,11 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 | F4-23 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S/M | تست‌های سبز | انجام شد |
 | F4-24 | Simplify: جاروی کد | ML-C13, ML-C14 | K/A/S/M | گزارش | انجام شد |
 | F4-25 | Next: docs_gate | ML-G01 | K/A/S/M | docs_gate pass | انجام شد |
-| F4-26 | Forge: مالی/هزینه | ML-D01, ML-F01, ML-E01, ML-H01 | A/S/سرپرست | تست مالی + بدون دکمه برای نقش نامجاز | باز |
-| F4-27 | Review: بازبینی با security + money + a11y + performance | ML-B04, ML-H01, ML-B07, ML-B06 | A/S/سرپرست | یافته‌ها | باز |
-| F4-28 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | A/S/سرپرست | تست‌های سبز | باز |
-| F4-29 | Simplify: جاروی کد | ML-C13, ML-C14 | A/S/سرپرست | گزارش | باز |
-| F4-30 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | A/S/سرپرست | docs_gate pass | باز |
+| F4-26 | Forge: مالی/هزینه | ML-D01, ML-F01, ML-E01, ML-H01 | A/S/سرپرست | تست مالی + بدون دکمه برای نقش نامجاز | انجام شد (StateView در بخش خلاصهٔ مالی + گیت نقش parseRole/canSeePage) |
+| F4-27 | Review: بازبینی با security + money + a11y + performance | ML-B04, ML-H01, ML-B07, ML-B06 | A/S/سرپرست | یافته‌ها | انجام شد |
+| F4-28 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | A/S/سرپرست | تست‌های سبز | انجام شد |
+| F4-29 | Simplify: جاروی کد | ML-C13, ML-C14 | A/S/سرپرست | گزارش | انجام شد |
+| F4-30 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | A/S/سرپرست | docs_gate pass | انجام شد |
 | F4-31 | Forge: تاریخچه یکپارچه | ML-D01, ML-F01, ML-H01 | K/A/S | تست بازه‌های مجاز/غیرمجاز | باز |
 | F4-32 | Review: بازبینی با security + i18n + a11y | ML-B04, ML-F03, ML-B07 | K/A/S | یافته‌ها | باز |
 | F4-33 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S | تست‌های سبز | باز |

@@ -1,4 +1,4 @@
-import { Alert, Button, Empty, Input, InputNumber, Modal, Select, Spin, Table, Tag, Upload } from "../lib/antdShim";
+import { Alert, Button, Input, InputNumber, Modal, Select, Table, Tag, Upload } from "../lib/antdShim";
 import { useCallback, useEffect, useState } from "react";
 import {
   EXPENSE_CATEGORIES,
@@ -14,6 +14,7 @@ import {
 } from "../lib/api";
 import { JalaliDateField } from "../components/ui/JalaliDateField";
 import { canSeePage, parseRole } from "../lib/roleNav";
+import { StateView } from "../components/StateView";
 import { fa } from "../lib/useApi";
 import { shiftIsoDay, today } from "../lib/clock";
 
@@ -200,12 +201,9 @@ export function Expenses() {
           </Button>
         </div>
 
-        {loading && !period ? (
-          <div className="flex justify-center p-4">
-            <Spin size="small" />
-          </div>
-        ) : period ? (
-          <div className="space-y-3">
+        <StateView loading={loading && !period} error={error && !period ? error : null} empty={false}>
+          {period ? (
+            <div className="space-y-3">
             <p className="text-sm">
               جمع هزینهٔ دوره: <b className="text-primary-light">{fa(period.total_rial)}</b> ریال —{" "}
               {fa(period.count)} ردیف
@@ -227,6 +225,7 @@ export function Expenses() {
             )}
           </div>
         ) : null}
+        </StateView>
       </div>
 
       <div className="glass-card space-y-3 p-5">
@@ -340,11 +339,11 @@ export function Expenses() {
             ]}
           />
         ) : (
-          <Empty description="هزینه‌ای در این دوره ثبت نشده است" />
+<StateView empty emptyMessage="هزینه‌ای در این دوره ثبت نشده است" />
         )}
       </div>
 
-      {error && <Alert type="error" showIcon message={error} role="alert" />}
+      {error && period && <Alert type="error" showIcon message={error} role="alert" />}
 
       <Modal
         title="اصلاح مبلغ هزینه"
