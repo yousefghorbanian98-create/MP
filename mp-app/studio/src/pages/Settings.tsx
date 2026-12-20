@@ -9,6 +9,7 @@
  */
 import { motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
+import { parseRole } from "../lib/roleNav";
 import { useCallback, useEffect, useState } from "react";
 import { AdminPermissions } from "../components/AdminPermissions";
 import { DeviceSessions } from "../components/DeviceSessions";
@@ -29,6 +30,8 @@ function labelFor(key: string) {
 
 export function Settings() {
   const motionPreset = useMotionPreset();
+  const role = parseRole();
+  const isOwner = role === "super_admin";
   const [flags, setFlags] = useState<FeatureFlagRow[]>([]);
   const [health, setHealth] = useState<HealthInfo | null>(null);
   const [loading, setLoading] = useState(true);
@@ -89,15 +92,21 @@ export function Settings() {
       )}
 
       <div className="glass-card divide-y divide-primary/10">
-        {loading && <p className="px-5 py-6 text-sm text-ink-dim">در حال خواندن پرچم‌ها از سرور…</p>}
+        {!isOwner && (
+          <p className="px-5 py-6 text-sm text-ink-dim">
+            تغییر پرچم‌های قابلیت فقط برای سوپر ادمین است.
+          </p>
+        )}
 
-        {!loading && !needsSession && flags.length === 0 && (
+        {isOwner && loading && <p className="px-5 py-6 text-sm text-ink-dim">در حال خواندن پرچم‌ها از سرور…</p>}
+
+        {isOwner && !loading && !needsSession && flags.length === 0 && (
           <p className="px-5 py-6 text-sm text-ink-dim">
             هنوز هیچ پرچمی روی سرور تعریف نشده — دادهٔ نمایشی ساخته نمی‌شود.
           </p>
         )}
 
-        {flags.map((f, i) => {
+        {isOwner && flags.map((f, i) => {
           const meta = labelFor(f.key);
           const busy = busyKey === f.key;
           return (

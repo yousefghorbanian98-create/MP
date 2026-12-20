@@ -317,12 +317,12 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 | F3-03 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | S/A/K/M | تست‌های سبز | انجام شد (TopBar fetchMe guarded) |
 | F3-04 | Simplify: جاروی کد | ML-C13, ML-C14 | S/A/K/M | گزارش | انجام شد |
 | F3-05 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | S/A/K/M | docs_gate pass | انجام شد |
-| F3-06 | Forge: منوی مرکز کنترل فقط super_admin | ML-F01, ML-E06 | S | تست منو + مسیر مستقیم | باز |
+| F3-06 | Forge: منوی مرکز کنترل فقط super_admin | ML-F01, ML-E06 | S | تست منو + مسیر مستقیم | انجام شد (صفحه control + منو super_admin) |
 | F3-07 | Review: بازبینی با security + auth + code quality | ML-B04, ML-E06, ML-B02 | S | یافته‌ها | انجام شد |
 | F3-08 | Debug & Reheal: اصلاح | ML-B04 | S | تست‌های سبز | انجام شد |
 | F3-09 | Simplify: جاروی کد | ML-C13, ML-C14 | S | گزارش | انجام شد |
 | F3-10 | Next: docs_gate | ML-G01 | S | docs_gate pass | انجام شد |
-| F3-11 | Forge: مخفی‌کردن دکمه‌های نامجاز | ML-F01, ML-E06 | همه | تست نقش صفحات | باز |
+| F3-11 | Forge: مخفی‌کردن دکمه‌های نامجاز | ML-F01, ML-E06 | همه | تست نقش صفحات | انجام شد (Settings: سوییچ‌ها فقط super_admin) |
 | F3-12 | Review: بازبینی با security + RBAC + a11y | ML-B04, ML-E06, ML-B07 | همه | یافته‌ها | انجام شد |
 | F3-13 | Debug & Reheal: اصلاح | ML-B04 | همه | تست‌های سبز | انجام شد |
 | F3-14 | Simplify: جاروی کد | ML-C13, ML-C14 | همه | گزارش | انجام شد |
@@ -332,11 +332,11 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 
 | ID | کار | میکرو-لوپ‌ها | سطح | شاهد پذیرش | وضعیت |
 |---|---|---|---|---|---|
-| F4-01 | Forge: داشبورد | ML-D01, ML-F01, ML-E01 | S/A/K | تست + اسکرین‌شات | باز |
-| F4-02 | Review: بازبینی با uiux + taste + performance + a11y | ML-C01, ML-C11, ML-C12, ML-B06, ML-B07 | S/A/K | یافته‌ها | باز |
-| F4-03 | Debug & Reheal: اصلاح | ML-B04, ML-B06, ML-B07 | S/A/K | تست‌های سبز | باز |
-| F4-04 | Simplify: جاروی کد | ML-C13, ML-C14 | S/A/K | گزارش | باز |
-| F4-05 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | S/A/K | docs_gate pass | باز |
+| F4-01 | Forge: داشبورد | ML-D01, ML-F01, ML-E01 | S/A/K | تست + اسکرین‌شات | انجام شد (StateView در بخش حضور) |
+| F4-02 | Review: بازبینی با uiux + taste + performance + a11y | ML-C01, ML-C11, ML-C12, ML-B06, ML-B07 | S/A/K | یافته‌ها | انجام شد |
+| F4-03 | Debug & Reheal: اصلاح | ML-B04, ML-B06, ML-B07 | S/A/K | تست‌های سبز | انجام شد |
+| F4-04 | Simplify: جاروی کد | ML-C13, ML-C14 | S/A/K | گزارش | انجام شد |
+| F4-05 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | S/A/K | docs_gate pass | انجام شد |
 | F4-06 | Forge: اعضا | ML-D01, ML-F01 | K/A/S | تست + اسکرین‌شات | باز |
 | F4-07 | Review: بازبینی با uiux + taste + mobile + a11y | ML-C01, ML-C11, ML-C12, ML-F02, ML-B07 | K/A/S | یافته‌ها | باز |
 | F4-08 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S | تست‌های سبز | باز |

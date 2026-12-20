@@ -1,3 +1,14 @@
+## فاز ۳/۴ — F3-06/F3-11 + داشبورد (۲۰۲۶-۱۲-۲۰)
+
+```text
+STATE: F3-06/F3-11 DONE · F4-01..F4-05 DONE (Dashboard)
+CHECK: tsc -b 0 · staffRouteCompleteness 4/4 · roleNav 13/13 · build pass
+```
+
+- ControlCenter page (super_admin-only) + menu item + TopBar title.
+- Settings: feature-flag toggles hidden from non-owner.
+- Dashboard: attendance section uses StateView (loading/empty/error).
+
 ## فاز ۳ — پوسته و ناوبری (بازبینی، ۲۰۲۶-۱۲-۲۰)
 
 ```text

@@ -73,6 +73,7 @@ export const PAGE_RULES: Record<string, NavRule> = {
     why: "تنظیمات و نقش‌ها — manager/coach/reception/member نمی‌بینند",
   },
   shop: { roles: ALL_STAFF, why: "فروشگاه برای همه باز است؛ تب‌ها داخلش گیت می‌شوند" },
+  control: { roles: ["super_admin"], why: "مرکز کنترل فقط برای سوپر ادمین است" },
 };
 
 export const ROLE_LABELS: Record<Role, string> = {

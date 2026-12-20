@@ -11,6 +11,7 @@ import {
   SettingOutlined,
   ShoppingOutlined,
   TeamOutlined,
+  ThunderboltOutlined,
   WalletOutlined,
 } from "./icons";
 import type { ReactNode } from "react";
@@ -45,6 +46,7 @@ const items: { id: PageId; label: string; icon: ReactNode }[] = [
   { id: "analytics", label: "تحلیل‌ها", icon: <BarChartOutlined aria-hidden /> },
   { id: "shop", label: "فروشگاه", icon: <ShoppingOutlined aria-hidden /> },
   { id: "settings", label: "تنظیمات", icon: <SettingOutlined aria-hidden /> },
+  { id: "control", label: "مرکز کنترل", icon: <ThunderboltOutlined aria-hidden /> },
 ];
 
 /**
@@ -62,6 +64,7 @@ const GROUPS: { id: string; title: string; ids: PageId[] }[] = [
     ids: ["members", "checkin", "classes", "programs", "assessment", "nutrition", "chat", "shop"],
   },
   { id: "management", title: "مدیریت باشگاه", ids: ["finance", "expenses", "settings"] },
+  { id: "controlcenter", title: "مرکز کنترل", ids: ["control"] },
 ];
 
 /**

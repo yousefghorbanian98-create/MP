@@ -33,6 +33,7 @@ const Nutrition = lazy(() => import("../pages/Nutrition").then((m) => ({ default
 const Programs = lazy(() => import("../pages/Programs").then((m) => ({ default: m.Programs })));
 const Settings = lazy(() => import("../pages/Settings").then((m) => ({ default: m.Settings })));
 const Shop = lazy(() => import("../pages/Shop").then((m) => ({ default: m.Shop })));
+const ControlCenter = lazy(() => import("../pages/ControlCenter").then((m) => ({ default: m.ControlCenter })));
 
 const pages: Record<PageId, ComponentType> = {
   dashboard: Dashboard,
@@ -48,6 +49,7 @@ const pages: Record<PageId, ComponentType> = {
   analytics: Analytics,
   settings: Settings,
   shop: Shop,
+  control: ControlCenter,
 };
 
 function PagePending() {

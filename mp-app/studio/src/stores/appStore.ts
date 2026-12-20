@@ -21,6 +21,7 @@ export const PAGE_IDS = [
   "analytics",
   "settings",
   "shop",
+  "control",
 ] as const;
 
 export type PageId = (typeof PAGE_IDS)[number];
