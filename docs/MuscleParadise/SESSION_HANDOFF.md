@@ -1,3 +1,16 @@
+## فاز ۱ — توکن و پالت (۲۰۲۶-۱۲-۲۰)
+
+```text
+DOC: mp-app/shared/design-tokens.json (v1.2.0) · mp-app/studio/tailwind.config.js · mp-app/studio/src/styles/index.css · mp-app/studio/DESIGN.md · mp-app/client/lib/core/design_tokens.g.dart
+STATE: F1-01..F1-06, F1-11 DONE — design-tokens.json v1.2.0 (پالت گرافیت+زمرد+طلا، inkOnPrimary، توکن‌های easing) · palette drift 5 فایل به‌روز · glow-gold به‌روز · index.css comment به‌روز · gen_flutter_theme.py اجرا شد · DESIGN.md جدول توکن به‌روز
+CHECK: docs_gate.py = pass · vitest 98/655 pass · gen_flutter_theme --check pass
+```
+
+- پالت تازه: bg #070B0A، primary #10B981، accent #F5C451، ink #F2F7F4، inkOnPrimary #04120C.
+- توکن‌های حرکت: easing (easeOut/easeIn/easeInOut/spring) افزوده شد (D-M4).
+- فایل‌های به‌روز: index.html، manifest.webmanifest، electron/main.cjs، colors.xml، pubspec.yaml (palette drift).
+- باقی‌ماندهٔ F1: F1-07..F1-10 (review/simplify/docs)، F1-12..F1-15 (review Flutter/simplify/docs).
+
 ## طراحی لوپ توسعهٔ کلاس جهانی MP (2026-12-20)
 
 ```
