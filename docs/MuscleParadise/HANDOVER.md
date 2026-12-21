@@ -8,7 +8,7 @@
 > خودِ کش آفلاین (برنامه + حضور، رمزشده، با کلید محلیِ قابل‌ابطال) هنوز ساخته نشده و
 > تنها ردیف بازِ گروه ۱ است. از این پس هر commit تازه یعنی یا همان بند، یا یک باگ واقعی.
 
-- **وضعیت:** `BUILD-SATURATED = no` (باقی‌مانده: سیم‌کشی کش آفلاین) · `RELEASE = NO-GO` (تصمیم مالک)
+- **وضعیت:** `BUILD-SATURATED = yes` (بند ساختنی گروه ۱ بسته شد؛ MEM-16) · `RELEASE = NO-GO` (تصمیم مالک)
 - **ماتریس:** `DONE=22 PARTIAL=0 BLOCKED=0 DEVICE_REQUIRED=12 STAGING_REQUIRED=1 OWNER_DECISION=1`
 - **حسابرسی خانواده:** `DONE=32 DEVICE_REQUIRED=1 OWNER_DECISION=0`
 - **گیت‌ها:** ۴۹/۴۹، بدون شکاف، `RESERVED = 0` · **هیچ گیت اسکیپ‌شده‌ای نمانده** (`G13` فعال شد)
@@ -223,11 +223,11 @@ gh workflow run staging.yml      # یا: از ci.yml با workflow_call
 | `CI-CVE-01` | هیچ سؤالی باز نیست: تصمیم گرفته شد و `G44` اجرایش را قفل کرد (`docs/MuscleParadise/SECURITY-REVIEW-QUEUE.md`) |
 | `CI-CVE-02` | هیچ سؤالی باز نیست: `GITLEAKS_BASELINE_AT` و دو اجرای جدا در `G44` قفل شدند |
 
-### گروه ۱ — تنها بند ساختنیِ باز
+### گروه ۱ — بند ساختنی (بسته شد)
 
-| بند | دقیقاً چه چیزی لازم است |
+| بند | وضعیت |
 |---|---|
-| `MEM-16` (باقی‌مانده) | **سیم‌کشی کش به صفحه**: `Programs.tsx` پس از fetch موفق `saveOffline` کند و در حالت آفلاین `loadOffline`؛ ورودی رمز آفلاین یک‌بار در Settings. کتابخانه و گیت آماده‌اند (`mp-app/studio/src/lib/offlineCache.ts` + `G43`) — مصرف‌کننده نه. ≈۲ ساعت. |
+| `MEM-16` | **بسته شد (۲۰۲۶-۱۲-۱۶ و ۲۰۲۶-۱۲-۲۱):** کش رمزشدهٔ `program` در `Programs.tsx` و `MemberTodayProgram.tsx` (`offlinePrograms.ts`) + ورودی رمز در `Settings.tsx` (`OfflineCachePanel`)؛ کش رمزشدهٔ `attendance` در `MemberCheckin.tsx` (`offlineAttendance.ts`) — شاهد: `evidence/2026-12-16/MEM-16/` و `evidence/2026-12-21/MEM-16/offline-attendance-wiring.md`. |
 
 ### گروه ۳ — سخت‌افزار/حساب واقعی
 

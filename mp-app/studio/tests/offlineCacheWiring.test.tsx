@@ -4,7 +4,9 @@ import { Programs } from "../src/pages/Programs";
 import { Settings } from "../src/pages/Settings";
 import { OfflineCachePanel } from "../src/components/OfflineCachePanel";
 import { MemberTodayProgram } from "../src/components/MemberTodayProgram";
+import { MemberCheckin } from "../src/components/MemberCheckin";
 import { loadMemberProgram, saveMemberProgram } from "../src/lib/offlinePrograms";
+import { loadMyCheckins } from "../src/lib/offlineAttendance";
 import { useAppStore } from "../src/stores/appStore";
 import {
   isOfflineCacheUnlocked,
@@ -322,6 +324,118 @@ describe("MEM-16 — ورودی رمز در تنظیمات", () => {
     expect(await screen.findByText("عضو اول")).toBeTruthy();
     expect(screen.getByText(/از کش رمز آفلاین همین دستگاه/)).toBeTruthy();
     expect(screen.queryByText("عضو دوم")).toBeNull();
+  });
+
+  it("saves the member check-in history encrypted and shows it on network failure", async () => {
+    localStorage.clear();
+    sessionStorage.clear();
+    await unlockOfflineCache("رمز-خوب-کاربر-۹۲");
+    sessionStorage.setItem("mp_token", "member-attendance-token");
+    const history = {
+      items: [
+        {
+          checkin_id: 5,
+          method: "qr",
+          result: "ok",
+          denial_reason: "",
+          checked_in_at: "2026-12-20T08:15:00Z",
+          checked_out_at: null,
+          is_open: true,
+        },
+      ],
+      limit: 10,
+      offset: 0,
+      has_more: false,
+      rule_version: "member-checkin-history-1.0",
+      generated_at: "2026-12-21T10:00:00Z",
+    };
+    const liveFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const raw = input instanceof Request ? input.url : String(input);
+      const path = new URL(raw, window.location.href).pathname;
+      if (path === "/api/v1/membership/me/checkins") {
+        return new Response(JSON.stringify(history), { status: 200 });
+      }
+      return new Response("[]", { status: 200 });
+    });
+    vi.stubGlobal("fetch", liveFetch);
+
+    const first = render(<MemberCheckin />);
+    expect(await screen.findByText(/روش: qr · نتیجه: ok/)).toBeTruthy();
+    await vi.waitFor(async () => {
+      expect((await loadMyCheckins())?.items.length).toBe(1);
+    });
+    const stored = localStorage.getItem("mp-offline-attendance");
+    expect(stored).toBeTruthy();
+    expect(stored).not.toContain("qr");
+    expect(stored).not.toContain("2026-12-20T08:15:00Z");
+    first.unmount();
+
+    vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new TypeError("Failed to fetch"))));
+    render(<MemberCheckin />);
+
+    expect(await screen.findByText(/روش: qr · نتیجه: ok/)).toBeTruthy();
+    expect(screen.getByText(/از کش رمز آفلاین همین دستگاه/)).toBeTruthy();
+  });
+
+  it("does not show the attendance cache of another account or when locked", async () => {
+    localStorage.clear();
+    sessionStorage.clear();
+    await unlockOfflineCache("رمز-خوب-کاربر-۹۲");
+    sessionStorage.setItem("mp_token", "member-attendance-token");
+    const history = {
+      items: [
+        {
+          checkin_id: 5,
+          method: "qr",
+          result: "ok",
+          denial_reason: "",
+          checked_in_at: "2026-12-20T08:15:00Z",
+          checked_out_at: null,
+          is_open: true,
+        },
+      ],
+      limit: 10,
+      offset: 0,
+      has_more: false,
+      rule_version: "member-checkin-history-1.0",
+      generated_at: "2026-12-21T10:00:00Z",
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const raw = input instanceof Request ? input.url : String(input);
+        const path = new URL(raw, window.location.href).pathname;
+        if (path === "/api/v1/membership/me/checkins") {
+          return new Response(JSON.stringify(history), { status: 200 });
+        }
+        return new Response("[]", { status: 200 });
+      }),
+    );
+    const first = render(<MemberCheckin />);
+    expect(await screen.findByText(/روش: qr · نتیجه: ok/)).toBeTruthy();
+    await vi.waitFor(async () => {
+      expect((await loadMyCheckins())?.items.length).toBe(1);
+    });
+    first.unmount();
+
+    // حساب دیگر روی همان دستگاه: نه دادهٔ عضو قبلی، نه خطای بی‌ربط.
+    sessionStorage.setItem("mp_token", "other-account-token");
+    vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new TypeError("Failed to fetch"))));
+    const second = render(<MemberCheckin />);
+    expect(
+      await screen.findByText(/کش آفلاین تاریخچهٔ حضوری ندارد/),
+    ).toBeTruthy();
+    expect(screen.queryByText(/روش: qr/)).toBeNull();
+    second.unmount();
+
+    // کش قفل: راهنما به تنظیمات، بدون دادهٔ حدسی.
+    lockOfflineCache();
+    sessionStorage.setItem("mp_token", "member-attendance-token");
+    render(<MemberCheckin />);
+    expect(
+      await screen.findByText(/کش آفلاین قفل است؛ رمز کش را در «تنظیمات» وارد کنید/),
+    ).toBeTruthy();
+    expect(screen.queryByText(/روش: qr/)).toBeNull();
   });
 
   it("renders the passphrase form inside the Settings page", async () => {

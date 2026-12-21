@@ -1,3 +1,14 @@
+## بک‌لاگ ایده‌ها + سیم‌کشی کش تاریخچهٔ حضور + وضعیت CI (۲۰۲۶-۱۲-۲۱، دور ۳)
+
+```text
+STATE: DONE — ایده‌های باارزش در TODO ثبت شد؛ REF: TODO-LOOP فاز F10 · MEM-16 attendance wired · CI پوش f6fb1dca: فقط pwa00-doc-quality سبز، mp-ci اجرا نشد.
+CHECK: vitest کامل 677 pass / 15 skip (101 فایل) · offlineCacheWiring 9/9 + memberCheckin 4/4 · tsc -b 0 · eslint 0 · docs_gate 0 · knowledge_map 0 · tool_usage_gate 0
+```
+
+- **بک‌لاگ:** `TODO-LOOP-DEVELOPMENT-2026-12-20.md` بخش «فاز F10 — ایده‌های باارزش بعدی» با ۱۳ ردیف اولویت‌دار (شامل ایده‌های تازه: مسیر عضو در PWA مشترک، اجرای CI کامل روی شاخه‌های کاری، صف چک‌این پذیرش، تمرین پشتیبان/بازیابی، گزارش ناهنجاری مالی، ادغام عضو تکراری، چک‌لیست راه‌اندازی، بودجهٔ باندل). وضعیت‌ها باز تا انتخاب مالک.
+- **MEM-16:** سیم‌کشی `program` از قبل کامل بود؛ بخش جامانده `attendance` بود. `offlineAttendance.ts` اضافه شد و `MemberCheckin.tsx` تاریخچهٔ حضور را فقط روی خطای شبکه از کش رمزشدهٔ همان حساب می‌خواند (۴۰۳/۴۰۱/۴۰۴ هرگز). شاهد: `evidence/2026-12-21/MEM-16/offline-attendance-wiring.md`. UI در مرورگر دیده نشد.
+- **CI:** برای `f6fb1dca` فقط `pwa00-doc-quality` اجرا و سبز شد؛ `mp-ci` چون `push` فقط روی `main`/`arena/**` و `pull_request` است برای شاخهٔ `freebuff/*` اجرا نشد و PR بازی هم نیست. شاهد: `evidence/2026-12-21/CI/f6fb1dca-run-status.md`. اقدام بعدی: PR به `main` یا trigger کنترل‌شده.
+
 ## بازبینی ابزارها و تضمین استفاده (۲۰۲۶-۱۲-۲۱، دور ۲)
 
 ```text

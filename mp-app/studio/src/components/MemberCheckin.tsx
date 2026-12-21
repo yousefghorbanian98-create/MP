@@ -31,6 +31,8 @@ import {
   fetchMyCheckins,
   type MyCheckinHistory,
 } from "../lib/api";
+import { isOfflineCacheUnlocked } from "../lib/offlineCache";
+import { loadMyCheckins, saveMyCheckins } from "../lib/offlineAttendance";
 
 type History =
   | { kind: "loading" }
@@ -53,16 +55,64 @@ export function MemberCheckin() {
   const [token, setToken] = useState<string | null>(null);
   const [tokenError, setTokenError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [offlineNote, setOfflineNote] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
+    let alive = true;
     fetchMyCheckins(10, 0, undefined, controller.signal)
-      .then((data) => setHistory({ kind: "ready", data }))
+      .then((data) => {
+        if (!alive) return;
+        setHistory({ kind: "ready", data });
+        setOfflineNote(null);
+        // MEM-16: فقط وقتی کش باز است و فقط به‌صورت رمزشده ذخیره می‌شود؛ خطای
+        // ذخیره نباید نمایش دادهٔ سرور را خراب کند.
+        if (isOfflineCacheUnlocked()) void saveMyCheckins(data).catch(() => {});
+      })
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === "AbortError") return;
-        setHistory({ kind: "error", message: failureMessage(error) });
+        if (!alive) return;
+        // فقط خطای شبکه (status=0) سراغ کش می‌رود؛ ۴۰۳/۴۰۱/۴۰۴ هرگز با کش
+        // دور زده نمی‌شوند.
+        if (!(error instanceof ApiError) || error.status !== 0) {
+          setHistory({ kind: "error", message: failureMessage(error) });
+          return;
+        }
+        if (!isOfflineCacheUnlocked()) {
+          setHistory({
+            kind: "error",
+            message:
+              "اتصال به سرور برقرار نشد و کش آفلاین قفل است؛ رمز کش را در «تنظیمات» وارد کنید.",
+          });
+          return;
+        }
+        void loadMyCheckins()
+          .then((cached) => {
+            if (!alive) return;
+            if (cached) {
+              setHistory({ kind: "ready", data: cached });
+              setOfflineNote(
+                "اتصال به سرور برقرار نشد؛ این تاریخچه از کش رمز آفلاین همین دستگاه خوانده شد.",
+              );
+            } else {
+              setHistory({
+                kind: "error",
+                message: "اتصال به سرور برقرار نشد و کش آفلاین تاریخچهٔ حضوری ندارد.",
+              });
+            }
+          })
+          .catch(() => {
+            if (!alive) return;
+            setHistory({
+              kind: "error",
+              message: "اتصال به سرور برقرار نشد و خواندن کش آفلاین ناموفق بود.",
+            });
+          });
       });
-    return () => controller.abort();
+    return () => {
+      alive = false;
+      controller.abort();
+    };
   }, []);
 
   async function issueToken() {
@@ -126,6 +176,11 @@ export function MemberCheckin() {
 
       <div className="space-y-2">
         <h4 className="text-sm font-semibold">تاریخچهٔ حضور</h4>
+        {offlineNote ? (
+          <p role="status" className="glass-card border border-gold/30 p-4 text-sm text-gold">
+            {offlineNote}
+          </p>
+        ) : null}
         {history.kind === "error" ? (
           <p role="alert" className="text-sm text-danger">
             {history.message}

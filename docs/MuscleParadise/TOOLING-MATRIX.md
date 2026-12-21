@@ -57,7 +57,7 @@
 |---|---|---|
 | ESLint 9 | `cd mp-app/studio && npm run lint` | اجرا شد — ۰ خطا، ۰ هشدار |
 | TypeScript | `cd mp-app/studio && npx tsc -b` | اجرا شد — exit 0 |
-| Vitest | `cd mp-app/studio && npx vitest run` | اجرا شد — ۶۷۴ pass، ۱۵ skip |
+| Vitest | `cd mp-app/studio && npx vitest run` | اجرا شد — ۶۷۷ pass، ۱۵ skip (۱۰۱ فایل pass) |
 | Vite build | `cd mp-app/studio && npm run build` | اجرا شد — exit 0 |
 | axe-core | داخل `tests/a11yRatchetGate.test.tsx` | اجرا شد — baseline total ۰ |
 | ruff | `cd mp-app/backend && /tmp/mpvenv/bin/ruff check --select E,F,W,I,N,UP,B,SIM,DTZ,TRY400,S --ignore E501 .` و `ruff format --check .` | اجرا شد — ۰ |
