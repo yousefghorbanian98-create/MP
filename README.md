@@ -119,22 +119,24 @@
 
 | صفحهٔ استودیو | نقش‌ها | کنترل | endpoint | تست | جزئیات |
 |---|---|---|---|---|---|
-| Analytics | ۴ | ۰ | ۲ | ۰ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-analytics) |
-| Assessment | ۵ | ۲ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-assessment) |
-| Chat | ۶ | ۵ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-chat) |
-| CheckIn | ۶ | ۱ | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-checkin) |
-| Classes | ۵ | ۱ | ۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-classes) |
-| Dashboard | ۶ | ۲ | ۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-dashboard) |
-| Expenses | ۳ | ۹ | ۴ | ۳ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-expenses) |
-| Finance | ۳ | ۲۰ | ۱۲ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-finance) |
+| Analytics | ۴ | ۲ | ۲ | ۰ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-analytics) |
+| Assessment | ۵ | ۴ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-assessment) |
+| Chat | ۶ | ۸ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-chat) |
+| CheckIn | ۶ | ۳ | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-checkin) |
+| Classes | ۵ | ۳ | ۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-classes) |
+| ControlCenter | ۰ | ۲ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-controlcenter) |
+| Dashboard | ۶ | ۴ | ۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-dashboard) |
+| Expenses | ۳ | ۱۱ | ۴ | ۳ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-expenses) |
+| Finance | ۳ | ۲۴ | ۱۲ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-finance) |
+| History | ۵ | ۶ | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-history) |
 | Landing | ۰ | ۰ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-landing) |
 | Login | ۰ | ۳ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-login) |
 | MemberAccount | ۰ | ۴ | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-memberaccount) |
-| Members | ۵ | ۱۰ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-members) |
-| Nutrition | ۵ | ۷ | ۴ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-nutrition) |
-| Programs | ۵ | ۸ | ۶ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-programs) |
-| Settings | ۲ | ۱۲ | ۹ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-settings) |
-| Shop | ۶ | ۳۹ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-shop) |
+| Members | ۵ | ۱۲ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-members) |
+| Nutrition | ۵ | ۱۱ | ۴ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-nutrition) |
+| Programs | ۵ | ۹ | ۶ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-programs) |
+| Settings | ۲ | ۱۴ | ۹ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-settings) |
+| Shop | ۶ | ۴۱ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-shop) |
 
 | ویژگی کلاینت | endpoint | تست | جزئیات |
 |---|---|---|---|
@@ -157,7 +159,7 @@
 | wallet | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-client-feature-wallet) |
 | core | ۱۹ | ۰ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-client-feature-core) |
 
-<sub>ساخته‌شده از کد: ۱۶۷ عملیات API · ۶۵ جدول · ۵۶ دروازه. بازتولید: `python3 scripts/knowledge_map.py` · گیت کهنگی: G55.</sub>
+<sub>ساخته‌شده از کد: ۱۶۸ عملیات API · ۶۵ جدول · ۵۶ دروازه. بازتولید: `python3 scripts/knowledge_map.py` · گیت کهنگی: G55.</sub>
 
 <!-- END:WIRING-TABLE -->
 

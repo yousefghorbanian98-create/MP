@@ -58,6 +58,7 @@ import { parseRialOrThrow } from "../lib/money";
 const asText = (value: string | number | null | undefined): string =>
   value === null || value === undefined ? "" : String(value);
 import { Input, InputNumber, Modal, Select } from "../lib/antdShim";
+import { errorMessage } from "../lib/errors";
 
 const rial = (n: number) => `${fa(n)} ریال`;
 
@@ -104,7 +105,7 @@ export function Shop() {
     ]);
     const [p, c, k, o, g, pr, rq, st] = results;
     if (p.status === "fulfilled") setProducts(p.value);
-    else setLoadError(p.reason instanceof Error ? p.reason.message : "دریافت محصولات ناموفق");
+    else setLoadError(errorMessage(p.reason, "دریافت محصولات ناموفق"));
     if (c.status === "fulfilled") setCategories(c.value);
     if (k.status === "fulfilled") setCart(k.value);
     if (o.status === "fulfilled") setOrders(o.value);
@@ -114,7 +115,7 @@ export function Shop() {
     if (st.status === "fulfilled") setShopStatus(st.value);
     const failed = results.find((r) => r.status === "rejected");
     if (failed && failed.status === "rejected") {
-      const msg = failed.reason instanceof Error ? failed.reason.message : "دریافت داده ناموفق";
+      const msg = errorMessage(failed.reason, "دریافت داده ناموفق");
       toast.error(msg);
     }
     setLoading(false);
@@ -148,7 +149,7 @@ export function Shop() {
       await fn();
       if (okMessage) toast.success(okMessage);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "عملیات ناموفق بود");
+      toast.error(errorMessage(e, "عملیات ناموفق بود"));
     }
   };
 
@@ -623,7 +624,7 @@ function OwnerConsole({
       toast.success(msg);
       await onDone();
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "عملیات ناموفق");
+      toast.error(errorMessage(e, "عملیات ناموفق"));
     }
   };
 
@@ -807,7 +808,7 @@ function AdminRequestForm({
             toast.success("درخواست ثبت شد — منتظر تأیید مالک");
             await onDone();
           } catch (err) {
-            toast.error(err instanceof Error ? err.message : "ثبت درخواست ناموفق");
+            toast.error(errorMessage(err, "ثبت درخواست ناموفق"));
           }
         })();
       }}

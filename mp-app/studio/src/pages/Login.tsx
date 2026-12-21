@@ -7,6 +7,7 @@ import { BrandMark } from "../components/brand/BrandMark";
 import { BrandWordmark } from "../components/brand/BrandWordmark";
 import { useGlassPointer } from "../lib/liquidGlass";
 import { navigateTo } from "../lib/navigation";
+import { errorMessage } from "../lib/errors";
 
 /**
  * ورود با کد یک‌بارمصرف — همان جریان و همان متن‌های آزمون‌شده، با زبان طراحی
@@ -43,7 +44,7 @@ export function Login() {
       setDevCode(import.meta.env.DEV ? result.dev_code ?? null : null);
       setCode("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "ارسال کد ناموفق بود");
+      setError(errorMessage(err, "ارسال کد ناموفق بود"));
     } finally {
       setBusy(false);
     }
@@ -59,7 +60,7 @@ export function Login() {
     try {
       await signIn(phone, code);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "ورود ناموفق بود");
+      setError(errorMessage(err, "ورود ناموفق بود"));
     } finally {
       setBusy(false);
     }

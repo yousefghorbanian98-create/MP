@@ -13,6 +13,7 @@ import { Input, Popconfirm, Select } from "../lib/antdShim";
 import { toLatinDigits } from "../lib/digits";
 import { parseRial } from "../lib/money";
 import { toDate } from "../lib/clock";
+import { errorMessage } from "../lib/errors";
 
 /**
  * Q6 — درگاه پرداخت (پذیرش).
@@ -52,7 +53,7 @@ export function PaymentPanel() {
     try {
       return await fn();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "خطای ناشناخته");
+      setError(errorMessage(e, "خطای ناشناخته"));
       return null;
     } finally {
       busyRef.current = false;

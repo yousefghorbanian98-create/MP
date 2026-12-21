@@ -47,9 +47,6 @@ export function StateView({
   retryLabel = "تلاش مجدد",
   className,
 }: StateViewProps) {
-  const wrap = (node: React.ReactNode) =>
-    className ? <div className={className}>{node}</div> : <>{node}</>;
-
   if (offline) {
     return (
       <div

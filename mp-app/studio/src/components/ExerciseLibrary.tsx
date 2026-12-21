@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { browseExercises, type ExerciseRow } from "../lib/api";
 import { fa } from "../lib/useApi";
+import { errorMessage } from "../lib/errors";
 
 /**
  * G9 — کتابخانهٔ حرکات با تصویر اجرا.
@@ -42,7 +43,7 @@ export function ExerciseLibrary() {
       })
       .catch((e: unknown) => {
         if (e instanceof DOMException && e.name === "AbortError") return;
-        if (alive) setError(e instanceof Error ? e.message : "خطای ناشناخته");
+        if (alive) setError(errorMessage(e, "خطای ناشناخته"));
       })
       .finally(() => {
         if (alive) setLoading(false);

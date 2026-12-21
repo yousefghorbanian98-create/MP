@@ -10,6 +10,7 @@ import {
   type AuditRow,
   type UserRow,
 } from "../lib/adminApi";
+import { errorMessage } from "../lib/errors";
 
 const roleLabels: Record<string, string> = {
   member: "عضو",
@@ -35,7 +36,7 @@ export function RoleManager() {
         setUsers(u);
         setAudit(a);
       })
-      .catch((e) => setError(e instanceof Error ? e.message : "خطا"));
+      .catch((e) => setError(errorMessage(e, "خطا")));
   };
 
   useEffect(() => {
@@ -49,7 +50,7 @@ export function RoleManager() {
       await setUserRole(id, role);
       load();
     } catch (e) {
-      setError(e instanceof AuthError ? e.message : e instanceof Error ? e.message : "خطا");
+      setError(e instanceof AuthError ? e.message : errorMessage(e, "خطا"));
     } finally {
       setBusy(false);
     }

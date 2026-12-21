@@ -17,6 +17,7 @@ import { DeviceSessions } from "../components/DeviceSessions";
 import { OfflineCachePanel } from "../components/OfflineCachePanel";
 import { RoleManager } from "../components/RoleManager";
 import { AuthError, fetchFlags, fetchHealth, putFlag, type FeatureFlagRow, type HealthInfo } from "../lib/api";
+import { errorMessage } from "../lib/errors";
 
 const LABELS: Record<string, { label: string; desc: string }> = {
   face_gate: { label: "گیت تشخیص چهره", desc: "ورود با چهره در کیوسک" },
@@ -69,7 +70,7 @@ export function Settings() {
       await putFlag(row.key, !row.enabled, row.description);
       await load();
     } catch (err) {
-      setError((err as Error).message);
+      setError(errorMessage(err));
     } finally {
       setBusyKey(null);
     }

@@ -108,6 +108,50 @@ def _day_bounds(start: date, end: date) -> tuple[datetime, datetime]:
     return start_local.astimezone(UTC), end_local.astimezone(UTC)
 
 
+def _event_row(
+    *,
+    event_type: str,
+    event_id: int,
+    member_id: int,
+    member_name: str | None,
+    occurred_at: datetime | None,
+    method: str,
+    **extra,
+) -> dict:
+    """یک شکل پاسخ برای هر دو نوع رویداد؛ کلیدهای غایب صریحاً خالی/None می‌مانند."""
+    row = {
+        "event_type": event_type,
+        "id": event_id,
+        "member_id": member_id,
+        "member_name": member_name or "",
+        "occurred_at": _iso_utc(occurred_at) or "",
+        "method": method,
+        "amount_rial": None,
+        "status": None,
+        "reference_id": "",
+        "description": "",
+        "result": None,
+        "denial_reason": "",
+        "checked_out_at": None,
+    }
+    row.update(extra)
+    return row
+
+
+def _scoped(stmt, *, model, occurred, start_utc, end_utc, member_id, method, limit):
+    """فیلتر مشترک هر دو نوع رویداد: بازهٔ تهران، عضو، روش و سقف ردیف."""
+    stmt = (
+        stmt.where(occurred >= start_utc, occurred < end_utc)
+        .order_by(occurred.desc(), model.id.desc())
+        .limit(limit)
+    )
+    if member_id is not None:
+        stmt = stmt.where(model.member_id == member_id)
+    if method is not None:
+        stmt = stmt.where(model.method == method)
+    return stmt
+
+
 def _payment_events(
     db: Session,
     start_utc: datetime,
@@ -118,7 +162,7 @@ def _payment_events(
     limit: int,
 ) -> list[dict]:
     occurred = func.coalesce(Payment.paid_at, Payment.created_at)
-    stmt = (
+    stmt = _scoped(
         select(
             Payment.id,
             Payment.member_id,
@@ -131,31 +175,28 @@ def _payment_events(
             Payment.description,
         )
         .join(Member, Member.id == Payment.member_id)
-        .join(User, User.id == Member.user_id)
-        .where(occurred >= start_utc, occurred < end_utc)
-        .order_by(occurred.desc(), Payment.id.desc())
-        .limit(limit)
+        .join(User, User.id == Member.user_id),
+        model=Payment,
+        occurred=occurred,
+        start_utc=start_utc,
+        end_utc=end_utc,
+        member_id=member_id,
+        method=method,
+        limit=limit,
     )
-    if member_id is not None:
-        stmt = stmt.where(Payment.member_id == member_id)
-    if method is not None:
-        stmt = stmt.where(Payment.method == method)
     return [
-        {
-            "event_type": "payment",
-            "id": pid,
-            "member_id": mid,
-            "member_name": name or "",
-            "occurred_at": _iso_utc(at) or "",
-            "method": pay_method,
-            "amount_rial": amount,
-            "status": status,
-            "reference_id": reference or "",
-            "description": description or "",
-            "result": None,
-            "denial_reason": "",
-            "checked_out_at": None,
-        }
+        _event_row(
+            event_type="payment",
+            event_id=pid,
+            member_id=mid,
+            member_name=name,
+            occurred_at=at,
+            method=pay_method,
+            amount_rial=amount,
+            status=status,
+            reference_id=reference or "",
+            description=description or "",
+        )
         for pid, mid, name, at, amount, pay_method, status, reference, description in db.execute(
             stmt
         ).all()
@@ -171,7 +212,7 @@ def _checkin_events(
     method: str | None,
     limit: int,
 ) -> list[dict]:
-    stmt = (
+    stmt = _scoped(
         select(
             CheckIn.id,
             CheckIn.member_id,
@@ -183,31 +224,27 @@ def _checkin_events(
             CheckIn.checked_out_at,
         )
         .join(Member, Member.id == CheckIn.member_id)
-        .join(User, User.id == Member.user_id)
-        .where(CheckIn.created_at >= start_utc, CheckIn.created_at < end_utc)
-        .order_by(CheckIn.created_at.desc(), CheckIn.id.desc())
-        .limit(limit)
+        .join(User, User.id == Member.user_id),
+        model=CheckIn,
+        occurred=CheckIn.created_at,
+        start_utc=start_utc,
+        end_utc=end_utc,
+        member_id=member_id,
+        method=method,
+        limit=limit,
     )
-    if member_id is not None:
-        stmt = stmt.where(CheckIn.member_id == member_id)
-    if method is not None:
-        stmt = stmt.where(CheckIn.method == method)
     return [
-        {
-            "event_type": "checkin",
-            "id": cid,
-            "member_id": mid,
-            "member_name": name or "",
-            "occurred_at": _iso_utc(created) or "",
-            "method": ck_method,
-            "amount_rial": None,
-            "status": None,
-            "reference_id": "",
-            "description": "",
-            "result": result,
-            "denial_reason": reason or "",
-            "checked_out_at": _iso_utc(checkout),
-        }
+        _event_row(
+            event_type="checkin",
+            event_id=cid,
+            member_id=mid,
+            member_name=name,
+            occurred_at=created,
+            method=ck_method,
+            result=result,
+            denial_reason=reason or "",
+            checked_out_at=_iso_utc(checkout),
+        )
         for cid, mid, name, created, ck_method, result, reason, checkout in db.execute(
             stmt
         ).all()

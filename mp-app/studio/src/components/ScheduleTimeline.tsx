@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { API_BASE, AuthError, ForbiddenError } from "../lib/api";
 import { getAccessToken, sessionFetch } from "../lib/session";
 import { useMotionPreset } from "../lib/motion";
+import { errorMessage } from "../lib/errors";
 
 /**
  * برنامهٔ امروز (M45-c2) — از `GET /classes` واقعی.
@@ -48,7 +49,7 @@ export function ScheduleTimeline() {
       .then(setRows)
       .catch((e: unknown) => {
         if (e instanceof DOMException && e.name === "AbortError") return;
-        setError(e instanceof Error ? e.message : "خطای ناشناخته");
+        setError(errorMessage(e, "خطای ناشناخته"));
       });
     return () => ctrl.abort();
   }, []);

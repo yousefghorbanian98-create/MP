@@ -18,6 +18,7 @@ import {
   rejectReceipt,
   type PaymentRow,
 } from "../lib/api";
+import { errorMessage } from "../lib/errors";
 
 const formatRial = (value: number) => `${value.toLocaleString("fa-IR")} ریال`;
 
@@ -39,7 +40,7 @@ export function ReceiptQueue() {
     return fetchReviewQueue()
       .then((data) => setRows(Array.isArray(data) ? data : []))
       .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : "خطا در خواندن صف بازبینی");
+        setError(errorMessage(err, "خطا در خواندن صف بازبینی"));
         if (err instanceof AuthError) setRows([]);
       })
       .finally(() => setLoading(false));
@@ -58,7 +59,7 @@ export function ReceiptQueue() {
       setResult({ id: row.id, action: "approve", status: String(res?.status ?? "unknown") });
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "تأیید فیش ناموفق بود");
+      setError(errorMessage(err, "تأیید فیش ناموفق بود"));
     } finally {
       setBusyId(null);
     }
@@ -76,7 +77,7 @@ export function ReceiptQueue() {
       setReason("");
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "رد فیش ناموفق بود");
+      setError(errorMessage(err, "رد فیش ناموفق بود"));
     } finally {
       setBusyId(null);
     }

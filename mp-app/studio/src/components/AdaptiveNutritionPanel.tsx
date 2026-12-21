@@ -5,6 +5,7 @@ import { latinDecimal } from "../lib/digits";
 import { fa, useApi } from "../lib/useApi";
 import { JalaliDateField } from "./ui/JalaliDateField";
 import { today } from "../lib/clock";
+import { errorMessage } from "../lib/errors";
 
 /**
  * G3 — تخمین TDEE واقعی و پیشنهاد اصلاح کالری.
@@ -58,7 +59,7 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
         reload();
       }
     } catch (e) {
-      setErr((e as Error).message);
+      setErr(errorMessage(e));
     } finally {
       setBusy(false);
     }

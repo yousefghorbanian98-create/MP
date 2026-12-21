@@ -29,6 +29,7 @@ const titles: Record<string, { title: string; sub: string }> = {
   assessment: { title: "ارزیابی", sub: "اندازه‌گیری‌ها و پروفایل بدنی اعضا" },
   chat: { title: "چت", sub: "گفتگو با اعضا" },
   checkin: { title: "حضور و چک‌این", sub: "نمای زندهٔ ورود اعضا" },
+  classes: { title: "کلاس‌ها", sub: "ظرفیت و رزرو کلاس‌ها" },
   finance: { title: "مالی و پرداخت", sub: "خلاصهٔ مالی، کمیسیون و خروجی CSV" },
   expenses: { title: "هزینه‌ها", sub: "ثبت و ویرایش هزینه‌های باشگاه" },
   history: { title: "تاریخچه", sub: "خط زمانی پرداخت‌ها و ورودها با فیلتر تاریخ" },

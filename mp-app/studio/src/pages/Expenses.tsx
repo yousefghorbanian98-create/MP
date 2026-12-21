@@ -1,5 +1,6 @@
 import { Alert, Button, Input, InputNumber, Modal, Select, Table, Tag, Upload } from "../lib/antdShim";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { useMountEffect } from "../lib/useMountEffect";
 import {
   EXPENSE_CATEGORIES,
   createExpense,
@@ -17,6 +18,7 @@ import { canSeePage, parseRole } from "../lib/roleNav";
 import { StateView } from "../components/StateView";
 import { fa } from "../lib/useApi";
 import { shiftIsoDay, today } from "../lib/clock";
+import { errorMessage } from "../lib/errors";
 
 /**
  * هزینه‌های باشگاه (QF-06) — اجاره، حقوق، تجهیزات و بقیهٔ پول‌های خارج‌شده.
@@ -68,25 +70,24 @@ export function Expenses() {
       return fetchExpenses(start, end)
         .then((data) => setPeriod(data))
         .catch((err: unknown) =>
-          setError(err instanceof Error ? err.message : "خطا در خواندن هزینه‌ها"),
+          setError(errorMessage(err, "خطا در خواندن هزینه‌ها")),
         )
         .finally(() => setLoading(false));
     },
     [from, to],
   );
 
-  useEffect(() => {
+  // یک‌بار در باز شدن صفحه؛ تغییر بازه با دکمهٔ «نمایش دوره» انجام می‌شود.
+  useMountEffect(() => {
     void load(from, to);
-    // یک‌بار در باز شدن صفحه؛ تغییر بازه با دکمهٔ «نمایش دوره» انجام می‌شود.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  });
 
   async function uploadReceipt(id: number, file: File) {
     setError("");
     try {
       await uploadExpenseReceipt(id, file);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "خطای ناشناخته");
+      setError(errorMessage(e, "خطای ناشناخته"));
     }
   }
 
@@ -99,7 +100,7 @@ export function Expenses() {
       // فایل خصوصی است؛ آدرس موقت پس از باز شدن پاک می‌شود.
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "خطای ناشناخته");
+      setError(errorMessage(e, "خطای ناشناخته"));
     }
   }
 
@@ -123,7 +124,7 @@ export function Expenses() {
       setPayee("");
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "ثبت هزینه ناموفق بود");
+      setError(errorMessage(err, "ثبت هزینه ناموفق بود"));
     } finally {
       setBusy(false);
     }
@@ -154,7 +155,7 @@ export function Expenses() {
       setEditReason("");
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "اصلاح هزینه ناموفق بود");
+      setError(errorMessage(err, "اصلاح هزینه ناموفق بود"));
     } finally {
       setBusy(false);
     }
@@ -174,7 +175,7 @@ export function Expenses() {
       setRemoveReason("");
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "حذف هزینه ناموفق بود");
+      setError(errorMessage(err, "حذف هزینه ناموفق بود"));
     } finally {
       setBusy(false);
     }

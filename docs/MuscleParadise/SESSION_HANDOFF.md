@@ -1,3 +1,16 @@
+## پاس unslop روی همهٔ صفحات استودیو (۲۰۲۶-۱۲-۲۱)
+
+```text
+STATE: unslop pass DONE روی ۳۱ فایل صفحات/کامپوننت + سرویس history؛ بازبینی دستی superpowers.
+CHECK: tsc -b 0 · vitest کامل 673/674 (تنها failure نقشهٔ دانش کهنه بود؛ regenerate و knowledgeMapGate 3/3) · build 0 · docs_gate 0 · contrast 0/15 · pytest history 5/5
+```
+
+- ابزارهای واقعاً اجراشده در این نشست: `scripts/quality/slop_scan.py`، `scripts/quality/contrast_audit.py`، `scripts/knowledge_map.py`، `scripts/docs_gate.py`، Playwright + axe-core روی مرورگر واقعی. مهارت‌های `docs/skills/` فقط متن مرجع‌اند و در CI/محصول اجرا نمی‌شوند؛ در پاس‌های قبلی جداگانه به‌عنوان چک‌لیست باز نشده بودند.
+- unslop (۸ اصل §۱۲.۱): `errorMessage` مشترک در `src/lib/errors.ts` جای ۴۲ عبارت تکراری `instanceof Error` در ۳۱ فایل. `useMountEffect` جای ۳ اثر با `eslint-disable` (History/Finance/Expenses). `FilterPill` در History جای ۳ دکمهٔ تکراری. `CHURN_BANDS` و حذف کارت خطای مرده در Analytics. ورودی‌های خام Finance/Chat/Nutrition به `Input`/`TextArea` (کنترل خام HTML در slop_scan: ۲۹→۲۳؛ دو `eslint-disable` باقی‌مانده عمدی‌اند: Members برای deps محتوایی و useApi). `_event_row` و `_scoped` در `history/service.py` جای تکرار دو تابع رویداد. حذف متغیر مردهٔ `wrap` در StateView.
+- باگ واقعی پیدا‌شده در اسکرین‌شات‌ها: تیتر صفحهٔ `/staff/classes` «داشبورد» بود چون `classes` در `titles` در `TopBar.tsx` نبود؛ اضافه شد و اکنون «کلاس‌ها» است.
+- اسکرین‌شات واقعی همهٔ ۱۵ صفحهٔ کارکنان + ورود + `/welcome` با بک‌اند seedشده در `evidence/2026-12-21/pages/` (۱۴۴۰px، بدون سرریز افقی؛ تنها alert واقعی: هشدار مالی دربارهٔ بازگشت بدون تاریخ).
+- مرور کد superpowers به‌صورت دستی توسط عامل اصلی انجام شد؛ subagent مستقل در این محیط در دسترس نیست، پس استقلال بازبینی `BLOCKED` است.
+
 ## فاز ۴/۸ — History / WC-407 / G-04 (۲۰۲۶-۱۲-۲۱)
 
 ```text

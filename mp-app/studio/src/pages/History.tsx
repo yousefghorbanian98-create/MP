@@ -5,7 +5,7 @@
  * قاعده: UI فقط گزینه‌های مجاز نقش را می‌سازد و بازهٔ ممنوع را نمی‌فرستد؛
  * سرور هم مستقلاً ۴۰۳ می‌دهد و پیامش عیناً نمایش داده می‌شود.
  */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { StateView } from "../components/StateView";
 import { JalaliDateField } from "../components/ui/JalaliDateField";
 import { Input } from "../lib/antdShim";
@@ -26,6 +26,8 @@ import {
 } from "../lib/historyPolicy";
 import { canSeePage, parseRole } from "../lib/roleNav";
 import { fa } from "../lib/useApi";
+import { errorMessage } from "../lib/errors";
+import { useMountEffect } from "../lib/useMountEffect";
 
 const PAYMENT_STATUS_LABELS: Record<string, string> = {
   pending: "در انتظار",
@@ -44,6 +46,29 @@ const rial = (amount: number | null): string =>
 /** تاریخ سرور `YYYY-MM-DD` است؛ ظهر UTC تا مرز روز در منطقهٔ محلی جابه‌جا نشود. */
 const persianDay = (isoDay: string): string =>
   formatShopDate(`${isoDay}T12:00:00Z`);
+
+function FilterPill({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`focus-ring rounded-xl px-3 py-1.5 text-xs ${
+        active ? "bg-primary/20 text-ink ring-1 ring-primary/40" : "bg-surface/70 text-ink-dim"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
 
 function HistoryRow({ event }: { event: HistoryEvent }) {
   const isPayment = event.event_type === "payment";
@@ -116,7 +141,7 @@ export function History() {
         });
         setData(res);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "دریافت تاریخچه ناموفق بود");
+        setError(errorMessage(err, "دریافت تاریخچه ناموفق بود"));
       } finally {
         setLoading(false);
       }
@@ -124,11 +149,10 @@ export function History() {
     [policy],
   );
 
-  useEffect(() => {
+  // بارگذاری اولیه یک‌بار؛ درخواست‌های بعدی با دکمه/فیلتر انجام می‌شود.
+  useMountEffect(() => {
     if (pageAllowed) void run(filters);
-    // بارگذاری اولیه یک‌بار؛ درخواست‌های بعدی با دکمه/فیلتر انجام می‌شود.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  });
 
   if (!pageAllowed) {
     return (
@@ -202,49 +226,28 @@ export function History() {
         <div className="flex flex-wrap items-end gap-3">
           <div className="flex flex-wrap gap-1" role="group" aria-label="نوع رویداد">
             {eventButtons.map((item) => (
-              <button
+              <FilterPill
                 key={item.id}
-                type="button"
-                aria-pressed={filters.eventType === item.id}
+                active={filters.eventType === item.id}
                 onClick={() => selectEvent(item.id)}
-                className={`focus-ring rounded-xl px-3 py-1.5 text-xs ${
-                  filters.eventType === item.id
-                    ? "bg-primary/20 text-ink ring-1 ring-primary/40"
-                    : "bg-surface/70 text-ink-dim"
-                }`}
               >
                 {item.label}
-              </button>
+              </FilterPill>
             ))}
           </div>
 
           <div className="flex flex-wrap gap-1" role="group" aria-label="روش">
-            <button
-              type="button"
-              aria-pressed={filters.method === ""}
-              onClick={() => setFilters((prev) => ({ ...prev, method: "" }))}
-              className={`focus-ring rounded-xl px-3 py-1.5 text-xs ${
-                filters.method === ""
-                  ? "bg-primary/20 text-ink ring-1 ring-primary/40"
-                  : "bg-surface/70 text-ink-dim"
-              }`}
-            >
+            <FilterPill active={filters.method === ""} onClick={() => setFilters((prev) => ({ ...prev, method: "" }))}>
               همه روش‌ها
-            </button>
+            </FilterPill>
             {methodOptions.map((method) => (
-              <button
+              <FilterPill
                 key={method}
-                type="button"
-                aria-pressed={filters.method === method}
+                active={filters.method === method}
                 onClick={() => setFilters((prev) => ({ ...prev, method }))}
-                className={`focus-ring rounded-xl px-3 py-1.5 text-xs ${
-                  filters.method === method
-                    ? "bg-primary/20 text-ink ring-1 ring-primary/40"
-                    : "bg-surface/70 text-ink-dim"
-                }`}
               >
                 {methodLabel(method)}
-              </button>
+              </FilterPill>
             ))}
           </div>
 

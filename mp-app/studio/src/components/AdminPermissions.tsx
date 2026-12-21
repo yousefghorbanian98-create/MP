@@ -21,6 +21,7 @@ import {
   type UserRow,
 } from "../lib/adminApi";
 import { toDate } from "../lib/clock";
+import { errorMessage } from "../lib/errors";
 
 const STATUS_LABEL: Record<PermissionGrant["status"], { label: string; color: string }> = {
   active: { label: "فعال", color: "green" },
@@ -67,7 +68,7 @@ export function AdminPermissions() {
         setSelectedUserId((current) => current ?? u.find((row) => row.role !== "super_admin")?.id ?? null);
       })
       .catch((err: unknown) => {
-        const message = err instanceof Error ? err.message : "خطا در خواندن دادهٔ مدیریتی";
+        const message = errorMessage(err, "خطا در خواندن دادهٔ مدیریتی");
         if (err instanceof AuthError) setError(message);
         else if (message.includes("اجازه")) setForbidden(true);
         else setError(message);
@@ -78,7 +79,7 @@ export function AdminPermissions() {
   const loadGrants = useCallback((userId: number) => {
     return fetchPermissionGrants(userId)
       .then(setGrants)
-      .catch((err: unknown) => setError(err instanceof Error ? err.message : "خطا"));
+      .catch((err: unknown) => setError(errorMessage(err, "خطا")));
   }, []);
 
   useEffect(() => {
@@ -100,7 +101,7 @@ export function AdminPermissions() {
       await loadGrants(selectedUserId);
       setPermission(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "اعطای مجوز ناموفق بود");
+      setError(errorMessage(err, "اعطای مجوز ناموفق بود"));
     } finally {
       setBusy(false);
     }
@@ -113,7 +114,7 @@ export function AdminPermissions() {
       await revokePermission(row.id);
       await loadGrants(row.user_id);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "سلب مجوز ناموفق بود");
+      setError(errorMessage(err, "سلب مجوز ناموفق بود"));
     } finally {
       setBusy(false);
     }

@@ -13,6 +13,8 @@ import { fa } from "../lib/useApi";
 import { toDate } from "../lib/clock";
 import { StateView } from "../components/StateView";
 import { canSeePage, parseRole } from "../lib/roleNav";
+import { Input, TextArea } from "../lib/antdShim";
+import { errorMessage } from "../lib/errors";
 
 /**
  * G8 — چت مربی–شاگرد.
@@ -56,7 +58,7 @@ export function Chat() {
       setConversations(rows);
       setActiveId((cur) => cur ?? rows[0]?.id ?? null);
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     } finally {
       setLoading(false);
     }
@@ -72,7 +74,7 @@ export function Chat() {
       setMessages(data.messages);
       setUnread(data.unread_count);
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     }
   }, []);
 
@@ -104,7 +106,7 @@ export function Chat() {
       setActiveId(conv.id);
       setNotice("گفتگوی جدید ساخته شد.");
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     }
   }
 
@@ -121,7 +123,7 @@ export function Chat() {
       void loadConversations();
     } catch (e) {
       // متن پاک نمی‌شود — کاربر نباید چیزی را از دست بدهد
-      setError((e as Error).message);
+      setError(errorMessage(e));
     } finally {
       setSending(false);
     }
@@ -135,7 +137,7 @@ export function Chat() {
       setNotice(`${fa(res.marked_read)} پیام خوانده‌شده علامت خورد.`);
       await loadMessages(activeId);
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     }
   }
 
@@ -160,7 +162,7 @@ export function Chat() {
         </div>
 
         <div className="flex gap-1">
-          <input
+          <Input
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="موضوع گفتگوی جدید"
@@ -256,7 +258,7 @@ export function Chat() {
             </div>
 
             <div className="flex gap-2 border-t border-white/10 pt-2">
-              <textarea
+              <TextArea
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={(e) => {

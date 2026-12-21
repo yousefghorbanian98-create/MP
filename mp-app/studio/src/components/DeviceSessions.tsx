@@ -17,6 +17,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AuthError, fetchSessions, revokeSession, type DeviceSession } from "../lib/api";
 import { formatShopDateTimeOr } from "../lib/format";
+import { errorMessage } from "../lib/errors";
 
 /** تاریخ‌ها مثل بقیهٔ پوستهٔ عضو به تقویم فارسی و وقت تهران می‌آیند. */
 function stamp(iso: string | null): string {
@@ -43,7 +44,7 @@ export function DeviceSessions() {
         setNeedsSession(true);
         setSessions([]);
       }
-      setError(err instanceof Error ? err.message : "دریافت دستگاه‌ها ناموفق بود");
+      setError(errorMessage(err, "دریافت دستگاه‌ها ناموفق بود"));
     } finally {
       setLoading(false);
     }
@@ -60,7 +61,7 @@ export function DeviceSessions() {
       await revokeSession(row.id);
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "ابطال نشست ناموفق بود");
+      setError(errorMessage(err, "ابطال نشست ناموفق بود"));
     } finally {
       setBusyId(null);
     }

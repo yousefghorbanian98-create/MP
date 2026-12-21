@@ -14,6 +14,7 @@ import { fa } from "../lib/useApi";
 import { toDate } from "../lib/clock";
 import { StateView } from "../components/StateView";
 import { canSeePage, parseRole } from "../lib/roleNav";
+import { errorMessage } from "../lib/errors";
 
 /**
  * STAFF-04 (PWA-43) — کلاس‌ها و حضور برای کارکنان، همه از سرور.
@@ -66,7 +67,7 @@ export function Classes() {
       setBookingResult({ classId, result });
       classes.reload();
     } catch (e) {
-      setBookingError({ classId, message: (e as Error).message });
+      setBookingError({ classId, message: errorMessage(e) });
     } finally {
       setBusyClass(null);
     }

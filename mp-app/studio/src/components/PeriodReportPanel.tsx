@@ -7,6 +7,7 @@ import { colorWithAlpha, designTokens } from "../lib/designTokens";
 import { JalaliDateField } from "./ui/JalaliDateField";
 import { fa } from "../lib/useApi";
 import { useMotionPreset } from "../lib/motion";
+import { errorMessage } from "../lib/errors";
 
 const { color, typography, radius } = designTokens;
 
@@ -46,7 +47,7 @@ export function PeriodReportPanel() {
       .catch((e: unknown) => {
         if (e instanceof DOMException && e.name === "AbortError") return;
         setReport(null);
-        setError(e instanceof Error ? e.message : "خطای ناشناخته");
+        setError(errorMessage(e, "خطای ناشناخته"));
       })
       .finally(() => setLoading(false));
     return () => ctrl.abort();

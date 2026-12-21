@@ -9,8 +9,9 @@ import { canSeePage, parseRole } from "../lib/roleNav";
 import { useAppStore } from "../stores/appStore";
 import { fa, useApi } from "../lib/useApi";
 import { JalaliDateField } from "../components/ui/JalaliDateField";
-import { Select } from "../lib/antdShim";
+import { Input, Select } from "../lib/antdShim";
 import { today } from "../lib/clock";
+import { errorMessage } from "../lib/errors";
 
 /**
  * G5 — تغذیه: جستجوی جدول غذایی واقعی، ثبت وعده، جمع روزانه.
@@ -68,7 +69,7 @@ export function Nutrition() {
       setResults(rows);
       if (rows.length === 0) setSearchError(`«${q}» در جدول غذایی نیست.`);
     } catch (e) {
-      setSearchError((e as Error).message);
+      setSearchError(errorMessage(e));
     } finally {
       setSearching(false);
     }
@@ -105,7 +106,7 @@ export function Nutrition() {
         reload();
       }
     } catch (e) {
-      setErr((e as Error).message);
+      setErr(errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -242,7 +243,7 @@ export function Nutrition() {
         )}
 
         <div className="flex flex-wrap gap-2">
-          <input
+          <Input
             value={query}
             onChange={(e) => setQuery(toLatinDigits(e.target.value))}
             onKeyDown={(e) => {
@@ -298,11 +299,11 @@ export function Nutrition() {
           </div>
           <label className="text-xs text-ink-dim">
             وزن (گرم)
-            <input
+            <Input
               value={grams}
               onChange={(e) => setGrams(latinDecimal(e.target.value))}
               inputMode="decimal"
-              className="focus-ring mt-1 block w-24 rounded-lg bg-surface/70 px-3 py-2 text-sm"
+              className="focus-ring mt-1 block !w-24"
             />
           </label>
           <button

@@ -9,6 +9,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AuthError } from "./api";
+import { errorMessage } from "./errors";
 
 export interface ApiState<T> {
   data: T | null;
@@ -48,7 +49,7 @@ export function useApi<T>(
           setNeedsSession(true);
           setData(null);
         }
-        setError(e instanceof Error ? e.message : "خطای ناشناخته");
+        setError(errorMessage(e));
       })
       .finally(() => {
         if (alive) setLoading(false);

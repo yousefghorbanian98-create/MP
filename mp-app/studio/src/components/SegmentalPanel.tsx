@@ -7,6 +7,7 @@ import {
 } from "../lib/api";
 import { fa } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
+import { errorMessage } from "../lib/errors";
 
 /**
  * M54-c1 — آنالیز سگمنتال آنتروپومتریک.
@@ -83,7 +84,7 @@ export function SegmentalPanel() {
     try {
       setReport(await fetchSegmentalReport(selectedMemberId));
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     } finally {
       setLoading(false);
     }
@@ -127,7 +128,7 @@ export function SegmentalPanel() {
       setNotice("اندازه‌گیری ثبت شد.");
       await load();
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     } finally {
       setSaving(false);
     }

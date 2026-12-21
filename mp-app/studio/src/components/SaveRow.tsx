@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { errorMessage } from "../lib/errors";
 
 export type SaveResult = {
   kind: "success" | "error" | "info";
@@ -58,7 +59,7 @@ export function SaveRow({
       if (!controlledResult) setInternalResult({ kind: "success", message: "ذخیره شد." });
     } catch (e) {
       if (!controlledResult) {
-        const msg = e instanceof Error ? e.message : "ذخیره نشد.";
+        const msg = errorMessage(e, "ذخیره نشد.");
         setInternalResult({ kind: "error", message: msg });
       }
     } finally {

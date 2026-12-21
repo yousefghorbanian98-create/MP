@@ -18,6 +18,7 @@ import { useAppStore } from "../stores/appStore";
 import { StateView } from "../components/StateView";
 import { parseRole } from "../lib/roleNav";
 import { navigateToPage } from "../lib/navigation";
+import { errorMessage } from "../lib/errors";
 
 /** اعضا + پنل جزئیات با ورود/خروج انیمیشنی (AnimatePresence). */
 const genderTabs = [
@@ -46,7 +47,7 @@ export function Members() {
         `برنامهٔ #${p.id} به‌صورت draft ساخته شد (موتور ${p.engine_version}) — برای تأیید به صفحهٔ برنامه‌ها بروید.`,
       );
     } catch (e) {
-      setGenError((e as Error).message);
+      setGenError(errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -115,7 +116,7 @@ export function Members() {
       reloadSummary();
     } catch (e) {
       setSaveState("error");
-      setSaveError((e as Error).message);
+      setSaveError(errorMessage(e));
     }
   }
 

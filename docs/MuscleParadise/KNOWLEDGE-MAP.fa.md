@@ -6,7 +6,7 @@
 
 ## ۰) در یک نگاه
 
-در این مخزن: **۱۶۷ عملیات API** در **۱۴۵ مسیر**، **۱۶ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۶ دروازهٔ کیفیت** و **۳۳۰ فایل تست** (استودیو ۹۹ · کلاینت ۳۰ · بک‌اند ۲۰۱).
+در این مخزن: **۱۶۸ عملیات API** در **۱۴۶ مسیر**، **۱۸ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۶ دروازهٔ کیفیت** و **۳۳۴ فایل تست** (استودیو ۱۰۲ · کلاینت ۳۰ · بک‌اند ۲۰۲).
 
 ### مسیرهای پیشنهادی خواندن
 
@@ -37,7 +37,7 @@
 
 ## ۲) قرارداد API
 
-منبع: `mp-app/backend/api/routes.json` — ۱۶۷ عملیات در ۲۳ روتر. ستون «نگهبان» یعنی چه چیزی درخواست را رد می‌کند (پنهان‌کردن دکمه در UI امنیت نیست؛ لایهٔ واقعی همین است).
+منبع: `mp-app/backend/api/routes.json` — ۱۶۸ عملیات در ۲۴ روتر. ستون «نگهبان» یعنی چه چیزی درخواست را رد می‌کند (پنهان‌کردن دکمه در UI امنیت نیست؛ لایهٔ واقعی همین است).
 
 ### ۲-الف) گروه‌ها
 
@@ -54,6 +54,7 @@
 | `expenses` | ۶ | [`mp-app/backend/modules/expenses/router.py`](../../mp-app/backend/modules/expenses/router.py) |
 | `face-id` | ۱۰ | [`mp-app/backend/modules/face_id/router.py`](../../mp-app/backend/modules/face_id/router.py) |
 | `health` | ۳ | [`mp-app/backend/api/v1/monitoring.py`](../../mp-app/backend/api/v1/monitoring.py) |
+| `history` | ۱ | [`mp-app/backend/modules/history/router.py`](../../mp-app/backend/modules/history/router.py) |
 | `library` | ۲ | [`mp-app/backend/modules/exercises/router.py`](../../mp-app/backend/modules/exercises/router.py) |
 | `members` | ۱۳ | [`mp-app/backend/modules/membership/router.py`](../../mp-app/backend/modules/membership/router.py) |
 | `notifications` | ۴ | [`mp-app/backend/modules/notification/router.py`](../../mp-app/backend/modules/notification/router.py) |
@@ -144,6 +145,7 @@
 | `GET` | `/api/v1/finance/reports/schedule` | grant:finance.read, permission | manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/finance/reports/schedule/{job_key}/run` | grant:finance.write, permission | manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `GET` | `/api/v1/health/ready` | عمومی | member, coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
+| `GET` | `/api/v1/history` | permission | coach, reception, manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/library/exercises` | permission | member, coach, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `GET` | `/api/v1/library/exercises/{exercise_id}` | permission | member, coach, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `GET` | `/api/v1/members` | permission | coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
@@ -246,22 +248,24 @@
 
 | صفحه | فایل | نقش‌ها | کنترل | endpoint | تست |
 |---|---|---|---|---|---|
-| [Analytics](#surf-studio-page-analytics) | `Analytics.tsx` | ۴ | ۰ | ۲ | ۰ |
-| [Assessment](#surf-studio-page-assessment) | `Assessment.tsx` | ۵ | ۲ | ۴ | ۱ |
-| [Chat](#surf-studio-page-chat) | `Chat.tsx` | ۶ | ۵ | ۴ | ۱ |
-| [CheckIn](#surf-studio-page-checkin) | `CheckIn.tsx` | ۶ | ۱ | ۱ | ۱ |
-| [Classes](#surf-studio-page-classes) | `Classes.tsx` | ۵ | ۱ | ۳ | ۱ |
-| [Dashboard](#surf-studio-page-dashboard) | `Dashboard.tsx` | ۶ | ۲ | ۳ | ۱ |
-| [Expenses](#surf-studio-page-expenses) | `Expenses.tsx` | ۳ | ۹ | ۴ | ۳ |
-| [Finance](#surf-studio-page-finance) | `Finance.tsx` | ۳ | ۲۰ | ۱۲ | ۱ |
+| [Analytics](#surf-studio-page-analytics) | `Analytics.tsx` | ۴ | ۲ | ۲ | ۰ |
+| [Assessment](#surf-studio-page-assessment) | `Assessment.tsx` | ۵ | ۴ | ۴ | ۱ |
+| [Chat](#surf-studio-page-chat) | `Chat.tsx` | ۶ | ۸ | ۴ | ۱ |
+| [CheckIn](#surf-studio-page-checkin) | `CheckIn.tsx` | ۶ | ۳ | ۱ | ۱ |
+| [Classes](#surf-studio-page-classes) | `Classes.tsx` | ۵ | ۳ | ۳ | ۱ |
+| [ControlCenter](#surf-studio-page-controlcenter) | `ControlCenter.tsx` | ۰ | ۲ | ۰ | ۱ |
+| [Dashboard](#surf-studio-page-dashboard) | `Dashboard.tsx` | ۶ | ۴ | ۳ | ۱ |
+| [Expenses](#surf-studio-page-expenses) | `Expenses.tsx` | ۳ | ۱۱ | ۴ | ۳ |
+| [Finance](#surf-studio-page-finance) | `Finance.tsx` | ۳ | ۲۴ | ۱۲ | ۱ |
+| [History](#surf-studio-page-history) | `History.tsx` | ۵ | ۶ | ۱ | ۱ |
 | [Landing](#surf-studio-page-landing) | `Landing.tsx` | ۰ | ۰ | ۰ | ۱ |
 | [Login](#surf-studio-page-login) | `Login.tsx` | ۰ | ۳ | ۰ | ۱ |
 | [MemberAccount](#surf-studio-page-memberaccount) | `MemberAccount.tsx` | ۰ | ۴ | ۱ | ۱ |
-| [Members](#surf-studio-page-members) | `Members.tsx` | ۵ | ۱۰ | ۴ | ۱ |
-| [Nutrition](#surf-studio-page-nutrition) | `Nutrition.tsx` | ۵ | ۷ | ۴ | ۲ |
-| [Programs](#surf-studio-page-programs) | `Programs.tsx` | ۵ | ۸ | ۶ | ۲ |
-| [Settings](#surf-studio-page-settings) | `Settings.tsx` | ۲ | ۱۲ | ۹ | ۲ |
-| [Shop](#surf-studio-page-shop) | `Shop.tsx` | ۶ | ۳۹ | ۰ | ۱ |
+| [Members](#surf-studio-page-members) | `Members.tsx` | ۵ | ۱۲ | ۴ | ۱ |
+| [Nutrition](#surf-studio-page-nutrition) | `Nutrition.tsx` | ۵ | ۱۱ | ۴ | ۲ |
+| [Programs](#surf-studio-page-programs) | `Programs.tsx` | ۵ | ۹ | ۶ | ۲ |
+| [Settings](#surf-studio-page-settings) | `Settings.tsx` | ۲ | ۱۴ | ۹ | ۲ |
+| [Shop](#surf-studio-page-shop) | `Shop.tsx` | ۶ | ۴۱ | ۰ | ۱ |
 
 <a id="surf-studio-page-analytics"></a>
 
@@ -270,7 +274,7 @@
 - فایل: [`mp-app/studio/src/pages/Analytics.tsx](../../mp-app/studio/src/pages/Analytics.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`
 - چرا این نقش‌ها: تحلیل عملکرد؛ پذیرش داده‌ای برای تحلیل ندارد
-- کنترل‌ها: — (فقط نمایش)
+- کنترل‌ها: ۲ دکمه
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
@@ -286,7 +290,7 @@
 - فایل: [`mp-app/studio/src/pages/Assessment.tsx](../../mp-app/studio/src/pages/Assessment.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `member`
 - چرا این نقش‌ها: ارزیابی خودِ عضو مجاز است
-- کنترل‌ها: ۲ دکمه
+- کنترل‌ها: ۴ دکمه
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
@@ -304,7 +308,7 @@
 - فایل: [`mp-app/studio/src/pages/Chat.tsx](../../mp-app/studio/src/pages/Chat.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`, `member`
 - چرا این نقش‌ها: چت برای همهٔ نقش‌ها باز است
-- کنترل‌ها: ۵ دکمه
+- کنترل‌ها: ۷ دکمه · ۱ ورودی
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
@@ -322,7 +326,7 @@
 - فایل: [`mp-app/studio/src/pages/CheckIn.tsx](../../mp-app/studio/src/pages/CheckIn.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`, `member`
 - چرا این نقش‌ها: حضور برای همه
-- کنترل‌ها: ۱ دکمه
+- کنترل‌ها: ۳ دکمه
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
@@ -337,7 +341,7 @@
 - فایل: [`mp-app/studio/src/pages/Classes.tsx](../../mp-app/studio/src/pages/Classes.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`
 - چرا این نقش‌ها: ظرفیت و رزرو کلاس دادهٔ عملیاتی کارکنان است؛ نقش member به اپ عضو هدایت می‌شود
-- کنترل‌ها: ۱ ورودی
+- کنترل‌ها: ۲ دکمه · ۱ ورودی
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
@@ -347,6 +351,16 @@
 
 - تست‌ها: [`staffClassesGate.test.tsx`](../../mp-app/studio/tests/staffClassesGate.test.tsx)
 
+<a id="surf-studio-page-controlcenter"></a>
+
+### ControlCenter
+
+- فایل: [`mp-app/studio/src/pages/ControlCenter.tsx](../../mp-app/studio/src/pages/ControlCenter.tsx)
+- کنترل‌ها: ۲ دکمه
+- endpoint: — (بدون فراخوانی سرور)
+
+- تست‌ها: [`controlCenter.test.tsx`](../../mp-app/studio/tests/controlCenter.test.tsx)
+
 <a id="surf-studio-page-dashboard"></a>
 
 ### Dashboard
@@ -354,7 +368,7 @@
 - فایل: [`mp-app/studio/src/pages/Dashboard.tsx](../../mp-app/studio/src/pages/Dashboard.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`, `member`
 - چرا این نقش‌ها: خلاصهٔ روز برای همه
-- کنترل‌ها: ۲ دکمه
+- کنترل‌ها: ۴ دکمه
 - دکمه‌ها: «تلاش دوباره»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -372,7 +386,7 @@
 - فایل: [`mp-app/studio/src/pages/Expenses.tsx](../../mp-app/studio/src/pages/Expenses.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`
 - چرا این نقش‌ها: هزینه‌ها سود/زیان باشگاه را می‌سازند؛ reception/coach/member رد می‌شوند (finance.read سرور)
-- کنترل‌ها: ۴ ورودی · ۲ عددی · ۱ انتخابی · ۲ دیالوگ
+- کنترل‌ها: ۲ دکمه · ۴ ورودی · ۲ عددی · ۱ انتخابی · ۲ دیالوگ
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
@@ -390,7 +404,7 @@
 - فایل: [`mp-app/studio/src/pages/Finance.tsx](../../mp-app/studio/src/pages/Finance.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`
 - چرا این نقش‌ها: درآمد باشگاه و CSV همهٔ پرداخت‌ها — reception/coach/member رد می‌شوند (rbac DENIES)
-- کنترل‌ها: ۱۰ دکمه · ۶ ورودی · ۲ انتخابی · ۲ دیالوگ
+- کنترل‌ها: ۱۲ دکمه · ۸ ورودی · ۲ انتخابی · ۲ دیالوگ
 - دکمه‌ها: «خلاصهٔ مالی» · «دانلود CSV حسابداری» · «محاسبه» · «بازگشت وجه» · «پاک کردن»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -409,6 +423,21 @@
 | `GET` | `/api/v1/payments/ledger/*` | permission | member, reception, manager, admin, super_admin |
 
 - تست‌ها: [`financePage.test.tsx`](../../mp-app/studio/tests/financePage.test.tsx)
+
+<a id="surf-studio-page-history"></a>
+
+### History
+
+- فایل: [`mp-app/studio/src/pages/History.tsx](../../mp-app/studio/src/pages/History.tsx)
+- نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`
+- چرا این نقش‌ها: تاریخچهٔ پرداخت/حضور برای نقش‌های عملیاتی با بازهٔ محدود؛ عضو و مهمان نه
+- کنترل‌ها: ۵ دکمه · ۱ ورودی
+
+| متد | مسیر | نگهبان | نقش‌ها |
+|---|---|---|---|
+| `GET` | `/api/v1/history` | permission | coach, reception, manager, admin, super_admin |
+
+- تست‌ها: [`historyPage.test.tsx`](../../mp-app/studio/tests/historyPage.test.tsx)
 
 <a id="surf-studio-page-landing"></a>
 
@@ -451,7 +480,7 @@
 - فایل: [`mp-app/studio/src/pages/Members.tsx](../../mp-app/studio/src/pages/Members.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`
 - چرا این نقش‌ها: عضو عادی فهرست اعضا را نمی‌بیند
-- کنترل‌ها: ۶ دکمه · ۲ ورودی · ۱ عددی · ۱ انتخابی
+- کنترل‌ها: ۸ دکمه · ۲ ورودی · ۱ عددی · ۱ انتخابی
 - دکمه‌ها: «تلاش دوباره»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -470,7 +499,7 @@
 - فایل: [`mp-app/studio/src/pages/Nutrition.tsx](../../mp-app/studio/src/pages/Nutrition.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `member`
 - چرا این نقش‌ها: عضو برنامهٔ غذایی خودش
-- کنترل‌ها: ۶ دکمه · ۱ انتخابی
+- کنترل‌ها: ۸ دکمه · ۲ ورودی · ۱ انتخابی
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
@@ -488,8 +517,7 @@
 - فایل: [`mp-app/studio/src/pages/Programs.tsx](../../mp-app/studio/src/pages/Programs.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `member`
 - چرا این نقش‌ها: عضو برنامهٔ خودش را می‌بیند
-- کنترل‌ها: ۷ دکمه · ۱ دیالوگ
-- دکمه‌ها: «تلاش دوباره»
+- کنترل‌ها: ۸ دکمه · ۱ دیالوگ
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
@@ -509,7 +537,7 @@
 - فایل: [`mp-app/studio/src/pages/Settings.tsx](../../mp-app/studio/src/pages/Settings.tsx)
 - نقش‌ها: `super_admin`, `admin`
 - چرا این نقش‌ها: تنظیمات و نقش‌ها — manager/coach/reception/member نمی‌بینند
-- کنترل‌ها: ۸ دکمه · ۴ انتخابی
+- کنترل‌ها: ۱۰ دکمه · ۴ انتخابی
 - دکمه‌ها: «قفل کردن کش آفلاین»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -533,7 +561,7 @@
 - فایل: [`mp-app/studio/src/pages/Shop.tsx](../../mp-app/studio/src/pages/Shop.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`, `member`
 - چرا این نقش‌ها: فروشگاه برای همه باز است؛ تب‌ها داخلش گیت می‌شوند
-- کنترل‌ها: ۱۹ دکمه · ۹ ورودی · ۵ عددی · ۵ انتخابی · ۱ دیالوگ
+- کنترل‌ها: ۲۱ دکمه · ۹ ورودی · ۵ عددی · ۵ انتخابی · ۱ دیالوگ
 - دکمه‌ها: «ساخت محصول» · «ثبت / به‌روزرسانی قیمت» · «ثبت درگاه» · «ارسال برای تأیید» · «انصراف»
 - endpoint: — (بدون فراخوانی سرور)
 

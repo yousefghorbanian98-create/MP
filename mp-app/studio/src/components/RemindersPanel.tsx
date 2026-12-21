@@ -7,6 +7,7 @@ type RemindersView = Omit<RemindersReport, "thresholds"> & {
 };
 import { fa } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
+import { errorMessage } from "../lib/errors";
 
 /**
  * G11 — یادآوری‌های عضو.
@@ -47,7 +48,7 @@ export function RemindersPanel() {
         thresholds: data.thresholds ?? null,
       });
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     } finally {
       setLoading(false);
     }

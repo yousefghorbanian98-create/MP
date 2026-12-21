@@ -1,13 +1,13 @@
 {
   "counts": {
     "client_features": 18,
-    "contract_paths": 145,
+    "contract_paths": 146,
     "gates": 56,
-    "modules": 23,
-    "operations": 167,
-    "studio_pages": 16,
+    "modules": 24,
+    "operations": 168,
+    "studio_pages": 18,
     "tables": 65,
-    "test_files": 330
+    "test_files": 334
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
@@ -92,6 +92,9 @@
     ],
     "GET /api/v1/finance/reports/period": [
       "studio-page:Finance"
+    ],
+    "GET /api/v1/history": [
+      "studio-page:History"
     ],
     "GET /api/v1/members/*": [
       "studio-page:Members"
@@ -2530,6 +2533,33 @@
       "scopes": [],
       "tags": [
         "health"
+      ]
+    },
+    {
+      "always_roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "operationId": "list_history_api_v1_history_get",
+      "path": "/api/v1/history",
+      "roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "scopes": [],
+      "tags": [
+        "history"
       ]
     },
     {
@@ -4988,9 +5018,9 @@
     {
       "anchor": "surf-studio-page-analytics",
       "buttons": [],
-      "control_total": 0,
+      "control_total": 2,
       "controls": {
-        "buttons": 0,
+        "buttons": 2,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -5042,9 +5072,9 @@
     {
       "anchor": "surf-studio-page-assessment",
       "buttons": [],
-      "control_total": 2,
+      "control_total": 4,
       "controls": {
-        "buttons": 2,
+        "buttons": 4,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -5136,10 +5166,10 @@
     {
       "anchor": "surf-studio-page-chat",
       "buttons": [],
-      "control_total": 5,
+      "control_total": 8,
       "controls": {
-        "buttons": 5,
-        "inputs": 0,
+        "buttons": 7,
+        "inputs": 1,
         "modals": 0,
         "numbers": 0,
         "selects": 0
@@ -5230,9 +5260,9 @@
     {
       "anchor": "surf-studio-page-checkin",
       "buttons": [],
-      "control_total": 1,
+      "control_total": 3,
       "controls": {
-        "buttons": 1,
+        "buttons": 3,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -5276,9 +5306,9 @@
     {
       "anchor": "surf-studio-page-classes",
       "buttons": [],
-      "control_total": 1,
+      "control_total": 3,
       "controls": {
-        "buttons": 0,
+        "buttons": 2,
         "inputs": 1,
         "modals": 0,
         "numbers": 0,
@@ -5351,13 +5381,35 @@
       "why": "ظرفیت و رزرو کلاس دادهٔ عملیاتی کارکنان است؛ نقش member به اپ عضو هدایت می‌شود"
     },
     {
+      "anchor": "surf-studio-page-controlcenter",
+      "buttons": [],
+      "control_total": 2,
+      "controls": {
+        "buttons": 2,
+        "inputs": 0,
+        "modals": 0,
+        "numbers": 0,
+        "selects": 0
+      },
+      "endpoints": [],
+      "file": "mp-app/studio/src/pages/ControlCenter.tsx",
+      "kind": "studio-page",
+      "lane": "استودیو",
+      "name": "ControlCenter",
+      "roles": [],
+      "tests": [
+        "mp-app/studio/tests/controlCenter.test.tsx"
+      ],
+      "why": ""
+    },
+    {
       "anchor": "surf-studio-page-dashboard",
       "buttons": [
         "تلاش دوباره"
       ],
-      "control_total": 2,
+      "control_total": 4,
       "controls": {
-        "buttons": 2,
+        "buttons": 4,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -5431,9 +5483,9 @@
     {
       "anchor": "surf-studio-page-expenses",
       "buttons": [],
-      "control_total": 9,
+      "control_total": 11,
       "controls": {
-        "buttons": 0,
+        "buttons": 2,
         "inputs": 4,
         "modals": 2,
         "numbers": 2,
@@ -5526,10 +5578,10 @@
         "بازگشت وجه",
         "پاک کردن"
       ],
-      "control_total": 20,
+      "control_total": 24,
       "controls": {
-        "buttons": 10,
-        "inputs": 6,
+        "buttons": 12,
+        "inputs": 8,
         "modals": 2,
         "numbers": 0,
         "selects": 2
@@ -5739,6 +5791,51 @@
       "why": "درآمد باشگاه و CSV همهٔ پرداخت‌ها — reception/coach/member رد می‌شوند (rbac DENIES)"
     },
     {
+      "anchor": "surf-studio-page-history",
+      "buttons": [],
+      "control_total": 6,
+      "controls": {
+        "buttons": 5,
+        "inputs": 1,
+        "modals": 0,
+        "numbers": 0,
+        "selects": 0
+      },
+      "endpoints": [
+        {
+          "function": "fetchHistory",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/history",
+          "roles": [
+            "coach",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        }
+      ],
+      "file": "mp-app/studio/src/pages/History.tsx",
+      "kind": "studio-page",
+      "lane": "استودیو",
+      "name": "History",
+      "roles": [
+        "super_admin",
+        "admin",
+        "manager",
+        "coach",
+        "reception"
+      ],
+      "tests": [
+        "mp-app/studio/tests/historyPage.test.tsx"
+      ],
+      "why": "تاریخچهٔ پرداخت/حضور برای نقش‌های عملیاتی با بازهٔ محدود؛ عضو و مهمان نه"
+    },
+    {
       "anchor": "surf-studio-page-landing",
       "buttons": [],
       "control_total": 0,
@@ -5829,9 +5926,9 @@
       "buttons": [
         "تلاش دوباره"
       ],
-      "control_total": 10,
+      "control_total": 12,
       "controls": {
-        "buttons": 6,
+        "buttons": 8,
         "inputs": 2,
         "modals": 0,
         "numbers": 1,
@@ -5923,10 +6020,10 @@
     {
       "anchor": "surf-studio-page-nutrition",
       "buttons": [],
-      "control_total": 7,
+      "control_total": 11,
       "controls": {
-        "buttons": 6,
-        "inputs": 0,
+        "buttons": 8,
+        "inputs": 2,
         "modals": 0,
         "numbers": 0,
         "selects": 1
@@ -6016,12 +6113,10 @@
     },
     {
       "anchor": "surf-studio-page-programs",
-      "buttons": [
-        "تلاش دوباره"
-      ],
-      "control_total": 8,
+      "buttons": [],
+      "control_total": 9,
       "controls": {
-        "buttons": 7,
+        "buttons": 8,
         "inputs": 0,
         "modals": 1,
         "numbers": 0,
@@ -6145,9 +6240,9 @@
       "buttons": [
         "قفل کردن کش آفلاین"
       ],
-      "control_total": 12,
+      "control_total": 14,
       "controls": {
-        "buttons": 8,
+        "buttons": 10,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -6290,9 +6385,9 @@
         "ارسال برای تأیید",
         "انصراف"
       ],
-      "control_total": 39,
+      "control_total": 41,
       "controls": {
-        "buttons": 19,
+        "buttons": 21,
         "inputs": 9,
         "modals": 1,
         "numbers": 5,
@@ -7745,6 +7840,7 @@
     "expenses": 6,
     "face-id": 10,
     "health": 3,
+    "history": 1,
     "library": 2,
     "members": 13,
     "notifications": 4,
@@ -7770,6 +7866,7 @@
     "expenses": "mp-app/backend/modules/expenses/router.py",
     "face-id": "mp-app/backend/modules/face_id/router.py",
     "health": "mp-app/backend/api/v1/monitoring.py",
+    "history": "mp-app/backend/modules/history/router.py",
     "library": "mp-app/backend/modules/exercises/router.py",
     "members": "mp-app/backend/modules/membership/router.py",
     "name": "mp-app/backend/app/main.py",
@@ -7794,8 +7891,8 @@
     "چهره و چک‌این": "mp-app/backend/app/main.py"
   },
   "tests": {
-    "backend": 201,
+    "backend": 202,
     "client": 30,
-    "studio": 99
+    "studio": 102
   }
 }

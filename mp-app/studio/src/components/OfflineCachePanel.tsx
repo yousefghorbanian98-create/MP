@@ -14,6 +14,7 @@ import {
   lockOfflineCache,
   unlockOfflineCache,
 } from "../lib/offlineCache";
+import { errorMessage } from "../lib/errors";
 
 export function OfflineCachePanel() {
   const inputId = useId();
@@ -37,7 +38,7 @@ export function OfflineCachePanel() {
       setPassphrase("");
     } catch (caught) {
       setUnlocked(isOfflineCacheUnlocked());
-      setError(caught instanceof Error ? caught.message : "باز کردن کش آفلاین ناموفق بود");
+      setError(errorMessage(caught, "باز کردن کش آفلاین ناموفق بود"));
     } finally {
       setBusy(false);
     }
