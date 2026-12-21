@@ -1,3 +1,19 @@
+## فاز ۴/۸ — History / WC-407 / G-04 (۲۰۲۶-۱۲-۲۱)
+
+```text
+STATE: F4-31..F4-35 and F8-16..F8-20 DONE — unified History page + backend endpoint.
+SPEC: docs/MuscleParadise/SPEC-HISTORY-WC-407-2026-12-21.md
+```
+
+- دامنه: رویدادهای `payment` (جدول `payments`، زمان `coalesce(paid_at, created_at)`) و `checkin` (جدول `checkins`، زمان `created_at`)؛ سفارش‌ها/لاگ ممیزی/عضویت در این نسخه پوشش داده نمی‌شوند.
+- endpoint تازه: `GET /api/v1/history` در `mp-app/backend/modules/history/` (router/service/schemas). پارامترها: `from`, `to`, `member_id`, `event_type`, `method`, `limit` (۱..۲۰۰).
+- محدودیت نقش‌ها (سرویس): super_admin/admin بی‌سقف؛ manager ۹۰ روز؛ reception ۳۰ روز؛ coach فقط `checkin` و ۷ روز؛ member/guest ۴۰۳. بازهٔ ممنوع/رویداد ممنوع/روش ممنوع ⇒ ۴۰۳؛ بازهٔ معکوس/آینده/فرمت بد ⇒ ۴۰۰؛ پارامتر خارج از الگو ⇒ ۴۲۲.
+- RBAC: در `security/rbac.py` فقط `("coach", "/api/v1/history", "GET")` و `("reception", "/api/v1/history", "GET")` اضافه شد؛ manager/admin/super_admin از قبل با `/*` مجازند و member allow ندارد.
+- استودیو: صفحهٔ `mp-app/studio/src/pages/History.tsx` با `JalaliDateField`، دکمه‌های بازه/نوع/روش فیلترشده بر پایهٔ نقش (`lib/historyPolicy.ts`)، `StateView`، گیت `PAGE_RULES.history`؛ `history` به `PAGE_IDS`/`StaffShell`/`Sidebar`/`TopBar` اضافه شد. UI بازهٔ ممنوع را نمی‌فرستد و پیام می‌دهد؛ ۴۰۳ سرور هم نمایش داده می‌شود.
+- تست‌ها: `mp-app/backend/tests/integration/test_history_wc407.py` و `mp-app/studio/tests/historyPage.test.tsx`؛ `CONTENT_SCANNED` در `test_sensitive_field_gate.py` از ۳۴۳ به ۳۴۸ رسید (۵ سلول `GET /history`).
+- `api/routes.json` با `python scripts/export_routes.py` بازتولید شد.
+- ظاهر صفحه در مرورگر دیده نشد.
+
 ## فاز ۴ — Shop / Settings / Chat (۲۰۲۶-۱۲-۲۰)
 
 ```text

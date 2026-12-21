@@ -3,6 +3,7 @@ import {
   BarChartOutlined,
   CalendarOutlined,
   CheckCircleOutlined,
+  ClockCircleOutlined,
   CoffeeOutlined,
   DashboardOutlined,
   ExperimentOutlined,
@@ -43,6 +44,7 @@ const items: { id: PageId; label: string; icon: ReactNode }[] = [
   { id: "classes", label: "کلاس‌ها", icon: <CalendarOutlined aria-hidden /> },
   { id: "finance", label: "مالی", icon: <WalletOutlined aria-hidden /> },
   { id: "expenses", label: "هزینه‌ها", icon: <AccountBookOutlined aria-hidden /> },
+  { id: "history", label: "تاریخچه", icon: <ClockCircleOutlined aria-hidden /> },
   { id: "analytics", label: "تحلیل‌ها", icon: <BarChartOutlined aria-hidden /> },
   { id: "shop", label: "فروشگاه", icon: <ShoppingOutlined aria-hidden /> },
   { id: "settings", label: "تنظیمات", icon: <SettingOutlined aria-hidden /> },
@@ -63,7 +65,7 @@ const GROUPS: { id: string; title: string; ids: PageId[] }[] = [
     title: "اعضا و عملیات",
     ids: ["members", "checkin", "classes", "programs", "assessment", "nutrition", "chat", "shop"],
   },
-  { id: "management", title: "مدیریت باشگاه", ids: ["finance", "expenses", "settings"] },
+  { id: "management", title: "مدیریت باشگاه", ids: ["finance", "expenses", "history", "settings"] },
   { id: "controlcenter", title: "مرکز کنترل", ids: ["control"] },
 ];
 

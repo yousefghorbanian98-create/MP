@@ -65,6 +65,7 @@
   "/api/v1/finance/reports/schedule",
   "/api/v1/finance/reports/schedule/{job_key}/run",
   "/api/v1/health/ready",
+  "/api/v1/history",
   "/api/v1/library/exercises",
   "/api/v1/library/exercises/{exercise_id}",
   "/api/v1/members",
@@ -1967,6 +1968,33 @@
     "super_admin"
    ],
    "anonymous": "always"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/history",
+   "operationId": "list_history_api_v1_history_get",
+   "tags": [
+    "history"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "anonymous": "never"
   },
   {
    "method": "GET",

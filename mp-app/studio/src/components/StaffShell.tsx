@@ -24,6 +24,7 @@ const CheckIn = lazy(() => import("../pages/CheckIn").then((m) => ({ default: m.
 const Classes = lazy(() => import("../pages/Classes").then((m) => ({ default: m.Classes })));
 const Finance = lazy(() => import("../pages/Finance").then((m) => ({ default: m.Finance })));
 const Expenses = lazy(() => import("../pages/Expenses").then((m) => ({ default: m.Expenses })));
+const History = lazy(() => import("../pages/History").then((m) => ({ default: m.History })));
 const Analytics = lazy(() => import("../pages/Analytics").then((m) => ({ default: m.Analytics })));
 const Dashboard = lazy(() => import("../pages/Dashboard").then((m) => ({ default: m.Dashboard })));
 const Members = lazy(() => import("../pages/Members").then((m) => ({ default: m.Members })));
@@ -46,6 +47,7 @@ const pages: Record<PageId, ComponentType> = {
   classes: Classes,
   finance: Finance,
   expenses: Expenses,
+  history: History,
   analytics: Analytics,
   settings: Settings,
   shop: Shop,

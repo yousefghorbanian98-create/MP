@@ -170,6 +170,10 @@ POLICIES: list[tuple[str, str, str]] = [
     ("reception", "/api/v1/face/consent/revoke", "POST"),
     ("reception", "/api/v1/notifications/*", "*"),
     ("reception", "/api/v1/population/*", "*"),
+    # WC-407 — تاریخچهٔ یکپارچه: مربی و پذیرش با گیت بازه‌ای سرویس.
+    # manager/admin/super_admin از قبل با «/*» مجازند؛ member هیچ allow ندارد.
+    ("coach", "/api/v1/history", "GET"),
+    ("reception", "/api/v1/history", "GET"),
     # مدیر: همه‌چیز
     ("manager", "/*", "*"),
     # ادمین سیستم: دسترسی کامل (هم‌ارز manager در casbin)

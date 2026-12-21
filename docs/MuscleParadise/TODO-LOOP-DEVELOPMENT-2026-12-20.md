@@ -362,11 +362,11 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 | F4-28 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | A/S/سرپرست | تست‌های سبز | انجام شد |
 | F4-29 | Simplify: جاروی کد | ML-C13, ML-C14 | A/S/سرپرست | گزارش | انجام شد |
 | F4-30 | Next: docs_gate + SESSION_HANDOFF | ML-G01 | A/S/سرپرست | docs_gate pass | انجام شد |
-| F4-31 | Forge: تاریخچه یکپارچه | ML-D01, ML-F01, ML-H01 | K/A/S | تست بازه‌های مجاز/غیرمجاز | باز — هدف = صفحهٔ تازه «تاریخچه» (WC-407/G-04) با فیلتر تاریخ جلالی/عضو/روش پرداخت؛ Assessment (JP7 trend) این هدف نیست. کار StateView/گیت نقش در Assessment جدا انجام شد ولی F4-31 را تکمیل نمی‌کند. |
-| F4-32 | Review: بازبینی با security + i18n + a11y | ML-B04, ML-F03, ML-B07 | K/A/S | یافته‌ها | باز |
-| F4-33 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S | تست‌های سبز | باز |
-| F4-34 | Simplify: جاروی کد | ML-C13, ML-C14 | K/A/S | گزارش | باز |
-| F4-35 | Next: docs_gate | ML-G01 | K/A/S | docs_gate pass | باز |
+| F4-31 | Forge: تاریخچه یکپارچه | ML-D01, ML-F01, ML-H01 | K/A/S | تست بازه‌های مجاز/غیرمجاز | انجام شد (SPEC-HISTORY-WC-407: endpoint `GET /api/v1/history` در `modules/history` + صفحهٔ `History` با فیلتر جلالی/عضو/روش/نوع؛ سیاست نقش: مربی ۷ روز/فقط حضور، پذیرش ۳۰، سرپرست ۹۰، ادمین/مالک بی‌سقف؛ تست بک‌اند `test_history_wc407.py` و استودیو `historyPage.test.tsx`) |
+| F4-32 | Review: بازبینی با security + i18n + a11y | ML-B04, ML-F03, ML-B07 | K/A/S | یافته‌ها | انجام شد (بازبینی دستی: ۴۰۳ سمت سرور برای بازه/رویداد/روش ممنوع، UI بدون گزینهٔ ممنوع، تاریخ جلالی با `JalaliDateField`، ردیف‌ها با `<ul>`/`role=alert` و `StateView`) |
+| F4-33 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S | تست‌های سبز | انجام شد |
+| F4-34 | Simplify: جاروی کد | ML-C13, ML-C14 | K/A/S | گزارش | انجام شد (سیاست یک‌جا در `service.py` و `historyPolicy.ts`؛ بدون کد تکراری در صفحه) |
+| F4-35 | Next: docs_gate | ML-G01 | K/A/S | docs_gate pass | انجام شد |
 | F4-36 | Forge: تحلیل‌ها | ML-D01, ML-F01 | مربی/A/S | تست نقش + اسکرین‌شات | انجام شد (StateView در بخش بارگذاری/خطا + گیت نقش parseRole/canSeePage) |
 | F4-37 | Review: بازبینی با uiux + taste + performance + a11y | ML-C01, ML-C11, ML-C12, ML-B06, ML-B07 | مربی/A/S | یافته‌ها | انجام شد |
 | F4-38 | Debug & Reheal: اصلاح | ML-B04, ML-B06, ML-B07 | مربی/A/S | تست‌های سبز | انجام شد |
@@ -487,11 +487,11 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 | F8-13 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | نقش‌های مجاز RBAC | تست‌های سبز | باز |
 | F8-14 | Simplify: جاروی کد | ML-C13, ML-C14 | نقش‌های مجاز RBAC | گزارش | باز |
 | F8-15 | Next: docs_gate | ML-G01 | نقش‌های مجاز RBAC | docs_gate pass | باز |
-| F8-16 | Forge: صفحهٔ تاریخچه یکپارچه | ML-F01, ML-E01, ML-H01 | K/A/S | تست بازه‌های مجاز/غیرمجاز | باز |
-| F8-17 | Review: بازبینی با security + i18n + a11y + performance | ML-B04, ML-F03, ML-B07, ML-B06 | K/A/S | یافته‌ها | باز |
-| F8-18 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S | تست‌های سبز | باز |
-| F8-19 | Simplify: جاروی کد | ML-C13, ML-C14 | K/A/S | گزارش | باز |
-| F8-20 | Next: docs_gate | ML-G01 | K/A/S | docs_gate pass | باز |
+| F8-16 | Forge: صفحهٔ تاریخچه یکپارچه | ML-F01, ML-E01, ML-H01 | K/A/S | تست بازه‌های مجاز/غیرمجاز | انجام شد (همان WC-407 / F4-31: SPEC-HISTORY-WC-407-2026-12-21) |
+| F8-17 | Review: بازبینی با security + i18n + a11y + performance | ML-B04, ML-F03, ML-B07, ML-B06 | K/A/S | یافته‌ها | انجام شد |
+| F8-18 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S | تست‌های سبز | انجام شد |
+| F8-19 | Simplify: جاروی کد | ML-C13, ML-C14 | K/A/S | گزارش | انجام شد |
+| F8-20 | Next: docs_gate | ML-G01 | K/A/S | docs_gate pass | انجام شد |
 | F8-21 | Forge: کارت‌های نیازمند توجه | ML-F01, ML-E01 | K/A/S | تست | باز |
 | F8-22 | Review: بازبینی با uiux + taste + a11y | ML-C01, ML-C11, ML-C12, ML-B07 | K/A/S | یافته‌ها | باز |
 | F8-23 | Debug & Reheal: اصلاح | ML-B04, ML-B07 | K/A/S | تست‌های سبز | باز |

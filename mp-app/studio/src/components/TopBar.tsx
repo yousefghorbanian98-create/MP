@@ -31,6 +31,7 @@ const titles: Record<string, { title: string; sub: string }> = {
   checkin: { title: "حضور و چک‌این", sub: "نمای زندهٔ ورود اعضا" },
   finance: { title: "مالی و پرداخت", sub: "خلاصهٔ مالی، کمیسیون و خروجی CSV" },
   expenses: { title: "هزینه‌ها", sub: "ثبت و ویرایش هزینه‌های باشگاه" },
+  history: { title: "تاریخچه", sub: "خط زمانی پرداخت‌ها و ورودها با فیلتر تاریخ" },
   shop: { title: "فروشگاه", sub: "محصولات، سفارش‌ها و کوپن‌ها" },
   analytics: { title: "تحلیل‌ها", sub: "لیدربورد، ریسک ریزش و لاگ ممیزی" },
   settings: { title: "تنظیمات", sub: "پرچم‌های قابلیت و نقش کاربران" },
@@ -51,6 +52,7 @@ const SECTIONS: Record<string, string> = {
   shop: "اعضا و عملیات",
   finance: "مدیریت باشگاه",
   expenses: "مدیریت باشگاه",
+  history: "مدیریت باشگاه",
   settings: "مدیریت باشگاه",
   control: "مرکز کنترل",
 };

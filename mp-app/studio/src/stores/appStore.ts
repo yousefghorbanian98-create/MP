@@ -18,6 +18,7 @@ export const PAGE_IDS = [
   "classes",
   "finance",
   "expenses",
+  "history",
   "analytics",
   "settings",
   "shop",
