@@ -12,7 +12,7 @@ SPEC: docs/MuscleParadise/SPEC-HISTORY-WC-407-2026-12-21.md
 - استودیو: صفحهٔ `mp-app/studio/src/pages/History.tsx` با `JalaliDateField`، دکمه‌های بازه/نوع/روش فیلترشده بر پایهٔ نقش (`lib/historyPolicy.ts`)، `StateView`، گیت `PAGE_RULES.history`؛ `history` به `PAGE_IDS`/`StaffShell`/`Sidebar`/`TopBar` اضافه شد. UI بازهٔ ممنوع را نمی‌فرستد و پیام می‌دهد؛ ۴۰۳ سرور هم نمایش داده می‌شود.
 - تست‌ها: `mp-app/backend/tests/integration/test_history_wc407.py` و `mp-app/studio/tests/historyPage.test.tsx`؛ `CONTENT_SCANNED` در `test_sensitive_field_gate.py` از ۳۴۳ به ۳۴۸ رسید (۵ سلول `GET /history`).
 - `api/routes.json` با `python scripts/export_routes.py` بازتولید شد.
-- ظاهر صفحه در مرورگر دیده نشد.
+- بازبینی تصویری (۲۰۲۶-۱۲-۲۱، دسکتاپ ۱۴۴۰px و موبایل ۳۹۰px) با بک‌اند واقعی seedشده: نقش‌های مالک/ادمین (همه گزینه‌ها و ۷ رخداد)، مربی (فقط امروز/۷ روز، فقط ورود و روش‌های ورود، ۳ رخداد)، پذیرش (بدون ۹۰ روز/سال، سقف ۳۰ روز). فیلترها، حالت خالی (`member_id=999`) و حالت خطای ۴۰۳ با «تلاش مجدد» بررسی شد؛ RTL و بدون سرریز افقی؛ axe روی بخش تاریخچه ۰ نقض. اصلاح: تاریخ‌های خط خلاصه از ISO میلادی به جلالی (۱۴۰۵/۹/۲۴ تا ۱۴۰۵/۹/۳۰) تغییر کرد. اسکرین‌شات‌ها در `evidence/2026-12-21/history-*.png`.
 
 ## فاز ۴ — Shop / Settings / Chat (۲۰۲۶-۱۲-۲۰)
 

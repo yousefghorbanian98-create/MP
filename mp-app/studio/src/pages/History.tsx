@@ -11,7 +11,7 @@ import { JalaliDateField } from "../components/ui/JalaliDateField";
 import { Input } from "../lib/antdShim";
 import { fetchHistory, type HistoryEvent, type HistoryResponse } from "../lib/api";
 import { shiftIsoDay, today } from "../lib/clock";
-import { formatShopDateTime } from "../lib/format";
+import { formatShopDate, formatShopDateTime } from "../lib/format";
 import {
   CHECKIN_METHOD_LABELS,
   EVENT_LABELS,
@@ -40,6 +40,10 @@ const methodLabel = (method: string): string =>
 
 const rial = (amount: number | null): string =>
   amount === null ? "—" : `${fa(amount)} ریال`;
+
+/** تاریخ سرور `YYYY-MM-DD` است؛ ظهر UTC تا مرز روز در منطقهٔ محلی جابه‌جا نشود. */
+const persianDay = (isoDay: string): string =>
+  formatShopDate(`${isoDay}T12:00:00Z`);
 
 function HistoryRow({ event }: { event: HistoryEvent }) {
   const isPayment = event.event_type === "payment";
@@ -283,7 +287,7 @@ export function History() {
         {data && data.items.length > 0 && (
           <div className="space-y-3">
             <p className="text-xs text-ink-dim">
-              {fa(data.count)} رخداد · از {data.from_date} تا {data.to_date}
+              {fa(data.count)} رخداد · از {persianDay(data.from_date)} تا {persianDay(data.to_date)}
             </p>
             <ul className="space-y-2">
               {data.items.map((event) => (
