@@ -1,3 +1,21 @@
+## بازبینی ابزارها و تضمین استفاده (۲۰۲۶-۱۲-۲۱، دور ۲)
+
+```text
+STATE: DONE — ماتریس ابزار + گیت پوشش + sweep ساخته شد؛ همهٔ دروازه‌های محلی سبز شدند.
+CHECK: tool_usage_gate 0 · tool_sweep 21/21 PASS · eslint 0 · tsc 0 · vitest 674 pass · build 0 · ruff subset/format 0 · bandit 0 · pytest 9 pass · prove_mutations 11/11 · interaction_map 0 · crosswalk/digest/INV 0 · docs_gate 0 · knowledge_map 0 · slop_scan (hex 0, emoji 0, raw 23, jump 0) · contrast 0/15 · import_cycles 0
+```
+
+- **تضمین (L8):** `docs/MuscleParadise/TOOLING-MATRIX.md` فهرست کامل ۲۳ بستهٔ `docs/skills/` (شامل `flame` نصب‌نشده) + همهٔ اسکریپت‌های `scripts/*.py`، `scripts/quality/*.py`، `scripts/dev/sandbox/*.sh` با کاربرد/وضعیت. `scripts/tool_usage_gate.py` هر ردیف جاافتاده را قرمز می‌کند و در CI job `docs` اضافه شد. `scripts/quality/tool_sweep.py` دروازه‌های محلی را تک‌به‌تک اجرا و جدول PASS/FAIL می‌دهد (`--slow` شامل `prove_mutations`). قاعده در `AGENTS.md` بند ۷ و `TODO-LOOP` قانون L8 ثبت شد.
+- **یافته‌ها و اصلاح‌ها:**
+  - ESLint: ۳ خطای `rules-of-hooks` در `Assessment.tsx` و `Shop.tsx` (از پاس unslop: بازگشت گیت نقش قبل از hook) — hookها بالا آمدند و درخواست نقش غیرمجاز ارسال نمی‌شود.
+  - ruff (blocking): ترتیب import در `api/v1/api.py` و فرمت ۳ فایل — اصلاح شد.
+  - `scripts/interaction_map.py --check` کهنه بود — بازتولید و commit شد.
+  - crosswalkهای INV-02/INV-03 کهنه و ناقص بودند (صفحات `history`/`control` نبودند، دامنهٔ `classes` تعریف نشده بود) — `STAFF_ROWS` ۱۳→۱۵، دامنه‌های تازه در `crosswalk_v2.py`، snapshot جاری INV-01 در `evidence/2026-12-21/INV-01/current-snapshot.txt`، بازتولید crosswalkها + `contract_matrix_supplement` با `GET /api/v1/history` + `inv09_acceptance --write`؛ هر سه گیت سبز.
+  - `prove_mutations.py` ۴ مورد کهنه/شکسته داشت: Q11-1 نشان داد گیت بودجهٔ کنترل خام (`uiControlBudget.json`) واقعاً وجود نداشت در حالی که README مهارت R-10 آن را «اجرا» ادعا می‌کرد — بودجهٔ ratchet با ۲۳ کنترل خام فعلی (۱۱ فایل) در `tests/uiControlBudget.json` و تستش در `uiLibraryGate.test.ts` اضافه شد؛ M118/M120/M121 متن‌های مرجع کهنه را با کد فعلی هم‌راستا شدند؛ اکنون ۱۱/۱۱ سبز.
+  - `docs/MuscleParadise/audit/INVENTORY.md` با `build_audit_inventory.py` بازتولید شد (۶۸۰۹ خط تغییر؛ شمارش واقعی ۷۲۷۱ فایل tracked شامل ۵۰۷۴ فایل `docs/skills`).
+- **محدودیت صریح:** semgrep، pip-audit، gitleaks، Flutter SDK و `tools/mermaid-check/node_modules` در این محیط در دسترس نیستند → `BLOCKED` (در CI اجرا می‌شوند). `screens_diff` با پایتون دارای Pillow (`/tmp/mpvenv/bin/python`) self-test سبز شد؛ مقایسهٔ baseline/جاری پروفایل پین‌شده ندارد و فقط گزارش است. مهارت‌ها طبق AGENTS فقط متن مرجع‌اند؛ «استفاده» در ماتریس یعنی چک‌لیست و یافته، نه runtime. بازبینی superpowers دستیِ عامل اصلی است (subagent مستقل `BLOCKED`).
+- **اقدام بعدی:** هر نشست/میکرو‌لوپ طبق L8 با `python3 scripts/tool_usage_gate.py` و `python3 scripts/quality/tool_sweep.py` شروع و تمام شود؛ برای تغییر `api.ts`/`rbac.py`/`roleNav.ts`/`routes.json` crosswalkها را روی درخت تمیز بازتولید و `inv09 --write` را اجرا کن.
+
 ## پاس unslop روی همهٔ صفحات استودیو (۲۰۲۶-۱۲-۲۱)
 
 ```text

@@ -875,6 +875,7 @@
 | [`scripts/stage_slice.py`](../../scripts/stage_slice.py) | Stage only exact file paths named in a UTF-8 allowlist. |
 | [`scripts/test_retired_signing_scan.py`](../../scripts/test_retired_signing_scan.py) | Test exact Gitleaks exceptions and the real scanner using synthetic data. |
 | [`scripts/test_stage_slice.py`](../../scripts/test_stage_slice.py) | Tests for the exact-path stage helper, using disposable local Git repos. |
+| [`scripts/tool_usage_gate.py`](../../scripts/tool_usage_gate.py) | tool_usage_gate — تضمین اینکه هیچ ابزار نصب‌شده‌ای از ماتریس جا نمی‌افتد. |
 | [`scripts/verify_crosswalk_digests.py`](../../scripts/verify_crosswalk_digests.py) | گیت «digestهای crosswalk با HEAD می‌خوانند» — MEM-03 fix. |
 | [`scripts/verify_family_audit.py`](../../scripts/verify_family_audit.py) | دور ۲۰ — اعتبارسنج حسابرسی MEM/STAFF/INV (`evidence/<date>/BATCH-E/mem-staff-inv-audit.md`). |
 | [`scripts/verify_inv_crosswalks.py`](../../scripts/verify_inv_crosswalks.py) | پذیرشِ crosswalkهای INV-01…INV-08 — هر ادعا باید با همین checkout بخواند. |
@@ -885,6 +886,7 @@
 | [`scripts/quality/prove_mutations.py`](../../scripts/quality/prove_mutations.py) | prove_mutations — اثبات اینکه تست‌های تازه واقعاً می‌توانند قرمز شوند. |
 | [`scripts/quality/screens_diff.py`](../../scripts/quality/screens_diff.py) | screens_diff — مقایسهٔ بصری دو مجموعه اسکرین‌شات (baseline ↔ جاری). |
 | [`scripts/quality/slop_scan.py`](../../scripts/quality/slop_scan.py) | slop_scan — شمارش «اسلپ» در استودیو، بدون تغییر هیچ فایلی. |
+| [`scripts/quality/tool_sweep.py`](../../scripts/quality/tool_sweep.py) | tool_sweep — اجرای تک‌به‌تک دروازه‌های محلی با یک جدول PASS/FAIL/SKIP. |
 
 <a id="gaps"></a>
 

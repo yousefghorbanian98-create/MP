@@ -177,6 +177,8 @@ jobs:
         run: python3 scripts/assemble_project_guide.py --check
       - name: Validate agent docs, diagrams, and local links
         run: python3 scripts/docs_gate.py
+      - name: Tooling matrix gate (L8 — every installed skill package and tool script is mapped)
+        run: python3 scripts/tool_usage_gate.py
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
           node-version: "22"

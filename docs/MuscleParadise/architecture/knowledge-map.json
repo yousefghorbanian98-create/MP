@@ -4974,6 +4974,10 @@
       "summary": "Tests for the exact-path stage helper, using disposable local Git repos."
     },
     {
+      "path": "scripts/tool_usage_gate.py",
+      "summary": "tool_usage_gate — تضمین اینکه هیچ ابزار نصب‌شده‌ای از ماتریس جا نمی‌افتد."
+    },
+    {
       "path": "scripts/verify_crosswalk_digests.py",
       "summary": "گیت «digestهای crosswalk با HEAD می‌خوانند» — MEM-03 fix."
     },
@@ -5012,6 +5016,10 @@
     {
       "path": "scripts/quality/slop_scan.py",
       "summary": "slop_scan — شمارش «اسلپ» در استودیو، بدون تغییر هیچ فایلی."
+    },
+    {
+      "path": "scripts/quality/tool_sweep.py",
+      "summary": "tool_sweep — اجرای تک‌به‌تک دروازه‌های محلی با یک جدول PASS/FAIL/SKIP."
     }
   ],
   "surfaces": [

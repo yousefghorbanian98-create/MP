@@ -11,6 +11,7 @@
 4. صف قدیمی [TODO-2026-11-16](docs/MuscleParadise/TODO-2026-11-16.md) را حفظ کن و برای تصمیم‌های تازهٔ محصول [TODO ابری/مالی](docs/MuscleParadise/TODO-CLOUD-FINANCE-ACCESS.md) و [طرح QF](docs/MuscleParadise/PLAN-FINN-ECC-MICROLOOPS-QA.md) را هم بخوان. تصمیم صریح جدید و کد/شاهد واقعی در تعارض مقدم‌اند؛ صرف متن طرح اجازهٔ خودکار برای انتشار یا ادعای انجام نیست.
 5. برای **هر کار UI در استودیو**، پیش از کدنویسی [قرارداد طراحی استودیو](mp-app/studio/DESIGN.md) را بخوان (توکن‌ها، سطوح، حرکت، RTL)؛ پیش‌نمایش زنده: `mp-app/studio/preview.html`. قرارداد بالادستی کل محصول: [DESIGN](docs/MuscleParadise/design/DESIGN.md). قاعدهٔ الزامی (T-35): **یک امضای بصری در هر صفحه**؛ اگر صفحه دو افکت هم‌زمان دارد، یکی حذف می‌شود. چک‌لیست PR (`.github/pull_request_template.md`) همین را می‌پرسد و نشان برند فقط از `mp-app/studio/src/components/brand/BrandMark.tsx` می‌آید (گیت G56).
 6. ادعای مربوط به رفتار پیاده‌شده را با کد، تست یا CI همان مسیر بسنج. نقشه و مستندات، راهنما هستند؛ جای شاهد اجرایی را نمی‌گیرند.
+7. **ابزارها (L8):** [ماتریس ابزار](docs/MuscleParadise/TOOLING-MATRIX.md) را ببین؛ در شروع هر نشست و پایان هر میکرو‌لوپ `python3 scripts/tool_usage_gate.py` و `python3 scripts/quality/tool_sweep.py` را اجرا کن. هر بستهٔ `docs/skills/` و هر اسکریپت ابزار باید در ماتریس ردیف داشته باشد؛ مهارت‌ها فقط چک‌لیست‌اند و ابزار ناموجود باید `BLOCKED` ثبت شود.
 
 ## اولویت منبع حقیقت
 

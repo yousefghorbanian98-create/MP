@@ -54,6 +54,7 @@ F9 — قابلیت‌های پیگیری ارزشمند (۱۵ مورد)
 | L5 | Anti-Dup — قبل از ساخت، جست‌وجوی کد موجود |
 | L6 | Ledger اجباری — آغاز هر میکرو-لوپ با خواندن LEDGER |
 | L7 | تضمین کیفیت با unslop — هر میکرو-لوپ با اجرای unslop پایان می‌یابد |
+| L8 | تضمین استفاده از همهٔ ابزارها — شروع نشست و پایان هر میکرو‌لوپ: `python3 scripts/tool_usage_gate.py` و `python3 scripts/quality/tool_sweep.py`؛ ماتریس مرجع [TOOLING-MATRIX](TOOLING-MATRIX.md) |
 
 ---
 
