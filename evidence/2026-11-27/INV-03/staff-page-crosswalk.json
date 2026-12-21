@@ -1,27 +1,27 @@
 {
   "meta": {
     "kind": "staff",
-    "sha": "6892aa4313c2b32f0c6337e18037d487504bf908",
-    "branch": "freebuff/a53d70c472c8a5e206f7266a",
+    "sha": "2ff33149da5e1af1cd81c27031068dc6eec57882",
+    "branch": "freebuff/c97621d2232973110ae83d6c",
     "tracked_dirty": false,
-    "untracked": 7,
+    "untracked": 0,
     "sources": {
-      "backend/api/routes.json": "sha256_b64:MXLyO2v4itesA54rB8u6o8DRPFoMMxEi9ajT_1BgwYA",
-      "backend/security/rbac.py": "sha256_b64:VCqOPKQuMuHJM9LvunPEPWenNc-Ua8CG-vFSC5gFAZI",
-      "studio/src/lib/roleNav.ts": "sha256_b64:wdrcyaa_cXztAgTXtSdep6gUi954-EIPJUbFhBjkfPw",
-      "studio/src/lib/api.ts": "sha256_b64:gAViH50UwBsMMmNKsBmoBuAfC00BXqCLsBkFUDSAlKM",
+      "backend/api/routes.json": "sha256_b64:CmMpEpWqzQizAxOuPmNZzZvY3uXcsJ7MrHkc1oy7or0",
+      "backend/security/rbac.py": "sha256_b64:CUJKeOLHUiicCOEjBSzYtpvy3Jq83Fb35Ur_7sJc_Rc",
+      "studio/src/lib/roleNav.ts": "sha256_b64:NxY9Z5xOw8RBEVwl-gQRUHXjXst3AaCbKPjd7pEqaJ8",
+      "studio/src/lib/api.ts": "sha256_b64:0CzBNU83yZiGVtsJMdsVUEEoi2EsQOmkUOUbgJ3_oUQ",
       "studio/src/lib/adminApi.ts": "sha256_b64:YSy9HomngwFUX2fIgmRRmnxJLRSO9Ed5BQ9QzBMn8s4",
       "studio/src/lib/navigation.ts": "sha256_b64:w2N_abs9EsTYrfSyAYYGhlYggaqlRwz4SotWt4hU7Ls"
     },
     "site_kinds": {
       "template-base": 29,
-      "helper": 75,
+      "helper": 76,
       "literal": 3
     },
     "dynamic_sites": 0,
     "status_counts": {
       "PARTIAL_REVIEW": 12,
-      "BLOCKED": 1
+      "BLOCKED": 3
     },
     "role_aliases_resolved": {
       "dashboard": [
@@ -99,6 +99,13 @@
         "manager",
         "coach"
       ],
+      "history": [
+        "super_admin",
+        "admin",
+        "manager",
+        "coach",
+        "reception"
+      ],
       "settings": [
         "super_admin",
         "admin"
@@ -110,6 +117,9 @@
         "coach",
         "reception",
         "member"
+      ],
+      "control": [
+        "super_admin"
       ]
     },
     "generated_by": "scripts/crosswalk_v2.py"
@@ -214,10 +224,10 @@
       "tests": [
         "apiCoverage.test.ts",
         "locustfile_full.py",
+        "offlineCacheWiring.test.tsx",
         "offlineScopeGate.test.ts",
         "setFeedback.test.tsx",
-        "test_axis_assessment_api.py",
-        "test_battle.py"
+        "test_axis_assessment_api.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -441,6 +451,27 @@
       "reason": "route/نقش + call-site + اشارهٔ تستی پیدا شد؛ مجوز با تست منفی اثبات نشده و اجرای تست در این اجرا انجام نشده"
     },
     {
+      "key": "history",
+      "files": [
+        "mp-app/studio/src/pages/History.tsx"
+      ],
+      "route": "/staff/history",
+      "roles": [
+        "super_admin",
+        "admin",
+        "manager",
+        "coach",
+        "reception"
+      ],
+      "apis_used": [],
+      "apis_total": 0,
+      "consumers": [],
+      "tests": [],
+      "uncovered_dynamic": [],
+      "status": "BLOCKED",
+      "reason": "نقشهٔ دامنه برای این مورد تعریف نشده"
+    },
+    {
       "key": "analytics",
       "files": [
         "mp-app/studio/src/pages/Analytics.tsx"
@@ -551,6 +582,21 @@
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
       "reason": "route/نقش + call-site + اشارهٔ تستی پیدا شد؛ مجوز با تست منفی اثبات نشده و اجرای تست در این اجرا انجام نشده"
+    },
+    {
+      "key": "control",
+      "files": [],
+      "route": "/staff/control",
+      "roles": [
+        "super_admin"
+      ],
+      "apis_used": [],
+      "apis_total": 0,
+      "consumers": [],
+      "tests": [],
+      "uncovered_dynamic": [],
+      "status": "BLOCKED",
+      "reason": "نقشهٔ دامنه برای این مورد تعریف نشده"
     }
   ]
 }
