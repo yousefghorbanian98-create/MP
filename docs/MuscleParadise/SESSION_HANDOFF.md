@@ -2,7 +2,7 @@
 
 ```text
 STATE: DONE — ماتریس ابزار + گیت پوشش + sweep ساخته شد؛ همهٔ دروازه‌های محلی سبز شدند.
-CHECK: tool_usage_gate 0 · tool_sweep 21/21 PASS · eslint 0 · tsc 0 · vitest 674 pass · build 0 · ruff subset/format 0 · bandit 0 · pytest 9 pass · prove_mutations 11/11 · interaction_map 0 · crosswalk/digest/INV 0 · docs_gate 0 · knowledge_map 0 · slop_scan (hex 0, emoji 0, raw 23, jump 0) · contrast 0/15 · import_cycles 0
+CHECK: tool_usage_gate 0 · tool_sweep 22/22 PASS · eslint 0 · tsc 0 · vitest 675 pass · build 0 · ruff subset/format 0 · bandit 0 · pytest 9 pass · prove_mutations 11/11 · interaction_map 0 · crosswalk/digest/INV 0 · docs_gate 0 · knowledge_map 0 · slop_scan (hex 0, emoji 0, raw 23, jump 0) · contrast 0/15 · import_cycles 0
 ```
 
 - **تضمین (L8):** `docs/MuscleParadise/TOOLING-MATRIX.md` فهرست کامل ۲۳ بستهٔ `docs/skills/` (شامل `flame` نصب‌نشده) + همهٔ اسکریپت‌های `scripts/*.py`، `scripts/quality/*.py`، `scripts/dev/sandbox/*.sh` با کاربرد/وضعیت. `scripts/tool_usage_gate.py` هر ردیف جاافتاده را قرمز می‌کند و در CI job `docs` اضافه شد. `scripts/quality/tool_sweep.py` دروازه‌های محلی را تک‌به‌تک اجرا و جدول PASS/FAIL می‌دهد (`--slow` شامل `prove_mutations`). قاعده در `AGENTS.md` بند ۷ و `TODO-LOOP` قانون L8 ثبت شد.
