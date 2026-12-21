@@ -1,9 +1,9 @@
 {
   "counts": {
-    "API_ONLY": 28,
+    "API_ONLY": 27,
     "NATIVE": 6,
     "OPS": 5,
-    "PAGE": 69,
+    "PAGE": 70,
     "STUDIO": 60
   },
   "operations": [
@@ -1362,10 +1362,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "API_ONLY",
-      "claim_key": "",
+      "claim": "PAGE",
+      "claim_key": "STAFF:history",
       "denied_proof": "member:403",
-      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
       "guards": [
         "permission"
       ],

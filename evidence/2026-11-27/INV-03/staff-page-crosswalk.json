@@ -1,7 +1,7 @@
 {
   "meta": {
     "kind": "staff",
-    "sha": "2ff33149da5e1af1cd81c27031068dc6eec57882",
+    "sha": "e2db1e36cbc5421d30eedc26430249c82e4bc003",
     "branch": "freebuff/c97621d2232973110ae83d6c",
     "tracked_dirty": false,
     "untracked": 0,
@@ -20,8 +20,8 @@
     },
     "dynamic_sites": 0,
     "status_counts": {
-      "PARTIAL_REVIEW": 12,
-      "BLOCKED": 3
+      "PARTIAL_REVIEW": 14,
+      "BLOCKED": 1
     },
     "role_aliases_resolved": {
       "dashboard": [
@@ -378,13 +378,28 @@
         "coach",
         "reception"
       ],
-      "apis_used": [],
-      "apis_total": 0,
-      "consumers": [],
-      "tests": [],
+      "apis_used": [
+        "/api/v1/admin/checkins",
+        "/api/v1/classes",
+        "/api/v1/classes/book",
+        "/api/v1/classes/cancel"
+      ],
+      "apis_total": 4,
+      "consumers": [
+        "ScheduleTimeline.tsx",
+        "api.ts"
+      ],
+      "tests": [
+        "a11y.test.tsx",
+        "a11yRatchetGate.test.tsx",
+        "apiCoverage.test.ts",
+        "authFlow.test.tsx",
+        "locustfile_full.py",
+        "memberClasses.test.tsx"
+      ],
       "uncovered_dynamic": [],
-      "status": "BLOCKED",
-      "reason": "نقشهٔ دامنه برای این مورد تعریف نشده"
+      "status": "PARTIAL_REVIEW",
+      "reason": "route/نقش + call-site + اشارهٔ تستی پیدا شد؛ مجوز با تست منفی اثبات نشده و اجرای تست در این اجرا انجام نشده"
     },
     {
       "key": "finance",
@@ -463,13 +478,20 @@
         "coach",
         "reception"
       ],
-      "apis_used": [],
-      "apis_total": 0,
-      "consumers": [],
-      "tests": [],
+      "apis_used": [
+        "/api/v1/history"
+      ],
+      "apis_total": 1,
+      "consumers": [
+        "api.ts"
+      ],
+      "tests": [
+        "historyPage.test.tsx",
+        "test_history_wc407.py"
+      ],
       "uncovered_dynamic": [],
-      "status": "BLOCKED",
-      "reason": "نقشهٔ دامنه برای این مورد تعریف نشده"
+      "status": "PARTIAL_REVIEW",
+      "reason": "route/نقش + call-site + اشارهٔ تستی پیدا شد؛ مجوز با تست منفی اثبات نشده و اجرای تست در این اجرا انجام نشده"
     },
     {
       "key": "analytics",
@@ -596,7 +618,7 @@
       "tests": [],
       "uncovered_dynamic": [],
       "status": "BLOCKED",
-      "reason": "نقشهٔ دامنه برای این مورد تعریف نشده"
+      "reason": "هیچ مسیر API در routes.json برای این دامنه نیست"
     }
   ]
 }

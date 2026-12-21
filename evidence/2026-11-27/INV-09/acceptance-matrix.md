@@ -5,7 +5,7 @@
 
 MATRIX_GENERATED_BY: scripts/inv09_acceptance.py
 MATRIX_OPERATIONS: 168
-MATRIX_COUNTS: PAGE=69 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=28
+MATRIX_COUNTS: PAGE=70 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=27
 
 | متد | مسیر | سبد | کلید/صداکننده | نقش مجاز | گارد | نقش غیرمجاز (اثبات) | شاهد |
 |---|---|---|---|---|---|---|---|
@@ -83,7 +83,7 @@ MATRIX_COUNTS: PAGE=69 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=28
 | GET | `/api/v1/finance/reports/schedule` | API_ONLY | — | admin, manager, super_admin | grant:finance.read, permission | admin:401 | `evidence/2026-11-27/INV-09/api-only.json` |
 | POST | `/api/v1/finance/reports/schedule/{job_key}/run` | API_ONLY | — | admin, manager, super_admin | grant:finance.write, permission | admin:401 | `evidence/2026-11-27/INV-09/api-only.json` |
 | GET | `/api/v1/health/ready` | OPS | health | admin, coach, manager, member, reception, super_admin | — | — | `mp-app/backend/api/routes.json` |
-| GET | `/api/v1/history` | API_ONLY | — | admin, coach, manager, reception, super_admin | permission | member:403 | `evidence/2026-11-27/INV-09/api-only.json` |
+| GET | `/api/v1/history` | PAGE | STAFF:history | admin, coach, manager, reception, super_admin | permission | member:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | GET | `/api/v1/library/exercises` | STUDIO | exercises | admin, coach, manager, member, super_admin | permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
 | GET | `/api/v1/library/exercises/{exercise_id}` | STUDIO | exercises | admin, coach, manager, member, super_admin | permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
 | GET | `/api/v1/members` | PAGE | STAFF:members | admin, coach, manager, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
