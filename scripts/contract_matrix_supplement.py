@@ -45,7 +45,10 @@ OUT_DIR = ROOT / "docs" / "MuscleParadise" / "audit" / "evidence" / "after"
 
 # endpointهایی که بعد از snapshot ۲۰۲۶-۱۱-۲۱ اضافه شده‌اند. فقط مسیر/method این‌جاست؛
 # نتیجه هیچ‌وقت دستی نوشته نمی‌شود.
-ENDPOINTS: tuple[tuple[str, str], ...] = (("GET", "/api/v1/admin/profile"),)
+ENDPOINTS: tuple[tuple[str, str], ...] = (
+    ("GET", "/api/v1/admin/profile"),
+    ("GET", "/api/v1/history"),
+)
 
 # نقش‌هایی که برای «اثبات رد شدن» صدا زده می‌شوند؛ `None` = بدون توکن.
 PROBE_ROLES: tuple[str | None, ...] = (None, "member", "coach", "admin", "super_admin")

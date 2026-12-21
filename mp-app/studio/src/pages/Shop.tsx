@@ -125,14 +125,6 @@ export function Shop() {
     void reload();
   }, [reload]);
 
-  if (role && !canSeePage("shop", role)) {
-    return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
-        فروشگاه برای نقش شما مجاز نیست.
-      </div>
-    );
-  }
-
   const visible = useMemo(
     () =>
       products.filter(
@@ -143,6 +135,14 @@ export function Shop() {
       ),
     [products, search],
   );
+
+  if (role && !canSeePage("shop", role)) {
+    return (
+      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+        فروشگاه برای نقش شما مجاز نیست.
+      </div>
+    );
+  }
 
   const act = async (fn: () => Promise<void>, okMessage?: string) => {
     try {

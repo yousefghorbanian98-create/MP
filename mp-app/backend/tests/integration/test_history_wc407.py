@@ -139,10 +139,12 @@ def test_history_role_range_limits(client: TestClient) -> None:
 
     reception = _headers("reception")
     assert (
-        client.get(f"/api/v1/history?from={old_30}&to={today}", headers=reception).status_code == 403
+        client.get(f"/api/v1/history?from={old_30}&to={today}", headers=reception).status_code
+        == 403
     )
     assert (
-        client.get(f"/api/v1/history?from={old_29}&to={today}", headers=reception).status_code == 200
+        client.get(f"/api/v1/history?from={old_29}&to={today}", headers=reception).status_code
+        == 200
     )
 
     manager = _headers("manager")
@@ -154,8 +156,15 @@ def test_history_role_range_limits(client: TestClient) -> None:
     )
 
     owner = _headers("super_admin")
-    assert client.get(f"/api/v1/history?from={year_ago}&to={today}", headers=owner).status_code == 200
-    assert client.get(f"/api/v1/history?from={year_ago}&to={today}", headers=_headers("admin")).status_code == 200
+    assert (
+        client.get(f"/api/v1/history?from={year_ago}&to={today}", headers=owner).status_code == 200
+    )
+    assert (
+        client.get(
+            f"/api/v1/history?from={year_ago}&to={today}", headers=_headers("admin")
+        ).status_code
+        == 200
+    )
 
 
 def test_history_coach_sees_only_checkins_and_checkin_methods(client: TestClient) -> None:
@@ -198,7 +207,9 @@ def test_history_invalid_ranges_and_params(client: TestClient) -> None:
     assert client.get("/api/v1/history?event_type=order", headers=h).status_code == 422
     assert client.get("/api/v1/history?method=cheque", headers=h).status_code == 422
     # روش پرداخت با نوع ورود هم‌خوان نیست ⇒ ۴۰۰
-    assert client.get("/api/v1/history?event_type=checkin&method=card", headers=h).status_code == 400
+    assert (
+        client.get("/api/v1/history?event_type=checkin&method=card", headers=h).status_code == 400
+    )
 
 
 def test_history_filters_merge_and_keeps_reversed_rows(client: TestClient) -> None:
@@ -250,9 +261,7 @@ def test_history_filters_merge_and_keeps_reversed_rows(client: TestClient) -> No
 
     # فیلتر بازه: رخداد امروز نباید در بازهٔ «فردا» یا «دیروز» بیاید.
     yesterday = (today - timedelta(days=1)).isoformat()
-    res_yesterday = client.get(
-        f"/api/v1/history?from={yesterday}&to={yesterday}", headers=h
-    ).json()
+    res_yesterday = client.get(f"/api/v1/history?from={yesterday}&to={yesterday}", headers=h).json()
     assert res_yesterday["count"] == 0
     res_tomorrow = client.get(
         f"/api/v1/history?from={(today + timedelta(days=1)).isoformat()}", headers=h

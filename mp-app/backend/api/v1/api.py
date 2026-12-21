@@ -14,8 +14,8 @@ from modules.axis_assessment.router import router as axis_assessment_router
 from modules.classes.router import router as classes_router
 from modules.exercises.router import router as library_router
 from modules.expenses.router import router as expenses_router
-from modules.history.router import router as history_router
 from modules.face_id.router import router as face_router
+from modules.history.router import router as history_router
 from modules.membership.router import router as members_router
 from modules.notification.chat_router import router as chat_router
 from modules.notification.router import router as notifications_router

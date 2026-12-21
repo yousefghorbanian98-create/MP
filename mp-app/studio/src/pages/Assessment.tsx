@@ -18,7 +18,20 @@ import { canSeePage, parseRole } from "../lib/roleNav";
  */
 export function Assessment() {
   const role = parseRole();
-  if (role && !canSeePage("assessment", role)) {
+  const allowed = !role || canSeePage("assessment", role);
+  const memberId = useAppStore((s) => s.selectedMemberId);
+
+  // قلاب‌ها باید قبل از هر بازگشت شرطی اجرا شوند (قاعدهٔ hook)؛ درخواست هم
+  // برای نقش غیرمجاز فرستاده نمی‌شود.
+  const trend = useApi(
+    (s) =>
+      !allowed || memberId === null
+        ? Promise.resolve(null)
+        : fetchJp7Trend(memberId, undefined, s),
+    [allowed, memberId],
+  );
+
+  if (!allowed) {
     return (
       <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
         ارزیابی برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
@@ -26,12 +39,6 @@ export function Assessment() {
       </div>
     );
   }
-  const memberId = useAppStore((s) => s.selectedMemberId);
-
-  const trend = useApi(
-    (s) => (memberId === null ? Promise.resolve(null) : fetchJp7Trend(memberId, undefined, s)),
-    [memberId],
-  );
 
   if (memberId === null) {
     return (

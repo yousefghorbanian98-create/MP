@@ -44,7 +44,7 @@ describe("ToggleSwitch", () => {
   it("does not change until promise resolves", async () => {
     let resolveFn: () => void = () => {};
     const onChange = vi.fn(() => new Promise<void>((r) => { resolveFn = r; }));
-    const { rerender } = render(<ToggleSwitch checked={false} onChange={onChange} />);
+    render(<ToggleSwitch checked={false} onChange={onChange} />);
     const btn = screen.getByRole("switch");
     expect(btn.getAttribute("aria-checked")).toBe("false");
     fireEvent.click(btn);

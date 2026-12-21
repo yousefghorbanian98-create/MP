@@ -245,9 +245,7 @@ def _checkin_events(
             denial_reason=reason or "",
             checked_out_at=_iso_utc(checkout),
         )
-        for cid, mid, name, created, ck_method, result, reason, checkout in db.execute(
-            stmt
-        ).all()
+        for cid, mid, name, created, ck_method, result, reason, checkout in db.execute(stmt).all()
     ]
 
 

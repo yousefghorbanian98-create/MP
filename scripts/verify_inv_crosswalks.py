@@ -87,7 +87,7 @@ REQUIRED_JOBS = (
 # تعداد ردیف‌ها عمداً قفل است: تغییر تعداد یک تصمیم است، نه اتفاق. اگر crosswalk
 # واقعاً باید ردیف تازه بگیرد، همین ثابت هم در همان commit عوض می‌شود و در diff دیده می‌شود.
 MEMBER_ROWS = 17
-STAFF_ROWS = 13
+STAFF_ROWS = 15
 MIN_DART_FILES = 40
 
 
