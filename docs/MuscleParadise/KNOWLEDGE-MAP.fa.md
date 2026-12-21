@@ -797,7 +797,7 @@
 |---|---|---|---|---|
 | G1 | `STAFF_WRITES_403` | `test_staff_ownership_gate.py` | ۷۰ | M1, M2, M16 |
 | G2 | `STAFF_ROUTE_COMPLETENESS` | `staffRouteCompletenessGate.test.ts` | ۴ | M7 |
-| G3 | `UI_LIBRARY_BUDGET` | `uiLibraryGate.test.ts` | ۳ | Q11-budget |
+| G3 | `UI_LIBRARY_BUDGET` | `uiLibraryGate.test.ts` | ۴ | Q11-budget |
 | G4 | `MEMBER_CHAT_NO_OPTIMISTIC` | `memberChatGate.test.tsx` | ۷ | M12b |
 | G5 | `PAYMENT_NO_APPROVE` | `paymentNoApproveGate.test.tsx` | ۳ | M13a, M13b |
 | G6 | `BOOKING_STATUS_FROM_SERVER` | `staffClassesGate.test.tsx` | ۹ | M14, M15b |

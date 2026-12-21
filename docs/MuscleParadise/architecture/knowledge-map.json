@@ -326,7 +326,7 @@
       "id": "G3",
       "mutation": "Q11-budget",
       "name": "UI_LIBRARY_BUDGET",
-      "tests": "۳"
+      "tests": "۴"
     },
     {
       "file": "mp-app/studio/tests/memberChatGate.test.tsx",
