@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-21T08:10:22Z",
+  "generated_at": "2026-12-21T08:26:15Z",
   "command": "python3 scripts/quality/tool_sweep.py",
   "results": [
     {
       "name": "tool_usage_gate",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.15,
+      "seconds": 0.18,
       "command": "/usr/bin/python3 scripts/tool_usage_gate.py",
       "tail": "tool_usage_gate passed: 23 بستهٔ docs/skills · 33 اسکریپت ابزار — همه در TOOLING-MATRIX ردیف دارند."
     },
@@ -14,7 +14,7 @@
       "name": "docs_gate",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.63,
+      "seconds": 0.64,
       "command": "/usr/bin/python3 scripts/docs_gate.py",
       "tail": "Documentation gate passed: 49 Markdown files, 853 local links, 15 Mermaid diagram block(s), handoff headings, README entrypoints, SVG XML."
     },
@@ -22,7 +22,7 @@
       "name": "knowledge_map",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 2.16,
+      "seconds": 2.44,
       "command": "/usr/bin/python3 scripts/knowledge_map.py --check",
       "tail": "  \"\"\"حذف `{…}` با شمارشِ عمق — نه regex."
     },
@@ -30,7 +30,7 @@
       "name": "interaction_map",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 1.94,
+      "seconds": 2.36,
       "command": "/usr/bin/python3 scripts/interaction_map.py --check",
       "tail": "Interaction map gate passed: 36 سطح، 168 مسیر قرارداد، رانش صفر."
     },
@@ -38,7 +38,7 @@
       "name": "assemble_project_guide",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.2,
+      "seconds": 0.25,
       "command": "/usr/bin/python3 scripts/assemble_project_guide.py --check",
       "tail": "Project guide is current: docs/MuscleParadise/PROJECT_GUIDE.fa.md."
     },
@@ -46,7 +46,7 @@
       "name": "repo_hygiene_gate",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.21,
+      "seconds": 0.24,
       "command": "/usr/bin/python3 scripts/repo_hygiene_gate.py",
       "tail": "Repository hygiene gate passed: index ignored, no tracked .claude/, no agent-tool git hook."
     },
@@ -54,7 +54,7 @@
       "name": "verify_crosswalk_digests",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.32,
+      "seconds": 0.44,
       "command": "/usr/bin/python3 scripts/verify_crosswalk_digests.py",
       "tail": "4 artifact بررسی شد، 2 STALE (گزارش‌شده)"
     },
@@ -62,7 +62,7 @@
       "name": "verify_inv_crosswalks",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.43,
+      "seconds": 0.63,
       "command": "/usr/bin/python3 scripts/verify_inv_crosswalks.py",
       "tail": "INV acceptance passed: 9 crosswalk/claim، همه با این checkout می‌خوانند."
     },
@@ -70,7 +70,7 @@
       "name": "inv09_acceptance",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.44,
+      "seconds": 0.55,
       "command": "/usr/bin/python3 scripts/inv09_acceptance.py",
       "tail": "INV-09 OK: PAGE=70 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=27"
     },
@@ -78,7 +78,7 @@
       "name": "verify_status_matrix",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.21,
+      "seconds": 0.27,
       "command": "/usr/bin/python3 scripts/verify_status_matrix.py",
       "tail": "STATUS MATRIX OK: 36 ردیف، همه با وضعیت معتبر، شاهد و پیش‌نیاز سازگار."
     },
@@ -86,7 +86,7 @@
       "name": "verify_release_readiness",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.22,
+      "seconds": 0.25,
       "command": "/usr/bin/python3 scripts/verify_release_readiness.py",
       "tail": "READINESS OK: 23 بند بیرونی · گروه۱=4 گروه۲=5 گروه۳=14 · بسته=9 · DEFERRED=4 · لازم=10 (گروه۳: 9)"
     },
@@ -94,7 +94,7 @@
       "name": "verify_family_audit",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.22,
+      "seconds": 0.27,
       "command": "/usr/bin/python3 scripts/verify_family_audit.py",
       "tail": "FAMILY AUDIT OK: 33 ردیف MEM/STAFF/INV، شاهدها موجود و واژه‌نامه بسته."
     },
@@ -102,7 +102,7 @@
       "name": "gen_flutter_theme",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.32,
+      "seconds": 0.37,
       "command": "/usr/bin/python3 scripts/gen_flutter_theme.py --check",
       "tail": "Flutter tokens are current: mp-app/client/lib/core/design_tokens.g.dart"
     },
@@ -110,7 +110,7 @@
       "name": "test_digest_gate",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.29,
+      "seconds": 0.33,
       "command": "/usr/bin/python3 scripts/tests/test_digest_gate.py",
       "tail": "4/4 passed"
     },
@@ -118,7 +118,7 @@
       "name": "test_stage_slice",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 2.83,
+      "seconds": 3.61,
       "command": "/usr/bin/python3 scripts/test_stage_slice.py",
       "tail": "OK"
     },
@@ -126,7 +126,7 @@
       "name": "slop_scan",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.33,
+      "seconds": 0.41,
       "command": "/usr/bin/python3 scripts/quality/slop_scan.py",
       "tail": "    ├ ثابت (قابل تبدیل به کلاس):   1   · داده‌محور (اجتناب‌ناپذیر):   8"
     },
@@ -134,7 +134,7 @@
       "name": "slop_scan_self_test",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.3,
+      "seconds": 0.38,
       "command": "/usr/bin/python3 scripts/quality/slop_scan.py --self-test",
       "tail": "self-test: OK"
     },
@@ -142,7 +142,7 @@
       "name": "contrast_audit",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.21,
+      "seconds": 0.25,
       "command": "/usr/bin/python3 scripts/quality/contrast_audit.py",
       "tail": "شکست: 0 از 15"
     },
@@ -150,7 +150,7 @@
       "name": "import_cycles",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.37,
+      "seconds": 0.56,
       "command": "/usr/bin/python3 scripts/quality/import_cycles.py",
       "tail": "ماژول: 105 · یال نسبی: 372 · چرخه: 0"
     },
@@ -158,7 +158,7 @@
       "name": "screens_diff_self_test",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 0.38,
+      "seconds": 0.51,
       "command": "/tmp/mpvenv/bin/python scripts/quality/screens_diff.py --self-test",
       "tail": "self-test: OK"
     },
@@ -166,7 +166,7 @@
       "name": "skills_inventory",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 2.52,
+      "seconds": 3.87,
       "command": "bash scripts/dev/sandbox/skills_inventory.sh",
       "tail": ".github/workflows/audit.yml:51:      - name: Run AI audit"
     },
@@ -174,7 +174,7 @@
       "name": "prove_mutations",
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 90.21,
+      "seconds": 96.48,
       "command": "/usr/bin/python3 scripts/quality/prove_mutations.py",
       "tail": "همهٔ میوتیشن‌ها رفتار مورد انتظار را نشان دادند."
     }
