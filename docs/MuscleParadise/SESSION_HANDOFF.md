@@ -3,7 +3,7 @@
 ## Snapshot فعلی
 
 > **منبع واحد وضعیت و صف کار:** [PROJECT-TRUTH.md](PROJECT-TRUTH.md). این فایل فقط خلاصهٔ عملیاتی نشست است.
-> تاریخ: ۲۰۲۶-۱۲-۲۲ · شاخهٔ کاری: `freebuff/c97621d2232973110ae83d6c` (تغییرات هنوز commit نشده‌اند؛ آخرین commit `1958a91c`)
+> تاریخ: ۲۰۲۶-۱۲-۲۲ · شاخهٔ کاری: `freebuff/c97621d2232973110ae83d6c` (همه تغییرات commit شده‌اند؛ آخرین commit `23024773`، غیر از به‌روزرسانی همین مستند)
 
 - در این دور سه آیتم صف F10 بسته شد: **F10-02** (CI کامل روی `freebuff/**`)، **F10-08/F5** (مرکز کنترل واقعی سوپرادمین با ۵ تب و ۵ تست)، **F10-11** (گیت بودجهٔ حجم باندل G57). **F10-05** هم با بازپین کردن baseline بصری به ۱۷ تصویر تازه از UI فعلی بسته شد.
 - تست‌های هدفمند ControlCenter/apiCoverage/bundleBudget/G53 سبزند. دو تست backend که با حذف TODO شکسته بودند (audit gate و status matrix) با TODO موقت از IDهای واقعی اصلاح شدند.
@@ -25,7 +25,8 @@ vitest کامل (پیش از دو اصلاح آخر): 684 PASS / 2 FAIL / 15 SKI
 vitest هدفمند پس از اصلاح: controlCenter 5/5، apiCoverage، knowledgeMapGate، offlineCacheWiring، bundleBudget 4/4، visualBaselineGate 5/5، memberAccount/memberAccountPage/update → PASS
 pytest کامل (بدون MP_ENVIRONMENT): 2655 PASS / 2 SKIP / 3 FAIL از 2660
   - test_gate_codes (interaction_map --check): با بازتولید interaction_map.py رفع شد (هدفمند PASS)
-  - INV-02/INV-03: digest منقضی studio/src/lib/adminApi.ts در crosswalk؛ بازتولید crosswalk_v2.py روی درخت dirty عمداً ممنوع است → پس از commit اجرا شود
+  - INV-02/INV-03: digest منقضی studio/src/lib/adminApi.ts بود؛ پس از commit، crosswalkها بازتولید و commit شدند (`8de7894d`، `23024773`) و INV-09 هم بازتولید شد (سه مسیر `admin/profile`/`admin/retention*` از `API_ONLY` به `PAGE` منتقل شدند)
+  - پس از commit: `verify_inv_crosswalks` ۹/۹ PASS، `verify_crosswalk_digests` PASS، `test_inv_acceptance_gate.py` ۱۴ passed، `tool_sweep` ۲۱ PASS/۰ FAIL
 Lighthouse سه‌اجرا روی /member (Chrome for Testing 159، build جدید):
   perf: 0.64 / 0.69 / 0.69 (میانه 0.69) · a11y 1.0 · best-practices 1.0 · seo 1.0 (robots-txt = 1)
   LCP 2.5-2.9s · CLS 0-0.031 · TBT 1.88-3.22s (VM اشتراکی کند؛ بودجه perf_budget رد می‌شود)
@@ -35,7 +36,8 @@ screens_diff: baseline تازه (17 PNG + profile.json) در برابر اجرا
 ```
 
 - محدودیت‌ها: Flutter SDK، semgrep، pip-audit، gitleaks، Docker/Podman، دستگاه واقعی در sandbox نیستند → `BLOCKED`/`UNKNOWN`. CI واقعی GitHub Actions از این محیط اجرا نشد.
-- پس از commit/PR: `python3 scripts/crosswalk_v2.py --repo . --out evidence/2026-11-27/INV-02 --kind member` و `--kind staff` برای INV-03، سپس `python3 scripts/verify_inv_crosswalks.py`.
+- commitهای این دور: `b1a1104b` (شواهد و گیت‌ها)، `8de7894d` (INV-02)، `23024773` (INV-03). push انجام نشده است.
+- اگر بعداً digestها کهنه شدند: اول تغییر را commit کن، بعد `crosswalk_v2.py` را برای INV-02 اجرا و commit کن، سپس برای INV-03 اجرا و commit کن (هر بار درخت باید تمیز باشد)، آن‌گاه `inv09_acceptance.py --write` و `verify_inv_crosswalks.py`.
 
 ## اقدام بعدی
 
