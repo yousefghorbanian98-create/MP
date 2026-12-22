@@ -239,12 +239,35 @@ jobs:
             mp-app/backend/coverage.xml
             mp-app/backend/coverage-by-dir.json
           if-no-files-found: warn
-      - name: Security scan (bandit + pip-audit)
+      - name: Security scan (bandit) — بلوکینگ
         run: |
           pip install -U "setuptools>=84.1"   # رفع آسیب‌پذیری‌های PYSEC-2026-3447/GHSA-xmj3
           cd mp-app/backend
           bandit -r . -ll -q
-          pip-audit
+      # تصمیم مالک ۲۰۲۶-۱۱-۲۹ (CI-CVE-01): هر CVE تازه CI را قرمز نمی‌کند؛
+      # هشدار + artifact + ردیف در SECURITY-REVIEW-QUEUE.md (گیت G44).
+      - name: Dependency audit (pip-audit) — گزارش، نه قرمز (CI-CVE-01)
+        continue-on-error: true
+        run: |
+          set +e
+          pip-audit -f json -o /tmp/pip-audit.json
+          AUDIT_EXIT=$?
+          set -e
+          echo "pip-audit exit=$AUDIT_EXIT (non-blocking: CI-CVE-01)"
+          python3 scripts/pip_audit_report.py /tmp/pip-audit.json \
+            --rows-out /tmp/pip-audit-rows.md \
+            --step-summary "${GITHUB_STEP_SUMMARY:-/tmp/step-summary.md}" || \
+            echo "::warning::pip_audit_report.py نتوانست گزارش بسازد"
+      - name: Upload pip-audit report (redacted metadata)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: backend-pip-audit
+          path: |
+            /tmp/pip-audit.json
+            /tmp/pip-audit-rows.md
+          if-no-files-found: warn
+          retention-days: 14
       # قواعد پروژه‌ای semgrep (`.semgrep/project-rules.yml`) — بدون نیاز به
       # semgrep.dev؛ همان قواعدی که یافتهٔ «تأیید پرداخت بدون درگاه» را داد.
       - name: Semgrep (project rules)
