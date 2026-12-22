@@ -1,6 +1,6 @@
 """گیت WC-407 / G-04 — تاریخچهٔ یکپارچهٔ پرداخت و حضور.
 
-دامنه و محدودیت نقش‌ها: `docs/MuscleParadise/SPEC-HISTORY-WC-407-2026-12-21.md`.
+دامنه و محدودیت نقش‌ها: `docs/MuscleParadise/PROJECT-TRUTH.md`.
 """
 
 from __future__ import annotations

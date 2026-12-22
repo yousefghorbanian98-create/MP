@@ -1,6 +1,6 @@
 # ماژول Shop — کاتالوگ، سبد، سفارش، پرداخت کیف‌پولی و رسید
 
-> سطح: Component/Code. این صفحه «مسئولیت + مسیرها + جریان» را نگه می‌دارد؛ جزئیات اولویت و وضعیت loop در [TODO صف جاری](../../TODO-2026-11-16.md) و شاهد هر loop در `finn/reports/` است. هیچ ادعایی در این صفحه بدون فایل کد/تست نوشته نشده است.
+> سطح: Component/Code. این صفحه «مسئولیت + مسیرها + جریان» را نگه می‌دارد؛ جزئیات اولویت و وضعیت loop در [TODO صف جاری](../../PROJECT-TRUTH.md) و شاهد هر loop در `finn/reports/` است. هیچ ادعایی در این صفحه بدون فایل کد/تست نوشته نشده است.
 
 ## مسئولیت
 
@@ -56,7 +56,7 @@ sequenceDiagram
 
 ## مسیر پیشنهادی کارت‌به‌کارت — M113
 
-این نمودار **هدف معماری است، نه نمودار یک مسیر پیاده‌شده یا index به‌روزشدهٔ Repowise**. فعلاً فقط policy مستقل در `mp-app/backend/modules/payments/manual_transfer_policy.py` و تست آن در `mp-app/backend/tests/regression/test_manual_transfer_policy.py` وجود دارد؛ این policy به API یا گردش مالی وصل نیست. جزئیات و وضعیت حلقه‌ها در [طرح M113](../../PLAN-MANUAL-TRANSFER.md) و [گزارش REA](../../../../finn/reports/rea/m113-review.md) است.
+این نمودار **هدف معماری است، نه نمودار یک مسیر پیاده‌شده یا index به‌روزشدهٔ Repowise**. فعلاً فقط policy مستقل در `mp-app/backend/modules/payments/manual_transfer_policy.py` و تست آن در `mp-app/backend/tests/regression/test_manual_transfer_policy.py` وجود دارد؛ این policy به API یا گردش مالی وصل نیست. جزئیات و وضعیت حلقه‌ها در [طرح M113](../../PROJECT-TRUTH.md) و [گزارش REA](../../../../finn/reports/rea/m113-review.md) است.
 
 ```mermaid
 flowchart LR

@@ -4911,7 +4911,7 @@
     },
     {
       "path": "scripts/build_audit_inventory.py",
-      "summary": "تولید فهرست کامل ممیزی (stdlib فقط)."
+      "summary": "تولید موقت فهرست فایل‌ها، مسیرهای API، صفحه‌های استودیو و workflowها (stdlib فقط)."
     },
     {
       "path": "scripts/contract_matrix_supplement.py",

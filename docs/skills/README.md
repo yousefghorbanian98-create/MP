@@ -14,7 +14,7 @@
 | 2 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `81926e821c58e2fd2072db285ff21ae68c19d01f` | `docs/skills/uiux/` (۲ مهارت) | [UPSTREAM](uiux/UPSTREAM.md) | MIT |
 | — | [Flame-Code-VLM/Flame-Code-VLM](https://github.com/Flame-Code-VLM/Flame-Code-VLM) | `02af2b33e5e1ace916a52899c5e6cce482fbab4b` | نصب **نشد** | [چرا](flame/NOT-INSTALLED.md) | Apache-2.0 |
 
-بازبینی کامل و معیار انتخاب: [THIRD-PARTY-SKILLS-REVIEW-2026-11-27](../MuscleParadise/THIRD-PARTY-SKILLS-REVIEW-2026-11-27.md).
+بازبینی کامل و معیار انتخاب: [PROJECT-TRUTH](../MuscleParadise/PROJECT-TRUTH.md).
 
 پیشنهاد ۲۰۲۶-۱۲-۱۱ در [REVIEW-2026-12-11](REVIEW-2026-12-11.md) ثبت است. ECC طبق
 AGENTS.md همچنان حذف‌شده می‌ماند و نصب نمی‌شود. `rea` و `superpowers` در ۲۰۲۶-۱۲-۱۹
@@ -140,14 +140,14 @@ gh api repos/emilkowalski/skills/commits?per_page=1 -q '.[0].sha'
 | R-5 | reduced-motion یعنی ملایم‌تر، نه صفر | **اجرا**: `buildPreset(true)` + تست |
 | R-6 | هرگز از `scale(0)` شروع نکن | **اجرا**: پریست `press` فقط `0.97` |
 | R-7 | فشردن دکمه بازخورد دارد | **اجرا**: `motionPreset.press` |
-| R-8 | ویژگی ساخته‌شده ولی نصب‌نشده = وجود ندارد | **قانون دور** (بند ۸-الف MASTER-HANDOFF) |
+| R-8 | ویژگی ساخته‌شده ولی نصب‌نشده = وجود ندارد | **قانون دور** (PROJECT-TRUTH) |
 | R-9 | `??` جای پنهان‌شدن باگ است | توصیه |
 | R-10 | فهرست دست‌ساز از منبع حقیقت جدا نمی‌ماند | **اجرا**: `uiControlBudget.json` + تست ratchet |
 | R-11 | لندینگ مستقل از خانه | توصیه |
-| R-12 | Tailwind: `tsc`/`jsdom` کلاس نامعتبر را نمی‌گیرند | **اجرا**: تله ۱ در MASTER-HANDOFF §۸-الف |
+| R-12 | Tailwind: `tsc`/`jsdom` کلاس نامعتبر را نمی‌گیرند | **اجرا**: تله ۱ در PROJECT-TRUTH |
 | R-13 | `jsdom` انیمیشن را اجرا نمی‌کند | **اجرا**: تست‌ها روی پریست، نه روی حرکت واقعی |
 | R-14 | اسکرین‌شات به‌تنهایی اثبات نیست | **اجرا**: baseline + `screens_diff.py` |
 | R-15 | آیکون SVG، نه ایموجی | **اجرا**: `scripts/quality/slop_scan.py` (امروز شمارش = ۰) |
 | R-16 | گیت را وقتی بشکن که حق با تو باشد | قانون دور |
-| R-17 | سؤال را از مالک بپرس، نه از خودت | قانون دور (`OWNER-DECISIONS`) |
+| R-17 | سؤال را از مالک بپرس، نه از خودت | قانون دور (`PROJECT-TRUTH`) |
 | R-18 | مخالفت، بعد سازش — نه سکوت | قانون دور |

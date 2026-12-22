@@ -859,7 +859,7 @@
 | اسکریپت | کارش |
 |---|---|
 | [`scripts/assemble_project_guide.py`](../../scripts/assemble_project_guide.py) | Build/check the single-file Persian project guide from its maintained chapters. |
-| [`scripts/build_audit_inventory.py`](../../scripts/build_audit_inventory.py) | تولید فهرست کامل ممیزی (stdlib فقط). |
+| [`scripts/build_audit_inventory.py`](../../scripts/build_audit_inventory.py) | تولید موقت فهرست فایل‌ها، مسیرهای API، صفحه‌های استودیو و workflowها (stdlib فقط). |
 | [`scripts/contract_matrix_supplement.py`](../../scripts/contract_matrix_supplement.py) | مکملِ زندهٔ `contract-matrix-raw.json` — برای endpointهایی که بعد از snapshot آمدند. |
 | [`scripts/crosswalk_v2.py`](../../scripts/crosswalk_v2.py) | INV crosswalk v2 — رفع سه false-negative که بیلدر در review.md ثبت کرد. |
 | [`scripts/docs_gate.py`](../../scripts/docs_gate.py) | Fast, dependency-free checks for the Git-backed AI documentation entrypoints. |

@@ -30,7 +30,7 @@
 | `scripts/verify_release_readiness.py` | `python3 scripts/verify_release_readiness.py` | ۲۳ بند آماده‌سازی انتشار | sweep |
 | `scripts/verify_family_audit.py` | `python3 scripts/verify_family_audit.py` | ۳۳ ردیف MEM/STAFF/INV و واژه‌نامهٔ بسته | sweep |
 | `scripts/gen_flutter_theme.py` | `python3 scripts/gen_flutter_theme.py --check` | توکن‌های Flutter از JSON واحد تولید شده‌اند | CI client-flutter + sweep |
-| `scripts/build_audit_inventory.py` | `python3 scripts/build_audit_inventory.py` | بازتولید `audit/INVENTORY.md` و `CHECKLIST.md` از فایل‌های tracked | بازبینی دوره‌ای |
+| `scripts/build_audit_inventory.py` | `python3 scripts/build_audit_inventory.py` | تولید موقت فهرست فایل/مسیرهای tracked؛ خروجی audit دیگر در repo نگه داشته نمی‌شود | در صورت نیاز |
 | `scripts/evidence_bundle.py` | `python3 scripts/evidence_bundle.py --results <json> --out <manifest>` | مانیفست QA-09 از نتایج خام | QA |
 | `scripts/pip_audit_report.py` | `python3 scripts/pip_audit_report.py` | گزارش pip-audit برای زنجیرهٔ تأمین | CI staging/امنیت |
 | `scripts/mutation_score.py` | `python3 scripts/mutation_score.py` | نمرهٔ جهش از `.mutmut-cache` | nightly mutation |

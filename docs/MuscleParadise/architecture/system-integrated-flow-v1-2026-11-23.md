@@ -4,7 +4,7 @@
 >
 > **مبنای snapshot:** worktree شاخهٔ `arena/5e0f64cf-mp` با HEAD `35d4b35184b4148c658b415bd009fc076bf24e00`؛ تغییرهای محلی قبلی حفظ شده‌اند. وضعیت staging/production از روی این نمودار تأیید نمی‌شود.
 >
-> **الحاقیهٔ ردیابی DOC-05:** جملهٔ snapshot پایین‌تر که PWA مشترک را «تصویب‌نشده» می‌خواند، فقط وضعیت زمان تهیهٔ این نمودار است. baseline جاری را [ADR-007](../adr/007-pwa-primary-release.md) تعیین می‌کند؛ acceptance/status جاری در [backlog canonical](../TODO-2026-11-16.md#pwa-ui-ux-full-backlog-2026-11-23)، [tracker](../TODO-PWA-RELEASE-2026-11-23.fa.md) و [دفتر اجرا](../PWA-EXECUTION-STATE.md) است. نمودار و DOT/PNG/SVG آن پیش‌نویس/مرجع wiring هستند، نه تصمیم مصوب، پیاده‌سازی PWA یا QA.
+> **الحاقیهٔ ردیابی DOC-05:** جملهٔ snapshot پایین‌تر که PWA مشترک را «تصویب‌نشده» می‌خواند، فقط وضعیت زمان تهیهٔ این نمودار است. baseline جاری را [ADR-007](../adr/007-pwa-primary-release.md) تعیین می‌کند؛ acceptance/status جاری در [صف فعال](../PROJECT-TRUTH.md)، [منبع حقیقت](../PROJECT-TRUTH.md) و [منبع حقیقت](../PROJECT-TRUTH.md) است. نمودار و DOT/PNG/SVG آن پیش‌نویس/مرجع wiring هستند، نه تصمیم مصوب، پیاده‌سازی PWA یا QA.
 
 ## فایل‌ها
 
@@ -51,7 +51,7 @@
 - [PWA و access target](muscle-paradise-final-pwa-access-flow-v1-2026-11-23.md)، [target infrastructure](muscle-paradise-world-class-target-architecture-v1-2026-11-23.md)؛
 - [چرخهٔ ورزشکار و program lifecycle](athlete-program-lifecycle-v2-2026-11-23.md)، [JP7/ProgramVersion/QR](athlete-jp7-program-qr-v6-2026-11-23.md)، [routing منابع سؤال‌به‌منبع](open-source-question-routing-and-layered-data-architecture-v1-2026-11-23.md)، [برنامه‌ساز/PDF](training-program-builder-design-2026-11-23.md).
 
-> **تعارض‌هایی که برای جلوگیری از ادغام ادعاهای کهنه حل‌نشده نگه داشته شدند:** `TODO-CLOUD-FINANCE-ACCESS.md` رابط انتشار را Android عضو + Studio وب می‌داند؛ پس PWA target را current نخواندم. `analysis-2026-11-23.md` می‌گوید body contractِ `gate-check` اصلاح و در TestClient موفق شده؛ متن قدیمی‌تر فلوچارت overview/full-flow هنوز 422 می‌گوید، بنابراین در نمودار تازه ادعای قدیمی تکرار نشده است. route artifact، سند تعامل و این نمودار هر کدام snapshot/محدودیت خود را دارند؛ catalog همراه برای عدد دقیق متدها منبع مستقیم JSON است.
+> **رفع تعارض‌ها در بازنویسی مستندات:** تصمیم جاری در [PROJECT-TRUTH](../PROJECT-TRUTH.md) و ADR-007 ثبت است: PWA مشترک React برای عضو و کادر کلاینت اصلی انتشار اول است و Flutter/Android حفظ می‌شود. `analysis-2026-11-23.md` می‌گوید body contractِ `gate-check` اصلاح و در TestClient موفق شده؛ متن قدیمی‌تر فلوچارت overview/full-flow 422 می‌گفت. route artifact، سند تعامل و این نمودار هر کدام snapshot/محدودیت خود را دارند؛ catalog همراه برای عدد دقیق متدها منبع مستقیم JSON است.
 
 ## اعداد پوشش و محدودیت مهندسی
 

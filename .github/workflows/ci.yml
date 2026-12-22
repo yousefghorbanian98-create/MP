@@ -132,7 +132,7 @@ jobs:
           exit "$scan_status"
       - name: Scan working tree (report only, never blocking)
         # یافتهٔ درخت **کامیت ندارد**، پس fingerprint نمی‌تواند بگیردش؛ اگر قرمز کند
-        # هیچ راه خاموش‌کردنی ندارد — همان دامی که REPORT-QF-00 ساخت و دور ۲۶-الف بست.
+        # هیچ راه خاموش‌کردنی ندارد — همان دامی که دور ۲۶-الف بست.
         # پس: گزارش + هشدار + artifact، و exit صفر.
         run: |
           set +e

@@ -14,7 +14,7 @@
 
 ## برچسب‌های وضعیت
 
-- **تصویب‌شدهٔ مالک (ثبت‌شده در سند قبلی):** تصمیمی که در `OWNER-DECISIONS.md` یا `TODO-CLOUD-FINANCE-ACCESS.md` به‌عنوان تصمیم مالک ثبت شده است. این برچسب، تأیید همین نمودار یا اجرای همهٔ جزئیات را معنی نمی‌دهد.
+- **تصویب‌شدهٔ مالک:** تصمیمی که در `PROJECT-TRUTH.md` به‌عنوان تصمیم مالک ثبت شده است. این برچسب، تأیید همین نمودار یا اجرای همهٔ جزئیات را معنی نمی‌دهد.
 - **کد جاری:** مسیر/مدل/تنظیمی که در snapshot کاری قابل خواندن است؛ به‌تنهایی اجرای موفق را ثابت نمی‌کند.
 - **تست‌شده در گزارش پیوست:** گزارش تحلیل همین شاخه یک سناریوی مشخص TestClient/unit/UI را ثبت کرده؛ این نشست آن suite را دوباره اجرا نکرده است.
 - **مشاهدهٔ کد / design:** ردگیری استاتیک یا سند UX؛ رفتار runtime تضمین نشده.
@@ -38,12 +38,12 @@
 - چرخهٔ آینده: athlete/program lifecycle، JP7/QR، source-routing/source registry، training-program-builder، intake decision tree.
 - تحلیل و اطلس: `analysis-2026-11-23.md`, `system-atlas.md`, `c4.md`, `module-map.md`, `member-studio-dataflow-v1.md`.
 - قرارداد و شواهد: `mp-app/backend/api/routes.json`, `interaction-map.json`, `scripts/interaction_map.py` و sourceهای Client/Studio/FastAPI.
-- تصمیم محصول: `OWNER-DECISIONS.md`, `TODO-CLOUD-FINANCE-ACCESS.md`, `SESSION_HANDOFF.md`.
+- تصمیم محصول: `PROJECT-TRUTH.md`, `SESSION_HANDOFF.md`.
 
 ## تعارض‌های منبع که عمداً پنهان نشده‌اند
 
 1. چند سند/نمودار قدیمی `gate-check` را با قرارداد query و ۴۲۲ توصیف می‌کنند؛ گزارش جدیدتر و route/test فعلی JSON body را می‌خوانند و آزمون `{path: adult}` را موفق ثبت کرده‌اند. در اسناد تازه ادعای ۴۲۲ به‌عنوان وضعیت فعلی تکرار نشده است.
 2. فایل route فعلی ۱۶۳ operation و ۱۴۱ template path دارد. برخی متن‌های تحلیل/interaction قدیمی هنوز شمارش‌های snapshot پیشین (مانند ۹۵ route یکتا) را می‌گویند. برای تعداد جاری، کاتالوگ همراه از `routes.json` فعلی تولید شده است.
-3. `TODO-CLOUD-FINANCE-ACCESS.md` انتشار نخست را Android عضو + Studio وب و سرور محلی باشگاه با ورودی HTTPS می‌داند؛ برخی طرح‌های قدیمی‌تر Full Cloud/PWA را هدف می‌گذارند. این طرح‌های قدیمی در نمودار تازه کهربایی و «تأییدنشده» هستند.
+3. تصمیم جاری (ADR-007 و `PROJECT-TRUTH.md`) PWA مشترک React برای عضو و کادر را کلاینت اصلی انتشار اول می‌داند و Flutter/Android حفظ می‌شود؛ طرح‌های قدیمی‌تر Full Cloud/Android-only snapshot تاریخی‌اند.
 4. برخی route metadata مجوز را خلاصه می‌کند؛ guardهای عمیق‌تر، scope مالکیت، denyها و `finance.write` ممکن است دسترسی مؤثر را محدودتر کنند. کاتالوگ route خودِ ممیزی RBAC نیست.
 5. کد/تعریف worker یا scheduler، به‌تنهایی اثبات راه‌اندازی/اجرای production آن نیست. نمودار این مرز را حفظ می‌کند.

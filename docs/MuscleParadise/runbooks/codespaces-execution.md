@@ -230,7 +230,7 @@ PKG=ir.muscleparadise.mp_client
 | ۶-۹ | `adb shell input keyevent KEYCODE_WAKEUP` + QR پذیرش (اگر M69 روشن شد) | scan مجاز/تکراری/QR عضو دیگر | **M89** |
 
 برای ۶-۸ دقت کن: feature flag outbox پیش‌فرض خاموش است؛ برای سنجش، همان flag را در build debug روشن کن
-(نه در کد commit‌شده). جزئیات: `docs/MuscleParadise/ANDROID-OFFLINE-PLAN.md`.
+(نه در کد commit‌شده). جزئیات: `docs/MuscleParadise/PROJECT-TRUTH.md`.
 
 ## ۷) پاک‌سازی
 

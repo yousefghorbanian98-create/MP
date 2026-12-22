@@ -50,7 +50,7 @@ python scripts/dev/sandbox/shoot_screens.py
    آن را صدا می‌زند و `membership/router.py` می‌نویسد «ساخت خودکار در اولین ورود» — بدون
    بررسی نقش. نتیجهٔ مشاهده‌شده: ورود `manager` و `super_admin` دو ردیف `members` ساخت
    (member_id ۱۳ و ۱۴، هدف خالی) و شمارش «اعضای فعال» را بالا برد.
-   جزئیات و پیشنهاد اصلاح: `docs/MuscleParadise/MASTER-HANDOFF.md` بند F-1.
+   جزئیات و پیشنهاد اصلاح در تاریخچهٔ git است (بند F-1 سند قدیمی).
 
 2. **`mutmut` اگر کشته شود، فایل منبع را جهش‌خورده رها می‌کند.** یک بار `service.py`
    یک خط تغییرکرده ماند (`+ service.py.bak`). همیشه بعد از اجرای قطع‌شده

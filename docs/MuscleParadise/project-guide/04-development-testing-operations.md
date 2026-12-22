@@ -1,6 +1,6 @@
 # ۴. توسعه، آزمون، CI و عملیات
 
-[بازگشت به راهنما](README.md) · [Backend/API](02-backend-and-data.md) · [Release checklist](../RELEASE-CHECKLIST.md) · [Deployment notes](../DEPLOYMENT.md)
+[بازگشت به راهنما](README.md) · [Backend/API](02-backend-and-data.md) · [آمادگی انتشار](../RELEASE-READINESS.md) · [Deployment notes](../DEPLOYMENT.md)
 
 ## ۴.۱ پیش‌نیازها
 
@@ -130,7 +130,7 @@ Workflow اصلی [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml
 | `mp-app/deploy/docker-compose.yml` | API داخلی، Studio/Nginx روی loopback پورت 8080، Valkey و backup؛ به reverse proxy/TLS بیرونی نیاز دارد. | نصب TLS/DNS/host، امن‌بودن `.env`, backup بیرون میزبان یا اتصال worker. |
 | `mp-app/infra/docker-compose.yml` | API internal، Caddy برای ورودی 80/443، Studio، Valkey و Prometheus/exporter/backup. | DNS/public certificate/firewall، secret manager، Alertmanager receiver، registry access یا restore واقعی. |
 
-خود فایل‌های Compose/Dockerfile به‌تنهایی استقرار نیستند. `docs/MuscleParadise/DEPLOYMENT.md`, `OPS-RUNBOOK.md` و `RELEASE-CHECKLIST.md` runbookهای مرجع‌اند، اما در checkout بررسی‌شده بین بخشی از دستورهای آن‌ها و config فعلی اختلاف وجود دارد (مثلاً `zarinpal` در deployment doc، در حالی که `Settings.payment_gateway` فعلاً فقط `manual`, `mock`, `sandbox` می‌پذیرد). تا حل این ناسازگاری، از دستورات production پرداخت آن اسناد کورکورانه پیروی نکنید؛ جزئیات/شواهد در [اختلاف مستندات](05-security-status-glossary.md) آمده است.
+خود فایل‌های Compose/Dockerfile به‌تنهایی استقرار نیستند. `docs/MuscleParadise/DEPLOYMENT.md` و `OPS-RUNBOOK.md` مرجع عملیات‌اند و در این بازنویسی با config فعلی هم‌راستا شدند: `MP_PAYMENT_GATEWAY` فعلی فقط `manual`/`mock`/`sandbox` را می‌پذیرد، production `mock`/`sandbox` را رد می‌کند و `zarinpal` تا تغییر config معتبر نیست. جزئیات در [وضعیت تصمیم و انتشار](05-security-status-glossary.md#اختلاف-و-کهنگی-مستندات) آمده است.
 
 ### Backup امن برای تمرین روی scratch
 
@@ -168,7 +168,7 @@ python scripts/backup.py restore "$ARCHIVE" \\
 - rate-limit store مشترک، pool DB، worker heartbeat، outbox pending/dead letter و log correlation باید با deployment واقعی سنجیده شوند.
 - production secrets، HTTPS CORS origins، `MP_TRUSTED_PROXIES`, Valkey reachable، SMS واقعیِ approved، payment mode سازگار با تصمیم مالک، DB/migration/backup و registry/image pin باید پیش از هر استفاده از دادهٔ واقعی تأیید شوند.
 - OTP dev echo در production ممنوع است؛ code/token/secret را در report/console/chat/screenshot نیاورید.
-- Android debug compile در CI signed release نیست. `RELEASE-CHECKLIST.md` گیت‌هایی دربارهٔ signing key تاریخی، Gitleaks history، manifest/API، backup, staging و ops دارد؛ `ADR-007` می‌گوید تا تکمیل flowها و گیت‌ها NO-GO. صف اجرایی جاری PWA در [tracker](../TODO-PWA-RELEASE-2026-11-23.fa.md) و [دفتر وضعیت loopها](../PWA-EXECUTION-STATE.md) ثبت می‌شود؛ گیت‌های device/production را از روی checklist یا screenshot بسته تلقی نکنید.
+- Android debug compile در CI signed release نیست. گیت‌های امضا، Gitleaks history، manifest/API، backup، staging، device و ops در [RELEASE-READINESS](../RELEASE-READINESS.md) و [PROJECT-TRUTH](../PROJECT-TRUTH.md) ثبت می‌شوند؛ `ADR-007` تا تکمیل flowها و گیت‌ها NO-GO است. گیت‌های device/production را از روی screenshot یا build محلی بسته تلقی نکنید.
 
 ## ۴.۶ کارهایی که این سند/نوبت انجام نداده است
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  سیاست شبکهٔ کلاینت MP — معماری «سرور محلی روی LAN» (D-016/ANDROID-OFFLINE-PLAN).
+  سیاست شبکهٔ کلاینت MP — معماری «سرور محلی روی LAN» (D-016؛ PROJECT-TRUTH).
 
   واقعیتِ پلتفرم (مهم):
   Android در network_security_config بازهٔ CIDR/IP را نمی‌پذیرد — فقط نام دامنه

@@ -9,7 +9,7 @@
 
 # چه چیزی می‌سنجد
 
-۱. واژه‌نامهٔ بسته (همان چهار دستهٔ AUTOPILOT §③٫۵ + `PARTIAL` با قاعدهٔ دور).
+۱. واژه‌نامهٔ بسته (همان چهار دستهٔ دسته‌بندی وضعیت + `PARTIAL` با قاعدهٔ دور).
 ۲. `DONE` بدون پیش‌نیاز، و هر برچسب غیر-DONE با پیش‌نیازِ نام‌دار.
 ۳. شاهد باید **روی دیسک باشد**: هر مسیرِ یادشده باید موجود باشد (فایل یا پوشه)، و هر
    `G##` باید در `GATES-INDEX.md` ثبت شده باشد.
@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_AUDIT = ROOT / "evidence" / "2026-11-27" / "BATCH-E" / "mem-staff-inv-audit.md"
-DEFAULT_TODO = ROOT / "docs" / "MuscleParadise" / "TODO-PWA-RELEASE-2026-11-23.fa.md"
+DEFAULT_TODO: Path | None = None
 DEFAULT_GATES = ROOT / "docs" / "MuscleParadise" / "GATES-INDEX.md"
 ROUTES = ROOT / "mp-app" / "backend" / "api" / "routes.json"
 
@@ -80,7 +80,7 @@ def _header(text: str, key: str) -> str:
 
 def check(
     audit: Path = DEFAULT_AUDIT,
-    todo: Path = DEFAULT_TODO,
+    todo: Path | None = DEFAULT_TODO,
     gates: Path = DEFAULT_GATES,
     routes: Path = ROUTES,
 ) -> list[str]:
@@ -174,7 +174,7 @@ def check(
                 f"AUDIT_COUNTS اعلامی «{declared}» با واقعیت «{expected}» نمی‌خواند"
             )
 
-    if todo.is_file():
+    if todo is not None and todo.is_file():
         todo_text = todo.read_text(encoding="utf-8")
         todo_ids = set(
             re.findall(rf"\*\*((?:{'|'.join(PREFIXES)})-\d{{2}})", todo_text)

@@ -103,7 +103,7 @@ MP/
 └── artifacts/         خروجی‌های جانبی/مرجع؛ لزوماً جزء runtime یا release نیستند
 ```
 
-این درخت خلاصه است؛ [`docs/MuscleParadise/MASTER_MAP.md`](../MASTER_MAP.md) صریحاً تاریخی/آرشیوی است و درخت پیشنهادی آن را ساختار واقعی امروز ندانید. به‌طور خاص پوشه‌های قدیمیِ مورد اشارهٔ آن، مانند kiosk مستقل یا ORM drift، نباید بدون `find` در checkout فرض شوند. ساختار اجرای واقعی از فایل‌های همین checkout خوانده شود.
+این درخت خلاصه است؛ منبع وضعیت و تصمیم‌ها [PROJECT-TRUTH](../PROJECT-TRUTH.md) است. ساختار اجرای واقعی از فایل‌های همین checkout خوانده شود؛ پوشه‌های قدیمیِ مورد اشارهٔ اسناد حذف‌شده، مانند kiosk مستقل یا ORM drift، نباید بدون `find` در checkout فرض شوند.
 
 ### مهم‌ترین پوشه‌های Backend
 
@@ -152,7 +152,7 @@ MP/
 
 ### وضعیت PWA: تصمیم پذیرفته‌شده ≠ قابلیت کامل
 
-[ADR-007](../adr/007-pwa-primary-release.md) baseline انتشار اول را PWA مشترک انتخاب می‌کند و صریحاً `NO-GO` می‌گذارد تا جریان‌های اصلی و گیت‌های امنیت، حریم، عملیات و دستگاه با شواهد همان artifact پذیرفته شوند. در snapshot کد فعلی، `studio/src/App.tsx` هنوز UI دوازده صفحهٔ کارکنان را تعریف می‌کند؛ صفحات عضو در Flutter هستند. پس تصمیم PWA را به‌عنوان **تصمیم محصول** ثبت کنید، ولی PWA مشترک عضو/کادر را **پیاده‌شده یا آمادهٔ انتشار** ننویسید. acceptance/IDها در [backlog canonical](../TODO-2026-11-16.md#pwa-ui-ux-full-backlog-2026-11-23)، گیت‌ها در [tracker اجرایی](../TODO-PWA-RELEASE-2026-11-23.fa.md) و وضعیت بین‌چرخه‌ای در [دفتر اجرا](../PWA-EXECUTION-STATE.md) است.
+[ADR-007](../adr/007-pwa-primary-release.md) baseline انتشار اول را PWA مشترک انتخاب می‌کند و صریحاً `NO-GO` می‌گذارد تا جریان‌های اصلی و گیت‌های امنیت، حریم، عملیات و دستگاه با شواهد همان artifact پذیرفته شوند. در کد فعلی `studio/src/App.tsx` یازده مسیر `/member/*` و نقش `member` را دارد و مسیرهای کارکنان هم موجودند. بااین‌حال پذیرش کامل جریان عضو/کادر در PWA، نصب/آفلاین/به‌روزرسانی و QA روی دستگاه واقعی باز است. جزئیات صف و پذیرش در [PROJECT-TRUTH](../PROJECT-TRUTH.md) است.
 
 ## ۱.۷ منابعی که نباید با هم اشتباه شوند
 
@@ -168,4 +168,4 @@ MP/
 2. برای تصویر اجزا: [Architecture Atlas](../architecture/README.md) و [System Atlas](../architecture/system-atlas.md)؛ در کنار آن برچسب‌ها و محدودیت نقشه را بخوانید.
 3. برای یک مسیر end-to-end انتخابی، [دفتر wiring](../architecture/session-decisions-2026-11-23/WIRING-LEDGER.md) را از UI تا route/service/model دنبال کنید؛ بعد فایل تست همان سناریو را باز کنید.
 4. برای همهٔ endpointها [کاتالوگ API](../architecture/session-decisions-2026-11-23/API-ROUTE-CATALOG.md) را بخوانید و سپس `security/rbac.py`، ownership helper و router/service را بررسی کنید.
-5. پیش از هر عملیات اجرایی، [TODO canonical](../TODO-2026-11-16.md)، [چک‌لیست انتشار](../RELEASE-CHECKLIST.md) و [راهنمای استقرار](../DEPLOYMENT.md) را با source جاری تطبیق دهید؛ در این checkout حداقل یک تعارض مستند-کد دربارهٔ درگاه وجود دارد که در [بخش وضعیت/امنیت](05-security-status-glossary.md#اختلاف-و-کهنگی-مستندات) مشخص شده است.
+5. پیش از هر عملیات اجرایی، [PROJECT-TRUTH](../PROJECT-TRUTH.md)، [آمادگی انتشار](../RELEASE-READINESS.md) و [راهنمای استقرار](../DEPLOYMENT.md) را با source جاری تطبیق دهید؛ تناقض قدیمی درگاه در DEPLOYMENT/OPS-RUNBOOK اصلاح شد و `zarinpal` تا افزودن پشتیبانی config معتبر نیست. جزئیات در [بخش وضعیت/امنیت](05-security-status-glossary.md#اختلاف-و-کهنگی-مستندات) آمده است.

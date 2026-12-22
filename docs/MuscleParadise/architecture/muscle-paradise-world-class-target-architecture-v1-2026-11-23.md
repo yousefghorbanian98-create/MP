@@ -166,7 +166,7 @@ MuscleParadise از قبل پایه‌های مهمی دارد: backend به‌�
 ## منابع مخزن و ابزارها
 
 - [runbook provision](../runbooks/provisioning.md) و [runbook rollback](../runbooks/rollback.md)
-- [راهنمای deployment](../DEPLOYMENT.md)، [release checklist](../RELEASE-CHECKLIST.md)، [runbook عملیات](../OPS-RUNBOOK.md)
+- [راهنمای deployment](../DEPLOYMENT.md)، [release checklist](../PROJECT-TRUTH.md)، [runbook عملیات](../OPS-RUNBOOK.md)
 - [Trivy](https://github.com/aquasecurity/trivy) برای scan کردن image/filesystem/config؛ [OpenSSF Scorecard](https://github.com/ossf/scorecard) برای سنجش heuristicهای امنیت مخزن.
 - [Syft](https://github.com/anchore/syft) برای SBOM؛ [Cosign](https://github.com/sigstore/cosign) برای امضای/راستی‌آزمایی artifact؛ [Restic](https://github.com/restic/restic) برای backup رمز‌شده و آزمون restore.
 - [OpenTofu](https://github.com/opentofu/opentofu)، [SOPS](https://github.com/getsops/sops)، [OpenTelemetry Collector](https://github.com/open-telemetry/opentelemetry-collector) و [LikeC4](https://github.com/likec4/likec4) فقط با trigger و مسئول مشخص.

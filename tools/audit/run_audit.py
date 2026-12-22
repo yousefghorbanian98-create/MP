@@ -2107,10 +2107,10 @@ def phase8() -> dict:
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8", errors="replace")
     no_go = "NO-GO" in readme
-    tracked = (ROOT / "docs" / "MuscleParadise" / "TODO-2026-11-16.md").exists()
+    tracked = (ROOT / "docs" / "MuscleParadise" / "PROJECT-TRUTH.md").exists()
     checks["COM-04"] = {"value": 1.0 if no_go and tracked else 0.0,
                         "status": "pass" if no_go and tracked else "fail",
-                        "detail": f"release_no_go_stated={no_go} todo_tracker={tracked}"}
+                        "detail": f"release_no_go_stated={no_go} project_truth={tracked}"}
     log("PHASE-8", "DONE", json.dumps({k: v["status"] for k, v in checks.items()}))
     return checks
 

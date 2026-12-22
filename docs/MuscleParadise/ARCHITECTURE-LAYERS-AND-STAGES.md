@@ -145,9 +145,9 @@ flowchart LR
 | دیاگرام | دادهٔ منبع | دستور/فایل |
 |---|---|---|
 | لایه‌های ساخت | container/component و شمارش فایل و نماد | `repowise export --format structurizr --components` |
-| مراحل تولید | چرخهٔ چهارایستگاهی، گیت Q0–Q11 و بند ۲.۲ | `PLAN-FINN-ECC-MICROLOOPS-QA.md` |
-| جریان پول | تصمیم ۲۰۲۶-۱۱-۱۹ و طرح QF-07/08/09 | `TODO-CLOUD-FINANCE-ACCESS.md` |
-| توپولوژی اجرا | تصمیم سطح ۲ (سرور محلی + ورودی HTTPS) | `OWNER-DECISIONS.md` |
+| مراحل تولید | چرخهٔ چهارایستگاهی، گیت Q0–Q11 و بند ۲.۲ | [PROJECT-TRUTH](PROJECT-TRUTH.md) |
+| جریان پول | تصمیم ۲۰۲۶-۱۱-۱۹ و طرح QF-07/08/09 | [PROJECT-TRUTH](PROJECT-TRUTH.md) |
+| توپولوژی اجرا | تصمیم سطح ۲ (سرور محلی + ورودی HTTPS) | [PROJECT-TRUTH](PROJECT-TRUTH.md) |
 
 ## ۶. بازتولید مدل
 

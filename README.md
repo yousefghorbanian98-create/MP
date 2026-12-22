@@ -186,7 +186,7 @@ cd mp-app/backend && ../..//.venv/bin/python -m pytest -q   # تست‌های AP
 | دنبال «این دکمه چه می‌کند» هستی | [نقشهٔ دانش — بخش ۳ و ۴](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md) |
 | می‌خواهی بدانی چه چیزی هنوز آزموده نشده | [نقشهٔ دانش — بخش ۹](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md) و [فاصله تا انتشار](docs/MuscleParadise/RELEASE-READINESS.md) |
 | شک داری یک دروازه واقعاً کار می‌کند | `scripts/quality/prove_mutations.py` و [فهرست دروازه‌ها](docs/MuscleParadise/GATES-INDEX.md) |
-| دنبال تصمیم‌ها و دلیل‌ها هستی | [ADR](docs/MuscleParadise/adr/README.md) · [دفتر تصمیم‌های مالک](docs/MuscleParadise/OWNER-DECISIONS.md) |
+| دنبال تصمیم‌ها و دلیل‌ها هستی | [ADR](docs/MuscleParadise/adr/README.md) · [تصمیم‌های قطعی](docs/MuscleParadise/PROJECT-TRUTH.md) |
 
 <a id="maps"></a>
 ## 📚 نقشهٔ نقشه‌ها
@@ -199,11 +199,11 @@ cd mp-app/backend && ../..//.venv/bin/python -m pytest -q   # تست‌های AP
 | قرارداد API و کاتالوگ مسیرها | [routes.json](mp-app/backend/api/routes.json) · [کاتالوگ](docs/MuscleParadise/architecture/session-decisions-2026-11-23/API-ROUTE-CATALOG.md) |
 | فهرست دروازه‌ها و میوتیشن‌ها | [GATES-INDEX](docs/MuscleParadise/GATES-INDEX.md) |
 | کنترل‌های UI از کجا می‌آیند (Q11) | [UI-CONTROLS-Q11](docs/MuscleParadise/UI-CONTROLS-Q11.md) |
-| وضعیت کار و تصمیم‌های باز مالک | [TODO جاری](docs/MuscleParadise/TODO-CLOUD-FINANCE-ACCESS.md) · [OWNER-DECISIONS](docs/MuscleParadise/OWNER-DECISIONS.md) |
-| فاصله تا انتشار و هزینهٔ هر بند | [RELEASE-READINESS](docs/MuscleParadise/RELEASE-READINESS.md) · [چک‌لیست](docs/MuscleParadise/RELEASE-CHECKLIST.md) |
+| وضعیت کار، تصمیم‌ها و صف فعال | [PROJECT-TRUTH](docs/MuscleParadise/PROJECT-TRUTH.md) |
+| فاصله تا انتشار و هزینهٔ هر بند | [RELEASE-READINESS](docs/MuscleParadise/RELEASE-READINESS.md) · [PROJECT-TRUTH](docs/MuscleParadise/PROJECT-TRUTH.md) |
 | استقرار و عملیات | [DEPLOYMENT](docs/MuscleParadise/DEPLOYMENT.md) · [OPS-RUNBOOK](docs/MuscleParadise/OPS-RUNBOOK.md) |
 | حریم خصوصی و نگهداری داده | [DATA-RETENTION](docs/MuscleParadise/DATA-RETENTION.md) · [ADR-008](docs/MuscleParadise/adr/008-phone-change-challenge-retention.md) |
-| دستور کار نشست بعد | [SESSION_HANDOFF](docs/MuscleParadise/SESSION_HANDOFF.md) · [HANDOVER](docs/MuscleParadise/HANDOVER.md) |
+| دستور کار نشست بعد | [SESSION_HANDOFF](docs/MuscleParadise/SESSION_HANDOFF.md) · [منبع حقیقت](docs/MuscleParadise/PROJECT-TRUTH.md) |
 | راهنمای مخزن و قواعد کار | [AGENTS.md](AGENTS.md) · [نقشهٔ مستندات](docs/README.md) |
 
 <a id="quality"></a>
@@ -233,7 +233,7 @@ cd mp-app/backend && ../..//.venv/bin/python -m pytest -q   # تست‌های AP
 cd mp-app/backend
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+MP_ENVIRONMENT=development uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 ### ۲. استودیو

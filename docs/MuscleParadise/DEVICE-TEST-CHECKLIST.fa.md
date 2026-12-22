@@ -1,6 +1,6 @@
 # چک‌لیست اجرایی پنج بند دستگاه (WEB-03، WEB-10، QA-02، QA-03، QA-04)
 
-> این فایل فقط **راهنمای اجرا** است؛ وضعیت بندها را [RELEASE-READINESS.md](RELEASE-READINESS.md) و معیار پذیرش را [TODO-PWA-RELEASE-2026-11-23.fa.md](TODO-PWA-RELEASE-2026-11-23.fa.md) تعیین می‌کند. بندهای باز این پنج مورد از گروه ۳ ماتریس‌اند ([RELEASE-READINESS.md خطوط ۴۲–۴۸](RELEASE-READINESS.md)) و runner مرورگر ندارد ([خط ۱۱۸](RELEASE-READINESS.md)). پیش‌نیاز دستگاه هم از [HANDOVER.md](HANDOVER.md) (خطوط ۲۳۶–۲۳۹) می‌آید.
+> این فایل فقط **راهنمای اجرا** است؛ وضعیت بندها را [RELEASE-READINESS.md](RELEASE-READINESS.md) و معیار پذیرش را [PROJECT-TRUTH.md](PROJECT-TRUTH.md) تعیین می‌کند. بندهای باز این پنج مورد از گروه ۳ ماتریس‌اند ([RELEASE-READINESS.md](RELEASE-READINESS.md)) و runner مرورگر ندارد. پیش‌نیاز دستگاه هم از [PROJECT-TRUTH.md](PROJECT-TRUTH.md) می‌آید.
 >
 > اعتبارسنج وضعیت: گیت `G40 RELEASE_READINESS_HONEST` (`mp-app/backend/tests/integration/test_release_readiness_gate.py`) با `python3 scripts/verify_release_readiness.py`.
 
@@ -16,7 +16,7 @@
 
 ### ۱. QA-03 — هدف دستگاه و مرورگر (اول)
 
-- **مرجع:** [RELEASE-READINESS خط ۴۷](RELEASE-READINESS.md) · [TODO خط ۲۷۵](TODO-PWA-RELEASE-2026-11-23.fa.md) · رجیستر `OD-04` در [TODO خط ۱۳۷](TODO-PWA-RELEASE-2026-11-23.fa.md).
+- **مرجع:** [RELEASE-READINESS.md](RELEASE-READINESS.md) · [PROJECT-TRUTH.md](PROJECT-TRUTH.md) · رجیستر `OD-04` در PROJECT-TRUTH.
 - **گام‌ها:**
   1. هدف را انتخاب کنید: Android Chrome برای عضو؛ Chrome یا Edge دسکتاپ برای کادر.
   2. مدل دستگاه، نسخهٔ OS، نسخهٔ مرورگر، viewport، نوع شبکه و نام/نسخهٔ صفحه‌خوان را ثبت و pin کنید.
@@ -26,7 +26,7 @@
 
 ### ۲. WEB-03 — shell نقش‌محور و responsive
 
-- **مرجع:** [RELEASE-READINESS خط ۴۲](RELEASE-READINESS.md) · [TODO خط ۲۰۱](TODO-PWA-RELEASE-2026-11-23.fa.md).
+- **مرجع:** [RELEASE-READINESS.md](RELEASE-READINESS.md) · [PROJECT-TRUTH.md](PROJECT-TRUTH.md).
 - **گام‌ها:**
   1. PWA را روی مرورگر هدف نصب کنید (یا در صورت نبود نصب، مرورگر هدف را باز کنید) و با هر نقش واقعی وارد شوید.
   2. برای هر نقش، ناوبری و صفحه‌های مجاز را بپیمایید و دسترسی خارج از نقش را بررسی کنید.
@@ -36,7 +36,7 @@
 
 ### ۳. WEB-10 — چرخهٔ update
 
-- **مرجع:** [RELEASE-READINESS خط ۴۳](RELEASE-READINESS.md) · [TODO خط ۲۰۸](TODO-PWA-RELEASE-2026-11-23.fa.md) · یادداشت `PWA-16` در [TODO خط ۶۸](TODO-PWA-RELEASE-2026-11-23.fa.md).
+- **مرجع:** [RELEASE-READINESS.md](RELEASE-READINESS.md) · [PROJECT-TRUTH.md](PROJECT-TRUTH.md) · یادداشت `PWA-16` در PROJECT-TRUTH.
 - **گام‌ها:**
   1. نسخهٔ N را نصب و باز کنید؛ سپس نسخهٔ N+1 را روی همان URL سرو کنید.
   2. ببینید worker در حالت `waiting` می‌ماند و کنترل update نمایش داده می‌شود؛ فعال‌سازی و reload را با دکمه انجام دهید و نسخهٔ قبل/بعد را ثبت کنید.
@@ -46,7 +46,7 @@
 
 ### ۴. QA-02 — مرورگر واقعی، نصب و Service Worker
 
-- **مرجع:** [RELEASE-READINESS خط ۴۶](RELEASE-READINESS.md) · [TODO خط ۲۷۴](TODO-PWA-RELEASE-2026-11-23.fa.md).
+- **مرجع:** [RELEASE-READINESS.md](RELEASE-READINESS.md) · [PROJECT-TRUTH.md](PROJECT-TRUTH.md).
 - **گام‌ها:**
   1. در مرورگر هدف، نصب، update، offline shell و cache را آزمون کنید.
   2. با دو عضو ثابت A و B، logout و تغییر حساب را اجرا کنید و بررسی کنید پاسخ‌های API/PII/receipt/health پس از logout یا تغییر حساب از cache برنگردند.
@@ -55,7 +55,7 @@
 
 ### ۵. QA-04 — accessibility و RTL
 
-- **مرجع:** [RELEASE-READINESS خط ۴۸](RELEASE-READINESS.md) · [TODO خط ۲۷۶](TODO-PWA-RELEASE-2026-11-23.fa.md).
+- **مرجع:** [RELEASE-READINESS.md](RELEASE-READINESS.md) · [PROJECT-TRUTH.md](PROJECT-TRUTH.md).
 - **گام‌ها:**
   1. پیمایش فقط با کیبورد، ترتیب و نمایش focus، zoom، contrast، label‌ها و خطای پویا را بررسی کنید.
   2. با صفحه‌خوان هدف آزمون کنید؛ تقویم/ارقام فارسی، RTL و `prefers-reduced-motion` را هم ببینید.
@@ -64,7 +64,7 @@
 
 ## بستن هر بند
 
-1. ردیف همان بند را در [RELEASE-READINESS.md](RELEASE-READINESS.md) با مسیر شاهد به‌روز کنید و checkbox همان بند در [TODO](TODO-PWA-RELEASE-2026-11-23.fa.md) را تیک بزنید.
+1. ردیف همان بند را در [RELEASE-READINESS.md](RELEASE-READINESS.md) با مسیر شاهد به‌روز کنید و checkbox همان بند در PROJECT-TRUTH را تیک بزنید.
 2. فقط با شاهد واقعی ببندید؛ اگر گامی اجرا نشد، بند باز می‌ماند.
 3. `python3 scripts/verify_release_readiness.py --sync` را اجرا کنید و سپس تست گیت `G40` را بگذرانید.
 4. انتشار تا بسته‌شدن همهٔ بندهای لازم (از جمله `OPS-01`، `WEB-11`، `QA-01`، `OPS-02`، `QA-05` و همین پنج مورد) `NO-GO` است.
