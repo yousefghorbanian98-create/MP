@@ -1,7 +1,7 @@
 {
   "meta": {
     "kind": "staff",
-    "sha": "e2db1e36cbc5421d30eedc26430249c82e4bc003",
+    "sha": "8de7894d5e349721cd52c9956e8a9570c9f21b55",
     "branch": "freebuff/c97621d2232973110ae83d6c",
     "tracked_dirty": false,
     "untracked": 0,
@@ -10,11 +10,11 @@
       "backend/security/rbac.py": "sha256_b64:CUJKeOLHUiicCOEjBSzYtpvy3Jq83Fb35Ur_7sJc_Rc",
       "studio/src/lib/roleNav.ts": "sha256_b64:NxY9Z5xOw8RBEVwl-gQRUHXjXst3AaCbKPjd7pEqaJ8",
       "studio/src/lib/api.ts": "sha256_b64:0CzBNU83yZiGVtsJMdsVUEEoi2EsQOmkUOUbgJ3_oUQ",
-      "studio/src/lib/adminApi.ts": "sha256_b64:YSy9HomngwFUX2fIgmRRmnxJLRSO9Ed5BQ9QzBMn8s4",
+      "studio/src/lib/adminApi.ts": "sha256_b64:dWCEOf4j3lhpOfiDe-JZRKWVwOFR4FiH4eIqKxAxSz0",
       "studio/src/lib/navigation.ts": "sha256_b64:w2N_abs9EsTYrfSyAYYGhlYggaqlRwz4SotWt4hU7Ls"
     },
     "site_kinds": {
-      "template-base": 29,
+      "template-base": 32,
       "helper": 76,
       "literal": 3
     },
@@ -507,7 +507,9 @@
       ],
       "apis_used": [
         "/api/v1/admin/analytics/churn-risk",
-        "/api/v1/admin/analytics/leaderboards"
+        "/api/v1/admin/analytics/leaderboards",
+        "/api/v1/admin/retention",
+        "/api/v1/admin/retention/run"
       ],
       "apis_total": 4,
       "consumers": [
@@ -515,8 +517,11 @@
       ],
       "tests": [
         "a11y.test.tsx",
+        "controlCenter.test.tsx",
         "locustfile_full.py",
-        "test_admin_analytics.py"
+        "test_admin_analytics.py",
+        "test_phase8_privacy.py",
+        "test_phase8_release_sweep.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -544,6 +549,9 @@
         "/api/v1/admin/permissions",
         "/api/v1/admin/permissions/known",
         "/api/v1/admin/permissions/{grant_id}",
+        "/api/v1/admin/profile",
+        "/api/v1/admin/retention",
+        "/api/v1/admin/retention/run",
         "/api/v1/admin/users",
         "/api/v1/updates/manifest"
       ],
@@ -559,7 +567,7 @@
         "adminPermissions.test.tsx",
         "api.test.ts",
         "authFlow.test.tsx",
-        "liveContract.test.ts"
+        "controlCenter.test.tsx"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
