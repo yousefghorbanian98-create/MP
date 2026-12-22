@@ -1,0 +1,20 @@
+screens_diff · evidence/screens-baseline ↔ /tmp/screens-final2
+  ✅ 01-login.png                       identical      0.0%
+  ✅ 02-dashboard.png                   identical      0.0%
+  ✅ 03-members.png                     identical      0.0%
+  ✅ 04-classes.png                     identical      0.0%
+  ✅ 05-checkin.png                     identical      0.0%
+  ✅ 06-finance.png                     identical      0.0%
+  ✅ 07-analytics.png                   identical      0.0%
+  ✅ 08-programs.png                    identical      0.0%
+  ✅ 09-nutrition.png                   identical      0.0%
+  ✅ 10-settings.png                    identical      0.0%
+  ✅ 11-shop.png                        identical      0.0%
+  ✅ 12a-member-home.png                identical      0.0%
+  ✅ 12b-member-today.png               identical      0.0%
+  ✅ 13-member-wallet.png               identical      0.0%
+  ✅ 14-member-classes.png              identical      0.0%
+  ✅ 15-member-payments.png             identical      0.0%
+  ✅ 16-member-checkin.png              identical      0.0%
+
+رگرسیون: 0 (سقف 0.0%)

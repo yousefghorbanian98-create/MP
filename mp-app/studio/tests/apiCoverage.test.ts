@@ -88,24 +88,8 @@ const ROUTE_EXCEPTIONS: Record<string, Exception> = {
     evidence: null,
     external: "TODO: صفحهٔ گزارش روزانه با نمودار در QF-10",
   },
-  // QF-28: نگهداری داده یک ابزار عملیاتی مالک است؛ عمداً در UI عمومی نیست.
-  // دور ۲۶ / G48: پروفایل استقرار (small/chain) برای مالک/عملیات است و هیچ صفحه‌ای
-  // آن را صدا نمی‌زند؛ عمداً endpoint مانده تا «گوشهٔ برنامه» قابل خواندن باشد.
-  "/api/v1/admin/profile": {
-    why: "خواندن پروفایل استقرار (small/chain) — ابزار مالک، نه قابلیت کاربر",
-    evidence: null,
-    external: "TODO: کارت «پروفایل» در Settings مالک وقتی پروفایل chain واقعی شد",
-  },
-  "/api/v1/admin/retention": {
-    why: "پیش‌نمایش حذف دادهٔ منقضی — فقط super_admin، ابزار عملیاتی",
-    evidence: null,
-    external: "TODO: صفحهٔ حریم/نگهداری با تأیید دومرحله‌ای برای مالک",
-  },
-  "/api/v1/admin/retention/run": {
-    why: "اجرای حذف دادهٔ منقضی — از CLI/runbook، نه دکمهٔ روزمره",
-    evidence: null,
-    external: "TODO: اجرای زمان‌بندی‌شده با ممیزی + UI مالک",
-  },
+  // F10-08: `/admin/profile` و `/admin/retention*` اکنون مصرف‌کنندهٔ واقعی در
+  // ControlCenter دارند (نمای کلی و تب نگهداری داده) و از این فهرست خارج شدند.
   "/api/v1/assessments/member/{member_id}": {
     why: "اپ Flutter از همین مسیر در «پیشرفت» می‌خواند",
     evidence: "/assessments/member/",

@@ -328,16 +328,169 @@
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/ControlCenter.tsx",
       "components": [
+        "mp-app/studio/src/components/AdminPermissions.tsx",
+        "mp-app/studio/src/components/RoleManager.tsx",
         "mp-app/studio/src/components/StateView.tsx"
       ],
       "controls": {
-        "buttons": 2,
+        "buttons": 4,
         "inputs": 0,
         "numbers": 0,
-        "selects": 0,
+        "selects": 5,
         "modals": 0
       },
-      "endpoints": [],
+      "endpoints": [
+        {
+          "function": "fetchAudit",
+          "method": "GET",
+          "path": "/api/v1/admin/audit",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "putFlag",
+          "method": "PUT",
+          "path": "/api/v1/admin/flags",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchPermissionGrants",
+          "method": "GET",
+          "path": "/api/v1/admin/permissions",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "grantPermission",
+          "method": "POST",
+          "path": "/api/v1/admin/permissions",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "revokePermission",
+          "method": "DELETE",
+          "path": "/api/v1/admin/permissions/*",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchPermissionKeys",
+          "method": "GET",
+          "path": "/api/v1/admin/permissions/known",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchAdminProfile",
+          "method": "GET",
+          "path": "/api/v1/admin/profile",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchRetentionPreview",
+          "method": "GET",
+          "path": "/api/v1/admin/retention",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "runRetention",
+          "method": "POST",
+          "path": "/api/v1/admin/retention/run",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchUsers",
+          "method": "GET",
+          "path": "/api/v1/admin/users",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "revokeUserRole",
+          "method": "DELETE",
+          "path": "/api/v1/admin/users/*/role",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "setUserRole",
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/role",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        }
+      ],
       "tests": [
         "mp-app/studio/tests/controlCenter.test.tsx"
       ]

@@ -366,7 +366,13 @@ describe("MEM-16 — ورودی رمز در تنظیمات", () => {
     });
     const stored = localStorage.getItem("mp-offline-attendance");
     expect(stored).toBeTruthy();
-    expect(stored).not.toContain("qr");
+    // پوشش باید JSON رمزشده باشد؛ زیررشتهٔ دوحرفی «qr» در base64 تصادفی رخ می‌دهد
+    // (تست ناپایدار)، پس نبودِ ساختار و مقدارهای متن روشن را می‌سنجیم.
+    const envelope = JSON.parse(stored ?? "{}") as { v?: number; ct?: string };
+    expect(envelope.v).toBe(1);
+    expect(envelope.ct && envelope.ct.length > 0).toBe(true);
+    expect(stored).not.toContain('"method"');
+    expect(stored).not.toContain('"checkin_id"');
     expect(stored).not.toContain("2026-12-20T08:15:00Z");
     first.unmount();
 

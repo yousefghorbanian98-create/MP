@@ -81,13 +81,23 @@ def test_broken_audit_rows_are_rejected(tmp_path: Path, body: str, needle: str):
 
 
 def test_dropping_a_todo_id_is_rejected(tmp_path: Path):
+    """حذف یک شناسه از حسابرسی نسبت به فهرست مرجع باید قرمز شود.
+
+    سند TODO قدیمی در ادغام مستندات حذف شد؛ پس فهرست مرجع را از IDهای
+    واقعی همین حسابرسی در یک فایل موقت می‌سازیم تا خودِ قاعدهٔ دوطرفه سنجیده شود.
+    """
     text = AUDIT.read_text(encoding="utf-8")
     rows = [line for line in text.splitlines() if line.startswith("| ") and "STAFF-08" not in line]
     body = "\n".join(rows[1:]) + "\n"
     counts = " ".join(f"{status}=0" for status in VA.STATUSES)
     path = tmp_path / "audit.md"
     path.write_text(f"AUDIT_ROUND: 20\nAUDIT_COUNTS: {counts}\n" + body, encoding="utf-8")
-    problems = VA.check(path, VA.DEFAULT_TODO, VA.DEFAULT_GATES, VA.ROUTES)
+    todo = tmp_path / "todo.md"
+    todo.write_text(
+        "\n".join(f"- **{row['id']}**" for row in VA._rows(text)) + "\n",
+        encoding="utf-8",
+    )
+    problems = VA.check(path, todo, VA.DEFAULT_GATES, VA.ROUTES)
     assert any(
         "در TODO هست و در حسابرسی نیست" in problem and "STAFF-08" in problem for problem in problems
     ), problems

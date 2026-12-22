@@ -62,6 +62,7 @@
 | G54 | `RAW_PALETTE_RATCHET` | `mp-app/studio/tests/rawPaletteGate.test.ts` | ۲ | M119 |
 | G55 | `KNOWLEDGE_MAP_CURRENT` | `mp-app/studio/tests/knowledgeMapGate.test.ts` | ۳ | M121 |
 | G56 | `BRAND_SINGLE_SOURCE` | `mp-app/studio/tests/brandGate.test.ts` | ۶ | M122، M123 |
+| G57 | `BUNDLE_BUDGET_RATCHET` | `mp-app/studio/tests/bundleBudgetGate.test.ts` | ۴ | M125 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:

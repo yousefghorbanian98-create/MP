@@ -3,7 +3,9 @@ name: mp-ci
 
 on:
   push:
-    branches: [main, "arena/**"]
+    # F10-02: شاخه‌های کاری agent هم CI کامل می‌گیرند؛ پیش‌تر فقط main/arena/**
+    # بود و شاخه‌های freebuff/* فقط pwa00-doc-quality را اجرا می‌کردند.
+    branches: [main, "arena/**", "freebuff/**"]
   pull_request:
 
 # The CI pipeline only needs to read source; failure diagnostics are artifacts,
@@ -299,6 +301,8 @@ jobs:
       - name: Build (Vite)
         working-directory: mp-app/studio
         run: npm run build
+      - name: Bundle size budget (ratchet JS/CSS gzip — F10-11)
+        run: python3 scripts/quality/bundle_budget.py
       - name: Audit (بدون بحرانی)
         working-directory: mp-app/studio
         run: |

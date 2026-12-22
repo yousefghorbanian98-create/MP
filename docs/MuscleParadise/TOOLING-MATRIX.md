@@ -42,6 +42,7 @@
 | `scripts/quality/slop_scan.py` | `python3 scripts/quality/slop_scan.py` (+ `--self-test`) | اسلپ: hex درون‌خطی، ایموجی، کنترل خام، پرش عنوان، استایل درون‌خطی | sweep |
 | `scripts/quality/contrast_audit.py` | `python3 scripts/quality/contrast_audit.py` | کنتراست WCAG AA توکن‌های واقعی | sweep |
 | `scripts/quality/import_cycles.py` | `python3 scripts/quality/import_cycles.py` | چرخهٔ import نسبی در استودیو | sweep |
+| `scripts/quality/bundle_budget.py` | `python3 scripts/quality/bundle_budget.py` (پس از `npm run build`) | بودجهٔ ratchet حجم باندل JS/CSS gzip؛ ردیف کهنه = قرمز (F10-11) | CI studio + perf-budget |
 | `scripts/quality/screens_diff.py` | `python3 scripts/quality/screens_diff.py --self-test` | مقایسهٔ بصری baseline/جاری با پروفایل پین‌شده | sweep (self-test) |
 | `scripts/quality/prove_mutations.py` | `python3 scripts/quality/prove_mutations.py` | اثبات قرمزشدن تست‌ها با میوتیشن و سبزشدن پس از بازگردانی | sweep `--slow` |
 | `scripts/dev/sandbox/skills_inventory.sh` | `bash scripts/dev/sandbox/skills_inventory.sh` | بازتولید شمارش نصب مهارت‌ها و نبود API ابری | sweep |

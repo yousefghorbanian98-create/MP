@@ -124,7 +124,7 @@
 | Chat | ۶ | ۸ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-chat) |
 | CheckIn | ۶ | ۳ | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-checkin) |
 | Classes | ۵ | ۳ | ۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-classes) |
-| ControlCenter | ۰ | ۲ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-controlcenter) |
+| ControlCenter | ۰ | ۹ | ۱۲ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-controlcenter) |
 | Dashboard | ۶ | ۴ | ۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-dashboard) |
 | Expenses | ۳ | ۱۱ | ۴ | ۳ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-expenses) |
 | Finance | ۳ | ۲۴ | ۱۲ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-finance) |
@@ -159,7 +159,7 @@
 | wallet | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-client-feature-wallet) |
 | core | ۱۹ | ۰ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-client-feature-core) |
 
-<sub>ساخته‌شده از کد: ۱۶۸ عملیات API · ۶۵ جدول · ۵۶ دروازه. بازتولید: `python3 scripts/knowledge_map.py` · گیت کهنگی: G55.</sub>
+<sub>ساخته‌شده از کد: ۱۶۸ عملیات API · ۶۵ جدول · ۵۷ دروازه. بازتولید: `python3 scripts/knowledge_map.py` · گیت کهنگی: G55.</sub>
 
 <!-- END:WIRING-TABLE -->
 
@@ -220,7 +220,7 @@ cd mp-app/backend && ../..//.venv/bin/python -m pytest -q   # تست‌های AP
 
 فهرست کامل: [GATES-INDEX](docs/MuscleParadise/GATES-INDEX.md). اجرای همهٔ میوتیشن‌ها: `python3 scripts/quality/prove_mutations.py`.
 
-**باندل استودیو (build ۲۰۲۶-۱۲-۱۶، `npm run build` = 0):** `vendor-charts` ۳۹۶٫۶۳ KB · `vendor-react` ۱۴۲٫۴۲ KB · `vendor-motion` ۱۱۴٫۳۸ KB · `vendor-dates` ۸۱٫۸۷ KB · `index` ۹۵٫۷۸ KB · `css` ۵۷٫۲۷ KB. chunk `vendor-antd` حذف شد؛ antd از باندل خارج است.
+**باندل استودیو (build ۲۰۲۶-۱۲-۲۲، `npm run build` = 0، نسخهٔ ۱٫۱٫۰):** `vendor-charts` ۳۹۶٫۶۳ KB (gzip ۱۰۸٫۸۲) · `vendor-react` ۱۴۲٫۴۲ KB (۴۵٫۶۱) · `vendor-motion` ۱۱۴٫۳۸ KB (۳۷٫۷۶) · `vendor-dates` ۸۱٫۸۷ KB (۲۸٫۴۳) · `index` ۱۰۳٫۹۳ KB (۳۲٫۰۶) · `css` ۶۲٫۲۰ KB (۱۲٫۵۵). جمع گزیپ JS+CSS: **۳۶۴٫۴۴ / ۳۸۰ KB** طبق `scripts/quality/bundle_budget.py` (گیت G57، گام CI پس از build)؛ chunk `vendor-antd` حذف شده و antd از باندل خارج است. `robots.txt` هم در `public/` اضافه شد.
 
 <a id="quickstart"></a>
 ## 🚀 شروع توسعه

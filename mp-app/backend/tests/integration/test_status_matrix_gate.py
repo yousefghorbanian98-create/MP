@@ -85,10 +85,15 @@ def test_handwritten_counts_are_rejected(tmp_path: Path):
 
 
 def test_dropping_a_todo_item_is_rejected(tmp_path: Path):
-    """حذف یک بند از جدول (بی‌صدا) باید قرمز شود."""
+    """حذف یک بند از جدول (بی‌صدا) باید قرمز شود.
+
+    سند TODO قدیمی در ادغام مستندات حذف شد؛ پس فهرست مرجع را از IDهای
+    واقعی همین ماتریس در یک فایل موقت می‌سازیم تا قاعدهٔ دوطرفه بی‌آزمون نماند.
+    """
+    matrix_text = MATRIX.read_text(encoding="utf-8")
     rows = [
         line
-        for line in MATRIX.read_text(encoding="utf-8").splitlines()
+        for line in matrix_text.splitlines()
         if line.startswith("| ") and "OPS-11" not in line
     ]
     body = "\n".join(rows[1:]) + "\n"
@@ -97,7 +102,12 @@ def test_dropping_a_todo_item_is_rejected(tmp_path: Path):
         counts += f"{status}=0 "
     path = tmp_path / "matrix.md"
     path.write_text(HEADER + body + f"\nMATRIX_COUNTS: {counts.strip()}\n", encoding="utf-8")
-    problems = VS.check(path, VS.DEFAULT_TODO, VS.DEFAULT_GATES)
+    todo = tmp_path / "todo.md"
+    todo.write_text(
+        "\n".join(f"- **{row['id']}**" for row in VS._rows(matrix_text)) + "\n",
+        encoding="utf-8",
+    )
+    problems = VS.check(path, todo, VS.DEFAULT_GATES)
     assert any(
         "در TODO هست و در ماتریس نیست" in problem and "OPS-11" in problem for problem in problems
     ), problems

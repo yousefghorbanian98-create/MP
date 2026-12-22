@@ -6,7 +6,7 @@
 
 ## ۰) در یک نگاه
 
-در این مخزن: **۱۶۸ عملیات API** در **۱۴۶ مسیر**، **۱۸ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۶ دروازهٔ کیفیت** و **۳۳۴ فایل تست** (استودیو ۱۰۲ · کلاینت ۳۰ · بک‌اند ۲۰۲).
+در این مخزن: **۱۶۸ عملیات API** در **۱۴۶ مسیر**، **۱۸ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۷ دروازهٔ کیفیت** و **۳۳۵ فایل تست** (استودیو ۱۰۳ · کلاینت ۳۰ · بک‌اند ۲۰۲).
 
 ### مسیرهای پیشنهادی خواندن
 
@@ -74,21 +74,21 @@
 | `GET` | `/api/v1/admin/analytics/churn-risk` | permission | manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/admin/analytics/leaderboards` | permission | manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/admin/attendance` | permission | coach, reception, manager, admin, super_admin | ۱ |
-| `GET` | `/api/v1/admin/audit` | permission | manager, admin, super_admin | ۱ |
+| `GET` | `/api/v1/admin/audit` | permission | manager, admin, super_admin | ۲ |
 | `GET` | `/api/v1/admin/checkins` | permission | coach, reception, manager, admin, super_admin | ۲ |
 | `GET` | `/api/v1/admin/flags` | permission | manager, admin, super_admin | ۰ (بدون سطح UI) |
-| `PUT` | `/api/v1/admin/flags` | permission | manager, admin, super_admin | ۱ |
+| `PUT` | `/api/v1/admin/flags` | permission | manager, admin, super_admin | ۲ |
 | `GET` | `/api/v1/admin/flags/{key}` | permission | manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `GET` | `/api/v1/admin/kpis` | permission | manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/admin/members-summary` | permission | coach, reception, manager, admin, super_admin | ۲ |
-| `GET` | `/api/v1/admin/permissions` | permission | super_admin | ۱ |
-| `POST` | `/api/v1/admin/permissions` | permission | super_admin | ۱ |
-| `GET` | `/api/v1/admin/permissions/known` | permission | super_admin | ۱ |
+| `GET` | `/api/v1/admin/permissions` | permission | super_admin | ۲ |
+| `POST` | `/api/v1/admin/permissions` | permission | super_admin | ۲ |
+| `GET` | `/api/v1/admin/permissions/known` | permission | super_admin | ۲ |
 | `DELETE` | `/api/v1/admin/permissions/{grant_id}` | permission | super_admin | ۰ (بدون سطح UI) |
-| `GET` | `/api/v1/admin/profile` | permission | manager, admin, super_admin | ۰ (بدون سطح UI) |
-| `GET` | `/api/v1/admin/retention` | permission | super_admin | ۰ (بدون سطح UI) |
-| `POST` | `/api/v1/admin/retention/run` | permission | super_admin | ۰ (بدون سطح UI) |
-| `GET` | `/api/v1/admin/users` | permission | super_admin | ۱ |
+| `GET` | `/api/v1/admin/profile` | permission | manager, admin, super_admin | ۱ |
+| `GET` | `/api/v1/admin/retention` | permission | super_admin | ۱ |
+| `POST` | `/api/v1/admin/retention/run` | permission | super_admin | ۱ |
+| `GET` | `/api/v1/admin/users` | permission | super_admin | ۲ |
 | `DELETE` | `/api/v1/admin/users/{user_id}/role` | permission | super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/admin/users/{user_id}/role` | permission | super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/ai/nutrition/generate` | permission | member, coach, manager, admin, super_admin | ۱ |
@@ -253,7 +253,7 @@
 | [Chat](#surf-studio-page-chat) | `Chat.tsx` | ۶ | ۸ | ۴ | ۱ |
 | [CheckIn](#surf-studio-page-checkin) | `CheckIn.tsx` | ۶ | ۳ | ۱ | ۱ |
 | [Classes](#surf-studio-page-classes) | `Classes.tsx` | ۵ | ۳ | ۳ | ۱ |
-| [ControlCenter](#surf-studio-page-controlcenter) | `ControlCenter.tsx` | ۰ | ۲ | ۰ | ۱ |
+| [ControlCenter](#surf-studio-page-controlcenter) | `ControlCenter.tsx` | ۰ | ۹ | ۱۲ | ۱ |
 | [Dashboard](#surf-studio-page-dashboard) | `Dashboard.tsx` | ۶ | ۴ | ۳ | ۱ |
 | [Expenses](#surf-studio-page-expenses) | `Expenses.tsx` | ۳ | ۱۱ | ۴ | ۳ |
 | [Finance](#surf-studio-page-finance) | `Finance.tsx` | ۳ | ۲۴ | ۱۲ | ۱ |
@@ -356,8 +356,22 @@
 ### ControlCenter
 
 - فایل: [`mp-app/studio/src/pages/ControlCenter.tsx](../../mp-app/studio/src/pages/ControlCenter.tsx)
-- کنترل‌ها: ۲ دکمه
-- endpoint: — (بدون فراخوانی سرور)
+- کنترل‌ها: ۴ دکمه · ۵ انتخابی
+
+| متد | مسیر | نگهبان | نقش‌ها |
+|---|---|---|---|
+| `GET` | `/api/v1/admin/audit` | permission | manager, admin, super_admin |
+| `PUT` | `/api/v1/admin/flags` | permission | manager, admin, super_admin |
+| `GET` | `/api/v1/admin/permissions` | permission | super_admin |
+| `POST` | `/api/v1/admin/permissions` | permission | super_admin |
+| `DELETE` | `/api/v1/admin/permissions/*` | permission | super_admin |
+| `GET` | `/api/v1/admin/permissions/known` | permission | super_admin |
+| `GET` | `/api/v1/admin/profile` | permission | manager, admin, super_admin |
+| `GET` | `/api/v1/admin/retention` | permission | super_admin |
+| `POST` | `/api/v1/admin/retention/run` | permission | super_admin |
+| `GET` | `/api/v1/admin/users` | permission | super_admin |
+| `DELETE` | `/api/v1/admin/users/*/role` | permission | super_admin |
+| `POST` | `/api/v1/admin/users/*/role` | permission | super_admin |
 
 - تست‌ها: [`controlCenter.test.tsx`](../../mp-app/studio/tests/controlCenter.test.tsx)
 
@@ -851,6 +865,7 @@
 | G54 | `RAW_PALETTE_RATCHET` | `rawPaletteGate.test.ts` | ۲ | M119 |
 | G55 | `KNOWLEDGE_MAP_CURRENT` | `knowledgeMapGate.test.ts` | ۳ | M121 |
 | G56 | `BRAND_SINGLE_SOURCE` | `brandGate.test.ts` | ۶ | M122، M123 |
+| G57 | `BUNDLE_BUDGET_RATCHET` | `bundleBudgetGate.test.ts` | ۴ | M125 |
 
 <a id="tooling"></a>
 
@@ -881,6 +896,7 @@
 | [`scripts/verify_inv_crosswalks.py`](../../scripts/verify_inv_crosswalks.py) | پذیرشِ crosswalkهای INV-01…INV-08 — هر ادعا باید با همین checkout بخواند. |
 | [`scripts/verify_release_readiness.py`](../../scripts/verify_release_readiness.py) | G40 `RELEASE_READINESS_HONEST` — هر بند بیرونی باید «چه، چقدر، کی» داشته باشد. |
 | [`scripts/verify_status_matrix.py`](../../scripts/verify_status_matrix.py) | بستهٔ E — اعتبارسنج ماتریس وضعیت (`evidence/<date>/BATCH-E/status-matrix.md`). |
+| [`scripts/quality/bundle_budget.py`](../../scripts/quality/bundle_budget.py) | دروازهٔ بودجهٔ حجم باندل — F10-11 (ratchet JS/CSS gzip). |
 | [`scripts/quality/contrast_audit.py`](../../scripts/quality/contrast_audit.py) | contrast_audit — نسبت کنتراست WCAG 2.2 AA برای جفت‌های رنگِ واقعی پروژه. |
 | [`scripts/quality/import_cycles.py`](../../scripts/quality/import_cycles.py) | import_cycles — چرخهٔ import را بدون نصب هیچ وابستگی‌ای پیدا می‌کند. |
 | [`scripts/quality/prove_mutations.py`](../../scripts/quality/prove_mutations.py) | prove_mutations — اثبات اینکه تست‌های تازه واقعاً می‌توانند قرمز شوند. |
@@ -899,13 +915,10 @@
   - `client-feature:progress` ← `mp-app/client/lib/features/progress`
   - `client-feature:shell` ← `mp-app/client/lib/features/shell`
   - `client-feature:core` ← `mp-app/client/lib/core`
-- endpointِ بدون سطح UI (فقط API/سیستم): **۱۰۹**
+- endpointِ بدون سطح UI (فقط API/سیستم): **۱۰۶**
   - `GET /api/v1/admin/flags`
   - `GET /api/v1/admin/flags/{key}`
   - `DELETE /api/v1/admin/permissions/{grant_id}`
-  - `GET /api/v1/admin/profile`
-  - `GET /api/v1/admin/retention`
-  - `POST /api/v1/admin/retention/run`
   - `DELETE /api/v1/admin/users/{user_id}/role`
   - `POST /api/v1/admin/users/{user_id}/role`
   - `POST /api/v1/assessments`
@@ -920,6 +933,9 @@
   - `GET /api/v1/axis-assessments/member/{member_id}`
   - `GET /api/v1/axis-assessments/{assessment_id}/matrix`
   - `POST /api/v1/axis-assessments/{assessment_id}/review`
-  - … و ۸۹ مورد دیگر
+  - `GET /api/v1/chat/conversations/{conversation_id}/messages`
+  - `POST /api/v1/chat/conversations/{conversation_id}/messages`
+  - `POST /api/v1/chat/conversations/{conversation_id}/read`
+  - … و ۸۶ مورد دیگر
 
 > این فهرست «بدهی» نیست؛ صورت‌حساب است. هر مورد یا دلیل دارد، یا کار است.

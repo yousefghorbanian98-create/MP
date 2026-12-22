@@ -2,18 +2,20 @@
   "counts": {
     "client_features": 18,
     "contract_paths": 146,
-    "gates": 56,
+    "gates": 57,
     "modules": 24,
     "operations": 168,
     "studio_pages": 18,
     "tables": 65,
-    "test_files": 334
+    "test_files": 335
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "DELETE /api/v1/admin/users/*/role": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "DELETE /api/v1/shop/cart/*": [
@@ -29,6 +31,7 @@
       "studio-page:Dashboard"
     ],
     "GET /api/v1/admin/audit": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "GET /api/v1/admin/checkins": [
@@ -43,12 +46,21 @@
       "studio-page:Members"
     ],
     "GET /api/v1/admin/permissions": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "GET /api/v1/admin/permissions/known": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
+    "GET /api/v1/admin/profile": [
+      "studio-page:ControlCenter"
+    ],
+    "GET /api/v1/admin/retention": [
+      "studio-page:ControlCenter"
+    ],
     "GET /api/v1/admin/users": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "GET /api/v1/assessments/jp7/member/*/trend": [
@@ -179,9 +191,14 @@
       "client-feature:core"
     ],
     "POST /api/v1/admin/permissions": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
+    "POST /api/v1/admin/retention/run": [
+      "studio-page:ControlCenter"
+    ],
     "POST /api/v1/admin/users/*/role": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "POST /api/v1/ai/nutrition/generate": [
@@ -299,6 +316,7 @@
       "client-feature:shop"
     ],
     "PUT /api/v1/admin/flags": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "PUT /api/v1/members/me": [
@@ -698,6 +716,13 @@
       "mutation": "M122، M123",
       "name": "BRAND_SINGLE_SOURCE",
       "tests": "۶"
+    },
+    {
+      "file": "mp-app/studio/tests/bundleBudgetGate.test.ts",
+      "id": "G57",
+      "mutation": "M125",
+      "name": "BUNDLE_BUDGET_RATCHET",
+      "tests": "۴"
     }
   ],
   "member_routes": [
@@ -4998,6 +5023,10 @@
       "summary": "بستهٔ E — اعتبارسنج ماتریس وضعیت (`evidence/<date>/BATCH-E/status-matrix.md`)."
     },
     {
+      "path": "scripts/quality/bundle_budget.py",
+      "summary": "دروازهٔ بودجهٔ حجم باندل — F10-11 (ratchet JS/CSS gzip)."
+    },
+    {
       "path": "scripts/quality/contrast_audit.py",
       "summary": "contrast_audit — نسبت کنتراست WCAG 2.2 AA برای جفت‌های رنگِ واقعی پروژه."
     },
@@ -5391,15 +5420,166 @@
     {
       "anchor": "surf-studio-page-controlcenter",
       "buttons": [],
-      "control_total": 2,
+      "control_total": 9,
       "controls": {
-        "buttons": 2,
+        "buttons": 4,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
-        "selects": 0
+        "selects": 5
       },
-      "endpoints": [],
+      "endpoints": [
+        {
+          "function": "fetchAudit",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/admin/audit",
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "putFlag",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "PUT",
+          "path": "/api/v1/admin/flags",
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchPermissionGrants",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/admin/permissions",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "grantPermission",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/admin/permissions",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "revokePermission",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "DELETE",
+          "path": "/api/v1/admin/permissions/*",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchPermissionKeys",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/admin/permissions/known",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchAdminProfile",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/admin/profile",
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchRetentionPreview",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/admin/retention",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "runRetention",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/admin/retention/run",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchUsers",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/admin/users",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "revokeUserRole",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "DELETE",
+          "path": "/api/v1/admin/users/*/role",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "setUserRole",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/role",
+          "roles": [
+            "super_admin"
+          ]
+        }
+      ],
       "file": "mp-app/studio/src/pages/ControlCenter.tsx",
       "kind": "studio-page",
       "lane": "استودیو",
@@ -7901,6 +8081,6 @@
   "tests": {
     "backend": 202,
     "client": 30,
-    "studio": 102
+    "studio": 103
   }
 }

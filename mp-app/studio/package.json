@@ -1,7 +1,7 @@
 {
   "name": "mp-studio",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.1.0",
   "description": "Muscle Paradise Studio — پنل مربی/مدیر (Electron + React)",
   "type": "module",
   "main": "electron/main.cjs",

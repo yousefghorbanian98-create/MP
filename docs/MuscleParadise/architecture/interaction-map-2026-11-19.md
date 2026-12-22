@@ -19,7 +19,7 @@ python3 scripts/interaction_map.py --check
 | مسیر قرارداد API | 168 |
 | صفحهٔ استودیو | 18 |
 | ویژگی کلاینت | 18 |
-| endpoint یکتای استفاده‌شده | 94 |
+| endpoint یکتای استفاده‌شده | 97 |
 | سطح بی‌تست | 5 |
 
 ## گپ‌های قرارداد
@@ -97,9 +97,22 @@ python3 scripts/interaction_map.py --check
 
 ### ControlCenter
 
-دکمه 2 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 4 · ورودی 0 · عدد 0 · انتخاب 5 · دیالوگ 0
 
-بدون فراخوانی API در این صفحه و کامپوننت‌هایش.
+| متد | مسیر | guard | نقش‌ها | در قرارداد |
+|---|---|---|---|---|
+| GET | `/api/v1/admin/audit` | permission | manager, admin, super_admin | بله |
+| PUT | `/api/v1/admin/flags` | permission | manager, admin, super_admin | بله |
+| GET | `/api/v1/admin/permissions` | permission | super_admin | بله |
+| POST | `/api/v1/admin/permissions` | permission | super_admin | بله |
+| DELETE | `/api/v1/admin/permissions/*` | permission | super_admin | بله |
+| GET | `/api/v1/admin/permissions/known` | permission | super_admin | بله |
+| GET | `/api/v1/admin/profile` | permission | manager, admin, super_admin | بله |
+| GET | `/api/v1/admin/retention` | permission | super_admin | بله |
+| POST | `/api/v1/admin/retention/run` | permission | super_admin | بله |
+| GET | `/api/v1/admin/users` | permission | super_admin | بله |
+| DELETE | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
+| POST | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
 
 تست: `mp-app/studio/tests/controlCenter.test.tsx`
 
@@ -316,12 +329,12 @@ python3 scripts/interaction_map.py --check
 
 | نقش | تعداد endpoint | نمونهٔ سطح‌ها |
 |---|---|---|
-| admin | 99 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| admin | 102 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 | coach | 72 | Assessment، Chat، CheckIn، Classes، Dashboard، History |
-| manager | 99 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| manager | 102 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 | member | 72 | Assessment، Chat، Classes، Finance، MemberAccount، Members |
 | reception | 48 | Assessment، CheckIn، Classes، Dashboard، Finance، History |
-| super_admin | 106 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| super_admin | 118 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 
 ## محدودیت صریح
 

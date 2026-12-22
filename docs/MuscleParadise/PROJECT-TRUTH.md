@@ -1,6 +1,6 @@
 # منبع حقیقت پروژه — Muscle Paradise
 
-> **این تنها منبع وضعیت، تصمیم‌ها، صف کار و برنامهٔ پروژه است.** تاریخ بازنویسی: ۲۰۲۶-۱۲-۲۱.
+> **این تنها منبع وضعیت، تصمیم‌ها، صف کار و برنامهٔ پروژه است.** تاریخ بازنویسی: ۲۰۲۶-۱۲-۲۱ · به‌روزرسانی: ۲۰۲۶-۱۲-۲۲.
 > همهٔ TODOها، طرح‌ها، دفترهای وضعیت و گزارش‌های قدیمیِ متناقض حذف شدند و محتوای زندهٔ آن‌ها در همین سند ادغام شد.
 > برای رفتار واقعی، کد، تست و CI همان checkout ملاک است؛ این سند ادعای انجام‌نشده نمی‌کند.
 >
@@ -14,7 +14,7 @@
 - **شش نقش جاری:** `member`، `coach`، `reception`، `manager`، `admin`، `super_admin`. نقش‌های سه‌تایی در طرح‌های قدیمی هدف مهاجرت نیستند.
 - **کلاینت اصلی انتشار اول:** PWA مشترک React در `mp-app/studio/` برای عضو و کادر (ADR-007). Flutter/Android حفظ می‌شود.
 - **وضعیت انتشار:** `RELEASE = NO-GO`. کارهای کدِ ساخت‌پذیر در کد تمام شده‌اند (`BUILD-SATURATED=yes`) ولی بندهای بیرونی (دستگاه، staging/TLS، بازبین مستقل، زیرساخت) بازند.
-- **آخرین شواهد این checkout:** `docs_gate` سبز (۴۱ فایل، ۶۸۵ لینک)؛ `knowledge_map --check` سبز (۱۶۸ عملیات/۳۶ سطح/۶۵ جدول/۵۶ گیت)؛ `assemble_project_guide --check` سبز؛ `tool_usage_gate` سبز (۲۳ بستهٔ مهارت / ۳۳ اسکریپت ابزار)؛ `verify_release_readiness` سبز؛ `tool_sweep` ۲۰ PASS / ۱ FAIL (`screens_diff_self_test`؛ Pillow در این محیط نصب نیست)؛ `vitest` هدفمند `rawPaletteGate` + `apiCoverage` ۶/۶ PASS. اجرای کامل pytest/vitest/Flutter در این نوبت انجام نشد؛ Flutter SDK، semgrep، pip-audit، gitleaks محلی در دسترس نیستند (`BLOCKED`، در CI اجرا می‌شوند).
+- **آخرین شواهد این checkout (۲۰۲۶-۱۲-۲۲):** `docs_gate` و `assemble_project_guide --check` و `interaction_map --check` سبز؛ `knowledge_map --check` سبز (۱۶۸ عملیات/۳۶ سطح/۶۵ جدول/۵۷ گیت)؛ `tool_usage_gate` سبز؛ `tool_sweep` ۱۹ PASS/۲ FAIL (هر دو همان digest منقضی `adminApi.ts` در crosswalk تا زمان commit)؛ `slop_scan` صفر رنگ شش‌رقمی/ایموجی/پرش عنوان و بدون افزایش کنترل خام یا استایل درون‌خطی؛ `npm run lint` سبز؛ `npm run build` سبز؛ `bundle_budget.py` سبز (۳۶۴٫۴۴/۳۸۰KB)؛ `vitest` کامل ۶۸۴ PASS/۲ FAIL/۱۵ SKIP از ۷۰۱ که هر دو FAIL پس از اصلاح هدفمند سبز شدند (یکی بازتولید نقشهٔ دانش، دیگری تست ناپایدار `offlineCacheWiring`)؛ `pytest` کامل ۲۶۵۵ PASS/۲ SKIP/۳ FAIL (دو INV-02/03 به‌دلیل digest منقضی `adminApi.ts` در درخت dirty — پس از commit باید crosswalk بازتولید شود؛ یکی `interaction_map --check` که با بازتولید رفع شد). ممیزی مرورگر: Lighthouse سه‌اجرا روی `/member` میانهٔ performance ۰٫۶۹، accessibility ۱٫۰، best-practices ۱٫۰، seo ۱٫۰ (TBT بالا در VM اشتراکی)؛ axe روی `/member`، `/staff/dashboard`، `/staff/members` صفر نقض. baseline بصری `evidence/screens-baseline` با ۱۷ تصویر و `profile.json` تازه‌سازی و پین شد؛ `screens_diff` ۰ رگرسیون. Flutter SDK، semgrep، pip-audit، gitleaks، Docker و دستگاه واقعی محلی در دسترس نیستند (`BLOCKED`/`UNKNOWN`) و CI واقعی GitHub Actions از این محیط 실행 نشد.
 
 ---
 
@@ -40,7 +40,7 @@
 | برگشت به عقب/پشتیبان | rollback تمرین‌شده؛ بکاپ رمزگذاری‌شده روی همان هاست؛ offsite/restore واقعی معوق تا شرط زنجیره‌ای | G47/G48 |
 | حرکت/UI | Q11: کنترل تعاملی از کتابخانهٔ OSS نصب‌شده؛ `rawPaletteGate` سقف ۸ رنگ خام؛ یک امضای بصری در هر صفحه (T-35)؛ reduced-motion اجباری | UI-CONTROLS-Q11 + گیت‌ها |
 | تصمیم‌های WC-001..005 و D-M1..6 | WC-001/002/003 (پالت/سطوح/ترتیب) با اجرای فاز ۱–۴ عملاً پذیرفته شد؛ WC-004 (ثبت منبع الهام) باز؛ WC-005 (قفل حساب/SMS/چک) → F10-19. D-M4 (توکن حرکت ۱٫۲٫۰) اجرا شد؛ D-M1/2/3/5/6 معوق/باز | بخش ۶ |
-| مهاجرت به `main` | تصمیم مالک: ادغام شد؛ شاخهٔ کاری `freebuff/*` فقط با PR/trigger کنترل‌شده CI کامل می‌گیرد (F10-02) | وضعیت git |
+| مهاجرت به `main` | تصمیم مالک: ادغام شد؛ CI کامل (`mp-ci` و `lighthouse-three-run` و `perf-budget`) اکنون روی `freebuff/**` هم تریگر دارد (F10-02)؛ اجرای واقعی GitHub Actions از این محیط دیده نشد | `.github/workflows/*.yml` |
 
 ---
 
@@ -51,9 +51,9 @@
 | F0 | بوت‌استراپ | ۴ | ۰ | تشریفاتی؛ کارهایش در عمل انجام شد ولی ردیف‌ها بسته نشدند→ وارد بخش ۵ شد |
 | F1 | توکن و پالت | ۱۵ | ۱۲ | توکن/پالت/همگام‌سازی/CSS/Flutter g.dart انجام شد. ۳ ردیف Dart به‌دلیل نبود Flutter SDK `نامعلوم` است. G54 از ۸۳ به **۸** رسید (نه ۰؛ سقف `PINNED_TOTAL = 8`). |
 | F2 | کامپوننت‌های مشترک | ۱۵ | ۱۵ | `StateView`، `ToggleSwitch`، `SaveRow` ساخته و تست شدند. **ادعای قدیمی «Pill/Badge/MoneyField/JalaliDateRange/PageHeader ساخته شد» درست نیست**؛ فقط `ui/JalaliDateField.tsx` و `lib/money.ts` و `lib/errors.ts` پایه‌اند. ردیف F2-11 به بخش ۵ منتقل شد. |
-| F3 | پوسته و ناوبری | ۱۵ | ۱۵ | `roleNav` با ۱۵ قاعده؛ `control` فقط `super_admin`؛ دکمه‌های نامجاز پنهان/مسدود. **صفحهٔ `ControlCenter` فقط stub است** و «به‌زودی» نشان می‌دهد؛ پس F3-06 فقط منو/مسیر را پوشش می‌دهد، نه صفحه را. |
+| F3 | پوسته و ناوبری | ۱۵ | ۱۵ | `roleNav` با ۱۵ قاعده؛ `control` فقط `super_admin`؛ دکمه‌های نامجاز پنهان/مسدود. صفحهٔ `ControlCenter` اکنون واقعی است (۵ تب، F10-08). |
 | F4 | صفحات استودیو | ۵۵ | ۵۵ | همهٔ صفحات موجود به StateView/نقش/تست‌های پایه مجهز شدند؛ تاریخچهٔ یکپارچه (WC-407) با `GET /api/v1/history` ساخته شد. این «پایان WC-40» نیست؛ اقلام باز در بخش ۵ آمده. |
-| F5 | مرکز کنترل سوپرادمین | ۳۰ | ۰ | مرکز کنترل واقعی (تب‌ها، پرچم‌ها، مجوز شخصی، نقش‌ها، لاگ ممیزی، سلامت) هنوز ساخته نشده؛ صفحه stub است. |
+| F5 | مرکز کنترل سوپرادمین | ۳۰ | ۰ | مرکز کنترل واقعی ساخته شد (F10-08): تب‌های نمای کلی (`/health` + `/admin/profile`)، پرچم‌ها (`GET/PUT /admin/flags`)، نقش‌ها/مجوزها (`RoleManager` + `AdminPermissions`)، لاگ ممیزی با فیلتر، و نگهداری داده با تأیید؛ ۵ تست در `tests/controlCenter.test.tsx`. ردیف‌های ریز F5-01..30 جداگانه شمارش نشدند، پس عدد انجام‌شده محافظه‌کارانه ۰ می‌ماند. |
 | F6 | پیکرسنجی و فرمول‌ها | ۲۰ | ۰ | فرمول‌ها/محدودیت نقش‌ها و UI تخصصی طبق بخش ۵ باز است. |
 | F7 | اپ عضو Flutter | ۱۵ | ۰ | هم‌راستایی پالت/حالات/دسترس‌پذیری Flutter باز؛ SDK محلی نیست. |
 | F8 | قابلیت‌های الهام‌گرفته | ۲۵ | ۵ | فقط تاریخچهٔ یکپارچه (F8-16..20 / WC-407 / F4-31) بسته شد. بقیه (کمد، بدهی/تسویه، ابطال UI، قفل حساب، SMS، چک/قسط، نیازمند توجه و…) باز است. |
@@ -69,16 +69,16 @@
 | رتبه | ID | کار | ارزش | اندازه/مانع | وضعیت |
 |---:|---|---|---|---|---|
 | ۱ | F10-01 | **تکمیل و پذیرش مسیر عضو در PWA مشترک**: مسیرها و نقش عضو موجودند؛ باقی: QA سفر عضو، آفلاین/نصب/به‌روزرسانی روی دستگاه هدف، هم‌راستایی با سیاست آفلاین. | خیلی زیاد | بزرگ؛ دستگاه واقعی | باز |
-| ۲ | F10-02 | **CI کامل روی شاخه‌های کاری/Pull Request**: `mp-ci` روی `freebuff/*` اجرا نمی‌شود؛ فقط `pwa00-doc-quality`. راه‌حل: PR یا trigger کنترل‌شده. | زیاد | کم | باز |
+| ۲ | F10-02 | **CI کامل روی شاخه‌های کاری/Pull Request**: تریگر `freebuff/**` به `ci.yml`، `lighthouse-three-run.yml` و `perf-budget.yml` اضافه شد و تست CI artifacts سبز است. | زیاد | کم | **انجام شد (۲۰۲۶-۱۲-۲۲)**؛ اجرای واقعی GitHub Actions از sandbox دیده نشد |
 | ۳ | F10-03 | کش رمزشدهٔ تاریخچهٔ حضور عضو (MEM-16) در `mp-offline-attendance`، فقط روی خطای شبکه. | زیاد | کوچک | **انجام شد (۲۰۲۶-۱۲-۲۱)** |
 | ۴ | F10-04 | صف چک‌این پذیرش در قطعی شبکه: ثبت محلی ورود، ارسال دوباره، جلوگیری از تکرار، نمایش «در انتظار همگام‌سازی». | زیاد | متوسط؛ طرح تداخل + تصمیم مالک | باز |
-| ۵ | F10-05 | مقایسهٔ واقعی بصری `screens_diff`: baseline پروفایل پین‌شده ندارد؛ فقط self-test سبز است. | زیاد | متوسط | باز |
+| ۵ | F10-05 | مقایسهٔ واقعی بصری `screens_diff`: baseline کهنه بود (تم/لاگین قدیمی، ۱۷ رگرسیون)؛ اکنون با DB دمو تازه و ۱۷ تصویر + `profile.json` بازپین شد و G53 سبز و `screens_diff` ۰ رگرسیون است. | زیاد | متوسط | **انجام شد (۲۰۲۶-۱۲-۲۲)** |
 | ۶ | F10-06 | تمرین واقعی backup/restore روی DB ساختگی با شاهد (بدون سرور واقعی هم شدنی). | زیاد | متوسط | باز |
 | ۷ | F10-07 | گزارش ناهنجاری مالی: تخفیف دستی، تغییر قیمت، برگشت وجه و اصلاح‌های مشکوک. | زیاد | متوسط | باز |
-| ۸ | F10-08 | مرکز کنترل سوپرادمین (همان F5-01..30؛ صفحه فعلاً stub). | زیاد | بزرگ | باز |
+| ۸ | F10-08 | مرکز کنترل سوپرادمین (همان F5-01..30): ۵ تب، نقش‌محور برای `super_admin`، تست‌شده در `controlCenter.test.tsx`. | زیاد | بزرگ | **انجام شد (۲۰۲۶-۱۲-۲۲)** |
 | ۹ | F10-09 | تشخیص و ادغام عضو تکراری با لاگ ممیزی. | متوسط تا زیاد | متوسط؛ حساس | باز |
 | ۱۰ | F10-10 | چک‌لیست راه‌اندازی اولیهٔ باشگاه (کلاس، عضو، تعرفه). | متوسط | کوچک تا متوسط | باز |
-| ۱۱ | F10-11 | گیت بودجهٔ حجم باندل و عملکرد (ratchet JS/CSS). | متوسط | کوچک | باز |
+| ۱۱ | F10-11 | گیت بودجهٔ حجم باندل و عملکرد (ratchet JS/CSS): `scripts/quality/bundle_budget.py` + `bundlewatch.config.json` + گیت G57 و گام CI پس از build؛ کل ۳۶۴٫۴۴/۳۸۰KB. | متوسط | کوچک | **انجام شد (۲۰۲۶-۱۲-۲۲)** |
 | ۱۲ | F10-12 | کارت‌های «نیازمند توجه» و پیکرسنجی (F8-21..25، F6-01..20). | متوسط | همان فازها | باز |
 | ۱۳ | F10-13 | نمرهٔ ریزش و لیست انتظار (F9-01..10)؛ وابسته به تصمیم مالک. | بالقوه زیاد | همان F9 | باز |
 | ۱۴ | F10-14 | **قفل/بازکردن حساب کارکنان** (WC-805): endpoint/دکمه/ممیزی؛ در `modules/admin` یافت نشد. | متوسط | نیازمند تصمیم مالک | باز |
@@ -160,7 +160,7 @@
 5. WC-005: تصمیم دربارهٔ قفل حساب، تنظیمات SMS، چک/قسط (F10-14..16).
 6. D-M1/2/3/5/6: بستهٔ حرکت، هشدار/گیت‌های تازه، پکیج‌های اختیاری Flutter؛ D-M4 (توکن حرکت ۱٫۲٫۰) اجرا شد.
 7. F10-20: اجرای سیاست مالی «پیش‌فرض خاموش + مجوز شخصی» یا اصلاح رسمی سیاست.
-8. F10-02: راه‌حل CI روی شاخه‌های کاری/PR.
+8. F10-02: اجرای واقعی CI روی `freebuff/**` پس از push نهایی (از sandbox قابل مشاهده نیست).
 
 ---
 
@@ -168,9 +168,9 @@
 
 - **گیت‌های UI:** G52 کاهش حرکت، G53 baseline بصری، G54 سقف رنگ خام (**۸**؛ `mp-app/studio/tests/rawPaletteGate.test.ts` `PINNED_TOTAL=8`)، G56 برند، axe صفر، `staffRouteCompletenessGate`، تست توکن‌ها، `uiLibraryGate`/بودجهٔ کنترل خام.
 - **گیت‌های release/security:** G13 retention (فعال)، G40 `RELEASE_READINESS_HONEST`، G42 `OFFLINE_SCOPE_HONOURED`، G43 `OFFLINE_CACHE_ENCRYPTED`، G44 `SECURITY_SIGNALS_VISIBLE`، G46 baseline gitleaks، G47 backup رمزگذاری‌شده، G48 `DEPLOYMENT_PROFILE`، G50 CSP، G51 a11y ratchet، G55 `knowledge_map`، و `docs_gate`/`interaction_map`/`tool_usage_gate`.
-- **CI:** `mp-ci` روی push `main`/`arena/**` و PR؛ برای `freebuff/*` فقط `pwa00-doc-quality`. CI کامل این شاخه تا PR/trigger اجرا نشده (F10-02).
+- **CI:** `mp-ci` روی push `main`/`arena/**`/`freebuff/**` و PR؛ `lighthouse-three-run` و `perf-budget` هم روی `freebuff/**`. اجرای واقعی GitHub Actions از این sandbox دیده نشد.
 - **ابزار محلی:** `python3 scripts/docs_gate.py`؛ `python3 scripts/knowledge_map.py --check`؛ `python3 scripts/tool_usage_gate.py`؛ `python3 scripts/quality/tool_sweep.py`؛ `python3 scripts/assemble_project_guide.py --check`.
-- **محدودیت‌ها:** Flutter SDK، semgrep، pip-audit، gitleaks، JDK/JADX، Docker/Podman، Pillow (برای `screens_diff_self_test`) و دستگاه واقعی در این sandbox نیستند → `BLOCKED`/`UNKNOWN` ثبت می‌شوند و در CI بررسی می‌شوند. `screens_diff` با Pillow (`/tmp/mpvenv/bin/python`) self-test می‌شود ولی baseline پین‌شده ندارد.
+- **محدودیت‌ها:** Flutter SDK، semgrep، pip-audit، gitleaks، JDK/JADX، Docker/Podman و دستگاه واقعی در این sandbox نیستند → `BLOCKED`/`UNKNOWN` ثبت می‌شوند و در CI بررسی می‌شوند. Pillow فقط در venv موقت (`/tmp/mpvenv`) نصب است؛ `screens_diff` با همان تفسیر اجرا شد و baseline پین‌شده دارد. Chrome محلی با استخراج دستی کتابخانه‌ها/فونت‌ها در `/tmp` اجرا شد.
 - **مهارت‌ها:** `docs/skills/` فقط متن مرجع است؛ هیچ runtime/پلاگین/`.claude/` نصب نمی‌شود؛ ECC حذف شده است.
 
 ---

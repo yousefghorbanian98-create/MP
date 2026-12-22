@@ -219,3 +219,71 @@ export async function revokePermission(
   if (resp.status === 401 || resp.status === 403) await throwAuthOrForbidden(resp);
   if (!resp.ok) throw new Error(`خطای ${resp.status}`);
 }
+
+// ── F10-08 / F5 — مرکز کنترل: پروفایل استقرار و نگهداری داده (super_admin) ──
+
+export interface AdminProfile {
+  profile: string;
+  chain_mode: boolean;
+  chain_activated_when: string;
+  allowed_branch_ids: number[];
+  all_branches_allowed: boolean;
+  required: string[];
+  missing: string[];
+  ready: boolean;
+  deferred: string[];
+}
+
+export async function fetchAdminProfile(
+  base = "/api/v1",
+  token: string | null = getAccessToken(),
+): Promise<AdminProfile> {
+  const resp = await sessionFetch(`${base}/admin/profile`, { headers: authHeaders(token) });
+  if (resp.status === 401 || resp.status === 403) await throwAuthOrForbidden(resp);
+  if (!resp.ok) throw new Error(`خطای ${resp.status} در خواندن پروفایل استقرار`);
+  return (await resp.json()) as AdminProfile;
+}
+
+export interface RetentionPolicyRow {
+  days: number;
+  why: string;
+  expired: number;
+  mode?: string;
+}
+
+export interface RetentionPreview {
+  generated_at: string;
+  policies: Record<string, RetentionPolicyRow>;
+  immutable: string[];
+}
+
+export interface RetentionRunResult {
+  ran_at: string;
+  deleted: Record<string, number>;
+  redacted: Record<string, number>;
+  policies: Record<string, RetentionPolicyRow>;
+  immutable: string[];
+}
+
+export async function fetchRetentionPreview(
+  base = "/api/v1",
+  token: string | null = getAccessToken(),
+): Promise<RetentionPreview> {
+  const resp = await sessionFetch(`${base}/admin/retention`, { headers: authHeaders(token) });
+  if (resp.status === 401 || resp.status === 403) await throwAuthOrForbidden(resp);
+  if (!resp.ok) throw new Error(`خطای ${resp.status} در پیش‌نمایش نگهداری داده`);
+  return (await resp.json()) as RetentionPreview;
+}
+
+export async function runRetention(
+  base = "/api/v1",
+  token: string | null = getAccessToken(),
+): Promise<RetentionRunResult> {
+  const resp = await sessionFetch(`${base}/admin/retention/run`, {
+    method: "POST",
+    headers: authHeaders(token),
+  });
+  if (resp.status === 401 || resp.status === 403) await throwAuthOrForbidden(resp);
+  if (!resp.ok) throw new Error(`خطای ${resp.status} در اجرای نگهداری داده`);
+  return (await resp.json()) as RetentionRunResult;
+}

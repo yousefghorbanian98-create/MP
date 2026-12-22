@@ -5,8 +5,9 @@
 # بعدی ممیزی پنهان می‌ماند. این workflow همان مسیر را کوتاه و سریع اجرا می‌کند:
 # API واقعی + build واقعی + نشست seed‌شده + Lighthouse روی `/member`.
 #
-# چه چیزی سنجیده می‌شود: performance، LCP، CLS و TBT روی صفحهٔ احراز‌شده.
-# چه چیزی سنجیده نمی‌شود: k6، پروفایل پایتون، bundlewatch، بقیهٔ دامنه‌های ممیزی.
+# چه چیزی سنجیده می‌شود: performance، LCP، CLS و TBT روی صفحهٔ احراز‌شده، و بودجهٔ
+# حجم باندل (gzip) روی همان build واقعی با `scripts/quality/bundle_budget.py`.
+# چه چیزی سنجیده نمی‌شود: k6، پروفایل پایتون، بقیهٔ دامنه‌های ممیزی.
 #
 # این فایل در همین محیط اجرا نشده (GitHub Actions در دسترس نیست)؛ اولین اجرای
 # واقعی همان‌جاست. اسکریپت‌هایی که صدا می‌زند محلی آزموده شده‌اند.
@@ -52,6 +53,9 @@ jobs:
       - name: Build the studio bundle
         working-directory: mp-app/studio
         run: npx vite build
+
+      - name: Bundle size budget (ratchet JS/CSS gzip — F10-11)
+        run: python3 scripts/quality/bundle_budget.py
 
       - name: Start API, preview and seed a member session
         run: |
