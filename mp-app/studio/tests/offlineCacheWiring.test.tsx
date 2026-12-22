@@ -5,7 +5,11 @@ import { Settings } from "../src/pages/Settings";
 import { OfflineCachePanel } from "../src/components/OfflineCachePanel";
 import { MemberTodayProgram } from "../src/components/MemberTodayProgram";
 import { MemberCheckin } from "../src/components/MemberCheckin";
-import { loadMemberProgram, saveMemberProgram } from "../src/lib/offlinePrograms";
+import {
+  loadMemberProgram,
+  loadStaffPrograms,
+  saveMemberProgram,
+} from "../src/lib/offlinePrograms";
 import { loadMyCheckins } from "../src/lib/offlineAttendance";
 import { useAppStore } from "../src/stores/appStore";
 import {
@@ -305,6 +309,10 @@ describe("MEM-16 — ورودی رمز در تنظیمات", () => {
     expect(await screen.findByText("عضو اول")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /تأییدشده/ }));
     expect(await screen.findByRole("button", { name: /تأییدشده/ })).toBeTruthy();
+    // پوشش loading «عضو دوم» را زودتر پنهان می‌کند؛ تا ذخیرهٔ واقعی کش صبر کن.
+    await vi.waitFor(async () => {
+      expect(await loadStaffPrograms("approved")).not.toBeNull();
+    });
     await vi.waitFor(() => {
       expect(screen.queryByText("عضو دوم")).toBeNull();
     });
