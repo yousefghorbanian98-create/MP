@@ -92,9 +92,7 @@ def test_dropping_a_todo_item_is_rejected(tmp_path: Path):
     """
     matrix_text = MATRIX.read_text(encoding="utf-8")
     rows = [
-        line
-        for line in matrix_text.splitlines()
-        if line.startswith("| ") and "OPS-11" not in line
+        line for line in matrix_text.splitlines() if line.startswith("| ") and "OPS-11" not in line
     ]
     body = "\n".join(rows[1:]) + "\n"
     counts = ""

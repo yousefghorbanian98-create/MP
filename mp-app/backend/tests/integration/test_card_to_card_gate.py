@@ -137,8 +137,6 @@ def test_payment_routes_have_no_public_gateway_checkout():
 
 
 def test_docs_state_the_card_to_card_decision():
-    truth = (REPO / "docs" / "MuscleParadise" / "PROJECT-TRUTH.md").read_text(
-        encoding="utf-8"
-    )
+    truth = (REPO / "docs" / "MuscleParadise" / "PROJECT-TRUTH.md").read_text(encoding="utf-8")
     assert "کارت‌به‌کارت" in truth
     assert "پرداخت آنلاین فعال" not in truth

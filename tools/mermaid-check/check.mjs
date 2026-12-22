@@ -20,9 +20,16 @@ globalThis.HTMLElement = dom.window.HTMLElement;
 const mermaid = (await import('mermaid')).default;
 mermaid.initialize({ startOnLoad: false });
 
+// `docs/skills/**` متن مرجع بیرونی است و اسنیپت‌های نمونهٔ Mermaid دارد؛
+// دیاگرام محصول نیست و این گیت آن را داوری نمی‌کند.
+const SKIP_PREFIXES = ['docs/skills/'];
+
 function markdownFiles() {
   const out = execFileSync('git', ['-C', ROOT, 'ls-files', '*.md'], { encoding: 'utf8' });
-  return out.split('\n').map((l) => l.trim()).filter(Boolean);
+  return out
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !SKIP_PREFIXES.some((prefix) => l.startsWith(prefix)));
 }
 
 function blocks(path) {
