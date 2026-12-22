@@ -1,6 +1,6 @@
 # برنامهٔ تولید، اتوماسیون هوشمند و آمادگی انتشار Muscle Paradise
 
-> **وضعیت:** نقشهٔ مشورتی، نه ADR و نه مجوز پیاده‌سازی/استقرار. پاسخ‌های OQ-01…OQ-10 اکنون در [پرسش‌نامهٔ مالک](owner-decision-questionnaire-2026-11-23.fa.md) و [ADR-007](../adr/007-pwa-primary-release.md) ثبت شده‌اند؛ این نقشه با آن baselineها هم‌راستا شده است. برای PWA، متن پذیرش در [backlog canonical](../TODO-2026-11-16.md#pwa-ui-ux-full-backlog-2026-11-23)، وضعیت اجرا در [tracker](../TODO-PWA-RELEASE-2026-11-23.fa.md) و [دفتر چرخه‌ها](../PWA-EXECUTION-STATE.md) است. صف‌های جاری منبع اجرا هستند؛ این نقشه یا پیش‌نویس Finn-loop issue backlog اجرایی نیست و ۱۳ لایهٔ بالا به‌تنهایی مجوز اجرا نمی‌دهد.
+> **وضعیت:** نقشهٔ مشورتی، نه ADR و نه مجوز پیاده‌سازی/استقرار. پاسخ‌های OQ-01…OQ-10 اکنون در [تصمیم‌های باز](../PROJECT-TRUTH.md) و [ADR-007](../adr/007-pwa-primary-release.md) ثبت شده‌اند؛ این نقشه با آن baselineها هم‌راستا شده است. برای PWA، متن پذیرش در [صف فعال](../PROJECT-TRUTH.md)، وضعیت اجرا در [منبع حقیقت](../PROJECT-TRUTH.md) و [منبع حقیقت](../PROJECT-TRUTH.md) است. صف‌های جاری منبع اجرا هستند؛ این نقشه یا پیش‌نویس Finn-loop issue backlog اجرایی نیست و ۱۳ لایهٔ بالا به‌تنهایی مجوز اجرا نمی‌دهد.
 >
 > **دامنهٔ این کار:** طراحی برنامه با تکیه بر جریان‌ها و معماری همین مخزن و پروژه‌های متن‌باز GitHub. در این مرحله کد محصول، dependencyها، workflowها، زیرساخت یا داده تغییر نمی‌کند؛ هیچ پروژه‌ای نصب/اجرا نمی‌شود.
 
@@ -37,7 +37,7 @@
 - [معماری هدف و شکاف‌های زیرساخت](muscle-paradise-world-class-target-architecture-v1-2026-11-23.md)
 - [چرخهٔ ورزشکار، نسخهٔ برنامه، JP7 و QR](athlete-program-lifecycle-v2-2026-11-23.md)، [فلوچارت QR/سنجش/برنامه](athlete-jp7-program-qr-flow-v6-2026-11-23.png) و [مشخصات canonical](athlete-jp7-program-qr-v6-2026-11-23.md)
 - [مسیریابی سؤال‌ها به منابع](open-source-question-routing-and-layered-data-architecture-v1-2026-11-23.md)
-- [طرح ابری/تولید](../PLAN-CLOUD-PRODUCTION.md)، [تصمیم‌های محصول/مالی/دسترسی](../TODO-CLOUD-FINANCE-ACCESS.md)، [runbook عملیات](../OPS-RUNBOOK.md)، [راهنمای استقرار](../DEPLOYMENT.md)، [release checklist](../RELEASE-CHECKLIST.md) و [ADR index](../adr/README.md)
+- [طرح ابری/تولید](../PROJECT-TRUTH.md)، [تصمیم‌های محصول/مالی/دسترسی](../PROJECT-TRUTH.md)، [runbook عملیات](../OPS-RUNBOOK.md)، [راهنمای استقرار](../DEPLOYMENT.md)، [release checklist](../PROJECT-TRUTH.md) و [ADR index](../adr/README.md)
 
 > نمودارها نمای طراحی یا snapshot کد هستند؛ به‌تنهایی اثبات اجرای همهٔ پیکان‌ها، پذیرش محصول یا آمادگی production نیستند. وضعیت ادعا باید در بستهٔ کاری مربوط با route، کد، تست و CI همان revision تأیید شود. worktree این شاخه پیشاپیش تغییرات متعددِ commit‌نشده دارد؛ هر evidence تا تثبیت revision دقیق، فقط به همان worktree/آزمون محدود است.
 
@@ -241,7 +241,7 @@
 
 ### تصمیم‌های ثبت‌شده و جزئیات باز برای گیت G0
 
-پاسخ‌های مالک در [دفتر OQ-01…OQ-10](owner-decision-questionnaire-2026-11-23.fa.md) و [ADR-007](../adr/007-pwa-primary-release.md) مرجع‌اند. جدول زیر گزینه‌های قبلاً پاسخ‌داده‌شده را دوباره باز نمی‌کند؛ فقط وضعیت اجرا و باقیماندهٔ کشف را نشان می‌دهد.
+پاسخ‌های مالک در [دفتر OQ-01…OQ-10](../PROJECT-TRUTH.md) و [ADR-007](../adr/007-pwa-primary-release.md) مرجع‌اند. جدول زیر گزینه‌های قبلاً پاسخ‌داده‌شده را دوباره باز نمی‌کند؛ فقط وضعیت اجرا و باقیماندهٔ کشف را نشان می‌دهد.
 
 | موضوع | baseline ثبت‌شده | باقیماندهٔ واقعی و شاهد لازم |
 |---|---|---|

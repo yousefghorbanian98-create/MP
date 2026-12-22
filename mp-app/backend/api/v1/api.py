@@ -15,6 +15,7 @@ from modules.classes.router import router as classes_router
 from modules.exercises.router import router as library_router
 from modules.expenses.router import router as expenses_router
 from modules.face_id.router import router as face_router
+from modules.history.router import router as history_router
 from modules.membership.router import router as members_router
 from modules.notification.chat_router import router as chat_router
 from modules.notification.router import router as notifications_router
@@ -38,6 +39,7 @@ api_router.include_router(library_router)
 api_router.include_router(members_router)
 api_router.include_router(payments_router)
 api_router.include_router(expenses_router)
+api_router.include_router(history_router)
 api_router.include_router(reports_router)
 api_router.include_router(privacy_router)
 # بازگشت مرورگر از بانک — عمداً بیرونِ require_permission (توضیح در router.py)

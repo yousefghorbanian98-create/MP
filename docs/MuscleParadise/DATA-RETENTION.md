@@ -2,7 +2,7 @@
 
 > وضعیت: **پیش‌نویس مصوب مهندسی — اجرا پیش از ورود دادهٔ واقعی الزامی است.** این عبارت تأیید حقوقی/حریم یا تصمیم مالک دربارهٔ مدت نگهداری دادهٔ سلامت نیست.
 >
-> **قید جاری DOC-06 (۲۰۲۶-۱۱-۲۳):** اعداد/دامنهٔ این draft برای دادهٔ واقعی یا سلامت، policy مصوب انتشار محسوب نمی‌شوند. تصمیم عکس پیشرفت بدن در [ADR-007](adr/007-pwa-primary-release.md) آن را از scope انتشار اول خارج می‌کند؛ موارد باز حریم/retention و حذف در [backlog canonical](TODO-2026-11-16.md#pwa-ui-ux-full-backlog-2026-11-23)، [tracker PWA](TODO-PWA-RELEASE-2026-11-23.fa.md) و [دفتر اجرای چرخه‌ها](PWA-EXECUTION-STATE.md) ثبت‌اند. تعارض مشخص: `retention.py` ردیف‌های `report_runs` قدیمی‌تر از ۷۳۰ روز را حذف می‌کند، درحالی‌که docstring همان module و سربرگ `test_phase8_privacy.py` می‌گویند `report_runs` حذف نمی‌شود؛ test fixture نیز این مورد را پوشش نمی‌دهد. تا review و تصمیم مجاز، هیچ retention/delete تازه‌ای از این جدول استنتاج نشود.
+> **قید جاری DOC-06 (۲۰۲۶-۱۱-۲۳):** اعداد/دامنهٔ این draft برای دادهٔ واقعی یا سلامت، policy مصوب انتشار محسوب نمی‌شوند. تصمیم عکس پیشرفت بدن در [ADR-007](adr/007-pwa-primary-release.md) آن را از scope انتشار اول خارج می‌کند؛ موارد باز حریم/retention و حذف در [صف فعال](PROJECT-TRUTH.md)، [tracker PWA](PROJECT-TRUTH.md) و [دفتر اجرای چرخه‌ها](PROJECT-TRUTH.md) ثبت‌اند. تعارض مشخص: `retention.py` ردیف‌های `report_runs` قدیمی‌تر از ۷۳۰ روز را حذف می‌کند، درحالی‌که docstring همان module و سربرگ `test_phase8_privacy.py` می‌گویند `report_runs` حذف نمی‌شود؛ test fixture نیز این مورد را پوشش نمی‌دهد. تا review و تصمیم مجاز، هیچ retention/delete تازه‌ای از این جدول استنتاج نشود.
 
 ## اصول
 1. **حداقل‌سازی:** فقط دادهٔ هدف‌مند و مجاز (تصمیم قطعی کاربر + §۴ بستهٔ handoff).

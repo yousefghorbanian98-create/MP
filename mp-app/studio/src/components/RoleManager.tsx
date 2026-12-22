@@ -10,6 +10,7 @@ import {
   type AuditRow,
   type UserRow,
 } from "../lib/adminApi";
+import { errorMessage } from "../lib/errors";
 
 const roleLabels: Record<string, string> = {
   member: "عضو",
@@ -35,7 +36,7 @@ export function RoleManager() {
         setUsers(u);
         setAudit(a);
       })
-      .catch((e) => setError(e instanceof Error ? e.message : "خطا"));
+      .catch((e) => setError(errorMessage(e, "خطا")));
   };
 
   useEffect(() => {
@@ -49,7 +50,7 @@ export function RoleManager() {
       await setUserRole(id, role);
       load();
     } catch (e) {
-      setError(e instanceof AuthError ? e.message : e instanceof Error ? e.message : "خطا");
+      setError(e instanceof AuthError ? e.message : errorMessage(e, "خطا"));
     } finally {
       setBusy(false);
     }
@@ -64,7 +65,7 @@ export function RoleManager() {
         فقط مالک سیستم (super_admin) می‌تواند نقش بدهد؛ تغییر نقش خودتان ممنوع است؛ هر تغییر در لاگ ممیزی ثبت می‌شود
       </p>
       {error && (
-        <p className="mt-2 rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-300" role="alert">
+        <p className="mt-2 rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger" role="alert">
           {error}
           <span className="mt-1 block text-[11px] text-ink-dim">
             این بخش فقط برای مالک سیستم (super_admin) باز است؛ مدیر معمولی ۴۰۳ می‌گیرد و
@@ -87,7 +88,7 @@ export function RoleManager() {
             />
             {u.role !== "member" && (
               <button
-                className="rounded-lg bg-red-500/10 px-2 py-1 text-[11px] text-red-400 disabled:opacity-50"
+                className="rounded-lg bg-danger/10 px-2 py-1 text-[11px] text-danger disabled:opacity-50"
                 disabled={busy}
                 onClick={() => revokeUserRole(u.id).then(load).catch((e) => setError(e.message))}
               >

@@ -56,7 +56,7 @@ export default defineConfig({
           if (!id.includes("node_modules/")) return undefined;
           const pkg = id.slice(id.lastIndexOf("node_modules/") + "node_modules/".length);
           if (/^(react|react-dom|scheduler)\//.test(pkg)) return "vendor-react";
-          if (/^(antd|@ant-design|@rc-component|rc-)/.test(pkg)) return "vendor-antd";
+          // vendor-antd حذف شد: antd از وابستگی‌ها بیرون رفت و این شاخه کد مرده بود.
           if (/^(react-multi-date-picker|react-date-object)\//.test(pkg)) return "vendor-dates";
           if (/^recharts\//.test(pkg)) return "vendor-charts";
           if (/^framer-motion\//.test(pkg)) return "vendor-motion";

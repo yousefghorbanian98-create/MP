@@ -102,11 +102,9 @@ MP_DATABASE_URL=sqlite:////tmp/mp-drill/mp.db python -m alembic check     # با
 همان‌جا تسویه می‌شود. مسیر بازگشت عمداً بدون لاگین است و در `scripts/route_guard_gate.py`
 به‌عنوان عمومیِ مستند ثبت شده — سه لایهٔ اعتبارش: tokenِ HMAC، تطبیق authority، verifyِ بانک.
 
-تست با شناسهٔ آزمایشیِ خودت (زرین‌پال سندباکس):
-
-    MP_PAYMENT_GATEWAY=zarinpal MP_PAYMENT_SANDBOX=true \
-      MP_ZARINPAL_MERCHANT_ID=<شناسهٔ آزمایشی> \
-      MP_PUBLIC_BASE_URL=<نشانی عمومی که بانک بتواند بازگرداند>
+تست با شناسهٔ آزمایشیِ خودت (زرین‌پال سندباکس) در وضعیت فعلی config معتبر نیست:
+`MP_PAYMENT_GATEWAY` فقط `manual`/`mock`/`sandbox` را می‌پذیرد و production `mock`/`sandbox` را رد می‌کند.
+برای انتشار اول از کارت‌به‌کارت (`manual`) و بانک صندباکس محلی استفاده کن؛ افزودن zarinpal نیازمند تغییر config/کد است.
 
 `MP_PUBLIC_BASE_URL` در هر دو لازم است: اگر کلاینت `callback_url` ندهد، پیش‌فرضش از همین
 نشانی ساخته می‌شود. در production دو قفل هم‌زمان فعال‌اند: `validate_production_configuration`

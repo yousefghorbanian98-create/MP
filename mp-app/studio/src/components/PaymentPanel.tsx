@@ -13,6 +13,7 @@ import { Input, Popconfirm, Select } from "../lib/antdShim";
 import { toLatinDigits } from "../lib/digits";
 import { parseRial } from "../lib/money";
 import { toDate } from "../lib/clock";
+import { errorMessage } from "../lib/errors";
 
 /**
  * Q6 — درگاه پرداخت (پذیرش).
@@ -52,7 +53,7 @@ export function PaymentPanel() {
     try {
       return await fn();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "خطای ناشناخته");
+      setError(errorMessage(e, "خطای ناشناخته"));
       return null;
     } finally {
       busyRef.current = false;
@@ -202,7 +203,7 @@ export function PaymentPanel() {
       </div>
 
       {error && (
-        <p role="alert" className="text-xs text-rose-400">
+        <p role="alert" className="text-xs text-danger">
           {error}
         </p>
       )}
@@ -229,7 +230,7 @@ export function PaymentPanel() {
             <button
               onClick={() => void markFailed()}
               disabled={busy}
-              className="rounded-lg border border-rose-500/40 px-3 py-1.5 text-rose-300 disabled:opacity-50"
+              className="rounded-lg border border-danger/40 px-3 py-1.5 text-danger disabled:opacity-50"
             >
               ثبت شکست تراکنش
             </button>
@@ -243,7 +244,7 @@ export function PaymentPanel() {
               onConfirm={() => void refund()}
             >
               <button disabled={busy}
-                className="rounded-lg border border-rose-500/40 px-3 py-1.5 text-rose-300 disabled:opacity-50">
+                className="rounded-lg border border-danger/40 px-3 py-1.5 text-danger disabled:opacity-50">
                 بازگشت وجه
               </button>
             </Popconfirm>

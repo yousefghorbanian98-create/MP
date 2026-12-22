@@ -4,7 +4,7 @@
 
 > **دامنهٔ فهرست:** فقط سه مورد بازِ Motion که همان حلقه دنبال می‌کرد: `MK-PWA-01-FU-01`, `MK-PWA-02`, `O3-08`. این فهرست جایگزین backlog پنجاه‌تایی PWA، تأیید محصول، یا release Go/No-Go نیست؛ وضعیت canonical آن‌ها را تغییر نمی‌دهد. `AVAILABLE` یعنی در آن sandbox امکان تولید شاهد بوده، نه این‌که کل محصول پذیرفته شده باشد.
 >
-> **ردیابی canonical (الحاقیهٔ DOC-05):** baseline تصمیم در [ADR-007](../adr/007-pwa-primary-release.md)، acceptance در [backlog canonical](../TODO-2026-11-16.md#pwa-ui-ux-full-backlog-2026-11-23)، وضعیت کار در [tracker](../TODO-PWA-RELEASE-2026-11-23.fa.md) و این checkout در [دفتر اجرا](../PWA-EXECUTION-STATE.md) پیگیری می‌شود. SHA و screenshotهای بالای این سند متعلق به snapshot تاریخی/synthetic QA هستند؛ آن‌ها را به HEAD جاری، OS/device یا پذیرش PWA تعمیم نده.
+> **ردیابی canonical (الحاقیهٔ DOC-05):** baseline تصمیم در [ADR-007](../adr/007-pwa-primary-release.md)، acceptance در [صف فعال](../PROJECT-TRUTH.md)، وضعیت کار در [منبع حقیقت](../PROJECT-TRUTH.md) و این checkout در [منبع حقیقت](../PROJECT-TRUTH.md) پیگیری می‌شود. SHA و screenshotهای بالای این سند متعلق به snapshot تاریخی/synthetic QA هستند؛ آن‌ها را به HEAD جاری، OS/device یا پذیرش PWA تعمیم نده.
 
 ## فهرست ۱ — اکنون در دسترس بود و انجام شد
 

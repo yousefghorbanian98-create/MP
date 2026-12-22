@@ -3,6 +3,7 @@ import { Button, Input, Select } from "../lib/antdShim";
 import { createCoupon, listCoupons, type CouponRow } from "../lib/api";
 import { parseRial } from "../lib/money";
 import { JalaliDateField } from "./ui/JalaliDateField";
+import { errorMessage } from "../lib/errors";
 
 /**
  * G2 — کدهای تخفیف پذیرش.
@@ -32,7 +33,7 @@ export function CouponPanel() {
     try {
       setRows(await listCoupons());
     } catch (e) {
-      setError(e instanceof Error ? e.message : "خطای ناشناخته");
+      setError(errorMessage(e, "خطای ناشناخته"));
     }
   };
 
@@ -60,7 +61,7 @@ export function CouponPanel() {
       setCode("");
       await load();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "خطای ناشناخته");
+      setError(errorMessage(e, "خطای ناشناخته"));
     } finally {
       busyRef.current = false;
       setBusy(false);
@@ -132,7 +133,7 @@ export function CouponPanel() {
       </div>
 
       {error && (
-        <p role="alert" className="text-xs text-red-400">
+        <p role="alert" className="text-xs text-danger">
           {error}
         </p>
       )}

@@ -72,6 +72,9 @@ SNAPSHOTS = (
     # push‌نشده را ثبت کرده بود که در این clone نیست؛ آن سند تاریخی می‌ماند و
     # ادعای جاری این snapshot است (SHA همین شاخه).
     EVIDENCE / "2026-12-11" / "INV-01" / "current-snapshot.txt",
+    # ۲۰۲۶-۱۲-۲۱: شاخهٔ جاری از main منشعب شده و snapshot 2026-12-11 روی main بود؛
+    # ادعای جاری این snapshot از همین checkout است.
+    EVIDENCE / "2026-12-21" / "INV-01" / "current-snapshot.txt",
 )
 BASELINE = EVIDENCE / "2026-11-27" / "BASELINE-CI" / "ci-baseline.md"
 REQUIRED_JOBS = (
@@ -87,7 +90,7 @@ REQUIRED_JOBS = (
 # تعداد ردیف‌ها عمداً قفل است: تغییر تعداد یک تصمیم است، نه اتفاق. اگر crosswalk
 # واقعاً باید ردیف تازه بگیرد، همین ثابت هم در همان commit عوض می‌شود و در diff دیده می‌شود.
 MEMBER_ROWS = 17
-STAFF_ROWS = 13
+STAFF_ROWS = 15
 MIN_DART_FILES = 40
 
 

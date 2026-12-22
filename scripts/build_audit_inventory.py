@@ -1,16 +1,12 @@
 #!/usr/bin/env python3
-"""تولید فهرست کامل ممیزی (stdlib فقط).
+"""تولید موقت فهرست فایل‌ها، مسیرهای API، صفحه‌های استودیو و workflowها (stdlib فقط).
 
-ورودی‌ها:
-  docs/MuscleParadise/audit/findings.json  — ۵۸ مشکل، ۳۰ یافته، موارد «مشکل نیست»، موانع محیطی
-  docs/MuscleParadise/audit/status.json    — وضعیت هر مورد (OPEN / IN-PROGRESS / FIXED / DEFERRED / NOT-REPRODUCED)
+ورودی: فهرست فایل‌های tracked در git.
+خروجی: `/tmp/mp-audit-inventory.md` (در مخزن نگه داشته نمی‌شود).
+وضعیت زندهٔ پروژه در docs/MuscleParadise/PROJECT-TRUTH.md است.
 
-خروجی‌ها:
-  docs/MuscleParadise/audit/CHECKLIST.md   — فهرست خط‌به‌خط همهٔ موارد با وضعیت
-  docs/MuscleParadise/audit/INVENTORY.md   — هر فایل ترک‌شده، هر مسیر API، هر دکمه/هندلر استودیو، هر workflow
-
-اجرا:  python3 scripts/build_audit_inventory.py          (تولید)
-       python3 scripts/build_audit_inventory.py --check  (شکست اگر خروجی کهنه باشد)
+اجرا:  python3 scripts/build_audit_inventory.py          (تولید موقت)
+       python3 scripts/build_audit_inventory.py --check  (شکست اگر خروجی موقت کهنه باشد)
 """
 from __future__ import annotations
 
@@ -18,11 +14,10 @@ import json
 import re
 import subprocess
 import sys
-from collections import Counter
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-AUDIT = ROOT / "docs" / "MuscleParadise" / "audit"
 TEXT_SUFFIXES = {
     ".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".jsx", ".dart", ".kt", ".kts", ".java",
     ".gradle", ".md", ".yml", ".yaml", ".json", ".toml", ".ini", ".cfg", ".txt", ".sh",
@@ -36,7 +31,7 @@ JOB_KEY = re.compile(r"^  ([A-Za-z0-9_-]+):\s*$")
 
 def tracked_files() -> list[str]:
     out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True)
-    return [line for line in out.stdout.splitlines() if line]
+    return [line for line in out.stdout.splitlines() if line and (ROOT / line).is_file()]
 
 
 def area_of(path: str) -> str:
@@ -150,42 +145,6 @@ def collect_workflows() -> list[dict]:
     return rows
 
 
-def md_escape(text: str) -> str:
-    return text.replace("|", "\\|").replace("\n", " ")
-
-
-def build_checklist(data: dict, status: dict) -> str:
-    out = [
-        "# فهرست خط‌به‌خط ممیزی MP",
-        "",
-        "> تولیدشده با `scripts/build_audit_inventory.py` — **دستی ویرایش نکنید.** وضعیت هر مورد در `status.json` است.",
-        "",
-        "منبع: بستهٔ ممیزی `MP-PROBLEMS-2026-11-20.md` و `MP-FINAL-AUDIT-REPORT-2026-11-20.md` (از مخزن `Chat2DB` شاخهٔ `arena/2cde32d6-chat2db`).",
-        "",
-        "وضعیت‌ها: `OPEN` باز · `IN-PROGRESS` در حال کار · `FIXED` رفع‌شده با شاهد · `DEFERRED` به تصمیم مالک · `NOT-REPRODUCED` بازتولید نشد · `VERIFIED-IN-CODE` در کد دیده شد (هنوز بازتولید اجرایی نشده).",
-        "",
-    ]
-    sections = [
-        ("problems", "الف) ۵۸ مشکل (بخش‌های A–D بریف)"),
-        ("findings", "ب) ۳۰ یافته (F-01 … F-30)"),
-        ("blocked", "ج) موانع محیطی (BLOCKED)"),
-        ("non_issues", "د) مواردی که مشکل نیستند (دوباره بررسی نشوند)"),
-    ]
-    counts: Counter = Counter()
-    for key, heading in sections:
-        out += [f"## {heading}", "", "| شناسه | عنوان | وضعیت | یادداشت |", "|---|---|---|---|"]
-        for item in data[key]:
-            st = status.get(item["id"], {"status": "OPEN", "note": ""})
-            counts[(key, st["status"])] += 1
-            out.append(f"| {item['id']} | {md_escape(item['title'])} | {st['status']} | {md_escape(st.get('note', ''))} |")
-        out.append("")
-    out += ["## خلاصه", "", "| بخش | وضعیت | تعداد |", "|---|---|---|"]
-    for (key, st), n in sorted(counts.items()):
-        out.append(f"| {key} | {st} | {n} |")
-    out.append("")
-    return "\n".join(out)
-
-
 def build_inventory(files: list[str]) -> str:
     out = [
         "# فهرست کامل ریپو و سطوح ممیزی",
@@ -278,13 +237,9 @@ def build_inventory(files: list[str]) -> str:
 
 
 def build_outputs() -> dict:
-    data = json.loads((AUDIT / "findings.json").read_text(encoding="utf-8"))
-    status_path = AUDIT / "status.json"
-    status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
     files = tracked_files()
     return {
-        AUDIT / "CHECKLIST.md": build_checklist(data, status),
-        AUDIT / "INVENTORY.md": build_inventory(files),
+        Path(tempfile.gettempdir()) / "mp-audit-inventory.md": build_inventory(files),
     }
 
 
@@ -301,8 +256,7 @@ def main() -> int:
             return 1
         print("فهرست‌ها هم‌خوان‌اند")
         return 0
-    AUDIT.mkdir(parents=True, exist_ok=True)
-    # INVENTORY ردیف خودش را (خط/بایت) ثبت می‌کند؛ یک نوشتن ممکن است یک قدم عقب بماند.
+    # فهرست ردیف خودش را (خط/بایت) ثبت می‌کند؛ یک نوشتن ممکن است یک قدم عقب بماند.
     # تا نقطهٔ ثابت تکرار می‌کنیم (حداکثر ۵ بار) تا `--check` هرگز کهنه نشود.
     for _ in range(5):
         outputs = build_outputs()
@@ -314,7 +268,7 @@ def main() -> int:
         print("نقطهٔ ثابت پیدا نشد (۵ تکرار)")
         return 1
     for path, text in outputs.items():
-        print(f"نوشته شد: {path.relative_to(ROOT)} ({text.count(chr(10))} خط)")
+        print(f"نوشته شد: {path} ({text.count(chr(10))} خط)")
     return 0
 
 

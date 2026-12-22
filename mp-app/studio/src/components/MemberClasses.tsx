@@ -195,7 +195,7 @@ export function MemberClasses({ memberId: memberIdProp }: { memberId?: number } 
                   {booked ? bookingLabels[booked] ?? `رزرو شما: ${booked}` : "رزرو شما: بدون رزرو"}
                 </p>
                 {full && !booked ? (
-                  <p className="mt-1 text-xs text-amber-200">
+                  <p className="mt-1 text-xs text-warning">
                     ظرفیت پر است؛ اگر رزرو کنید، سرور شما را در لیست انتظار قرار می‌دهد.
                   </p>
                 ) : null}

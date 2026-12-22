@@ -7,6 +7,7 @@ import {
 } from "../lib/api";
 import { fa } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
+import { errorMessage } from "../lib/errors";
 
 /**
  * M54-c1 — آنالیز سگمنتال آنتروپومتریک.
@@ -43,10 +44,10 @@ const BAND_FA: Record<string, string> = {
 const BAND_COLOR: Record<string, string> = {
   normal: "text-success-soft",
   adequate: "text-success-soft",
-  elevated: "text-amber-300",
-  high: "text-amber-300",
-  low: "text-amber-300",
-  mild: "text-amber-300",
+  elevated: "text-warning",
+  high: "text-warning",
+  low: "text-warning",
+  mild: "text-warning",
   notable: "text-danger",
   unknown: "text-ink-dim",
 };
@@ -83,7 +84,7 @@ export function SegmentalPanel() {
     try {
       setReport(await fetchSegmentalReport(selectedMemberId));
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     } finally {
       setLoading(false);
     }
@@ -127,7 +128,7 @@ export function SegmentalPanel() {
       setNotice("اندازه‌گیری ثبت شد.");
       await load();
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     } finally {
       setSaving(false);
     }
@@ -142,7 +143,7 @@ export function SegmentalPanel() {
         <span className="text-[10px] text-ink-dim">{report?.rule_version ?? ""}</span>
       </div>
 
-      <p className="rounded-lg bg-amber-400/10 px-3 py-2 text-[11px] text-amber-200">
+      <p className="rounded-lg bg-warning/10 px-3 py-2 text-[11px] text-warning">
         این تحلیل بر پایهٔ محیط اندام و نسبت‌های استاندارد WHO است — ترکیب بدنی
         سگمنتی یا InBody نیست و دادهای از امپدانس استفاده نمیکند.
       </p>

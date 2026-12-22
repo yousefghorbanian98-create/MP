@@ -6,6 +6,9 @@
  * ۲) هویت واقعی از `GET /members/me` — نه «مربی مهدی / مدیر» hardcode.
  * ۳) دکمهٔ زنگ اعلان واقعاً باز می‌شود و تعداد خوانده‌نشده‌ها را از API می‌گیرد؛
  *    پیش از این `<button>` بدون `onClick` با نقطهٔ قرمزِ همیشگی بود.
+ *
+ * بازطراحی ۲۰۲۶-۱۲-۱۹: سربرگ صفحه با برچسب بخش، تیتر درشت‌تر، کارت هویت
+ * با برچسب سطح دسترسی (سوپر ادمین / ادمین / کارکنان / کاربر عادی).
  */
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -26,18 +29,43 @@ const titles: Record<string, { title: string; sub: string }> = {
   assessment: { title: "ارزیابی", sub: "اندازه‌گیری‌ها و پروفایل بدنی اعضا" },
   chat: { title: "چت", sub: "گفتگو با اعضا" },
   checkin: { title: "حضور و چک‌این", sub: "نمای زندهٔ ورود اعضا" },
+  classes: { title: "کلاس‌ها", sub: "ظرفیت و رزرو کلاس‌ها" },
   finance: { title: "مالی و پرداخت", sub: "خلاصهٔ مالی، کمیسیون و خروجی CSV" },
   expenses: { title: "هزینه‌ها", sub: "ثبت و ویرایش هزینه‌های باشگاه" },
+  history: { title: "تاریخچه", sub: "خط زمانی پرداخت‌ها و ورودها با فیلتر تاریخ" },
   shop: { title: "فروشگاه", sub: "محصولات، سفارش‌ها و کوپن‌ها" },
   analytics: { title: "تحلیل‌ها", sub: "لیدربورد، ریسک ریزش و لاگ ممیزی" },
   settings: { title: "تنظیمات", sub: "پرچم‌های قابلیت و نقش کاربران" },
+  control: { title: "مرکز کنترل", sub: "تنظیمات پیشرفتهٔ سوپر ادمین" },
 };
 
+/** برچسب بخش برای خط راهنمای بالای تیتر. */
+const SECTIONS: Record<string, string> = {
+  dashboard: "نگاه کلی",
+  analytics: "نگاه کلی",
+  members: "اعضا و عملیات",
+  checkin: "اعضا و عملیات",
+  classes: "اعضا و عملیات",
+  programs: "اعضا و عملیات",
+  assessment: "اعضا و عملیات",
+  nutrition: "اعضا و عملیات",
+  chat: "اعضا و عملیات",
+  shop: "اعضا و عملیات",
+  finance: "مدیریت باشگاه",
+  expenses: "مدیریت باشگاه",
+  history: "مدیریت باشگاه",
+  settings: "مدیریت باشگاه",
+  control: "مرکز کنترل",
+};
+
+/** نگاشت نقش به برچسب فارسی؛ سه سطح اصلی: سوپر ادمین، ادمین، کاربر عادی. */
 const ROLE_FA: Record<string, string> = {
-  admin: "مدیر",
+  super_admin: "سوپر ادمین",
+  admin: "ادمین",
+  manager: "سرپرست",
   coach: "مربی",
   reception: "پذیرش",
-  member: "عضو",
+  member: "کاربر عادی",
   staff: "کارمند",
 };
 
@@ -55,15 +83,22 @@ export function TopBar() {
   const [phoneChangeOpen, setPhoneChangeOpen] = useState(false);
   const motionPreset = useMotionPreset();
   const t = titles[page] ?? titles.dashboard;
+  const section = SECTIONS[page] ?? "نگاه کلی";
 
   useEffect(() => {
     const ctrl = new AbortController();
+    let active = true;
     fetchMe(undefined, ctrl.signal)
-      .then(setMe)
+      .then((result) => {
+        if (active) setMe(result);
+      })
       .catch((e: Error) => {
-        if (e.name !== "AbortError") setMeError(e.message);
+        if (active && e.name !== "AbortError") setMeError(e.message);
       });
-    return () => ctrl.abort();
+    return () => {
+      active = false;
+      ctrl.abort();
+    };
   }, []);
 
   const initials = me?.full_name
@@ -75,16 +110,17 @@ export function TopBar() {
     : "؟";
 
   return (
-    <header className="mb-6 flex items-center justify-between gap-4">
-      <motion.div
-        key={page}
-        {...motionPreset.slide}
-      >
-        <h1 className="text-2xl font-bold tracking-tight">{t.title}</h1>
-        <p className="mt-0.5 text-sm text-ink-dim">{t.sub}</p>
+    <header className="mb-7 flex flex-wrap items-start justify-between gap-4">
+      <motion.div key={page} {...motionPreset.slide} className="min-w-0">
+        <p className="mb-1.5 flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-primary-light">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+          {section}
+        </p>
+        <h1 className="text-[26px] font-bold leading-tight tracking-tight sm:text-[30px]">{t.title}</h1>
+        <p className="mt-1.5 text-sm text-ink-dim">{t.sub}</p>
       </motion.div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
         {SEARCH_PAGES.has(page) && (
           <div className="relative">
             <input
@@ -92,27 +128,29 @@ export function TopBar() {
               onChange={(e) => setSearch(toLatinDigits(e.target.value))}
               placeholder="جست‌وجوی نام یا شماره…"
               aria-label="جست‌وجوی عضو"
-              className="focus-ring w-64 rounded-xl border border-primary/15 bg-surface/60 py-2 pr-9 pl-3 text-sm placeholder:text-ink-dim/70"
+              className="focus-ring w-56 rounded-xl border border-white/[0.08] bg-surface/70 py-2 pe-9 ps-3 text-sm placeholder:text-ink-dim/70 sm:w-64"
             />
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-dim">⌕</span>
+            <span className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-ink-dim" aria-hidden="true">
+              ⌕
+            </span>
           </div>
         )}
 
         <div
-          className="flex items-center gap-2 rounded-xl border border-primary/15 bg-surface/60 px-3 py-1.5"
+          className="flex items-center gap-2.5 rounded-2xl border border-white/[0.08] bg-surface/70 px-3 py-2"
           title={me ? `${me.full_name} — ${me.phone}` : meError ?? "در حال دریافت هویت…"}
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/20 text-xs font-bold text-accent-soft">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-primary/40 to-primary/10 text-xs font-bold text-primary-light ring-1 ring-primary/30">
             {initials}
           </div>
-          <div className="text-xs">
+          <div className="text-xs leading-tight">
             <p className="font-semibold">{me?.full_name ?? (meError ? "نامعلوم" : "…")}</p>
-            <p className="text-ink-dim">{me ? (ROLE_FA[me.role] ?? me.role) : meError ? "بدون نشست" : "…"}</p>
+            <p className="mt-0.5 text-ink-dim">{me ? (ROLE_FA[me.role] ?? me.role) : meError ? "بدون نشست" : "…"}</p>
           </div>
         </div>
         <button
           aria-label="تغییر شمارهٔ موبایل"
-          className="focus-ring rounded-xl border border-primary/15 bg-surface/60 px-3 py-2 text-xs text-ink-dim hover:text-ink"
+          className="focus-ring rounded-xl border border-white/[0.08] bg-surface/70 px-3 py-2.5 text-xs text-ink-dim transition-colors hover:border-primary/40 hover:text-ink"
           onClick={() => setPhoneChangeOpen(true)}
           type="button"
         >

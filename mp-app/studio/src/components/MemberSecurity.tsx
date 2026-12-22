@@ -15,6 +15,7 @@
 import { useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import { DeviceSessions } from "./DeviceSessions";
+import { errorMessage } from "../lib/errors";
 
 /**
  * تأیید دو مرحله‌ای بدون `Popconfirm`.
@@ -44,7 +45,7 @@ function ConfirmInline({ label, confirmLabel, onConfirm, busy }: {
   }
   return (
     <div className="flex items-center gap-2" role="group" aria-label="تأیید خروج از همهٔ دستگاه‌ها">
-      <span className="text-xs text-[#67676f]">مطمئنید؟</span>
+      <span className="text-xs text-[var(--m-soft)]">مطمئنید؟</span>
       <button
         type="button"
         disabled={busy}
@@ -59,7 +60,7 @@ function ConfirmInline({ label, confirmLabel, onConfirm, busy }: {
       <button
         type="button"
         onClick={() => setAsking(false)}
-        className="focus-ring rounded-xl px-2 py-1.5 text-xs text-[#67676f] underline"
+        className="focus-ring rounded-xl px-2 py-1.5 text-xs text-[var(--m-soft)] underline"
       >
         انصراف
       </button>
@@ -83,7 +84,7 @@ export function MemberSecurity() {
         );
       }
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "خروج از همهٔ دستگاه‌ها ناموفق بود");
+      setError(errorMessage(caught, "خروج از همهٔ دستگاه‌ها ناموفق بود"));
     } finally {
       setBusy(false);
     }

@@ -12,8 +12,8 @@ import { fa, useApi } from "../lib/useApi";
 
 const bandMap: Record<string, { label: string; cls: string; color: string }> = {
   ready: { label: "آماده", cls: "pill-green", color: "bg-success" },
-  monitor: { label: "مراقبت", cls: "pill-gold", color: "bg-amber-400" },
-  fatigued: { label: "خسته", cls: "pill-red", color: "bg-rose-500" },
+  monitor: { label: "مراقبت", cls: "pill-gold", color: "bg-warning" },
+  fatigued: { label: "خسته", cls: "pill-red", color: "bg-danger" },
   insufficient: { label: "داده ناکافی", cls: "pill-red", color: "bg-surface" },
 };
 
@@ -25,7 +25,7 @@ const signalLabels: Record<string, string> = {
 };
 
 const recMap: Record<string, { label: string; cls: string }> = {
-  deload: { label: "کاهش خودکار حجم (−۱ ست)", cls: "text-rose-300" },
+  deload: { label: "کاهش خودکار حجم (−۱ ست)", cls: "text-danger" },
   keep: { label: "حفظ حجم", cls: "text-ink" },
   increase: { label: "افزایش حجم", cls: "text-success-soft" },
   insufficient: { label: "تصمیمی نیست", cls: "text-ink-dim" },
@@ -134,7 +134,7 @@ export function ReadinessPanel() {
           </div>
 
           {r.missing_signals.length > 0 && (
-            <p className="rounded-lg bg-surface/40 px-3 py-2 text-[11px] text-amber-300">
+            <p className="rounded-lg bg-surface/40 px-3 py-2 text-[11px] text-warning">
               سیگنال نامعلوم: {r.missing_signals.map((n) => signalLabels[n] ?? n).join(" · ")} —
               وزن این سیگنال‌ها به بقیه توزیع شده، نه اینکه صفر حساب شوند.
             </p>

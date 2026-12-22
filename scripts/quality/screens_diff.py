@@ -4,7 +4,7 @@
 چرا ابزار خودمان، نه BackstopJS: در این مخزن همین حالا `scripts/dev/sandbox/shoot_screens.py`
 با CDP عکس می‌گیرد و ۱۹ تصویر baseline در `evidence/2026-11-30/screens/` دارد.
 افزودن BackstopJS یک وابستگی سنگین (Chromium دوم + کانفیگ) برای کاری بود که اینجا
-با ۸۰ خط پایتون انجام می‌شود. تصمیم در `docs/MuscleParadise/TODO-HANDOFF-DELTA-2026-11-27.md`
+با ۸۰ خط پایتون انجام می‌شود. تصمیم در `docs/MuscleParadise/PROJECT-TRUTH.md`
 (بند D-4) ثبت شده است.
 
 استفاده:

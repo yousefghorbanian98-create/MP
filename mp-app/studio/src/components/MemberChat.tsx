@@ -1,7 +1,7 @@
 /**
  * MEM-14 / PWA-3D — چت عضو با مربی.
  *
- * معیار پذیرش TODO (`TODO-PWA-RELEASE-2026-11-23.fa.md:242`): «طرفین مجاز،
+ * معیار پذیرش در `docs/MuscleParadise/PROJECT-TRUTH.md`: «طرفین مجاز،
  * ownership، retry/duplicate، empty state و disconnect؛ پیام عضو دیگر یا متن
  * ساختگی نمایش داده نشود.»
  *

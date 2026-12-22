@@ -43,11 +43,11 @@ interface Exception {
 
 const ROUTE_EXCEPTIONS: Record<string, Exception> = {
   // OPS-13 / G41 (دور ۲۴): قرارداد پوش وب سمت سرور ساخته شد؛ wiring کلاینت
-  // (pushManager.subscribe) هنوز نیست — همان بندی که در HANDOVER §B باز است.
+  // (pushManager.subscribe) هنوز نیست — همان بندی که در PROJECT-TRUTH باز است.
   "/api/v1/push/public-key": {
     why: "کلید عمومی VAPID که مرورگر پیش از subscribe می‌خواهد؛ کلاینت هنوز صدا نمی‌زند (G41 قرارداد را بست)",
     evidence: null,
-    external: "TODO: اتصال pushManager.subscribe در PWA عضو (بند باز HANDOVER §B)",
+    external: "TODO: اتصال pushManager.subscribe در PWA عضو (بند باز PROJECT-TRUTH)",
     fileEvidence: "mp-app/backend/modules/push/router.py",
   },
   "/api/v1/push/subscribe": {
@@ -88,24 +88,8 @@ const ROUTE_EXCEPTIONS: Record<string, Exception> = {
     evidence: null,
     external: "TODO: صفحهٔ گزارش روزانه با نمودار در QF-10",
   },
-  // QF-28: نگهداری داده یک ابزار عملیاتی مالک است؛ عمداً در UI عمومی نیست.
-  // دور ۲۶ / G48: پروفایل استقرار (small/chain) برای مالک/عملیات است و هیچ صفحه‌ای
-  // آن را صدا نمی‌زند؛ عمداً endpoint مانده تا «گوشهٔ برنامه» قابل خواندن باشد.
-  "/api/v1/admin/profile": {
-    why: "خواندن پروفایل استقرار (small/chain) — ابزار مالک، نه قابلیت کاربر",
-    evidence: null,
-    external: "TODO: کارت «پروفایل» در Settings مالک وقتی پروفایل chain واقعی شد",
-  },
-  "/api/v1/admin/retention": {
-    why: "پیش‌نمایش حذف دادهٔ منقضی — فقط super_admin، ابزار عملیاتی",
-    evidence: null,
-    external: "TODO: صفحهٔ حریم/نگهداری با تأیید دومرحله‌ای برای مالک",
-  },
-  "/api/v1/admin/retention/run": {
-    why: "اجرای حذف دادهٔ منقضی — از CLI/runbook، نه دکمهٔ روزمره",
-    evidence: null,
-    external: "TODO: اجرای زمان‌بندی‌شده با ممیزی + UI مالک",
-  },
+  // F10-08: `/admin/profile` و `/admin/retention*` اکنون مصرف‌کنندهٔ واقعی در
+  // ControlCenter دارند (نمای کلی و تب نگهداری داده) و از این فهرست خارج شدند.
   "/api/v1/assessments/member/{member_id}": {
     why: "اپ Flutter از همین مسیر در «پیشرفت» می‌خواند",
     evidence: "/assessments/member/",
@@ -202,7 +186,7 @@ const ROUTE_EXCEPTIONS: Record<string, Exception> = {
     why: "این مسیر شارژ دستیِ کیف‌پول و پذیرش-only است؛ هیچ‌یک از دو اپ آن را مستقیم صدا نمی‌زند",
     evidence: null,
     external: "عملیات پذیرش برای اعتبار کیف‌پول؛ نه اتصال درگاه واقعی",
-    fileEvidence: "docs/MuscleParadise/ACCESS-AUDIT-2026-11-15.md",
+    fileEvidence: "docs/MuscleParadise/PROJECT-TRUTH.md",
   },
   "/api/v1/payments/invoice/{member_id}": {
     why: "endpoint فاکتور تجمیعی در backend وجود دارد؛ هیچ صفحهٔ پرداخت/چاپ در دو اپ آن را مصرف نمی‌کند",
@@ -258,7 +242,7 @@ const ROUTE_EXCEPTIONS: Record<string, Exception> = {
     evidence: "/face/consent",
   },
   "/api/v1/face/consent/revoke": {
-    why: "پس‌گرفتن رضایت هنوز در UI نیست — یک TODO است (S4 در TODO-2026-11-16)",
+    why: "پس‌گرفتن رضایت هنوز در UI نیست — یک TODO است (S4 در PROJECT-TRUTH)",
     evidence: null,
     external: "TODO: S4 — پس‌گرفتن رضایت",
   },

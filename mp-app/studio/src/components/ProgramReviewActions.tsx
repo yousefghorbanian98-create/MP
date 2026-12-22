@@ -11,6 +11,7 @@
 import { Button, TextArea, Modal } from "../lib/antdShim";
 import { useState } from "react";
 import { approveProgram, rejectProgram, type ProgramSummaryRow } from "../lib/api";
+import { errorMessage } from "../lib/errors";
 
 type Result = {
   action: "approve" | "reject";
@@ -40,7 +41,7 @@ export function ProgramReviewActions({
       setResult({ action: "approve", row, fallbackStatus: "unknown" });
       onSettled?.();
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -59,7 +60,7 @@ export function ProgramReviewActions({
       setReason("");
       onSettled?.();
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -79,7 +80,7 @@ export function ProgramReviewActions({
       </div>
 
       {error && (
-        <p role="alert" className="text-[11px] text-rose-300">
+        <p role="alert" className="text-[11px] text-danger">
           {error}
         </p>
       )}
@@ -92,7 +93,7 @@ export function ProgramReviewActions({
               ? "text-[11px] text-success-soft"
               : serverStatus === "rejected"
                 ? "text-[11px] text-gold"
-                : "text-[11px] text-rose-300"
+                : "text-[11px] text-danger"
           }
         >
           {result.action === "approve"

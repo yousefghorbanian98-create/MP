@@ -4,11 +4,14 @@ import { fetchDailyNutrition, logFood, searchFoods, type FoodRow } from "../lib/
 import { AdaptiveNutritionPanel } from "../components/AdaptiveNutritionPanel";
 import { latinDecimal, toLatinDigits } from "../lib/digits";
 import { FoodLibrary } from "../components/FoodLibrary";
+import { StateView } from "../components/StateView";
+import { canSeePage, parseRole } from "../lib/roleNav";
 import { useAppStore } from "../stores/appStore";
 import { fa, useApi } from "../lib/useApi";
 import { JalaliDateField } from "../components/ui/JalaliDateField";
-import { Select } from "../lib/antdShim";
+import { Input, Select } from "../lib/antdShim";
 import { today } from "../lib/clock";
+import { errorMessage } from "../lib/errors";
 
 /**
  * G5 — تغذیه: جستجوی جدول غذایی واقعی، ثبت وعده، جمع روزانه.
@@ -28,6 +31,7 @@ const slots = [
 ];
 
 export function Nutrition() {
+  const role = parseRole();
   // عضو انتخابی از صفحهٔ «اعضا» می‌آید — بدون آن هیچ عضوی فرض نمی‌شود.
   const memberId = useAppStore((s) => s.selectedMemberId);
   const [date, setDate] = useState(today());
@@ -65,7 +69,7 @@ export function Nutrition() {
       setResults(rows);
       if (rows.length === 0) setSearchError(`«${q}» در جدول غذایی نیست.`);
     } catch (e) {
-      setSearchError((e as Error).message);
+      setSearchError(errorMessage(e));
     } finally {
       setSearching(false);
     }
@@ -102,10 +106,19 @@ export function Nutrition() {
         reload();
       }
     } catch (e) {
-      setErr((e as Error).message);
+      setErr(errorMessage(e));
     } finally {
       setBusy(false);
     }
+  }
+
+  if (role && !canSeePage("nutrition", role)) {
+    return (
+      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+        تغذیه برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
+        توضیح می‌دهد چرا صفحه خالی است.
+      </div>
+    );
   }
 
   if (memberId === null) {
@@ -134,12 +147,7 @@ export function Nutrition() {
       </div>
 
       {/* جمع روز */}
-      {loading && <p className="text-sm text-ink-dim">در حال دریافت…</p>}
-      {error && (
-        <p className="rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger" role="alert">
-          {error}
-        </p>
-      )}
+      <StateView loading={loading} error={error} empty={false}>
       {data && (
         <div className="glass-card space-y-3 p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -202,7 +210,7 @@ export function Nutrition() {
                     <td className="py-1.5">
                       {it.name_fa}
                       {it.warning && (
-                        <span className="mr-2 inline-flex items-center gap-1 text-[10px] text-amber-300">
+                        <span className="mr-2 inline-flex items-center gap-1 text-[10px] text-warning">
                       <WarningOutlined aria-hidden /> {it.warning}
                     </span>
                       )}
@@ -219,6 +227,7 @@ export function Nutrition() {
           )}
         </div>
       )}
+      </StateView>
 
       <AdaptiveNutritionPanel memberId={memberId} />
 
@@ -228,13 +237,13 @@ export function Nutrition() {
 
         {msg && <p className="rounded-lg bg-success-deep/10 px-3 py-2 text-xs text-success-soft">{msg}</p>}
         {err && (
-          <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-300" role="alert">
+          <p className="rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger" role="alert">
             {err}
           </p>
         )}
 
         <div className="flex flex-wrap gap-2">
-          <input
+          <Input
             value={query}
             onChange={(e) => setQuery(toLatinDigits(e.target.value))}
             onKeyDown={(e) => {
@@ -266,7 +275,7 @@ export function Nutrition() {
                 <span>
                   {f.name_fa}
                   {f.dry_or_raw && (
-                    <span className="mr-2 text-[10px] text-amber-300">وزن خشک/خام</span>
+                    <span className="mr-2 text-[10px] text-warning">وزن خشک/خام</span>
                   )}
                 </span>
                 <span className="text-ink-dim">
@@ -290,11 +299,11 @@ export function Nutrition() {
           </div>
           <label className="text-xs text-ink-dim">
             وزن (گرم)
-            <input
+            <Input
               value={grams}
               onChange={(e) => setGrams(latinDecimal(e.target.value))}
               inputMode="decimal"
-              className="focus-ring mt-1 block w-24 rounded-lg bg-surface/70 px-3 py-2 text-sm"
+              className="focus-ring mt-1 block !w-24"
             />
           </label>
           <button

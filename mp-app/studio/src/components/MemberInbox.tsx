@@ -1,7 +1,7 @@
 /**
  * MEM-15 / PWA-3E — جعبهٔ اعلان (inbox) عضو.
  *
- * معیار پذیرش TODO (`TODO-PWA-RELEASE-2026-11-23.fa.md:243`): «فهرست/خوانده‌شدن
+ * معیار پذیرش در `docs/MuscleParadise/PROJECT-TRUTH.md`: «فهرست/خوانده‌شدن
  * با scope کاربر و recovery بعد از اتصال. inbox موجود به معنی push/SMS ارسال‌شده
  * یا مشاهده‌شده نیست.»
  *

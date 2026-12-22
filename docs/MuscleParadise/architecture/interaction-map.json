@@ -4,9 +4,11 @@
       "surface": "Analytics",
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Analytics.tsx",
-      "components": [],
+      "components": [
+        "mp-app/studio/src/components/StateView.tsx"
+      ],
       "controls": {
-        "buttons": 0,
+        "buttons": 2,
         "inputs": 0,
         "numbers": 0,
         "selects": 0,
@@ -51,10 +53,11 @@
       "components": [
         "mp-app/studio/src/components/Jp7TrendPanel.tsx",
         "mp-app/studio/src/components/RemindersPanel.tsx",
-        "mp-app/studio/src/components/SegmentalPanel.tsx"
+        "mp-app/studio/src/components/SegmentalPanel.tsx",
+        "mp-app/studio/src/components/StateView.tsx"
       ],
       "controls": {
-        "buttons": 2,
+        "buttons": 4,
         "inputs": 0,
         "numbers": 0,
         "selects": 0,
@@ -135,10 +138,12 @@
       "surface": "Chat",
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Chat.tsx",
-      "components": [],
+      "components": [
+        "mp-app/studio/src/components/StateView.tsx"
+      ],
       "controls": {
-        "buttons": 5,
-        "inputs": 0,
+        "buttons": 7,
+        "inputs": 1,
         "numbers": 0,
         "selects": 0,
         "modals": 0
@@ -218,10 +223,11 @@
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/CheckIn.tsx",
       "components": [
+        "mp-app/studio/src/components/StateView.tsx",
         "mp-app/studio/src/components/icons.tsx"
       ],
       "controls": {
-        "buttons": 1,
+        "buttons": 3,
         "inputs": 0,
         "numbers": 0,
         "selects": 0,
@@ -253,9 +259,11 @@
       "surface": "Classes",
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Classes.tsx",
-      "components": [],
+      "components": [
+        "mp-app/studio/src/components/StateView.tsx"
+      ],
       "controls": {
-        "buttons": 0,
+        "buttons": 2,
         "inputs": 1,
         "numbers": 0,
         "selects": 0,
@@ -316,6 +324,178 @@
       ]
     },
     {
+      "surface": "ControlCenter",
+      "kind": "studio-page",
+      "file": "mp-app/studio/src/pages/ControlCenter.tsx",
+      "components": [
+        "mp-app/studio/src/components/AdminPermissions.tsx",
+        "mp-app/studio/src/components/RoleManager.tsx",
+        "mp-app/studio/src/components/StateView.tsx"
+      ],
+      "controls": {
+        "buttons": 4,
+        "inputs": 0,
+        "numbers": 0,
+        "selects": 5,
+        "modals": 0
+      },
+      "endpoints": [
+        {
+          "function": "fetchAudit",
+          "method": "GET",
+          "path": "/api/v1/admin/audit",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "putFlag",
+          "method": "PUT",
+          "path": "/api/v1/admin/flags",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchPermissionGrants",
+          "method": "GET",
+          "path": "/api/v1/admin/permissions",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "grantPermission",
+          "method": "POST",
+          "path": "/api/v1/admin/permissions",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "revokePermission",
+          "method": "DELETE",
+          "path": "/api/v1/admin/permissions/*",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchPermissionKeys",
+          "method": "GET",
+          "path": "/api/v1/admin/permissions/known",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchAdminProfile",
+          "method": "GET",
+          "path": "/api/v1/admin/profile",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchRetentionPreview",
+          "method": "GET",
+          "path": "/api/v1/admin/retention",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "runRetention",
+          "method": "POST",
+          "path": "/api/v1/admin/retention/run",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchUsers",
+          "method": "GET",
+          "path": "/api/v1/admin/users",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "revokeUserRole",
+          "method": "DELETE",
+          "path": "/api/v1/admin/users/*/role",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "setUserRole",
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/role",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        }
+      ],
+      "tests": [
+        "mp-app/studio/tests/controlCenter.test.tsx"
+      ]
+    },
+    {
       "surface": "Dashboard",
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Dashboard.tsx",
@@ -323,10 +503,11 @@
         "mp-app/studio/src/components/AttendanceChart.tsx",
         "mp-app/studio/src/components/KpiCard.tsx",
         "mp-app/studio/src/components/MemberTable.tsx",
-        "mp-app/studio/src/components/ScheduleTimeline.tsx"
+        "mp-app/studio/src/components/ScheduleTimeline.tsx",
+        "mp-app/studio/src/components/StateView.tsx"
       ],
       "controls": {
-        "buttons": 2,
+        "buttons": 4,
         "inputs": 0,
         "numbers": 0,
         "selects": 0,
@@ -388,9 +569,11 @@
       "surface": "Expenses",
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Expenses.tsx",
-      "components": [],
+      "components": [
+        "mp-app/studio/src/components/StateView.tsx"
+      ],
       "controls": {
-        "buttons": 0,
+        "buttons": 2,
         "inputs": 4,
         "numbers": 2,
         "selects": 1,
@@ -474,11 +657,12 @@
         "mp-app/studio/src/components/PaymentPanel.tsx",
         "mp-app/studio/src/components/PeriodReportPanel.tsx",
         "mp-app/studio/src/components/ReceiptQueue.tsx",
+        "mp-app/studio/src/components/StateView.tsx",
         "mp-app/studio/src/components/icons.tsx"
       ],
       "controls": {
-        "buttons": 10,
-        "inputs": 6,
+        "buttons": 12,
+        "inputs": 8,
         "numbers": 0,
         "selects": 2,
         "modals": 2
@@ -678,6 +862,42 @@
       ]
     },
     {
+      "surface": "History",
+      "kind": "studio-page",
+      "file": "mp-app/studio/src/pages/History.tsx",
+      "components": [
+        "mp-app/studio/src/components/StateView.tsx"
+      ],
+      "controls": {
+        "buttons": 5,
+        "inputs": 1,
+        "numbers": 0,
+        "selects": 0,
+        "modals": 0
+      },
+      "endpoints": [
+        {
+          "function": "fetchHistory",
+          "method": "GET",
+          "path": "/api/v1/history",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "coach",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        }
+      ],
+      "tests": [
+        "mp-app/studio/tests/historyPage.test.tsx"
+      ]
+    },
+    {
       "surface": "Landing",
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Landing.tsx",
@@ -756,10 +976,11 @@
       "file": "mp-app/studio/src/pages/Members.tsx",
       "components": [
         "mp-app/studio/src/components/MemberTable.tsx",
+        "mp-app/studio/src/components/StateView.tsx",
         "mp-app/studio/src/components/icons.tsx"
       ],
       "controls": {
-        "buttons": 6,
+        "buttons": 8,
         "inputs": 2,
         "numbers": 1,
         "selects": 1,
@@ -843,11 +1064,12 @@
       "components": [
         "mp-app/studio/src/components/AdaptiveNutritionPanel.tsx",
         "mp-app/studio/src/components/FoodLibrary.tsx",
+        "mp-app/studio/src/components/StateView.tsx",
         "mp-app/studio/src/components/icons.tsx"
       ],
       "controls": {
-        "buttons": 6,
-        "inputs": 0,
+        "buttons": 8,
+        "inputs": 2,
         "numbers": 0,
         "selects": 1,
         "modals": 0
@@ -933,11 +1155,12 @@
         "mp-app/studio/src/components/ProgramReviewActions.tsx",
         "mp-app/studio/src/components/ReadinessPanel.tsx",
         "mp-app/studio/src/components/SafetyBadge.tsx",
+        "mp-app/studio/src/components/StateView.tsx",
         "mp-app/studio/src/components/VolumePanel.tsx",
         "mp-app/studio/src/components/icons.tsx"
       ],
       "controls": {
-        "buttons": 7,
+        "buttons": 8,
         "inputs": 0,
         "numbers": 0,
         "selects": 0,
@@ -1040,6 +1263,7 @@
         }
       ],
       "tests": [
+        "mp-app/studio/tests/offlineCacheWiring.test.tsx",
         "mp-app/studio/tests/programsPage.test.tsx"
       ]
     },
@@ -1050,10 +1274,12 @@
       "components": [
         "mp-app/studio/src/components/AdminPermissions.tsx",
         "mp-app/studio/src/components/DeviceSessions.tsx",
-        "mp-app/studio/src/components/RoleManager.tsx"
+        "mp-app/studio/src/components/OfflineCachePanel.tsx",
+        "mp-app/studio/src/components/RoleManager.tsx",
+        "mp-app/studio/src/components/StateView.tsx"
       ],
       "controls": {
-        "buttons": 6,
+        "buttons": 10,
         "inputs": 0,
         "numbers": 0,
         "selects": 4,
@@ -1174,6 +1400,7 @@
         }
       ],
       "tests": [
+        "mp-app/studio/tests/offlineCacheWiring.test.tsx",
         "mp-app/studio/tests/settingsRole.test.tsx"
       ]
     },
@@ -1183,10 +1410,11 @@
       "file": "mp-app/studio/src/pages/Shop.tsx",
       "components": [
         "mp-app/studio/src/components/ConfirmDialog.tsx",
-        "mp-app/studio/src/components/Feedback.tsx"
+        "mp-app/studio/src/components/Feedback.tsx",
+        "mp-app/studio/src/components/StateView.tsx"
       ],
       "controls": {
-        "buttons": 19,
+        "buttons": 21,
         "inputs": 9,
         "numbers": 5,
         "selects": 5,
@@ -2262,5 +2490,5 @@
       "tests": []
     }
   ],
-  "contract_paths": 167
+  "contract_paths": 168
 }

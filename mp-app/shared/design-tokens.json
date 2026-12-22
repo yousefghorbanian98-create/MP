@@ -1,25 +1,27 @@
 {
   "name": "Muscle Paradise",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Design tokens مشترک بین MP Studio (React) و MP Client (Flutter)",
   "color": {
-    "background": "#08060D",
-    "surface": "#15121E",
-    "surfaceBase": "#08060D",
-    "surfaceRaised": "#15121E",
-    "surfaceOverlay": "#1E1A2A",
-    "surfaceGlass": "rgba(21, 18, 30, 0.55)",
-    "border": "rgba(168, 85, 247, 0.20)",
-    "borderStrong": "rgba(185, 140, 255, 0.60)",
-    "strokeSubtle": "rgba(168, 85, 247, 0.20)",
-    "strokeStrong": "rgba(185, 140, 255, 0.60)",
-    "primary": "#A855F7",
-    "primaryDark": "#8B3DFF",
-    "primaryLight": "#C084FC",
-    "accent": "#FFD700",
+    "background": "#070B0A",
+    "surface": "#0E1412",
+    "surfaceBase": "#070B0A",
+    "surfaceRaised": "#0E1412",
+    "surfaceOverlay": "#162019",
+    "surfaceGlass": "rgba(14, 20, 18, 0.55)",
+    "border": "rgba(16, 185, 129, 0.20)",
+    "borderStrong": "rgba(16, 185, 129, 0.60)",
+    "strokeSubtle": "rgba(16, 185, 129, 0.20)",
+    "strokeStrong": "rgba(16, 185, 129, 0.60)",
+    "primary": "#10B981",
+    "primaryDark": "#059669",
+    "primaryLight": "#34D399",
+    "accent": "#F5C451",
     "accentSoft": "#FDE68A",
-    "textPrimary": "#F5F1FF",
-    "textSecondary": "#A9A2BC",
+    "ink": "#F2F7F4",
+    "inkOnPrimary": "#04120C",
+    "textPrimary": "#F2F7F4",
+    "textSecondary": "#8B9E96",
     "danger": "#FF6B9D",
     "warning": "#FFC857",
     "info": "#4DE8FF",
@@ -30,11 +32,11 @@
   },
   "gradient": {
     "brand": {
-      "from": "#A855F7",
-      "to": "#4DE8FF"
+      "from": "#10B981",
+      "to": "#34D399"
     },
     "accent": {
-      "from": "#FFD700",
+      "from": "#F5C451",
       "to": "#FDE68A"
     }
   },
@@ -72,11 +74,33 @@
       "T2": 250,
       "T3": 340
     },
+    "easing": {
+      "easeOut": [
+        0.22,
+        1,
+        0.36,
+        1
+      ],
+      "easeIn": [
+        0.4,
+        0,
+        1,
+        1
+      ],
+      "easeInOut": [
+        0.45,
+        0,
+        0.55,
+        1
+      ],
+      "spring": "stiffness 260, damping 24"
+    },
     "spring": "stiffness 260, damping 24"
   },
-  "_palette_source": "پالت بیرونی از بستهٔ طراحی `Eminem.zip` (شاخهٔ main مخزن Chat2DB) — تصمیم مالک D-6. هستهٔ برند در آن بسته بنفش/سیان است (#7e14ff، #00ffe7، #ffd700) روی پس‌زمینهٔ تقریباً مشکی؛ روشنایی‌ها کمی بالا برده شد تا دروازهٔ کنتراست AA رد نشود (primary #7e14ff فقط ۳٫۲۹:۱ بود، متن تیره روی دکمه ۴٫۵:۱ لازم دارد ⇒ #A855F7 = ۵٫۰۹:۱).",
-  "_semantic_additions": "نسخهٔ ۱٫۱٫۰ (T-27، Wave 4.0): سطوح معنایی (surfaceBase/Raised/Overlay)، خط معنایی (strokeSubtle/Strong، همان مقدار border/borderStrong برای سازگاری)، و خانوادهٔ success که جای کلاس‌های خام `emerald-*` در Studio را می‌گیرد. مقدارها عیناً همان ظاهر امروز را نگه می‌دارند (emerald-400/300/500/200 ⇒ success/Soft/Deep/Pale)، پس تصمیم D-6 دست‌نخورده می‌ماند.",
-  "_visual_delta": "T-27 یک تغییر بصری عمدی دارد، نه صفر: در Tailwind نسخهٔ ۱٫۰٫۰ نام `success` به `primaryLight` (#C084FC، بنفش) alias شده بود. حالا `success` رنگ معنایی سبز است (`#34D399`). دو مصرف‌کنندهٔ قبلی ظاهرشان عوض شد: (۱) توست موفقیت در `src/components/Feedback.tsx` (مرز/زمینهٔ بنفش → سبز)، (۲) badge وضعیت تأیید در `src/pages/Shop.tsx` (متن بنفش → سبز). هر ۳۹ کلاس `emerald-*` بدون تغییر ظاهر ماندند. سبز انتخاب شد چون ۳۹ نقطهٔ موفقیت از قبل سبز بودند و نام بنفش با معنای success نمی‌خواند.",
-  "_gradient_note": "گرادیان‌ها در Studio فقط از این مقادیر ساخته می‌شوند (brand-radial/accent-radial). نام قبلی `emerald-radial` با پالت بنفش نمی‌خواند و حذف شد.",
-  "_motion_tiers": "T-33/T-36 (Wave 4.4): رده‌های معنایی T1/T2/T3 منبع مشترک وب (`MOTION_TIERS` در studio) و فلاتر (`MpMotionTiers` در design_tokens.g.dart) هستند. T1=fast=150ms و T2=base=250ms. T3=340ms است، نه `slow`=450ms، چون گیت G52 سقف `DURATION.page ≤ 0.4s` را نگه می‌دارد؛ هم‌سان‌سازی T3 با slow تغییر گیت و تصمیم جداست."
+  "_palette_source": "نسخهٔ ۱٫۲٫۰ (F1، طرح بازسازی ۲۰۲۶-۱۲-۲۰): پالت تازه «گرافیت + زمرد + طلا» — پس‌زمینه #070B0A، اکشن اصلی زمرد #10B981، تأکید طلایی #F5C451، متن روشن #F2F7F4، متن روی اکشن اصلی #04120C. تصمیم مالک WC-001. جایگزین پالت بنفش/سیان قبلی (D-6).",
+  "_semantic_additions": "نسخهٔ ۱٫۱٫۰ (T-27): سطوح معنایی (surfaceBase/Raised/Overlay)، خط معنایی (strokeSubtle/Strong)، خانوادهٔ success. نسخهٔ ۱٫۲٫۰: توکن inkOnPrimary تازه برای کنتراست متن روی اکشن اصلی (WC-001).",
+  "_visual_delta": "F1: پالت کامل عوض شد (بنفش/سیان → گرافیت/زمرد/طلا). successDeep اکنون هم‌ارز primary (#10B981).",
+  "_gradient_note": "گرادیان‌ها در Studio فقط از این مقادیر ساخته می‌شوند (brand-radial/accent-radial).",
+  "_motion_tiers": "T-33/T-36 (Wave 4.4): رده‌های معنایی T1/T2/T3 منبع مشترک وب (MOTION_TIERS در studio) و فلاتر (MpMotionTiers در design_tokens.g.dart). T1=fast=150ms و T2=base=250ms. T3=340ms است، نه slow=450ms، چون گیت G52 سقف DURATION.page ≤ 0.4s را نگه می‌دارد. نسخهٔ ۱٫۲٫۰: افزودن توکن‌های منحنی (easing) برای هم‌سان‌سازی CSS/JS/Flutter (D-M4).",
+  "_motion_easing": "نسخهٔ ۱٫۲٫۰ (D-M4): منحنی‌های easeOut/easeIn/easeInOut/spring به‌صورت توکن افزوده شدند تا CSS و JS و فلاتر از یک منبع بخوانند. easeOut = [0.22, 1, 0.36, 1] (EASE در motion.ts)."
 }

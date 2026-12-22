@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | G1 | `STAFF_WRITES_403` | `mp-app/backend/tests/integration/test_staff_ownership_gate.py` | ۷۰ | M1, M2, M16 |
 | G2 | `STAFF_ROUTE_COMPLETENESS` | `mp-app/studio/tests/staffRouteCompletenessGate.test.ts` | ۴ | M7 |
-| G3 | `UI_LIBRARY_BUDGET` | `mp-app/studio/tests/uiLibraryGate.test.ts` | ۳ | Q11-budget |
+| G3 | `UI_LIBRARY_BUDGET` | `mp-app/studio/tests/uiLibraryGate.test.ts` | ۴ | Q11-budget |
 | G4 | `MEMBER_CHAT_NO_OPTIMISTIC` | `mp-app/studio/tests/memberChatGate.test.tsx` | ۷ | M12b |
 | G5 | `PAYMENT_NO_APPROVE` | `mp-app/studio/tests/paymentNoApproveGate.test.tsx` | ۳ | M13a, M13b |
 | G6 | `BOOKING_STATUS_FROM_SERVER` | `mp-app/studio/tests/staffClassesGate.test.tsx` | ۹ | M14, M15b |
@@ -62,6 +62,7 @@
 | G54 | `RAW_PALETTE_RATCHET` | `mp-app/studio/tests/rawPaletteGate.test.ts` | ۲ | M119 |
 | G55 | `KNOWLEDGE_MAP_CURRENT` | `mp-app/studio/tests/knowledgeMapGate.test.ts` | ۳ | M121 |
 | G56 | `BRAND_SINGLE_SOURCE` | `mp-app/studio/tests/brandGate.test.ts` | ۶ | M122، M123 |
+| G57 | `BUNDLE_BUDGET_RATCHET` | `mp-app/studio/tests/bundleBudgetGate.test.ts` | ۴ | M125 |
 
 > **کشف پویا، دو ریشه (دور ۱۰ + دور ۱۳):** `tests/gateIndexGate.test.tsx` هیچ فهرست
 > دستی ندارد و **هر دو ریشه** را می‌کشد:

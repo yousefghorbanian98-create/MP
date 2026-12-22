@@ -544,3 +544,13 @@ ebebef3ad153277f0223c2011efc4f9a9c855654:evidence/2026-11-27/INV-03/staff-page-c
 # (scrub_artifacts in tools/audit/run_audit.py); history is not rewritten because
 # this branch is not published. Recheck before any history rewrite.
 c7faa94b18df5a5624dd21f3f11c3c509aec47a6:evidence/audit-2026-12-10/artifacts/k6-summary.json:jwt:141
+
+# Third-party skill reference docs added in commit a54cbce1e329 (public docs only,
+# placeholders/standard example values, not credentials): gitleaks flags the
+# curl examples and the RFC 6455 Sec-WebSocket-Key example.
+a54cbce1e3295f98de4067ab8ccd6f819e12a144:docs/skills/scientific-skills/skills/database-lookup/references/noaa.md:curl-auth-header:47
+a54cbce1e3295f98de4067ab8ccd6f819e12a144:docs/skills/scientific-skills/skills/database-lookup/references/noaa.md:curl-auth-header:90
+a54cbce1e3295f98de4067ab8ccd6f819e12a144:docs/skills/scientific-skills/skills/database-lookup/references/noaa.md:curl-auth-header:114
+a54cbce1e3295f98de4067ab8ccd6f819e12a144:docs/skills/scientific-skills/skills/database-lookup/references/noaa.md:curl-auth-header:144
+a54cbce1e3295f98de4067ab8ccd6f819e12a144:docs/skills/scientific-skills/skills/database-lookup/references/noaa.md:curl-auth-header:179
+a54cbce1e3295f98de4067ab8ccd6f819e12a144:docs/skills/fullstack-specialists/skills/websocket-engineer/references/protocol.md:generic-api-key:13

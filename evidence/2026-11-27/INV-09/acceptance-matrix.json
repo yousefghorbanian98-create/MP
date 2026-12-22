@@ -1,9 +1,9 @@
 {
   "counts": {
-    "API_ONLY": 27,
+    "API_ONLY": 24,
     "NATIVE": 6,
     "OPS": 5,
-    "PAGE": 69,
+    "PAGE": 73,
     "STUDIO": 60
   },
   "operations": [
@@ -250,10 +250,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "API_ONLY",
-      "claim_key": "",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
       "denied_proof": "coach:403",
-      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -265,10 +265,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "API_ONLY",
-      "claim_key": "",
+      "claim": "PAGE",
+      "claim_key": "STAFF:analytics",
       "denied_proof": "admin:403",
-      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -280,10 +280,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "API_ONLY",
-      "claim_key": "",
+      "claim": "PAGE",
+      "claim_key": "STAFF:analytics",
       "denied_proof": "admin:403",
-      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -1352,6 +1352,25 @@
       "guards": [],
       "method": "GET",
       "path": "/api/v1/health/ready"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "PAGE",
+      "claim_key": "STAFF:history",
+      "denied_proof": "member:403",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/history"
     },
     {
       "allowed_roles": [

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { suggestNextWeight, type WeightSuggestion } from "../lib/api";
 import { fa } from "../lib/useApi";
 import { latinDecimal, toLatinDigits } from "../lib/digits";
+import { errorMessage } from "../lib/errors";
 
 /**
  * autoreg-1.0 — وزنهٔ ست بعدی.
@@ -51,7 +52,7 @@ export function AutoregPanel() {
       });
       setResult(r);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "خطای ناشناخته");
+      setError(errorMessage(e, "خطای ناشناخته"));
     } finally {
       setBusy(false);
     }
@@ -114,7 +115,7 @@ export function AutoregPanel() {
       </div>
 
       {error && (
-        <p role="alert" className="text-xs text-rose-400">
+        <p role="alert" className="text-xs text-danger">
           {error}
         </p>
       )}
@@ -128,7 +129,7 @@ export function AutoregPanel() {
                 result.action === "increase"
                   ? "text-success"
                   : result.action === "decrease"
-                    ? "text-rose-400"
+                    ? "text-danger"
                     : "text-ink-dim"
               }
             >

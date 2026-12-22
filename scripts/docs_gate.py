@@ -36,7 +36,7 @@ CORE_MARKDOWN_FILES = (
     Path("README.md"),
     Path("docs/README.md"),
     Path("docs/MuscleParadise/SESSION_HANDOFF.md"),
-    Path("docs/MuscleParadise/HANDOFF-PROJECT-2026-11-18.md"),
+    Path("docs/MuscleParadise/PROJECT-TRUTH.md"),
     Path("docs/MuscleParadise/architecture/README.md"),
     Path("docs/MuscleParadise/architecture/system-atlas.md"),
     Path("docs/MuscleParadise/architecture/cloud-finance-access.md"),
@@ -47,12 +47,10 @@ CORE_MARKDOWN_FILES = (
     Path("docs/MuscleParadise/runbooks/codespaces-execution.md"),
     # M109: صف تصمیم‌های مالک هم زیر گیت لینک می‌آید؛ این صفحه تنها جایی است که
     # «منتظر مالک» به یک متن خواندنی تبدیل می‌شود، پس لینک‌هایش نباید بمیرند.
-    Path("docs/MuscleParadise/OWNER-DECISIONS.md"),
     # ۲۰۲۶-۱۱-۱۹: چهار سند تصمیم/نقشه که تا امروز بیرون از گیت بودند. اگر فقط
     # CORE را ببیند، دیاگرام Mermaid و لینک شکسته در همین اسناد دیده نمی‌شود.
     Path("docs/MuscleParadise/UI-CONTROLS-Q11.md"),
     Path("docs/MuscleParadise/AGENT-TOOLING-REVIEWS.md"),
-    Path("docs/MuscleParadise/ROADMAP-NEXT-2026-11-19.md"),
     Path("docs/MuscleParadise/ARCHITECTURE-LAYERS-AND-STAGES.md"),
     # ۲۰۲۶-۱۱-۱۹ (فاز ۱): نقشهٔ سطح تعامل از کد ساخته می‌شود؛ همان هم باید
     # فاصلهٔ اضافه و لینک مرده نداشته باشد.
@@ -88,7 +86,6 @@ CORE_MARKDOWN_FILES = (
     Path("docs/MuscleParadise/RELEASE-READINESS.md"),
     # دور ۲۳: سند تحویل. تنها جایی که «فردا چه کار کنم» و سه تلهٔ مسیر ثبت شده؛
     # لینک‌هایش (evidence، گیت‌ها، فایل‌های منبع) نباید بمیرند.
-    Path("docs/MuscleParadise/HANDOVER.md"),
     # دور ۲۵: فهرست بازبینی امنیتی. تصمیم `CI-CVE-01` می‌گوید «قرمز نکن، گزارش بده»؛
     # این سند خودش تنها جای آن گزارش است، پس لینک‌هایش هم باید زنده بمانند.
     Path("docs/MuscleParadise/SECURITY-REVIEW-QUEUE.md"),
@@ -101,11 +98,6 @@ CORE_MARKDOWN_FILES += (
     # دور ۲۷: نقشهٔ دانش مهندسی و برنامهٔ کار D-5. اولی از کد ساخته می‌شود و
     # لینک‌های صدها سطح/جدول/دروازه‌اش اگر بمیرند، صفحهٔ اصلی مخزن دروغ می‌گوید.
     Path("docs/MuscleParadise/KNOWLEDGE-MAP.fa.md"),
-    Path("docs/MuscleParadise/WORKPLAN-D5-INTERACTIVE-2026-11-27.md"),
-    Path("docs/MuscleParadise/MERGE-PREP-2026-11-27.md"),
-    Path("docs/MuscleParadise/MASTER-HANDOFF.md"),
-    Path("docs/MuscleParadise/TODO-HANDOFF-DELTA-2026-11-27.md"),
-    Path("docs/MuscleParadise/THIRD-PARTY-SKILLS-REVIEW-2026-11-27.md"),
     Path("docs/skills/README.md"),
 )
 

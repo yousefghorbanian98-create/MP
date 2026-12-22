@@ -58,7 +58,9 @@ ROLES: tuple[str, ...] = ("member", "coach", "reception", "manager", "admin", "s
 # کسی مجبور شود نگاه کند (همان کاری که دور ۲۶ کرد). مقدار فعلی از ردیف‌های واقعی
 # `api/routes.json` خوانده شده، نه از حافظه — `GET /admin/profile` (دور ۲۶) سه
 # سلول اضافه کرد: admin, manager, super_admin.
-CONTENT_SCANNED = 343
+CONTENT_SCANNED = (
+    348  # +۵ سلول `GET /history` (coach, reception, manager, admin, super_admin) — WC-407
+)
 
 # کلیدهایی که در **هیچ** پاسخ JSON نباید دیده شوند. عمداً «token» خالی نیست:
 # مسیر `/face/qr-token` عمداً یک نشانهٔ کوتاه‌عمر برای خودِ عضو می‌دهد؛ آن کلید

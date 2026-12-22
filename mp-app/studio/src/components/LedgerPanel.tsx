@@ -17,6 +17,7 @@ import {
   type LedgerRow,
   type MemberLedger,
 } from "../lib/api";
+import { errorMessage } from "../lib/errors";
 
 const KIND_LABELS: Record<LedgerRow["kind"], string> = {
   charge: "شارژ",
@@ -46,7 +47,7 @@ export function LedgerPanel() {
     try {
       setLedger(await fetchMemberLedger(id));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "خواندن دفتر ناموفق بود");
+      setError(errorMessage(err, "خواندن دفتر ناموفق بود"));
     } finally {
       setLoading(false);
     }
@@ -66,7 +67,7 @@ export function LedgerPanel() {
       setReason("");
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "معکوس‌سازی ناموفق بود");
+      setError(errorMessage(err, "معکوس‌سازی ناموفق بود"));
     } finally {
       setBusy(false);
     }

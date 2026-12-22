@@ -11,7 +11,13 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 cd "$ROOT"
 
 echo "=== 1) مخازن بیرونی — SHA و لایسنس (لحظهٔ نصب)"
-for r in emilkowalski/skills nextlevelbuilder/ui-ux-pro-max-skill Flame-Code-VLM/Flame-Code-VLM; do
+for r in emilkowalski/skills nextlevelbuilder/ui-ux-pro-max-skill Flame-Code-VLM/Flame-Code-VLM \
+         rohitg00/agentmemory morluto/rea microsoft/azure-skills supabase-community/supabase-plugin \
+         bernard-ng/skills anthropics/claude-plugins-official cloudflare/security-audit-skill \
+         JuliusBrussee/caveman nidhinjs/prompt-master blader/humanizer Leonxlnx/taste-skill \
+         anthropics/skills vercel-labs/agent-skills mattpocock/skills addyosmani/agent-skills \
+         obra/superpowers bestdeejay-design/agent-skills Jeffallan/claude-skills \
+         K-Dense-AI/scientific-agent-skills wshobson/agents; do
   printf '%-42s ' "$r"
   if command -v gh >/dev/null 2>&1; then
     gh api "repos/$r" -q '"stars=\(.stargazers_count) license=\(.license.spdx_id // "none") branch=\(.default_branch) size_kb=\(.size)"' 2>/dev/null || echo "gh-unavailable"
@@ -24,7 +30,7 @@ done
 
 echo
 echo "=== 2) فایل‌های نصب‌شده در همین مخزن (docs/skills)"
-for d in docs/skills/emil docs/skills/uiux docs/skills/flame; do
+for d in docs/skills/*/; do d="${d%/}";
   [ -d "$d" ] || continue
   printf '%-22s files=%-4s bytes=%s\n' "$d" \
     "$(find "$d" -type f | wc -l)" \

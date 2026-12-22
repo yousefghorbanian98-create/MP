@@ -16,10 +16,10 @@ python3 scripts/interaction_map.py --check
 
 | سنجه | مقدار |
 |---|---|
-| مسیر قرارداد API | 167 |
-| صفحهٔ استودیو | 16 |
+| مسیر قرارداد API | 168 |
+| صفحهٔ استودیو | 18 |
 | ویژگی کلاینت | 18 |
-| endpoint یکتای استفاده‌شده | 93 |
+| endpoint یکتای استفاده‌شده | 97 |
 | سطح بی‌تست | 5 |
 
 ## گپ‌های قرارداد
@@ -38,7 +38,7 @@ python3 scripts/interaction_map.py --check
 
 ### Analytics
 
-دکمه 0 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 2 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ python3 scripts/interaction_map.py --check
 
 ### Assessment
 
-دکمه 2 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 4 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -62,7 +62,7 @@ python3 scripts/interaction_map.py --check
 
 ### Chat
 
-دکمه 5 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 7 · ورودی 1 · عدد 0 · انتخاب 0 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -75,7 +75,7 @@ python3 scripts/interaction_map.py --check
 
 ### CheckIn
 
-دکمه 1 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 3 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -85,7 +85,7 @@ python3 scripts/interaction_map.py --check
 
 ### Classes
 
-دکمه 0 · ورودی 1 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 2 · ورودی 1 · عدد 0 · انتخاب 0 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -95,9 +95,30 @@ python3 scripts/interaction_map.py --check
 
 تست: `mp-app/studio/tests/staffClassesGate.test.tsx`
 
+### ControlCenter
+
+دکمه 4 · ورودی 0 · عدد 0 · انتخاب 5 · دیالوگ 0
+
+| متد | مسیر | guard | نقش‌ها | در قرارداد |
+|---|---|---|---|---|
+| GET | `/api/v1/admin/audit` | permission | manager, admin, super_admin | بله |
+| PUT | `/api/v1/admin/flags` | permission | manager, admin, super_admin | بله |
+| GET | `/api/v1/admin/permissions` | permission | super_admin | بله |
+| POST | `/api/v1/admin/permissions` | permission | super_admin | بله |
+| DELETE | `/api/v1/admin/permissions/*` | permission | super_admin | بله |
+| GET | `/api/v1/admin/permissions/known` | permission | super_admin | بله |
+| GET | `/api/v1/admin/profile` | permission | manager, admin, super_admin | بله |
+| GET | `/api/v1/admin/retention` | permission | super_admin | بله |
+| POST | `/api/v1/admin/retention/run` | permission | super_admin | بله |
+| GET | `/api/v1/admin/users` | permission | super_admin | بله |
+| DELETE | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
+| POST | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
+
+تست: `mp-app/studio/tests/controlCenter.test.tsx`
+
 ### Dashboard
 
-دکمه 2 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 4 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -109,7 +130,7 @@ python3 scripts/interaction_map.py --check
 
 ### Expenses
 
-دکمه 0 · ورودی 4 · عدد 2 · انتخاب 1 · دیالوگ 2
+دکمه 2 · ورودی 4 · عدد 2 · انتخاب 1 · دیالوگ 2
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -122,7 +143,7 @@ python3 scripts/interaction_map.py --check
 
 ### Finance
 
-دکمه 10 · ورودی 6 · عدد 0 · انتخاب 2 · دیالوگ 2
+دکمه 12 · ورودی 8 · عدد 0 · انتخاب 2 · دیالوگ 2
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -140,6 +161,16 @@ python3 scripts/interaction_map.py --check
 | GET | `/api/v1/payments/ledger/*` | permission | member, reception, manager, admin, super_admin | بله |
 
 تست: `mp-app/studio/tests/financePage.test.tsx`
+
+### History
+
+دکمه 5 · ورودی 1 · عدد 0 · انتخاب 0 · دیالوگ 0
+
+| متد | مسیر | guard | نقش‌ها | در قرارداد |
+|---|---|---|---|---|
+| GET | `/api/v1/history` | permission | coach, reception, manager, admin, super_admin | بله |
+
+تست: `mp-app/studio/tests/historyPage.test.tsx`
 
 ### Landing
 
@@ -169,7 +200,7 @@ python3 scripts/interaction_map.py --check
 
 ### Members
 
-دکمه 6 · ورودی 2 · عدد 1 · انتخاب 1 · دیالوگ 0
+دکمه 8 · ورودی 2 · عدد 1 · انتخاب 1 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -182,7 +213,7 @@ python3 scripts/interaction_map.py --check
 
 ### Nutrition
 
-دکمه 6 · ورودی 0 · عدد 0 · انتخاب 1 · دیالوگ 0
+دکمه 8 · ورودی 2 · عدد 0 · انتخاب 1 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -195,7 +226,7 @@ python3 scripts/interaction_map.py --check
 
 ### Programs
 
-دکمه 7 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 1
+دکمه 8 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 1
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -206,11 +237,11 @@ python3 scripts/interaction_map.py --check
 | GET | `/api/v1/programs/member/*/readiness` | permission | member, coach, manager, admin, super_admin | بله |
 | GET | `/api/v1/programs/member/*/volume` | permission | member, coach, manager, admin, super_admin | بله |
 
-تست: `mp-app/studio/tests/programsPage.test.tsx`
+تست: `mp-app/studio/tests/offlineCacheWiring.test.tsx`، `mp-app/studio/tests/programsPage.test.tsx`
 
 ### Settings
 
-دکمه 6 · ورودی 0 · عدد 0 · انتخاب 4 · دیالوگ 0
+دکمه 10 · ورودی 0 · عدد 0 · انتخاب 4 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -224,11 +255,11 @@ python3 scripts/interaction_map.py --check
 | DELETE | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
 | POST | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
 
-تست: `mp-app/studio/tests/settingsRole.test.tsx`
+تست: `mp-app/studio/tests/offlineCacheWiring.test.tsx`، `mp-app/studio/tests/settingsRole.test.tsx`
 
 ### Shop
 
-دکمه 19 · ورودی 9 · عدد 5 · انتخاب 5 · دیالوگ 1
+دکمه 21 · ورودی 9 · عدد 5 · انتخاب 5 · دیالوگ 1
 
 بدون فراخوانی API در این صفحه و کامپوننت‌هایش.
 
@@ -298,12 +329,12 @@ python3 scripts/interaction_map.py --check
 
 | نقش | تعداد endpoint | نمونهٔ سطح‌ها |
 |---|---|---|
-| admin | 98 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
-| coach | 71 | Assessment، Chat، CheckIn، Classes، Dashboard، MemberAccount |
-| manager | 98 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| admin | 102 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| coach | 72 | Assessment، Chat، CheckIn، Classes، Dashboard، History |
+| manager | 102 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 | member | 72 | Assessment، Chat، Classes، Finance، MemberAccount، Members |
-| reception | 47 | Assessment، CheckIn، Classes، Dashboard، Finance، MemberAccount |
-| super_admin | 105 | Analytics، Assessment، Chat، CheckIn، Classes، Dashboard |
+| reception | 48 | Assessment، CheckIn، Classes، Dashboard، Finance، History |
+| super_admin | 118 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 
 ## محدودیت صریح
 

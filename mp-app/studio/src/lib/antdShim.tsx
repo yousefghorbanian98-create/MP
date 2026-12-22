@@ -67,7 +67,7 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
 export const Tag: React.FC<TagProps> = ({ color, children, className, style, ...rest }) => (
   <span
     className={["inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold", !color && "bg-primary/10 text-primary", className].filter(Boolean).join(" ")}
-    style={color ? { backgroundColor: color, color: "#fff", ...style } : style}
+    style={color ? { backgroundColor: color, color: "white", ...style } : style}
     {...rest}
   >
     {children}
@@ -231,8 +231,8 @@ export const Progress: React.FC<ProgressProps> = ({ type, percent, size, strokeC
     return (
       <div className={["relative inline-flex items-center justify-center", className].filter(Boolean).join(" ")} {...rest}>
         <svg width={typeof size === "number" ? size : 80} height={typeof size === "number" ? size : 80} viewBox="0 0 36 36">
-          <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke={trailColor ?? "#eee"} strokeWidth={strokeWidth ?? 3} />
-          <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke={strokeColor ?? "#00B86A"} strokeWidth={strokeWidth ?? 3} strokeDasharray={`${pct}, 100`} />
+          <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke={trailColor ?? "rgb(238, 238, 238)"} strokeWidth={strokeWidth ?? 3} />
+          <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke={strokeColor ?? "rgb(0, 184, 106)"} strokeWidth={strokeWidth ?? 3} strokeDasharray={`${pct}, 100`} />
         </svg>
         {format && <span className="absolute">{format(percent)}</span>}
       </div>

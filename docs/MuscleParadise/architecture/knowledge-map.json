@@ -1,19 +1,21 @@
 {
   "counts": {
     "client_features": 18,
-    "contract_paths": 145,
-    "gates": 56,
-    "modules": 23,
-    "operations": 167,
-    "studio_pages": 16,
+    "contract_paths": 146,
+    "gates": 57,
+    "modules": 24,
+    "operations": 168,
+    "studio_pages": 18,
     "tables": 65,
-    "test_files": 329
+    "test_files": 335
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "DELETE /api/v1/admin/users/*/role": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "DELETE /api/v1/shop/cart/*": [
@@ -29,6 +31,7 @@
       "studio-page:Dashboard"
     ],
     "GET /api/v1/admin/audit": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "GET /api/v1/admin/checkins": [
@@ -43,12 +46,21 @@
       "studio-page:Members"
     ],
     "GET /api/v1/admin/permissions": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "GET /api/v1/admin/permissions/known": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
+    "GET /api/v1/admin/profile": [
+      "studio-page:ControlCenter"
+    ],
+    "GET /api/v1/admin/retention": [
+      "studio-page:ControlCenter"
+    ],
     "GET /api/v1/admin/users": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "GET /api/v1/assessments/jp7/member/*/trend": [
@@ -92,6 +104,9 @@
     ],
     "GET /api/v1/finance/reports/period": [
       "studio-page:Finance"
+    ],
+    "GET /api/v1/history": [
+      "studio-page:History"
     ],
     "GET /api/v1/members/*": [
       "studio-page:Members"
@@ -176,9 +191,14 @@
       "client-feature:core"
     ],
     "POST /api/v1/admin/permissions": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
+    "POST /api/v1/admin/retention/run": [
+      "studio-page:ControlCenter"
+    ],
     "POST /api/v1/admin/users/*/role": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "POST /api/v1/ai/nutrition/generate": [
@@ -296,6 +316,7 @@
       "client-feature:shop"
     ],
     "PUT /api/v1/admin/flags": [
+      "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
     "PUT /api/v1/members/me": [
@@ -323,7 +344,7 @@
       "id": "G3",
       "mutation": "Q11-budget",
       "name": "UI_LIBRARY_BUDGET",
-      "tests": "۳"
+      "tests": "۴"
     },
     {
       "file": "mp-app/studio/tests/memberChatGate.test.tsx",
@@ -695,6 +716,13 @@
       "mutation": "M122، M123",
       "name": "BRAND_SINGLE_SOURCE",
       "tests": "۶"
+    },
+    {
+      "file": "mp-app/studio/tests/bundleBudgetGate.test.ts",
+      "id": "G57",
+      "mutation": "M125",
+      "name": "BUNDLE_BUDGET_RATCHET",
+      "tests": "۴"
     }
   ],
   "member_routes": [
@@ -2530,6 +2558,33 @@
       "scopes": [],
       "tags": [
         "health"
+      ]
+    },
+    {
+      "always_roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "operationId": "list_history_api_v1_history_get",
+      "path": "/api/v1/history",
+      "roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "scopes": [],
+      "tags": [
+        "history"
       ]
     },
     {
@@ -4881,7 +4936,7 @@
     },
     {
       "path": "scripts/build_audit_inventory.py",
-      "summary": "تولید فهرست کامل ممیزی (stdlib فقط)."
+      "summary": "تولید موقت فهرست فایل‌ها، مسیرهای API، صفحه‌های استودیو و workflowها (stdlib فقط)."
     },
     {
       "path": "scripts/contract_matrix_supplement.py",
@@ -4944,6 +4999,10 @@
       "summary": "Tests for the exact-path stage helper, using disposable local Git repos."
     },
     {
+      "path": "scripts/tool_usage_gate.py",
+      "summary": "tool_usage_gate — تضمین اینکه هیچ ابزار نصب‌شده‌ای از ماتریس جا نمی‌افتد."
+    },
+    {
       "path": "scripts/verify_crosswalk_digests.py",
       "summary": "گیت «digestهای crosswalk با HEAD می‌خوانند» — MEM-03 fix."
     },
@@ -4964,6 +5023,10 @@
       "summary": "بستهٔ E — اعتبارسنج ماتریس وضعیت (`evidence/<date>/BATCH-E/status-matrix.md`)."
     },
     {
+      "path": "scripts/quality/bundle_budget.py",
+      "summary": "دروازهٔ بودجهٔ حجم باندل — F10-11 (ratchet JS/CSS gzip)."
+    },
+    {
       "path": "scripts/quality/contrast_audit.py",
       "summary": "contrast_audit — نسبت کنتراست WCAG 2.2 AA برای جفت‌های رنگِ واقعی پروژه."
     },
@@ -4982,15 +5045,19 @@
     {
       "path": "scripts/quality/slop_scan.py",
       "summary": "slop_scan — شمارش «اسلپ» در استودیو، بدون تغییر هیچ فایلی."
+    },
+    {
+      "path": "scripts/quality/tool_sweep.py",
+      "summary": "tool_sweep — اجرای تک‌به‌تک دروازه‌های محلی با یک جدول PASS/FAIL/SKIP."
     }
   ],
   "surfaces": [
     {
       "anchor": "surf-studio-page-analytics",
       "buttons": [],
-      "control_total": 0,
+      "control_total": 2,
       "controls": {
-        "buttons": 0,
+        "buttons": 2,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -5042,9 +5109,9 @@
     {
       "anchor": "surf-studio-page-assessment",
       "buttons": [],
-      "control_total": 2,
+      "control_total": 4,
       "controls": {
-        "buttons": 2,
+        "buttons": 4,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -5136,10 +5203,10 @@
     {
       "anchor": "surf-studio-page-chat",
       "buttons": [],
-      "control_total": 5,
+      "control_total": 8,
       "controls": {
-        "buttons": 5,
-        "inputs": 0,
+        "buttons": 7,
+        "inputs": 1,
         "modals": 0,
         "numbers": 0,
         "selects": 0
@@ -5230,9 +5297,9 @@
     {
       "anchor": "surf-studio-page-checkin",
       "buttons": [],
-      "control_total": 1,
+      "control_total": 3,
       "controls": {
-        "buttons": 1,
+        "buttons": 3,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -5276,9 +5343,9 @@
     {
       "anchor": "surf-studio-page-classes",
       "buttons": [],
-      "control_total": 1,
+      "control_total": 3,
       "controls": {
-        "buttons": 0,
+        "buttons": 2,
         "inputs": 1,
         "modals": 0,
         "numbers": 0,
@@ -5351,13 +5418,186 @@
       "why": "ظرفیت و رزرو کلاس دادهٔ عملیاتی کارکنان است؛ نقش member به اپ عضو هدایت می‌شود"
     },
     {
+      "anchor": "surf-studio-page-controlcenter",
+      "buttons": [],
+      "control_total": 9,
+      "controls": {
+        "buttons": 4,
+        "inputs": 0,
+        "modals": 0,
+        "numbers": 0,
+        "selects": 5
+      },
+      "endpoints": [
+        {
+          "function": "fetchAudit",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/admin/audit",
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "putFlag",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "PUT",
+          "path": "/api/v1/admin/flags",
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchPermissionGrants",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/admin/permissions",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "grantPermission",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/admin/permissions",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "revokePermission",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "DELETE",
+          "path": "/api/v1/admin/permissions/*",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchPermissionKeys",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/admin/permissions/known",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchAdminProfile",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/admin/profile",
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchRetentionPreview",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/admin/retention",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "runRetention",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/admin/retention/run",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchUsers",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/admin/users",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "revokeUserRole",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "DELETE",
+          "path": "/api/v1/admin/users/*/role",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "setUserRole",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/role",
+          "roles": [
+            "super_admin"
+          ]
+        }
+      ],
+      "file": "mp-app/studio/src/pages/ControlCenter.tsx",
+      "kind": "studio-page",
+      "lane": "استودیو",
+      "name": "ControlCenter",
+      "roles": [],
+      "tests": [
+        "mp-app/studio/tests/controlCenter.test.tsx"
+      ],
+      "why": ""
+    },
+    {
       "anchor": "surf-studio-page-dashboard",
       "buttons": [
         "تلاش دوباره"
       ],
-      "control_total": 2,
+      "control_total": 4,
       "controls": {
-        "buttons": 2,
+        "buttons": 4,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -5431,9 +5671,9 @@
     {
       "anchor": "surf-studio-page-expenses",
       "buttons": [],
-      "control_total": 9,
+      "control_total": 11,
       "controls": {
-        "buttons": 0,
+        "buttons": 2,
         "inputs": 4,
         "modals": 2,
         "numbers": 2,
@@ -5526,10 +5766,10 @@
         "بازگشت وجه",
         "پاک کردن"
       ],
-      "control_total": 20,
+      "control_total": 24,
       "controls": {
-        "buttons": 10,
-        "inputs": 6,
+        "buttons": 12,
+        "inputs": 8,
         "modals": 2,
         "numbers": 0,
         "selects": 2
@@ -5739,6 +5979,51 @@
       "why": "درآمد باشگاه و CSV همهٔ پرداخت‌ها — reception/coach/member رد می‌شوند (rbac DENIES)"
     },
     {
+      "anchor": "surf-studio-page-history",
+      "buttons": [],
+      "control_total": 6,
+      "controls": {
+        "buttons": 5,
+        "inputs": 1,
+        "modals": 0,
+        "numbers": 0,
+        "selects": 0
+      },
+      "endpoints": [
+        {
+          "function": "fetchHistory",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/history",
+          "roles": [
+            "coach",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        }
+      ],
+      "file": "mp-app/studio/src/pages/History.tsx",
+      "kind": "studio-page",
+      "lane": "استودیو",
+      "name": "History",
+      "roles": [
+        "super_admin",
+        "admin",
+        "manager",
+        "coach",
+        "reception"
+      ],
+      "tests": [
+        "mp-app/studio/tests/historyPage.test.tsx"
+      ],
+      "why": "تاریخچهٔ پرداخت/حضور برای نقش‌های عملیاتی با بازهٔ محدود؛ عضو و مهمان نه"
+    },
+    {
       "anchor": "surf-studio-page-landing",
       "buttons": [],
       "control_total": 0,
@@ -5829,9 +6114,9 @@
       "buttons": [
         "تلاش دوباره"
       ],
-      "control_total": 10,
+      "control_total": 12,
       "controls": {
-        "buttons": 6,
+        "buttons": 8,
         "inputs": 2,
         "modals": 0,
         "numbers": 1,
@@ -5923,10 +6208,10 @@
     {
       "anchor": "surf-studio-page-nutrition",
       "buttons": [],
-      "control_total": 7,
+      "control_total": 11,
       "controls": {
-        "buttons": 6,
-        "inputs": 0,
+        "buttons": 8,
+        "inputs": 2,
         "modals": 0,
         "numbers": 0,
         "selects": 1
@@ -6016,12 +6301,10 @@
     },
     {
       "anchor": "surf-studio-page-programs",
-      "buttons": [
-        "تلاش دوباره"
-      ],
-      "control_total": 8,
+      "buttons": [],
+      "control_total": 9,
       "controls": {
-        "buttons": 7,
+        "buttons": 8,
         "inputs": 0,
         "modals": 1,
         "numbers": 0,
@@ -6135,16 +6418,19 @@
         "member"
       ],
       "tests": [
+        "mp-app/studio/tests/offlineCacheWiring.test.tsx",
         "mp-app/studio/tests/programsPage.test.tsx"
       ],
       "why": "عضو برنامهٔ خودش را می‌بیند"
     },
     {
       "anchor": "surf-studio-page-settings",
-      "buttons": [],
-      "control_total": 10,
+      "buttons": [
+        "قفل کردن کش آفلاین"
+      ],
+      "control_total": 14,
       "controls": {
-        "buttons": 6,
+        "buttons": 10,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -6273,6 +6559,7 @@
         "admin"
       ],
       "tests": [
+        "mp-app/studio/tests/offlineCacheWiring.test.tsx",
         "mp-app/studio/tests/settingsRole.test.tsx"
       ],
       "why": "تنظیمات و نقش‌ها — manager/coach/reception/member نمی‌بینند"
@@ -6286,9 +6573,9 @@
         "ارسال برای تأیید",
         "انصراف"
       ],
-      "control_total": 39,
+      "control_total": 41,
       "controls": {
-        "buttons": 19,
+        "buttons": 21,
         "inputs": 9,
         "modals": 1,
         "numbers": 5,
@@ -7741,6 +8028,7 @@
     "expenses": 6,
     "face-id": 10,
     "health": 3,
+    "history": 1,
     "library": 2,
     "members": 13,
     "notifications": 4,
@@ -7766,6 +8054,7 @@
     "expenses": "mp-app/backend/modules/expenses/router.py",
     "face-id": "mp-app/backend/modules/face_id/router.py",
     "health": "mp-app/backend/api/v1/monitoring.py",
+    "history": "mp-app/backend/modules/history/router.py",
     "library": "mp-app/backend/modules/exercises/router.py",
     "members": "mp-app/backend/modules/membership/router.py",
     "name": "mp-app/backend/app/main.py",
@@ -7790,8 +8079,8 @@
     "چهره و چک‌این": "mp-app/backend/app/main.py"
   },
   "tests": {
-    "backend": 201,
+    "backend": 202,
     "client": 30,
-    "studio": 98
+    "studio": 103
   }
 }

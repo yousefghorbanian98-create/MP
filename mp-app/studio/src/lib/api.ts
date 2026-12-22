@@ -433,6 +433,69 @@ export function fetchPaymentsCsv(token = getToken()): Promise<Blob> {
   return getBlob("/payments/finance/export.csv", token);
 }
 
+// ── تاریخچهٔ یکپارچهٔ پرداخت و حضور (WC-407 / G-04) ──
+// محدودیت بازه/رویداد/روش بر پایهٔ نقش در سرور اعمال می‌شود (۴۰۳) و UI همان
+// گزینه‌های ممنوع را نمی‌سازد (lib/historyPolicy).
+
+export interface HistoryEvent {
+  event_type: "payment" | "checkin";
+  id: number;
+  member_id: number;
+  member_name: string;
+  occurred_at: string;
+  method: string;
+  amount_rial: number | null;
+  status: string | null;
+  reference_id: string;
+  description: string;
+  result: string | null;
+  denial_reason: string;
+  checked_out_at: string | null;
+}
+
+export interface HistoryLimits {
+  max_range_days: number | null;
+  events: string[];
+  methods: string[];
+}
+
+export interface HistoryResponse {
+  items: HistoryEvent[];
+  count: number;
+  from_date: string;
+  to_date: string;
+  event_type: string;
+  method: string | null;
+  member_id: number | null;
+  limits: HistoryLimits;
+  rule_version: string;
+  generated_at: string;
+}
+
+export interface HistoryQuery {
+  from: string;
+  to: string;
+  eventType?: "payment" | "checkin";
+  method?: string;
+  memberId?: string;
+  limit?: number;
+}
+
+export function fetchHistory(
+  query: HistoryQuery,
+  token = getToken(),
+  signal?: AbortSignal,
+): Promise<HistoryResponse> {
+  const params = new URLSearchParams();
+  params.set("from", query.from);
+  params.set("to", query.to);
+  if (query.eventType) params.set("event_type", query.eventType);
+  if (query.method) params.set("method", query.method);
+  if (query.memberId) params.set("member_id", query.memberId);
+  if (query.limit) params.set("limit", String(query.limit));
+  return getJson<HistoryResponse>(`/history?${params.toString()}`, token, signal);
+}
+
 export interface ProgramSummaryRow {
   id: number;
   member_id: number;

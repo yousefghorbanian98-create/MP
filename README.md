@@ -119,22 +119,24 @@
 
 | صفحهٔ استودیو | نقش‌ها | کنترل | endpoint | تست | جزئیات |
 |---|---|---|---|---|---|
-| Analytics | ۴ | ۰ | ۲ | ۰ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-analytics) |
-| Assessment | ۵ | ۲ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-assessment) |
-| Chat | ۶ | ۵ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-chat) |
-| CheckIn | ۶ | ۱ | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-checkin) |
-| Classes | ۵ | ۱ | ۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-classes) |
-| Dashboard | ۶ | ۲ | ۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-dashboard) |
-| Expenses | ۳ | ۹ | ۴ | ۳ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-expenses) |
-| Finance | ۳ | ۲۰ | ۱۲ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-finance) |
+| Analytics | ۴ | ۲ | ۲ | ۰ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-analytics) |
+| Assessment | ۵ | ۴ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-assessment) |
+| Chat | ۶ | ۸ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-chat) |
+| CheckIn | ۶ | ۳ | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-checkin) |
+| Classes | ۵ | ۳ | ۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-classes) |
+| ControlCenter | ۰ | ۹ | ۱۲ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-controlcenter) |
+| Dashboard | ۶ | ۴ | ۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-dashboard) |
+| Expenses | ۳ | ۱۱ | ۴ | ۳ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-expenses) |
+| Finance | ۳ | ۲۴ | ۱۲ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-finance) |
+| History | ۵ | ۶ | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-history) |
 | Landing | ۰ | ۰ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-landing) |
 | Login | ۰ | ۳ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-login) |
 | MemberAccount | ۰ | ۴ | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-memberaccount) |
-| Members | ۵ | ۱۰ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-members) |
-| Nutrition | ۵ | ۷ | ۴ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-nutrition) |
-| Programs | ۵ | ۸ | ۶ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-programs) |
-| Settings | ۲ | ۱۰ | ۹ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-settings) |
-| Shop | ۶ | ۳۹ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-shop) |
+| Members | ۵ | ۱۲ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-members) |
+| Nutrition | ۵ | ۱۱ | ۴ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-nutrition) |
+| Programs | ۵ | ۹ | ۶ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-programs) |
+| Settings | ۲ | ۱۴ | ۹ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-settings) |
+| Shop | ۶ | ۴۱ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-shop) |
 
 | ویژگی کلاینت | endpoint | تست | جزئیات |
 |---|---|---|---|
@@ -157,7 +159,7 @@
 | wallet | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-client-feature-wallet) |
 | core | ۱۹ | ۰ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-client-feature-core) |
 
-<sub>ساخته‌شده از کد: ۱۶۷ عملیات API · ۶۵ جدول · ۵۶ دروازه. بازتولید: `python3 scripts/knowledge_map.py` · گیت کهنگی: G55.</sub>
+<sub>ساخته‌شده از کد: ۱۶۸ عملیات API · ۶۵ جدول · ۵۷ دروازه. بازتولید: `python3 scripts/knowledge_map.py` · گیت کهنگی: G55.</sub>
 
 <!-- END:WIRING-TABLE -->
 
@@ -184,7 +186,7 @@ cd mp-app/backend && ../..//.venv/bin/python -m pytest -q   # تست‌های AP
 | دنبال «این دکمه چه می‌کند» هستی | [نقشهٔ دانش — بخش ۳ و ۴](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md) |
 | می‌خواهی بدانی چه چیزی هنوز آزموده نشده | [نقشهٔ دانش — بخش ۹](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md) و [فاصله تا انتشار](docs/MuscleParadise/RELEASE-READINESS.md) |
 | شک داری یک دروازه واقعاً کار می‌کند | `scripts/quality/prove_mutations.py` و [فهرست دروازه‌ها](docs/MuscleParadise/GATES-INDEX.md) |
-| دنبال تصمیم‌ها و دلیل‌ها هستی | [ADR](docs/MuscleParadise/adr/README.md) · [دفتر تصمیم‌های مالک](docs/MuscleParadise/OWNER-DECISIONS.md) |
+| دنبال تصمیم‌ها و دلیل‌ها هستی | [ADR](docs/MuscleParadise/adr/README.md) · [تصمیم‌های قطعی](docs/MuscleParadise/PROJECT-TRUTH.md) |
 
 <a id="maps"></a>
 ## 📚 نقشهٔ نقشه‌ها
@@ -197,11 +199,11 @@ cd mp-app/backend && ../..//.venv/bin/python -m pytest -q   # تست‌های AP
 | قرارداد API و کاتالوگ مسیرها | [routes.json](mp-app/backend/api/routes.json) · [کاتالوگ](docs/MuscleParadise/architecture/session-decisions-2026-11-23/API-ROUTE-CATALOG.md) |
 | فهرست دروازه‌ها و میوتیشن‌ها | [GATES-INDEX](docs/MuscleParadise/GATES-INDEX.md) |
 | کنترل‌های UI از کجا می‌آیند (Q11) | [UI-CONTROLS-Q11](docs/MuscleParadise/UI-CONTROLS-Q11.md) |
-| وضعیت کار و تصمیم‌های باز مالک | [TODO جاری](docs/MuscleParadise/TODO-CLOUD-FINANCE-ACCESS.md) · [OWNER-DECISIONS](docs/MuscleParadise/OWNER-DECISIONS.md) |
-| فاصله تا انتشار و هزینهٔ هر بند | [RELEASE-READINESS](docs/MuscleParadise/RELEASE-READINESS.md) · [چک‌لیست](docs/MuscleParadise/RELEASE-CHECKLIST.md) |
+| وضعیت کار، تصمیم‌ها و صف فعال | [PROJECT-TRUTH](docs/MuscleParadise/PROJECT-TRUTH.md) |
+| فاصله تا انتشار و هزینهٔ هر بند | [RELEASE-READINESS](docs/MuscleParadise/RELEASE-READINESS.md) · [PROJECT-TRUTH](docs/MuscleParadise/PROJECT-TRUTH.md) |
 | استقرار و عملیات | [DEPLOYMENT](docs/MuscleParadise/DEPLOYMENT.md) · [OPS-RUNBOOK](docs/MuscleParadise/OPS-RUNBOOK.md) |
 | حریم خصوصی و نگهداری داده | [DATA-RETENTION](docs/MuscleParadise/DATA-RETENTION.md) · [ADR-008](docs/MuscleParadise/adr/008-phone-change-challenge-retention.md) |
-| دستور کار نشست بعد | [SESSION_HANDOFF](docs/MuscleParadise/SESSION_HANDOFF.md) · [HANDOVER](docs/MuscleParadise/HANDOVER.md) |
+| دستور کار نشست بعد | [SESSION_HANDOFF](docs/MuscleParadise/SESSION_HANDOFF.md) · [منبع حقیقت](docs/MuscleParadise/PROJECT-TRUTH.md) |
 | راهنمای مخزن و قواعد کار | [AGENTS.md](AGENTS.md) · [نقشهٔ مستندات](docs/README.md) |
 
 <a id="quality"></a>
@@ -218,7 +220,7 @@ cd mp-app/backend && ../..//.venv/bin/python -m pytest -q   # تست‌های AP
 
 فهرست کامل: [GATES-INDEX](docs/MuscleParadise/GATES-INDEX.md). اجرای همهٔ میوتیشن‌ها: `python3 scripts/quality/prove_mutations.py`.
 
-**باندل استودیو (build ۲۰۲۶-۱۲-۱۶، `npm run build` = 0):** `vendor-charts` ۳۹۶٫۶۳ KB · `vendor-react` ۱۴۲٫۴۲ KB · `vendor-motion` ۱۱۴٫۳۸ KB · `vendor-dates` ۸۱٫۸۷ KB · `index` ۹۵٫۷۸ KB · `css` ۵۷٫۲۷ KB. chunk `vendor-antd` حذف شد؛ antd از باندل خارج است.
+**باندل استودیو (build ۲۰۲۶-۱۲-۲۲، `npm run build` = 0، نسخهٔ ۱٫۱٫۰):** `vendor-charts` ۳۹۶٫۶۳ KB (gzip ۱۰۸٫۸۲) · `vendor-react` ۱۴۲٫۴۲ KB (۴۵٫۶۱) · `vendor-motion` ۱۱۴٫۳۸ KB (۳۷٫۷۶) · `vendor-dates` ۸۱٫۸۷ KB (۲۸٫۴۳) · `index` ۱۰۳٫۹۳ KB (۳۲٫۰۶) · `css` ۶۲٫۲۰ KB (۱۲٫۵۵). جمع گزیپ JS+CSS: **۳۶۴٫۴۴ / ۳۸۰ KB** طبق `scripts/quality/bundle_budget.py` (گیت G57، گام CI پس از build)؛ chunk `vendor-antd` حذف شده و antd از باندل خارج است. `robots.txt` هم در `public/` اضافه شد.
 
 <a id="quickstart"></a>
 ## 🚀 شروع توسعه
@@ -231,7 +233,7 @@ cd mp-app/backend && ../..//.venv/bin/python -m pytest -q   # تست‌های AP
 cd mp-app/backend
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+MP_ENVIRONMENT=development uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 ### ۲. استودیو

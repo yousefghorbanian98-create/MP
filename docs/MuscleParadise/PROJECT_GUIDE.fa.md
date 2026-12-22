@@ -125,7 +125,7 @@ MP/
 └── artifacts/         خروجی‌های جانبی/مرجع؛ لزوماً جزء runtime یا release نیستند
 ```
 
-این درخت خلاصه است؛ [`docs/MuscleParadise/MASTER_MAP.md`](MASTER_MAP.md) صریحاً تاریخی/آرشیوی است و درخت پیشنهادی آن را ساختار واقعی امروز ندانید. به‌طور خاص پوشه‌های قدیمیِ مورد اشارهٔ آن، مانند kiosk مستقل یا ORM drift، نباید بدون `find` در checkout فرض شوند. ساختار اجرای واقعی از فایل‌های همین checkout خوانده شود.
+این درخت خلاصه است؛ منبع وضعیت و تصمیم‌ها [PROJECT-TRUTH](PROJECT-TRUTH.md) است. ساختار اجرای واقعی از فایل‌های همین checkout خوانده شود؛ پوشه‌های قدیمیِ مورد اشارهٔ اسناد حذف‌شده، مانند kiosk مستقل یا ORM drift، نباید بدون `find` در checkout فرض شوند.
 
 #### مهم‌ترین پوشه‌های Backend
 
@@ -174,7 +174,7 @@ MP/
 
 #### وضعیت PWA: تصمیم پذیرفته‌شده ≠ قابلیت کامل
 
-[ADR-007](adr/007-pwa-primary-release.md) baseline انتشار اول را PWA مشترک انتخاب می‌کند و صریحاً `NO-GO` می‌گذارد تا جریان‌های اصلی و گیت‌های امنیت، حریم، عملیات و دستگاه با شواهد همان artifact پذیرفته شوند. در snapshot کد فعلی، `studio/src/App.tsx` هنوز UI دوازده صفحهٔ کارکنان را تعریف می‌کند؛ صفحات عضو در Flutter هستند. پس تصمیم PWA را به‌عنوان **تصمیم محصول** ثبت کنید، ولی PWA مشترک عضو/کادر را **پیاده‌شده یا آمادهٔ انتشار** ننویسید. acceptance/IDها در [backlog canonical](TODO-2026-11-16.md#pwa-ui-ux-full-backlog-2026-11-23)، گیت‌ها در [tracker اجرایی](TODO-PWA-RELEASE-2026-11-23.fa.md) و وضعیت بین‌چرخه‌ای در [دفتر اجرا](PWA-EXECUTION-STATE.md) است.
+[ADR-007](adr/007-pwa-primary-release.md) baseline انتشار اول را PWA مشترک انتخاب می‌کند و صریحاً `NO-GO` می‌گذارد تا جریان‌های اصلی و گیت‌های امنیت، حریم، عملیات و دستگاه با شواهد همان artifact پذیرفته شوند. در کد فعلی `studio/src/App.tsx` یازده مسیر `/member/*` و نقش `member` را دارد و مسیرهای کارکنان هم موجودند. بااین‌حال پذیرش کامل جریان عضو/کادر در PWA، نصب/آفلاین/به‌روزرسانی و QA روی دستگاه واقعی باز است. جزئیات صف و پذیرش در [PROJECT-TRUTH](PROJECT-TRUTH.md) است.
 
 ### ۱.۷ منابعی که نباید با هم اشتباه شوند
 
@@ -190,7 +190,7 @@ MP/
 2. برای تصویر اجزا: [Architecture Atlas](architecture/README.md) و [System Atlas](architecture/system-atlas.md)؛ در کنار آن برچسب‌ها و محدودیت نقشه را بخوانید.
 3. برای یک مسیر end-to-end انتخابی، [دفتر wiring](architecture/session-decisions-2026-11-23/WIRING-LEDGER.md) را از UI تا route/service/model دنبال کنید؛ بعد فایل تست همان سناریو را باز کنید.
 4. برای همهٔ endpointها [کاتالوگ API](architecture/session-decisions-2026-11-23/API-ROUTE-CATALOG.md) را بخوانید و سپس `security/rbac.py`، ownership helper و router/service را بررسی کنید.
-5. پیش از هر عملیات اجرایی، [TODO canonical](TODO-2026-11-16.md)، [چک‌لیست انتشار](RELEASE-CHECKLIST.md) و [راهنمای استقرار](DEPLOYMENT.md) را با source جاری تطبیق دهید؛ در این checkout حداقل یک تعارض مستند-کد دربارهٔ درگاه وجود دارد که در [بخش وضعیت/امنیت](#اختلاف-و-کهنگی-مستندات) مشخص شده است.
+5. پیش از هر عملیات اجرایی، [PROJECT-TRUTH](PROJECT-TRUTH.md)، [آمادگی انتشار](RELEASE-READINESS.md) و [راهنمای استقرار](DEPLOYMENT.md) را با source جاری تطبیق دهید؛ تناقض قدیمی درگاه در DEPLOYMENT/OPS-RUNBOOK اصلاح شد و `zarinpal` تا افزودن پشتیبانی config معتبر نیست. جزئیات در [بخش وضعیت/امنیت](#اختلاف-و-کهنگی-مستندات) آمده است.
 
 <a id="chapter-02-backend-data"></a>
 
@@ -593,7 +593,7 @@ ADR-007، PWA مشترک React عضو/کادر را **baseline کلاینت اص
 
 ## ۴. توسعه، آزمون، CI و عملیات
 
-[بازگشت به راهنما](project-guide/README.md) · [Backend/API](#chapter-02-backend-data) · [Release checklist](RELEASE-CHECKLIST.md) · [Deployment notes](DEPLOYMENT.md)
+[بازگشت به راهنما](project-guide/README.md) · [Backend/API](#chapter-02-backend-data) · [آمادگی انتشار](RELEASE-READINESS.md) · [Deployment notes](DEPLOYMENT.md)
 
 ### ۴.۱ پیش‌نیازها
 
@@ -723,7 +723,7 @@ Workflow اصلی [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) p
 | `mp-app/deploy/docker-compose.yml` | API داخلی، Studio/Nginx روی loopback پورت 8080، Valkey و backup؛ به reverse proxy/TLS بیرونی نیاز دارد. | نصب TLS/DNS/host، امن‌بودن `.env`, backup بیرون میزبان یا اتصال worker. |
 | `mp-app/infra/docker-compose.yml` | API internal، Caddy برای ورودی 80/443، Studio، Valkey و Prometheus/exporter/backup. | DNS/public certificate/firewall، secret manager، Alertmanager receiver، registry access یا restore واقعی. |
 
-خود فایل‌های Compose/Dockerfile به‌تنهایی استقرار نیستند. `docs/MuscleParadise/DEPLOYMENT.md`, `OPS-RUNBOOK.md` و `RELEASE-CHECKLIST.md` runbookهای مرجع‌اند، اما در checkout بررسی‌شده بین بخشی از دستورهای آن‌ها و config فعلی اختلاف وجود دارد (مثلاً `zarinpal` در deployment doc، در حالی که `Settings.payment_gateway` فعلاً فقط `manual`, `mock`, `sandbox` می‌پذیرد). تا حل این ناسازگاری، از دستورات production پرداخت آن اسناد کورکورانه پیروی نکنید؛ جزئیات/شواهد در [اختلاف مستندات](#chapter-05-security-status) آمده است.
+خود فایل‌های Compose/Dockerfile به‌تنهایی استقرار نیستند. `docs/MuscleParadise/DEPLOYMENT.md` و `OPS-RUNBOOK.md` مرجع عملیات‌اند و در این بازنویسی با config فعلی هم‌راستا شدند: `MP_PAYMENT_GATEWAY` فعلی فقط `manual`/`mock`/`sandbox` را می‌پذیرد، production `mock`/`sandbox` را رد می‌کند و `zarinpal` تا تغییر config معتبر نیست. جزئیات در [وضعیت تصمیم و انتشار](#اختلاف-و-کهنگی-مستندات) آمده است.
 
 #### Backup امن برای تمرین روی scratch
 
@@ -761,7 +761,7 @@ python scripts/backup.py restore "$ARCHIVE" \\
 - rate-limit store مشترک، pool DB، worker heartbeat، outbox pending/dead letter و log correlation باید با deployment واقعی سنجیده شوند.
 - production secrets، HTTPS CORS origins، `MP_TRUSTED_PROXIES`, Valkey reachable، SMS واقعیِ approved، payment mode سازگار با تصمیم مالک، DB/migration/backup و registry/image pin باید پیش از هر استفاده از دادهٔ واقعی تأیید شوند.
 - OTP dev echo در production ممنوع است؛ code/token/secret را در report/console/chat/screenshot نیاورید.
-- Android debug compile در CI signed release نیست. `RELEASE-CHECKLIST.md` گیت‌هایی دربارهٔ signing key تاریخی، Gitleaks history، manifest/API، backup, staging و ops دارد؛ `ADR-007` می‌گوید تا تکمیل flowها و گیت‌ها NO-GO. صف اجرایی جاری PWA در [tracker](TODO-PWA-RELEASE-2026-11-23.fa.md) و [دفتر وضعیت loopها](PWA-EXECUTION-STATE.md) ثبت می‌شود؛ گیت‌های device/production را از روی checklist یا screenshot بسته تلقی نکنید.
+- Android debug compile در CI signed release نیست. گیت‌های امضا، Gitleaks history، manifest/API، backup، staging، device و ops در [RELEASE-READINESS](RELEASE-READINESS.md) و [PROJECT-TRUTH](PROJECT-TRUTH.md) ثبت می‌شوند؛ `ADR-007` تا تکمیل flowها و گیت‌ها NO-GO است. گیت‌های device/production را از روی screenshot یا build محلی بسته تلقی نکنید.
 
 ### ۴.۶ کارهایی که این سند/نوبت انجام نداده است
 
@@ -775,7 +775,7 @@ python scripts/backup.py restore "$ARCHIVE" \\
 
 ## ۵. امنیت، وضعیت اثبات‌ها و واژه‌نامه
 
-[بازگشت به راهنما](project-guide/README.md) · [Backend/API](#chapter-02-backend-data) · [Release checklist](RELEASE-CHECKLIST.md) · [TODO مالک/محصول](TODO-CLOUD-FINANCE-ACCESS.md)
+[بازگشت به راهنما](project-guide/README.md) · [Backend/API](#chapter-02-backend-data) · [آمادگی انتشار](RELEASE-READINESS.md) · [PROJECT-TRUTH](PROJECT-TRUTH.md)
 
 ### ۵.۱ شیوهٔ خواندن شواهد
 
@@ -917,18 +917,18 @@ ADR-007 وضعیت `NO-GO` انتشار را تا تکمیل جریان‌های
 
 ### اختلاف و کهنگی مستندات
 
-در این checkout چند منبع هم‌زمان یک ادعای واحد ندارند؛ برای رفع تناقض به ترتیبِ مالک/ADR جاری → source/test جاری → runbook/README تاریخی رجوع کنید. ابهام را بدون شاهد حذف نکنید.
+در این بازنویسی، منابع متناقض قدیمی حذف و در [PROJECT-TRUTH](PROJECT-TRUTH.md) ادغام شدند. برای هر ادعا به ترتیبِ PROJECT-TRUTH/ADR جاری → source/test جاری → runbook رجوع کنید. ابهام را بدون شاهد حذف نکنید.
 
 | موضوع | اختلاف مشاهده‌شده | روش برخورد |
 |---|---|---|
-| Baseline PWA | root `README.md`, `ADR-007`, ADR index و TODO جاری PWA مشترک عضو/کادر را کلاینت اصلی انتشار اول می‌دانند؛ ADR-006 با clarification تاریخ‌دار جهت قبلی و وضعیت D-01/D-10 را جدا می‌کند. | `D-01` از نظر baseline کلاینت با ADR-007 پاسخ دارد؛ `D-10`/Go-No-Go همچنان باز است. PWA عضو هنوز پیاده‌سازی/parity/QA نشده؛ Flutter/Android حفظ می‌شود. status و پذیرش را در [backlog canonical](TODO-2026-11-16.md#pwa-ui-ux-full-backlog-2026-11-23)، [tracker](TODO-PWA-RELEASE-2026-11-23.fa.md) و [دفتر اجرا](PWA-EXECUTION-STATE.md) دنبال کنید. |
-| PWA و نقش هدف | بخشی از `architecture/README.md`/نقشه‌های قدیمی دربارهٔ PWA اجرا‌نشده، نقش target سه‌گانه و baseline قدیمی است؛ ADR-007 و پاسخ مالک شش role و baseline جدیدتر را می‌گویند. | آن صفحات را snapshot/هدف بخوانید؛ role source جاری و ADR-007 را برای تصمیم جاری دنبال کنید. |
-| پرداخت production | `docs/MuscleParadise/DEPLOYMENT.md` و `OPS-RUNBOOK.md` هنوز نمونهٔ `MP_PAYMENT_GATEWAY=zarinpal`/merchant می‌گویند؛ `app/config.py` فعلی فقط `manual`, `mock`, `sandbox` را قبول می‌کند و production mock/sandbox را رد و `manual + sandbox=true` را هم رد می‌کند؛ `.env.example` manual/false دارد. | این یک conflict اجرایی است: دستور Zarinpal در وضعیت source فعلی config validation را پاس نمی‌کند. **قبل از deploy، owner و maintainer باید تصمیم/کد/runbook را همسو کنند.** این مستندسازی integration واقعی را فعال یا آزموده نمی‌کند. |
-| Quickstart env | root README فرمان `uvicorn` را بدون `MP_ENVIRONMENT` می‌آورد؛ `app/main.py` اجرای ضمنی را رد می‌کند مگر محیط صریح یا override تست. | از command این guide که `MP_ENVIRONMENT=development` صریح دارد استفاده کنید؛ `MP_ALLOW_IMPLICIT_DEV` را برای dev نگذارید. |
+| Baseline PWA | `ADR-007` و `PROJECT-TRUTH` PWA مشترک عضو/کادر را کلاینت اصلی انتشار اول می‌دانند؛ ADR-006 جهت قبلی را با clarification تاریخ‌دار جدا می‌کند. | `D-01` پاسخ دارد؛ Go/No-Go باز است. در کد فعلی مسیرهای `/member/*` و نقش `member` موجودند، ولی پذیرش کامل PWA/دستگاه باز است؛ Flutter/Android حفظ می‌شود. وضعیت در [PROJECT-TRUTH](PROJECT-TRUTH.md) است. |
+| PWA و نقش هدف | بعضی نقشه‌های قدیمی از نقش هدف سه‌گانه یا PWA اجرانشده حرف می‌زنند؛ کد و تصمیم جاری شش نقش و PWA مشترک را دارند. | نقشه‌های قدیمی snapshot/هدف‌اند؛ role source جاری و ADR-007 مرجع‌اند. |
+| پرداخت production | DEPLOYMENT/OPS-RUNBOOK قبلاً `MP_PAYMENT_GATEWAY=zarinpal` را پیشنهاد می‌دادند؛ `app/config.py` فقط `manual`/`mock`/`sandbox` را می‌پذیرد و production `mock`/`sandbox` را رد می‌کند. | conflict در این بازنویسی حل شد: راهنماها به `manual`/sandbox اصلاح شدند و `zarinpal` تا افزودن پشتیبانی config معتبر نیست. |
+| Quickstart env | root README فرمان `uvicorn` را بدون `MP_ENVIRONMENT` می‌آورد؛ در این بازنویسی `MP_ENVIRONMENT=development` اضافه شد. | از command این guide یا README استفاده کنید؛ `MP_ALLOW_IMPLICIT_DEV` را برای dev نگذارید. |
 | App shell | comment در `client/lib/features/shell/app_shell.dart` از ۴ tab می‌گوید؛ `static _tabs` و UI پنج tab دارد. | count واقعی را از children/list و test بخوانید؛ comment را مرجع runtime ندانید. |
 | Service worker manifest | comment `sw.js` می‌گوید API و manifest شبکه هستند؛ branch کد فقط `/api/` را bypass می‌کند و درخواست‌های دیگر به fallback کلی می‌رسند. | ادعای cache policy manifest را از اجرای دقیق branch بسنجید؛ PWA runtime هنوز test مستقل لازم دارد. |
 | Retention | `DATA-RETENTION.md` جدول عمومی retention دارد؛ `modules/privacy/retention.py` allowlist پاک‌سازی محدودتر/متفاوت دارد و برخی مالی/outbox را نگه می‌دارد. | مدت‌ها را سیاست قطعی قانونی یا cleanup کامل فرض نکنید؛ reconcile با privacy/legal/finance و backup purge لازم است. |
-| Master Map و handoff | فایل‌های `MASTER_MAP.md`, `SESSION_HANDOFF.md`, reportهای تاریخ‌دار شامل branch/SHA/شمارش/پشتهٔ تاریخی هستند و گاهی ساختار قدیمی‌تر از source امروز را توصیف می‌کنند. | آن‌ها snapshotهای زمان‌دارند، نه «وضعیت خودکار امروز». زمان/branch/SHA و آخرین بخش status را همراه code/test چک کنید. |
+| اسناد قدیمی و handoff | اسناد تاریخی/گزارش‌های dated حذف و در `PROJECT-TRUTH` ادغام شدند؛ `SESSION_HANDOFF` فقط خلاصهٔ عملیاتی است. | وضعیت/تصمیم/صف را از [PROJECT-TRUTH](PROJECT-TRUTH.md) بخوانید؛ تاریخچه در git است. |
 | Interaction map | artifact تعداد surface/operation و تست‌های match‌شده را ثبت می‌کند؛ برخی `tests: []` هستند. | این خروجی test matcher است؛ نبودن `tests` در artifact اثبات قطعی نبودن هر آزمون/سناریو نیست. |
 
 ### دامنهٔ بازبینی این راهنما و ادامهٔ مستندسازی

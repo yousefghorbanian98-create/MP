@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   formatMemberConstraints,
   formatMemberDateTime,
+  formatMemberGender,
+  formatMemberGoal,
   getMemberMembershipView,
 } from "../src/lib/memberAccount";
 import { setClock } from "../src/lib/clock";
@@ -57,5 +59,16 @@ describe("member account membership status and timezone (MEM-02)", () => {
     ]);
     expect(formatMemberConstraints("[]")).toEqual([]);
     expect(formatMemberConstraints("not-json")).toEqual(["not-json"]);
+  });
+
+  it("shows Persian labels for known goal and gender values and preserves unknown ones", () => {
+    expect(formatMemberGoal("hypertrophy")).toBe("حجم عضلانی");
+    expect(formatMemberGoal("fat_loss")).toBe("کاهش چربی");
+    expect(formatMemberGoal("future_goal")).toBe("future_goal");
+    expect(formatMemberGoal("")).toBe("ثبت نشده");
+    expect(formatMemberGender("male")).toBe("آقا");
+    expect(formatMemberGender("female")).toBe("بانو");
+    expect(formatMemberGender("unknown")).toBe("نامشخص");
+    expect(formatMemberGender("nonbinary_future")).toBe("nonbinary_future");
   });
 });

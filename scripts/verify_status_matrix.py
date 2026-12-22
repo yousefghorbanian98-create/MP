@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MATRIX = ROOT / "evidence" / "2026-11-27" / "BATCH-E" / "status-matrix.md"
-DEFAULT_TODO = ROOT / "docs" / "MuscleParadise" / "TODO-PWA-RELEASE-2026-11-23.fa.md"
+DEFAULT_TODO: Path | None = None
 DEFAULT_GATES = ROOT / "docs" / "MuscleParadise" / "GATES-INDEX.md"
 
 STATUSES = (
@@ -83,7 +83,7 @@ def _counts_line(text: str) -> str:
 
 def check(
     matrix: Path = DEFAULT_MATRIX,
-    todo: Path = DEFAULT_TODO,
+    todo: Path | None = DEFAULT_TODO,
     gates: Path = DEFAULT_GATES,
 ):
     """فهرست مشکلات؛ لیست خالی = سالم."""
@@ -151,7 +151,7 @@ def check(
             )
 
     # دو-طرفه با TODO
-    if todo.is_file():
+    if todo is not None and todo.is_file():
         todo_text = todo.read_text(encoding="utf-8")
         todo_ids = {
             ident

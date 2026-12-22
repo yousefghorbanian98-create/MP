@@ -5,6 +5,8 @@ import { fetchMe, fetchMemberMemberships, type MemberMembership } from "../lib/a
 import {
   formatMemberConstraints,
   formatMemberDateTime,
+  formatMemberGender,
+  formatMemberGoal,
   getMemberMembershipView,
   type MemberMembershipState,
 } from "../lib/memberAccount";
@@ -168,11 +170,11 @@ export function MemberAccount() {
           </div>
           <div>
             <dt className="text-xs text-ink-dim">هدف ثبت‌شده</dt>
-            <dd className="mt-1 text-sm">{profile.data.goal || "ثبت نشده"}</dd>
+            <dd className="mt-1 text-sm">{formatMemberGoal(profile.data.goal)}</dd>
           </div>
           <div>
             <dt className="text-xs text-ink-dim">جنسیت ثبت‌شده</dt>
-            <dd className="mt-1 text-sm">{profile.data.gender || "ثبت نشده"}</dd>
+            <dd className="mt-1 text-sm">{formatMemberGender(profile.data.gender)}</dd>
           </div>
           <div>
             <dt className="text-xs text-ink-dim">قد ثبت‌شده</dt>

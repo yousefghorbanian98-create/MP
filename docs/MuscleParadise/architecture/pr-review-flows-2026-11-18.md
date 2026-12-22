@@ -1,6 +1,6 @@
 # جریان‌های مؤثر PR شمارهٔ ۳ — بازبینی منبع
 
-**مبنای تاریخی بررسی:** commit `da73f2e81bd9e70b9ed395407481fe133a4ca731` نسبت به `5482930587ce18e14f136d78296542a2de5af091`. PR شمارهٔ ۳ سپس ادغام شد؛ اصلاح R1/R2 در پیگیری بعدی انجام شده است. [گزارش بازبینی تاریخی](../REPORT-PR-3-REVIEW-2026-11-18.md) و [هندآف جاری](../SESSION_HANDOFF.md) را با هم بخوانید. نمودارها تصویر کدند، نه گواه آمادگی مالی یا دستگاه؛ فلش‌های خط‌چین شرط‌های نیازمند اثبات را نشان می‌دهند.
+**مبنای تاریخی بررسی:** commit `da73f2e81bd9e70b9ed395407481fe133a4ca731` نسبت به `5482930587ce18e14f136d78296542a2de5af091`. PR شمارهٔ ۳ سپس ادغام شد؛ اصلاح R1/R2 در پیگیری بعدی انجام شده است. [گزارش بازبینی تاریخی](../PROJECT-TRUTH.md) و [هندآف جاری](../SESSION_HANDOFF.md) را با هم بخوانید. نمودارها تصویر کدند، نه گواه آمادگی مالی یا دستگاه؛ فلش‌های خط‌چین شرط‌های نیازمند اثبات را نشان می‌دهند.
 
 ## بازگشت وجه درگاهی موجود، نه کارت‌به‌کارت هدف
 
@@ -52,4 +52,4 @@ flowchart LR
   Main -. کلید معتبر و آزمون release و دستگاه .-> Release[انتشار بعدی]
 ```
 
-**پیگیری R2:** workflow دستی `format-qr` ابتدا فرمت و fingerprint فایل‌ها را ثبت می‌کند، سپس تست QR اجرا می‌شود و تنها بعد از موفقیت تست و تطبیق fingerprint می‌تواند همان فایل‌ها را commit/push کند. [تست مصنوعی failure/success و تغییر فایل](../../../mp-app/backend/tests/regression/test_qr_format_workflow.py)، [گزارش تاریخی](../REPORT-PR-3-REVIEW-2026-11-18.md) و [`client-format-fix.yml`](../../../.github/workflows/client-format-fix.yml) را ببینید.
+**پیگیری R2:** workflow دستی `format-qr` ابتدا فرمت و fingerprint فایل‌ها را ثبت می‌کند، سپس تست QR اجرا می‌شود و تنها بعد از موفقیت تست و تطبیق fingerprint می‌تواند همان فایل‌ها را commit/push کند. [تست مصنوعی failure/success و تغییر فایل](../../../mp-app/backend/tests/regression/test_qr_format_workflow.py)، [گزارش تاریخی](../PROJECT-TRUTH.md) و [`client-format-fix.yml`](../../../.github/workflows/client-format-fix.yml) را ببینید.

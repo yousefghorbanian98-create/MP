@@ -89,6 +89,6 @@
 
 - Supersedes: ندارد.
 - Superseded by: ندارد.
-- وابستگی/پیوند: QF-28 در [`TODO-2026-11-16.md`](../TODO-2026-11-16.md) (سیاست نگهداری)،
+- وابستگی/پیوند: QF-28 در [PROJECT-TRUTH](../PROJECT-TRUTH.md) (سیاست نگهداری)،
   [نقشهٔ ماژول‌ها](../architecture/module-map.md) (ماژول `privacy`)، [ADR-002](002-sqlite-with-postgres-migration.md)
-  (مسیر مهاجرت schema)، کارت `MEM-03/PWA-32` در [tracker انتشار PWA](../TODO-PWA-RELEASE-2026-11-23.fa.md).
+  (مسیر مهاجرت schema)، کارت `MEM-03/PWA-32` در [صف PWA در PROJECT-TRUTH](../PROJECT-TRUTH.md).

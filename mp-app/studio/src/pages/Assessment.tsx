@@ -4,6 +4,8 @@ import { SegmentalPanel } from "../components/SegmentalPanel";
 import { fetchJp7Trend } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
+import { StateView } from "../components/StateView";
+import { canSeePage, parseRole } from "../lib/roleNav";
 
 /**
  * ارزیابی — روند شاخص‌های بدنی عضو انتخاب‌شده.
@@ -15,12 +17,28 @@ import { useAppStore } from "../stores/appStore";
  * سطح صفحه صریح باشند؛ پنل یادآوری و سگمنتال حالت‌های خودشان را دارند.
  */
 export function Assessment() {
+  const role = parseRole();
+  const allowed = !role || canSeePage("assessment", role);
   const memberId = useAppStore((s) => s.selectedMemberId);
 
+  // قلاب‌ها باید قبل از هر بازگشت شرطی اجرا شوند (قاعدهٔ hook)؛ درخواست هم
+  // برای نقش غیرمجاز فرستاده نمی‌شود.
   const trend = useApi(
-    (s) => (memberId === null ? Promise.resolve(null) : fetchJp7Trend(memberId, undefined, s)),
-    [memberId],
+    (s) =>
+      !allowed || memberId === null
+        ? Promise.resolve(null)
+        : fetchJp7Trend(memberId, undefined, s),
+    [allowed, memberId],
   );
+
+  if (!allowed) {
+    return (
+      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+        ارزیابی برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
+        توضیح می‌دهد چرا صفحه خالی است.
+      </div>
+    );
+  }
 
   if (memberId === null) {
     return (
@@ -32,17 +50,18 @@ export function Assessment() {
 
   return (
     <div className="space-y-4">
-      {trend.loading && (
-        <p className="text-sm text-ink-dim" role="status">
-          در حال دریافت داده‌های ارزیابی…
-        </p>
-      )}
-      {trend.error && (
-        <p className="rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger" role="alert">
-          خطا در دریافت داده‌های ارزیابی — {trend.error}
-        </p>
-      )}
-      <Jp7TrendCard data={trend.data} needsSession={trend.needsSession} />
+      <StateView
+        loading={trend.loading}
+        empty={!trend.loading && !trend.error && trend.data == null}
+        emptyMessage="دادهٔ ارزیابی‌ای ثبت نشده — روندی نمایش داده نمی‌شود."
+        error={trend.error}
+        onRetry={trend.reload}
+        className="glass-card p-5"
+      >
+        {trend.data !== null && (
+          <Jp7TrendCard data={trend.data} needsSession={trend.needsSession} />
+        )}
+      </StateView>
       <SegmentalPanel />
       <RemindersPanel />
     </div>

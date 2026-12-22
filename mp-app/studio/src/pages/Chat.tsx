@@ -11,6 +11,10 @@ import {
 import { useAppStore } from "../stores/appStore";
 import { fa } from "../lib/useApi";
 import { toDate } from "../lib/clock";
+import { StateView } from "../components/StateView";
+import { canSeePage, parseRole } from "../lib/roleNav";
+import { Input, TextArea } from "../lib/antdShim";
+import { errorMessage } from "../lib/errors";
 
 /**
  * G8 — چت مربی–شاگرد.
@@ -30,6 +34,7 @@ function timeFa(iso: string | null): string {
 }
 
 export function Chat() {
+  const role = parseRole();
   const selectedMemberId = useAppStore((s) => s.selectedMemberId);
   const [conversations, setConversations] = useState<ChatConversation[]>([]);
   const [activeId, setActiveId] = useState<number | null>(null);
@@ -53,7 +58,7 @@ export function Chat() {
       setConversations(rows);
       setActiveId((cur) => cur ?? rows[0]?.id ?? null);
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     } finally {
       setLoading(false);
     }
@@ -69,7 +74,7 @@ export function Chat() {
       setMessages(data.messages);
       setUnread(data.unread_count);
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     }
   }, []);
 
@@ -101,7 +106,7 @@ export function Chat() {
       setActiveId(conv.id);
       setNotice("گفتگوی جدید ساخته شد.");
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     }
   }
 
@@ -118,7 +123,7 @@ export function Chat() {
       void loadConversations();
     } catch (e) {
       // متن پاک نمی‌شود — کاربر نباید چیزی را از دست بدهد
-      setError((e as Error).message);
+      setError(errorMessage(e));
     } finally {
       setSending(false);
     }
@@ -132,11 +137,19 @@ export function Chat() {
       setNotice(`${fa(res.marked_read)} پیام خوانده‌شده علامت خورد.`);
       await loadMessages(activeId);
     } catch (e) {
-      setError((e as Error).message);
+      setError(errorMessage(e));
     }
   }
 
   const active = conversations.find((c) => c.id === activeId) ?? null;
+
+  if (role && !canSeePage("chat", role)) {
+    return (
+      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+        چت برای نقش شما مجاز نیست.
+      </div>
+    );
+  }
 
   return (
     <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
@@ -149,7 +162,7 @@ export function Chat() {
         </div>
 
         <div className="flex gap-1">
-          <input
+          <Input
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="موضوع گفتگوی جدید"
@@ -160,14 +173,13 @@ export function Chat() {
           </button>
         </div>
 
-        {loading && <p className="text-xs text-ink-dim">در حال بارگذاری…</p>}
-        {!loading && conversations.length === 0 && (
-          <p className="rounded-lg bg-surface/50 p-3 text-xs text-ink-dim">
-            هیچ گفتگویی نیست. گفتگو با موضوع مشخص شروع می‌شود — گفتگوی خالی ساخته نمی‌شود.
-          </p>
-        )}
-
-        <div className="flex-1 space-y-1 overflow-auto">
+        <StateView
+          loading={loading}
+          empty={!loading && conversations.length === 0}
+          emptyMessage="هیچ گفتگویی نیست. گفتگو با موضوع مشخص شروع می‌شود — گفتگوی خالی ساخته نمی‌شود."
+          className="flex-1"
+        >
+        <div className="space-y-1 overflow-auto">
           {conversations.map((c) => (
             <button
               key={c.id}
@@ -189,6 +201,7 @@ export function Chat() {
             </button>
           ))}
         </div>
+        </StateView>
       </aside>
 
       <section className="glass-card flex max-h-[36rem] flex-col gap-3 p-4">
@@ -245,7 +258,7 @@ export function Chat() {
             </div>
 
             <div className="flex gap-2 border-t border-white/10 pt-2">
-              <textarea
+              <TextArea
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={(e) => {

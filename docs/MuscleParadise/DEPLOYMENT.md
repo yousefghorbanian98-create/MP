@@ -39,7 +39,7 @@ cp ../backend/.env.example .env
 | `MP_BIOMETRIC_KEY` | Base64 از دقیقاً ۳۲ بایت تصادفی، مجزا از کلید JWT |
 | `MP_CORS_ORIGINS` | فهرست originهای واقعی HTTPS، با کاما جداشده؛ نه localhost و نه `*` |
 | `MP_SMS_PROVIDER` | `webmagfa` یا `kavenegar`، به‌همراه URL HTTPS و credentialهای همان provider؛ `dev` مجاز نیست |
-| `MP_PAYMENT_GATEWAY` | `zarinpal`، شناسهٔ پذیرندهٔ واقعی و `MP_PAYMENT_SANDBOX=false` |
+| `MP_PAYMENT_GATEWAY` | `manual` (کارت‌به‌کارت؛ انتشار اول). در کد فعلی `mock`/`sandbox` فقط برای توسعه‌اند و در production رد می‌شوند؛ `zarinpal` تا افزودن پشتیبانی config معتبر نیست. |
 | `MP_COMPOSE_SUBNET`, `MP_BACKEND_IP`, `MP_STUDIO_IP`, `MP_CADDY_IP` | پیش‌فرض شبکهٔ پروژه `172.30.0.0/24` است: backend=`172.30.0.2`، Studio=`172.30.0.3`، Caddy=`172.30.0.4`. اگر با route/VPN میزبان تداخل دارد، subnet و IPهای استفاده‌شده را با هم عوض کنید و `MP_TRUSTED_PROXIES` را نیز به peer جدید تغییر دهید. |
 | `MP_TRUSTED_PROXIES` | **الزامی در production** — فقط IP همتای مستقیم backend: `172.30.0.3` (Nginx/Studio در `deploy`) یا `172.30.0.4` (Caddy در `infra`). این IPها در Compose ثابت‌اند؛ از CIDR گسترده یا `*` استفاده نکنید. Uvicorn فقط از همان peer، `X-Forwarded-For` را می‌پذیرد (`scripts/uvicorn_proxy_flags.sh`). |
 | `STUDIO_TRUSTED_PROXY` | در `deploy` الزامی: IP/CIDR پروکسی TLS بیرونی، همان‌طور که از داخل کانتینر Studio دیده می‌شود. Nginx فقط XFF همان همتا را از طریق `real_ip` می‌پذیرد و سپس IP پالایش‌شده را به backend می‌فرستد. در `infra` API از Caddy مستقیم به backend می‌رود و این مقدار به‌طور پیش‌فرض loopback است. |

@@ -33,4 +33,4 @@ brand/scripts/sync-brand-to-tokens.cjs        brand/scripts/validate-asset.cjs
 
 ## نه چیزی نصب شد، نه چیزی اجرا
 
-این اسکریپت‌ها در `package.json`، CI یا کد محصول **نیستند**. صحت نحوی‌شان با `node --check` تأیید شده است، نه بیشتر. اگر مالک خواست از `generate-tokens.cjs` برای تولید توکن استفاده شود، تصمیم `D-3` در [TODO-HANDOFF-DELTA](../../MuscleParadise/TODO-HANDOFF-DELTA-2026-11-27.md) است.
+این اسکریپت‌ها در `package.json`، CI یا کد محصول **نیستند**. صحت نحوی‌شان با `node --check` تأیید شده است، نه بیشتر. اگر مالک خواست از `generate-tokens.cjs` برای تولید توکن استفاده شود، تصمیم `D-3` در تاریخچهٔ git است (سند قدیمی حذف شد).

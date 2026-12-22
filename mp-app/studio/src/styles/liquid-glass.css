@@ -25,6 +25,22 @@
   --m-accent: #6d28d9;
   --m-accent-soft: rgba(124, 58, 237, 0.13);
   --m-danger: #b3123f;
+  /* رنگ‌های پوستهٔ روشن عضو — برای حذف hex درون‌خطی از JSX (F1-03). */
+  --m-soft: #67676f;
+  --m-accent-light: #d8b4fe;
+  --m-accent-pale: #f5f1ff;
+  --m-accent-gray: #b9b2cc;
+  --m-accent-muted: #a79fc0;
+  --m-warning-bg: #fff3d1;
+  --m-warning-text: #6f4a00;
+  --m-danger-bg: #fde8ef;
+  --m-danger-text: #a30f3a;
+  --m-hover-bg: #f3f2f6;
+  --m-muted-text: #6f6f7c;
+  --m-subtle: #8a8a95;
+  --m-avatar-from: #efe9fe;
+  --m-avatar-to: #dbeafe;
+  --m-avatar-icon: #7c3aed;
 
   --lg-radius: 26px;
   --lg-blur: 22px;
@@ -349,7 +365,6 @@ body:has(.mp-app) {
   color: var(--m-danger);
 }
 .mp-app .text-warning,
-.mp-app .text-amber-200,
 .mp-app .text-gold {
   color: #6f4a00;
 }

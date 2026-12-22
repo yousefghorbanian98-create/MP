@@ -18,6 +18,34 @@ const constraintLabels: Record<string, string> = {
   pregnancy: "بارداری",
 };
 
+// برچسب فارسی مقادیر ثابت سرور؛ مقدار ناشناخته عیناً نمایش داده می‌شود (بدون حدس).
+const goalLabels: Record<string, string> = {
+  hypertrophy: "حجم عضلانی",
+  fat_loss: "کاهش چربی",
+  strength: "قدرت",
+  fitness: "آمادگی جسمانی",
+};
+
+const genderLabels: Record<string, string> = {
+  male: "آقا",
+  female: "بانو",
+  unknown: "نامشخص",
+};
+
+/** برچسب فارسی هدف تمرین؛ ناشناخته → همان مقدار سرور. */
+export function formatMemberGoal(value: string): string {
+  const raw = value.trim();
+  if (!raw) return "ثبت نشده";
+  return goalLabels[raw] ?? raw;
+}
+
+/** برچسب فارسی جنسیت؛ ناشناخته → همان مقدار سرور. */
+export function formatMemberGender(value: string): string {
+  const raw = value.trim();
+  if (!raw) return "ثبت نشده";
+  return genderLabels[raw] ?? raw;
+}
+
 /** Backend membership datetimes are UTC; SQLite may serialize UTC without a trailing Z. */
 function parseBackendInstant(value: string): Date {
   const isIsoDateTime = /^\d{4}-\d{2}-\d{2}T/.test(value);

@@ -4,7 +4,11 @@
  * چرا از `App.tsx` جدا شد (۲۰۲۶-۱۲-۱۲): صفحهٔ عضو و صفحهٔ ورود به این پوسته
  * نیازی ندارند. وقتی همه‌چیز در یک ماژول بود، باندل ورودی `vendor-antd`
  * (۳۰۴KB gzip) و `vendor-motion` را همیشه دانلود می‌کرد و LCP صفحهٔ عضو در CI
- * ۴.۰s شد. این فایل تنبل (lazy) بارگذاری می‌شود، پس مسیر عضو آن را نمی‌گیرد.
+ * ۴٫۰s شد. این فایل تنبل (lazy) بارگذاری می‌شود، پس مسیر عضو آن را نمی‌گیرد.
+ *
+ * بازطراحی ۲۰۲۶-۱۲-۱۹: لایهٔ پس‌زمینهٔ شفق‌دار، ریل چسبان ۲۵۶px، محتوای
+ * هم‌عرض با `max-w-[1440px]` و سربرگ تازهٔ TopBar. منطق مسیر/نقش/حرکت تغییر
+ * نکرده است.
  */
 import { lazy, Suspense, type ComponentType } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -20,6 +24,7 @@ const CheckIn = lazy(() => import("../pages/CheckIn").then((m) => ({ default: m.
 const Classes = lazy(() => import("../pages/Classes").then((m) => ({ default: m.Classes })));
 const Finance = lazy(() => import("../pages/Finance").then((m) => ({ default: m.Finance })));
 const Expenses = lazy(() => import("../pages/Expenses").then((m) => ({ default: m.Expenses })));
+const History = lazy(() => import("../pages/History").then((m) => ({ default: m.History })));
 const Analytics = lazy(() => import("../pages/Analytics").then((m) => ({ default: m.Analytics })));
 const Dashboard = lazy(() => import("../pages/Dashboard").then((m) => ({ default: m.Dashboard })));
 const Members = lazy(() => import("../pages/Members").then((m) => ({ default: m.Members })));
@@ -29,6 +34,7 @@ const Nutrition = lazy(() => import("../pages/Nutrition").then((m) => ({ default
 const Programs = lazy(() => import("../pages/Programs").then((m) => ({ default: m.Programs })));
 const Settings = lazy(() => import("../pages/Settings").then((m) => ({ default: m.Settings })));
 const Shop = lazy(() => import("../pages/Shop").then((m) => ({ default: m.Shop })));
+const ControlCenter = lazy(() => import("../pages/ControlCenter").then((m) => ({ default: m.ControlCenter })));
 
 const pages: Record<PageId, ComponentType> = {
   dashboard: Dashboard,
@@ -41,16 +47,27 @@ const pages: Record<PageId, ComponentType> = {
   classes: Classes,
   finance: Finance,
   expenses: Expenses,
+  history: History,
   analytics: Analytics,
   settings: Settings,
   shop: Shop,
+  control: ControlCenter,
 };
 
 function PagePending() {
   // ارتفاع رزرو می‌شود تا آمدن چانک صفحه، محتوا را جابه‌جا نکند (CLS).
   return (
-    <div role="status" className="min-h-[60vh] animate-pulse rounded-2xl bg-white/5 p-6 text-sm text-ink-dim">
-      در حال بارگذاری صفحه…
+    <div role="status" className="surface-card min-h-[60vh] p-6">
+      <div className="skeleton h-8 w-40" />
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="surface-inset h-24 p-4">
+            <div className="skeleton h-3 w-20" />
+            <div className="skeleton mt-3 h-6 w-24" />
+          </div>
+        ))}
+      </div>
+      <p className="mt-5 text-sm text-ink-dim">در حال بارگذاری صفحه…</p>
     </div>
   );
 }
@@ -61,10 +78,12 @@ export function StaffShell({ page, role }: { page: PageId; role: Role }) {
   const pageAllowed = canSeePage(page, role);
 
   return (
-    <div dir="rtl" className="flex min-h-screen flex-col gap-6 p-6 lg:flex-row">
-        {/* پوسته تا `lg` عمودی می‌شود: سایدبار ثابت ۲۲۴px در ۳۹۰px صفحه را سرریز می‌کرد. */}
+    <div dir="rtl" className="relative min-h-screen">
+      <div aria-hidden="true" className="mp-shell-bg pointer-events-none fixed inset-0 -z-10" />
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 p-4 sm:p-6 lg:flex-row lg:gap-8 lg:p-8">
+        {/* پوسته تا `lg` عمودی می‌شود: ریل ۲۵۶px در ۳۹۰px صفحه را سرریز می‌کرد. */}
         <Sidebar />
-        <main className="min-w-0 flex-1">
+        <main className="relative min-w-0 flex-1 pb-4">
           <TopBar />
           <AnimatePresence mode="wait">
             <motion.div
@@ -81,7 +100,7 @@ export function StaffShell({ page, role }: { page: PageId; role: Role }) {
                   <Page />
                 </Suspense>
               ) : (
-                <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+                <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
                   دسترسی به این صفحه برای نقش جاری مجاز نیست.
                 </div>
               )}
@@ -94,5 +113,6 @@ export function StaffShell({ page, role }: { page: PageId; role: Role }) {
           </footer>
         </main>
       </div>
+    </div>
   );
 }

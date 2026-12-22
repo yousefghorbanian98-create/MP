@@ -15,7 +15,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
-import { SkeletonCards, toast } from "../components/Feedback";
+import { toast } from "../components/Feedback";
+import { StateView } from "../components/StateView";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { fa } from "../lib/useApi";
 import {
@@ -50,13 +51,14 @@ import {
   type OrderReceipt,
 } from "../lib/api";
 
-import { roleFromToken } from "../lib/roleNav";
+import { canSeePage, parseRole } from "../lib/roleNav";
 import { parseRialOrThrow } from "../lib/money";
 
 /** InputNumber با stringMode مقدار رشته‌ای می‌دهد؛ stateها رشته‌ای می‌مانند. */
 const asText = (value: string | number | null | undefined): string =>
   value === null || value === undefined ? "" : String(value);
 import { Input, InputNumber, Modal, Select } from "../lib/antdShim";
+import { errorMessage } from "../lib/errors";
 
 const rial = (n: number) => `${fa(n)} ریال`;
 
@@ -65,7 +67,7 @@ type Tab = "store" | "cart" | "orders" | "manage" | "requests";
 export function Shop() {
   const motionPreset = useMotionPreset();
   // M60/R3: منبع حقیقت مشترک (lib/roleNav) — قبلاً هر صفحه نسخهٔ خودش را داشت.
-  const role = roleFromToken();
+  const role = parseRole();
   const isOwner = role === "super_admin";
   const isAdmin = isOwner || role === "admin";
 
@@ -78,6 +80,7 @@ export function Shop() {
   const [prices, setPrices] = useState<PriceRow[]>([]);
   const [requests, setRequests] = useState<ChangeRequest[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [filter, setFilter] = useState<string>("");
   const [search, setSearch] = useState("");
   const [confirmCheckout, setConfirmCheckout] = useState(false);
@@ -89,6 +92,7 @@ export function Shop() {
 
   const reload = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     const results = await Promise.allSettled([
       fetchShopProducts(filter ? { category: filter } : {}),
       fetchShopCategories(),
@@ -101,6 +105,7 @@ export function Shop() {
     ]);
     const [p, c, k, o, g, pr, rq, st] = results;
     if (p.status === "fulfilled") setProducts(p.value);
+    else setLoadError(errorMessage(p.reason, "دریافت محصولات ناموفق"));
     if (c.status === "fulfilled") setCategories(c.value);
     if (k.status === "fulfilled") setCart(k.value);
     if (o.status === "fulfilled") setOrders(o.value);
@@ -110,7 +115,7 @@ export function Shop() {
     if (st.status === "fulfilled") setShopStatus(st.value);
     const failed = results.find((r) => r.status === "rejected");
     if (failed && failed.status === "rejected") {
-      const msg = failed.reason instanceof Error ? failed.reason.message : "دریافت داده ناموفق";
+      const msg = errorMessage(failed.reason, "دریافت داده ناموفق");
       toast.error(msg);
     }
     setLoading(false);
@@ -131,12 +136,20 @@ export function Shop() {
     [products, search],
   );
 
+  if (role && !canSeePage("shop", role)) {
+    return (
+      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+        فروشگاه برای نقش شما مجاز نیست.
+      </div>
+    );
+  }
+
   const act = async (fn: () => Promise<void>, okMessage?: string) => {
     try {
       await fn();
       if (okMessage) toast.success(okMessage);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "عملیات ناموفق بود");
+      toast.error(errorMessage(e, "عملیات ناموفق بود"));
     }
   };
 
@@ -187,6 +200,13 @@ export function Shop() {
         </div>
       </header>
 
+      <StateView
+        loading={loading}
+        error={loadError}
+        empty={false}
+        onRetry={() => void reload()}
+        className="space-y-5"
+      >
       {shopStatus && !purchaseOpen && (
         <div className="glass-card space-y-1 p-4 text-sm" role="status">
           <p className="font-bold">خرید درون‌برنامه‌ای بسته است</p>
@@ -200,9 +220,7 @@ export function Shop() {
         </div>
       )}
 
-      {loading && <SkeletonCards count={3} />}
-
-      {!loading && tab === "store" && (
+      {tab === "store" && (
         <section className="space-y-4">
           <div className="flex flex-wrap gap-2">
             <Input
@@ -350,7 +368,7 @@ export function Shop() {
         )}
       </Modal>
 
-      {!loading && tab === "cart" && (
+      {tab === "cart" && (
         <section className="glass-card space-y-4 p-5">
           {!cart || cart.count === 0 ? (
             <p className="text-sm text-ink-dim">سبد خالی است.</p>
@@ -424,7 +442,7 @@ export function Shop() {
         </section>
       )}
 
-      {!loading && tab === "orders" && (
+      {tab === "orders" && (
         <section className="space-y-3">
           {orders.length === 0 ? (
             <p className="text-sm text-ink-dim">سفارشی ثبت نشده است.</p>
@@ -474,7 +492,7 @@ export function Shop() {
         </section>
       )}
 
-      {!loading && tab === "manage" && isOwner && (
+      {tab === "manage" && isOwner && (
         <OwnerConsole
           categories={categories}
           products={products}
@@ -484,7 +502,7 @@ export function Shop() {
         />
       )}
 
-      {!loading && tab === "requests" && isAdmin && (
+      {tab === "requests" && isAdmin && (
         <section className="space-y-3">
           <AdminRequestForm categories={categories} products={products} onDone={reload} />
           {requests.length === 0 ? (
@@ -560,6 +578,7 @@ export function Shop() {
           });
         }}
       />
+      </StateView>
     </div>
   );
 }
@@ -605,7 +624,7 @@ function OwnerConsole({
       toast.success(msg);
       await onDone();
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "عملیات ناموفق");
+      toast.error(errorMessage(e, "عملیات ناموفق"));
     }
   };
 
@@ -789,7 +808,7 @@ function AdminRequestForm({
             toast.success("درخواست ثبت شد — منتظر تأیید مالک");
             await onDone();
           } catch (err) {
-            toast.error(err instanceof Error ? err.message : "ثبت درخواست ناموفق");
+            toast.error(errorMessage(err, "ثبت درخواست ناموفق"));
           }
         })();
       }}

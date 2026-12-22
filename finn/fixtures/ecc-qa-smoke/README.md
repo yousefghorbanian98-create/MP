@@ -12,4 +12,4 @@ TRIAL_VARIANT=unsafe_policy python3 -m unittest -v trial_tests
 TRIAL_VARIANT=safe_fixture python3 -m unittest -v trial_tests
 ```
 
-`contract.json` یک OpenAPI ساختگی دو عملیات است؛ بررسی REA فقط مسیرهای inline را inventory می‌کند و وجود security policy، تأیید بانک، استقلال QA یا اتصال UI/API/DB واقعی را اثبات نمی‌کند. شرح و محدودیت اجرای آزمایشی در [گزارش](../../../docs/MuscleParadise/REPORT-ECC-QA-TRIAL-2026-11-18.md) است.
+`contract.json` یک OpenAPI ساختگی دو عملیات است؛ بررسی REA فقط مسیرهای inline را inventory می‌کند و وجود security policy، تأیید بانک، استقلال QA یا اتصال UI/API/DB واقعی را اثبات نمی‌کند. شرح و محدودیت اجرای آزمایشی در گزارش تاریخی ۲۰۲۶-۱۱-۱۸ آمده بود (سند حذف شد؛ تاریخچه در git).

@@ -6,7 +6,9 @@ import { LedgerPanel } from "../components/LedgerPanel";
 import { ReceiptQueue } from "../components/ReceiptQueue";
 import { latinDecimal, toLatinDigits } from "../lib/digits";
 import { PeriodReportPanel } from "../components/PeriodReportPanel";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Input } from "../lib/antdShim";
+import { useMountEffect } from "../lib/useMountEffect";
 import {
   fetchCommission,
   fetchFinanceSummary,
@@ -16,9 +18,9 @@ import {
 } from "../lib/api";
 import { useMotionPreset } from "../lib/motion";
 import { canSeePage, parseRole } from "../lib/roleNav";
+import { StateView } from "../components/StateView";
 import { fa } from "../lib/useApi";
-
-const fmt = (n: number) => fa(n);
+import { errorMessage } from "../lib/errors";
 
 /**
  * مالی — خلاصه، کمیسیون مربی، خروجی CSV (M27/باز-۴).
@@ -36,11 +38,14 @@ export function Finance() {
   // سرور است. منطق: پنهان‌کردن صفحه بر پایهٔ حدس، کاربر را قفل می‌کند؛
   // سرور همچنان ۴۰۳ می‌دهد و پیامش نمایش داده می‌شود.
   const role = parseRole();
+  const canExport = role === null || role === "admin" || role === "super_admin";
   const motionPreset = useMotionPreset();
   const [coachId, setCoachId] = useState("");
   const [rate, setRate] = useState("10");
   const [commission, setCommission] = useState<CommissionResult | null>(null);
   const [summary, setSummary] = useState<FinanceSummary | null>(null);
+  const [summaryError, setSummaryError] = useState("");
+  const [summaryLoading, setSummaryLoading] = useState(true);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -50,23 +55,31 @@ export function Finance() {
     try {
       await fn();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "خطای ناشناخته");
+      setError(errorMessage(e, "خطای ناشناخته"));
     } finally {
       setBusy(false);
     }
   };
 
-  const fetchSummary = () =>
-    call(async () => {
+  const fetchSummary = async () => {
+    setSummaryError("");
+    setBusy(true);
+    setSummaryLoading(true);
+    try {
       setSummary(await fetchFinanceSummary());
-    });
+    } catch (e) {
+      setSummaryError(errorMessage(e, "خطای ناشناخته"));
+    } finally {
+      setBusy(false);
+      setSummaryLoading(false);
+    }
+  };
 
   // خلاصه هنگام باز شدن صفحه بارگذاری می‌شود — صفحهٔ مالی نباید تا کلیک
   // کاربر خالی بماند و «خراب» به نظر برسد.
-  useEffect(() => {
+  useMountEffect(() => {
     void fetchSummary();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  });
 
   const calculateCommission = () =>
     call(async () => {
@@ -108,26 +121,36 @@ export function Finance() {
           <button onClick={fetchSummary} disabled={busy} className="focus-ring rounded-xl bg-primary px-4 py-2 text-sm text-bg transition-transform hover:scale-[1.02] active:scale-95 motion-reduce:hover:transform-none motion-reduce:active:transform-none">
             خلاصهٔ مالی
           </button>
-          <button onClick={downloadCsv} disabled={busy} className="focus-ring rounded-xl border border-primary/40 px-4 py-2 text-sm text-primary-light transition-colors hover:bg-primary/10">
-            دانلود CSV حسابداری
-          </button>
+          {canExport && (
+            <button onClick={downloadCsv} disabled={busy} className="focus-ring rounded-xl border border-primary/40 px-4 py-2 text-sm text-primary-light transition-colors hover:bg-primary/10">
+              دانلود CSV حسابداری
+            </button>
+          )}
         </div>
-        {summary && (
-          <motion.div {...motionPreset.rise} className="grid grid-cols-3 gap-3 text-center">
+        <StateView
+          loading={summaryLoading}
+          error={summaryError || null}
+          empty={!summaryLoading && !summaryError && !summary}
+          emptyMessage="هیچ گزارش مالی ثبت نشده — دادهٔ نمایشی ساخته نمی‌شود."
+          onRetry={fetchSummary}
+        >
+          {summary && (
+            <motion.div {...motionPreset.rise} className="grid grid-cols-3 gap-3 text-center">
             <div className="rounded-xl bg-primary/10 p-3">
               <p className="text-xs text-ink-dim">پرداخت‌شده (ریال)</p>
-              <p className="text-lg font-bold">{fmt(summary.total_paid_rial)}</p>
+              <p className="text-lg font-bold">{fa(summary.total_paid_rial)}</p>
             </div>
             <div className="rounded-xl bg-primary/10 p-3">
               <p className="text-xs text-ink-dim">در انتظار (ریال)</p>
-              <p className="text-lg font-bold">{fmt(summary.total_pending_rial)}</p>
+              <p className="text-lg font-bold">{fa(summary.total_pending_rial)}</p>
             </div>
             <div className="rounded-xl bg-primary/10 p-3">
               <p className="text-xs text-ink-dim">تعداد پرداخت موفق</p>
-              <p className="text-lg font-bold">{fmt(summary.paid_count)}</p>
+              <p className="text-lg font-bold">{fa(summary.paid_count)}</p>
             </div>
           </motion.div>
-        )}
+          )}
+        </StateView>
       </div>
 
       <PaymentPanel />
@@ -146,19 +169,19 @@ export function Finance() {
       <div className="glass-card space-y-4 p-5">
         <h2 className="text-sm font-bold">کمیسیون مربی</h2>
         <div className="flex flex-wrap items-center gap-3">
-          <input
+          <Input
             value={coachId}
             onChange={(e) => setCoachId(toLatinDigits(e.target.value))}
             placeholder="شناسهٔ مربی"
             inputMode="numeric"
-            className="focus-ring w-36 rounded-xl border border-primary/30 bg-transparent px-3 py-2 text-sm"
+            className="focus-ring !w-36"
           />
-          <input
+          <Input
             value={rate}
             onChange={(e) => setRate(latinDecimal(e.target.value))}
             placeholder="درصد"
             inputMode="decimal"
-            className="focus-ring w-24 rounded-xl border border-primary/30 bg-transparent px-3 py-2 text-sm"
+            className="focus-ring !w-24"
           />
           <button onClick={calculateCommission} disabled={busy} className="focus-ring rounded-xl bg-primary px-4 py-2 text-sm text-bg transition-transform hover:scale-[1.02] active:scale-95 motion-reduce:hover:transform-none motion-reduce:active:transform-none">
             محاسبه
@@ -167,14 +190,14 @@ export function Finance() {
         {commission && (
           <motion.div {...motionPreset.rise} className="rounded-xl bg-primary/10 p-4 text-sm leading-7">
             <p>مربی: <b>{commission.coach_name}</b> (#{commission.coach_id})</p>
-            <p>پرداخت‌های منتسب: <b>{fmt(commission.attributed_payments_rial)}</b> ریال</p>
-            <p>کمیسیون {fmt(commission.rate * 100)}٪: <b className="text-primary-light">{fmt(commission.commission_rial)}</b> ریال</p>
+            <p>پرداخت‌های منتسب: <b>{fa(commission.attributed_payments_rial)}</b> ریال</p>
+            <p>کمیسیون {fa(commission.rate * 100)}٪: <b className="text-primary-light">{fa(commission.commission_rial)}</b> ریال</p>
           </motion.div>
         )}
       </div>
 
       {error && (
-        <motion.p {...motionPreset.fade} className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2 text-sm text-red-400">
+        <motion.p {...motionPreset.fade} className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-2 text-sm text-danger">
           <WarningOutlined aria-hidden className="ml-1" /> {error}
         </motion.p>
       )}

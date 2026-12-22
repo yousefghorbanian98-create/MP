@@ -5,6 +5,7 @@ import { latinDecimal } from "../lib/digits";
 import { fa, useApi } from "../lib/useApi";
 import { JalaliDateField } from "./ui/JalaliDateField";
 import { today } from "../lib/clock";
+import { errorMessage } from "../lib/errors";
 
 /**
  * G3 — تخمین TDEE واقعی و پیشنهاد اصلاح کالری.
@@ -22,7 +23,7 @@ const confidenceMap: Record<string, { label: string; cls: string }> = {
 
 const actionMap: Record<string, { label: string; cls: string }> = {
   increase: { label: "افزایش کالری", cls: "text-success-soft" },
-  decrease: { label: "کاهش کالری", cls: "text-rose-300" },
+  decrease: { label: "کاهش کالری", cls: "text-danger" },
   keep: { label: "بدون تغییر", cls: "text-ink" },
   none: { label: "پیشنهادی نیست", cls: "text-ink-dim" },
 };
@@ -58,7 +59,7 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
         reload();
       }
     } catch (e) {
-      setErr((e as Error).message);
+      setErr(errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -132,7 +133,7 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
           <p className="text-[11px] text-ink-dim">{est.reason}</p>
 
           {trend?.notes && trend.notes.length > 0 && (
-            <ul className="space-y-1 text-[11px] text-amber-300">
+            <ul className="space-y-1 text-[11px] text-warning">
               {trend.notes.map((n) => (
                 <li key={n} className="inline-flex items-center gap-1"><WarningOutlined aria-hidden /> {n}</li>
               ))}
@@ -150,7 +151,7 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
                     {sug.suggested_target_kcal}
                   </span>
                 )}
-                {sug.capped && <span className="ml-2 text-[10px] text-amber-300">(سقف ۱۵٪)</span>}
+                {sug.capped && <span className="ml-2 text-[10px] text-warning">(سقف ۱۵٪)</span>}
               </p>
               <p className="mt-1 text-[11px] text-ink-dim">{sug.reason}</p>
             </div>
@@ -172,7 +173,7 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
       <div className="border-t border-white/10 pt-3">
         {msg && <p className="mb-2 text-xs text-success-soft">{msg}</p>}
         {err && (
-          <p className="mb-2 rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-300" role="alert">
+          <p className="mb-2 rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger" role="alert">
             {err}
           </p>
         )}

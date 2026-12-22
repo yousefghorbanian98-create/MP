@@ -7,6 +7,7 @@ import {
   verifyOldPhoneChange,
   type SessionGuard,
 } from "../lib/session";
+import { errorMessage } from "../lib/errors";
 
 interface PhoneChangeDialogProps {
   currentPhone?: string;
@@ -91,7 +92,7 @@ export function PhoneChangeDialog({
         await onCompleted(result.phone, guard);
       }
     } catch (caught) {
-      setError((caught as Error).message ?? String(caught));
+      setError(errorMessage(caught) ?? String(caught));
     } finally {
       setBusy(false);
     }

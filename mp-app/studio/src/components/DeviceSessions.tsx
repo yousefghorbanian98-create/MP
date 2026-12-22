@@ -17,6 +17,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AuthError, fetchSessions, revokeSession, type DeviceSession } from "../lib/api";
 import { formatShopDateTimeOr } from "../lib/format";
+import { errorMessage } from "../lib/errors";
 
 /** تاریخ‌ها مثل بقیهٔ پوستهٔ عضو به تقویم فارسی و وقت تهران می‌آیند. */
 function stamp(iso: string | null): string {
@@ -43,7 +44,7 @@ export function DeviceSessions() {
         setNeedsSession(true);
         setSessions([]);
       }
-      setError(err instanceof Error ? err.message : "دریافت دستگاه‌ها ناموفق بود");
+      setError(errorMessage(err, "دریافت دستگاه‌ها ناموفق بود"));
     } finally {
       setLoading(false);
     }
@@ -60,7 +61,7 @@ export function DeviceSessions() {
       await revokeSession(row.id);
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "ابطال نشست ناموفق بود");
+      setError(errorMessage(err, "ابطال نشست ناموفق بود"));
     } finally {
       setBusyId(null);
     }
@@ -84,13 +85,13 @@ export function DeviceSessions() {
       </p>
 
       {needsSession && (
-        <p className="mt-3 rounded-xl border border-amber-500/30 p-3 text-xs text-amber-300">
+        <p className="mt-3 rounded-xl border border-warning/30 p-3 text-xs text-warning">
           نشست معتبر نیست؛ با کد یک‌بارمصرف دوباره وارد شوید.
         </p>
       )}
 
       {error && (
-        <p role="alert" className="mt-3 rounded-xl border border-rose-500/30 p-3 text-xs text-rose-300">
+        <p role="alert" className="mt-3 rounded-xl border border-danger/30 p-3 text-xs text-danger">
           {error}
         </p>
       )}

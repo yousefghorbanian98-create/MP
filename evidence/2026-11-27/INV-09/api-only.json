@@ -1,24 +1,6 @@
 {
   "rows": [
     {
-      "category": "ops-endpoint",
-      "method": "GET",
-      "path": "/api/v1/admin/profile",
-      "why": "پروفایل استقرار (small/chain) برای مالک است و هیچ صفحه‌ای آن را صدا نمی‌زند؛ ابزار عملیاتی/تشخیصی است، نه قابلیت کاربر."
-    },
-    {
-      "category": "ops-endpoint",
-      "method": "GET",
-      "path": "/api/v1/admin/retention",
-      "why": "job نگهداشت/پاک‌سازی داده؛ ابزار عملیاتی است و هیچ صفحه‌ای آن را صدا نمی‌زند."
-    },
-    {
-      "category": "ops-endpoint",
-      "method": "POST",
-      "path": "/api/v1/admin/retention/run",
-      "why": "اجرای دستی job نگهداشت داده؛ از داشبورد اجرا نمی‌شود و فقط ابزار/CI صدایش می‌زند."
-    },
-    {
       "category": "no-client-callsite",
       "method": "DELETE",
       "path": "/api/v1/admin/users/{user_id}/role",

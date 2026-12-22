@@ -6,7 +6,7 @@
 - فایل: `docs/MuscleParadise/handoff/fitness-handoff-2026-11-11.zip` (SHA-256: `f8113944fb2c60a6bfcfa3d1df0458538802954ab8eda6215e68c8ad78441e0e`)
 - بازدریافت (در صورت نیاز):
   `gh api -H "Accept: application/vnd.github.raw" "repos/yousefghorbanian98-create/Cutting-Edge-Studio./contents/delivery/fitness-handoff-2026-11-11.zip?ref=68f8454bf093e89c01bee0675765d0289b6ae5d1" > fitness-handoff.zip`
-- تحلیل کامل: `docs/MuscleParadise/HANDOFF-ANALYSIS-2026-11-14.md` (VERIFY.py = PASSED)
+- تحلیل کامل اولیه در تاریخچهٔ git است (سند قدیمی حذف شد؛ VERIFY.py = PASSED)
 
 ## ۲. semgrep (اسکن امنیتی) — venv جدا (درس: نصب روی venv محصول ممنوع)
 ```bash
@@ -52,7 +52,7 @@ cd mp-app/studio && npx vitest run && npm run lint 2>/dev/null || true          
 2. توسعه در **یک** شاخهٔ کوتاه‌عمر از `main` انجام می‌شود؛ هم‌زمان بیش از یک شاخهٔ فعال نگه نمی‌داریم.
 3. پایان کار: PR → CI سبز روی همان SHA → merge → **همان لحظه حذف شاخه**.
 4. شاخهٔ مرج‌شده یا بی‌کامیت یکتا («خالی») حذف می‌شود؛ شاخهٔ دارای کار یکتا هرگز پاک نمی‌شود.
-5. هر چیزی که فقط ارزش مرجع دارد (نه ادامهٔ کار) → **تگ آرشیو** و حذف شاخه؛ الگویش: [BRANCH-CONSOLIDATION-2026-11-20](BRANCH-CONSOLIDATION-2026-11-20.md).
+5. هر چیزی که فقط ارزش مرجع دارد (نه ادامهٔ کار) → **تگ آرشیو** و حذف شاخه؛ الگویش: [PROJECT-TRUTH](PROJECT-TRUTH.md).
 
 چک‌های عملی:
 

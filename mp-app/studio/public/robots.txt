@@ -1,0 +1,8 @@
+# Muscle Paradise — لندینگ عمومی (/ و /login) قابل ایندکس است؛
+# مسیرهای عضو/کارکنان و API برای خزنده‌ها بسته‌اند.
+User-agent: *
+Allow: /$
+Allow: /login
+Disallow: /staff/
+Disallow: /member/
+Disallow: /api/

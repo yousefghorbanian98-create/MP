@@ -1,0 +1,11 @@
+INV-01 — sanitized workspace snapshot (round 2026-12-21)
+Snapshot date: 2026-12-21 UTC
+Command: git status --porcelain=v1 (counts only; no path or content printed)
+branch=freebuff/c97621d2232973110ae83d6c
+HEAD=03da64c4168d503a69f2b0e74397fd08d90e531d
+tracked_changed_records=0
+staged_records=0
+untracked_records=0
+git_version=git version 2.43.0
+python_version=3.12.3
+note=current snapshot for branch freebuff/c97621d2232973110ae83d6c after tool audit fixes.

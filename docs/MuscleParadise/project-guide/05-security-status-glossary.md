@@ -1,6 +1,6 @@
 # ۵. امنیت، وضعیت اثبات‌ها و واژه‌نامه
 
-[بازگشت به راهنما](README.md) · [Backend/API](02-backend-and-data.md) · [Release checklist](../RELEASE-CHECKLIST.md) · [TODO مالک/محصول](../TODO-CLOUD-FINANCE-ACCESS.md)
+[بازگشت به راهنما](README.md) · [Backend/API](02-backend-and-data.md) · [آمادگی انتشار](../RELEASE-READINESS.md) · [PROJECT-TRUTH](../PROJECT-TRUTH.md)
 
 ## ۵.۱ شیوهٔ خواندن شواهد
 
@@ -142,18 +142,18 @@ ADR-007 وضعیت `NO-GO` انتشار را تا تکمیل جریان‌های
 
 ## اختلاف و کهنگی مستندات
 
-در این checkout چند منبع هم‌زمان یک ادعای واحد ندارند؛ برای رفع تناقض به ترتیبِ مالک/ADR جاری → source/test جاری → runbook/README تاریخی رجوع کنید. ابهام را بدون شاهد حذف نکنید.
+در این بازنویسی، منابع متناقض قدیمی حذف و در [PROJECT-TRUTH](../PROJECT-TRUTH.md) ادغام شدند. برای هر ادعا به ترتیبِ PROJECT-TRUTH/ADR جاری → source/test جاری → runbook رجوع کنید. ابهام را بدون شاهد حذف نکنید.
 
 | موضوع | اختلاف مشاهده‌شده | روش برخورد |
 |---|---|---|
-| Baseline PWA | root `README.md`, `ADR-007`, ADR index و TODO جاری PWA مشترک عضو/کادر را کلاینت اصلی انتشار اول می‌دانند؛ ADR-006 با clarification تاریخ‌دار جهت قبلی و وضعیت D-01/D-10 را جدا می‌کند. | `D-01` از نظر baseline کلاینت با ADR-007 پاسخ دارد؛ `D-10`/Go-No-Go همچنان باز است. PWA عضو هنوز پیاده‌سازی/parity/QA نشده؛ Flutter/Android حفظ می‌شود. status و پذیرش را در [backlog canonical](../TODO-2026-11-16.md#pwa-ui-ux-full-backlog-2026-11-23)، [tracker](../TODO-PWA-RELEASE-2026-11-23.fa.md) و [دفتر اجرا](../PWA-EXECUTION-STATE.md) دنبال کنید. |
-| PWA و نقش هدف | بخشی از `architecture/README.md`/نقشه‌های قدیمی دربارهٔ PWA اجرا‌نشده، نقش target سه‌گانه و baseline قدیمی است؛ ADR-007 و پاسخ مالک شش role و baseline جدیدتر را می‌گویند. | آن صفحات را snapshot/هدف بخوانید؛ role source جاری و ADR-007 را برای تصمیم جاری دنبال کنید. |
-| پرداخت production | `docs/MuscleParadise/DEPLOYMENT.md` و `OPS-RUNBOOK.md` هنوز نمونهٔ `MP_PAYMENT_GATEWAY=zarinpal`/merchant می‌گویند؛ `app/config.py` فعلی فقط `manual`, `mock`, `sandbox` را قبول می‌کند و production mock/sandbox را رد و `manual + sandbox=true` را هم رد می‌کند؛ `.env.example` manual/false دارد. | این یک conflict اجرایی است: دستور Zarinpal در وضعیت source فعلی config validation را پاس نمی‌کند. **قبل از deploy، owner و maintainer باید تصمیم/کد/runbook را همسو کنند.** این مستندسازی integration واقعی را فعال یا آزموده نمی‌کند. |
-| Quickstart env | root README فرمان `uvicorn` را بدون `MP_ENVIRONMENT` می‌آورد؛ `app/main.py` اجرای ضمنی را رد می‌کند مگر محیط صریح یا override تست. | از command این guide که `MP_ENVIRONMENT=development` صریح دارد استفاده کنید؛ `MP_ALLOW_IMPLICIT_DEV` را برای dev نگذارید. |
+| Baseline PWA | `ADR-007` و `PROJECT-TRUTH` PWA مشترک عضو/کادر را کلاینت اصلی انتشار اول می‌دانند؛ ADR-006 جهت قبلی را با clarification تاریخ‌دار جدا می‌کند. | `D-01` پاسخ دارد؛ Go/No-Go باز است. در کد فعلی مسیرهای `/member/*` و نقش `member` موجودند، ولی پذیرش کامل PWA/دستگاه باز است؛ Flutter/Android حفظ می‌شود. وضعیت در [PROJECT-TRUTH](../PROJECT-TRUTH.md) است. |
+| PWA و نقش هدف | بعضی نقشه‌های قدیمی از نقش هدف سه‌گانه یا PWA اجرانشده حرف می‌زنند؛ کد و تصمیم جاری شش نقش و PWA مشترک را دارند. | نقشه‌های قدیمی snapshot/هدف‌اند؛ role source جاری و ADR-007 مرجع‌اند. |
+| پرداخت production | DEPLOYMENT/OPS-RUNBOOK قبلاً `MP_PAYMENT_GATEWAY=zarinpal` را پیشنهاد می‌دادند؛ `app/config.py` فقط `manual`/`mock`/`sandbox` را می‌پذیرد و production `mock`/`sandbox` را رد می‌کند. | conflict در این بازنویسی حل شد: راهنماها به `manual`/sandbox اصلاح شدند و `zarinpal` تا افزودن پشتیبانی config معتبر نیست. |
+| Quickstart env | root README فرمان `uvicorn` را بدون `MP_ENVIRONMENT` می‌آورد؛ در این بازنویسی `MP_ENVIRONMENT=development` اضافه شد. | از command این guide یا README استفاده کنید؛ `MP_ALLOW_IMPLICIT_DEV` را برای dev نگذارید. |
 | App shell | comment در `client/lib/features/shell/app_shell.dart` از ۴ tab می‌گوید؛ `static _tabs` و UI پنج tab دارد. | count واقعی را از children/list و test بخوانید؛ comment را مرجع runtime ندانید. |
 | Service worker manifest | comment `sw.js` می‌گوید API و manifest شبکه هستند؛ branch کد فقط `/api/` را bypass می‌کند و درخواست‌های دیگر به fallback کلی می‌رسند. | ادعای cache policy manifest را از اجرای دقیق branch بسنجید؛ PWA runtime هنوز test مستقل لازم دارد. |
 | Retention | `DATA-RETENTION.md` جدول عمومی retention دارد؛ `modules/privacy/retention.py` allowlist پاک‌سازی محدودتر/متفاوت دارد و برخی مالی/outbox را نگه می‌دارد. | مدت‌ها را سیاست قطعی قانونی یا cleanup کامل فرض نکنید؛ reconcile با privacy/legal/finance و backup purge لازم است. |
-| Master Map و handoff | فایل‌های `MASTER_MAP.md`, `SESSION_HANDOFF.md`, reportهای تاریخ‌دار شامل branch/SHA/شمارش/پشتهٔ تاریخی هستند و گاهی ساختار قدیمی‌تر از source امروز را توصیف می‌کنند. | آن‌ها snapshotهای زمان‌دارند، نه «وضعیت خودکار امروز». زمان/branch/SHA و آخرین بخش status را همراه code/test چک کنید. |
+| اسناد قدیمی و handoff | اسناد تاریخی/گزارش‌های dated حذف و در `PROJECT-TRUTH` ادغام شدند؛ `SESSION_HANDOFF` فقط خلاصهٔ عملیاتی است. | وضعیت/تصمیم/صف را از [PROJECT-TRUTH](../PROJECT-TRUTH.md) بخوانید؛ تاریخچه در git است. |
 | Interaction map | artifact تعداد surface/operation و تست‌های match‌شده را ثبت می‌کند؛ برخی `tests: []` هستند. | این خروجی test matcher است؛ نبودن `tests` در artifact اثبات قطعی نبودن هر آزمون/سناریو نیست. |
 
 ## دامنهٔ بازبینی این راهنما و ادامهٔ مستندسازی

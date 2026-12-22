@@ -65,6 +65,12 @@ export const PAGE_RULES: Record<string, NavRule> = {
     roles: ["super_admin", "admin", "manager", "coach"],
     why: "تحلیل عملکرد؛ پذیرش داده‌ای برای تحلیل ندارد",
   },
+  // WC-407 / G-04 — تاریخچهٔ یکپارچه: کارکنان طبق RBAC با سقف بازهٔ سرور
+  // (مربی ۷ روز و فقط حضور، پذیرش ۳۰ روز، سرپرست ۹۰ روز).
+  history: {
+    roles: ["super_admin", "admin", "manager", "coach", "reception"],
+    why: "تاریخچهٔ پرداخت/حضور برای نقش‌های عملیاتی با بازهٔ محدود؛ عضو و مهمان نه",
+  },
   // ── R3: نوشتن پیکربندی ──
   // قیمت/محصول/درگاه فقط super_admin (خواستهٔ صریح کارفرما)؛ admin فقط
   // درخواست تغییر می‌دهد. صفحه برای admin باز است تا درخواست ببیند.
@@ -73,6 +79,7 @@ export const PAGE_RULES: Record<string, NavRule> = {
     why: "تنظیمات و نقش‌ها — manager/coach/reception/member نمی‌بینند",
   },
   shop: { roles: ALL_STAFF, why: "فروشگاه برای همه باز است؛ تب‌ها داخلش گیت می‌شوند" },
+  control: { roles: ["super_admin"], why: "مرکز کنترل فقط برای سوپر ادمین است" },
 };
 
 export const ROLE_LABELS: Record<Role, string> = {
@@ -84,6 +91,41 @@ export const ROLE_LABELS: Record<Role, string> = {
   member: "عضو",
   guest: "مهمان",
 };
+
+/**
+ * سه سطح اصلی دسترسی (خواستهٔ مالک، ۲۰۲۶-۱۲-۱۹):
+ *   • owner  → سوپر ادمین (`super_admin`) — همهٔ بخش‌ها
+ *   • admin  → ادمین (`admin`) — مدیریت باشگاه
+ *   • staff  → نقش‌های عملیاتی (`manager`/`coach`/`reception`)
+ *   • member → کاربر عادی (اپ عضو)
+ *   • guest  → بدون نشست
+ * این نگاشت فقط **نمایش** است؛ مرز واقعی همان `PAGE_RULES` و RBAC سرور است.
+ */
+export type AccessTier = "owner" | "admin" | "staff" | "member" | "guest";
+
+export const TIER_LABELS: Record<AccessTier, string> = {
+  owner: "سوپر ادمین",
+  admin: "ادمین",
+  staff: "کارکنان",
+  member: "کاربر عادی",
+  guest: "مهمان",
+};
+
+/** سطح دسترسی را از نقش می‌سازد (نقش نامعلوم → مهمان، fail-closed). */
+export function roleTier(role: Role | null): AccessTier {
+  if (role === "super_admin") return "owner";
+  if (role === "admin") return "admin";
+  if (role === "manager" || role === "coach" || role === "reception") return "staff";
+  if (role === "member") return "member";
+  return "guest";
+}
+
+/** برچسب کوتاه نقش برای نشان‌دادن در پوسته و سربرگ. */
+export function roleBadgeLabel(role: Role | null): string {
+  if (role === null) return TIER_LABELS.guest;
+  if (role === "super_admin" || role === "admin") return TIER_LABELS[roleTier(role)];
+  return ROLE_LABELS[role];
+}
 
 /** نقش را از payload توکن می‌خواند. بدون توکن → guest (نه member). */
 export function roleFromToken(token: string | null | undefined = readToken()): Role {

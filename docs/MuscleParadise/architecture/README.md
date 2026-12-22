@@ -7,12 +7,12 @@
 | سطح | سند | چه چیزی را توضیح می‌دهد |
 |---|---|---|
 | **فلوچارت یکپارچهٔ کل برنامه** | [صفحهٔ اصلی](muscle-paradise-full-program-flow-v1-2026-11-23.md) · [نقشهٔ کامل PNG v2](muscle-paradise-combined-flow-v2-2026-11-23.png) · [SVG بزرگ‌نمایی‌پذیر](muscle-paradise-combined-flow-v2-2026-11-23.svg) · [ZIP نمودارها](muscle-paradise-architecture-diagrams-v1-2026-11-23.zip) · [DOT](muscle-paradise-combined-flow-v2-2026-11-23.dot) | مسیرهای جاری عضو/کادر و تراکنش‌ها به‌علاوهٔ چرخهٔ پیشنهادی برنامه، منبع‌ها، PDF/QR و بازخورد؛ تفاوت current/target مشخص است |
-| **فلوچارت تاریخیِ مقصد PWA و دسترسی‌ها** | [شرح و محدودیت وضعیت](muscle-paradise-final-pwa-access-flow-v1-2026-11-23.md) · [PNG](muscle-paradise-final-pwa-access-flow-v1-2026-11-23.png) · [SVG](muscle-paradise-final-pwa-access-flow-v1-2026-11-23.svg) · [DOT](muscle-paradise-final-pwa-access-flow-v1-2026-11-23.dot) · [ZIP نمودارها](muscle-paradise-architecture-diagrams-v1-2026-11-23.zip) | تصویر target-only و snapshot قدیمیِ سه‌نقشی است، نه منبع تصمیم جاری. [ADR-007](../adr/007-pwa-primary-release.md) baseline جاری عضو/کادر را تعیین می‌کند و OQ-03 شش نقش را حفظ می‌کند؛ وضعیت و acceptance فقط از [TODO canonical](../TODO-2026-11-16.md#pwa-ui-ux-full-backlog-2026-11-23) و [tracker](../TODO-PWA-RELEASE-2026-11-23.fa.md) پیگیری می‌شوند. تصویر/منبع آن پیاده‌سازی یا QA را ثابت نمی‌کند؛ Flutter/Android حفظ می‌شود. |
-| **Option 03 — LAB · مرجع طراحی UI/UX** | [سند فلو و محدودیت‌ها](frontend-ui-ux-flow-option-03-lab-v1-2026-11-23.md) · [ADR-007](../adr/007-pwa-primary-release.md) · [TODO canonical](../TODO-2026-11-16.md#pwa-ui-ux-full-backlog-2026-11-23) · [tracker](../TODO-PWA-RELEASE-2026-11-23.fa.md) · [دفتر وضعیت اجرا](../PWA-EXECUTION-STATE.md) | فقط visual direction/design reference؛ نمودارها و screenshotها شاهد پیاده‌سازی، پذیرش PWA یا QA نیستند. claims قدیمی Android/PWA در خود سند snapshot تاریخی‌اند. |
+| **فلوچارت تاریخیِ مقصد PWA و دسترسی‌ها** | [شرح و محدودیت وضعیت](muscle-paradise-final-pwa-access-flow-v1-2026-11-23.md) · [PNG](muscle-paradise-final-pwa-access-flow-v1-2026-11-23.png) · [SVG](muscle-paradise-final-pwa-access-flow-v1-2026-11-23.svg) · [DOT](muscle-paradise-final-pwa-access-flow-v1-2026-11-23.dot) · [ZIP نمودارها](muscle-paradise-architecture-diagrams-v1-2026-11-23.zip) | تصویر target-only و snapshot قدیمیِ سه‌نقشی است، نه منبع تصمیم جاری. [ADR-007](../adr/007-pwa-primary-release.md) baseline جاری عضو/کادر را تعیین می‌کند و OQ-03 شش نقش را حفظ می‌کند؛ وضعیت و acceptance فقط از [PROJECT-TRUTH](../PROJECT-TRUTH.md) پیگیری می‌شوند. تصویر/منبع آن پیاده‌سازی یا QA را ثابت نمی‌کند؛ Flutter/Android حفظ می‌شود. |
+| **Option 03 — LAB · مرجع طراحی UI/UX** | [سند فلو و محدودیت‌ها](frontend-ui-ux-flow-option-03-lab-v1-2026-11-23.md) · [ADR-007](../adr/007-pwa-primary-release.md) · [PROJECT-TRUTH](../PROJECT-TRUTH.md) | فقط visual direction/design reference؛ نمودارها و screenshotها شاهد پیاده‌سازی، پذیرش PWA یا QA نیستند. claims قدیمی Android/PWA در خود سند snapshot تاریخی‌اند. |
 | **معماری هدف و شکاف‌های زیرساخت** | [تحلیل و اولویت‌ها](muscle-paradise-world-class-target-architecture-v1-2026-11-23.md) · [PNG](muscle-paradise-world-class-target-architecture-v1-2026-11-23.png) · [SVG بزرگ‌نمایی‌پذیر](muscle-paradise-world-class-target-architecture-v1-2026-11-23.svg) · [DOT](muscle-paradise-world-class-target-architecture-v1-2026-11-23.dot) · [ZIP نمودارها](muscle-paradise-architecture-diagrams-v1-2026-11-23.zip) | نقشهٔ هدف مرحله‌ای از وضعیت مشاهده‌شده؛ SQLite/PostgreSQL و ابزارهای اختیاری صریحاً مشروط‌اند و وضعیت فعلی با پیشنهاد اشتباه گرفته نشده است |
 | **برنامهٔ کلان تولید و آمادگی انتشار با عامل‌های AI** | [پیش‌نویس نسخهٔ ۱](ai-autonomous-production-plan-v1-2026-11-23.md) | فازها، گیت‌های Go/No-Go و کنترل‌های اختیار؛ baseline محصول با OQ-01…10 هم‌راستا شده است، اما این سند به‌تنهایی ۱۳ لایه/micro-loop یا مجوز اجرا نیست |
 | **پیش‌نویس خردسازی Finn-loop** | [پیش‌نویس مستقل تاریخی](finn-loop-microtask-backlog-draft-v1-2026-11-23.md) | کارت‌های D-01…D-11 snapshot پیش از OQ-01…10 هستند؛ برای صف اجرا ملاک نیستند. هیچ issue یا مجوز اجرای Finn ایجاد نمی‌شود. |
-| **Motion/reduced-motion — crosswalk و handoff** | [فهرست sandbox/Codespace و گیت‌های بیرونی](motion-pwa-availability-matrix-2026-11-23.fa.md) · [crosswalk ایستای current-tree و browser evidence](studio-motion-current-tree-static-crosswalk-2026-11-23.fa.md) · [صف canonical](../TODO-2026-11-16.md#pwa-ui-ux-full-backlog-2026-11-23) · [tracker](../TODO-PWA-RELEASE-2026-11-23.fa.md) · [دفتر اجرا](../PWA-EXECUTION-STATE.md) | synthetic browser evidence محدود؛ سه follow-up همچنان PARTIAL، device/OS، screen reader و reviewer مستقل جدا هستند |
+| **Motion/reduced-motion — crosswalk و handoff** | [فهرست sandbox/Codespace و گیت‌های بیرونی](motion-pwa-availability-matrix-2026-11-23.fa.md) · [crosswalk ایستای current-tree و browser evidence](studio-motion-current-tree-static-crosswalk-2026-11-23.fa.md) · [PROJECT-TRUTH](../PROJECT-TRUTH.md) | synthetic browser evidence محدود؛ سه follow-up همچنان PARTIAL، device/OS، screen reader و reviewer مستقل جدا هستند |
 | **System Atlas** | [system-atlas.md](system-atlas.md) | تصویر README، گراف متنی، وضعیت ادعاها و مسیرهای کد مرتبط |
 | **C4 — Context** | [c4.md](c4.md) | نقش‌های عضو، مربی، پذیرش و مدیر؛ مرز محصول و سامانه‌های بیرونی |
 | **C4 — Container** | [c4.md](c4.md) | Client، Studio، API، پایگاه داده، cache، jobها و مرزهای شبکه |
@@ -32,7 +32,7 @@
 3. **Component:** router/service/repository و ماژول‌های دامنهٔ backend؛
 4. **Code:** فایل‌ها و مرزهای import در یک ماژول.
 
-سندهای C4 و نقشهٔ ماژول‌ها، نقشهٔ قابل‌خواندن‌اند؛ آن‌ها به‌تنهایی اثبات نمی‌کنند یک مسیر end-to-end در runtime کامل است. وضعیت هر جریان را در TODO جاری، کد و تست همان مسیر تأیید کن.
+سندهای C4 و نقشهٔ ماژول‌ها، نقشهٔ قابل‌خواندن‌اند؛ آن‌ها به‌تنهایی اثبات نمی‌کنند یک مسیر end-to-end در runtime کامل است. وضعیت هر جریان را در [PROJECT-TRUTH](../PROJECT-TRUTH.md)، کد و تست همان مسیر تأیید کن.
 
 ## مسیرهای مستندشده
 
@@ -61,7 +61,7 @@
 - پیکانِ هدف یا آینده‌نگر را با برچسب **هدف/پیشنهادی** و خط‌چین نشان بده؛ جریان تأییدشده را بدون شاهد، خط پیوسته نکش.
 - کنار هر claim مهم، مسیر کد/تست را بنویس. شمارهٔ خط را فقط اگر لازم است اضافه کن و در تغییر بعدی دوباره بررسی‌اش کن.
 - «آزموده‌نشده/نامعلوم» از «پیاده‌نشده» متفاوت است؛ در صورت نبود شاهد، `UNKNOWN` ثبت کن.
-- جزئیات آزمون جاری، محدودیت‌ها و کارهای باز در [صف جاری](../TODO-2026-11-16.md) است؛ نسخهٔ قدیمی C4 را بر صف جدید مقدم ندان.
+- جزئیات آزمون جاری، محدودیت‌ها و کارهای باز در [PROJECT-TRUTH](../PROJECT-TRUTH.md) است؛ نسخهٔ قدیمی C4 را بر صف جدید مقدم ندان.
 
 
 ## افزونهٔ جریان‌های ارزش نامزد

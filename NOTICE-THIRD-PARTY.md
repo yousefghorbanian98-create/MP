@@ -76,6 +76,28 @@
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | ۱۹ مهارت متنی (انیمیشن، ژست، پرش چیدمان، a11y، انتخاب کتابخانه) در `docs/skills/emil/`؛ commit `f2a50de0df80919bea4a498af1c7d2b38bce5ebf`، متن مجوز در `docs/skills/emil/LICENSE`. فقط متن — هیچ runtime/plugin و هیچ وابستگی محصول. |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | فقط `design-system` و `brand` در `docs/skills/uiux/`؛ commit `81926e821c58e2fd2072db285ff21ae68c19d01f`، متن مجوز در `docs/skills/uiux/LICENSE`. اسکریپت‌های ابری (`design`) و دادهٔ سنگین (`ui-styling`، `ui-ux-pro-max`) عمداً حذف شدند. |
 | [Flame-Code-VLM](https://github.com/Flame-Code-VLM/Flame-Code-VLM) | Apache-2.0 | **نصب نشد** (چارچوب پژوهشی VLM با نیاز به GPU و DeepSeek API). فقط گزارش بازبینی: `docs/skills/flame/NOT-INSTALLED.md` — هیچ کدی از آن توزیع نمی‌شود. |
+| [rohitg00/agentmemory](https://github.com/rohitg00/agentmemory) | Apache-2.0 | فقط متن مهارت‌ها در `docs/skills/agentmemory/` (commit `4fa528776a47120755540fdc1d8cfe60ed2288f4`)؛ مجوز در همان پوشه. سرور/daemon/MCP/hook نصب نشد. |
+| [morluto/rea](https://github.com/morluto/rea) | MIT | فقط متن `.agents/skills/` در `docs/skills/rea/` (commit `e6a5848b1c15656916ae3b8a5fad046b21adc9fa`)؛ مجوز در همان پوشه. باینری/MCP نصب نشد. |
+| [microsoft/azure-skills](https://github.com/microsoft/azure-skills) | MIT | `docs/skills/azure/` (commit `c41c3addb1be8594bdc092ec192dfbafcfa67994`)؛ فقط مهارت‌های `azure-skills`. |
+| [supabase-community/supabase-plugin](https://github.com/supabase-community/supabase-plugin) | MIT (اعلام‌شده در ۷ manifest و frontmatter؛ فایل LICENSE ندارد) | `docs/skills/supabase/` (commit `016bf5b36670f7ad189ca90223513bd10406392d`)؛ فقط ۲ مهارت متنی. |
+| [bernard-ng/skills](https://github.com/bernard-ng/skills) | MIT | `docs/skills/engineering-patterns/` (commit `fff795536654755e495d8fd899d7980defbbada3`)؛ فقط `skills/engineering`. |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Apache-2.0 | `docs/skills/claude-official/` (commit `c9308d8f85c0dd11919e9c9620743e5246980241`)؛ فقط `mcp-server-dev` و `commit-commands` به‌صورت متن. |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | MIT | `docs/skills/security-audit/` (commit `ff8913ca900023b4b50b7d0db54fb9c321d7d29f`). |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 | `docs/skills/caveman/` (commit `c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97`). |
+| [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | MIT | `docs/skills/prompt-master/` (commit `b9f82f6173b93bc6a2663c131262aa49150ca045`). |
+| [blader/humanizer](https://github.com/blader/humanizer) | MIT | `docs/skills/humanizer/` (commit `a7d8ee075f06e624024beac0d4485b179a5e16ab`). |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | `docs/skills/taste/` (commit `bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb`)؛ بدون `assets/` و `library/`. |
+| [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | `docs/skills/anthropic/` (commit `c82f95bc9d46711013adb11f692bcd915f559ce0`)؛ فقط `frontend-design`, `algorithmic-art`, `theme-factory`, `canvas-design`. |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | MIT (در README؛ فایل LICENSE ندارد) | `docs/skills/vercel/` (commit `18e8440f8e9eebe072fe1617bf19af957e942a97`)؛ فقط ۹ مهارت متنی. |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | `docs/skills/mattpocock/` (commit `349eb107553f051004ac8fb48323ba4e0e804193`). |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | MIT | `docs/skills/addyosmani/` (commit `57d90c8b288b6d87787e6451f24af6e095ef4488`). |
+| [obra/superpowers](https://github.com/obra/superpowers) | MIT | `docs/skills/superpowers/` (commit `522986dabe61efd8bee711a6ffe30df679cf6195`). |
+| [bestdeejay-design/agent-skills](https://github.com/bestdeejay-design/agent-skills) | MIT | `docs/skills/sql-helper/` (commit `92ecd773701d3ae63aac841600765f0d63e4feb8`)؛ فقط `skills/sql-helper`. |
+| [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | MIT | `docs/skills/fullstack-specialists/` (commit `423e1cf8ef44014d91bcb562fa8743d20bcf891a`)؛ فقط `plugin/skills`، `plugin/commands` و `plugin/references` به‌صورت متن؛ باینری `rubric.pyz` و manifestها کپی نشدند. |
+| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | MIT | `docs/skills/scientific-skills/` (commit `157fc7be3a4b6784821be0b58fa19d69b26990e0`)؛ فقط `skills/` متنی زیر ۳۰۰KB و بدون نام کلید ابری؛ ۳ مهارت (`autoskill`، `hypogenic`، `neuropixels-analysis`) `SKILL.md` ندارند. |
+| [wshobson/agents](https://github.com/wshobson/agents) | MIT | `docs/skills/python-patterns/` (commit `ec7a90c03fcb6a453bf79e14de611b23d04c1c53`)؛ فقط `plugins/python-development/skills` (۱۶ مهارت). |
+
+همهٔ ردیف‌های بالا فقط **متن مرجع** در `docs/skills/` هستند: هیچ runtime، plugin یا `.claude/` نصب نمی‌کنند.
 
 ## مدل‌های هوش مصنوعی
 هیچ مدل وزن‌داری در مخزن موجود نیست (سیاست `model_lock` — D-008). پیش از استقرار، مجوز هر مدل جداگانه تأمین و در همین فایل اضافه می‌شود.

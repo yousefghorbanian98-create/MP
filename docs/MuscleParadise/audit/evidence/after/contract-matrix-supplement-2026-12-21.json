@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-12-21T07:48:36Z",
+  "measured_by": "scripts/contract_matrix_supplement.py (TestClient، بدون mock)",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/profile"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/history"
+    }
+  ],
+  "rows": [
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": "coach",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": "admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": "super_admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/history",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/history",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/history",
+      "role": "coach",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/history",
+      "role": "admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/history",
+      "role": "super_admin",
+      "status": 200,
+      "classification": "allowed"
+    }
+  ]
+}

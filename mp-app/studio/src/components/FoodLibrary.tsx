@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { browseFoods, type FoodRow } from "../lib/api";
 import { fa } from "../lib/useApi";
+import { errorMessage } from "../lib/errors";
 
 /**
  * G12 — پایگاه غذای ایرانی: مرور و فیلتر جدول واقعی.
@@ -30,7 +31,7 @@ export function FoodLibrary() {
       })
       .catch((e: unknown) => {
         if (e instanceof DOMException && e.name === "AbortError") return;
-        if (alive) setError(e instanceof Error ? e.message : "خطای ناشناخته");
+        if (alive) setError(errorMessage(e, "خطای ناشناخته"));
       })
       .finally(() => {
         if (alive) setLoading(false);
@@ -134,7 +135,7 @@ export function FoodLibrary() {
                   <td className="py-1.5">
                     {f.name_fa}
                     {f.dry_or_raw && (
-                      <span className="mr-1 text-[10px] text-amber-300">[خشک/خام]</span>
+                      <span className="mr-1 text-[10px] text-warning">[خشک/خام]</span>
                     )}
                   </td>
                   <td className="py-1.5 text-ink-dim">{f.category}</td>

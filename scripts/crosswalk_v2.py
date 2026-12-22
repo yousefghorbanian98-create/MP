@@ -110,6 +110,10 @@ STAFF_DOMAINS: dict[str, tuple[str, ...]] = {
     "analytics": ("/api/v1/admin/analytics/", "/api/v1/admin/retention"),
     "settings": ("/api/v1/admin/", "/api/v1/updates/"),
     "shop": ("/api/v1/shop/",),
+    "classes": ("/api/v1/classes", "/api/v1/admin/checkins"),
+    "history": ("/api/v1/history",),
+    # مرکز کنترل هنوز endpoint ندارد (صفحهٔ placeholder) — GAP صادقانه، نه BLOCKED.
+    "control": (),
 }
 
 

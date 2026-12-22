@@ -12,12 +12,12 @@ import { useApi } from "../lib/useApi";
  */
 
 const statusMap: Record<string, { label: string; cls: string; bar: string }> = {
-  below_mv: { label: "زیر MV", cls: "pill-red", bar: "bg-rose-400" },
-  between_mv_mev: { label: "MV→MEV", cls: "pill-gold", bar: "bg-amber-400" },
+  below_mv: { label: "زیر MV", cls: "pill-red", bar: "bg-danger" },
+  between_mv_mev: { label: "MV→MEV", cls: "pill-gold", bar: "bg-warning" },
   mev: { label: "روی MEV", cls: "pill-green", bar: "bg-success" },
   mav: { label: "در MAV", cls: "pill-green", bar: "bg-success" },
-  above_mav: { label: "بالای MAV", cls: "pill-gold", bar: "bg-amber-400" },
-  mrv_exceeded: { label: "عبور از MRV", cls: "pill-red", bar: "bg-rose-500" },
+  above_mav: { label: "بالای MAV", cls: "pill-gold", bar: "bg-warning" },
+  mrv_exceeded: { label: "عبور از MRV", cls: "pill-red", bar: "bg-danger" },
 };
 
 const levels: { key: VolumeLevel; label: string }[] = [
@@ -30,7 +30,7 @@ function Bar({ row }: { row: VolumeMuscleRow }) {
   const lm = row.landmarks;
   const max = Math.max(lm.mrv, row.effective_sets, 1);
   const pct = (v: number) => `${Math.min(100, (v / max) * 100)}%`;
-  const meta = statusMap[row.status] ?? { label: row.status, cls: "pill-gold", bar: "bg-amber-400" };
+  const meta = statusMap[row.status] ?? { label: row.status, cls: "pill-gold", bar: "bg-warning" };
 
   return (
     <div className="space-y-1.5">
@@ -64,7 +64,7 @@ function Bar({ row }: { row: VolumeMuscleRow }) {
       )}
       <p className="text-[11px] text-ink-dim">
         پیشنهاد هفتهٔ بعد:{" "}
-        <b className={row.suggestion.delta_sets > 0 ? "text-success-soft" : row.suggestion.delta_sets < 0 ? "text-rose-300" : "text-ink"}>
+        <b className={row.suggestion.delta_sets > 0 ? "text-success-soft" : row.suggestion.delta_sets < 0 ? "text-danger" : "text-ink"}>
           {row.suggestion.delta_sets > 0 ? `+${row.suggestion.delta_sets}` : row.suggestion.delta_sets} ست
         </b>{" "}
         — {row.suggestion.reason}

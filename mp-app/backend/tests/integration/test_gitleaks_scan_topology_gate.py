@@ -172,7 +172,7 @@ def test_tree_scan_is_never_blocking() -> None:
             assert not TREE_EXIT.search(script), (
                 f"{path.name}/{job_name}: اسکن درخت با کدِ خروجِ خودش تمام می‌شود. "
                 "یافتهٔ درخت کامیت ندارد ⇒ fingerprint نمی‌گیرد ⇒ هیچ راه خاموش‌کردنی "
-                "ندارد؛ همان دام REPORT-QF-00"
+                "ندارد؛ همان دام اسکن درخت بدون fingerprint"
             )
             tail = [line.strip() for line in script.splitlines() if line.strip()]
             last = tail[-1] if tail else "—"

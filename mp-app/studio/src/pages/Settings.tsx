@@ -9,11 +9,15 @@
  */
 import { motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
+import { canSeePage, parseRole } from "../lib/roleNav";
+import { StateView } from "../components/StateView";
 import { useCallback, useEffect, useState } from "react";
 import { AdminPermissions } from "../components/AdminPermissions";
 import { DeviceSessions } from "../components/DeviceSessions";
+import { OfflineCachePanel } from "../components/OfflineCachePanel";
 import { RoleManager } from "../components/RoleManager";
 import { AuthError, fetchFlags, fetchHealth, putFlag, type FeatureFlagRow, type HealthInfo } from "../lib/api";
+import { errorMessage } from "../lib/errors";
 
 const LABELS: Record<string, { label: string; desc: string }> = {
   face_gate: { label: "گیت تشخیص چهره", desc: "ورود با چهره در کیوسک" },
@@ -28,6 +32,8 @@ function labelFor(key: string) {
 
 export function Settings() {
   const motionPreset = useMotionPreset();
+  const role = parseRole();
+  const isOwner = role === "super_admin";
   const [flags, setFlags] = useState<FeatureFlagRow[]>([]);
   const [health, setHealth] = useState<HealthInfo | null>(null);
   const [loading, setLoading] = useState(true);
@@ -64,39 +70,51 @@ export function Settings() {
       await putFlag(row.key, !row.enabled, row.description);
       await load();
     } catch (err) {
-      setError((err as Error).message);
+      setError(errorMessage(err));
     } finally {
       setBusyKey(null);
     }
   }
 
+  if (role && !canSeePage("settings", role)) {
+    return (
+      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+        تنظیمات برای نقش شما مجاز نیست.
+      </div>
+    );
+  }
+
   return (
     <motion.div {...motionPreset.rise} className="space-y-4">
       {needsSession && (
-        <div className="glass-card border border-amber-500/30 p-4 text-sm">
-          <p className="font-semibold text-amber-300">نشست معتبر نیست؛ با کد یک‌بارمصرف دوباره وارد شوید</p>
+        <div className="glass-card border border-warning/30 p-4 text-sm">
+          <p className="font-semibold text-warning">نشست معتبر نیست؛ با کد یک‌بارمصرف دوباره وارد شوید</p>
           <p className="mt-1 text-xs text-ink-dim">
             وضعیت واقعی از سرور خوانده می‌شود؛ دادهٔ نمایشی ساخته نمی‌شود.
           </p>
         </div>
       )}
 
-      {error && (
-        <div className="glass-card border border-rose-500/30 p-4 text-sm text-rose-300" role="alert">
-          {error}
-        </div>
-      )}
-
+      <StateView
+        loading={isOwner && loading}
+        error={isOwner ? error : null}
+        empty={false}
+        onRetry={isOwner ? () => void load() : undefined}
+      >
       <div className="glass-card divide-y divide-primary/10">
-        {loading && <p className="px-5 py-6 text-sm text-ink-dim">در حال خواندن پرچم‌ها از سرور…</p>}
+        {!isOwner && (
+          <p className="px-5 py-6 text-sm text-ink-dim">
+            تغییر پرچم‌های قابلیت فقط برای سوپر ادمین است.
+          </p>
+        )}
 
-        {!loading && !needsSession && flags.length === 0 && (
+        {isOwner && !needsSession && flags.length === 0 && (
           <p className="px-5 py-6 text-sm text-ink-dim">
             هنوز هیچ پرچمی روی سرور تعریف نشده — دادهٔ نمایشی ساخته نمی‌شود.
           </p>
         )}
 
-        {flags.map((f, i) => {
+        {isOwner && flags.map((f, i) => {
           const meta = labelFor(f.key);
           const busy = busyKey === f.key;
           return (
@@ -138,6 +156,7 @@ export function Settings() {
           );
         })}
       </div>
+      </StateView>
 
       <div className="glass-card p-5">
         <h3 className="text-sm font-semibold">اطلاعات سیستم (از سرور)</h3>
@@ -164,6 +183,8 @@ export function Settings() {
           <p className="mt-3 text-xs text-ink-dim">سرور پاسخ نداد — مقدار حدسی نمایش داده نمی‌شود.</p>
         )}
       </div>
+
+      <OfflineCachePanel />
 
       <DeviceSessions />
 

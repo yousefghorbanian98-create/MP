@@ -1,3 +1,3 @@
-OK  kind=member  sha=f06f2a953050  {'PARTIAL_REVIEW': 14, 'GAP': 3}
-OUT /home/user/MP/evidence/2026-11-27/INV-02/member-capability-crosswalk.md
+OK  kind=member  sha=b1a1104b02ec  {'PARTIAL_REVIEW': 15, 'GAP': 2}
+OUT /workspace/chats/c97621d2232973110ae83d6c/evidence/2026-11-27/INV-02/member-capability-crosswalk.md
 یادآوری: PARTIAL است؛ بدون commit+push شاهد رسمی نیست.

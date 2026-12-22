@@ -20,8 +20,8 @@ READINESS_ROUND: 25
 
 | گروه | معنی | تعداد |
 |---|---|---|
-| ۱ | یک دستور/یک نشست کاری، بدون خرید و بدون حساب تازه | ۳ |
-| ۲ | یک تصمیم مکتوب، بدون هیچ ابزاری | ۶ |
+| ۱ | یک دستور/یک نشست کاری، بدون خرید و بدون حساب تازه | ۴ |
+| ۲ | یک تصمیم مکتوب، بدون هیچ ابزاری | ۵ |
 | ۳ | سخت‌افزار، حساب یا محیط واقعی | ۱۴ |
 
 ## ماتریس
@@ -38,7 +38,7 @@ READINESS_ROUND: 25
 | OPS-12 | بسته شد | ۲ | DECIDED(2026-11-29): مسؤول=مالک، ادمین‌ها پشتیبان، SLA حادثهٔ شدید=همان روز کاری — `docs/MuscleParadise/runbooks/incident.md` | ۰ دقیقه اضافه (انجام شد) | مالک |
 | OPS-13 | بسته شد | ۲ | DECIDED(2026-11-29): وب‌پوش استاندارد VAPID، بدون FCM/Firebase؛ قرارداد سرور ساخته شد — `mp-app/backend/tests/integration/test_push_vapid_gate.py` | ۰ دقیقه اضافه (انجام شد) | مالک |
 | PRIV-01 | بسته شد | ۲ | DECIDED(2026-11-29): ADR-008 = **Accepted** با پنجرهٔ ۳۰ روز؛ سیاست در کد اجرا شد و گیت `G13` از `SKIPPED` به ACTIVE رفت — `docs/MuscleParadise/adr/008-phone-change-challenge-retention.md` + `mp-app/backend/tests/integration/test_retention_gate.py` | ۰ دقیقه اضافه (انجام شد) | مالک |
-| MEM-16 | دلیل: رمزنگاری و قرارداد ساخته شد (`G43`)؛ باقی‌مانده فقط **سیم‌کشی صفحه** و ورودی رمز آفلاین است — بند ساختنیِ باز | ۱ | اتصال کش به `Programs.tsx`: پس از fetch موفق `saveOffline`، در حالت آفلاین `loadOffline`؛ ورودی رمز عضو (یک‌بار در Settings) — `mp-app/studio/src/lib/offlineCache.ts` | ۲ ساعت (یک نشست) | عامل ساخت |
+| MEM-16 | بسته شد | ۱ | سیم‌کشی کش به `Programs.tsx` و `MemberTodayProgram.tsx` با پارتیشن جدا برای هر فیلتر/عضو (`offlinePrograms.ts`) + ورودی رمز در `Settings.tsx` (`OfflineCachePanel`) + کش رمزشدهٔ تاریخچهٔ حضور در `MemberCheckin.tsx` (`offlineAttendance.ts`) — `evidence/2026-12-16/MEM-16/offline-cache-wiring.md`، `evidence/2026-12-16/MEM-16/offline-cache-member-partition.md` و `evidence/2026-12-21/MEM-16/offline-attendance-wiring.md` | ۲ ساعت + ۱ ساعت (انجام شد) | عامل ساخت |
 | WEB-03 | باز | ۳ | نصب PWA روی مرورگر هدف و پیمایش shell با هر نقش واقعی | ۱ ساعت روی دستگاه | کسی که دستگاه دارد |
 | WEB-10 | باز | ۳ | نصب دو نسخهٔ متوالی و مشاهدهٔ چرخهٔ SW update | ۴۵ دقیقه روی دستگاه | کسی که دستگاه دارد |
 | WEB-11 | باز | ۳ | پس از OPS-01: استقرار `reverse proxy` واقعی و تست TLS/redirect | ۲ ساعت | محیط CI |
@@ -59,7 +59,7 @@ READINESS_ROUND: 25
      `open_required` در READINESS_COUNTS عددِ صادق است: بندهای لازم برای انتشار،
      نه همهٔ بندهای باز. `OPS-08` با `G47` (بکاپ رمزگذاری‌شده روی همان هاست) جبران شد؛
      ریسک باقی‌مانده در `SECURITY-REVIEW-QUEUE.md` ثبت است. `WEB-11` آپشنال نیست. -->
-READINESS_COUNTS: total=23 group1=4 group2=5 group3=14 closed=8 deferred=4 open_required=11 open_required_group3=9 group1_open=1
+READINESS_COUNTS: total=23 group1=4 group2=5 group3=14 closed=9 deferred=4 open_required=10 open_required_group3=9 group1_open=0
 
 ## چرا حدس مالک در دو جا اصلاح شد
 
@@ -122,24 +122,23 @@ READINESS_COUNTS: total=23 group1=4 group2=5 group3=14 closed=8 deferred=4 open_
 
 ## `BUILD-SATURATED`
 
-`BUILD-SATURATED = no` — با شاهد، نه با اعلام:
+`BUILD-SATURATED = yes` — با شاهد، نه با اعلام:
 
 - `G13` از `SKIPPED` به **ACTIVE** رفت (ADR-008 Accepted، redaction واقعی، ۷ تست، صفر skip).
 - `G43 OFFLINE_CACHE_ENCRYPTED` ساخته شد: کلید از رمز عبور مشتق می‌شود (PBKDF2، ۲۱۰k)،
   هیچ کلید/مواد کلیدی در storage نیست، هر دو رکورد `{v,kdf,salt,iv,ct}` هستند و logout
   کلید حافظه را هم می‌ریزد (۵ تست).
-- ولی `group1_open = 1` می‌ماند: **سیم‌کشی صفحه** (خواندن کش در حالت آفلاین و ورودی رمز
-  در Settings) انجام نشده. کتابخانه و گیت آماده‌اند، مصرف‌کننده نه — و «کد بدون مصرف‌کننده»
-  همان چیزی است که تعریف مالک («گروه ۱ خالی») را نقض می‌کند.
-- عدد از منبع می‌آید: `python3 scripts/verify_release_readiness.py --sync`؛ هیچ‌کجا دستی
-  تایپ نشده.
+- `MEM-16` **بسته شد**: `Programs.tsx` و `MemberTodayProgram.tsx` پس از fetch موفق کش
+  رمز‌شده می‌نویسند و در قطع شبکه از کش می‌خوانند؛ کش هر فیلتر وضعیت و هر عضو در
+  `offlinePrograms.ts` جدا نگه داشته می‌شود (بدون کلید یا محدودهٔ تازه)؛ `Settings.tsx`
+  (`OfflineCachePanel`) ورودی رمز را دارد؛ ۷ تست سیم‌کشی و ۱۲ تست گیت پاس‌اند —
+  `evidence/2026-12-16/MEM-16/offline-cache-wiring.md` و
+  `evidence/2026-12-16/MEM-16/offline-cache-member-partition.md`.
+- `group1_open = 0` شد. عدد از منبع می‌آید: `python3 scripts/verify_release_readiness.py --sync`؛
+  هیچ‌کجا دستی تایپ نشده.
 
-> **چه چیزی `yes` را برمی‌گرداند:** اتصال `offlineCache` به `Programs.tsx` + ورودی رمز
-> (۲ ساعت، یک نشست). بعد از آن `group1_open=0` می‌شود.
->
-> **و اگر `yes` شد، معنایش چیست؟** فقط این: «کار ساختنی در کد صفر است». ۱۳ بند بیرونی
-> (بازبین مستقل، دستگاه، زیرساخت، receiver) همچنان باز می‌مانند — `yes` با `RELEASE=GO`
-> یکی نیست.
+> **معنای `yes` چیست؟** فقط این: «کار ساختنی در کد صفر است». بندهای بیرونی (بازبین
+> مستقل، دستگاه، زیرساخت، receiver) همچنان باز می‌مانند — `yes` با `RELEASE=GO` یکی نیست.
 
 ## اثر تصمیم‌ها روی بندهای دیگر
 

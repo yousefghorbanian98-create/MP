@@ -7,6 +7,7 @@ import { ScheduleTimeline } from "../components/ScheduleTimeline";
 import { fetchAttendance, fetchKpis } from "../lib/api";
 import { fa, useApi } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
+import { StateView } from "../components/StateView";
 import { navigateToPage } from "../lib/navigation";
 
 /**
@@ -103,25 +104,24 @@ export function Dashboard() {
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-lg font-semibold">حضور ۷ روز اخیر</h3>
             </div>
-            {attendance.loading ? (
-              <p className="text-sm text-ink-dim">در حال دریافت…</p>
-            ) : a && a.total_checkins === 0 ? (
-              <p className="py-8 text-center text-sm text-ink-dim">
-                در ۷ روز اخیر هیچ ورودی به باشگاه ثبت نشده است.
-              </p>
-            ) : a ? (
-              <>
-                <div className="mb-4 grid grid-cols-2 gap-4 text-xs sm:grid-cols-4">
-                  <Stat label="ورود به باشگاه" value={fa(a.total_checkins)} />
-                  <Stat label="اعضای حاضر" value={fa(a.distinct_members)} />
-                  <Stat label="جلسهٔ بسته" value={fa(a.closed_sessions)} />
-                  <Stat label="جلسهٔ باز" value={fa(a.open_sessions)} />
-                </div>
-                <AttendanceChart series={a.series} />
-              </>
-            ) : (
-              <p className="text-sm text-danger">{attendance.error}</p>
-            )}
+            <StateView
+              loading={attendance.loading}
+              error={attendance.error && !attendance.needsSession ? attendance.error : null}
+              empty={!!a && a.total_checkins === 0}
+              emptyMessage="در ۷ روز اخیر هیچ ورودی به باشگاه ثبت نشده است."
+            >
+              {a && a.total_checkins > 0 && (
+                <>
+                  <div className="mb-4 grid grid-cols-2 gap-4 text-xs sm:grid-cols-4">
+                    <Stat label="ورود به باشگاه" value={fa(a.total_checkins)} />
+                    <Stat label="اعضای حاضر" value={fa(a.distinct_members)} />
+                    <Stat label="جلسهٔ بسته" value={fa(a.closed_sessions)} />
+                    <Stat label="جلسهٔ باز" value={fa(a.open_sessions)} />
+                  </div>
+                  <AttendanceChart series={a.series} />
+                </>
+              )}
+            </StateView>
           </div>
         </div>
         <ScheduleTimeline />

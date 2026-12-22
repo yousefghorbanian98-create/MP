@@ -59,5 +59,5 @@
 
 - **Supersedes:** هیچ ADR پذیرفته‌شده‌ای.
 - **Superseded by:** ندارد.
-- **منابع جاری برای تطبیق:** `../TODO-CLOUD-FINANCE-ACCESS.md`، `../RELEASE-CHECKLIST.md` و `../architecture/ai-autonomous-production-plan-v1-2026-11-23.md`.
+- **منابع جاری برای تطبیق:** [PROJECT-TRUTH](../PROJECT-TRUTH.md)، [RELEASE-READINESS](../RELEASE-READINESS.md) و [برنامهٔ تولید خودمختار](../architecture/ai-autonomous-production-plan-v1-2026-11-23.md).
 - این ADR هنگام ثبت اولیه baseline انتشار را باز گذاشته بود؛ برای baseline کلاینتِ جاری، [ADR-007](007-pwa-primary-release.md) مرجع است. `D-10` و گیت‌های پذیرش انتشار همچنان جدا و بازند؛ انتخاب PWA آن‌ها را نمی‌بندد.
