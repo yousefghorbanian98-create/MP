@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { roleFromToken } from "../lib/roleNav";
-import { logoutAllSessions } from "../lib/api";
+import { logoutAllSessions, type Me } from "../lib/api";
 import {
   API_BASE,
   SESSION_EXPIRED_EVENT,
@@ -21,6 +21,8 @@ export type AuthStatus = "checking" | "authenticated" | "unauthenticated";
 interface AuthContextValue {
   status: AuthStatus;
   notice: string | null;
+  /** پروفایل تأییدشدهٔ `/members/me` از بازیابی نشست؛ MemberAccount دوباره درخواست نمی‌زند. */
+  profile: Me | null;
   signIn: (phone: string, code: string) => Promise<void>;
   signOut: () => Promise<boolean>;
   /**
@@ -35,6 +37,7 @@ interface AuthContextValue {
 const noProvider: AuthContextValue = {
   status: "authenticated",
   notice: null,
+  profile: null,
   signIn: async () => undefined,
   signOut: async () => false,
   finishPhoneChange: async () => "signed-out",
@@ -47,10 +50,12 @@ const APP_ROLES = new Set(["super_admin", "admin", "manager", "coach", "receptio
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>("checking");
   const [notice, setNotice] = useState<string | null>(null);
+  const [profile, setProfile] = useState<Me | null>(null);
 
   useEffect(() => {
     let active = true;
     const onSessionExpired = () => {
+      setProfile(null);
       setNotice("نشست منقضی یا لغو شده است؛ دوباره وارد شوید.");
       setStatus("unauthenticated");
     };
@@ -65,9 +70,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const response = await sessionFetch(`${API_BASE}/members/me`);
         const role = roleFromToken(getAccessToken());
         if (response.ok) {
-          const identity = await response.json().catch(() => null) as { role?: unknown } | null;
+          const identity = await response.json().catch(() => null) as (Partial<Me> & { role?: unknown }) | null;
           if (APP_ROLES.has(role) && identity?.role === role) {
-            if (active) setStatus("authenticated");
+            if (active) {
+              setProfile(identity as Me);
+              setStatus("authenticated");
+            }
             return;
           }
           await logoutSession();
@@ -113,6 +121,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       throw new Error("این حساب مجاز به ورود به برنامه نیست");
     }
     storeTokenPair(pair);
+    setProfile(null);
     setNotice(null);
     setStatus("authenticated");
   }, []);
@@ -120,6 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async () => {
     const revocation = logoutSession();
     // Hide protected UI immediately; the server call only confirms remote revocation.
+    setProfile(null);
     setStatus("unauthenticated");
     const serverRevoked = await revocation;
     setNotice(
@@ -137,6 +147,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // `confirm` already revoked every refresh token server-side; this call only
     // reports the outcome and must never delay leaving the protected screens.
     if (refreshToken) void logoutSession(refreshToken);
+    setProfile(null);
     setStatus("unauthenticated");
     setNotice("شمارهٔ موبایل تغییر کرد و همهٔ نشست‌ها بسته شد؛ با شمارهٔ جدید وارد شوید.");
     return outcome;
@@ -151,6 +162,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return false;
     }
     clearSession();
+    setProfile(null);
     setStatus("unauthenticated");
     setNotice("همهٔ دستگاه‌ها از این حساب خارج شدند؛ دوباره وارد شوید.");
     return true;
@@ -158,7 +170,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ status, notice, signIn, signOut, finishPhoneChange, signOutEverywhere }}
+      value={{ status, notice, profile, signIn, signOut, finishPhoneChange, signOutEverywhere }}
     >
       {children}
     </AuthContext.Provider>

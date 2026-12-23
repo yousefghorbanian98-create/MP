@@ -87,8 +87,13 @@ function RequestState({
 }
 
 export function MemberAccount() {
-  const profile = useApi((signal) => fetchMe(undefined, signal), []);
-  const { finishPhoneChange } = useAuth();
+  const { finishPhoneChange, profile: restoredProfile } = useAuth();
+  // پروفایل بازیابی نشست همان پاسخ `/members/me` است؛ درخواست دوم فقط یک
+  // رفت‌وبرگشت اضافه و یک اسکلتون دوباره روی صفحهٔ عضو بود.
+  const profile = useApi(
+    (signal) => (restoredProfile ? Promise.resolve(restoredProfile) : fetchMe(undefined, signal)),
+    [restoredProfile],
+  );
   const [phoneChangeOpen, setPhoneChangeOpen] = useState(false);
 
   if (profile.loading && !profile.error) return <AccountSkeleton />;
@@ -222,8 +227,9 @@ function MemberMembershipHistory({ memberId }: { memberId: number }) {
       </div>
       {history.loading && !history.error ? (
         // ارتفاع کارت اشتراک رزرو می‌شود؛ جای یک خط متن، همان کارت واقعی است
-        // تا آمدن داده پنل را بلند نکند (CLS — ۲۰۲۶-۱۲-۱۲).
-        <div className="rounded-xl border border-primary/10 p-4" aria-busy="true">
+        // تا آمدن داده پنل را بلند نکند (CLS — ۲۰۲۶-۱۲-۱۲). همان ۱۷۴px با
+        // حالت «بدون سابقه» هم‌اندازه است تا پنل امنیت هنگام پاسخ خالی نپرد.
+        <div className="min-h-[174px] rounded-xl border border-primary/10 p-4" aria-busy="true">
           <div className="flex items-center justify-between gap-3">
             <Skeleton className="h-5 w-32" />
             <Skeleton className="h-6 w-16" />
@@ -244,12 +250,15 @@ function MemberMembershipHistory({ memberId }: { memberId: number }) {
         />
       )}
       {!history.loading && !history.error && history.data?.length === 0 && (
-        <p role="status" className="rounded-xl border border-primary/10 px-4 py-4 text-sm text-ink-dim">
+        <p
+          role="status"
+          className="flex min-h-[174px] items-center justify-center rounded-xl border border-primary/10 px-4 py-4 text-center text-sm text-ink-dim"
+        >
           سابقهٔ اشتراکی در حساب شما ثبت نشده است؛ این وضعیت به معنی «منقضی» نیست.
         </p>
       )}
       {!history.loading && !history.error && history.data && history.data.length > 0 && (
-        <div className="space-y-3">
+        <div className="min-h-[174px] space-y-3">
           {history.data.map((membership) => (
             <MembershipCard key={membership.id} membership={membership} />
           ))}

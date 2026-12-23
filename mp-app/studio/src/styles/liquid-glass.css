@@ -66,10 +66,10 @@
     radial-gradient(700px 500px at 52% 104%, rgba(244, 114, 182, 0.4), transparent 64%),
     radial-gradient(420px 320px at 100% 74%, rgba(16, 185, 129, 0.32), transparent 66%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.06));
-  background-attachment: fixed;
 }
 
-/* لکه‌های نورِ آرام — حرکت بسیار کند تا «زنده» باشد، نه «پرتحرک». */
+/* لکه‌های نورِ آرام — گرادیان‌های شعاعی خودشان نرم‌اند؛ blur(52px) و انیمیشن
+   بی‌پایان روی لایهٔ fixed در هر فریم style/paint می‌ساختند (PER-04، TBT). */
 .mp-app::after {
   content: "";
   position: fixed;
@@ -81,20 +81,6 @@
     radial-gradient(30% 30% at 72% 30%, rgba(56, 189, 248, 0.46), transparent 64%),
     radial-gradient(26% 26% at 58% 62%, rgba(244, 114, 182, 0.4), transparent 62%),
     radial-gradient(24% 24% at 40% 78%, rgba(16, 185, 129, 0.32), transparent 64%);
-  filter: blur(52px);
-  animation: lg-aurora 28s ease-in-out infinite alternate;
-}
-
-@keyframes lg-aurora {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-2.5%, 2%, 0) scale(1.07);
-  }
-  100% {
-    transform: translate3d(2%, -1.5%, 0) scale(1.03);
-  }
 }
 
 /* بافت ریز نقطه‌ای: پشت شیشه دیده می‌شود و «شکست» را قابل‌تشخیص می‌کند. */
@@ -138,7 +124,6 @@ body:has(.mp-app) {
   height: var(--orb-size, 320px);
   border-radius: 999px;
   background: radial-gradient(circle, var(--orb), transparent 70%);
-  filter: blur(40px);
   opacity: 0.9;
 }
 .mp-orbs > span:nth-child(1) {
@@ -289,8 +274,26 @@ body:has(.mp-app) {
   z-index: 0;
   border-radius: inherit;
   pointer-events: none;
-  -webkit-backdrop-filter: blur(var(--lg-blur, 22px)) saturate(var(--lg-sat, 190%)) brightness(1.06);
-  backdrop-filter: blur(var(--lg-blur, 22px)) saturate(var(--lg-sat, 190%)) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--lg-blur, 22px)) saturate(var(--lg-sat, 190%));
+  backdrop-filter: blur(var(--lg-blur, 22px)) saturate(var(--lg-sat, 190%));
+}
+
+/* موبایل: backdrop-filter روی سطح بزرگ در موبایل‌های ضعیف هر فریم گران است و
+   Lighthouse موبایل را از بودجه بیرون می‌برد. شفافیت، مرز و بازتاب شیشه می‌ماند؛
+   فقط تارِ پشت حذف می‌شود. */
+@media (max-width: 640px) {
+  .lg-warp,
+  :is(.mp-glass, .mp-app :is(.glass-card, .surface-card)) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* شکست لبه فقط هنگام تعامل فعال می‌شود؛ feDisplacementMap روی سطح بزرگ در
+   اولین رندر، style/layout و paint را گران می‌کرد. */
+.lg-surface:hover .lg-warp,
+.lg-surface[data-lg-hot] .lg-warp {
+  filter: var(--lg-filter);
 }
 
 .lg-defs {
@@ -332,6 +335,13 @@ body:has(.mp-app) {
   transform: perspective(1200px) scale(0.988);
 }
 
+/* ردیف‌های فهرست نشست‌ها ممکن است زیاد باشند؛ ردیف‌های بیرون از کادر اسکرول
+   از رندر/چیدمان اولیه کنار می‌روند و هنگام اسکرول همان‌جا دیده می‌شوند. */
+.mp-app .surface-inset li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+
 /* ---------- ۴. سطح‌های تخت درونی (ردیف، کارت کوچک) ---------- */
 
 .mp-app .surface-inset,
@@ -344,8 +354,6 @@ body:has(.mp-app) {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 1px 2px rgba(16, 20, 38, 0.04);
-  -webkit-backdrop-filter: blur(10px) saturate(160%);
-  backdrop-filter: blur(10px) saturate(160%);
 }
 
 /* ---------- ۵. رنگ متن و مرزها در پوستهٔ روشن ---------- */
@@ -530,8 +538,6 @@ body:has(.mp-app) {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     0 6px 16px -12px rgba(16, 20, 38, 0.6);
-  -webkit-backdrop-filter: blur(10px) saturate(160%);
-  backdrop-filter: blur(10px) saturate(160%);
 }
 .mp-app .btn-ghost:hover {
   border-color: rgba(255, 255, 255, 0.95);
@@ -576,8 +582,6 @@ body:has(.mp-app) {
   box-shadow:
     inset 0 1px 2px rgba(16, 20, 38, 0.06),
     0 1px 0 rgba(255, 255, 255, 0.8);
-  -webkit-backdrop-filter: blur(8px) saturate(150%);
-  backdrop-filter: blur(8px) saturate(150%);
   transition:
     border-color 180ms linear,
     background-color 180ms linear,
@@ -611,23 +615,20 @@ body:has(.mp-app) {
 .mp-brand-mark {
   background: linear-gradient(140deg, #b06bff 0%, #7c3aed 55%, #4f46e5 100%);
   color: #fff;
-  animation: lg-brand-glow 6s ease-in-out infinite alternate;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 10px 22px -12px rgba(124, 58, 237, 0.95);
 }
-/* در صفحه‌ای که وردمارک امضاست (ورود)، درخشش نشان خاموش است: یک امضا در هر صفحه. */
+/* در صفحه‌ای که وردمارک امضاست (ورود)، نشان ساکن است: یک امضا در هر صفحه. */
 .mp-brand-mark--still {
-  animation: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 10px 22px -12px rgba(124, 58, 237, 0.95);
 }
-@keyframes lg-brand-glow {
-  0% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      0 10px 22px -12px rgba(124, 58, 237, 0.95);
-  }
-  100% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.7),
-      0 14px 28px -10px rgba(79, 70, 229, 1);
-  }
+
+/* اسکلتون صفحهٔ عضو ساکن است؛ shimmer پیوسته هنگام انتظار API هزینهٔ paint داشت. */
+.mp-app .skeleton {
+  animation: none;
 }
 
 /* وردمارک برند — امضای صفحهٔ ورود (T-30/T-34). کد داخلی، نه vendor: مجوز
@@ -687,8 +688,6 @@ body:has(.mp-app) {
 /* ---------- ۱۲. کاهش حرکت ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .mp-app::after,
-  .mp-brand-mark,
   .mp-wordmark {
     animation: none !important;
   }

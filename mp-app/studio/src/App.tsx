@@ -15,13 +15,16 @@ const StaffShell = lazy(() => import("./components/StaffShell").then((m) => ({ d
 const Login = lazy(() => import("./pages/Login").then((m) => ({ default: m.Login })));
 // T-37: لندینگ عمومی تنبل است تا باندل ورودی `/member` و `/login` سنگین نشود.
 const Landing = lazy(() => import("./pages/Landing").then((m) => ({ default: m.Landing })));
-import { MemberCheckin } from "./components/MemberCheckin";
-import { MemberClasses } from "./components/MemberClasses";
-import { MemberJp7Trend } from "./components/MemberJp7Trend";
-import { MemberNutrition } from "./components/MemberNutrition";
-import { MemberShop } from "./components/MemberShop";
-import { MemberWallet } from "./components/MemberWallet";
-import { MemberTodayProgram } from "./components/MemberTodayProgram";
+// ۲۰۲۶-۱۲-۲۳ — صفحه‌های غیرِخانهٔ عضو تنبل شدند: پیش‌تر هر هفت کامپوننت در
+// باندل ورودی بودند و روی `/member` هم دانلود و ارزیابی می‌شدند (TBT بالا در
+// perf-budget). خانه فقط MemberAccount و MemberSecurity را لازم دارد.
+const MemberCheckin = lazy(() => import("./components/MemberCheckin").then((m) => ({ default: m.MemberCheckin })));
+const MemberClasses = lazy(() => import("./components/MemberClasses").then((m) => ({ default: m.MemberClasses })));
+const MemberJp7Trend = lazy(() => import("./components/MemberJp7Trend").then((m) => ({ default: m.MemberJp7Trend })));
+const MemberNutrition = lazy(() => import("./components/MemberNutrition").then((m) => ({ default: m.MemberNutrition })));
+const MemberShop = lazy(() => import("./components/MemberShop").then((m) => ({ default: m.MemberShop })));
+const MemberWallet = lazy(() => import("./components/MemberWallet").then((m) => ({ default: m.MemberWallet })));
+const MemberTodayProgram = lazy(() => import("./components/MemberTodayProgram").then((m) => ({ default: m.MemberTodayProgram })));
 // این سه از antd استفاده می‌کنند و تنبل می‌مانند: import ساده‌ی آن‌ها کل باندل
 // antd (۳۰۴KB gzip) را به باندل ورودی مسیر `/member` برمی‌گرداند (۲۰۲۶-۱۲-۱۲).
 const MemberChat = lazy(() => import("./components/MemberChat").then((m) => ({ default: m.MemberChat })));
