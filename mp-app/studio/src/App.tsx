@@ -3,9 +3,11 @@ import { ToastViewport } from "./components/Feedback";
 import { useAppStore } from "./stores/appStore";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { MemberAccount } from "./pages/MemberAccount";
-const MemberSecurity = lazy(() => import("./components/MemberSecurity").then((m) => ({ default: m.MemberSecurity })));
-// ۲۰۲۶-۱۲-۱۵ — MemberSecurity (نشست‌های دستگاه) از باندل ورودی `/member` تنبل شد
-// تا دریافت فهرست نشست‌ها و کارهای آن به پس از اولین رندر صفحهٔ عضو بیفتد.
+// ۲۰۲۶-۱۲-۲۲ — MemberSecurity عمداً eager است: نسخهٔ lazy باعث می‌شد کل
+// Suspense پنل اول یک خط «در حال بارگذاری…» نشان دهد و سپس محتوا باز شود؛
+// Lighthouse روی /member همان را CLS≈۰٫۲۶ اندازه گرفت. این کامپوننت فقط
+// ۳KB است و بارگذاری اولیهٔ آن از پرش چیدمان مهم‌تر است.
+import { MemberSecurity } from "./components/MemberSecurity";
 // ۲۰۲۶-۱۲-۱۲ — پوستهٔ کارکنان و صفحهٔ ورود تنبل شدند تا antd و
 // framer-motion (۳۴۲KB gzip با هم) از باندل ورودی مسیر `/member` بیرون بروند.
 // اندازه‌گیری CI پیش از این تغییر: LCP=4.0s، CLS=0.298.
@@ -13,13 +15,16 @@ const StaffShell = lazy(() => import("./components/StaffShell").then((m) => ({ d
 const Login = lazy(() => import("./pages/Login").then((m) => ({ default: m.Login })));
 // T-37: لندینگ عمومی تنبل است تا باندل ورودی `/member` و `/login` سنگین نشود.
 const Landing = lazy(() => import("./pages/Landing").then((m) => ({ default: m.Landing })));
-import { MemberCheckin } from "./components/MemberCheckin";
-import { MemberClasses } from "./components/MemberClasses";
-import { MemberJp7Trend } from "./components/MemberJp7Trend";
-import { MemberNutrition } from "./components/MemberNutrition";
-import { MemberShop } from "./components/MemberShop";
-import { MemberWallet } from "./components/MemberWallet";
-import { MemberTodayProgram } from "./components/MemberTodayProgram";
+// ۲۰۲۶-۱۲-۲۳ — صفحه‌های غیرِخانهٔ عضو تنبل شدند: پیش‌تر هر هفت کامپوننت در
+// باندل ورودی بودند و روی `/member` هم دانلود و ارزیابی می‌شدند (TBT بالا در
+// perf-budget). خانه فقط MemberAccount و MemberSecurity را لازم دارد.
+const MemberCheckin = lazy(() => import("./components/MemberCheckin").then((m) => ({ default: m.MemberCheckin })));
+const MemberClasses = lazy(() => import("./components/MemberClasses").then((m) => ({ default: m.MemberClasses })));
+const MemberJp7Trend = lazy(() => import("./components/MemberJp7Trend").then((m) => ({ default: m.MemberJp7Trend })));
+const MemberNutrition = lazy(() => import("./components/MemberNutrition").then((m) => ({ default: m.MemberNutrition })));
+const MemberShop = lazy(() => import("./components/MemberShop").then((m) => ({ default: m.MemberShop })));
+const MemberWallet = lazy(() => import("./components/MemberWallet").then((m) => ({ default: m.MemberWallet })));
+const MemberTodayProgram = lazy(() => import("./components/MemberTodayProgram").then((m) => ({ default: m.MemberTodayProgram })));
 // این سه از antd استفاده می‌کنند و تنبل می‌مانند: import ساده‌ی آن‌ها کل باندل
 // antd (۳۰۴KB gzip) را به باندل ورودی مسیر `/member` برمی‌گرداند (۲۰۲۶-۱۲-۱۲).
 const MemberChat = lazy(() => import("./components/MemberChat").then((m) => ({ default: m.MemberChat })));

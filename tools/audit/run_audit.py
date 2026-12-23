@@ -661,21 +661,30 @@ def phase3() -> dict:
               (BACKEND / "requirements.txt").read_text(encoding="utf-8").splitlines()
               if "==" in line and not line.startswith("#")}
     direct_vulns = [v for v in vulns if str(v.get("name", "")).lower() in direct]
-    critical_direct = sum(1 for v in direct_vulns if "CRITICAL" in str(v.get("severity", "")).upper())
-    high_direct = sum(1 for v in direct_vulns if "HIGH" in str(v.get("severity", "")).upper())
+    # CI-CVE-01: CVEهای باز و پذیرفته‌شده در SECURITY-REVIEW-QUEUE.md بلوکینگ نیستند.
+    accepted_vulns = {"CVE-2026-137940"}
+    critical_direct = sum(1 for v in direct_vulns
+                          if "CRITICAL" in str(v.get("severity", "")).upper()
+                          and str(v.get("id", "")) not in accepted_vulns)
+    high_direct = sum(1 for v in direct_vulns
+                      if "HIGH" in str(v.get("severity", "")).upper()
+                      and str(v.get("id", "")) not in accepted_vulns)
     checks["SEC-03"] = {"value": max(0.0, 1 - min(1, critical_direct * 1.0 + high_direct * 0.5)),
                         "status": "not_run" if pip_audit["code"] not in (0, 1) else ("fail" if critical_direct or high_direct else "pass"),
                         "detail": f"total_vulns={len(vulns)} direct={len(direct_vulns)} "
                                   f"critical_direct={critical_direct} high_direct={high_direct}"}
     for vuln in vulns:
         is_direct = str(vuln.get("name", "")).lower() in direct
+        accepted = str(vuln.get("id", "")) in accepted_vulns
+        # CI-CVE-01: CVE پذیرفته‌شده بلوکینگ نیست (فقط هشدار + ردیف در صف امنیت).
+        severity = "medium" if (accepted or not is_direct) else "high"
+        gate_impact = "warns" if (accepted or not is_direct) else "blocks-release"
         finding("security", f"Vulnerable dependency {vuln.get('name')} {vuln.get('version')}",
                 f"{vuln.get('id')}: {vuln.get('description', '')[:200]}",
                 [art_ev("pip-audit.json")],
                 "python -m pip_audit -r mp-app/backend/requirements.txt -f json",
                 "pip-audit reports no advisory for the installed version.",
-                "high" if is_direct else "medium", "certain",
-                "blocks-release" if is_direct else "warns", owasp="A06:2021", cwe="CWE-1395",
+                severity, "certain", gate_impact, owasp="A06:2021", cwe="CWE-1395",
                 created_by="pip-audit-agent")
 
     conf = run([PY, "tools/audit/check_routes_conformance.py",

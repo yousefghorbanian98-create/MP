@@ -28,20 +28,20 @@ const statusPresentation: Record<MemberMembershipState, { label: string; classNa
 };
 
 /**
- * اسکلتون با همان ارتفاع کارت واقعی.
+ * اسکلتون با همان ارتفاع حالت واقعیِ عضو بدون سابقهٔ اشتراک.
  *
- * ۲۰۲۶-۱۲-۱۲ — پیش از این جای کارت حساب یک خط متن «در حال دریافت…» بود و
- * وقتی داده می‌رسید، پنل ~۴۰۰px بلند می‌شد و فوتر پایین می‌رفت؛ CLS صفحهٔ عضو
- * در CI ۰.۲۹۸ شد. اسکلتون همان شش فیلد و همان کارت اشتراک را رزرو می‌کند.
+ * ۲۰۲۶-۱۲-۲۳ — اسکلتون قبلی دو کارت بزرگ‌تر از کارت واقعی رزرو می‌کرد
+ * (۶۰۴px در برابر ۲۱۸px در Lighthouse موبایل) و هنگام رسیدن داده، پنل امنیت
+ * ۳۸۶px بالا می‌رفت (CLS=۰٫۱۷۶). این نسخه همان ردپای ۲۱۸px را رزرو می‌کند.
  */
 function AccountSkeleton() {
   return (
-    <div className="space-y-5" aria-busy="true" aria-labelledby="member-account-title">
+    <div className="min-h-[218px] space-y-5" aria-busy="true" aria-labelledby="member-account-title">
       <h3 id="member-account-title" className="text-lg font-bold">حساب و عضویت</h3>
       <section className="rounded-xl border border-primary/10 p-4">
         <Skeleton className="h-5 w-28" />
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {Array.from({ length: 6 }).map((_, i) => (
+          {Array.from({ length: 2 }).map((_, i) => (
             <div key={i}>
               <Skeleton className="h-3 w-20" />
               <Skeleton className="mt-2 h-5 w-32" />
@@ -51,16 +51,6 @@ function AccountSkeleton() {
       </section>
       <section className="space-y-3">
         <Skeleton className="h-5 w-40" />
-        <div className="rounded-xl border border-primary/10 p-4">
-          <div className="flex items-center justify-between gap-3">
-            <Skeleton className="h-5 w-32" />
-            <Skeleton className="h-6 w-16" />
-          </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <Skeleton className="h-9 w-full" />
-            <Skeleton className="h-9 w-full" />
-          </div>
-        </div>
       </section>
       <p role="status" className="text-sm text-ink-dim">در حال دریافت حساب عضو…</p>
     </div>
@@ -97,8 +87,13 @@ function RequestState({
 }
 
 export function MemberAccount() {
-  const profile = useApi((signal) => fetchMe(undefined, signal), []);
-  const { finishPhoneChange } = useAuth();
+  const { finishPhoneChange, profile: restoredProfile } = useAuth();
+  // پروفایل بازیابی نشست همان پاسخ `/members/me` است؛ درخواست دوم فقط یک
+  // رفت‌وبرگشت اضافه و یک اسکلتون دوباره روی صفحهٔ عضو بود.
+  const profile = useApi(
+    (signal) => (restoredProfile ? Promise.resolve(restoredProfile) : fetchMe(undefined, signal)),
+    [restoredProfile],
+  );
   const [phoneChangeOpen, setPhoneChangeOpen] = useState(false);
 
   if (profile.loading && !profile.error) return <AccountSkeleton />;
@@ -232,8 +227,9 @@ function MemberMembershipHistory({ memberId }: { memberId: number }) {
       </div>
       {history.loading && !history.error ? (
         // ارتفاع کارت اشتراک رزرو می‌شود؛ جای یک خط متن، همان کارت واقعی است
-        // تا آمدن داده پنل را بلند نکند (CLS — ۲۰۲۶-۱۲-۱۲).
-        <div className="rounded-xl border border-primary/10 p-4" aria-busy="true">
+        // تا آمدن داده پنل را بلند نکند (CLS — ۲۰۲۶-۱۲-۱۲). همان ۱۷۴px با
+        // حالت «بدون سابقه» هم‌اندازه است تا پنل امنیت هنگام پاسخ خالی نپرد.
+        <div className="min-h-[174px] rounded-xl border border-primary/10 p-4" aria-busy="true">
           <div className="flex items-center justify-between gap-3">
             <Skeleton className="h-5 w-32" />
             <Skeleton className="h-6 w-16" />
@@ -254,12 +250,15 @@ function MemberMembershipHistory({ memberId }: { memberId: number }) {
         />
       )}
       {!history.loading && !history.error && history.data?.length === 0 && (
-        <p role="status" className="rounded-xl border border-primary/10 px-4 py-4 text-sm text-ink-dim">
+        <p
+          role="status"
+          className="flex min-h-[174px] items-center justify-center rounded-xl border border-primary/10 px-4 py-4 text-center text-sm text-ink-dim"
+        >
           سابقهٔ اشتراکی در حساب شما ثبت نشده است؛ این وضعیت به معنی «منقضی» نیست.
         </p>
       )}
       {!history.loading && !history.error && history.data && history.data.length > 0 && (
-        <div className="space-y-3">
+        <div className="min-h-[174px] space-y-3">
           {history.data.map((membership) => (
             <MembershipCard key={membership.id} membership={membership} />
           ))}

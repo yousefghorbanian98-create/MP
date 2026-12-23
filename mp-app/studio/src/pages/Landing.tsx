@@ -13,7 +13,7 @@ import { navigateTo } from "../lib/navigation";
  *     آمار ادعایی نیست.
  *   • مسیر `/welcome` عمومی است و از Login هم به آن لینک می‌شود.
  */
-const PROOF = [
+const PROOF: ReadonlyArray<{ title: string; body: string }> = [
   {
     title: "ورود با کد یک‌بارمصرف",
     body: "حساب با شمارهٔ موبایل و کد شش‌رقمی باز می‌شود.",
@@ -26,7 +26,7 @@ const PROOF = [
     title: "روند پیشرفت",
     body: "ارزیابی‌ها و روند هفتگی در صفحهٔ پیشرفت دیده می‌شود.",
   },
-] as const;
+];
 
 function goToLogin(event: MouseEvent<HTMLAnchorElement>) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -85,17 +85,23 @@ export function Landing() {
           <h2 id="landing-proof-title" className="text-base font-bold text-ink">
             آنچه در محصول هست
           </h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-            {PROOF.map((item) => (
-              <li
-                key={item.title}
-                className="rounded-2xl border border-white/50 bg-white/50 p-4"
-              >
-                <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
-                <p className="mt-1 text-xs leading-6 text-ink-dim">{item.body}</p>
-              </li>
-            ))}
-          </ul>
+          {PROOF.length === 0 ? (
+            <p className="mt-4 text-sm text-ink-dim" role="status">
+              فعلاً موردی برای نمایش وجود ندارد؛ این بخش خالی است.
+            </p>
+          ) : (
+            <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+              {PROOF.map((item) => (
+                <li
+                  key={item.title}
+                  className="rounded-2xl border border-white/50 bg-white/50 p-4"
+                >
+                  <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
+                  <p className="mt-1 text-xs leading-6 text-ink-dim">{item.body}</p>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
 
         <p className="pb-2 text-center text-[11px] leading-5 text-ink-dim">Muscle Paradise — باشگاه</p>

@@ -99,7 +99,7 @@ export function DeviceSessions() {
       {/* ارتفاع رزرو شده: فهرست نشست‌ها بعد از پاسخ سرور می‌آید و قبلاً کارت را
           از صفر تا چند ردیف باز می‌کرد؛ Lighthouse همان را CLS=۰٫۳۱۹ روی /member
           اندازه گرفت (بزرگ‌ترین عنصر متحرک همین کارت). */}
-      <div className="mt-4 min-h-[160px]">
+      <div className="mt-4 h-[240px] overflow-y-auto">
         {loading ? (
           <div className="flex justify-center py-4" role="status" aria-busy="true">
             <span className="h-4 w-4 animate-pulse rounded-full bg-primary/40 motion-reduce:animate-none" />
