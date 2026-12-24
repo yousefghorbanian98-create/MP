@@ -24,6 +24,7 @@
  *   `reverses_entry_id` مشخص می‌شود.
  */
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { formatShopDateTime } from "../lib/format";
 import {
   ApiError,
@@ -33,6 +34,7 @@ import {
   type LedgerRow,
   type MemberLedger,
 } from "../lib/api";
+import { useMotionPreset } from "../lib/motion";
 
 // مقادیر واقعی `LedgerRow.kind` در تایپ کلاینت: charge | pay | refund | reversal
 // (`lib/api.ts:229`). نگاشت «بدهکار/بستانکار» برای این قرارداد غلط بود.
@@ -64,11 +66,14 @@ function failureMessage(error: unknown): string {
   return "کیف پول از سرور دریافت نشد";
 }
 
-function EntryRow({ row }: { row: LedgerRow }) {
+function EntryRow({ row, m }: { row: LedgerRow; m: ReturnType<typeof useMotionPreset> }) {
   const reversed = Boolean(row.reversed_by_entry_id);
   const isReversal = Boolean(row.reverses_entry_id);
   return (
-    <li
+    <motion.li
+      initial={m.slide.initial}
+      animate={m.slide.animate}
+      transition={{ ...m.tier("T2"), delay: m.stagger(row.id) }}
       className="rounded-lg border border-primary/10 px-3 py-2 text-xs"
       data-entry-kind={row.kind}
       data-reversed={reversed ? "yes" : "no"}
@@ -89,11 +94,12 @@ function EntryRow({ row }: { row: LedgerRow }) {
         {reversed ? ` · توسط #${row.reversed_by_entry_id?.toLocaleString("fa-IR")} معکوس شده` : ""}
         {row.note ? ` · ${row.note}` : ""}
       </p>
-    </li>
+    </motion.li>
   );
 }
 
 export function MemberWallet({ memberId: memberIdProp }: { memberId?: number } = {}) {
+  const m = useMotionPreset();
   const [memberId, setMemberId] = useState<number | null>(memberIdProp ?? null);
   const [load, setLoad] = useState<Load>({ kind: "loading" });
 
@@ -118,27 +124,39 @@ export function MemberWallet({ memberId: memberIdProp }: { memberId?: number } =
 
   if (load.kind === "error") {
     return (
-      <section aria-labelledby="member-wallet-title" className="space-y-3">
+      <motion.section
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        aria-labelledby="member-wallet-title"
+        className="space-y-3"
+      >
         <h3 id="member-wallet-title" className="text-base font-semibold">
           کیف پول
         </h3>
         <p role="alert" className="text-sm text-danger">
           {load.message}
         </p>
-      </section>
+      </motion.section>
     );
   }
 
   if (load.kind === "loading") {
     return (
-      <section aria-labelledby="member-wallet-title" className="space-y-3">
+      <motion.section
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        aria-labelledby="member-wallet-title"
+        className="space-y-3"
+      >
         <h3 id="member-wallet-title" className="text-base font-semibold">
           کیف پول
         </h3>
         <p role="status" className="text-sm text-ink-dim">
           در حال دریافت دفتر مالی از سرور…
         </p>
-      </section>
+      </motion.section>
     );
   }
 
@@ -146,18 +164,35 @@ export function MemberWallet({ memberId: memberIdProp }: { memberId?: number } =
   const mismatch = data.reconcile && data.reconcile.matches === false;
 
   return (
-    <section aria-labelledby="member-wallet-title" className="space-y-4">
+    <motion.section
+      initial={m.rise.initial}
+      animate={m.rise.animate}
+      transition={m.rise.transition}
+      aria-labelledby="member-wallet-title"
+      className="space-y-4"
+    >
       <div>
         <h3 id="member-wallet-title" className="text-base font-semibold">
           کیف پول
         </h3>
-        <p className="mt-1 text-xs text-ink-dim">
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          className="mt-1 text-xs text-ink-dim"
+        >
           موجودی و مبلغ‌ها از سرور می‌آید و به ریال نمایش داده می‌شود؛ این صفحه چیزی جمع نمی‌زند
           و مبلغی حساب نمی‌کند.
-        </p>
+        </motion.p>
       </div>
 
-      <div className="surface-inset px-4 py-3" data-balance-rial={data.balance_rial}>
+      <motion.div
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        className="surface-inset px-4 py-3"
+        data-balance-rial={data.balance_rial}
+      >
         <p className="text-xs text-ink-dim">موجودی (از سرور)</p>
         <p className="mt-1 text-lg font-bold">{rial(data.balance_rial)}</p>
         <p className="mt-1 text-xs text-ink-dim">
@@ -165,33 +200,60 @@ export function MemberWallet({ memberId: memberIdProp }: { memberId?: number } =
           کیف پول: {data.reconcile ? rial(data.reconcile.wallet_balance_rial) : "نامعلوم"} · دفتر:{" "}
           {data.reconcile ? rial(data.reconcile.ledger_balance_rial) : "نامعلوم"}
         </p>
-      </div>
+      </motion.div>
 
       {mismatch ? (
-        <p role="alert" className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-2 text-xs">
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          role="alert"
+          className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-2 text-xs"
+        >
           کیف پول و دفتر مالی نمی‌خوانند: اختلاف {rial(data.reconcile.difference_rial)}. این اختلاف تا
           تطبیق توسط مالی نمایش داده می‌شود و پنهان نمی‌شود.
-        </p>
+        </motion.p>
       ) : null}
 
-      <div className="space-y-2">
+      <motion.div
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        className="space-y-2"
+      >
         <h4 className="text-sm font-semibold">رویدادهای مالی ({data.entries.length.toLocaleString("fa-IR")})</h4>
         {data.entries.length === 0 ? (
-          <p role="status" className="text-sm text-ink-dim">
+          <motion.p
+            initial={m.fade.initial}
+            animate={m.fade.animate}
+            transition={m.fade.transition}
+            role="status"
+            className="text-sm text-ink-dim"
+          >
             سرور هیچ رویداد مالی برنگرداند. این «پرداخت صفر» نیست؛ یعنی رویدادی ثبت نشده است.
-          </p>
+          </motion.p>
         ) : (
-          <ul className="space-y-2">
+          <motion.ul
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ ...m.tier("T2"), staggerChildren: 0.05 }}
+            className="space-y-2"
+          >
             {data.entries.map((row) => (
-              <EntryRow key={row.id} row={row} />
+              <EntryRow key={row.id} row={row} m={m} />
             ))}
-          </ul>
+          </motion.ul>
         )}
-        <p className="text-xs text-ink-dim">
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          className="text-xs text-ink-dim"
+        >
           ترتیب: جدیدترین اول (سرور `id desc`) · حداکثر ۲۰۰ ردیف آخر؛ سرور صفحه‌بندی (offset) ندارد، پس
           «صفحهٔ بعد» ساخته نمی‌شود.
-        </p>
-      </div>
-    </section>
+        </motion.p>
+      </motion.div>
+    </motion.section>
   );
 }

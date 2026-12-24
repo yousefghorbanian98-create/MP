@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from "react";
+import { motion } from "framer-motion";
 import { useAuth } from "../auth/AuthContext";
 import { Skeleton, toast } from "../components/Feedback";
 import { fetchMe, fetchMemberMemberships, type MemberMembership } from "../lib/api";
@@ -12,6 +13,7 @@ import {
 } from "../lib/memberAccount";
 import { now } from "../lib/clock";
 import { fa, useApi } from "../lib/useApi";
+import { useMotionPreset } from "../lib/motion";
 
 // تنبل: دیالوگ تغییر شماره تنها مصرف antd در این صفحه است و فقط با کلیک باز
 // می‌شود؛ آوردنش به باندل ورودی، کل antd را به مسیر `/member` می‌کشید.
@@ -88,6 +90,7 @@ function RequestState({
 
 export function MemberAccount() {
   const { finishPhoneChange, profile: restoredProfile } = useAuth();
+  const m = useMotionPreset();
   // پروفایل بازیابی نشست همان پاسخ `/members/me` است؛ درخواست دوم فقط یک
   // رفت‌وبرگشت اضافه و یک اسکلتون دوباره روی صفحهٔ عضو بود.
   const profile = useApi(
@@ -100,7 +103,13 @@ export function MemberAccount() {
 
   if (profile.error) {
     return (
-      <div className="space-y-4" aria-labelledby="member-account-title">
+      <motion.div
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        className="space-y-4"
+        aria-labelledby="member-account-title"
+      >
         <h3 id="member-account-title" className="text-lg font-bold">حساب و عضویت</h3>
         <RequestState
           loading={false}
@@ -109,13 +118,19 @@ export function MemberAccount() {
           onRetry={profile.reload}
           loadingLabel="در حال دریافت حساب عضو…"
         />
-      </div>
+      </motion.div>
     );
   }
 
   if (!profile.data || profile.data.role !== "member") {
     return (
-      <div className="space-y-4" aria-labelledby="member-account-title">
+      <motion.div
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        className="space-y-4"
+        aria-labelledby="member-account-title"
+      >
         <h3 id="member-account-title" className="text-lg font-bold">حساب و عضویت</h3>
         <p role="alert" className="rounded-xl border border-danger/20 px-4 py-3 text-sm text-danger">
           هویت حساب عضو از پاسخ سرور تأیید نشد؛ اطلاعات شخصی نمایش داده نمی‌شود.
@@ -123,25 +138,37 @@ export function MemberAccount() {
         <button type="button" onClick={profile.reload} className="focus-ring rounded-lg px-3 py-2 text-sm text-primary-light underline">
           تلاش دوباره
         </button>
-      </div>
+      </motion.div>
     );
   }
 
   if (!Number.isSafeInteger(profile.data.id) || profile.data.id <= 0) {
     return (
-      <div className="space-y-4" aria-labelledby="member-account-title">
+      <motion.div
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        className="space-y-4"
+        aria-labelledby="member-account-title"
+      >
         <h3 id="member-account-title" className="text-lg font-bold">حساب و عضویت</h3>
         <p role="alert" className="rounded-xl border border-danger/20 px-4 py-3 text-sm text-danger">
           شناسهٔ پروفایل عضو از سرور معتبر نیست؛ سابقهٔ اشتراک درخواست نشد.
         </p>
-      </div>
+      </motion.div>
     );
   }
 
   const constraints = formatMemberConstraints(profile.data.constraints ?? "");
 
   return (
-    <div className="space-y-5" aria-labelledby="member-account-title">
+    <motion.div
+      initial={m.rise.initial}
+      animate={m.rise.animate}
+      transition={m.rise.transition}
+      className="space-y-5"
+      aria-labelledby="member-account-title"
+    >
       <h3 id="member-account-title" className="text-lg font-bold">حساب و عضویت</h3>
       <section className="rounded-xl border border-primary/10 p-4" aria-labelledby="member-profile-title">
         <h4 id="member-profile-title" className="text-base font-semibold">پروفایل من</h4>
@@ -154,13 +181,15 @@ export function MemberAccount() {
             <dt className="text-xs text-ink-dim">شمارهٔ همراه</dt>
             <dd className="mt-1 flex flex-wrap items-center gap-2 text-sm">
               <span dir="ltr">{profile.data.phone || "شماره ثبت نشده"}</span>
-              <button
+              <motion.button
                 type="button"
+                whileTap={m.press.whileTap}
+                whileHover={m.hover.whileHover}
                 className="focus-ring rounded-lg border border-primary/20 px-2 py-1 text-xs text-primary-light hover:bg-surface"
                 onClick={() => setPhoneChangeOpen(true)}
               >
                 تغییر شماره
-              </button>
+              </motion.button>
             </dd>
           </div>
           <div>
@@ -184,7 +213,16 @@ export function MemberAccount() {
                 "محدودیتی ثبت نشده"
               ) : (
                 <ul className="list-inside list-disc space-y-1">
-                  {constraints.map((constraint, index) => <li key={`${constraint}-${index}`}>{constraint}</li>)}
+                  {constraints.map((constraint, index) => (
+                    <motion.li
+                      key={`${constraint}-${index}`}
+                      initial={m.slide.initial}
+                      animate={m.slide.animate}
+                      transition={{ ...m.tier("T2"), delay: m.stagger(index) }}
+                    >
+                      {constraint}
+                    </motion.li>
+                  ))}
                 </ul>
               )}
             </dd>
@@ -209,18 +247,25 @@ export function MemberAccount() {
           />
         </Suspense>
       )}
-    </div>
+    </motion.div>
   );
 }
 
 function MemberMembershipHistory({ memberId }: { memberId: number }) {
+  const m = useMotionPreset();
   const history = useApi(
     (signal) => fetchMemberMemberships(memberId, undefined, signal),
     [memberId],
   );
 
   return (
-    <section className="space-y-3" aria-labelledby="member-membership-title">
+    <motion.section
+      initial={m.fade.initial}
+      animate={m.fade.animate}
+      transition={m.fade.transition}
+      className="space-y-3"
+      aria-labelledby="member-membership-title"
+    >
       <div>
         <h4 id="member-membership-title" className="text-base font-semibold">وضعیت و تاریخچهٔ عضویت</h4>
         <p className="mt-1 text-xs text-ink-dim">تاریخ‌ها به تقویم فارسی و به وقت تهران نمایش داده می‌شوند.</p>
@@ -258,22 +303,34 @@ function MemberMembershipHistory({ memberId }: { memberId: number }) {
         </p>
       )}
       {!history.loading && !history.error && history.data && history.data.length > 0 && (
-        <div className="min-h-[174px] space-y-3">
-          {history.data.map((membership) => (
-            <MembershipCard key={membership.id} membership={membership} />
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ ...m.tier("T2"), staggerChildren: 0.08 }}
+          className="min-h-[174px] space-y-3"
+        >
+          {history.data.map((membership, index) => (
+            <MembershipCard key={membership.id} membership={membership} index={index} />
           ))}
-        </div>
+        </motion.div>
       )}
-    </section>
+    </motion.section>
   );
 }
 
-function MembershipCard({ membership }: { membership: MemberMembership }) {
+function MembershipCard({ membership, index }: { membership: MemberMembership; index: number }) {
+  const m = useMotionPreset();
   const view = getMemberMembershipView(membership, now());
   const presentation = statusPresentation[view.state];
 
   return (
-    <article className="rounded-xl border border-primary/10 p-4" aria-label={`اشتراک ${membership.plan_name || "بدون نام"}`}>
+    <motion.article
+      initial={m.slide.initial}
+      animate={m.slide.animate}
+      transition={{ ...m.tier("T2"), delay: m.stagger(index) }}
+      className="rounded-xl border border-primary/10 p-4"
+      aria-label={`اشتراک ${membership.plan_name || "بدون نام"}`}
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h5 className="font-semibold">{membership.plan_name || "نام پلن ثبت نشده"}</h5>
         <span className={presentation.className}>{presentation.label}</span>
@@ -295,6 +352,6 @@ function MembershipCard({ membership }: { membership: MemberMembership }) {
       {(view.state === "active" || view.state === "expiring") && view.daysLeft !== null && (
         <p className="mt-3 text-xs text-ink-dim">{fa(view.daysLeft)} روز تا پایان اعتبار</p>
       )}
-    </article>
+    </motion.article>
   );
 }

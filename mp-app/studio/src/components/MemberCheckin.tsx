@@ -23,6 +23,7 @@
  * - face recognition در این کامپوننت وجود ندارد و صدا زده نمی‌شود.
  */
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { formatShopDateTime } from "../lib/format";
 import {
   ApiError,
@@ -33,6 +34,7 @@ import {
 } from "../lib/api";
 import { isOfflineCacheUnlocked } from "../lib/offlineCache";
 import { loadMyCheckins, saveMyCheckins } from "../lib/offlineAttendance";
+import { useMotionPreset } from "../lib/motion";
 
 type History =
   | { kind: "loading" }
@@ -51,6 +53,7 @@ function stamp(iso: string | null): string {
 }
 
 export function MemberCheckin() {
+  const m = useMotionPreset();
   const [history, setHistory] = useState<History>({ kind: "loading" });
   const [token, setToken] = useState<string | null>(null);
   const [tokenError, setTokenError] = useState<string | null>(null);
@@ -131,35 +134,65 @@ export function MemberCheckin() {
   }
 
   return (
-    <section aria-labelledby="member-checkin-title" className="space-y-4">
+    <motion.section
+      initial={m.rise.initial}
+      animate={m.rise.animate}
+      transition={m.rise.transition}
+      aria-labelledby="member-checkin-title"
+      className="space-y-4"
+    >
       <div>
         <h3 id="member-checkin-title" className="text-base font-semibold">
           حضور (QR)
         </h3>
-        <p className="mt-1 text-xs text-ink-dim">
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          className="mt-1 text-xs text-ink-dim"
+        >
           این کد برای پذیرش است. QR به‌تنهایی حضور یا هویت را اثبات نمی‌کند؛ تأیید نهایی با مربی/سیستم
           است و هر کد فقط یک‌بار قابل استفاده است.
-        </p>
+        </motion.p>
       </div>
 
-      <div className="surface-inset px-4 py-3">
-        <button
+      <motion.div
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        className="surface-inset px-4 py-3"
+      >
+        <motion.button
           type="button"
           onClick={() => void issueToken()}
           disabled={busy}
+          whileTap={m.press.whileTap}
+          whileHover={m.hover.whileHover}
           className="rounded-xl bg-primary/25 px-4 py-2 text-sm font-semibold disabled:opacity-60"
         >
           {busy ? "در حال صدور…" : "دریافت کد QR"}
-        </button>
+        </motion.button>
 
         {tokenError ? (
-          <p role="alert" className="mt-2 text-sm text-danger">
+          <motion.p
+            initial={m.fade.initial}
+            animate={m.fade.animate}
+            transition={m.fade.transition}
+            role="alert"
+            className="mt-2 text-sm text-danger"
+          >
             {tokenError}
-          </p>
+          </motion.p>
         ) : null}
 
         {token ? (
-          <div className="mt-3 space-y-2" data-qr-issued="yes">
+          <motion.div
+            initial={m.fade.initial}
+            animate={m.fade.animate}
+            transition={m.fade.transition}
+            className="mt-3 space-y-2"
+            data-qr-issued="yes"
+          >
             <p className="text-xs text-ink-dim">
               کد زیر را به پذیرش نشان دهید. عمر آن کوتاه است و بعد از اولین استفاده باطل می‌شود.
             </p>
@@ -170,48 +203,91 @@ export function MemberCheckin() {
               این کد در مرورگر ذخیره نمی‌شود و با بستن صفحه از بین می‌رود. حضور شما برای این نشست ثبت
               شد؛ تأیید نهایی توسط مربی/سیستم.
             </p>
-          </div>
+          </motion.div>
         ) : null}
-      </div>
+      </motion.div>
 
-      <div className="space-y-2">
+      <motion.div
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        className="space-y-2"
+      >
         <h4 className="text-sm font-semibold">تاریخچهٔ حضور</h4>
         {offlineNote ? (
-          <p role="status" className="glass-card border border-gold/30 p-4 text-sm text-gold">
+          <motion.p
+            initial={m.fade.initial}
+            animate={m.fade.animate}
+            transition={m.fade.transition}
+            role="status"
+            className="glass-card border border-gold/30 p-4 text-sm text-gold"
+          >
             {offlineNote}
-          </p>
+          </motion.p>
         ) : null}
         {history.kind === "error" ? (
-          <p role="alert" className="text-sm text-danger">
+          <motion.p
+            initial={m.fade.initial}
+            animate={m.fade.animate}
+            transition={m.fade.transition}
+            role="alert"
+            className="text-sm text-danger"
+          >
             {history.message}
-          </p>
+          </motion.p>
         ) : history.kind === "loading" ? (
-          <p role="status" className="text-sm text-ink-dim">
+          <motion.p
+            initial={m.fade.initial}
+            animate={m.fade.animate}
+            transition={m.fade.transition}
+            role="status"
+            className="text-sm text-ink-dim"
+          >
             در حال دریافت تاریخچه از سرور…
-          </p>
+          </motion.p>
         ) : history.data.items.length === 0 ? (
-          <p role="status" className="text-sm text-ink-dim">
+          <motion.p
+            initial={m.fade.initial}
+            animate={m.fade.animate}
+            transition={m.fade.transition}
+            role="status"
+            className="text-sm text-ink-dim"
+          >
             سرور هیچ رکورد حضوری برنگرداند. این «حضور صفر» نیست؛ یعنی چیزی ثبت نشده است.
-          </p>
+          </motion.p>
         ) : (
-          <ul className="space-y-1 text-xs text-ink-dim">
-            {history.data.items.map((row) => (
-              <li key={row.checkin_id} data-checkin-result={row.result}>
+          <motion.ul
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ ...m.tier("T2"), staggerChildren: 0.05 }}
+            className="space-y-1 text-xs text-ink-dim"
+          >
+            {history.data.items.map((row, index) => (
+              <motion.li
+                key={row.checkin_id}
+                initial={m.slide.initial}
+                animate={m.slide.animate}
+                transition={{ ...m.tier("T2"), delay: m.stagger(index) }}
+                data-checkin-result={row.result}
+              >
                 {stamp(row.checked_in_at)} · روش: {row.method} · نتیجه: {row.result}
                 {row.denial_reason ? ` · دلیل رد: ${row.denial_reason}` : ""}
                 {row.checked_out_at ? ` · خروج: ${stamp(row.checked_out_at)}` : ""}
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
         )}
         {history.kind === "ready" ? (
-          <>
-            <p className="text-xs text-ink-dim">
-              {history.data.has_more ? "رکوردهای بیشتری در سرور هست؛ صفحه‌بندی در این نما انجام نشده." : "همهٔ رکوردهای بازگشتی نمایش داده شد."}
-            </p>
-          </>
+          <motion.p
+            initial={m.fade.initial}
+            animate={m.fade.animate}
+            transition={m.fade.transition}
+            className="text-xs text-ink-dim"
+          >
+            {history.data.has_more ? "رکوردهای بیشتری در سرور هست؛ صفحه‌بندی در این نما انجام نشده." : "همهٔ رکوردهای بازگشتی نمایش داده شد."}
+          </motion.p>
         ) : null}
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 }

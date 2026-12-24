@@ -22,9 +22,11 @@
  *   نمایش داده می‌شود (این فایل هیچ ارجاع تصویری ندارد).
  */
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { ApiError, ForbiddenError, fetchJp7Trend, fetchMe, type Jp7Trend } from "../lib/api";
 import { toDate } from "../lib/clock";
 import { formatMemberDateTime } from "../lib/memberAccount";
+import { useMotionPreset } from "../lib/motion";
 
 const UNIT_MM = "میلیمتر";
 
@@ -56,6 +58,7 @@ function measuredAt(iso: string | null): string {
 }
 
 export function MemberJp7Trend({ memberId: memberIdProp }: { memberId?: number } = {}) {
+  const m = useMotionPreset();
   const [memberId, setMemberId] = useState<number | null>(memberIdProp ?? null);
   const [load, setLoad] = useState<Load>({ kind: "loading" });
 
@@ -92,27 +95,39 @@ export function MemberJp7Trend({ memberId: memberIdProp }: { memberId?: number }
 
   if (load.kind === "error") {
     return (
-      <section aria-labelledby="member-trend-title" className="space-y-3">
+      <motion.section
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        aria-labelledby="member-trend-title"
+        className="space-y-3"
+      >
         <h3 id="member-trend-title" className="text-base font-semibold">
           ارزیابی و روند
         </h3>
         <p role="alert" className="text-sm text-danger">
           {load.message}
         </p>
-      </section>
+      </motion.section>
     );
   }
 
   if (load.kind === "loading") {
     return (
-      <section aria-labelledby="member-trend-title" className="space-y-3">
+      <motion.section
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        aria-labelledby="member-trend-title"
+        className="space-y-3"
+      >
         <h3 id="member-trend-title" className="text-base font-semibold">
           ارزیابی و روند
         </h3>
         <p role="status" className="text-sm text-ink-dim">
           در حال دریافت ارزیابی از سرور…
         </p>
-      </section>
+      </motion.section>
     );
   }
 
@@ -122,19 +137,33 @@ export function MemberJp7Trend({ memberId: memberIdProp }: { memberId?: number }
   const status = interpretation?.status ?? "unknown";
 
   return (
-    <section aria-labelledby="member-trend-title" className="space-y-4">
+    <motion.section
+      initial={m.rise.initial}
+      animate={m.rise.animate}
+      transition={m.rise.transition}
+      aria-labelledby="member-trend-title"
+      className="space-y-4"
+    >
       <div>
         <h3 id="member-trend-title" className="text-base font-semibold">
           ارزیابی و روند
         </h3>
-        <p className="mt-1 text-xs text-ink-dim">
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          className="mt-1 text-xs text-ink-dim"
+        >
           روند روی «مجموع هفت چین پوستی خام» ساخته می‌شود، نه درصد چربی؛ هر عدد با واحد
           ({UNIT_MM}) و تاریخ اندازه‌گیری می‌آید.
-        </p>
+        </motion.p>
       </div>
 
       {/* وضعیت مقایسه — جدا از عدد پیشرفت، و پیش از آن. */}
-      <div
+      <motion.div
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
         data-trend-state={data.data_state}
         data-comparable={comparable ? "yes" : "no"}
         className="rounded-xl border border-primary/15 bg-surface/70 px-4 py-3 text-xs leading-6"
@@ -150,12 +179,22 @@ export function MemberJp7Trend({ memberId: memberIdProp }: { memberId?: number }
           وضعیت داده: {data.data_state} · نسخهٔ قاعده: {data.rule_version}
           {interpretation?.confidence ? ` · اطمینان: ${interpretation.confidence}` : ""}
         </p>
-      </div>
+      </motion.div>
 
       {/* عدد پیشرفت فقط وقتی `trend` واقعی و `data_state` قابل‌مقایسه است. */}
       {comparable && data.trend ? (
-        <dl className="grid gap-3 sm:grid-cols-2">
-          <div className="surface-inset px-4 py-3">
+        <motion.dl
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          className="grid gap-3 sm:grid-cols-2"
+        >
+          <motion.div
+            initial={m.slide.initial}
+            animate={m.slide.animate}
+            transition={{ ...m.tier("T2"), delay: m.stagger(0) }}
+            className="surface-inset px-4 py-3"
+          >
             <dt className="text-xs text-ink-dim">تغییر مجموع چین</dt>
             <dd className="mt-1 text-sm font-semibold">
               {data.trend.delta_mm > 0 ? "+" : ""}
@@ -168,8 +207,13 @@ export function MemberJp7Trend({ memberId: memberIdProp }: { memberId?: number }
             <p className="mt-1 text-xs text-ink-dim">
               آستانهٔ تغییر: {mm(interpretation?.threshold_mm ?? 2)} (خطای اندازه‌گیری کالیپر)
             </p>
-          </div>
-          <div className="surface-inset px-4 py-3">
+          </motion.div>
+          <motion.div
+            initial={m.slide.initial}
+            animate={m.slide.animate}
+            transition={{ ...m.tier("T2"), delay: m.stagger(1) }}
+            className="surface-inset px-4 py-3"
+          >
             <dt className="text-xs text-ink-dim">سرعت تغییر</dt>
             <dd className="mt-1 text-sm font-semibold">
               {data.trend.delta_mm_per_week === null
@@ -182,36 +226,71 @@ export function MemberJp7Trend({ memberId: memberIdProp }: { memberId?: number }
             {interpretation?.suggestion ? (
               <p className="mt-1 text-xs text-ink-dim">{interpretation.suggestion}</p>
             ) : null}
-          </div>
-        </dl>
+          </motion.div>
+        </motion.dl>
       ) : null}
 
       {/* سری خام — همیشه با واحد، تاریخ و منبع. */}
-      <div className="space-y-2">
-        <h4 className="text-sm font-semibold">اندازه‌گیری‌ها ({data.measurements.length.toLocaleString("fa-IR")})</h4>
+      <motion.div
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        className="space-y-2"
+      >
+        <h4 className="text-sm font-semibold">
+          اندازه‌گیری‌ها ({data.measurements.length.toLocaleString("fa-IR")})
+        </h4>
         {data.measurements.length === 0 ? (
-          <p role="status" className="text-sm text-ink-dim">
+          <motion.p
+            initial={m.fade.initial}
+            animate={m.fade.animate}
+            transition={m.fade.transition}
+            role="status"
+            className="text-sm text-ink-dim"
+          >
             سرور هیچ اندازه‌گیری‌ای برنگرداند. این «پیشرفت صفر» نیست؛ یعنی داده‌ای ثبت نشده است.
-          </p>
+          </motion.p>
         ) : (
-          <ul className="space-y-1 text-xs text-ink-dim">
+          <motion.ul
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ ...m.tier("T2"), staggerChildren: 0.05 }}
+            className="space-y-1 text-xs text-ink-dim"
+          >
             {data.measurements.map((point) => (
-              <li key={point.id}>
+              <motion.li
+                key={point.id}
+                initial={m.slide.initial}
+                animate={m.slide.animate}
+                transition={{ ...m.tier("T2"), delay: m.stagger(point.id) }}
+              >
                 <span className="font-semibold">{measuredAt(point.measured_at)}</span> · مجموع چین:{" "}
                 {mm(point.sum_mm)} · درصد چربی:{" "}
                 {point.body_fat_pct === null || point.body_fat_pct === undefined
                   ? "قفل (نمایش داده نمی‌شود)"
                   : `${point.body_fat_pct.toLocaleString("fa-IR", { maximumFractionDigits: 1 })}٪`}
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
         )}
-          <p className="text-xs text-ink-dim">{data.body_fat_note}</p>
-      </div>
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          className="text-xs text-ink-dim"
+        >
+          {data.body_fat_note}
+        </motion.p>
+      </motion.div>
 
-      <p className="text-xs text-ink-dim">
+      <motion.p
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        className="text-xs text-ink-dim"
+      >
         عکس پیشرفت بدن در این برش نه پیاده‌سازی شده و نه نمایش داده می‌شود.
-      </p>
-    </section>
+      </motion.p>
+    </motion.section>
   );
 }

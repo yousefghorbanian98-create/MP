@@ -17,6 +17,7 @@
  *   حرکات و فرم ثبت بازخورد رندر نمی‌شود و دلیلش متن دیده‌شدنی است.
  */
 import { lazy, Suspense, useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import type { MemberProgram, ReadinessReport } from "../lib/api";
 import {
   ProgramSafetyPanel,
@@ -40,6 +41,7 @@ import {
 } from "../lib/offlinePrograms";
 import { formatMemberDateTime } from "../lib/memberAccount";
 import { fa, useApi } from "../lib/useApi";
+import { useMotionPreset } from "../lib/motion";
 
 const bandLabels: Record<string, string> = {
   ready: "آماده",
@@ -130,6 +132,7 @@ function isNetworkFailure(error: string | null, needsSession: boolean): boolean 
 }
 
 export function MemberTodayProgram() {
+  const m = useMotionPreset();
   const profile = useApi((signal) => fetchMe(undefined, signal), []);
   const memberId = profile.data?.id ?? null;
   const programs = useApi(
@@ -276,27 +279,44 @@ export function MemberTodayProgram() {
 
   if (!program) {
     return (
-      <section aria-labelledby="member-today-title" className="space-y-3">
+      <motion.section
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        aria-labelledby="member-today-title"
+        className="space-y-3"
+      >
         <h3 id="member-today-title" className="text-base font-semibold">
           برنامهٔ تأییدشده
         </h3>
         {offlineBanner}
-        <p role="status" className="text-sm leading-7 text-ink-dim">
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          className="text-sm leading-7 text-ink-dim"
+          role="status"
+        >
           هیچ برنامهٔ تأییدشده‌ای برای شما از سرور دریافت نشد. برنامهٔ تمرین،
           آمادگی، کالری یا عدد دیگری نمایش داده نمی‌شود تا مربی برنامه را تأیید
           کند.
-        </p>
+        </motion.p>
         {pendingCount > 0 ? (
-          <div className="surface-inset px-4 py-3">
+          <motion.div
+            initial={m.slide.initial}
+            animate={m.slide.animate}
+            transition={m.tier("T2")}
+            className="surface-inset px-4 py-3"
+          >
             <p className="text-sm font-semibold">
               برنامه‌های در انتظار تأیید: {fa(pendingCount)}
             </p>
             <p className="mt-1 text-xs text-ink-dim">
               وضعیت‌های draft/rejected برنامهٔ اجرایی نیستند
             </p>
-          </div>
+          </motion.div>
         ) : null}
-      </section>
+      </motion.section>
     );
   }
 
@@ -305,20 +325,36 @@ export function MemberTodayProgram() {
   const executable = isExecutable(safetyFlags);
 
   return (
-    <section aria-labelledby="member-today-title" className="space-y-3">
+    <motion.section
+      initial={m.rise.initial}
+      animate={m.rise.animate}
+      transition={m.rise.transition}
+      aria-labelledby="member-today-title"
+      className="space-y-3"
+    >
       <div>
         <h3 id="member-today-title" className="text-base font-semibold">
           برنامهٔ تأییدشدهٔ شما
         </h3>
-        <p className="mt-1 text-xs text-ink-dim">
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          className="mt-1 text-xs text-ink-dim"
+        >
           تاریخ شروع برنامه در API ثبت نمی‌شود؛ پس «امروز» از روی شمارهٔ هفته/روز
           حدس زده نمی‌شود.
-        </p>
+        </motion.p>
       </div>
 
       {offlineBanner}
 
-      <dl className="grid gap-3 sm:grid-cols-2">
+      <motion.dl
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        className="grid gap-3 sm:grid-cols-2"
+      >
         <Field
           label="نسخهٔ موتور برنامه"
           value={program.engine_version}
@@ -339,29 +375,35 @@ export function MemberTodayProgram() {
           label="وضعیت گردش‌کار"
           value={program.status}
         />
-      </dl>
+      </motion.dl>
 
       <ProgramSafetyPanel flags={safetyFlags} />
 
       {shownReadiness ? <ReadinessBlock report={shownReadiness} /> : null}
 
       {executable ? null : (
-        <div className="rounded-xl border border-danger/30 bg-danger/5 px-4 py-3">
-          <button
+        <motion.div
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          className="rounded-xl border border-danger/30 bg-danger/5 px-4 py-3"
+        >
+          <motion.button
             type="button"
             disabled
+            whileHover={m.hover.whileHover}
             aria-describedby="member-start-blocked-reason"
             className="rounded-xl bg-surface px-4 py-2 text-sm font-semibold text-ink-dim opacity-70"
           >
             شروع تمرین
-          </button>
+          </motion.button>
           <p
             id="member-start-blocked-reason"
             className="mt-2 text-xs leading-6 text-ink-dim"
           >
             دلیل غیرفعال بودن دکمه: {executionBlockReason(safetyFlags)}
           </p>
-        </div>
+        </motion.div>
       )}
 
       {executable ? (
@@ -380,15 +422,23 @@ export function MemberTodayProgram() {
       ) : null}
 
       {executable ? (
-        <div className="space-y-3">
+        <motion.div
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          className="space-y-3"
+        >
           {program.weeks.length === 0 ? (
             <p role="status" className="text-sm text-ink-dim">
               سرور برای این برنامه هیچ هفته‌ای برنگرداند.
             </p>
           ) : (
-            program.weeks.map((week) => (
-              <article
+            program.weeks.map((week, weekIndex) => (
+              <motion.article
                 key={week.id}
+                initial={m.slide.initial}
+                animate={m.slide.animate}
+                transition={{ ...m.tier("T2"), delay: m.stagger(weekIndex) }}
                 className="surface-inset px-4 py-3"
               >
                 <h4 className="text-sm font-semibold">
@@ -410,17 +460,22 @@ export function MemberTodayProgram() {
                     ))}
                   </ul>
                 )}
-              </article>
+              </motion.article>
             ))
           )}
-        </div>
+        </motion.div>
       ) : (
-        <p className="text-xs leading-6 text-ink-dim">
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          className="text-xs leading-6 text-ink-dim"
+        >
           فهرست حرکات این برنامه نمایش داده نمی‌شود، چون برنامه در وضعیت اجرایی
           نیست؛ دلیلش در کادر ایمنی بالا نوشته شده است. این پنهان‌سازی برای
           جلوگیری از اجرای برنامهٔ ناسازگار است، نه ثبت آن به‌عنوان «بررسی‌شده».
-        </p>
+        </motion.p>
       )}
-    </section>
+    </motion.section>
   );
 }

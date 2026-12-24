@@ -21,6 +21,7 @@
  * - این فایل هیچ محاسبهٔ تغذیه‌ای و هیچ ادعای پزشکی ندارد؛ همهٔ اعداد از سرور است.
  */
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import {
   ApiError,
   ForbiddenError,
@@ -30,6 +31,7 @@ import {
   type DailyFoodLog,
   type NutritionPlan,
 } from "../lib/api";
+import { useMotionPreset } from "../lib/motion";
 
 const KCAL = "کیلوکالری";
 const GRAM = "گرم";
@@ -59,11 +61,7 @@ function failureMessage(error: unknown): string {
 function PlanCard({ plan }: { plan: NutritionPlan }) {
   const complete = plan.meals.length > 0;
   return (
-    <article
-      className="surface-inset px-4 py-3"
-      data-plan-status={plan.status}
-      data-plan-complete={complete ? "yes" : "no"}
-    >
+    <>
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-sm font-semibold">
           برنامهٔ تغذیه #{plan.id.toLocaleString("fa-IR")} — وضعیت: {plan.status}
@@ -102,7 +100,7 @@ function PlanCard({ plan }: { plan: NutritionPlan }) {
           روزانه‌اند، نه وعده‌های قابل‌اجرا.
         </p>
       )}
-    </article>
+    </>
   );
 }
 
@@ -162,6 +160,7 @@ function DailyLogCard({ log }: { log: DailyFoodLog }) {
 }
 
 export function MemberNutrition({ memberId: memberIdProp }: { memberId?: number } = {}) {
+  const m = useMotionPreset();
   const [memberId, setMemberId] = useState<number | null>(memberIdProp ?? null);
   const [state, setState] = useState<State>({ kind: "loading" });
 
@@ -189,60 +188,118 @@ export function MemberNutrition({ memberId: memberIdProp }: { memberId?: number 
 
   if (state.kind === "error") {
     return (
-      <section aria-labelledby="member-nutrition-title" className="space-y-3">
+      <motion.section
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        aria-labelledby="member-nutrition-title"
+        className="space-y-3"
+      >
         <h3 id="member-nutrition-title" className="text-base font-semibold">
           تغذیه
         </h3>
         <p role="alert" className="text-sm text-danger">
           {state.message}
         </p>
-      </section>
+      </motion.section>
     );
   }
 
   if (state.kind === "loading") {
     return (
-      <section aria-labelledby="member-nutrition-title" className="space-y-3">
+      <motion.section
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        aria-labelledby="member-nutrition-title"
+        className="space-y-3"
+      >
         <h3 id="member-nutrition-title" className="text-base font-semibold">
           تغذیه
         </h3>
         <p role="status" className="text-sm text-ink-dim">
           در حال دریافت برنامهٔ تغذیه از سرور…
         </p>
-      </section>
+      </motion.section>
     );
   }
 
   const approved = state.plans.filter((plan) => plan.status === "approved");
   return (
-    <section aria-labelledby="member-nutrition-title" className="space-y-4">
+    <motion.section
+      initial={m.rise.initial}
+      animate={m.rise.animate}
+      transition={m.rise.transition}
+      aria-labelledby="member-nutrition-title"
+      className="space-y-4"
+    >
       <div>
         <h3 id="member-nutrition-title" className="text-base font-semibold">
           تغذیه
         </h3>
-        <p className="mt-1 text-xs text-ink-dim">
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          className="mt-1 text-xs text-ink-dim"
+        >
           سه چیز جدا هستند: «برنامه» (هدف)، «وعده‌های برنامه» و «ثبت غذایی روز». هیچ محاسبه‌ای در کلاینت
           انجام نمی‌شود و هیچ ادعای پزشکی روی این صفحه نیست.
-        </p>
+        </motion.p>
       </div>
 
-      <div className="space-y-2">
+      <motion.div
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        className="space-y-2"
+      >
         <h4 className="text-sm font-semibold">برنامه‌های تغذیه ({num(state.plans.length)})</h4>
         {state.plans.length === 0 ? (
-          <p role="status" className="text-sm text-ink-dim">
+          <motion.p
+            initial={m.fade.initial}
+            animate={m.fade.animate}
+            transition={m.fade.transition}
+            role="status"
+            className="text-sm text-ink-dim"
+          >
             سرور هیچ برنامهٔ تغذیه‌ای برای شما برنگرداند. این «صفر کالری» نیست؛ یعنی برنامه‌ای ثبت نشده است.
-          </p>
+          </motion.p>
         ) : (
-          state.plans.map((plan) => <PlanCard key={plan.id} plan={plan} />)
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ ...m.tier("T2"), staggerChildren: 0.06 }}
+          >
+            {state.plans.map((plan, index) => (
+              <motion.article
+                key={plan.id}
+                initial={m.slide.initial}
+                animate={m.slide.animate}
+                transition={{ ...m.tier("T2"), delay: m.stagger(index) }}
+                className="surface-inset px-4 py-3"
+                data-plan-status={plan.status}
+                data-plan-complete={plan.meals.length > 0 ? "yes" : "no"}
+              >
+                <PlanCard plan={plan} />
+              </motion.article>
+            ))}
+          </motion.div>
         )}
         {state.plans.length > 0 && approved.length === 0 ? (
-          <p role="status" className="text-xs text-warning">
+          <motion.p
+            initial={m.fade.initial}
+            animate={m.fade.animate}
+            transition={m.fade.transition}
+            role="status"
+            className="text-xs text-warning"
+          >
             هیچ برنامهٔ تأییدشده‌ای بین این‌ها نیست؛ اهداف روزانه به‌عنوان هدفِ معتبر نمایش داده نمی‌شوند.
-          </p>
+          </motion.p>
         ) : null}
-      </div>
+      </motion.div>
 
       <DailyLogCard log={state.log} />
-    </section>
+    </motion.section>
   );
 }
