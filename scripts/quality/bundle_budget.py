@@ -35,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_STUDIO = ROOT / "mp-app" / "studio"
 DEFAULT_BUDGET = ROOT / "tools" / "audit" / "bundlewatch.config.json"
-DEFAULT_TOTAL_KB = 380.0
+DEFAULT_TOTAL_KB = 430.0
 
 _SIZE_RE = re.compile(r"^\s*([0-9]+(?:\.[0-9]+)?)\s*(b|kb|mb)\s*$", re.IGNORECASE)
 

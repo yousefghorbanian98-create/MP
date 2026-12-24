@@ -11,32 +11,32 @@ import 'package:flutter/material.dart';
 
 /// رنگ‌های برند — از توکن‌های مشترک.
 abstract final class MpColors {
-  static const background = Color(0xFF070B0A);
-  static const surface = Color(0xFF0E1412);
-  static const surfaceBase = Color(0xFF070B0A);
-  static const surfaceRaised = Color(0xFF0E1412);
-  static const surfaceOverlay = Color(0xFF162019);
-  static const surfaceGlass = Color(0x8C0E1412);
-  static const border = Color(0x3310B981);
-  static const borderStrong = Color(0x9910B981);
-  static const strokeSubtle = Color(0x3310B981);
-  static const strokeStrong = Color(0x9910B981);
-  static const primary = Color(0xFF10B981);
-  static const primaryDark = Color(0xFF059669);
-  static const primaryLight = Color(0xFF34D399);
-  static const accent = Color(0xFFF5C451);
-  static const accentSoft = Color(0xFFFDE68A);
-  static const ink = Color(0xFFF2F7F4);
-  static const inkOnPrimary = Color(0xFF04120C);
-  static const textPrimary = Color(0xFFF2F7F4);
-  static const textSecondary = Color(0xFF8B9E96);
-  static const danger = Color(0xFFFF6B9D);
-  static const warning = Color(0xFFFFC857);
-  static const info = Color(0xFF4DE8FF);
-  static const success = Color(0xFF34D399);
-  static const successSoft = Color(0xFF6EE7B7);
-  static const successDeep = Color(0xFF10B981);
-  static const successPale = Color(0xFFA7F3D0);
+  static const background = Color(0xFF04090C);
+  static const surface = Color(0xFF091015);
+  static const surfaceBase = Color(0xFF04090C);
+  static const surfaceRaised = Color(0xFF111A1F);
+  static const surfaceOverlay = Color(0xFF1D252B);
+  static const surfaceGlass = Color(0x8C091015);
+  static const border = Color(0x4020282C);
+  static const borderStrong = Color(0xB2BDC6CA);
+  static const strokeSubtle = Color(0x4020282C);
+  static const strokeStrong = Color(0xB2BDC6CA);
+  static const primary = Color(0xFFBCF053);
+  static const primaryDark = Color(0xFF8CB635);
+  static const primaryLight = Color(0xFFCCFC76);
+  static const accent = Color(0xFFCCFC76);
+  static const accentSoft = Color(0xFFDEFFA7);
+  static const ink = Color(0xFFEBEFF2);
+  static const inkOnPrimary = Color(0xFF010200);
+  static const textPrimary = Color(0xFFEBEFF2);
+  static const textSecondary = Color(0xFF89949A);
+  static const danger = Color(0xFFFF6C8B);
+  static const warning = Color(0xFFF1C955);
+  static const info = Color(0xFF64E0FF);
+  static const success = Color(0xFFA1D862);
+  static const successSoft = Color(0xFFCCFC76);
+  static const successDeep = Color(0xFF8CB635);
+  static const successPale = Color(0xFFDEFFA7);
 }
 
 /// فاصله‌گذاری — از توکن‌های مشترک.
@@ -50,9 +50,9 @@ abstract final class MpSpace {
 
 /// شعاع گوشه‌ها — از توکن‌های مشترک.
 abstract final class MpRadius {
-  static const sm = 8.0;
-  static const md = 12.0;
-  static const lg = 16.0;
+  static const sm = 4.0;
+  static const md = 6.0;
+  static const lg = 8.0;
   static const full = 999.0;
 }
 

@@ -8,6 +8,7 @@ import { fetchAttendance, fetchKpis } from "../lib/api";
 import { fa, useApi } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
 import { StateView } from "../components/StateView";
+import { HairlineFigure } from "../components/ui/HairlineFigure";
 import { navigateToPage } from "../lib/navigation";
 
 /**
@@ -67,6 +68,9 @@ export function Dashboard() {
         دست‌نخورده می‌مانند. `-inset-6` همان padding پوسته (۲۴px) را می‌پوشاند.
       */}
       <div aria-hidden className="pointer-events-none absolute -inset-6 -z-10 bg-bg" />
+      <div className="hidden h-32 w-40 opacity-60 xl:block">
+        <HairlineFigure intensity={0.35} />
+      </div>
       {kpis.needsSession && (
         <div className="surface-card border-warning/30 p-4 text-sm text-warning">
           برای دیدن آمار باشگاه وارد حساب خود شوید.

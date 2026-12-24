@@ -16,31 +16,31 @@
 /* ---------- ۱. بستر روشن و «اتمسفر» پشت شیشه ---------- */
 
 .mp-app {
-  --m-bg: #070B0A;
-  --m-card: #0E1412;
-  --m-ink: #F2F7F4;
-  --m-dim: #8B9E96;
-  --m-muted: #8B9E96;
-  --m-line: rgba(16, 185, 129, 0.14);
-  --m-accent: #10B981;
-  --m-accent-soft: rgba(16, 185, 129, 0.14);
-  --m-danger: #ef4444;
+  --m-bg: #04090C;
+  --m-card: #091015;
+  --m-ink: #EBEFF2;
+  --m-dim: #89949A;
+  --m-muted: #89949A;
+  --m-line: rgba(188, 240, 83, 0.14);
+  --m-accent: #BCF053;
+  --m-accent-soft: rgba(188, 240, 83, 0.14);
+  --m-danger: #FF6C8B;
   /* رنگ‌های پوستهٔ عضو — هم‌راستا با پالت گرافیت+زمرد+طلا (F1-03). */
-  --m-soft: #8B9E96;
-  --m-accent-light: #34D399;
-  --m-accent-pale: rgba(16, 185, 129, 0.10);
-  --m-accent-gray: #8B9E96;
-  --m-accent-muted: #6b7f78;
-  --m-warning-bg: rgba(245, 196, 81, 0.12);
-  --m-warning-text: #F5C451;
-  --m-danger-bg: rgba(239, 68, 68, 0.12);
-  --m-danger-text: #fca5a5;
+  --m-soft: #89949A;
+  --m-accent-light: #CCFC76;
+  --m-accent-pale: rgba(188, 240, 83, 0.10);
+  --m-accent-gray: #89949A;
+  --m-accent-muted: #687479;
+  --m-warning-bg: rgba(204, 252, 118, 0.12);
+  --m-warning-text: #F1C955;
+  --m-danger-bg: rgba(255, 108, 139, 0.12);
+  --m-danger-text: #FFB3C5;
   --m-hover-bg: rgba(255, 255, 255, 0.05);
-  --m-muted-text: #8B9E96;
-  --m-subtle: #8B9E96;
-  --m-avatar-from: rgba(16, 185, 129, 0.18);
-  --m-avatar-to: rgba(16, 185, 129, 0.08);
-  --m-avatar-icon: #10B981;
+  --m-muted-text: #89949A;
+  --m-subtle: #89949A;
+  --m-avatar-from: rgba(188, 240, 83, 0.18);
+  --m-avatar-to: rgba(188, 240, 83, 0.08);
+  --m-avatar-icon: #BCF053;
 
   position: relative;
   isolation: isolate;
@@ -50,9 +50,9 @@
   color: var(--m-ink);
   /* پالت جدید: لکه‌های نور زمردی و طلایی روی گرافیت. */
   background-image:
-    radial-gradient(560px 380px at 88% -4%, rgba(16, 185, 129, 0.18), transparent 64%),
+    radial-gradient(560px 380px at 88% -4%, rgba(188, 240, 83, 0.18), transparent 64%),
     radial-gradient(520px 340px at 2% 0%, rgba(245, 196, 81, 0.10), transparent 62%),
-    radial-gradient(640px 460px at 50% 104%, rgba(16, 185, 129, 0.12), transparent 66%);
+    radial-gradient(640px 460px at 50% 104%, rgba(188, 240, 83, 0.12), transparent 66%);
 }
 
 /* لکه‌های نورِ آرام — گرادیان‌های شعاعی خودشان نرم‌اند؛ blur(52px) و انیمیشن
@@ -64,9 +64,9 @@
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(32% 32% at 26% 26%, rgba(16, 185, 129, 0.16), transparent 62%),
+    radial-gradient(32% 32% at 26% 26%, rgba(188, 240, 83, 0.16), transparent 62%),
     radial-gradient(30% 30% at 72% 30%, rgba(245, 196, 81, 0.10), transparent 64%),
-    radial-gradient(26% 26% at 58% 62%, rgba(16, 185, 129, 0.12), transparent 62%);
+    radial-gradient(26% 26% at 58% 62%, rgba(188, 240, 83, 0.12), transparent 62%);
 }
 
 /* بافت ریز نقطه‌ای: پشت شیشه دیده می‌شود و «شکست» را قابل‌تشخیص می‌کند. */
@@ -76,7 +76,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(rgba(242, 247, 244, 0.06) 1px, transparent 1.1px);
+  background-image: radial-gradient(rgba(235, 239, 242, 0.06) 1px, transparent 1.1px);
   background-size: 22px 22px;
   -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #fff 24%, transparent 76%);
   mask-image: radial-gradient(120% 90% at 50% 0%, #fff 24%, transparent 76%);
@@ -84,7 +84,7 @@
 }
 
 body:has(.mp-app) {
-  background-color: #070B0A;
+  background-color: #04090C;
   background-image: none;
 }
 
@@ -111,7 +111,7 @@ body:has(.mp-app) {
   background-color: var(--m-card);
 }
 .mp-app .bg-surface\/80 {
-  background-color: rgba(14, 20, 18, 0.8);
+  background-color: rgba(9, 16, 21, 0.8);
 }
 .mp-app .bg-white\/\[0\.03\],
 .mp-app .bg-primary\/15,
@@ -128,20 +128,20 @@ body:has(.mp-app) {
 .mp-app .border-primary\/20,
 .mp-app .border-primary\/30,
 .mp-app .border-primary\/35 {
-  border-color: rgba(16, 185, 129, 0.28);
+  border-color: rgba(188, 240, 83, 0.28);
 }
 .mp-app .border-white\/\[0\.06\],
 .mp-app .border-white\/\[0\.07\],
 .mp-app .border-brand-border {
-  border-color: rgba(242, 247, 244, 0.12);
+  border-color: rgba(235, 239, 242, 0.12);
 }
 .mp-app .border-danger\/20,
 .mp-app .border-danger\/40 {
-  border-color: rgba(239, 68, 68, 0.28);
+  border-color: rgba(255, 108, 139, 0.28);
 }
 .mp-app .bg-danger\/10,
 .mp-app .bg-danger\/15 {
-  background-color: rgba(239, 68, 68, 0.10);
+  background-color: rgba(255, 108, 139, 0.10);
 }
 .mp-app .hover\:bg-surface:hover {
   background-color: rgba(255, 255, 255, 0.06);
@@ -156,20 +156,20 @@ body:has(.mp-app) {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .mp-app .pill-green {
-  background: rgba(16, 185, 129, 0.16);
-  color: #34D399;
+  background: rgba(188, 240, 83, 0.16);
+  color: #CCFC76;
 }
 .mp-app .pill-gold {
-  background: rgba(245, 196, 81, 0.16);
-  color: #F5C451;
+  background: rgba(204, 252, 118, 0.16);
+  color: #F1C955;
 }
 .mp-app .pill-red {
   background: rgba(239, 68, 68, 0.16);
-  color: #fca5a5;
+  color: #FFB3C5;
 }
 .mp-app .pill-muted {
   background: rgba(255, 255, 255, 0.08);
-  color: #8B9E96;
+  color: #89949A;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
@@ -244,19 +244,19 @@ body:has(.mp-app) {
 }
 
 .mp-app .btn-primary {
-  background: linear-gradient(180deg, #34D399 0%, #10B981 58%, #059669 100%);
-  color: #070B0A;
+  background: linear-gradient(180deg, #CCFC76 0%, #BCF053 58%, #8CB635 100%);
+  color: #04090C;
   border-radius: 999px;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    0 10px 22px -14px rgba(16, 185, 129, 0.55);
+    0 10px 22px -14px rgba(188, 240, 83, 0.55);
 }
 .mp-app .btn-primary:hover {
-  background: linear-gradient(180deg, #6ee7b7 0%, #34D399 58%, #10B981 100%);
-  color: #070B0A;
+  background: linear-gradient(180deg, #DEFFA7 0%, #CCFC76 58%, #BCF053 100%);
+  color: #04090C;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 16px 30px -16px rgba(16, 185, 129, 0.65);
+    0 16px 30px -16px rgba(188, 240, 83, 0.65);
 }
 .mp-app .btn-primary:active {
   box-shadow:
@@ -265,16 +265,16 @@ body:has(.mp-app) {
 }
 
 .mp-app .btn-ghost {
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  border: 1px solid rgba(188, 240, 83, 0.28);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   color: var(--m-ink);
   box-shadow: none;
 }
 .mp-app .btn-ghost:hover {
-  border-color: rgba(16, 185, 129, 0.45);
+  border-color: rgba(188, 240, 83, 0.45);
   color: var(--m-ink);
-  background: rgba(16, 185, 129, 0.08);
+  background: rgba(188, 240, 83, 0.08);
 }
 
 /* ---------- ۹. تب‌های نوار عضو ---------- */
@@ -294,11 +294,11 @@ body:has(.mp-app) {
   transform: scale(0.96);
 }
 .mp-app .mp-tab[aria-current="page"] {
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.10) 100%);
-  color: #34D399;
+  background: linear-gradient(180deg, rgba(188, 240, 83, 0.22) 0%, rgba(188, 240, 83, 0.10) 100%);
+  color: #CCFC76;
   box-shadow:
-    inset 0 0 0 1px rgba(16, 185, 129, 0.30),
-    0 6px 16px -12px rgba(16, 185, 129, 0.45);
+    inset 0 0 0 1px rgba(188, 240, 83, 0.30),
+    0 6px 16px -12px rgba(188, 240, 83, 0.45);
 }
 
 /* ---------- ۱۰. فرم‌ها ---------- */
@@ -323,10 +323,10 @@ body:has(.mp-app) {
 .mp-app input:focus,
 .mp-app textarea:focus,
 .mp-app select:focus {
-  border-color: rgba(16, 185, 129, 0.55);
-  background-color: rgba(16, 185, 129, 0.06);
+  border-color: rgba(188, 240, 83, 0.55);
+  background-color: rgba(188, 240, 83, 0.06);
   box-shadow:
-    0 0 0 4px rgba(16, 185, 129, 0.16);
+    0 0 0 4px rgba(188, 240, 83, 0.16);
 }
 
 /* ---------- ۱۱. جزئیات کوچک ---------- */
@@ -341,17 +341,17 @@ body:has(.mp-app) {
 /* نشان برند — یک منبع (T-28): گرادیان و رنگ این‌جا، شکل در BrandMark.tsx.
    گرادیان پیش‌تر در سه فایل JSX تکرار شده بود؛ حالا فقط این‌جاست. */
 .mp-brand-mark {
-  background: linear-gradient(140deg, #34D399 0%, #10B981 55%, #059669 100%);
-  color: #070B0A;
+  background: linear-gradient(140deg, #CCFC76 0%, #BCF053 55%, #8CB635 100%);
+  color: #04090C;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 10px 22px -12px rgba(16, 185, 129, 0.95);
+    0 10px 22px -12px rgba(188, 240, 83, 0.95);
 }
 /* در صفحه‌ای که وردمارک امضاست (ورود)، نشان ساکن است: یک امضا در هر صفحه. */
 .mp-brand-mark--still {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 10px 22px -12px rgba(16, 185, 129, 0.95);
+    0 10px 22px -12px rgba(188, 240, 83, 0.95);
 }
 
 /* اسکلتون صفحهٔ عضو ساکن است؛ shimmer پیوسته هنگام انتظار API هزینهٔ paint داشت. */

@@ -66,7 +66,7 @@ export default {
       },
       boxShadow: {
         glow: `0 0 24px rgba(${primaryRgb}, 0.18)`,
-        "glow-gold": "0 0 24px rgba(245, 196, 81, 0.16)",
+        "glow-gold": "0 0 24px rgba(204, 252, 118, 0.16)",
         glass: elevation.raised,
         raised: elevation.raised,
         overlay: elevation.overlay,
