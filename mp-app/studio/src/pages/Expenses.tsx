@@ -1,5 +1,7 @@
+import { motion } from "framer-motion";
 import { Alert, Button, Input, InputNumber, Modal, Select, Table, Tag, Upload } from "../lib/antdShim";
 import { useCallback, useState } from "react";
+import { useMotionPreset } from "../lib/motion";
 import { useMountEffect } from "../lib/useMountEffect";
 import {
   EXPENSE_CATEGORIES,
@@ -41,6 +43,7 @@ const labelOf = (key: string): string =>
 const isoDay = (offsetDays = 0): string => shiftIsoDay(today(), offsetDays);
 
 export function Expenses() {
+  const m = useMotionPreset();
   const role = parseRole();
   const [from, setFrom] = useState(isoDay(-30));
   const [to, setTo] = useState(isoDay(0));
@@ -191,7 +194,13 @@ export function Expenses() {
   }
 
   return (
-    <section className="space-y-4" aria-label="هزینه‌های باشگاه">
+    <motion.div
+      initial={m.rise.initial}
+      animate={m.rise.animate}
+      transition={m.rise.transition}
+      className="space-y-4"
+      aria-label="هزینه‌های باشگاه"
+    >
       <div className="glass-card space-y-4 p-5">
         <h2 className="text-sm font-bold">هزینه‌های باشگاه</h2>
         <div className="flex flex-wrap items-end gap-3">
@@ -403,6 +412,6 @@ export function Expenses() {
           onChange={(e) => setRemoveReason(e.target.value)}
         />
       </Modal>
-    </section>
+    </motion.div>
   );
 }

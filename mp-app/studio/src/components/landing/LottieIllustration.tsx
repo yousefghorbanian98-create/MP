@@ -13,58 +13,6 @@ import { useEffect, useState } from "react";
 import { useMotionPreset } from "../../lib/motion";
 import tokens from "../../../../shared/design-tokens.json";
 
-/** دادهٔ لوتی-inline: یک قوس پیشرفت که一度 می‌چرخد و پر می‌شود. */
-const LOTTIE_JSON = {
-  v: "5.7.4",
-  fr: 30,
-  ip: 0,
-  op: 60,
-  w: 200,
-  h: 200,
-  nm: "MP Progress Arc",
-  ddd: 0,
-  assets: [],
-  layers: [
-    {
-      dd: 0,
-      ind: 1,
-      ty: 4,
-      nm: "Arc",
-      sr: 1,
-      ks: {
-        o: { a: 0, k: 100 },
-        r: { a: 0, k: 0 },
-        p: { a: 0, k: [100, 100, 0] },
-        a: { a: 0, k: [100, 100, 0] },
-        s: { a: 0, k: [100, 100, 100] },
-      },
-      shapes: [
-        {
-          ty: "gr",
-          it: [
-            {
-              ty: "el",
-              pt: { a: 0, k: [0, 0] },
-              s: { a: 0, k: [80, 80] },
-            },
-            {
-              ty: "st",
-              c: { a: 1, k: [{ i: { x: [0.667], o: { x: [0.333] } }, t: 0, s: [0.063, 0.729, 0.502], e: [0.204, 0.831, 0.612] }, { i: { x: [0.667], o: { x: [0.333] } }, t: 30, s: [0.063, 0.729, 0.502], e: [0.961, 0.773, 0.318] }] },
-              w: { a: 0, k: 8 },
-              lc: "round",
-              ls: "round",
-            },
-            {
-              ty: "tr",
-              s: { a: 1, k: [{ i: { x: [0.667], o: { x: [0.333] } }, t: 0, s: [100, 100] }, { i: { x: [0.667], o: { x: [0.333] } }, t: 30, s: [100, 100] }] },
-            },
-          ],
-        },
-      ],
-    },
-  ],
-} as unknown;
-
 interface LottieIllustrationProps {
   className?: string;
   size?: number;

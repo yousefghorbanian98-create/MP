@@ -1,5 +1,7 @@
 import { WarningOutlined } from "../components/icons";
+import { motion } from "framer-motion";
 import { useCallback, useState } from "react";
+import { useMotionPreset } from "../lib/motion";
 import { fetchDailyNutrition, logFood, searchFoods, type FoodRow } from "../lib/api";
 import { AdaptiveNutritionPanel } from "../components/AdaptiveNutritionPanel";
 import { latinDecimal, toLatinDigits } from "../lib/digits";
@@ -31,6 +33,7 @@ const slots = [
 ];
 
 export function Nutrition() {
+  const m = useMotionPreset();
   const role = parseRole();
   // عضو انتخابی از صفحهٔ «اعضا» می‌آید — بدون آن هیچ عضوی فرض نمی‌شود.
   const memberId = useAppStore((s) => s.selectedMemberId);
@@ -137,7 +140,12 @@ export function Nutrition() {
   const hasTarget = data?.target_source === "approved_plan";
 
   return (
-    <div className="space-y-4">
+    <motion.div
+      initial={m.rise.initial}
+      animate={m.rise.animate}
+      transition={m.rise.transition}
+      className="space-y-4"
+    >
       <div className="glass-card flex flex-wrap items-end gap-3 p-4">
         <JalaliDateField label="تاریخ" value={date} onChange={setDate} />
         <div className="text-xs text-ink-dim">
@@ -324,6 +332,6 @@ export function Nutrition() {
       </div>
 
       <FoodLibrary />
-    </div>
+    </motion.div>
   );
 }
