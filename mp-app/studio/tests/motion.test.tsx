@@ -125,8 +125,8 @@ describe("buildPreset — منطق خالص حرکت", () => {
     expect(m.reduced).toBe(false);
     expect(m.rise.initial.y).toBe(10);
     expect(m.slide.initial.x).toBe(14);
-    expect(m.press.whileTap).toEqual({ scale: 0.97 });
-    expect(m.hover.whileHover).toEqual({ y: -2 });
+    expect(m.press.whileTap).toEqual({ scale: 0.95 });
+    expect(m.hover.whileHover).toEqual({ y: -4 });
     expect(m.stagger(0)).toBe(0);
     expect(m.stagger(3)).toBeGreaterThan(0);
   });

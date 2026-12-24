@@ -100,7 +100,7 @@ export function RemindersPanel() {
                   <div className="flex items-center justify-between">
                     <span className="font-medium">
                       {r.title}
-                      <span className="mr-2 text-[10px] text-ink-dim">
+                      <span className="me-2 text-[10px] text-ink-dim">
                         {PRIORITY_FA[r.priority] ?? r.priority}
                       </span>
                     </span>

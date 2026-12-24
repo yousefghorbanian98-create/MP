@@ -86,7 +86,7 @@ export function Jp7TrendCard({ data, needsSession }: { data: Jp7Trend | null; ne
                   <p className="text-[11px] text-ink-dim">مجموع فعلی</p>
                   <p className="text-lg font-bold">
                     {fa(data.trend.last_sum_mm)}
-                    <span className="ml-1 text-[11px] font-normal text-ink-dim">mm</span>
+                    <span className="ms-1 text-[11px] font-normal text-ink-dim">mm</span>
                   </p>
                 </div>
                 <div className="rounded-xl bg-surface/60 p-3">

@@ -74,6 +74,21 @@ export interface MotionEntry {
   transition: { duration: number; ease?: readonly number[] };
 }
 
+/** شیل‌ورودی hover-lift — برای کارت‌های تعاملی؛ در reduced خالی است. */
+export interface HoverLift {
+  whileHover?: { y: number };
+}
+
+/** شیل‌ورودی scale-press — برای دکمه‌های primary؛ در reduced خالی است. */
+export interface ScalePress {
+  whileTap?: { scale: number };
+}
+
+/** شیل‌ورودی stagger-list — تأخیر پله‌ای برای ردیف‌ها. */
+export interface StaggerList {
+  stagger: (i: number) => number;
+}
+
 export interface MotionPreset {
   /** آیا کاربر کاهش حرکت خواسته است؟ */
   reduced: boolean;
@@ -84,11 +99,11 @@ export interface MotionPreset {
   /** ورود از کنار (فهرست‌ها) — در reduced: فید */
   slide: MotionEntry;
   /** بازخورد فشار — در حالت کاهش حرکت خالی است */
-  press: { whileTap?: { scale: number } };
+  press: ScalePress;
   /** هاور — فقط وقتی حرکت مجاز است */
-  hover: { whileHover?: { y: number } };
+  hover: HoverLift;
   /** تأخیر پله‌ای مهارشده: فهرست بلند هرگز کند حس نمی‌شود */
-  stagger: (i: number) => number;
+  stagger: StaggerList["stagger"];
   /** مدت/منحنی یک رده؛ در حالت کاهش حرکت صفر (بدون حرکت) */
   tier: (name: MotionTier) => { duration: number; ease?: readonly number[] };
 }
@@ -141,8 +156,8 @@ export function buildPreset(reduced: boolean): MotionPreset {
       animate: { opacity: 1, x: 0 },
       transition: { duration: DURATION.enter, ease: EASE },
     },
-    press: { whileTap: { scale: 0.97 } },
-    hover: { whileHover: { y: -2 } },
+    press: { whileTap: { scale: 0.95 } },
+    hover: { whileHover: { y: -4 } },
     stagger: (i: number) => Math.min(i, STAGGER_CAP) * STAGGER_STEP,
     tier: (name) => MOTION_TIERS[name],
   };

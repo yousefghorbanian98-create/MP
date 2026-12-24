@@ -95,7 +95,7 @@ export function KpiCard({
           <>
             {fa(shown)}
             {unit ? (
-              <span className="mr-1 text-sm font-medium text-ink-dim">{unit}</span>
+              <span className="me-1 text-sm font-medium text-ink-dim">{unit}</span>
             ) : null}
           </>
         )}

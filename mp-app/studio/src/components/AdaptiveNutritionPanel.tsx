@@ -103,7 +103,7 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
                 {trend?.slope_kg_per_week === null || trend?.slope_kg_per_week === undefined
                   ? "—"
                   : `${trend.slope_kg_per_week > 0 ? "+" : ""}${trend.slope_kg_per_week.toFixed(2)}`}
-                <span className="ml-1 text-[11px] font-normal text-ink-dim">kg/هفته</span>
+                <span className="ms-1 text-[11px] font-normal text-ink-dim">kg/هفته</span>
               </p>
             </div>
             <div className="rounded-xl bg-surface/60 p-3">
@@ -146,12 +146,12 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
                 پیشنهاد هفتهٔ بعد:{" "}
                 <b className={act.cls}>{act.label}</b>
                 {sug.action !== "none" && sug.action !== "keep" && (
-                  <span dir="ltr" className="ml-2 font-mono">
+                  <span dir="ltr" className="ms-2 font-mono">
                     {sug.delta_kcal > 0 ? `+${sug.delta_kcal}` : sug.delta_kcal} kcal →{" "}
                     {sug.suggested_target_kcal}
                   </span>
                 )}
-                {sug.capped && <span className="ml-2 text-[10px] text-warning">(سقف ۱۵٪)</span>}
+                {sug.capped && <span className="ms-2 text-[10px] text-warning">(سقف ۱۵٪)</span>}
               </p>
               <p className="mt-1 text-[11px] text-ink-dim">{sug.reason}</p>
             </div>
