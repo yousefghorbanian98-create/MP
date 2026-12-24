@@ -59,7 +59,7 @@ export function AutoregPanel() {
   }
 
   return (
-    <section className="glass-card space-y-3 p-5">
+    <section className="surface-card space-y-3 p-5">
       <div>
         <h3 className="font-semibold">وزنهٔ ست بعدی</h3>
         <p className="text-xs text-ink-dim">

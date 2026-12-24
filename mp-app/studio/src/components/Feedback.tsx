@@ -96,7 +96,7 @@ export function ToastViewport() {
           key={t.id}
           role={t.kind === "error" ? "alert" : "status"}
           aria-live={t.kind === "error" ? "assertive" : "polite"}
-          className={`animate-toast-in pointer-events-auto flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm shadow-glow backdrop-blur motion-reduce:animate-none ${KIND_STYLE[t.kind]}`}
+          className={`animate-toast-in pointer-events-auto flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm shadow-glow  motion-reduce:animate-none ${KIND_STYLE[t.kind]}`}
         >
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs">
             <ToastIcon kind={t.kind} />
@@ -131,7 +131,7 @@ export function SkeletonCards({ count = 3 }: { count?: number }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="glass-card space-y-3 p-4" aria-busy="true">
+        <div key={i} className="surface-card space-y-3 p-4" aria-busy="true">
           <Skeleton className="h-28 w-full" />
           <Skeleton className="h-4 w-3/4" />
           <Skeleton className="h-4 w-1/2" />

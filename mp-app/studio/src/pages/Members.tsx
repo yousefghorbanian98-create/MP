@@ -176,7 +176,7 @@ genderFilter === t.key
           <p
             role="status"
             data-testid="members-stale"
-            className="mb-3 rounded-lg border border-gold/30 bg-gold/10 px-3 py-2 text-[11px] text-gold"
+            className="mb-3 rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-[11px] text-accent"
           >
             این فهرست تازه نیست — از سرور {fa(Math.floor(summaryAgeMinutes))} دقیقه پیش تولید شده؛
             برای مقدار فعلی دوباره بخوانید.
@@ -200,7 +200,7 @@ genderFilter === t.key
                 ? motionPreset.fade.transition
                 : { type: "spring", stiffness: 260, damping: 24 }
             }
-            className="glass-card p-5"
+            className="surface-card p-5"
           >
             <div className="flex items-center gap-3">
               <div
@@ -344,7 +344,7 @@ genderFilter === t.key
                 {readbackNote && (
                   <span
                     data-testid="member-save-note"
-                    className={`text-[11px] ${saveState === "saved" ? "text-success-soft" : "text-gold"}`}
+                    className={`text-[11px] ${saveState === "saved" ? "text-success-soft" : "text-accent"}`}
                   >
                     {readbackNote}
                   </span>
@@ -393,7 +393,7 @@ genderFilter === t.key
             key="empty"
             {...motionPreset.fade}
             exit={{ opacity: 0, transition: motionPreset.fade.transition }}
-            className="glass-card flex flex-col items-center justify-center p-10 text-center"
+            className="surface-card flex flex-col items-center justify-center p-10 text-center"
           >
             <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-2xl">
                 <UserOutlined aria-hidden />

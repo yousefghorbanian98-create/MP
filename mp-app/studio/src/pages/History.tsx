@@ -77,7 +77,7 @@ function HistoryRow({ event }: { event: HistoryEvent }) {
     formatShopDateTime(event.occurred_at),
   ].join(" · ");
   return (
-    <li className="glass-card space-y-1 p-4 text-sm">
+    <li className="surface-card space-y-1 p-4 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex flex-wrap items-center gap-2">
           <span className={`pill ${isPayment ? "pill-green" : "pill-muted"}`}>
@@ -156,7 +156,7 @@ export function History() {
 
   if (!pageAllowed) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         تاریخچه برای نقش شما مجاز نیست.
       </div>
     );
@@ -187,7 +187,7 @@ export function History() {
 
   return (
     <section className="space-y-4" aria-label="تاریخچهٔ یکپارچه">
-      <div className="glass-card space-y-3 p-5">
+      <div className="surface-card space-y-3 p-5">
         <div>
           <h2 className="text-sm font-bold">تاریخچهٔ پرداخت‌ها و ورودها</h2>
           <p className="mt-1 text-xs text-ink-dim">

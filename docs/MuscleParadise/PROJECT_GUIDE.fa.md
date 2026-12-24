@@ -492,7 +492,7 @@ python -m alembic upgrade head
 
 ### ۳.۲ MP Studio — پنل کارکنان React
 
-ریشه [`mp-app/studio/`](../../mp-app/studio/) از React 18، TypeScript، Vite، Zustand، Ant Design، Tailwind، Framer Motion و Recharts استفاده می‌کند. package scripts:
+ریشه [`mp-app/studio/`](../../mp-app/studio/) از React 18، TypeScript، Vite، Zustand، Tailwind، Framer Motion، Recharts و react-multi-date-picker استفاده می‌کند. کنترل‌ها از شیم بومی `src/lib/antdShim.tsx` می‌آیند و `antd` در `package.json` و باندل نیست. package scripts:
 
 - `npm run dev`: Vite development server.
 - `npm run lint`: ESLint.
@@ -571,7 +571,7 @@ ADR-007، PWA مشترک React عضو/کادر را **baseline کلاینت اص
 
 ### ۳.۵ دسترس‌پذیری، RTL، motion و جزئیات رفتاری
 
-- Flutter `Directionality.rtl`, locale فارسی و Vazirmatn دارد؛ Studio از Ant Design RTL/locale فارسی و توکن‌های مشترک استفاده می‌کند.
+- Flutter `Directionality.rtl`, locale فارسی و Vazirmatn دارد؛ Studio از `dir="rtl"` بومی، تقویم فارسی `react-multi-date-picker` و توکن‌های مشترک استفاده می‌کند.
 - کلاینت از `MpMotion.dur(context, ...)` و Studio `useMotionPreset` برای احترام به reduced motion در سطوح بررسی‌شده استفاده می‌کنند. این موضوع را به تمام انیمیشن/صفحه و screen reader تعمیم ندهید.
 - UI پیام pending، خطا، retry و empty state در برخی صفحات دارد؛ یکپارچگی این قواعد در همهٔ صفحات هنوز inventory/test می‌خواهد.
 - نمودارهای UX هدف، proposal/طرح‌اند مگر state صریح پذیرش دارند؛ root README، ADRها و current PWA docs در زمان این مستندسازی هم‌نسخه نبودند. اختلاف‌ها در [بخش وضعیت/واژه‌نامه](#chapter-05-security-status) ثبت شده است.

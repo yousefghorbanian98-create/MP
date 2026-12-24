@@ -96,7 +96,7 @@ export function SegmentalPanel() {
 
   if (selectedMemberId === null) {
     return (
-      <p className="glass-card p-4 text-xs text-ink-dim">
+      <p className="surface-card p-4 text-xs text-ink-dim">
         برای دیدن تحلیل سگمنتال، یک عضو را از صفحهٔ «اعضا» انتخاب کنید.
       </p>
     );
@@ -137,7 +137,7 @@ export function SegmentalPanel() {
   const analysis = report?.analysis ?? null;
 
   return (
-    <div className="glass-card space-y-4 p-4">
+    <div className="surface-card space-y-4 p-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold">آنالیز سگمنتال (آنتروپومتریک)</h3>
         <span className="text-[10px] text-ink-dim">{report?.rule_version ?? ""}</span>

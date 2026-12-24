@@ -104,7 +104,7 @@ export function Sidebar() {
 
   return (
     /* پاسخ‌گویی: تا `lg` سایدبار یک کارت بالای محتوا است؛ از `lg` ریل چسبان. */
-    <aside className="glass-card flex w-full flex-col gap-4 p-4 lg:sticky lg:top-8 lg:h-[calc(100vh-4rem)] lg:w-64 lg:shrink-0 lg:gap-5 lg:self-start lg:p-5">
+    <aside className="surface-card flex w-full flex-col gap-4 p-4 lg:sticky lg:top-8 lg:h-[calc(100vh-4rem)] lg:w-64 lg:shrink-0 lg:gap-5 lg:self-start lg:p-5">
       {/* نشان برند از یک منبع می‌آید (T-28). */}
       <div className="flex items-center justify-between gap-2">
         <BrandLockup subtitle="پنل مدیریت باشگاه" />

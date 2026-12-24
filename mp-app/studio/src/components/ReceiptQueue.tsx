@@ -9,7 +9,8 @@
  *     می‌شود و ردیف خوش‌بینانه حذف نمی‌شود.
  *   • دلیل رد اجباری است و از کنترل کتابخانه‌ای antd گرفته می‌شود (Q11).
  */
-import { Alert, Button, Empty, TextArea, Modal, Popconfirm, Spin, Table, Tag } from "../lib/antdShim";
+import { Alert, Button, Empty, TextArea, Modal, Popconfirm, Spin, Table } from "../lib/antdShim";
+import { Badge } from "./ui/Badge";
 import { useCallback, useEffect, useState } from "react";
 import {
   approveReceipt,
@@ -84,7 +85,7 @@ export function ReceiptQueue() {
   }
 
   return (
-    <section className="glass-card p-5" aria-label="صف بازبینی فیش‌ها">
+    <section className="surface-card p-5" aria-label="صف بازبینی فیش‌ها">
       <header className="flex items-center justify-between">
         <h3 className="text-sm font-semibold">صف بازبینی فیش کارت‌به‌کارت</h3>
         <Button size="small" onClick={() => void load()} disabled={loading}>
@@ -101,7 +102,7 @@ export function ReceiptQueue() {
       {result && (
         <p
           data-testid={`review-result-${result.id}`}
-          className={result.action === "approve" ? "mt-3 text-xs text-success-soft" : "mt-3 text-xs text-gold"}
+          className={result.action === "approve" ? "mt-3 text-xs text-success-soft" : "mt-3 text-xs text-accent"}
         >
           {result.action === "approve" ? "تأیید ثبت شد" : "رد ثبت شد"} · وضعیت سرور: {result.status} · فقط
           بازخوانی صف تعیین می‌کند ردیف مانده یا رفته است
@@ -132,7 +133,7 @@ export function ReceiptQueue() {
             {
               title: "وضعیت",
               key: "status",
-              render: (_, row) => <Tag color="gold">{row.status}</Tag>,
+              render: (_, row) => <Badge tone="warning">{row.status}</Badge>,
             },
             {
               title: "",

@@ -2,10 +2,9 @@ import { useState } from "react";
 import { digitsOnly } from "../lib/digits";
 import { requestOtp } from "../lib/session";
 import { useAuth } from "../auth/AuthContext";
-import { LiquidGlass } from "../components/LiquidGlass";
 import { BrandMark } from "../components/brand/BrandMark";
 import { BrandWordmark } from "../components/brand/BrandWordmark";
-import { useGlassPointer } from "../lib/liquidGlass";
+import { TextReveal } from "../components/ui/TextReveal";
 import { navigateTo } from "../lib/navigation";
 import { errorMessage } from "../lib/errors";
 
@@ -21,7 +20,6 @@ import { errorMessage } from "../lib/errors";
  */
 export function Login() {
   const { signIn, notice } = useAuth();
-  const glassRoot = useGlassPointer<HTMLElement>();
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
   const [requested, setRequested] = useState(false);
@@ -68,15 +66,9 @@ export function Login() {
 
   return (
     <main
-      ref={glassRoot}
       dir="rtl"
       className="mp-app flex min-h-screen items-center justify-center px-4 py-8 sm:px-6 lg:py-12"
     >
-      <div className="mp-orbs" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
       <section
         className="relative z-10 grid w-full max-w-5xl gap-4 lg:grid-cols-[1.02fr_0.98fr] lg:items-stretch"
         aria-labelledby="login-title"
@@ -92,12 +84,12 @@ export function Login() {
             <p className="text-[11px] font-semibold tracking-[0.22em] text-[var(--m-accent-light)]">
               MUSCLE PARADISE
             </p>
-            <h1
+            <TextReveal
               id="login-title"
-              className="mt-3 text-[1.75rem] font-bold leading-tight tracking-[-0.02em] text-[var(--m-accent-pale)] sm:text-[2rem]"
-            >
-              ورود به Muscle Paradise
-            </h1>
+              as="h1"
+              text="ورود به Muscle Paradise"
+              className="mt-3 text-[1.75rem] font-bold leading-tight tracking-[-0.02em] text-[var(--m-ink)] sm:text-[2rem]"
+            />
             <p className="mt-3 max-w-[38ch] text-sm leading-7 text-[var(--m-accent-gray)]">
               با کد یک‌بارمصرف وارد حساب عضو یا کارکنان شوید.
             </p>
@@ -113,8 +105,8 @@ export function Login() {
                 key={feature.title}
                 className="rounded-2xl border border-white/10 bg-white/[0.05] px-3.5 py-3"
               >
-                <p className="text-[13px] font-semibold text-[var(--m-accent-pale)]">{feature.title}</p>
-                <p className="mt-0.5 text-[11px] leading-5 text-[var(--m-accent-muted)]">{feature.body}</p>
+                <p className="text-[13px] font-semibold text-[var(--m-ink)]">{feature.title}</p>
+                <p className="mt-0.5 text-[11px] leading-5 text-[var(--m-dim)]">{feature.body}</p>
               </div>
             ))}
           </div>
@@ -122,7 +114,7 @@ export function Login() {
 
         {/* فرم ورود */}
         <div className="flex flex-col justify-center">
-          <LiquidGlass variant="panel" blur={20} displacement={54} className="p-5 sm:p-6">
+          <div className="rounded-2xl border border-[var(--m-line)] bg-[var(--m-card)] p-5 sm:p-6">
             <div className="space-y-4">
               <label className="block space-y-1.5 text-sm">
                 <span className="text-[13px] font-medium text-[var(--m-soft)]">شمارهٔ موبایل</span>
@@ -207,7 +199,7 @@ export function Login() {
                 {error}
               </p>
             )}
-          </LiquidGlass>
+          </div>
 
           <p className="mt-5 px-2 text-center text-xs leading-6 text-[var(--m-muted-text)]">
             توکن نشست فقط در این مرورگر نگه‌داری می‌شود. کد آزمایشی فقط وقتی سرور در حالت development

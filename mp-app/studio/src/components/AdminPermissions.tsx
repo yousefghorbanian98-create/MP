@@ -6,7 +6,8 @@
  * antd هستند (Q11: صفر کنترل دست‌ساز) و فقط مالک سیستم این بخش را می‌بیند —
  * سرور هم مستقل از UI همان را اعمال می‌کند (۴۰۳ برای ادمین).
  */
-import { Alert, Button, Empty, Popconfirm, Select, Spin, Table, Tag } from "../lib/antdShim";
+import { Alert, Button, Empty, Popconfirm, Select, Spin, Table } from "../lib/antdShim";
+import { Badge } from "./ui/Badge";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { roleFromToken } from "../lib/roleNav";
 import {
@@ -23,10 +24,10 @@ import {
 import { toDate } from "../lib/clock";
 import { errorMessage } from "../lib/errors";
 
-const STATUS_LABEL: Record<PermissionGrant["status"], { label: string; color: string }> = {
-  active: { label: "فعال", color: "green" },
-  expired: { label: "منقضی", color: "gold" },
-  revoked: { label: "سلب‌شده", color: "red" },
+const STATUS_LABEL: Record<PermissionGrant["status"], { label: string; tone: "success" | "warning" | "danger" | "neutral" }> = {
+  active: { label: "فعال", tone: "success" },
+  expired: { label: "منقضی", tone: "warning" },
+  revoked: { label: "سلب‌شده", tone: "danger" },
 };
 
 const EXPIRY_OPTIONS = [
@@ -126,7 +127,7 @@ export function AdminPermissions() {
 
   if (forbidden) {
     return (
-      <section className="glass-card p-5" aria-label="مجوزهای شخصی">
+      <section className="surface-card p-5" aria-label="مجوزهای شخصی">
         <h3 className="text-sm font-semibold">مجوزهای شخصی</h3>
         <p className="mt-2 text-xs text-ink-dim">
           سرور این حساب را برای مدیریت مجوز مجاز نمی‌داند — فقط مالک سیستم مجاز است.
@@ -136,7 +137,7 @@ export function AdminPermissions() {
   }
 
   return (
-    <section className="glass-card p-5" aria-label="مجوزهای شخصی">
+    <section className="surface-card p-5" aria-label="مجوزهای شخصی">
       <header className="flex items-center justify-between">
         <h3 className="text-sm font-semibold">مجوزهای شخصی ادمین</h3>
         <Button size="small" onClick={() => void loadUsersAndKeys()} disabled={loading}>
@@ -221,7 +222,7 @@ export function AdminPermissions() {
                     title: "وضعیت",
                     key: "status",
                     render: (_, row) => (
-                      <Tag color={STATUS_LABEL[row.status as keyof typeof STATUS_LABEL]?.color}>{STATUS_LABEL[row.status as keyof typeof STATUS_LABEL]?.label}</Tag>
+                      <Badge tone={STATUS_LABEL[row.status].tone}>{STATUS_LABEL[row.status].label}</Badge>
                     ),
                   },
                   {

@@ -52,7 +52,7 @@ export function OfflineCachePanel() {
   }
 
   return (
-    <div className="glass-card p-5">
+    <div className="surface-card p-5">
       <h3 className="text-sm font-semibold">کش آفلاین برنامهٔ تمرین</h3>
       <p id={helpId} className="mt-1 text-xs leading-6 text-ink-dim">
         برای دیدن برنامهٔ ذخیره‌شده بدون اتصال، رمز عبور خود را وارد کنید. کلید فقط در

@@ -31,7 +31,7 @@ export function CheckIn() {
 
   if (role && !canSeePage("checkin", role)) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         حضور برای نقش شما مجاز نیست.
       </div>
     );
@@ -39,7 +39,7 @@ export function CheckIn() {
 
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-5">
-      <motion.div {...motionPreset.fade} className="glass-card relative overflow-hidden xl:col-span-3">
+      <motion.div {...motionPreset.fade} className="surface-card relative overflow-hidden xl:col-span-3">
         <div className="relative flex h-[420px] items-center justify-center bg-[radial-gradient(600px_300px_at_50%_20%,rgba(0,184,106,0.12),transparent)]">
           {/* قاب تشخیص چهره */}
           <div className="relative h-64 w-52">
@@ -87,7 +87,7 @@ export function CheckIn() {
       </motion.div>
 
       <div className="space-y-4 xl:col-span-2">
-        <div className="glass-card p-5">
+        <div className="surface-card p-5">
           <h3 className="mb-3 flex items-center justify-between text-base font-semibold">
             <span>ورودهای اخیر</span>
             {data && <span className="text-[11px] font-normal text-ink-dim">{data.rule_version}</span>}
@@ -137,7 +137,7 @@ export function CheckIn() {
           </StateView>
         </div>
 
-        <div className="glass-card border-accent/25 p-5">
+        <div className="surface-card border-accent/25 p-5">
           <h3 className="text-sm font-semibold">SLO گیت ورود</h3>
           <div className="mt-2 flex items-end justify-between">
             <p className="text-lg font-bold text-ink-dim">اندازه‌گیری‌نشده</p>

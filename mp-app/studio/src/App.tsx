@@ -42,9 +42,8 @@ import {
   postLoginPath,
   useStudioLocation,
 } from "./lib/navigation";
-import { LiquidGlass } from "./components/LiquidGlass";
 import { BrandMark } from "./components/brand/BrandMark";
-import { useGlassPointer } from "./lib/liquidGlass";
+import { TextReveal } from "./components/ui/TextReveal";
 
 /** نشست پیش از هر route محافظت‌شده بررسی می‌شود؛ URL جای مجوز سمت سرور نیست. */
 function AppContent() {
@@ -129,7 +128,7 @@ function RoutePending() {
 function AccessDenied() {
   return (
     <main dir="rtl" className="flex min-h-screen items-center justify-center p-5">
-      <p className="glass-card max-w-lg p-5 text-sm text-ink-dim" role="alert">
+      <p className="surface-card max-w-lg p-5 text-sm text-ink-dim" role="alert">
         دسترسی به این مسیر برای نقش جاری مجاز نیست.
       </p>
     </main>
@@ -139,7 +138,7 @@ function AccessDenied() {
 function NotFound() {
   return (
     <main dir="rtl" className="flex min-h-screen flex-col items-center justify-center gap-4 p-5 text-center">
-      <h1 className="text-xl font-bold">صفحه پیدا نشد</h1>
+                    <TextReveal as="h1" text="صفحه پیدا نشد" className="text-xl font-bold" />
       <p className="text-sm text-ink-dim">این مسیر در استودیو تعریف نشده است.</p>
       <button type="button" className="btn-primary rounded-xl px-4 py-2" onClick={() => navigateTo("/")}>
         بازگشت به شروع
@@ -229,42 +228,26 @@ function UserAvatarIcon() {
 /** Member account uses its own authenticated API vertical slice; today stays an honest placeholder. */
 function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => void }) {
   const title = memberTitles[page];
-  // یک شنوندهٔ واگذارشده برای همهٔ سطح‌های شیشه‌ای این صفحه (نور دنبال اشاره‌گر).
-  const glassRoot = useGlassPointer<HTMLElement>();
-
   return (
     <>
-      <main ref={glassRoot} dir="rtl" className="mp-app min-h-screen px-4 pb-14 pt-5 sm:px-6 lg:py-10">
+      <main dir="rtl" className="mp-app min-h-screen px-4 pb-14 pt-5 sm:px-6 lg:py-10">
         <div className="relative mx-auto flex w-full max-w-[520px] flex-col gap-5 lg:max-w-[720px] lg:gap-6">
-          {/* گوی‌های رنگی پشت شیشه: بدون آن‌ها backdrop-filter چیزی برای شکستن ندارد. */}
-          <div className="mp-orbs" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
           {/* نوار بالا: نشان برند در قرص شیشه‌ای، سپس خروج و آواتار — مثل مرجع */}
           <header className="flex items-center gap-2">
-            <LiquidGlass
-              variant="control"
-              displacement={24}
-              blur={12}
-              className="py-1.5 pe-4 ps-1.5"
-            >
-              <div className="flex items-center gap-2.5">
-                <BrandMark size="sm" />
-                <span className="leading-tight">
-                  <span className="block text-[11px] font-medium tracking-[0.08em] text-[var(--m-subtle)]">MUSCLE PARADISE</span>
-                  <h1 className="mt-0.5 text-[15px] font-bold tracking-tight">فضای عضو</h1>
-                </span>
-              </div>
-            </LiquidGlass>
+            <div className="flex items-center gap-2.5 rounded-full border border-[var(--m-line)] bg-[var(--m-card)] py-1.5 pe-4 ps-1.5">
+              <BrandMark size="sm" />
+              <span className="leading-tight">
+                <span className="block text-[11px] font-medium tracking-[0.08em] text-[var(--m-subtle)]">MUSCLE PARADISE</span>
+                <h1 className="mt-0.5 text-[15px] font-bold tracking-tight">فضای عضو</h1>
+              </span>
+            </div>
             <span className="flex-1" />
             <button
               type="button"
               aria-label="خروج از حساب"
               title="خروج از حساب"
               onClick={onSignOut}
-              className="mp-glass focus-ring grid h-11 w-11 place-items-center rounded-full text-[var(--m-soft)] hover:text-ink"
+              className="focus-ring grid h-11 w-11 place-items-center rounded-full border border-[var(--m-line)] bg-[var(--m-card)] text-[var(--m-soft)] hover:text-ink"
             >
               <LogoutIcon />
             </button>
@@ -277,12 +260,12 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
           </header>
 
           <div className="px-1 pt-1">
-            <h2
+            <TextReveal
               id="member-page-title"
+              as="h2"
+              text={title}
               className="text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[2.25rem]"
-            >
-              {title}
-            </h2>
+            />
             <p className="mt-2 max-w-[34ch] text-sm leading-7 text-[var(--m-soft)]">{memberSubtitles[page]}</p>
           </div>
 
@@ -291,7 +274,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
            * گرید دوستونه آیتم آخر را تمام‌عرض می‌کرد). از `lg` همه در چند ردیف
            * می‌شکنند. `flex-wrap` برای گیت G53 در همین رشته است.
            */}
-          <LiquidGlass variant="nav" displacement={32} blur={18} className="rounded-full p-1.5 lg:rounded-[26px]">
+          <div className="rounded-full border border-[var(--m-line)] bg-[var(--m-card)] p-1.5 lg:rounded-[26px]">
           <nav
             aria-label="ناوبری عضو"
             className="mp-scrollbar-none -mx-1 flex flex-nowrap gap-1 overflow-x-auto lg:mx-0 lg:flex-wrap lg:overflow-visible"
@@ -314,13 +297,11 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
               </a>
             ))}
           </nav>
-          </LiquidGlass>
+          </div>
 
-          <LiquidGlass
-            as="section"
-            variant="panel"
+          <section
             aria-labelledby="member-page-title"
-            className="min-h-48 p-5 sm:p-6"
+            className="min-h-48 rounded-2xl border border-[var(--m-line)] bg-[var(--m-card)] p-5 sm:p-6"
           >
             <Suspense fallback={<p role="status" className="mt-4 py-6 text-sm text-[var(--m-soft)]">در حال بارگذاری…</p>}>
             {page === "home" ? (
@@ -370,7 +351,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
             </div>
           )}
             </Suspense>
-          </LiquidGlass>
+          </section>
           <ToastViewport />
           <p className="pb-2 text-center text-[11px] leading-5 text-[var(--m-subtle)]">
             Muscle Paradise — باشگاه

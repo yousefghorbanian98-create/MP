@@ -8,7 +8,8 @@
  * رفتار عمدی: هیچ درخواستی هنگام mount فرستاده نمی‌شود. کاربر اول شناسهٔ عضو
  * را می‌دهد؛ این‌طور صفحهٔ مالی با یک درخواست اضافی و بدون مقصد شلوغ نمی‌شود.
  */
-import { Alert, Button, Empty, Input, Modal, Spin, Table, Tag } from "../lib/antdShim";
+import { Alert, Button, Empty, Input, Modal, Spin, Table } from "../lib/antdShim";
+import { Badge } from "./ui/Badge";
 import { useState } from "react";
 import { digitsOnly } from "../lib/digits";
 import {
@@ -74,7 +75,7 @@ export function LedgerPanel() {
   }
 
   return (
-    <section className="glass-card space-y-3 p-5" aria-label="دفتر پول عضو">
+    <section className="surface-card space-y-3 p-5" aria-label="دفتر پول عضو">
       <header>
         <h2 className="text-sm font-bold">دفتر پول عضو</h2>
         <p className="mt-1 text-xs text-ink-dim">
@@ -123,11 +124,11 @@ export function LedgerPanel() {
             </div>
             <div className="rounded-xl bg-primary/10 p-3 text-center">
               <p className="text-xs text-ink-dim">تطبیق</p>
-              <Tag color={ledger.reconcile.matches ? "green" : "red"}>
+              <Badge tone={ledger.reconcile.matches ? "success" : "danger"}>
                 {ledger.reconcile.matches
                   ? "منطبق"
                   : `اختلاف ${rial(ledger.reconcile.difference_rial)}`}
-              </Tag>
+              </Badge>
             </div>
           </div>
 
@@ -144,7 +145,7 @@ export function LedgerPanel() {
                 {
                   title: "نوع",
                   key: "kind",
-                  render: (_, row) => <Tag>{KIND_LABELS[row.kind as keyof typeof KIND_LABELS] ?? row.kind}</Tag>,
+                  render: (_, row) => <Badge tone="neutral">{KIND_LABELS[row.kind as keyof typeof KIND_LABELS] ?? row.kind}</Badge>,
                 },
                 {
                   title: "مبلغ",
@@ -156,11 +157,11 @@ export function LedgerPanel() {
                   key: "status",
                   render: (_, row) =>
                     row.reversed_by_entry_id ? (
-                      <Tag color="orange">معکوس‌شده</Tag>
+                      <Badge tone="warning">معکوس‌شده</Badge>
                     ) : row.reverses_entry_id ? (
-                      <Tag color="purple">جبرانی</Tag>
+                      <Badge tone="purple">جبرانی</Badge>
                     ) : (
-                      <Tag color="green">فعال</Tag>
+                      <Badge tone="success">فعال</Badge>
                     ),
                 },
                 {

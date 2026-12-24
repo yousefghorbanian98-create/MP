@@ -114,7 +114,7 @@ export function Nutrition() {
 
   if (role && !canSeePage("nutrition", role)) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         تغذیه برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
         توضیح می‌دهد چرا صفحه خالی است.
       </div>
@@ -123,7 +123,7 @@ export function Nutrition() {
 
   if (memberId === null) {
     return (
-      <div className="glass-card p-10 text-center text-sm text-ink-dim">
+      <div className="surface-card p-10 text-center text-sm text-ink-dim">
         برای ثبت غذا اول یک عضو را از صفحهٔ «اعضا» انتخاب کنید — بدون عضو، هیچ
         وعده‌ای ثبت نمی‌شود و دادهٔ نمایشی ساخته نمی‌شود.
       </div>
@@ -138,7 +138,7 @@ export function Nutrition() {
 
   return (
     <div className="space-y-4">
-      <div className="glass-card flex flex-wrap items-end gap-3 p-4">
+      <div className="surface-card flex flex-wrap items-end gap-3 p-4">
         <JalaliDateField label="تاریخ" value={date} onChange={setDate} />
         <div className="text-xs text-ink-dim">
           عضو #{fa(memberId)}
@@ -149,7 +149,7 @@ export function Nutrition() {
       {/* جمع روز */}
       <StateView loading={loading} error={error} empty={false}>
       {data && (
-        <div className="glass-card space-y-3 p-5">
+        <div className="surface-card space-y-3 p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="font-semibold">جمع {data.date}</h3>
             <span className={data.data_state === "logged" ? "pill-green" : "pill-gold"}>
@@ -232,7 +232,7 @@ export function Nutrition() {
       <AdaptiveNutritionPanel memberId={memberId} />
 
       {/* ثبت وعده */}
-      <div className="glass-card space-y-3 p-5">
+      <div className="surface-card space-y-3 p-5">
         <h3 className="font-semibold">ثبت وعده</h3>
 
         {msg && <p className="rounded-lg bg-success-deep/10 px-3 py-2 text-xs text-success-soft">{msg}</p>}

@@ -64,7 +64,7 @@ export function Jp7TrendCard({ data, needsSession }: { data: Jp7Trend | null; ne
   const meta = statusMap[interp?.status ?? "insufficient"];
 
   return (
-    <section className="glass-card space-y-3 p-5">
+    <section className="surface-card space-y-3 p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <h3 className="font-semibold">روند چین‌های پوستی (JP7)</h3>

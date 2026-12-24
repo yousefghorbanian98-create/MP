@@ -106,7 +106,7 @@ export function Finance() {
 
   if (role && !canSeePage("finance", role)) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         گزارش مالی برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام
         فقط توضیح می‌دهد چرا صفحه خالی است.
       </div>
@@ -115,7 +115,7 @@ export function Finance() {
 
   return (
     <motion.div {...motionPreset.rise} className="space-y-4">
-      <div className="glass-card space-y-4 p-5">
+      <div className="surface-card space-y-4 p-5">
         <h2 className="text-sm font-bold">گزارش مالی</h2>
         <div className="flex items-center gap-3">
           <button onClick={fetchSummary} disabled={busy} className="focus-ring rounded-xl bg-primary px-4 py-2 text-sm text-bg transition-transform hover:scale-[1.02] active:scale-95 motion-reduce:hover:transform-none motion-reduce:active:transform-none">
@@ -161,12 +161,12 @@ export function Finance() {
 
       <LedgerPanel />
 
-      <div className="glass-card space-y-4 p-5">
+      <div className="surface-card space-y-4 p-5">
         <h2 className="text-sm font-bold">سود و زیان دوره‌ای (QF-10)</h2>
         <PeriodReportPanel />
       </div>
 
-      <div className="glass-card space-y-4 p-5">
+      <div className="surface-card space-y-4 p-5">
         <h2 className="text-sm font-bold">کمیسیون مربی</h2>
         <div className="flex flex-wrap items-center gap-3">
           <Input

@@ -69,7 +69,7 @@ export function CouponPanel() {
   };
 
   return (
-    <section className="glass-card space-y-4 p-5">
+    <section className="surface-card space-y-4 p-5">
       <div>
         <h2 className="text-sm font-bold">کدهای تخفیف</h2>
         <p className="text-xs text-ink-dim">

@@ -40,7 +40,7 @@ export function ReadinessPanel() {
 
   if (memberId === null) {
     return (
-      <section className="glass-card p-6 text-center text-sm text-ink-dim">
+      <section className="surface-card p-6 text-center text-sm text-ink-dim">
         برای دیدن آمادگی، یک عضو را از صفحهٔ «اعضا» انتخاب کنید.
       </section>
     );
@@ -51,7 +51,7 @@ export function ReadinessPanel() {
   const rec = recMap[r?.recommendation ?? "insufficient"];
 
   return (
-    <section className="glass-card space-y-3 p-5">
+    <section className="surface-card space-y-3 p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <h3 className="font-semibold">آمادگی / خستگی</h3>

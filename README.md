@@ -12,7 +12,7 @@
     <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white">
     <img alt="Flutter" src="https://img.shields.io/badge/Client-Flutter-02569B?style=flat-square&logo=flutter&logoColor=white">
     <img alt="React and TypeScript" src="https://img.shields.io/badge/Studio-React%20%2B%20TypeScript-149ECA?style=flat-square&logo=react&logoColor=white">
-    <img alt="Persian RTL" src="https://img.shields.io/badge/UI-Persian%20%7C%20RTL-A855F7?style=flat-square">
+    <img alt="Persian RTL" src="https://img.shields.io/badge/UI-Persian%20%7C%20RTL-10B981?style=flat-square">
   </p>
 </div>
 
@@ -48,7 +48,7 @@
 <td width="50%" valign="top" dir="rtl">
 
 ### برای کادر باشگاه
-استودیو (React + TypeScript) شانزده صفحه دارد (عملیاتی و عمومی): اعضا، برنامه، تغذیه، ارزیابی، کلاس و ظرفیت، حضور، مالی و هزینه، فروشگاه، تحلیل، تنظیمات، ورود و صفحهٔ عمومی. کنترل‌هایش بومی‌اند (`src/lib/antdShim.tsx`) و کتابخانهٔ UI خارجی در باندل نیست. نقش‌ها در UI و در سرور جدا بررسی می‌شوند.
+استودیو (React + TypeScript) هجده صفحه دارد (عملیاتی، عضو و عمومی): داشبورد، اعضا، برنامه، تغذیه، ارزیابی، کلاس و ظرفیت، حضور، چت، تاریخچه، مالی، هزینه، فروشگاه، تحلیل، مرکز کنترل، حساب عضو، تنظیمات، ورود و صفحهٔ عمومی (`/welcome`). کنترل‌هایش بومی‌اند (`src/lib/antdShim.tsx`) و کتابخانهٔ UI خارجی در باندل نیست. نقش‌ها در UI و در سرور جدا بررسی می‌شوند.
 
 </td>
 </tr>

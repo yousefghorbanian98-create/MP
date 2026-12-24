@@ -1,6 +1,7 @@
 import type { MouseEvent } from "react";
 import { HeroShader } from "../components/landing/HeroShader";
 import { BrandLockup } from "../components/brand/BrandMark";
+import { TextReveal } from "../components/ui/TextReveal";
 import { navigateTo } from "../lib/navigation";
 
 /**
@@ -37,18 +38,13 @@ function goToLogin(event: MouseEvent<HTMLAnchorElement>) {
 export function Landing() {
   return (
     <main dir="rtl" className="mp-app relative min-h-screen px-4 py-6 sm:px-6 lg:py-10">
-      <div className="mp-orbs" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col gap-6">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <BrandLockup size="md" glow={false} subtitle="باشگاه" />
           <a
             href="/login"
             onClick={goToLogin}
-            className="focus-ring rounded-full px-4 py-2 text-sm font-semibold text-ink hover:bg-white/60"
+            className="focus-ring rounded-full px-4 py-2 text-sm font-semibold text-ink hover:bg-white/10"
           >
             ورود
           </a>
@@ -58,14 +54,14 @@ export function Landing() {
           aria-labelledby="landing-title"
           className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center"
         >
-          <div className="mp-glass rounded-[26px] p-6 sm:p-8">
+          <div className="surface-card rounded-[26px] p-6 sm:p-8">
             <p className="text-xs font-semibold text-primary">Muscle Paradise</p>
-            <h1
+            <TextReveal
               id="landing-title"
+              as="h1"
+              text="برنامهٔ تمرین، حضور و پیشرفت در یک جا"
               className="mt-3 text-[2rem] font-bold leading-[1.25] tracking-[-0.02em] text-ink sm:text-[2.5rem]"
-            >
-              برنامهٔ تمرین، حضور و پیشرفت در یک جا
-            </h1>
+            />
             <p className="mt-4 max-w-[46ch] text-sm leading-7 text-ink-dim">
               اعضا برنامه و روند خود را می‌بینند و مربی برنامه را بازبینی می‌کند. ورود با کد یک‌بارمصرف
               انجام می‌شود.
@@ -81,10 +77,13 @@ export function Landing() {
           <HeroShader className="min-h-64 lg:min-h-80" />
         </section>
 
-        <section aria-labelledby="landing-proof-title" className="mp-glass rounded-[26px] p-5 sm:p-6">
-          <h2 id="landing-proof-title" className="text-base font-bold text-ink">
-            آنچه در محصول هست
-          </h2>
+        <section aria-labelledby="landing-proof-title" className="surface-card rounded-[26px] p-5 sm:p-6">
+          <TextReveal
+            id="landing-proof-title"
+            as="h2"
+            text="آنچه در محصول هست"
+            className="text-base font-bold text-ink"
+          />
           {PROOF.length === 0 ? (
             <p className="mt-4 text-sm text-ink-dim" role="status">
               فعلاً موردی برای نمایش وجود ندارد؛ این بخش خالی است.
@@ -94,7 +93,7 @@ export function Landing() {
               {PROOF.map((item) => (
                 <li
                   key={item.title}
-                  className="rounded-2xl border border-white/50 bg-white/50 p-4"
+                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
                 >
                   <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
                   <p className="mt-1 text-xs leading-6 text-ink-dim">{item.body}</p>

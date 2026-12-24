@@ -53,7 +53,7 @@ export function Analytics() {
 
   if (role && !canSeePage("analytics", role)) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         تحلیل‌ها برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام
         فقط توضیح می‌دهد چرا صفحه خالی است.
       </div>
@@ -62,7 +62,7 @@ export function Analytics() {
 
   return (
     <StateView loading={loading} error={error} empty={false} onRetry={load} className="space-y-5">
-      <div className="glass-card flex flex-wrap items-center justify-between gap-3 p-5">
+      <div className="surface-card flex flex-wrap items-center justify-between gap-3 p-5">
         <div>
           <h2 className="text-lg font-bold">تحلیل‌های مدیریتی</h2>
           <p className="mt-1 text-xs text-ink-dim">
@@ -76,7 +76,7 @@ export function Analytics() {
         )}
       </div>
 
-      <motion.div {...motionPreset.rise} className="glass-card p-5">
+      <motion.div {...motionPreset.rise} className="surface-card p-5">
         <h3 className="text-sm font-bold">در خطر ریزش (churn)</h3>
         <p className="mt-0.5 text-[11px] text-ink-dim">
           قواعد شفاف: بی‌فعالیتی/انقضای نزدیک/بدهی/افت مراجعه با دلیل — بدون داده = نامعلوم (نه صفر)
@@ -103,7 +103,7 @@ export function Analytics() {
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         {sections.map((sec) => (
-          <motion.div key={sec.key} {...motionPreset.rise} className="glass-card p-5">
+          <motion.div key={sec.key} {...motionPreset.rise} className="surface-card p-5">
             <h3 className="text-sm font-bold">{sec.title}</h3>
             <p className="mt-0.5 text-[11px] text-ink-dim">{sec.hint}</p>
             <div className="mt-3 space-y-2">

@@ -1,4 +1,5 @@
-import { Alert, Button, Input, InputNumber, Modal, Select, Table, Tag, Upload } from "../lib/antdShim";
+import { Alert, Button, Input, InputNumber, Modal, Select, Table, Upload } from "../lib/antdShim";
+import { Badge } from "../components/ui/Badge";
 import { useCallback, useState } from "react";
 import { useMountEffect } from "../lib/useMountEffect";
 import {
@@ -183,7 +184,7 @@ export function Expenses() {
 
   if (role && !canSeePage("expenses", role)) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         هزینه‌ها برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
         توضیح می‌دهد چرا صفحه خالی است.
       </div>
@@ -192,7 +193,7 @@ export function Expenses() {
 
   return (
     <section className="space-y-4" aria-label="هزینه‌های باشگاه">
-      <div className="glass-card space-y-4 p-5">
+      <div className="surface-card space-y-4 p-5">
         <h2 className="text-sm font-bold">هزینه‌های باشگاه</h2>
         <div className="flex flex-wrap items-end gap-3">
           <JalaliDateField label="از تاریخ" value={from} onChange={setFrom} />
@@ -229,7 +230,7 @@ export function Expenses() {
         </StateView>
       </div>
 
-      <div className="glass-card space-y-3 p-5">
+      <div className="surface-card space-y-3 p-5">
         <h2 className="text-sm font-bold">ثبت هزینهٔ تازه</h2>
         <div className="flex flex-wrap items-end gap-3">
           <label className="text-xs text-ink-dim">
@@ -279,7 +280,7 @@ export function Expenses() {
         </div>
       </div>
 
-      <div className="glass-card space-y-3 p-5">
+      <div className="surface-card space-y-3 p-5">
         <h2 className="text-sm font-bold">ریز هزینه‌های دوره</h2>
         {period && period.items.length > 0 ? (
           <Table
@@ -300,7 +301,7 @@ export function Expenses() {
                 title: "وضعیت",
                 key: "status",
                 render: (_, row) => (
-                  <Tag color="green">{row.deleted_at ? "حذف‌شده" : "ثبت‌شده"}</Tag>
+                  <Badge tone={row.deleted_at ? "danger" : "success"}>{row.deleted_at ? "حذف‌شده" : "ثبت‌شده"}</Badge>
                 ),
               },
               {

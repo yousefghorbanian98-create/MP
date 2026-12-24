@@ -72,7 +72,7 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
   const act = actionMap[sug?.action ?? "none"];
 
   return (
-    <section className="glass-card space-y-4 p-5">
+    <section className="surface-card space-y-4 p-5">
       <div>
         <h3 className="font-semibold">تغذیهٔ سازگار — TDEE واقعی</h3>
         <p className="text-xs text-ink-dim">

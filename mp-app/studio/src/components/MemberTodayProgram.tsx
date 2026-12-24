@@ -210,7 +210,7 @@ export function MemberTodayProgram() {
   const shownPrograms = offlineActive ? (offline.programs ?? null) : programs.data;
   const shownReadiness = offlineActive ? (offline.readiness ?? null) : readiness.data;
   const offlineBanner = offlineNote ? (
-    <p role="status" className="glass-card border border-gold/30 p-4 text-sm text-gold">
+    <p role="status" className="surface-card border border-accent/30 p-4 text-sm text-accent">
       {offlineNote}
     </p>
   ) : null;

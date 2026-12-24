@@ -918,9 +918,7 @@
       "surface": "Login",
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Login.tsx",
-      "components": [
-        "mp-app/studio/src/components/LiquidGlass.tsx"
-      ],
+      "components": [],
       "controls": {
         "buttons": 3,
         "inputs": 0,

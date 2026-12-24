@@ -60,14 +60,14 @@ export function RemindersPanel() {
 
   if (selectedMemberId === null) {
     return (
-      <p className="glass-card p-4 text-xs text-ink-dim">
+      <p className="surface-card p-4 text-xs text-ink-dim">
         برای دیدن یادآوری‌ها، یک عضو را از صفحهٔ «اعضا» انتخاب کنید.
       </p>
     );
   }
 
   return (
-    <div className="glass-card space-y-3 p-4">
+    <div className="surface-card space-y-3 p-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold">یادآوری‌ها</h3>
         <button onClick={() => void load()} className="btn-ghost px-2 py-1 text-[11px]">

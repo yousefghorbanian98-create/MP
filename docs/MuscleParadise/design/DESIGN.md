@@ -2,22 +2,24 @@
 
 > این سند «قرارداد طراحی» ماست (الگوی `awesome-design.md` + قواعد سخت `getlayers` + چک‌لیست‌های `taste-skill`/`ui-ux-pro-max`/`web-interface-guidelines`).
 > قاعدهٔ سخت: **هر تغییر UI باید این سند را بخواند؛ هر تغییر ماندگار در قواعد، این سند را به‌روزرسانی کند** (الگوی hooks-enforcement پروژهٔ getlayers — مستقل و رایگان).
+> **منبع عددهای رنگ:** `mp-app/shared/design-tokens.json` (نسخهٔ ۱٫۲٫۰، پالت «گرافیت + زمرد + طلا»، تصمیم مالک WC-001) — برای وب جزئیات در `mp-app/studio/DESIGN.md` است.
 
-## ۱. هویت بصری (توکن‌ها — از `mp-app/client/lib/core/theme.dart`)
+## ۱. هویت بصری (توکن‌ها — از `mp-app/shared/design-tokens.json`)
 | توکن | مقدار | کاربرد |
 |---|---|---|
-| background | `#0B0F14` | پس‌زمینهٔ اصلی (تم تاریک) |
-| surface | `#111827` | کارت/سینی |
-| primary | `#00B86A` | اکشن اصلی/تأیید |
+| background | `#070B0A` | پس‌زمینهٔ اصلی (تم تاریک) |
+| surface | `#0E1412` | کارت/سینی (raised)؛ overlay `#162019` |
+| primary | `#10B981` | اکشن اصلی/تأیید |
 | primaryLight | `#34D399` | hover/هایلایت |
-| accent | `#FFD700` | تأکید/جایزه (طلایی) |
+| accent | `#F5C451` | تأکید/جایزه (طلایی) |
 | accentSoft | `#FDE68A` | تأکید ملایم |
-| textPrimary | `#F3F6F8` | متن اصلی |
-| textSecondary | `#9CA3AF` | متن ثانویه |
-| danger | `#F87171` | خطا/خطر |
-| info | `#38BDF8` | اطلاع‌رسانی (همگام با `shared/design-tokens.json` — M22 رفع شکست کامپایل) |
+| textPrimary | `#F2F7F4` | متن اصلی |
+| textSecondary | `#8B9E96` | متن ثانویه |
+| danger | `#FF6B9D` | خطا/خطر |
+| warning | `#FFC857` | هشدار |
+| info | `#4DE8FF` | اطلاع‌رسانی |
 
-- **قاعده:** هیچ رنگ خام در صفحات؛ فقط توکن‌ها. افزودن توکن = به‌روزرسانی همین جدول + استودیو (Tailwind config).
+- **قاعده:** هیچ رنگ خام در صفحات؛ فقط توکن‌ها. افزودن توکن = به‌روزرسانی همین جدول + `mp-app/shared/design-tokens.json` + استودیو (Tailwind config).
 
 ## ۲. تایپوگرافی
 - فونت فارسی: **Vazirmatn** (هم در استودیو و هم در فلاتر — `pubspec`/`fonts/`).
@@ -32,7 +34,7 @@
 - تاریخ: جلالی در نمایش (`Intl` + jalaali)، ISO در ذخیره/انتقال؛ تبدیل فقط در لایهٔ نمایش.
 
 ## ۴. حرکت (Motion) — قواعد «کلاس جهانی»
-- **۲ تا ۳ افکت در هر صفحه، نه بیشتر** (تلهٔ «افکت‌های خوب زیاد که با هم می‌جنگند»).
+- **یک امضای بصری در هر صفحه (T-35)، نه چند افکت هم‌زمان** (تلهٔ «افکت‌های خوب زیاد که با هم می‌جنگند»).
 - **انیمیشن هنگام ورود، نه ابدی** — حرکت مداوم بعد از ~۴ ثانیه «گران» به نظر می‌رسد نه premium.
 - فقط `transform`/`opacity` (کامپوزیتور)؛ هرگز `transition: all`.
 - احترام به `prefers-reduced-motion` / `disableAnimations` در فلاتر.
@@ -53,7 +55,7 @@
 
 ## ۷. استودیو (وب) — قواعد سخت
 - **قرارداد تفصیلی و توکن‌ها: `mp-app/studio/DESIGN.md` + `mp-app/studio/preview.html`** (T-26).
-- سیستم کنترل: **Ant Design 5** (`ConfigProvider` + `direction="rtl"` + `fa_IR`)؛ شادcn یک مدل مالکیت است، نه وابستگی (تعارض مستنداتی قدیمی در همین بند رفع شد). Tailwind + Framer Motion برای چیدمان و حرکت. **DaisyUI هم‌زمان نصب نشود** (تعارض سبک).
+- سیستم کنترل: **شیم بومی `mp-app/studio/src/lib/antdShim.tsx`** (همان نام‌های antd، بدون بستهٔ `antd` یا کتابخانهٔ UI خارجی در باندل)؛ تقویم جلالی از `react-multi-date-picker`. Tailwind + Framer Motion برای چیدمان و حرکت. **کتابخانهٔ UI دیگر (antd/shadcn/DaisyUI) هم‌زمان نصب نشود** و بودجهٔ کنترل خام (`tests/uiControlBudget.json`، گیت `uiLibraryGate`) فقط کم می‌شود.
 - مرجع کامپوننت‌های پولیش: Skiper UI (رایگان) + Vengeance UI (رایگان/GitHub) — فقط با ذکر منبع و رعایت E12.
 - چک‌لیست نهایی هر PR وب: `web-interface-guidelines.checklist.md` (همین پوشه).
 
@@ -62,8 +64,8 @@
 - تصاویر: ابعاد صریح (ضد CLS)؛ فشرده‌سازی webp/avif در وب.
 
 ## ۹. تعریف «انجام‌شده» برای هر تغییر UI
-1. توکن‌ها/فونت/RTL رعایت شده (این سند) ✅
-2. چهار وضعیت loading/empty/error/offline پیاده شده ✅
-3. چک‌لیست `web-interface-guidelines.checklist.md` (وب) یا §۶ (فلاتر) بازبینی شده ✅
-4. motion: حداکثر ۳ افکت/صفحه + reduced-motion ✅
-5. اسکرین‌شات/پیش‌نمایش در `docs/MuscleParadise/ui-previews/` ثبت شده ✅
+1. توکن‌ها/فونت/RTL رعایت شده (این سند).
+2. چهار وضعیت loading/empty/error/offline بررسی شده.
+3. چک‌لیست `web-interface-guidelines.checklist.md` (وب) یا §۶ (فلاتر) بازبینی شده.
+4. motion: یک امضای بصری در صفحه + reduced-motion رعایت شده.
+5. اسکرین‌شات/پیش‌نمایش در `docs/MuscleParadise/ui-previews/` ثبت شده.

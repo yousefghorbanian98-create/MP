@@ -20,6 +20,7 @@ import { toast } from "./Feedback";
 import { useAppStore } from "../stores/appStore";
 import { parseStudioRoute, useStudioLocation } from "../lib/navigation";
 import { useMotionPreset } from "../lib/motion";
+import { TextReveal } from "./ui/TextReveal";
 
 const titles: Record<string, { title: string; sub: string }> = {
   dashboard: { title: "داشبورد", sub: "نمای کلی امروز باشگاه" },
@@ -116,7 +117,7 @@ export function TopBar() {
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
           {section}
         </p>
-        <h1 className="text-[26px] font-bold leading-tight tracking-tight sm:text-[30px]">{t.title}</h1>
+        <TextReveal as="h1" text={t.title} className="text-[26px] font-bold leading-tight tracking-tight sm:text-[30px]" />
         <p className="mt-1.5 text-sm text-ink-dim">{t.sub}</p>
       </motion.div>
 

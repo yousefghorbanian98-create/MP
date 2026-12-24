@@ -78,7 +78,7 @@ export function Settings() {
 
   if (role && !canSeePage("settings", role)) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         تنظیمات برای نقش شما مجاز نیست.
       </div>
     );
@@ -87,7 +87,7 @@ export function Settings() {
   return (
     <motion.div {...motionPreset.rise} className="space-y-4">
       {needsSession && (
-        <div className="glass-card border border-warning/30 p-4 text-sm">
+        <div className="surface-card border border-warning/30 p-4 text-sm">
           <p className="font-semibold text-warning">نشست معتبر نیست؛ با کد یک‌بارمصرف دوباره وارد شوید</p>
           <p className="mt-1 text-xs text-ink-dim">
             وضعیت واقعی از سرور خوانده می‌شود؛ دادهٔ نمایشی ساخته نمی‌شود.
@@ -101,7 +101,7 @@ export function Settings() {
         empty={false}
         onRetry={isOwner ? () => void load() : undefined}
       >
-      <div className="glass-card divide-y divide-primary/10">
+      <div className="surface-card divide-y divide-primary/10">
         {!isOwner && (
           <p className="px-5 py-6 text-sm text-ink-dim">
             تغییر پرچم‌های قابلیت فقط برای سوپر ادمین است.
@@ -158,7 +158,7 @@ export function Settings() {
       </div>
       </StateView>
 
-      <div className="glass-card p-5">
+      <div className="surface-card p-5">
         <h3 className="text-sm font-semibold">اطلاعات سیستم (از سرور)</h3>
         {health ? (
           <dl className="mt-3 grid grid-cols-2 gap-3 text-xs">

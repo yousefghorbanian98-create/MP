@@ -15,7 +15,8 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Alert, Button, Empty, Popconfirm, Segmented, Select, Spin, Table, Tag } from "../lib/antdShim";
+import { Alert, Button, Empty, Popconfirm, Segmented, Select, Spin, Table } from "../lib/antdShim";
+import { Badge } from "../components/ui/Badge";
 import { useMotionPreset } from "../lib/motion";
 import { StateView } from "../components/StateView";
 import { AdminPermissions } from "../components/AdminPermissions";
@@ -183,7 +184,7 @@ export function ControlCenter() {
   if (!isOwner) {
     return (
       <main dir="rtl" className="p-5">
-        <p className="glass-card max-w-lg p-5 text-sm text-ink-dim" role="alert">
+        <p className="surface-card max-w-lg p-5 text-sm text-ink-dim" role="alert">
           مرکز کنترل فقط برای سوپر ادمین (مالک سیستم) باز است.
         </p>
       </main>
@@ -194,7 +195,7 @@ export function ControlCenter() {
 
   return (
     <motion.div {...motionPreset.rise} className="space-y-4">
-      <div className="glass-card p-5">
+      <div className="surface-card p-5">
         <h2 className="text-lg font-bold">مرکز کنترل</h2>
         <p className="mt-1 text-sm text-ink-dim">
           فقط برای سوپر ادمین — هر عدد و وضعیت از سرور خوانده می‌شود و پس از هر تغییر دوباره بازخوانی می‌شود.
@@ -209,7 +210,7 @@ export function ControlCenter() {
       </div>
 
       {tab === "overview" && (
-        <section className="glass-card p-5" aria-label="نمای کلی">
+        <section className="surface-card p-5" aria-label="نمای کلی">
           <h3 className="text-sm font-semibold">وضعیت سرویس و پروفایل استقرار</h3>
           <StateView
             loading={overviewLoading}
@@ -238,7 +239,7 @@ export function ControlCenter() {
                 <p className="text-ink-dim">آمادگی پروفایل</p>
                 <p className="mt-1">
                   {profile ? (
-                    <Tag color={profile.ready ? "green" : "gold"}>{profile.ready ? "آماده" : "ناقص"}</Tag>
+                    <Badge tone={profile.ready ? "success" : "warning"}>{profile.ready ? "آماده" : "ناقص"}</Badge>
                   ) : (
                     "—"
                   )}
@@ -252,7 +253,7 @@ export function ControlCenter() {
                   <span className="font-mono">{profile.chain_activated_when}</span>
                 </p>
                 {profile.missing.length > 0 && (
-                  <p role="alert" className="text-gold">
+                  <p role="alert" className="text-accent">
                     الزام‌های کامل‌نشده: <span className="font-mono">{profile.missing.join(", ")}</span>
                   </p>
                 )}
@@ -268,7 +269,7 @@ export function ControlCenter() {
       )}
 
       {tab === "flags" && (
-        <section className="glass-card divide-y divide-primary/10" aria-label="پرچم‌های قابلیت">
+        <section className="surface-card divide-y divide-primary/10" aria-label="پرچم‌های قابلیت">
           <header className="flex items-center justify-between p-5">
             <div>
               <h3 className="text-sm font-semibold">پرچم‌های قابلیت</h3>
@@ -335,7 +336,7 @@ export function ControlCenter() {
       )}
 
       {tab === "audit" && (
-        <section className="glass-card p-5" aria-label="لاگ ممیزی">
+        <section className="surface-card p-5" aria-label="لاگ ممیزی">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h3 className="text-sm font-semibold">لاگ ممیزی</h3>
@@ -395,7 +396,7 @@ export function ControlCenter() {
       )}
 
       {tab === "retention" && (
-        <section className="glass-card p-5" aria-label="نگهداری داده">
+        <section className="surface-card p-5" aria-label="نگهداری داده">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h3 className="text-sm font-semibold">نگهداری داده و پاک‌سازی منقضی‌ها</h3>

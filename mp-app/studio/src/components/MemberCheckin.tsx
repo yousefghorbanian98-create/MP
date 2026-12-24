@@ -177,7 +177,7 @@ export function MemberCheckin() {
       <div className="space-y-2">
         <h4 className="text-sm font-semibold">تاریخچهٔ حضور</h4>
         {offlineNote ? (
-          <p role="status" className="glass-card border border-gold/30 p-4 text-sm text-gold">
+          <p role="status" className="surface-card border border-accent/30 p-4 text-sm text-accent">
             {offlineNote}
           </p>
         ) : null}

@@ -135,7 +135,7 @@ export function Programs() {
 
   if (role && !canSeePage("programs", role)) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         برنامه‌ها برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
         توضیح می‌دهد چرا صفحه خالی است.
       </div>
@@ -148,7 +148,7 @@ export function Programs() {
         {...motionPreset.rise}
         className="space-y-4"
       >
-      <div className="glass-card flex items-center gap-3 border-accent/25 p-4">
+      <div className="surface-card flex items-center gap-3 border-accent/25 p-4">
         <span className="text-xl text-primary"><SwapOutlined aria-hidden /></span>
         <p className="text-sm text-ink-dim">
           اعداد بار/ست/تکرار فقط از <b className="text-accent-soft">موتور قواعد قطعی</b> تولید
@@ -179,12 +179,12 @@ export function Programs() {
       </div>
 
       {needsSession && (
-        <div className="glass-card border border-gold/30 p-4 text-sm text-gold">
+        <div className="surface-card border border-accent/30 p-4 text-sm text-accent">
           نشست معتبر نیست — برای ادامه با کد یک‌بارمصرف وارد شوید.
         </div>
       )}
       {offlineNote && (
-        <div role="status" className="glass-card border border-gold/30 p-4 text-sm text-gold">
+        <div role="status" className="surface-card border border-accent/30 p-4 text-sm text-accent">
           {offlineNote}
         </div>
       )}
@@ -203,7 +203,7 @@ export function Programs() {
             {...motionPreset.rise}
             transition={{ ...motionPreset.rise.transition, delay: motionPreset.stagger(i) }}
             {...motionPreset.hover}
-            className="glass-card-hover p-5"
+            className="surface-card p-5"
           >
             <div className="flex items-center justify-between">
               <div>
@@ -265,7 +265,7 @@ export function Programs() {
       {selectedMemberId === null ? (
         // یک پیام، نه دو تا: ReadinessPanel هم حالت خالی خودش را دارد و
         // اگر هر دو رندر شوند، کاربر دو کارت هم‌متن می‌بیند.
-        <section className="glass-card p-6 text-center text-sm text-ink-dim">
+        <section className="surface-card p-6 text-center text-sm text-ink-dim">
           برای دیدن آمادگی و حجم تمرین، یک عضو را از صفحهٔ «اعضا» انتخاب کنید.
         </section>
       ) : (

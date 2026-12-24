@@ -3,48 +3,44 @@
 ## Snapshot فعلی
 
 > **منبع واحد وضعیت و صف کار:** [PROJECT-TRUTH.md](PROJECT-TRUTH.md). این فایل فقط خلاصهٔ عملیاتی نشست است.
-> تاریخ: ۲۰۲۶-۱۲-۲۲ · شاخهٔ کاری: `freebuff/c97621d2232973110ae83d6c` (همه تغییرات commit شده‌اند؛ آخرین commit `23024773`، غیر از به‌روزرسانی همین مستند)
+> تاریخ: ۲۰۲۶-۱۲-۲۴ · شاخهٔ کاری: `main` (کامیت‌های این نشست: `d4752268`، `45818a55`؛ تغییرهای UI/پالت/مستندات این نشست هنوز commit نشده‌اند)
 
-- در این دور سه آیتم صف F10 بسته شد: **F10-02** (CI کامل روی `freebuff/**`)، **F10-08/F5** (مرکز کنترل واقعی سوپرادمین با ۵ تب و ۵ تست)، **F10-11** (گیت بودجهٔ حجم باندل G57). **F10-05** هم با بازپین کردن baseline بصری به ۱۷ تصویر تازه از UI فعلی بسته شد.
-- تست‌های هدفمند ControlCenter/apiCoverage/bundleBudget/G53 سبزند. دو تست backend که با حذف TODO شکسته بودند (audit gate و status matrix) با TODO موقت از IDهای واقعی اصلاح شدند.
-- `robots.txt` اضافه شد تا audit SEO لایت‌هاوس سبز شود؛ نسخهٔ استودیو از ۰٫۱٫۰ به ۱٫۱٫۰ رسید تا با registry آپدیت هم‌خوان شود و بنر «نسخهٔ جدید» الکی نشان داده نشود. برچسب فارسی هدف/جنسیت در حساب عضو اضافه شد.
-- وضعیت واقعی: F1–F4 عمدتاً در کد؛ F5 مرکز کنترل واقعی شد؛ F6/F7/F9 باز؛ F8 جز تاریخچهٔ یکپارچه باز؛ F10 دارای ۴ بسته و بقیه باز.
-- `RELEASE = NO-GO`؛ `BUILD-SATURATED=yes`؛ بندهای بیرونی در [RELEASE-READINESS.md](RELEASE-READINESS.md) با G40 شمرده می‌شوند (`open_required=10`).
-- G54 سقف رنگ خام = ۸ (`rawPaletteGate.test.ts` `PINNED_TOTAL=8`)؛ صفحهٔ کنترل فقط `super_admin`؛ نقش `member` در AuthContext و مسیرهای `/member/*` موجود است.
-- ADR-008 Accepted؛ OPS-04 بسته؛ صف امنیتی دو ردیف باز دارد.
+- کار روی `main` یک‌دست شد: دو کامیت `d4752268` (UX-04/PER-05) و `45818a55` (PER) با fast-forward به `main` رسیدند و تغییرهای ثبت‌نشدهٔ پالت/چیدمان (۶۲ فایل) سالم روی `main` منتقل شد.
+- تناقض‌های مستندات با کد رفع شد:
+  - README: «هجده صفحه» (به‌جای شانزده) + فهرست کامل صفحه‌ها؛ رنگ نشان RTL از بنفش به زمرد.
+  - AGENTS: `G1…G57` (به‌جای `G1…G49`).
+  - `mp-app/studio/DESIGN.md` و `docs/MuscleParadise/design/DESIGN.md` و `design-system.md`: پالت نسخهٔ ۱٫۲٫۰ «گرافیت + زمرد + طلا» (`#070B0A`/`#10B981`/`#F5C451`/`#F2F7F4`)، شیم بومی کنترل‌ها (`antd` حذف شده)، یک امضای بصری در هر صفحه، نسبت‌های کنتراست تازه.
+  - `UI-CONTROLS-Q11.md`، `ARCHITECTURE-LAYERS-AND-STAGES.md`، `project-guide/03` (+ بازتولید `PROJECT_GUIDE.fa.md`)، دو سند `architecture/*2026-11-23*`: وضعیت antd و پالت تاریخی با یادداشت/اصلاح مشخص شد.
+  - `GATES-INDEX`: سقف فعلی G54 = ۸؛ `TOOLING-MATRIX`: شمارش Vitest و غلط تایپی؛ `PROJECT-TRUTH`: ردیف Q11 و ردیف یک‌دست‌سازی شاخه‌ها؛ بستهٔ برند M103 «تاریخی» علامت خورد.
+- کد هم‌راستا با پالت: `.mp-shell-bg` از هالهٔ بنفش/سیان به زمردی/طلایی؛ `.text-warning` از `#6f4a00` به `var(--m-warning-text)`؛ ۱۹ کلاس بی‌توکن `*-gold` در ۹ فایل TSX به `*-accent` تغییر کرد.
+- شاخه‌های محلیِ اضافی حذف شدند: `fix/audit-accepted-pillow-cve`، `freebuff/c97621d2232973110ae83d6c`، `backup/pre-rebase-111fca9`، `local-main-backup`، `freebuff-base`. شاخهٔ `freebuff/a53d…` (worktree نشست دیگر) و شاخه‌های `origin/*` دست‌نخورده‌اند؛ `origin/main` هنوز پشت `main` محلی است و push نشده.
+- `RELEASE = NO-GO`؛ `BUILD-SATURATED=yes`؛ `open_required=10`؛ G54 سقف ۸؛ نقش `member` در AuthContext و مسیرهای `/member/*` موجود است.
 
-## نتیجه و شواهد آخرین کار (۲۰۲۶-۱۲-۲۲)
+## نتیجه و شواهد آخرین کار (۲۰۲۶-۱۲-۲۴)
 
 ```text
-npm run lint (studio): PASS
-npm run build (studio): PASS (نسخه 1.1.0، robots.txt در dist)
-python3 scripts/quality/bundle_budget.py: OK (364.44 / 380 KB gzip)
-vitest کامل (پیش از دو اصلاح آخر): 684 PASS / 2 FAIL / 15 SKIP از 701
-  - knowledgeMapGate: با بازتولید knowledge_map.py رفع شد (57 گیت) و هدفمند PASS
-  - offlineCacheWiring: تست ناپایدار not.toContain("qr") روی base64 تصادفی بود؛ به بررسی پوشش JSON رمزشده تغییر کرد و هدفمند PASS
-vitest هدفمند پس از اصلاح: controlCenter 5/5، apiCoverage، knowledgeMapGate، offlineCacheWiring، bundleBudget 4/4، visualBaselineGate 5/5، memberAccount/memberAccountPage/update → PASS
-pytest کامل (بدون MP_ENVIRONMENT): 2655 PASS / 2 SKIP / 3 FAIL از 2660
-  - test_gate_codes (interaction_map --check): با بازتولید interaction_map.py رفع شد (هدفمند PASS)
-  - INV-02/INV-03: digest منقضی studio/src/lib/adminApi.ts بود؛ پس از commit، crosswalkها بازتولید و commit شدند (`8de7894d`، `23024773`) و INV-09 هم بازتولید شد (سه مسیر `admin/profile`/`admin/retention*` از `API_ONLY` به `PAGE` منتقل شدند)
-  - پس از commit: `verify_inv_crosswalks` ۹/۹ PASS، `verify_crosswalk_digests` PASS، `test_inv_acceptance_gate.py` ۱۴ passed، `tool_sweep` ۲۱ PASS/۰ FAIL
-Lighthouse سه‌اجرا روی /member (Chrome for Testing 159، build جدید):
-  perf: 0.64 / 0.69 / 0.69 (میانه 0.69) · a11y 1.0 · best-practices 1.0 · seo 1.0 (robots-txt = 1)
-  LCP 2.5-2.9s · CLS 0-0.031 · TBT 1.88-3.22s (VM اشتراکی کند؛ بودجه perf_budget رد می‌شود)
-axe (axe-core، CDP 9333): /member، /staff/dashboard، /staff/members → 0 نقض
-screens_diff: baseline تازه (17 PNG + profile.json) در برابر اجرای جاری → 0 رگرسیون
-نمونه‌ها: evidence/2026-12-22/ و evidence/screens-baseline/
+python3 scripts/docs_gate.py                  PASS (41 فایل، 686 لینک)
+python3 scripts/assemble_project_guide.py --check   PASS
+python3 scripts/knowledge_map.py --check      PASS (168 عملیات · 36 سطح · 65 جدول · 57 گیت)
+python3 scripts/interaction_map.py --check    PASS (36 سطح، 168 مسیر، رانش صفر)
+python3 scripts/tool_usage_gate.py            PASS (23 بسته · 34 اسکریپت)
+python3 scripts/repo_hygiene_gate.py          PASS
+python3 scripts/quality/contrast_audit.py     PASS (0 شکست از 15)
+python3 scripts/quality/slop_scan.py          PASS
+cd mp-app/studio && npx tsc -b                exit 0
+cd mp-app/studio && npx eslint .              exit 0
+cd mp-app/studio && npx vitest run tests/{rawPaletteGate,brandGate,visualBaselineGate,motionRespectGate,uiLibraryGate,design-tokens,gateIndexGate}  → 7 فایل، 46 تست PASS
 ```
 
-- محدودیت‌ها: Flutter SDK، semgrep، pip-audit، gitleaks، Docker/Podman، دستگاه واقعی در sandbox نیستند → `BLOCKED`/`UNKNOWN`. CI واقعی GitHub Actions از این محیط اجرا نشد.
-- commitهای این دور: `b1a1104b` (شواهد و گیت‌ها)، `8de7894d` (INV-02)، `23024773` (INV-03). push انجام نشده است.
-- اگر بعداً digestها کهنه شدند: اول تغییر را commit کن، بعد `crosswalk_v2.py` را برای INV-02 اجرا و commit کن، سپس برای INV-03 اجرا و commit کن (هر بار درخت باید تمیز باشد)، آن‌گاه `inv09_acceptance.py --write` و `verify_inv_crosswalks.py`.
+- اجرا نشد: build کامل Vitest/Vite و تست‌های backend در این نشست؛ مرورگر/پیش‌نمایش برای تغییر `.mp-shell-bg` دیده نشد (نیاز به بازبینی چشمی).
+- محدودیت‌ها مثل قبل: Flutter SDK، semgrep، pip-audit، gitleaks، Docker و دستگاه واقعی در sandbox نیستند → `BLOCKED`/`UNKNOWN`. CI واقعی GitHub Actions از این محیط اجرا نشد.
 
 ## اقدام بعدی
 
-1. اگر تغییری در کد/تست یا سند لازم است، از صف فعال [PROJECT-TRUTH.md](PROJECT-TRUTH.md) انتخاب کن؛ اولویت‌ها: F10-01 (پذیرش عضو PWA)، F10-04 (صف چک‌این آفلاین)، F10-20 (انطباق مجوز مالی).
-2. هر نشست را با `python3 scripts/tool_usage_gate.py` و `python3 scripts/quality/tool_sweep.py` و `python3 scripts/quality/slop_scan.py` شروع و تمام کن.
-3. پس از هر تغییر مستندات: `python3 scripts/docs_gate.py`، `python3 scripts/assemble_project_guide.py --check`، `python3 scripts/knowledge_map.py --check`، `python3 scripts/interaction_map.py --check`.
-4. این فایل را فقط با خلاصهٔ عملیاتی به‌روز کن؛ وضعیت/تصمیم/صف را در `PROJECT-TRUTH.md` نگه دار.
+1. تغییرهای ثبت‌نشدهٔ `main` را پس از بازبینی commit و push کن (`git status` را ببین؛ `verify-screens/` و `evidence/audit-*` را stage نکن).
+2. اگر شاخه‌های `origin/*` کهنه (`arena/*`، `ci-evidence`) هم باید پاک شوند، حذفشان روی GitHub با مالک است (از این sandbox push انجام نشد).
+3. بازبینی چشمی `.mp-shell-bg` و `text-accent`/`text-warning` در پیش‌نمایش، سپس اجرای کامل `npx vitest run` و `npm run build`.
+4. هر نشست را با `python3 scripts/tool_usage_gate.py` و `python3 scripts/quality/tool_sweep.py` شروع و تمام کن؛ پس از هر تغییر مستندات `docs_gate`، `assemble_project_guide --check`، `knowledge_map --check` و `interaction_map --check` را بزن.
 
 ## قالب به‌روزرسانی برای نشست‌های بعد
 

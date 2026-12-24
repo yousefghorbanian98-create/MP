@@ -33,7 +33,7 @@ export function Assessment() {
 
   if (!allowed) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         ارزیابی برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
         توضیح می‌دهد چرا صفحه خالی است.
       </div>
@@ -42,7 +42,7 @@ export function Assessment() {
 
   if (memberId === null) {
     return (
-      <div className="glass-card p-10 text-center text-sm text-ink-dim">
+      <div className="surface-card p-10 text-center text-sm text-ink-dim">
         برای دیدن روند ارزیابی، اول یک عضو را از صفحهٔ «اعضا» انتخاب کنید.
       </div>
     );
@@ -56,7 +56,7 @@ export function Assessment() {
         emptyMessage="دادهٔ ارزیابی‌ای ثبت نشده — روندی نمایش داده نمی‌شود."
         error={trend.error}
         onRetry={trend.reload}
-        className="glass-card p-5"
+        className="surface-card p-5"
       >
         {trend.data !== null && (
           <Jp7TrendCard data={trend.data} needsSession={trend.needsSession} />

@@ -85,7 +85,7 @@ export function Classes() {
 
   if (role && !canSeePage("classes", role)) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         کلاس‌ها برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
         توضیح می‌دهد چرا صفحه خالی است.
       </div>
@@ -94,7 +94,7 @@ export function Classes() {
 
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-      <motion.div {...motionPreset.fade} className="glass-card overflow-hidden xl:col-span-2">
+      <motion.div {...motionPreset.fade} className="surface-card overflow-hidden xl:col-span-2">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-primary/10 px-5 py-4">
           <h2 className="text-base font-semibold">کلاس‌ها — ظرفیت و رزرو</h2>
           <label className="flex items-center gap-2 text-[11px] text-ink-dim">
@@ -136,7 +136,7 @@ export function Classes() {
                   <p>
                     ظرفیت {fa(c.capacity)} · تأییدشده {fa(c.confirmed)} · انتظار {fa(c.waitlisted)}
                   </p>
-                  <p className={full ? "text-gold" : "text-success-soft"}>
+                  <p className={full ? "text-accent" : "text-success-soft"}>
                     {full ? "ظرفیت پر — فقط لیست انتظار" : `${fa(c.seats_left)} جای خالی`}
                   </p>
                   <div className="mt-2 flex items-center gap-1">
@@ -163,7 +163,7 @@ export function Classes() {
                       className={
                         bookingResult.result.status === "confirmed"
                           ? "mt-1 text-success-soft"
-                          : "mt-1 text-gold"
+                          : "mt-1 text-accent"
                       }
                     >
                       {bookingLabel(bookingResult.result.status)} · #{fa(bookingResult.result.id)}
@@ -187,7 +187,7 @@ export function Classes() {
         </p>
       </motion.div>
 
-      <motion.div {...motionPreset.fade} className="glass-card overflow-hidden">
+      <motion.div {...motionPreset.fade} className="surface-card overflow-hidden">
         <div className="flex items-center justify-between border-b border-primary/10 px-5 py-4">
           <h2 className="text-base font-semibold">آخرین ورودها</h2>
           <span className="text-xs text-ink-dim">{feed.loading ? "…" : `${fa(recent.length)} ردیف`}</span>

@@ -24,7 +24,10 @@
  * - `status=closed` ⇒ ورودی پیام غیرفعال با دلیل؛ تصمیم بستن سمت سرور است.
  * - ۴۰۳ ⇒ fail-closed، صفر ردیف، صفر پیام.
  */
-import { Button, Empty, TextArea, Spin, Tag } from "../lib/antdShim";
+import { Button, TextArea } from "../lib/antdShim";
+import { EmptyState } from "./ui/EmptyState";
+import { Badge } from "./ui/Badge";
+import { ThinkingLoader } from "./ui/ThinkingLoader";
 import { useCallback, useEffect, useState } from "react";
 import { formatShopDateTimeOr } from "../lib/format";
 import {
@@ -40,6 +43,10 @@ import {
 
 function stamp(iso: string | null): string {
   return formatShopDateTimeOr(iso, "بدون زمان");
+}
+
+function isAbortError(error: unknown): boolean {
+  return error instanceof Error && error.name === "AbortError";
 }
 
 function failureMessage(error: unknown): string {
@@ -63,6 +70,7 @@ export function MemberChat() {
       setConversations(Array.isArray(rows) ? rows : []);
       setError(null);
     } catch (err) {
+      if (isAbortError(err)) return;
       setConversations([]);
       setError(failureMessage(err));
     }
@@ -82,6 +90,7 @@ export function MemberChat() {
           setNotice(`سرور ${result.marked_read.toLocaleString("fa-IR")} پیام را خوانده‌شده ثبت کرد.`);
         }
       } catch (err) {
+        if (isAbortError(err)) return;
         setThread(null);
         setError(failureMessage(err));
       }
@@ -143,7 +152,7 @@ export function MemberChat() {
     return (
       <section aria-labelledby="member-chat-title" className="space-y-3">
         {heading}
-        <Spin /> <span className="text-sm text-ink-dim">در حال دریافت گفتگوها از سرور…</span>
+        <ThinkingLoader phases={["در حال دریافت گفتگوها از سرور"]} />
       </section>
     );
   }
@@ -169,7 +178,10 @@ export function MemberChat() {
       ) : null}
 
       {conversations.length === 0 ? (
-        <Empty description="سرور هیچ گفتگویی برای این حساب برنگرداند — یعنی گفتگویی باز نشده است." />
+        <EmptyState
+          title="سرور هیچ گفتگویی برای این حساب برنگرداند — یعنی گفتگویی باز نشده است."
+          bare
+        />
       ) : (
         <ul className="space-y-2" data-conversation-list>
           {conversations.map((row) => (
@@ -185,7 +197,7 @@ export function MemberChat() {
               >
                 <span className="font-semibold">{row.subject || "بدون موضوع"}</span>
                 <span className="ms-2 text-ink-dim">
-                  <Tag color={row.status === "open" ? "green" : "default"}>{row.status}</Tag>
+                  <Badge tone={row.status === "open" ? "success" : "neutral"}>{row.status}</Badge>
                   آخرین پیام: {stamp(row.last_message_at)}
                 </span>
               </button>
@@ -204,7 +216,7 @@ export function MemberChat() {
           </div>
 
           {thread === null ? (
-            <Spin /> 
+            <ThinkingLoader size="sm" phases={["در حال دریافت پیام‌ها"]} />
           ) : (
             <>
               <p className="text-xs text-ink-dim" data-thread-meta>

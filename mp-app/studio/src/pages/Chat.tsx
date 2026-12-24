@@ -145,7 +145,7 @@ export function Chat() {
 
   if (role && !canSeePage("chat", role)) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         چت برای نقش شما مجاز نیست.
       </div>
     );
@@ -153,7 +153,7 @@ export function Chat() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
-      <aside className="glass-card flex max-h-[36rem] flex-col gap-3 p-4">
+      <aside className="surface-card flex max-h-[36rem] flex-col gap-3 p-4">
         <div className="flex items-center justify-between">
           <h3 className="font-semibold">گفتگوها</h3>
           <button onClick={() => void loadConversations()} className="btn-ghost px-2 py-1 text-[11px]">
@@ -204,7 +204,7 @@ export function Chat() {
         </StateView>
       </aside>
 
-      <section className="glass-card flex max-h-[36rem] flex-col gap-3 p-4">
+      <section className="surface-card flex max-h-[36rem] flex-col gap-3 p-4">
         {error && (
           <p className="rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger" role="alert">
             {error}

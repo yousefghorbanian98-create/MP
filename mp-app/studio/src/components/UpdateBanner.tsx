@@ -23,7 +23,7 @@ export function UpdateBanner({ current }: { current: string }) {
               ? motionPreset.fade.transition
               : { type: "spring", stiffness: 260, damping: 24 }
           }
-          className="fixed bottom-4 inset-x-4 z-50 mx-auto max-w-md rounded-2xl border border-primary/30 bg-surface/95 p-4 shadow-2xl backdrop-blur"
+          className="fixed bottom-4 inset-x-4 z-50 mx-auto max-w-md rounded-2xl border border-primary/30 bg-surface/95 p-4 shadow-2xl "
         >
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary-light">

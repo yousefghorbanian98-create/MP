@@ -92,7 +92,7 @@ export function ProgramReviewActions({
             serverStatus === "approved"
               ? "text-[11px] text-success-soft"
               : serverStatus === "rejected"
-                ? "text-[11px] text-gold"
+                ? "text-[11px] text-accent"
                 : "text-[11px] text-danger"
           }
         >

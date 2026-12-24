@@ -1,41 +1,6 @@
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { fa } from "../lib/useApi";
 import { useMotionPreset } from "../lib/motion";
-
-/**
- * شمارش آرام فقط برای دادهٔ واقعی (T-31).
- *
- * `null` هرگز شروع نمی‌شود (هیچ rAFی برنامه‌ریزی نمی‌شود) و در حالت کاهش حرکت
- * عدد نهایی بدون انیمیشن می‌آید؛ `aria` همیشه عدد نهایی را دارد چون متن
- * داخل span استاتیک عوض نمی‌شود (فقط visual عدد).
- */
-function useCountUp(target: number | null, reduced: boolean, durationMs: number): number | null {
-  const [display, setDisplay] = useState<number | null>(target == null || reduced ? target : 0);
-
-  useEffect(() => {
-    if (target == null) {
-      setDisplay(null);
-      return;
-    }
-    if (reduced || durationMs <= 0) {
-      setDisplay(target);
-      return;
-    }
-    let frame = 0;
-    const start = performance.now();
-    const step = (now: number) => {
-      const progress = Math.min(1, Math.max(0, (now - start) / durationMs));
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round(target * eased));
-      if (progress < 1) frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [target, reduced, durationMs]);
-
-  return display;
-}
+import { NumberTicker } from "./ui/NumberTicker";
 
 /**
  * کارت KPI (M45-c1) — از دادهٔ واقعی `/admin/kpis`.
@@ -65,7 +30,6 @@ export function KpiCard({
   index: number;
 }) {
   const motionPreset = useMotionPreset();
-  const shown = useCountUp(value, motionPreset.reduced, motionPreset.tier("T3").duration * 1000);
 
   return (
     <motion.div
@@ -89,11 +53,11 @@ export function KpiCard({
       />
       <p className="text-sm text-ink-dim">{label}</p>
       <div className="mt-2 text-2xl font-semibold tracking-tight tabular-nums">
-        {value == null || shown == null ? (
+        {value == null ? (
           <span className="text-lg font-medium text-ink-dim">نامعلوم</span>
         ) : (
           <>
-            {fa(shown)}
+            <NumberTicker value={value} locale="fa-IR" />
             {unit ? (
               <span className="mr-1 text-sm font-medium text-ink-dim">{unit}</span>
             ) : null}

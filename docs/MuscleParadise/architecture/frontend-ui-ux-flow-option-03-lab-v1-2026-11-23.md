@@ -9,6 +9,8 @@
 > **تصحیح منبع QR — DOC-06، ۲۰۲۶-۱۱-۲۳:** ردیف حضور پایین‌تر که «کد فعلی 30s» می‌گوید با منبع جاری ناسازگار است. [`create_checkin_qr_token`](../../../mp-app/backend/app/security/jwt.py) در source فعلی `exp=now+2 minutes` می‌سازد و [منبع حقیقت پروژه](../PROJECT-TRUTH.md) نیز نتیجهٔ M65 را دو دقیقه ثبت کرده است؛ [تست QR](../../../mp-app/backend/tests/integration/test_m65_qr_security.py) انقضای token منقضی و replay/مالکیت را می‌سنجد، اما مدت دقیق token تازه‌ساخته‌شده را assert نمی‌کند. «30s» را فقط متن طراحی تاریخی بدانید؛ پذیرش مدت اعتبار در [MEM-10](../PROJECT-TRUTH.md) باز است و از این اصلاح policy تازه استنباط نمی‌شود.
 >
 > **الحاقیهٔ دامنه — ۲۰۲۶-۱۱-۲۳:** مالک پس از ثبت این design baseline در OQ-01 انتخاب کرد PWA مشترک React برای عضو و کادر، بر پایهٔ Studio، رابط اصلی انتشار اول باشد؛ Flutter/Android حفظ شود. تصمیم در [ADR-007](../adr/007-pwa-primary-release.md) رسمی شده است. دیاگرام‌ها و جمله‌های پایین که Android/Flutter را baseline عضو یا PWA را آینده می‌خوانند، snapshot زمان طراحی‌اند و اکنون باید به PWA target crosswalk شوند؛ این اصلاح scope هیچ‌یک را به پیاده‌سازی/QA تبدیل نمی‌کند.
+>
+> **به‌روزرسانی پیاده‌سازی — ۲۰۲۶-۱۲-۲۳:** `antd` و `@ant-design/*` از استودیو حذف شده‌اند و کنترل‌ها از شیم بومی `mp-app/studio/src/lib/antdShim.tsx` می‌آیند؛ پالت هم از نسخهٔ ۱٫۲٫۰ «گرافیت + زمرد + طلا» است. هرجا این سند از antd یا رنگ‌های `#0B0F14`/`#00B86A`/`#FFD700` به‌عنوان وضعیت جاری می‌گوید، snapshot تاریخی ۲۰۲۶-۱۱-۲۳ است؛ مرجع امروز `mp-app/shared/design-tokens.json` و `mp-app/studio/DESIGN.md` است.
 
 ## نقشه‌های قابل‌نمایش و sourceهای قابل‌ویرایش
 

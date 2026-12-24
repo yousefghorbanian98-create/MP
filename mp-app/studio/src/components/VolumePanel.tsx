@@ -81,7 +81,7 @@ export function VolumePanel({ memberId }: { memberId: number }) {
   );
 
   return (
-    <section className="glass-card space-y-4 p-5">
+    <section className="surface-card space-y-4 p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="font-semibold">حجم هفتگی و نشانگرهای علمی</h3>

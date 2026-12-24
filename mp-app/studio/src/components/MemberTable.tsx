@@ -1,4 +1,5 @@
 import type { MemberSummaryRow, MembershipStatus } from "../lib/api";
+import { Badge } from "./ui/Badge";
 import { fetchMembersSummary } from "../lib/api";
 import { fa, useApi } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
@@ -13,11 +14,11 @@ import { useAppStore } from "../stores/appStore";
  * سبز روی hover را برمی‌دارد. پیش‌فرض `false` است تا صفحهٔ «اعضا» عیناً مثل قبل
  * بماند؛ دامنهٔ این تغییر فقط Dashboard است.
  */
-const statusPill: Record<MembershipStatus, { label: string; cls: string }> = {
-  active: { label: "فعال", cls: "pill-green" },
-  expiring: { label: "رو به انقضا", cls: "pill-gold" },
-  expired: { label: "منقضی", cls: "pill-red" },
-  unknown: { label: "نامعلوم", cls: "pill-muted" },
+const statusPill: Record<MembershipStatus, string> = {
+  active: "فعال",
+  expiring: "رو به انقضا",
+  expired: "منقضی",
+  unknown: "نامعلوم",
 };
 
 /** رنگ آواتار از شناسهٔ عضو — پایدار و بدون تصادفی‌بودن. */
@@ -44,7 +45,7 @@ export function MemberTable({
   const filtered = items.filter((m) => genderFilter === "all" || m.gender === genderFilter);
 
   return (
-    <div className={`${flat ? "surface-card" : "glass-card"} overflow-hidden`}>
+    <div className={`${flat ? "surface-card" : "surface-card"} overflow-hidden`}>
       <div
         className={`flex items-center justify-between border-b px-5 py-4 ${
           flat ? "border-white/[0.06]" : "border-primary/10"
@@ -60,7 +61,7 @@ export function MemberTable({
       {needsSession && (
         <p
           className={`border-b px-5 py-3 text-xs ${
-            flat ? "border-warning/20 text-warning" : "border-gold/20 text-gold"
+            flat ? "border-warning/20 text-warning" : "border-accent/20 text-accent"
           }`}
         >
           برای دیدن فهرست اعضا وارد حساب خود شوید.
@@ -107,7 +108,19 @@ export function MemberTable({
               </p>
             </div>
             <div className="text-left">
-              <span className={statusPill[m.status].cls}>{statusPill[m.status].label}</span>
+              <Badge
+                tone={
+                  m.status === "active"
+                    ? "success"
+                    : m.status === "expiring"
+                      ? "warning"
+                      : m.status === "expired"
+                        ? "danger"
+                        : "neutral"
+                }
+              >
+                {statusPill[m.status]}
+              </Badge>
               <p className="mt-1 text-xs tabular-nums text-ink-dim">
                 {m.days_left == null
                   ? "بدون اشتراک"

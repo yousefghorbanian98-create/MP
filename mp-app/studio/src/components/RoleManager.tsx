@@ -59,7 +59,7 @@ export function RoleManager() {
   if (!isOwner) return null;
 
   return (
-    <div className="glass-card p-5">
+    <div className="surface-card p-5">
       <h3 className="text-sm font-bold">admin pass — نقش‌های کاربران</h3>
       <p className="mt-0.5 text-[11px] text-ink-dim">
         فقط مالک سیستم (super_admin) می‌تواند نقش بدهد؛ تغییر نقش خودتان ممنوع است؛ هر تغییر در لاگ ممیزی ثبت می‌شود

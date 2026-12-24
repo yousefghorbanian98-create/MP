@@ -53,7 +53,7 @@ export function FoodLibrary() {
   const dryCount = visible.filter((r) => r.dry_or_raw).length;
 
   return (
-    <section className="glass-card space-y-3 p-5">
+    <section className="surface-card space-y-3 p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <h3 className="font-semibold">پایگاه غذای ایرانی</h3>

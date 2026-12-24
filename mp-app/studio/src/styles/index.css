@@ -67,10 +67,10 @@ body {
  */
 .mp-shell-bg {
   background-image:
-    radial-gradient(900px 520px at 100% -10%, rgba(168, 85, 247, 0.22), transparent 62%),
-    radial-gradient(700px 420px at -10% 110%, rgba(77, 232, 255, 0.12), transparent 60%),
-    radial-gradient(600px 380px at 50% 50%, rgba(255, 215, 0, 0.04), transparent 65%),
-    radial-gradient(rgba(245, 241, 255, 0.06) 1px, transparent 1.2px);
+    radial-gradient(900px 520px at 100% -10%, rgba(16, 185, 129, 0.18), transparent 62%),
+    radial-gradient(700px 420px at -10% 110%, rgba(245, 196, 81, 0.10), transparent 60%),
+    radial-gradient(600px 380px at 50% 50%, rgba(16, 185, 129, 0.05), transparent 65%),
+    radial-gradient(rgba(242, 247, 244, 0.06) 1px, transparent 1.2px);
   background-size: auto, auto, auto, 24px 24px;
   -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, rgba(0, 0, 0, 0.35) 100%);
   mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, rgba(0, 0, 0, 0.35) 100%);
@@ -95,12 +95,6 @@ body {
 }
 
 @layer components {
-  .glass-card {
-    @apply rounded-card border border-brand-border bg-surface/60 shadow-glass backdrop-blur-xl;
-  }
-  .glass-card-hover {
-    @apply glass-card transition-all duration-300 hover:border-primary/35 hover:shadow-glow;
-  }
   .pill {
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
   }
@@ -125,7 +119,7 @@ body {
   /**
    * سطح خنثی برای صفحه‌هایی که پاس رنگ unslop گرفته‌اند (اول: Dashboard).
    *
-   * چرا کلاس تازه و نه تغییر `.glass-card`: `.glass-card` در ۸۶ جای ۳۷ فایل
+   * چرا کلاس تازه و نه تغییر `.surface-card`: `.surface-card` در ۸۶ جای ۳۷ فایل
    * مصرف می‌شود. عوض‌کردنش یک‌شبه کل محصول را جابه‌جا می‌کند، در حالی که دامنهٔ
    * این تغییر فقط Dashboard است. عمق از پلهٔ سطح و hairline می‌آید، نه از
    * blur و سایهٔ رنگی.
@@ -170,12 +164,12 @@ body {
   border-radius: 30px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background:
-    radial-gradient(520px 320px at 88% 0%, rgba(168, 85, 247, 0.55), transparent 62%),
-    radial-gradient(420px 300px at 0% 100%, rgba(77, 232, 255, 0.22), transparent 60%),
-    linear-gradient(160deg, #140b24 0%, #0b0614 55%, #07050c 100%);
+    radial-gradient(520px 320px at 88% 0%, rgba(16, 185, 129, 0.30), transparent 62%),
+    radial-gradient(420px 300px at 0% 100%, rgba(245, 196, 81, 0.14), transparent 60%),
+    linear-gradient(160deg, #162019 0%, #0E1412 55%, #070B0A 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 30px 70px -40px rgba(10, 6, 20, 0.9);
+    0 30px 70px -40px rgba(7, 11, 10, 0.9);
 }
 .mp-auth-stage::before {
   content: "";
@@ -193,8 +187,8 @@ body {
 /* وردمارک روی زمینهٔ تیره: رنگ روشن، همان انیمیشن و outline. */
 .mp-auth-stage .mp-wordmark,
 .mp-auth-stage .mp-wordmark-outline {
-  color: #f5f1ff;
-  stroke: #f5f1ff;
+  color: #F2F7F4;
+  stroke: #F2F7F4;
 }
 
 /*
@@ -228,7 +222,7 @@ body {
 /* کتابخانه استایل پایه را خودش تزریق می‌کند؛ اینجا فقط رنگ‌ها هم‌خوان پوسته می‌شوند. */
 .mp-jalali-picker .rmdp-wrapper,
 .rmdp-wrapper {
-  @apply border border-brand-border bg-surface text-ink shadow-glass;
+  @apply border border-brand-border bg-surface text-ink shadow-raised;
 }
 
 .rmdp-wrapper .rmdp-day span,
