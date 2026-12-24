@@ -160,7 +160,8 @@ export function NumberTicker({ value, format, locale, duration = 900, delay = 0,
                   ref={(el) => {
                     if (!el) return;
                     stacks.current.set(p.key, el);
-                    place(el, rolls.current.get(p.key)?.pos ?? 0);
+                    const roll = rolls.current.get(p.key);
+                    place(el, roll ? roll.pos : 0);
                     return () => {
                       if (stacks.current.get(p.key) === el) stacks.current.delete(p.key);
                     };
