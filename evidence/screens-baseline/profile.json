@@ -30,7 +30,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 2886171,
+      "bytes": 1655303,
       "scroll_width": 1440
     },
     {
@@ -42,7 +42,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 536664,
+      "bytes": 528742,
       "scroll_width": 1432
     },
     {
@@ -54,7 +54,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 681885,
+      "bytes": 644281,
       "scroll_width": 1432
     },
     {
@@ -66,8 +66,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 676744,
-      "scroll_width": 1440
+      "bytes": 649102,
+      "scroll_width": 1432
     },
     {
       "name": "05-checkin.png",
@@ -78,8 +78,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 840369,
-      "scroll_width": 1440
+      "bytes": 690444,
+      "scroll_width": 1432
     },
     {
       "name": "06-finance.png",
@@ -90,7 +90,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 585407,
+      "bytes": 553998,
       "scroll_width": 1432
     },
     {
@@ -102,7 +102,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 602582,
+      "bytes": 569552,
       "scroll_width": 1432
     },
     {
@@ -114,7 +114,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 666436,
+      "bytes": 640136,
       "scroll_width": 1440
     },
     {
@@ -126,7 +126,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 631775,
+      "bytes": 699117,
       "scroll_width": 1440
     },
     {
@@ -138,7 +138,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 602225,
+      "bytes": 675541,
       "scroll_width": 1440
     },
     {
@@ -150,7 +150,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 651321,
+      "bytes": 669249,
       "scroll_width": 1440
     },
     {
@@ -162,7 +162,7 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 973480,
+      "bytes": 327501,
       "scroll_width": 382
     },
     {
@@ -174,7 +174,7 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 1186074,
+      "bytes": 516030,
       "scroll_width": 390
     },
     {
@@ -186,7 +186,7 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 1169900,
+      "bytes": 432490,
       "scroll_width": 390
     },
     {
@@ -198,8 +198,8 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 1182505,
-      "scroll_width": 390
+      "bytes": 386559,
+      "scroll_width": 382
     },
     {
       "name": "15-member-payments.png",
@@ -210,7 +210,7 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 1138516,
+      "bytes": 403400,
       "scroll_width": 382
     },
     {
@@ -222,12 +222,12 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 1160038,
+      "bytes": 468138,
       "scroll_width": 390
     }
   ],
   "run": {
     "base": "http://127.0.0.1:4173",
-    "studio_commit": "1958a91c"
+    "studio_commit": "dc77de12"
   }
 }

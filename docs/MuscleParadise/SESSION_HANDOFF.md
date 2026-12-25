@@ -3,8 +3,9 @@
 ## Snapshot فعلی
 
 > **منبع واحد وضعیت و صف کار:** [PROJECT-TRUTH.md](PROJECT-TRUTH.md). این فایل فقط خلاصهٔ عملیاتی نشست است.
-> تاریخ: ۲۰۲۶-۱۲-۲۴ · شاخهٔ کاری: `main` (کامیت‌های این نشست: `d4752268`، `45818a55`؛ تغییرهای UI/پالت/مستندات این نشست هنوز commit نشده‌اند)
+> تاریخ: ۲۰۲۶-۱۲-۲۵ · شاخهٔ کاری: `main` (کامیت‌های این نشست: `d4752268`، `45818a55`، `3a480eb4`، `91cdbad3`، `dc77de12` و کامیت بازتولید baseline بصری؛ push نشده)
 
+- baseline بصری `evidence/screens-baseline/` در ۲۰۲۶-۱۲-۲۵ با پالت Vantage و بدون hairline بازتولید شد (۱۷ عکس، همان پروفایل `mp-studio-pinned-v1`، سرریز افقی صفر، `screens_diff` ۰ رگرسیون، `visualBaselineGate` ۵/۵ PASS). `install_chromium.sh` اصلاح شد (نام فایل‌های `.tar.br`، `--remote-allow-origins=*`، و `fonts-usable.conf` با Vazirmatn برای جلوگیری از خالی‌ماندن متن فارسی).
 - کار روی `main` یک‌دست شد: دو کامیت `d4752268` (UX-04/PER-05) و `45818a55` (PER) با fast-forward به `main` رسیدند و تغییرهای ثبت‌نشدهٔ پالت/چیدمان (۶۲ فایل) سالم روی `main` منتقل شد.
 - تناقض‌های مستندات با کد رفع شد:
   - README: «هجده صفحه» (به‌جای شانزده) + فهرست کامل صفحه‌ها؛ رنگ نشان RTL از بنفش به زمرد.
@@ -37,7 +38,7 @@ cd mp-app/studio && npx vitest run tests/{rawPaletteGate,brandGate,visualBaselin
 
 ## اقدام بعدی
 
-1. تغییرهای ثبت‌نشدهٔ `main` را پس از بازبینی commit و push کن (`git status` را ببین؛ `verify-screens/` و `evidence/audit-*` را stage نکن).
+1. کامیت‌های محلی `main` (`dc77de12` به بعد) را با اجازهٔ صریح push کن (`git status` را ببین؛ `verify-screens/` و `evidence/audit-*` را stage نکن).
 2. اگر شاخه‌های `origin/*` کهنه (`arena/*`، `ci-evidence`) هم باید پاک شوند، حذفشان روی GitHub با مالک است (از این sandbox push انجام نشد).
 3. بازبینی چشمی `.mp-shell-bg` و `text-accent`/`text-warning` در پیش‌نمایش، سپس اجرای کامل `npx vitest run` و `npm run build`.
 4. هر نشست را با `python3 scripts/tool_usage_gate.py` و `python3 scripts/quality/tool_sweep.py` شروع و تمام کن؛ پس از هر تغییر مستندات `docs_gate`، `assemble_project_guide --check`، `knowledge_map --check` و `interaction_map --check` را بزن.
