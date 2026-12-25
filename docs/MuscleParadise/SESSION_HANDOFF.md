@@ -9,7 +9,7 @@
 - تناقض‌های مستندات با کد رفع شد:
   - README: «هجده صفحه» (به‌جای شانزده) + فهرست کامل صفحه‌ها؛ رنگ نشان RTL از بنفش به زمرد.
   - AGENTS: `G1…G57` (به‌جای `G1…G49`).
-  - `mp-app/studio/DESIGN.md` و `docs/MuscleParadise/design/DESIGN.md` و `design-system.md`: پالت نسخهٔ ۱٫۲٫۰ «گرافیت + زمرد + طلا» (`#070B0A`/`#10B981`/`#F5C451`/`#F2F7F4`)، شیم بومی کنترل‌ها (`antd` حذف شده)، یک امضای بصری در هر صفحه، نسبت‌های کنتراست تازه.
+  - `mp-app/studio/DESIGN.md` و `docs/MuscleParadise/design/DESIGN.md` و `design-system.md`: پالت نسخهٔ ۱٫۳٫۰ «Vantage: آبی-سیاه + لیمویی» (`#04090C`/`#BCF053`/`#CCFC76`/`#EBEFF2`)، شیم بومی کنترل‌ها (`antd` حذف شده)، یک امضای بصری در هر صفحه، نسبت‌های کنتراست تازه. وابستگی hairline حذف شد (~63 kB gzip)؛ بودجهٔ باندل به ۳۷۷ kB رسید.
   - `UI-CONTROLS-Q11.md`، `ARCHITECTURE-LAYERS-AND-STAGES.md`، `project-guide/03` (+ بازتولید `PROJECT_GUIDE.fa.md`)، دو سند `architecture/*2026-11-23*`: وضعیت antd و پالت تاریخی با یادداشت/اصلاح مشخص شد.
   - `GATES-INDEX`: سقف فعلی G54 = ۸؛ `TOOLING-MATRIX`: شمارش Vitest و غلط تایپی؛ `PROJECT-TRUTH`: ردیف Q11 و ردیف یک‌دست‌سازی شاخه‌ها؛ بستهٔ برند M103 «تاریخی» علامت خورد.
 - کد هم‌راستا با پالت: `.mp-shell-bg` از هالهٔ بنفش/سیان به زمردی/طلایی؛ `.text-warning` از `#6f4a00` به `var(--m-warning-text)`؛ ۱۹ کلاس بی‌توکن `*-gold` در ۹ فایل TSX به `*-accent` تغییر کرد.

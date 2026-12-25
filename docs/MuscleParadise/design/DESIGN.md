@@ -2,22 +2,22 @@
 
 > این سند «قرارداد طراحی» ماست (الگوی `awesome-design.md` + قواعد سخت `getlayers` + چک‌لیست‌های `taste-skill`/`ui-ux-pro-max`/`web-interface-guidelines`).
 > قاعدهٔ سخت: **هر تغییر UI باید این سند را بخواند؛ هر تغییر ماندگار در قواعد، این سند را به‌روزرسانی کند** (الگوی hooks-enforcement پروژهٔ getlayers — مستقل و رایگان).
-> **منبع عددهای رنگ:** `mp-app/shared/design-tokens.json` (نسخهٔ ۱٫۲٫۰، پالت «گرافیت + زمرد + طلا»، تصمیم مالک WC-001) — برای وب جزئیات در `mp-app/studio/DESIGN.md` است.
+> **منبع عددهای رنگ:** `mp-app/shared/design-tokens.json` (نسخهٔ ۱٫۳٫۰، پالت «Vantage: آبی-سیاه + لیمویی») — برای وب جزئیات در `mp-app/studio/DESIGN.md` است.
 
 ## ۱. هویت بصری (توکن‌ها — از `mp-app/shared/design-tokens.json`)
 | توکن | مقدار | کاربرد |
 |---|---|---|
-| background | `#070B0A` | پس‌زمینهٔ اصلی (تم تاریک) |
-| surface | `#0E1412` | کارت/سینی (raised)؛ overlay `#162019` |
-| primary | `#10B981` | اکشن اصلی/تأیید |
-| primaryLight | `#34D399` | hover/هایلایت |
-| accent | `#F5C451` | تأکید/جایزه (طلایی) |
-| accentSoft | `#FDE68A` | تأکید ملایم |
-| textPrimary | `#F2F7F4` | متن اصلی |
-| textSecondary | `#8B9E96` | متن ثانویه |
-| danger | `#FF6B9D` | خطا/خطر |
-| warning | `#FFC857` | هشدار |
-| info | `#4DE8FF` | اطلاع‌رسانی |
+| background | `#04090C` | پس‌زمینهٔ اصلی (تم تاریک) |
+| surface | `#091015` | کارت/سینی (raised)؛ overlay `#1D252B` |
+| primary | `#BCF053` | اکشن اصلی/تأیید |
+| primaryLight | `#CCFC76` | hover/هایلایت |
+| accent | `#CCFC76` | تأکید (لیمویی) |
+| accentSoft | `#DEFFA7` | تأکید ملایم |
+| textPrimary | `#EBEFF2` | متن اصلی |
+| textSecondary | `#89949A` | متن ثانویه |
+| danger | `#FF6C8B` | خطا/خطر |
+| warning | `#F1C955` | هشدار |
+| info | `#64E0FF` | اطلاع‌رسانی |
 
 - **قاعده:** هیچ رنگ خام در صفحات؛ فقط توکن‌ها. افزودن توکن = به‌روزرسانی همین جدول + `mp-app/shared/design-tokens.json` + استودیو (Tailwind config).
 
