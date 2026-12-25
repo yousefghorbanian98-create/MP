@@ -3,7 +3,10 @@
 ## Snapshot فعلی
 
 > **منبع واحد وضعیت و صف کار:** [PROJECT-TRUTH.md](PROJECT-TRUTH.md). این فایل فقط خلاصهٔ عملیاتی نشست است.
-> تاریخ: ۲۰۲۶-۱۲-۲۵ · شاخهٔ کاری: `main` (کامیت‌های این نشست: `d4752268`، `45818a55`، `3a480eb4`، `91cdbad3`، `dc77de12` و کامیت بازتولید baseline بصری؛ push نشده)
+> تاریخ: ۲۰۲۶-۱۲-۲۵ · شاخهٔ کاری: `main` (کامیت‌های این نشست: `d4752268`، `45818a55`، `3a480eb4`، `91cdbad3`، `dc77de12`، `0049d0c2` و کامیت بازطراحی «اعضا»؛ push نشده)
+
+- **بازطراحی «اعضا» به‌عنوان الگوی مرجع (۲۰۲۶-۱۲-۲۵):** `src/pages/Members.tsx` و `src/components/MemberTable.tsx` بازنویسی شدند: فهرست جدولی با ستون‌های هم‌راستا، پروندهٔ چسبان بدون کارت تودرتو، حذف رنگ HSL تصادفی و خط‌های تأکید توکنی، شعاع ۸px (`rounded-lg`) مطابق توکن ۱٫۳٫۰. جدول شعاع `mp-app/studio/DESIGN.md` از `8/12/16` به `4/6/8` اصلاح و الگو در §۱٫۹ ثبت شد. باندل `376.97/377 kB`؛ تست‌های `staffMemberDetail`/`staffMemberSearch`/`motion`/`a11y`/`rawPaletteGate`/`uiLibraryGate`/`dashboard` سبز.
+- **ممیزی Impeccable (`pbakaus/impeccable`):** پاس منبع روی ۱۱۲ فایل: ۲ `border-accent-on-rounded` در `CheckIn.tsx:47` + یک advisory شبکهٔ خطی در `index.css:174`. پاس صفحه روی ۲۷ مسیر: ۲۰۵ یافته (۵۶ `wide-tracking`، ۵۰ `undersized-ui-text`، ۳۵ `tiny-text`، ۲۵ `radial-spotlight-glow`، ۱۶ `low-contrast`، ۱۱ `nested-cards`، ۴ `skipped-heading`، ۴ `dark-glow`، ۳ `cramped-padding`، ۱ سرریز ستون در `checkin`). گزارش در `evidence/2026-12-25/impeccable-review.md`؛ رفع یافته‌ها کار نشست بعد است.
 
 - baseline بصری `evidence/screens-baseline/` در ۲۰۲۶-۱۲-۲۵ با پالت Vantage و بدون hairline بازتولید شد (۱۷ عکس، همان پروفایل `mp-studio-pinned-v1`، سرریز افقی صفر، `screens_diff` ۰ رگرسیون، `visualBaselineGate` ۵/۵ PASS). `install_chromium.sh` اصلاح شد (نام فایل‌های `.tar.br`، `--remote-allow-origins=*`، و `fonts-usable.conf` با Vazirmatn برای جلوگیری از خالی‌ماندن متن فارسی).
 - کار روی `main` یک‌دست شد: دو کامیت `d4752268` (UX-04/PER-05) و `45818a55` (PER) با fast-forward به `main` رسیدند و تغییرهای ثبت‌نشدهٔ پالت/چیدمان (۶۲ فایل) سالم روی `main` منتقل شد.

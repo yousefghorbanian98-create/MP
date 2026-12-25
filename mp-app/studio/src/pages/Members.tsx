@@ -20,7 +20,14 @@ import { parseRole } from "../lib/roleNav";
 import { navigateToPage } from "../lib/navigation";
 import { errorMessage } from "../lib/errors";
 
-/** اعضا + پنل جزئیات با ورود/خروج انیمیشنی (AnimatePresence). */
+/**
+ * اعضا + پنل پرونده (الگوی مرجع بازطراحی ۲۰۲۶-۱۲-۲۵).
+ *
+ * ساختار: یک فهرست جدولی (MemberTable) و یک پروندهٔ چسبان کنار آن. بخش‌های
+ * پرونده با خط جدا می‌شوند، نه با کارت تودرتو. شعاع‌ها از توکن ۱٫۳٫۰
+ * (۴/۶/۸) می‌آیند و تنها امضای بصری صفحه عدد درشت «روز باقی‌مانده» در
+ * سربرگ پرونده است.
+ */
 const genderTabs = [
   { key: "all" as const, label: "همه" },
   { key: "male" as const, label: "آقایان" },
@@ -108,7 +115,7 @@ export function Members() {
       // ادعای ذخیره پیش از بازخوانی ساخته نمی‌شود؛ مقدار نمایش‌داده‌شده از سرور است.
       const fresh = await fetchMemberDetail(member.member_id);
       const matches = fresh.goal === (patch.goal ?? "") && (patch.height_cm === undefined || fresh.height_cm === patch.height_cm);
-      setReadbackNote(matches ? "ذخیره شد — از سرور بازخوانی شد" : "سرور مقدار دیگری برگرداند؛ همان نمایش داده می‌شود");
+      setReadbackNote(matches ? "از سرور بازخوانی شد" : "سرور مقدار دیگری برگرداند");
       setSaveState(matches ? "saved" : "error");
       setDirty(false);
       if (!matches) setSaveError("پاسخ سرور با مقدار ارسالی نمی‌خواند");
@@ -140,25 +147,32 @@ export function Members() {
   const matrixError = matrixState.error ?? "ماتریس ارزیابی دریافت نشد";
 
   return (
-    <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-      <div className="xl:col-span-2">
-        <div className="mb-4 flex items-center gap-2">
-          {genderTabs.map((t) => (
-            <button
-              key={t.key}
-              onClick={() => setGenderFilter(t.key)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
-genderFilter === t.key
-                ? "bg-primary text-bg"
-                  : "bg-surface/70 text-ink-dim hover:text-ink"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-          <span className="mr-auto text-[11px] text-ink-dim">تفکیک جنسیت (M41) — نمای کامل ادمین</span>
-          <label className="flex items-center gap-2 text-[11px] text-ink-dim">
-            سقف صفحه
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-3 xl:items-start">
+      <div className="min-w-0 xl:col-span-2">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <div
+            role="group"
+            aria-label="تفکیک جنسیت"
+            className="inline-flex items-center gap-0.5 rounded-lg border border-stroke-subtle bg-surface-raised p-0.5"
+          >
+            {genderTabs.map((t) => (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => setGenderFilter(t.key)}
+                aria-pressed={genderFilter === t.key}
+                className={`focus-ring rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  genderFilter === t.key
+                    ? "bg-primary text-bg"
+                    : "text-ink-dim hover:bg-ink/[0.04] hover:text-ink"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <label className="flex items-center gap-2 text-xs text-ink-dim">
+            نمایش
             <Select
               size="small"
               value={limit}
@@ -176,19 +190,19 @@ genderFilter === t.key
           <p
             role="status"
             data-testid="members-stale"
-            className="mb-3 rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-[11px] text-accent"
+            className="mb-3 rounded-md border border-accent/30 bg-accent/10 px-3 py-2 text-xs text-accent"
           >
-            این فهرست تازه نیست — از سرور {fa(Math.floor(summaryAgeMinutes))} دقیقه پیش تولید شده؛
-            برای مقدار فعلی دوباره بخوانید.
+            این فهرست تازه نیست — {fa(Math.floor(summaryAgeMinutes))} دقیقه پیش از سرور.
           </p>
         )}
-        <MemberTable onSelect={(id) => selectMember(id)} />
+                <MemberTable onSelect={(id) => selectMember(id)} />
       </div>
 
       <AnimatePresence mode="wait">
         {member ? (
-          <motion.div
+          <motion.aside
             key={member.member_id}
+            aria-label="پروندهٔ عضو"
             {...motionPreset.slide}
             exit={
               motionPreset.reduced
@@ -200,93 +214,90 @@ genderFilter === t.key
                 ? motionPreset.fade.transition
                 : { type: "spring", stiffness: 260, damping: 24 }
             }
-            className="surface-card p-5"
+            className="overflow-hidden rounded-lg border border-stroke-subtle bg-surface-raised shadow-raised xl:sticky xl:top-4"
           >
-            <div className="flex items-center gap-3">
-              <div
-                className="flex h-14 w-14 items-center justify-center rounded-2xl text-lg font-bold text-white"
-                style={{
-                  background: `linear-gradient(135deg, hsl(${(member.member_id * 47) % 360} 60% 38%), hsl(${(member.member_id * 47) % 360} 55% 22%))`,
-                }}
+            <header className="flex items-start gap-3 px-5 pb-4 pt-5">
+              <span
+                aria-hidden="true"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-base font-bold text-primary-light"
               >
                 {(member.full_name || "?").slice(0, 1)}
+              </span>
+              <div className="min-w-0">
+                <h2 className="truncate text-lg font-bold leading-tight tracking-tight">
+                  {member.full_name || "بدون نام"}
+                </h2>
+                <p className="mt-1 truncate text-xs text-ink-dim">
+                  <span className="tabular-nums">{member.phone || "—"}</span> ·{" "}
+                  {member.gender === "female" ? "بانو" : "آقا"}
+                </p>
               </div>
+            </header>
+
+            <dl className="grid grid-cols-2 gap-4 border-t border-stroke-subtle px-5 py-4">
               <div>
-                <h2 className="text-lg font-bold">{member.full_name || "بدون نام"}</h2>
-                <p className="text-xs text-ink-dim">
-                  {member.phone || "—"} · هدف: {member.goal} ·{" "}
-                  <span className={member.gender === "female" ? "text-danger" : "text-info"}>
-                    {member.gender === "female" ? "بانو" : "آقا"}
-                  </span>
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-surface/70 p-3 text-center">
-                <p className="text-2xl font-bold text-primary-light">
+                <dt className="text-xs text-ink-dim">روز باقی‌مانده</dt>
+                <dd className="mt-1 text-2xl font-bold leading-none tabular-nums text-primary-light">
                   {member.days_left == null ? "—" : fa(member.days_left)}
-                </p>
-                <p className="text-xs text-ink-dim">روز باقی‌مانده</p>
+                </dd>
               </div>
-              <div className="rounded-xl bg-surface/70 p-3 text-center">
-                <p className="text-2xl font-bold text-accent-soft">
-                  {member.plan_name ?? "—"}
-                </p>
-                <p className="text-xs text-ink-dim">پلن فعلی</p>
+              <div className="min-w-0">
+                <dt className="text-xs text-ink-dim">هدف و پلن</dt>
+                <dd className="mt-1.5 truncate text-sm font-semibold">{member.goal}</dd>
+                <dd className="truncate text-xs text-ink-dim">{member.plan_name ?? "—"}</dd>
               </div>
-            </div>
+            </dl>
 
-            <h3 className="mt-5 text-sm font-semibold">
-              ارزیابی ۱۴ محور
-              {matrix && (
-                <span className="mr-2 text-[11px] font-normal text-ink-dim">
-                  {matrix.status} · {matrix.rule_versions?.score}
-                </span>
-              )}
-            </h3>
-            <StateView
-              loading={historyLoading}
-              empty={!historyLoading && !latestAssessment}
-              emptyMessage="این عضو هیچ ارزیابی ثبت‌شده‌ای ندارد — نمره‌ای نمایش داده نمی‌شود."
-              error={!historyLoading && !!latestAssessment && !matrix ? matrixError : null}
-              className="mt-3"
-            >
-              {matrix && (
-                <div className="space-y-2">
-                  {matrix.axes.map((axis, i) => (
-                    <div key={axis.axis} className="flex items-center gap-2">
-                      <span className="w-28 shrink-0 text-[11px] text-ink-dim">{axis.name_fa}</span>
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface">
-                        {axis.score == null ? (
-                          <div className="h-full w-full bg-[repeating-linear-gradient(45deg,rgba(156,163,175,0.25)_0_4px,transparent_4px_8px)]" />
-                        ) : (
-                          <motion.div
-                            initial={motionPreset.reduced ? false : { width: 0 }}
-                            animate={{ width: `${axis.score}%` }}
-                            transition={{ ...motionPreset.tier("T3"), delay: motionPreset.stagger(i) }}
-                            className="h-full rounded-full bg-gradient-to-l from-primary to-primary-light"
-                          />
-                        )}
+            <section aria-label="ارزیابی ۱۴ محور" className="border-t border-stroke-subtle px-5 py-4">
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="text-sm font-semibold">ارزیابی ۱۴ محور</h3>
+                {matrix && (
+                  <span className="text-xs text-ink-dim">
+                    {matrix.status} · {matrix.rule_versions?.score}
+                  </span>
+                )}
+              </div>
+              <StateView
+                loading={historyLoading}
+                empty={!historyLoading && !latestAssessment}
+                emptyMessage="این عضو هیچ ارزیابی ثبت‌شده‌ای ندارد — نمره‌ای نمایش داده نمی‌شود."
+                error={!historyLoading && !!latestAssessment && !matrix ? matrixError : null}
+                className="mt-3"
+              >
+                {matrix && (
+                  <div className="space-y-2">
+                    {matrix.axes.map((axis) => (
+                      <div key={axis.axis} className="flex items-center gap-2.5">
+                        <span className="w-24 shrink-0 truncate text-xs text-ink-dim">{axis.name_fa}</span>
+                        <div className="h-1 flex-1 overflow-hidden rounded-full bg-surface-overlay">
+                          {axis.score == null ? (
+                            <div className="h-full w-full bg-[repeating-linear-gradient(45deg,rgba(137,148,154,0.25)_0_4px,transparent_4px_8px)]" />
+                          ) : (
+                            <div
+                              className="h-full rounded-full bg-primary"
+                              style={{ width: `${axis.score}%` }}
+                            />
+                          )}
+                        </div>
+                        <span className="w-10 text-left text-xs tabular-nums text-ink-dim">
+                          {axis.score == null ? "نامعلوم" : fa(axis.score)}
+                        </span>
                       </div>
-                      <span className="w-10 text-left text-[11px] text-ink-dim">
-                        {axis.score == null ? "نامعلوم" : fa(axis.score)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </StateView>
+                    ))}
+                  </div>
+                )}
+              </StateView>
+            </section>
 
-            <div className="mt-5 rounded-xl border border-primary/15 bg-surface/40 p-3">
-              <h3 className="text-sm font-semibold">
-                ویرایش پروفایل (STAFF-02)
-                <span className="mr-2 text-[11px] font-normal text-ink-dim">
+            <section aria-label="ویرایش پروفایل" className="border-t border-stroke-subtle px-5 py-4">
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="text-sm font-semibold">ویرایش پروفایل</h3>
+                <span className="text-xs text-ink-dim">
                   {detail.loading ? "در حال خواندن از سرور…" : detail.error ? `خطا: ${detail.error}` : "مقادیر از سرور"}
                 </span>
-              </h3>
-              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                <label className="text-[11px] text-ink-dim">
+              </div>
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <label className="text-xs text-ink-dim">
                   هدف
                   <Input
                     data-testid="member-goal"
@@ -300,7 +311,7 @@ genderFilter === t.key
                     }}
                   />
                 </label>
-                <label className="text-[11px] text-ink-dim">
+                <label className="text-xs text-ink-dim">
                   قد (سانتی‌متر)
                   <InputNumber
                     data-testid="member-height"
@@ -316,7 +327,7 @@ genderFilter === t.key
                     }}
                   />
                 </label>
-                <label className="text-[11px] text-ink-dim">
+                <label className="text-xs text-ink-dim">
                   محدودیت‌ها (JSON سرور)
                   <Input
                     data-testid="member-constraints"
@@ -331,12 +342,13 @@ genderFilter === t.key
                   />
                 </label>
               </div>
-              <div className="mt-2 flex items-center gap-2">
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
                 {canEditMember && (
                   <button
+                    type="button"
                     onClick={() => void saveProfile()}
                     disabled={saveState === "saving" || !detail.data}
-                    className="btn-ghost text-xs disabled:opacity-50"
+                    className="btn-ghost rounded-lg px-3 py-1.5 text-xs disabled:opacity-50"
                   >
                     {saveState === "saving" ? "در حال ذخیره…" : "ذخیره و بازخوانی از سرور"}
                   </button>
@@ -344,64 +356,67 @@ genderFilter === t.key
                 {readbackNote && (
                   <span
                     data-testid="member-save-note"
-                    className={`text-[11px] ${saveState === "saved" ? "text-success-soft" : "text-accent"}`}
+                    className={`text-xs ${saveState === "saved" ? "text-success-soft" : "text-accent"}`}
                   >
                     {readbackNote}
                   </span>
                 )}
                 {saveError && (
-                  <span role="alert" className="text-[11px] text-danger">
+                  <span role="alert" className="text-xs text-danger">
                     {saveError}
                   </span>
                 )}
               </div>
-            </div>
+            </section>
 
-            <div className="mt-5 space-y-2">
-              <div className="flex gap-2">
+            <footer className="space-y-2 border-t border-stroke-subtle px-5 py-4">
+              <div className="flex flex-wrap gap-2">
                 {canEditMember && (
                   <button
+                    type="button"
                     onClick={() => void buildProgram()}
                     disabled={busy || !member}
-                    className="btn-primary flex-1 disabled:opacity-50"
+                    className="btn-primary flex-1 rounded-lg disabled:opacity-50"
                   >
                     {busy ? "در حال ساخت…" : "ساخت برنامه از موتور قواعد"}
                   </button>
                 )}
                 <button
+                  type="button"
                   onClick={() => navigateToPage("programs")}
-                  className="btn-ghost flex-1"
-                  title="ثبت ارزیابی در صفحهٔ برنامه‌ها و ارزیابی انجام می‌شود"
+                  className="btn-ghost flex-1 rounded-lg"
                 >
                   دیدن برنامه‌ها
                 </button>
               </div>
               {genMsg && (
-                <p className="rounded-lg bg-success-deep/10 px-3 py-2 text-xs text-success-soft">
+                <p className="rounded-md bg-success-deep/10 px-3 py-2 text-xs text-success-soft">
                   {genMsg}
                 </p>
               )}
               {genError && (
-                <p className="rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger" role="alert">
+                <p className="rounded-md bg-danger/10 px-3 py-2 text-xs text-danger" role="alert">
                   {genError}
                 </p>
               )}
-            </div>
-          </motion.div>
+            </footer>
+          </motion.aside>
         ) : (
-          <motion.div
+          <motion.aside
             key="empty"
             {...motionPreset.fade}
             exit={{ opacity: 0, transition: motionPreset.fade.transition }}
-            className="surface-card flex flex-col items-center justify-center p-10 text-center"
+            aria-label="پروندهٔ عضو"
+            className="flex items-start gap-3 rounded-lg border border-dashed border-stroke-subtle bg-surface-raised px-5 py-6"
           >
-            <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-2xl">
-                <UserOutlined aria-hidden />
-              </div>
-            <p className="text-sm text-ink-dim">یک عضو را از فهرست انتخاب کنید</p>
-          </motion.div>
+            <UserOutlined aria-hidden className="mt-0.5 text-lg text-ink-dim" />
+            <div>
+              <p className="text-sm font-semibold">پرونده‌ای باز نیست</p>
+              <p className="mt-1 text-xs text-ink-dim">یک عضو را از فهرست انتخاب کنید.</p>
+            </div>
+          </motion.aside>
         )}
-      </AnimatePresence>
+        </AnimatePresence>
     </div>
   );
 }
