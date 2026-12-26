@@ -69,8 +69,12 @@ class ValkeyCache:
         if self._client is None:
             return self._fallback.get(key)
         try:
-            raw = self._client.get(key)
-            return json.loads(raw) if raw is not None else None
+            raw: Any = self._client.get(key)
+            if raw is None:
+                return None
+            if isinstance(raw, (bytes, bytearray)):
+                raw = raw.decode("utf-8")
+            return json.loads(raw)
         except Exception:  # noqa: BLE001
             return self._fallback.get(key)
 

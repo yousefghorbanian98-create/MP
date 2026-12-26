@@ -13,9 +13,13 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+
+if TYPE_CHECKING:
+    from db.models import Conversation
 
 from app.errors import ApiError, ForbiddenError, NotFoundError
 
@@ -23,7 +27,7 @@ CHAT_VERSION = "chat-1.0"
 MAX_BODY = 2000
 
 
-def _load_conversation(db: Session, conversation_id: int, user) -> object:
+def _load_conversation(db: Session, conversation_id: int, user) -> "Conversation":
     from db.models import Conversation, Member, User
 
     conv = db.get(Conversation, conversation_id)

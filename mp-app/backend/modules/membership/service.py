@@ -57,7 +57,10 @@ def get_member(db: Session, member_id: int, user=None) -> Member:
     if cached is not None:
         from db.models import Member as MemberModel
 
-        return db.get(MemberModel, cached["id"])
+        found = db.get(MemberModel, cached["id"])
+        if found is None:
+            raise NotFoundError("عضو یافت نشد")
+        return found
     member = MemberRepository(db).get(member_id)
     if member is None:
         raise NotFoundError("عضو یافت نشد")
@@ -79,16 +82,17 @@ def list_members(
     from modules.membership.repository import MemberRepository
 
     if user is not None and user.role == "member":
+        own_for_scope = get_own_member(db, user)
         ensure_member_scope(
-            db, user, get_own_member(db, user).id if get_own_member(db, user) else -1
+            db, user, own_for_scope.id if own_for_scope is not None else -1
         )
         own = get_own_member(db, user)
-        return [own] if own else []
+        return [own] if own is not None else []
     cache = get_cache()
     key = members_list_key(offset, limit) + (f":{gender}" if gender else "")
     cached = cache.get(key)
     if cached is not None:
-        return [db.get(MemberModel, mid) for mid in cached]
+        return [m for mid in cached if (m := db.get(MemberModel, mid)) is not None]
     members = MemberRepository(db).list(offset=offset, limit=limit, gender=gender)
     cache.set(key, [m.id for m in members], ttl=30)
     return members

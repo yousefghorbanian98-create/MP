@@ -37,7 +37,7 @@ def _existing(table: str) -> set[str]:
     insp = inspect(op.get_bind())
     if table not in insp.get_table_names():
         return set()
-    return {ix["name"] for ix in insp.get_indexes(table)}
+    return {str(ix["name"]) for ix in insp.get_indexes(table) if ix.get("name") is not None}
 
 
 def upgrade() -> None:

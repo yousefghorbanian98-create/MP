@@ -135,6 +135,6 @@ class Timer:
         self.start = time.perf_counter()
         return self
 
-    def __exit__(self, *exc: object) -> bool:
+    def __exit__(self, *exc: object) -> None:
         metrics.observe(self.name, time.perf_counter() - self.start, **self.labels)
-        return False
+        return None

@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 from datetime import date, datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from db.base import Base, BranchMixin, TimestampMixin
+
+if TYPE_CHECKING:
+    from db.models.auth import User
 
 
 class Member(TimestampMixin, BranchMixin, Base):
