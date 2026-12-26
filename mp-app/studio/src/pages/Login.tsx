@@ -81,14 +81,14 @@ export function Login() {
           </div>
 
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.22em] text-[var(--m-accent-light)]">
+            <p className="text-xs font-semibold tracking-[0.22em] text-[var(--m-accent-light)]">
               MUSCLE PARADISE
             </p>
             <TextReveal
               id="login-title"
               as="h1"
               text="ورود به Muscle Paradise"
-              className="mt-3 text-[1.75rem] font-bold leading-tight tracking-[-0.02em] text-[var(--m-ink)] sm:text-[2rem]"
+              className="mt-3 text-[1.75rem] font-bold leading-tight text-[var(--m-ink)] sm:text-[2rem]"
             />
             <p className="mt-3 max-w-[38ch] text-sm leading-7 text-[var(--m-accent-gray)]">
               با کد یک‌بارمصرف وارد حساب عضو یا کارکنان شوید.
@@ -103,10 +103,10 @@ export function Login() {
             ].map((feature) => (
               <div
                 key={feature.title}
-                className="rounded-2xl border border-white/10 bg-white/[0.05] px-3.5 py-3"
+                className="rounded-2xl bg-white/[0.05] px-3.5 py-3"
               >
                 <p className="text-[13px] font-semibold text-[var(--m-ink)]">{feature.title}</p>
-                <p className="mt-0.5 text-[11px] leading-5 text-[var(--m-dim)]">{feature.body}</p>
+                <p className="mt-0.5 text-xs leading-5 text-[var(--m-dim)]">{feature.body}</p>
               </div>
             ))}
           </div>

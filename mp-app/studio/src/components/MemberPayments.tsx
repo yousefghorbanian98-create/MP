@@ -150,7 +150,7 @@ function PaymentCard({
 
   return (
     <li
-      className="space-y-2 rounded-lg border border-primary/10 px-3 py-2 text-xs"
+      className="space-y-2 rounded-lg bg-white/[0.03] px-3 py-2 text-xs"
       data-payment-id={row.id}
       data-payment-status={status}
       data-payment-method={row.method}
@@ -281,7 +281,7 @@ export function MemberPayments() {
         </p>
       </div>
 
-      <p className="rounded-xl border border-primary/20 bg-surface/60 px-3 py-2 text-xs">
+      <p className="rounded-xl bg-surface/60 px-3 py-2 text-xs">
         آپلود فیش ≠ تأیید بانک. فیش شما خصوصی است، در صف بازبینی می‌ماند و پرداخت فقط پس از بررسی
         توسط فرد مجاز تأیید می‌شود؛ تا آن زمان اشتراک فعال نمی‌شود.
       </p>

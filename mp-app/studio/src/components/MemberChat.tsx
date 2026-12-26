@@ -232,7 +232,7 @@ export function MemberChat() {
                   {thread.messages.map((message) => (
                     <li
                       key={message.id}
-                      className="rounded-lg border border-primary/10 px-3 py-2 text-xs"
+                      className="rounded-lg bg-white/[0.03] px-3 py-2 text-xs"
                       data-message-id={message.id}
                       data-sender-role={message.sender_role}
                       data-read={message.read_at === null ? "no" : "yes"}

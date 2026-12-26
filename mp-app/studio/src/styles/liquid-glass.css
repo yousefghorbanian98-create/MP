@@ -48,26 +48,10 @@
   overflow-x: clip;
   background-color: var(--m-bg);
   color: var(--m-ink);
-  /* پالت جدید: لکه‌های نور زمردی و طلایی روی گرافیت. */
-  background-image:
-    radial-gradient(560px 380px at 88% -4%, rgba(188, 240, 83, 0.18), transparent 64%),
-    radial-gradient(520px 340px at 2% 0%, rgba(245, 196, 81, 0.10), transparent 62%),
-    radial-gradient(640px 460px at 50% 104%, rgba(188, 240, 83, 0.12), transparent 66%);
+  /* پس‌زمینهٔ توکن‌دار تخت — هاله‌های شعاعی حذف شدند (radial-spotlight-glow). */
 }
 
-/* لکه‌های نورِ آرام — گرادیان‌های شعاعی خودشان نرم‌اند؛ blur(52px) و انیمیشن
-   بی‌پایان روی لایهٔ fixed در هر فریم style/paint می‌ساختند (PER-04، TBT). */
-.mp-app::after {
-  content: "";
-  position: fixed;
-  inset: -18%;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(32% 32% at 26% 26%, rgba(188, 240, 83, 0.16), transparent 62%),
-    radial-gradient(30% 30% at 72% 30%, rgba(245, 196, 81, 0.10), transparent 64%),
-    radial-gradient(26% 26% at 58% 62%, rgba(188, 240, 83, 0.12), transparent 62%);
-}
+/* لکه‌های نور حذف شدند: پس‌زمینهٔ تخت روی رنگ توکن می‌ایستد. */
 
 /* بافت ریز نقطه‌ای: پشت شیشه دیده می‌شود و «شکست» را قابل‌تشخیص می‌کند. */
 .mp-app::before {
@@ -247,16 +231,12 @@ body:has(.mp-app) {
   background: linear-gradient(180deg, #CCFC76 0%, #BCF053 58%, #8CB635 100%);
   color: #04090C;
   border-radius: 999px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    0 10px 22px -14px rgba(188, 240, 83, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
 }
 .mp-app .btn-primary:hover {
   background: linear-gradient(180deg, #DEFFA7 0%, #CCFC76 58%, #BCF053 100%);
   color: #04090C;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 16px 30px -16px rgba(188, 240, 83, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 .mp-app .btn-primary:active {
   box-shadow:

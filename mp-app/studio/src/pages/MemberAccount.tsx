@@ -38,7 +38,7 @@ function AccountSkeleton() {
   return (
     <div className="min-h-[218px] space-y-5" aria-busy="true" aria-labelledby="member-account-title">
       <h3 id="member-account-title" className="text-lg font-bold">حساب و عضویت</h3>
-      <section className="rounded-xl border border-primary/10 p-4">
+      <section className="surface-inset p-4">
         <Skeleton className="h-5 w-28" />
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {Array.from({ length: 2 }).map((_, i) => (
@@ -143,7 +143,7 @@ export function MemberAccount() {
   return (
     <div className="space-y-5" aria-labelledby="member-account-title">
       <h3 id="member-account-title" className="text-lg font-bold">حساب و عضویت</h3>
-      <section className="rounded-xl border border-primary/10 p-4" aria-labelledby="member-profile-title">
+      <section className="surface-inset p-4" aria-labelledby="member-profile-title">
         <h4 id="member-profile-title" className="text-base font-semibold">پروفایل من</h4>
         <dl className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
@@ -229,7 +229,7 @@ function MemberMembershipHistory({ memberId }: { memberId: number }) {
         // ارتفاع کارت اشتراک رزرو می‌شود؛ جای یک خط متن، همان کارت واقعی است
         // تا آمدن داده پنل را بلند نکند (CLS — ۲۰۲۶-۱۲-۱۲). همان ۱۷۴px با
         // حالت «بدون سابقه» هم‌اندازه است تا پنل امنیت هنگام پاسخ خالی نپرد.
-        <div className="min-h-[174px] rounded-xl border border-primary/10 p-4" aria-busy="true">
+        <div className="min-h-[174px] surface-inset p-4" aria-busy="true">
           <div className="flex items-center justify-between gap-3">
             <Skeleton className="h-5 w-32" />
             <Skeleton className="h-6 w-16" />
@@ -252,7 +252,7 @@ function MemberMembershipHistory({ memberId }: { memberId: number }) {
       {!history.loading && !history.error && history.data?.length === 0 && (
         <p
           role="status"
-          className="flex min-h-[174px] items-center justify-center rounded-xl border border-primary/10 px-4 py-4 text-center text-sm text-ink-dim"
+          className="surface-inset flex min-h-[174px] items-center justify-center px-4 py-4 text-center text-sm text-ink-dim"
         >
           سابقهٔ اشتراکی در حساب شما ثبت نشده است؛ این وضعیت به معنی «منقضی» نیست.
         </p>
@@ -273,7 +273,7 @@ function MembershipCard({ membership }: { membership: MemberMembership }) {
   const presentation = statusPresentation[view.state];
 
   return (
-    <article className="rounded-xl border border-primary/10 p-4" aria-label={`اشتراک ${membership.plan_name || "بدون نام"}`}>
+    <article className="surface-inset p-4" aria-label={`اشتراک ${membership.plan_name || "بدون نام"}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h5 className="font-semibold">{membership.plan_name || "نام پلن ثبت نشده"}</h5>
         <span className={presentation.className}>{presentation.label}</span>

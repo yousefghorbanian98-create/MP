@@ -96,7 +96,7 @@ export function ToastViewport() {
           key={t.id}
           role={t.kind === "error" ? "alert" : "status"}
           aria-live={t.kind === "error" ? "assertive" : "polite"}
-          className={`animate-toast-in pointer-events-auto flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm shadow-glow  motion-reduce:animate-none ${KIND_STYLE[t.kind]}`}
+          className={`animate-toast-in pointer-events-auto flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm shadow-overlay  motion-reduce:animate-none ${KIND_STYLE[t.kind]}`}
         >
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs">
             <ToastIcon kind={t.kind} />

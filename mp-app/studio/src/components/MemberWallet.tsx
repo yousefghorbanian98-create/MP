@@ -69,7 +69,7 @@ function EntryRow({ row }: { row: LedgerRow }) {
   const isReversal = Boolean(row.reverses_entry_id);
   return (
     <li
-      className="rounded-lg border border-primary/10 px-3 py-2 text-xs"
+      className="rounded-lg bg-white/[0.03] px-3 py-2 text-xs"
       data-entry-kind={row.kind}
       data-reversed={reversed ? "yes" : "no"}
     >

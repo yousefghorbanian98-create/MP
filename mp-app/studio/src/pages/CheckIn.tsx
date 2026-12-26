@@ -76,7 +76,7 @@ export function CheckIn() {
             <p className="text-sm text-ink-dim">
               {scanning ? "در حال اسکن..." : "اسکن متوقف شد"}
             </p>
-            <p className="mt-1 text-[11px] text-ink-dim">
+            <p className="mt-1 text-xs text-ink-dim">
               شبیه‌سازی بصری — دوربین واقعی در این نسخه وصل نیست
             </p>
             <button onClick={() => setScanning((s) => !s)} className="btn-ghost mt-3 px-3 py-1.5 text-xs">
@@ -88,17 +88,17 @@ export function CheckIn() {
 
       <div className="space-y-4 xl:col-span-2">
         <div className="surface-card p-5">
-          <h3 className="mb-3 flex items-center justify-between text-base font-semibold">
+          <h2 className="mb-3 flex items-center justify-between text-base font-semibold">
             <span>ورودهای اخیر</span>
-            {data && <span className="text-[11px] font-normal text-ink-dim">{data.rule_version}</span>}
-          </h3>
+            {data && <span className="text-xs font-normal text-ink-dim">{data.rule_version}</span>}
+          </h2>
           <StateView
             loading={loading}
             error={error}
             empty={!loading && !error && feed.length === 0}
             emptyMessage="هیچ ورودی ثبت نشده — دادهٔ نمایشی ساخته نمی‌شود."
           >
-            <div className="space-y-3">
+            <div className="max-h-[26rem] space-y-3 overflow-y-auto pe-1">
               {feed.map((f, i) => (
               <motion.div
                 key={f.checkin_id}
@@ -112,7 +112,7 @@ export function CheckIn() {
                   />
                   <div>
                     <p className="text-sm font-medium">{f.member_name || "بدون نام"}</p>
-                    <p className="text-[11px] text-ink-dim">
+                    <p className="text-xs text-ink-dim">
                       {methodLabel[f.method] ?? f.method}
                       {f.is_open ? " · در باشگاه" : ""}
                     </p>
@@ -128,7 +128,7 @@ export function CheckIn() {
                       : "—"}
                   </p>
                   {f.result !== "ok" && (
-                    <p className="text-[11px] text-danger">{f.denial_reason || "رد شد"}</p>
+                    <p className="text-xs text-danger">{f.denial_reason || "رد شد"}</p>
                   )}
                 </div>
               </motion.div>
@@ -138,12 +138,12 @@ export function CheckIn() {
         </div>
 
         <div className="surface-card border-accent/25 p-5">
-          <h3 className="text-sm font-semibold">SLO گیت ورود</h3>
+          <h2 className="text-sm font-semibold">SLO گیت ورود</h2>
           <div className="mt-2 flex items-end justify-between">
             <p className="text-lg font-bold text-ink-dim">اندازه‌گیری‌نشده</p>
             <span className="pill-muted">نیازمند سنجش واقعی</span>
           </div>
-          <p className="mt-2 text-[11px] text-ink-dim">
+          <p className="mt-2 text-xs text-ink-dim">
             عدد قبلی (۱.۴ ثانیه / ۹۹٪) ساختگی بود و حذف شد — تا اجرای benchmark واقعی روی
             دستگاه، هیچ ادعای SLO نمی‌شود.
           </p>
