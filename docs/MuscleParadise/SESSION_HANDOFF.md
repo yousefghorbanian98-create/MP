@@ -11,6 +11,7 @@
 - **رفع P1های Impeccable (۲۰۲۶-۱۲-۲۶، کارنشده/uncommitted):** حذف هاله‌های شعاعی (`body`، `.mp-shell-bg`، `.mp-app`/`::after`، `.mp-auth-stage`)؛ حذف سایهٔ رنگی از `.btn-primary` و toast؛ `surface-inset` بدون مرز و `StateView` با `surface-inset` (خطا/آفلاین/خالی/اسکلت) + `p-5` در حالت خالی؛ حذف مرز از کاشی‌های ورود و ردیف‌های درونی عضو (`MemberAccount`، `MemberPayments`، `MemberWallet`، `MemberInbox`، `MemberChat`)؛ سقف `max-h-[26rem] overflow-y-auto` برای فهرست ورودهای `CheckIn`. اسکن زندهٔ دوبارهٔ ۲۳ مسیر (`--no-advisory`): **۰ یافته**؛ سپس ۲ `border-accent-on-rounded` در `CheckIn.tsx:47` (قاب اسکنر) با حذف `rounded-tr/tl/br/bl-[28px]` از گوشه‌های قاب رفع شد و پاس منبع روی ۱۱۲ فایل **۰ یافته** شد. `tsc`/`eslint`/۵ فایل تست (۳۴ تست)/`bundle_budget` (376.36/377)/`contrast_audit`/`slop_scan` PASS. `npm run build` و بازتولید `evidence/screens-baseline/` (۱۷ عکس + `profile.json`، سرریز افقی صفر) انجام شد.
 - **بازتولید baseline پس از تایپوگرافی (۲۰۲۶-۱۲-۲۶):** پس از commit تایپوگرافی (`e1ca740b`)، استودیو دوباره ساخته شد و `evidence/screens-baseline/` با همان اسکریپت پین‌شده بازتولید شد (۱۷ عکس + `profile.json`، `studio_commit` = `e1ca740b`، سرریز افقی صفر؛ فقط `02-dashboard.png` و `05-checkin.png` تفاوت بایتی داشتند). کامیت baseline: `ad826bba`؛ `visualBaselineGate` ۵/۵ PASS.
 - **بازتولید baseline + اسکن زنده (۲۰۲۶-۱۲-۲۵، کارنشده/uncommitted):** `evidence/screens-baseline/` با ۱۷ اسکرین‌شات + `profile.json` با build تازه بازتولید شد. اسکن زنده روی `settings`، `nutrition`، `assessment`، `programs`، `members`، `dashboard`، `checkin`، `login`، `member`، `member/today`: یافته‌های دور قبلی دیده نشدند؛ باقی‌مانده P1: `radial-spotlight-glow` (همهٔ صفحه‌ها)، `nested-cards` (`dashboard`/`member`/`login`)، `dark-glow`+`cramped-padding` (`programs`)، `first-viewport-column-overflow` (`checkin`).
+- **صف اجرای کامل نشست ۲۰۲۶-۱۲-۲۶:** همهٔ کارهای افتاده (۳۳ قلم) در `PROJECT-TRUTH.md` §۹ به ترتیب اجرا ثبت شد تا فراموش نشود. تصمیم‌های باز از کاربر گرفته می‌شود، سپس بدون توقف اجرا می‌شود.
 - **ممیزی Impeccable (`pbakaus/impeccable`):** پاس منبع روی ۱۱۲ فایل: ۲ `border-accent-on-rounded` در `CheckIn.tsx:47` + یک advisory شبکهٔ خطی در `index.css:174`. پاس صفحه روی ۲۷ مسیر: ۲۰۵ یافته (۵۶ `wide-tracking`، ۵۰ `undersized-ui-text`، ۳۵ `tiny-text`، ۲۵ `radial-spotlight-glow`، ۱۶ `low-contrast`، ۱۱ `nested-cards`، ۴ `skipped-heading`، ۴ `dark-glow`، ۳ `cramped-padding`، ۱ سرریز ستون در `checkin`). گزارش در `evidence/2026-12-25/impeccable-review.md`؛ رفع یافته‌ها کار نشست بعد است.
 
 - baseline بصری `evidence/screens-baseline/` در ۲۰۲۶-۱۲-۲۵ با پالت Vantage و بدون hairline بازتولید شد (۱۷ عکس، همان پروفایل `mp-studio-pinned-v1`، سرریز افقی صفر، `screens_diff` ۰ رگرسیون، `visualBaselineGate` ۵/۵ PASS). `install_chromium.sh` اصلاح شد (نام فایل‌های `.tar.br`، `--remote-allow-origins=*`، و `fonts-usable.conf` با Vazirmatn برای جلوگیری از خالی‌ماندن متن فارسی).
@@ -46,10 +47,9 @@ cd mp-app/studio && npx vitest run tests/{rawPaletteGate,brandGate,visualBaselin
 
 ## اقدام بعدی
 
-1. کامیت‌های محلی `main` (`dc77de12` به بعد) را با اجازهٔ صریح push کن (`git status` را ببین؛ `verify-screens/` و `evidence/audit-*` را stage نکن).
-2. اگر شاخه‌های `origin/*` کهنه (`arena/*`، `ci-evidence`) هم باید پاک شوند، حذفشان روی GitHub با مالک است (از این sandbox push انجام نشد).
-3. بازبینی چشمی `.mp-shell-bg` و `text-accent`/`text-warning` در پیش‌نمایش، سپس اجرای کامل `npx vitest run` و `npm run build`.
-4. هر نشست را با `python3 scripts/tool_usage_gate.py` و `python3 scripts/quality/tool_sweep.py` شروع و تمام کن؛ پس از هر تغییر مستندات `docs_gate`، `assemble_project_guide --check`، `knowledge_map --check` و `interaction_map --check` را بزن.
+1. صف کامل ۳۳ قلمی در `PROJECT-TRUTH.md` §۹ را اجرا کن (پس از گرفتن تصمیم‌های باز از مالک): PR #56، mypy، F10-01/04/06/07/09/10/12/13/14-16/17/18/20، سطح ۳ release/infra، سطح ۴ تصمیم‌ها، سطح ۵ debt/audit، سطح ۶ شواهد.
+2. فایل‌های untracked (`evidence/audit-2026-12-22-perf/`، `evidence/audit-2026-12-22-uxcheck/`، `mp-app/studio/preview-member-home.png`، `verify-screens/`) را stage نکن.
+3. هر نشست را با `python3 scripts/tool_usage_gate.py` و `python3 scripts/quality/tool_sweep.py` شروع و تمام کن؛ پس از هر تغییر مستندات `docs_gate`، `assemble_project_guide --check`، `knowledge_map --check` و `interaction_map --check` را بزن.
 
 ## قالب به‌روزرسانی برای نشست‌های بعد
 
