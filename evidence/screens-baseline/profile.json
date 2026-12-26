@@ -30,7 +30,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 1655303,
+      "bytes": 393361,
       "scroll_width": 1440
     },
     {
@@ -42,7 +42,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 512644,
+      "bytes": 345758,
       "scroll_width": 1432
     },
     {
@@ -54,7 +54,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 674520,
+      "bytes": 393952,
       "scroll_width": 1432
     },
     {
@@ -66,7 +66,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 649102,
+      "bytes": 448470,
       "scroll_width": 1432
     },
     {
@@ -78,7 +78,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 690343,
+      "bytes": 508442,
       "scroll_width": 1432
     },
     {
@@ -90,7 +90,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 553998,
+      "bytes": 318242,
       "scroll_width": 1432
     },
     {
@@ -102,7 +102,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 569552,
+      "bytes": 375475,
       "scroll_width": 1432
     },
     {
@@ -114,8 +114,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 640136,
-      "scroll_width": 1440
+      "bytes": 331542,
+      "scroll_width": 1432
     },
     {
       "name": "09-nutrition.png",
@@ -126,8 +126,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 699117,
-      "scroll_width": 1440
+      "bytes": 203043,
+      "scroll_width": 1432
     },
     {
       "name": "10-settings.png",
@@ -138,8 +138,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 675541,
-      "scroll_width": 1440
+      "bytes": 170221,
+      "scroll_width": 1432
     },
     {
       "name": "11-shop.png",
@@ -150,8 +150,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 669249,
-      "scroll_width": 1440
+      "bytes": 263956,
+      "scroll_width": 1432
     },
     {
       "name": "12a-member-home.png",
@@ -162,7 +162,7 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 327492,
+      "bytes": 127843,
       "scroll_width": 382
     },
     {
@@ -174,7 +174,7 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 516030,
+      "bytes": 115382,
       "scroll_width": 390
     },
     {
@@ -186,7 +186,7 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 432490,
+      "bytes": 162492,
       "scroll_width": 390
     },
     {
@@ -198,7 +198,7 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 386559,
+      "bytes": 178258,
       "scroll_width": 382
     },
     {
@@ -210,7 +210,7 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 403400,
+      "bytes": 182599,
       "scroll_width": 382
     },
     {
@@ -222,12 +222,12 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 468138,
+      "bytes": 117003,
       "scroll_width": 390
     }
   ],
   "run": {
     "base": "http://127.0.0.1:4173",
-    "studio_commit": "0049d0c2"
+    "studio_commit": "57cc0757"
   }
 }
