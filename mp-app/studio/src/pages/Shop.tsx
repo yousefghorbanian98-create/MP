@@ -526,7 +526,7 @@ export function Shop() {
                     {r.status === "pending" ? "منتظر تأیید مالک" : r.status}
                   </span>
                 </div>
-                <pre className="mt-2 overflow-x-auto rounded-xl bg-black/30 p-3 text-[11px] text-ink-dim" dir="ltr">
+                <pre className="mt-2 overflow-x-auto rounded-xl bg-black/30 p-3 text-xs text-ink-dim" dir="ltr">
                   {JSON.stringify(r.payload, null, 2)}
                 </pre>
                 {isOwner && r.status === "pending" && r.requested_by !== undefined && (
@@ -673,7 +673,7 @@ function OwnerConsole({
         <button type="submit" className="focus-ring w-full rounded-xl bg-primary px-3 py-2 text-sm font-medium text-bg">
           ساخت محصول
         </button>
-        <p className="text-[11px] text-ink-dim">
+        <p className="text-xs text-ink-dim">
           {fa(products.length)} محصول در کاتالوگ — تغییر قیمت از همین فرم با SKU تکراری پیام خطا می‌دهد
         </p>
       </form>
@@ -770,7 +770,7 @@ function OwnerConsole({
             </li>
           ))}
         </ul>
-        <p className="text-[11px] text-ink-dim">
+        <p className="text-xs text-ink-dim">
           شمارهٔ کارت ماسک‌شده نمایش داده می‌شود؛ کلید خصوصی درگاه هرگز از سرور برنمی‌گردد.
         </p>
       </form>
@@ -841,7 +841,7 @@ function AdminRequestForm({
           ارسال برای تأیید
         </button>
       </div>
-      {categories.length === 0 && <p className="text-[11px] text-ink-dim">دسته‌ای وجود ندارد؛ مالک باید ابتدا دسته بسازد.</p>}
+      {categories.length === 0 && <p className="text-xs text-ink-dim">دسته‌ای وجود ندارد؛ مالک باید ابتدا دسته بسازد.</p>}
     </form>
   );
 }

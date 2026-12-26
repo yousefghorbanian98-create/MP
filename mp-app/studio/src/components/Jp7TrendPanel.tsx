@@ -67,7 +67,7 @@ export function Jp7TrendCard({ data, needsSession }: { data: Jp7Trend | null; ne
     <section className="surface-card space-y-3 p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h3 className="font-semibold">روند چین‌های پوستی (JP7)</h3>
+          <h2 className="font-semibold">روند چین‌های پوستی (JP7)</h2>
           <p className="text-xs text-ink-dim">
             سیستم فقط ثبت نمی‌کند — تغییر را تفسیر می‌کند
           </p>
@@ -83,14 +83,14 @@ export function Jp7TrendCard({ data, needsSession }: { data: Jp7Trend | null; ne
             <>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div className="rounded-xl bg-surface/60 p-3">
-                  <p className="text-[11px] text-ink-dim">مجموع فعلی</p>
+                  <p className="text-xs text-ink-dim">مجموع فعلی</p>
                   <p className="text-lg font-bold">
                     {fa(data.trend.last_sum_mm)}
-                    <span className="ml-1 text-[11px] font-normal text-ink-dim">mm</span>
+                    <span className="ml-1 text-xs font-normal text-ink-dim">mm</span>
                   </p>
                 </div>
                 <div className="rounded-xl bg-surface/60 p-3">
-                  <p className="text-[11px] text-ink-dim">تغییر کل</p>
+                  <p className="text-xs text-ink-dim">تغییر کل</p>
                   <p
                     className={`text-lg font-bold ${
                       data.trend.delta_mm < 0 ? "text-success-soft" : "text-warning"
@@ -102,7 +102,7 @@ export function Jp7TrendCard({ data, needsSession }: { data: Jp7Trend | null; ne
                   </p>
                 </div>
                 <div className="rounded-xl bg-surface/60 p-3">
-                  <p className="text-[11px] text-ink-dim">در هفته</p>
+                  <p className="text-xs text-ink-dim">در هفته</p>
                   <p className="text-lg font-bold" dir="ltr">
                     {data.trend.delta_mm_per_week === null
                       ? "—"
@@ -110,7 +110,7 @@ export function Jp7TrendCard({ data, needsSession }: { data: Jp7Trend | null; ne
                   </p>
                 </div>
                 <div className="rounded-xl bg-surface/60 p-3">
-                  <p className="text-[11px] text-ink-dim">بازه</p>
+                  <p className="text-xs text-ink-dim">بازه</p>
                   <p className="text-lg font-bold">{fa(data.trend.span_days)} روز</p>
                 </div>
               </div>
@@ -130,11 +130,11 @@ export function Jp7TrendCard({ data, needsSession }: { data: Jp7Trend | null; ne
           {interp && (
             <div className="rounded-xl bg-surface/50 p-3">
               <p className="text-sm font-medium">{interp.headline}</p>
-              <p className="mt-1 text-[11px] text-ink-dim">{interp.detail}</p>
+              <p className="mt-1 text-xs text-ink-dim">{interp.detail}</p>
               {interp.suggestion && (
-                <p className="mt-2 text-[11px] text-primary-light">↳ {interp.suggestion}</p>
+                <p className="mt-2 text-xs text-primary-light">↳ {interp.suggestion}</p>
               )}
-              <p className="mt-2 text-[10px] text-ink-dim">
+              <p className="mt-2 text-xs text-ink-dim">
                 دقت: {confidenceLabel[interp.confidence] ?? interp.confidence}
                 {interp.threshold_mm !== undefined && ` · آستانهٔ تغییر ${fa(interp.threshold_mm)} mm`}
               </p>
@@ -142,7 +142,7 @@ export function Jp7TrendCard({ data, needsSession }: { data: Jp7Trend | null; ne
           )}
 
           {data.site_deltas && Object.keys(data.site_deltas).length > 0 && (
-            <details className="text-[11px] text-ink-dim">
+            <details className="text-xs text-ink-dim">
               <summary className="cursor-pointer">تغییر هر ناحیه</summary>
               <table className="mt-2 w-full text-right">
                 <thead>
@@ -172,7 +172,7 @@ export function Jp7TrendCard({ data, needsSession }: { data: Jp7Trend | null; ne
             </details>
           )}
 
-          <p className="border-t border-white/10 pt-2 text-[10px] text-ink-dim">
+          <p className="border-t border-white/10 pt-2 text-xs text-ink-dim">
             {data.body_fat_note}
           </p>
         </>

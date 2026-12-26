@@ -74,7 +74,7 @@ export function SaveRow({
         onClick={handleSave}
         disabled={saving}
         aria-busy={saving}
-        className="focus-ring rounded-lg bg-primary px-4 py-2 text-sm text-ink disabled:opacity-50"
+        className="focus-ring rounded-lg bg-primary px-4 py-2 text-sm text-bg disabled:opacity-50"
       >
         {saving ? "در حال ذخیره…" : saveLabel}
       </button>

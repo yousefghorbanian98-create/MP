@@ -56,12 +56,12 @@ export function FoodLibrary() {
     <section className="surface-card space-y-3 p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h3 className="font-semibold">پایگاه غذای ایرانی</h3>
+          <h2 className="font-semibold">پایگاه غذای ایرانی</h2>
           <p className="text-xs text-ink-dim">
             جدول آزاد (مجوز MIT) · اعداد برای ۱۰۰ گرم · چربی از معادلهٔ آتووتر تخمین زده شده
           </p>
         </div>
-        <span className="text-[11px] text-ink-dim">
+        <span className="text-xs text-ink-dim">
           {fa(visible.length)} از {fa(rows.length)} غذا
           {dryCount > 0 && ` · ${fa(dryCount)} با وزن خشک/خام`}
         </span>
@@ -106,11 +106,11 @@ export function FoodLibrary() {
             <button
               key={cat}
               onClick={() => setCategory(category === cat ? null : cat)}
-              className={`rounded-full px-2.5 py-1 text-[11px] transition-colors ${
+              className={`rounded-full px-2.5 py-1 text-xs transition-colors ${
                 category === cat ? "bg-primary/25 text-white" : "bg-surface/60 text-ink-dim hover:bg-surface"
               }`}
             >
-              {cat} <span className="opacity-60">{fa(count)}</span>
+              {cat} <span>{fa(count)}</span>
             </button>
           ))}
         </div>
@@ -135,7 +135,7 @@ export function FoodLibrary() {
                   <td className="py-1.5">
                     {f.name_fa}
                     {f.dry_or_raw && (
-                      <span className="mr-1 text-[10px] text-warning">[خشک/خام]</span>
+                      <span className="mr-1 text-xs text-warning">[خشک/خام]</span>
                     )}
                   </td>
                   <td className="py-1.5 text-ink-dim">{f.category}</td>

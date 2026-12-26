@@ -115,7 +115,7 @@ export function DeviceSessions() {
                   <p className="text-sm font-semibold">
                     {row.device_info || "دستگاه ناشناس"}
                     {row.current && (
-                      <span className="pill-green mr-2 text-[11px]">این دستگاه</span>
+                      <span className="pill-green mr-2 text-xs">این دستگاه</span>
                     )}
                   </p>
                   <p className="mt-1 text-xs tabular-nums text-ink-dim">

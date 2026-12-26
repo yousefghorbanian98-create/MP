@@ -155,8 +155,8 @@ export function Chat() {
     <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
       <aside className="surface-card flex max-h-[36rem] flex-col gap-3 p-4">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold">گفتگوها</h3>
-          <button onClick={() => void loadConversations()} className="btn-ghost px-2 py-1 text-[11px]">
+          <h2 className="font-semibold">گفتگوها</h2>
+          <button onClick={() => void loadConversations()} className="btn-ghost px-2 py-1 text-xs">
             بازخوانی
           </button>
         </div>
@@ -168,7 +168,7 @@ export function Chat() {
             placeholder="موضوع گفتگوی جدید"
             className="focus-ring min-w-0 flex-1 rounded-lg bg-surface/70 px-2 py-1.5 text-xs"
           />
-          <button onClick={() => void startConversation()} className="btn-primary px-2 py-1.5 text-[11px]">
+          <button onClick={() => void startConversation()} className="btn-primary px-2 py-1.5 text-xs">
             شروع
           </button>
         </div>
@@ -192,7 +192,7 @@ export function Chat() {
               }`}
             >
               <span className="block truncate">{c.subject || `گفتگو #${c.id}`}</span>
-              <span className="text-[10px] text-ink-dim">
+              <span className="text-xs text-ink-dim">
                 {c.last_message_at
                   ? `آخرین پیام ${timeFa(c.last_message_at)}`
                   : "بدون پیام"}
@@ -210,7 +210,7 @@ export function Chat() {
             {error}
           </p>
         )}
-        {notice && <p className="text-[11px] text-success-soft">{notice}</p>}
+        {notice && <p className="text-xs text-success-soft">{notice}</p>}
 
         {active === null ? (
           <p className="m-auto text-sm text-ink-dim">
@@ -221,12 +221,12 @@ export function Chat() {
             <div className="flex items-center justify-between border-b border-white/10 pb-2">
               <div>
                 <p className="text-sm font-medium">{active.subject || `گفتگو #${active.id}`}</p>
-                <p className="text-[10px] text-ink-dim">
+                <p className="text-xs text-ink-dim">
                   عضو #{fa(active.member_id)} · مربی #{fa(active.coach_id)}
                 </p>
               </div>
               {unread > 0 && (
-                <button onClick={() => void markRead()} className="btn-ghost px-2 py-1 text-[11px]">
+                <button onClick={() => void markRead()} className="btn-ghost px-2 py-1 text-xs">
                   {fa(unread)} خوانده‌نشده — علامت بزن
                 </button>
               )}
@@ -248,7 +248,7 @@ export function Chat() {
                   }`}
                 >
                   <p className="whitespace-pre-wrap">{m.body}</p>
-                  <p className="mt-1 text-[10px] text-ink-dim">
+                  <p className="mt-1 text-xs text-ink-dim">
                     {m.sender_role === "coach" ? "مربی" : "عضو"} · {timeFa(m.created_at)}
                     {m.read_at === null && " · خوانده نشده"}
                   </p>

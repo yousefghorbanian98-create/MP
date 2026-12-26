@@ -139,11 +139,11 @@ export function SegmentalPanel() {
   return (
     <div className="surface-card space-y-4 p-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold">آنالیز سگمنتال (آنتروپومتریک)</h3>
-        <span className="text-[10px] text-ink-dim">{report?.rule_version ?? ""}</span>
+        <h2 className="text-sm font-semibold">آنالیز سگمنتال (آنتروپومتریک)</h2>
+        <span className="text-xs text-ink-dim">{report?.rule_version ?? ""}</span>
       </div>
 
-      <p className="rounded-lg bg-warning/10 px-3 py-2 text-[11px] text-warning">
+      <p className="rounded-lg bg-warning/10 px-3 py-2 text-xs text-warning">
         این تحلیل بر پایهٔ محیط اندام و نسبت‌های استاندارد WHO است — ترکیب بدنی
         سگمنتی یا InBody نیست و دادهای از امپدانس استفاده نمیکند.
       </p>
@@ -153,12 +153,12 @@ export function SegmentalPanel() {
           {error}
         </p>
       )}
-      {notice && <p className="text-[11px] text-success-soft">{notice}</p>}
+      {notice && <p className="text-xs text-success-soft">{notice}</p>}
       {loading && <p className="text-xs text-ink-dim">در حال بارگذاری…</p>}
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
         {FIELDS.map((f) => (
-          <label key={f.key} className="text-[11px]">
+          <label key={f.key} className="text-xs">
             <span className="mb-1 block text-ink-dim">{f.label} (cm)</span>
             <input
               aria-label={f.label}
@@ -203,7 +203,7 @@ export function SegmentalPanel() {
               .map(([site, v]) => {
                 const a = v as NonNullable<typeof v>;
                 return (
-                  <div key={site} className="flex items-center justify-between text-[11px]">
+                  <div key={site} className="flex items-center justify-between text-xs">
                     <span className="text-ink-dim">{SIDE_LABEL[site] ?? site}</span>
                     <span className={BAND_COLOR[a.band] ?? ""}>
                       راست {fa(a.right_cm)} / چپ {fa(a.left_cm)} — {a.reason}
@@ -212,14 +212,14 @@ export function SegmentalPanel() {
                 );
               })}
             {Object.values(analysis.asymmetry).every((v) => v === null) && (
-              <p className="text-[11px] text-ink-dim">
+              <p className="text-xs text-ink-dim">
                 برای بررسی تقارن، هر دو سمت باید در همان جلسه اندازهگیری شوند.
               </p>
             )}
           </div>
 
           {analysis.missing.length > 0 && (
-            <p className="text-[10px] text-ink-dim">
+            <p className="text-xs text-ink-dim">
               سیگنال نامعلوم: {analysis.missing.join("، ")} — با دادهٔ ناقص
               هیچ نسبتی ساخته نمیشود.
             </p>
@@ -229,7 +229,7 @@ export function SegmentalPanel() {
 
       {report?.trend && (
         <div className="border-t border-white/10 pt-2">
-          <p className="text-[11px] text-ink-dim">
+          <p className="text-xs text-ink-dim">
             روند در {fa(report.trend.span_days)} روز: {report.trend.headline}
           </p>
         </div>

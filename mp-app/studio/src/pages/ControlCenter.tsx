@@ -298,7 +298,7 @@ export function ControlCenter() {
                     <div>
                       <p className="text-sm font-semibold">
                         {meta.label}
-                        <span className="mr-2 font-mono text-[10px] text-ink-dim">{flag.key}</span>
+                        <span className="mr-2 font-mono text-xs text-ink-dim">{flag.key}</span>
                       </p>
                       <p className="text-xs text-ink-dim">{flag.description || meta.desc || "بدون توضیح"}</p>
                     </div>

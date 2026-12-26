@@ -61,7 +61,7 @@ export function AutoregPanel() {
   return (
     <section className="surface-card space-y-3 p-5">
       <div>
-        <h3 className="font-semibold">وزنهٔ ست بعدی</h3>
+        <h2 className="font-semibold">وزنهٔ ست بعدی</h2>
         <p className="text-xs text-ink-dim">
           قاعدهٔ autoreg — بر پایهٔ تکرار انجام‌شده نسبت به هدف و RPE ثبت‌شده
         </p>
@@ -144,7 +144,7 @@ export function AutoregPanel() {
             </span>
           </p>
           <p className="mt-1 text-ink-dim">{result.reason}</p>
-          <p className="mt-1 text-[11px] text-ink-dim">
+          <p className="mt-1 text-xs text-ink-dim">
             قاعده: {result.rule_version}
           </p>
         </div>

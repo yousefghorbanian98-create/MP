@@ -351,7 +351,7 @@ export function MemberTodayProgram() {
             type="button"
             disabled
             aria-describedby="member-start-blocked-reason"
-            className="rounded-xl bg-surface px-4 py-2 text-sm font-semibold text-ink-dim opacity-70"
+            className="rounded-xl bg-surface px-4 py-2 text-sm font-semibold text-ink-dim"
           >
             شروع تمرین
           </button>

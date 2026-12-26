@@ -36,7 +36,7 @@ export function parseSafety(raw: string | undefined): SafetyFlags | null {
 export function SafetyBadge({ flags }: { flags: SafetyFlags | null }) {
   if (!flags) {
     return (
-      <span className="rounded-full bg-surface/70 px-2 py-0.5 text-[10px] text-ink-dim">
+      <span className="rounded-full bg-surface/70 px-2 py-0.5 text-xs text-ink-dim">
         ایمنی: غربالگری ثبت نشده
       </span>
     );
@@ -45,7 +45,7 @@ export function SafetyBadge({ flags }: { flags: SafetyFlags | null }) {
   return (
     <span
       title={flags.disclaimer_fa ?? undefined}
-      className={`rounded-full px-2 py-0.5 text-[10px] ${style.cls}`}
+      className={`rounded-full px-2 py-0.5 text-xs ${style.cls}`}
     >
       ایمنی: {style.label}
     </span>

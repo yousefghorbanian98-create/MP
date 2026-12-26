@@ -224,7 +224,7 @@ export function Members() {
                 {(member.full_name || "?").slice(0, 1)}
               </span>
               <div className="min-w-0">
-                <h2 className="truncate text-lg font-bold leading-tight tracking-tight">
+                <h2 className="truncate text-lg font-bold leading-tight">
                   {member.full_name || "بدون نام"}
                 </h2>
                 <p className="mt-1 truncate text-xs text-ink-dim">

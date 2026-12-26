@@ -46,7 +46,7 @@ function Bar({ row }: { row: VolumeMuscleRow }) {
         />
         <div className={`absolute inset-y-0 left-0 ${meta.bar}`} style={{ width: pct(row.effective_sets) }} />
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-3 text-[11px] text-ink-dim">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 text-xs text-ink-dim">
         <span>
           ست مؤثر <b className="text-ink">{row.effective_sets}</b> از {row.planned_sets} برنامه‌ریزی‌شده ·{" "}
           {row.source_of_number === "planned" ? "منبع: برنامه" : "منبع: گزارش عضو"}
@@ -56,13 +56,13 @@ function Bar({ row }: { row: VolumeMuscleRow }) {
         </span>
       </div>
       {row.data_state === "reported" && (
-        <p className="text-[11px] text-ink-dim">
+        <p className="text-xs text-ink-dim">
           ست سخت {row.hard_sets} · ست راحت {row.soft_sets}
           {row.unknown_rir_sets > 0 && ` · RIR نامعلوم ${row.unknown_rir_sets}`} (ست سخت = RIR ≤{" "}
           {row.landmarks.hard_set_max_rir})
         </p>
       )}
-      <p className="text-[11px] text-ink-dim">
+      <p className="text-xs text-ink-dim">
         پیشنهاد هفتهٔ بعد:{" "}
         <b className={row.suggestion.delta_sets > 0 ? "text-success-soft" : row.suggestion.delta_sets < 0 ? "text-danger" : "text-ink"}>
           {row.suggestion.delta_sets > 0 ? `+${row.suggestion.delta_sets}` : row.suggestion.delta_sets} ست
@@ -84,7 +84,7 @@ export function VolumePanel({ memberId }: { memberId: number }) {
     <section className="surface-card space-y-4 p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-semibold">حجم هفتگی و نشانگرهای علمی</h3>
+          <h2 className="font-semibold">حجم هفتگی و نشانگرهای علمی</h2>
           <p className="text-xs text-ink-dim">
             ست سخت هر گروه عضلانی در برابر MV/MEV/MAV/MRV — قاعدهٔ مربی‌گری، نه معادلهٔ پزشکی
           </p>
@@ -118,13 +118,13 @@ export function VolumePanel({ memberId }: { memberId: number }) {
             </p>
           ) : (
             <>
-              <p className="text-[11px] text-ink-dim">{data.reason}</p>
+              <p className="text-xs text-ink-dim">{data.reason}</p>
               <div className="space-y-5">
                 {data.muscles.map((m) => (
                   <Bar key={m.muscle} row={m} />
                 ))}
               </div>
-              <p className="border-t border-white/10 pt-3 text-[11px] text-ink-dim">
+              <p className="border-t border-white/10 pt-3 text-xs text-ink-dim">
                 منبع جدول: {data.muscles[0].landmarks.source}
               </p>
             </>

@@ -127,7 +127,7 @@ export function Settings() {
               <div>
                 <p className="text-sm font-semibold">
                   {meta.label}
-                  <span className="mr-2 font-mono text-[10px] text-ink-dim">{f.key}</span>
+                  <span className="mr-2 font-mono text-xs text-ink-dim">{f.key}</span>
                 </p>
                 <p className="text-xs text-ink-dim">{f.description || meta.desc || "بدون توضیح"}</p>
               </div>
@@ -159,7 +159,7 @@ export function Settings() {
       </StateView>
 
       <div className="surface-card p-5">
-        <h3 className="text-sm font-semibold">اطلاعات سیستم (از سرور)</h3>
+        <h2 className="text-sm font-semibold">اطلاعات سیستم (از سرور)</h2>
         {health ? (
           <dl className="mt-3 grid grid-cols-2 gap-3 text-xs">
             <div className="rounded-xl bg-surface/60 p-3">

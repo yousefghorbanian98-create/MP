@@ -54,7 +54,7 @@ export function ReadinessPanel() {
     <section className="surface-card space-y-3 p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h3 className="font-semibold">آمادگی / خستگی</h3>
+          <h2 className="font-semibold">آمادگی / خستگی</h2>
           <p className="text-xs text-ink-dim">
             چند سیگنال، یک تصمیم — وزن‌دار و قابل بازبینی
           </p>
@@ -80,7 +80,7 @@ export function ReadinessPanel() {
               <p className="text-3xl font-bold">
                 {r.score === null ? "—" : fa(Math.round(r.score))}
               </p>
-              <p className="text-[10px] text-ink-dim">از ۱۰۰</p>
+              <p className="text-xs text-ink-dim">از ۱۰۰</p>
             </div>
             <div className="flex-1">
               {/* INV-05: امتیاز نامعلوم نباید نوار ۰٪ (بدترین حالت) بسازد. */}
@@ -103,7 +103,7 @@ export function ReadinessPanel() {
                   />
                 </div>
               )}
-              <p className="mt-1 text-[11px] text-ink-dim">
+              <p className="mt-1 text-xs text-ink-dim">
                 زیر {fa(r.thresholds.deload_below)} ⇒ کاهش خودکار حجم
               </p>
             </div>
@@ -112,11 +112,11 @@ export function ReadinessPanel() {
           <p className="text-xs">
             توصیه: <b className={rec.cls}>{rec.label}</b>
           </p>
-          <p className="text-[11px] text-ink-dim">{r.reason}</p>
+          <p className="text-xs text-ink-dim">{r.reason}</p>
 
           <div className="space-y-1.5">
             {r.signals.map((s) => (
-              <div key={s.name} className="flex items-start gap-2 text-[11px]">
+              <div key={s.name} className="flex items-start gap-2 text-xs">
                 <span className="w-24 shrink-0 text-ink-dim">
                   {signalLabels[s.name] ?? s.name}
                 </span>
@@ -134,14 +134,14 @@ export function ReadinessPanel() {
           </div>
 
           {r.missing_signals.length > 0 && (
-            <p className="rounded-lg bg-surface/40 px-3 py-2 text-[11px] text-warning">
+            <p className="rounded-lg bg-surface/40 px-3 py-2 text-xs text-warning">
               سیگنال نامعلوم: {r.missing_signals.map((n) => signalLabels[n] ?? n).join(" · ")} —
               وزن این سیگنال‌ها به بقیه توزیع شده، نه اینکه صفر حساب شوند.
             </p>
           )}
 
           {data?.data_counts && (
-            <p className="text-[10px] text-ink-dim">
+            <p className="text-xs text-ink-dim">
               {fa(data.data_counts.feedback_rows)} بازخورد ست ·{" "}
               {fa(data.data_counts.sets_last_7_days)} ست در ۷ روز اخیر ·{" "}
               {fa(data.data_counts.sets_prior_7_days)} ست در ۷ روز قبل
@@ -149,10 +149,10 @@ export function ReadinessPanel() {
           )}
 
           {data?.note && (
-            <p className="border-t border-white/10 pt-2 text-[10px] text-ink-dim">{data.note}</p>
+            <p className="border-t border-white/10 pt-2 text-xs text-ink-dim">{data.note}</p>
           )}
 
-          <details className="text-[10px] text-ink-dim">
+          <details className="text-xs text-ink-dim">
             <summary className="cursor-pointer">وزن سیگنال‌ها و آستانه‌ها</summary>
             <p className="mt-1" dir="ltr">
               {Object.entries(r.weights)

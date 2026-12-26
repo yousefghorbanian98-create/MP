@@ -69,8 +69,8 @@ export function RemindersPanel() {
   return (
     <div className="surface-card space-y-3 p-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold">یادآوری‌ها</h3>
-        <button onClick={() => void load()} className="btn-ghost px-2 py-1 text-[11px]">
+        <h2 className="text-sm font-semibold">یادآوری‌ها</h2>
+        <button onClick={() => void load()} className="btn-ghost px-2 py-1 text-xs">
           بازخوانی
         </button>
       </div>
@@ -100,18 +100,18 @@ export function RemindersPanel() {
                   <div className="flex items-center justify-between">
                     <span className="font-medium">
                       {r.title}
-                      <span className="mr-2 text-[10px] text-ink-dim">
+                      <span className="mr-2 text-xs text-ink-dim">
                         {PRIORITY_FA[r.priority] ?? r.priority}
                       </span>
                     </span>
                     {r.due_in_days > 0 && (
-                      <span className="text-[10px] text-ink-dim">
+                      <span className="text-xs text-ink-dim">
                         {fa(r.due_in_days)} روز دیگر
                       </span>
                     )}
                   </div>
                   <p className="mt-1 text-ink-dim">{r.body}</p>
-                  <p className="mt-1 text-[10px] text-ink-dim/70">قاعده: {r.rule}</p>
+                  <p className="mt-1 text-xs text-ink-dim">قاعده: {r.rule}</p>
                 </li>
               ))}
             </ul>
@@ -119,12 +119,12 @@ export function RemindersPanel() {
 
           {report.skipped.length > 0 && (
             <div className="border-t border-white/10 pt-2">
-              <p className="text-[10px] text-ink-dim">
+              <p className="text-xs text-ink-dim">
                 یادآوری ساخته‌نشده (دادهٔ ناکافی — نه «همه‌چیز خوب است»):
               </p>
               <ul className="mt-1 space-y-0.5">
                 {report.skipped.map((s) => (
-                  <li key={s.key} className="text-[10px] text-ink-dim">
+                  <li key={s.key} className="text-xs text-ink-dim">
                     · {s.key}: {s.reason}
                   </li>
                 ))}
@@ -132,7 +132,7 @@ export function RemindersPanel() {
             </div>
           )}
 
-          <p className="text-[10px] text-ink-dim/70">
+          <p className="text-xs text-ink-dim">
             {report.thresholds ? (
               <>
                 آستانه‌ها: تمدید {fa(report.thresholds.renewal_lead_days)} روز قبل ·

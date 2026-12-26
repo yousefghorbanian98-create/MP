@@ -102,7 +102,7 @@ export function Dashboard() {
         <div className="xl:col-span-2">
           <div className="surface-card p-5">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-lg font-semibold">حضور ۷ روز اخیر</h3>
+              <h2 className="text-lg font-semibold">حضور ۷ روز اخیر</h2>
             </div>
             <StateView
               loading={attendance.loading}

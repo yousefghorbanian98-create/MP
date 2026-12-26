@@ -60,7 +60,7 @@ export function Landing() {
               id="landing-title"
               as="h1"
               text="برنامهٔ تمرین، حضور و پیشرفت در یک جا"
-              className="mt-3 text-[2rem] font-bold leading-[1.25] tracking-[-0.02em] text-ink sm:text-[2.5rem]"
+              className="mt-3 text-[2rem] font-bold leading-[1.25] text-ink sm:text-[2.5rem]"
             />
             <p className="mt-4 max-w-[46ch] text-sm leading-7 text-ink-dim">
               اعضا برنامه و روند خود را می‌بینند و مربی برنامه را بازبینی می‌کند. ورود با کد یک‌بارمصرف
@@ -103,7 +103,7 @@ export function Landing() {
           )}
         </section>
 
-        <p className="pb-2 text-center text-[11px] leading-5 text-ink-dim">Muscle Paradise — باشگاه</p>
+        <p className="pb-2 text-center text-xs leading-5 text-ink-dim">Muscle Paradise — باشگاه</p>
       </div>
     </main>
   );

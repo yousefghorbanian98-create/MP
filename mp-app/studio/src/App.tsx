@@ -237,8 +237,8 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
             <div className="flex items-center gap-2.5 rounded-full border border-[var(--m-line)] bg-[var(--m-card)] py-1.5 pe-4 ps-1.5">
               <BrandMark size="sm" />
               <span className="leading-tight">
-                <span className="block text-[11px] font-medium tracking-[0.08em] text-[var(--m-subtle)]">MUSCLE PARADISE</span>
-                <h1 className="mt-0.5 text-[15px] font-bold tracking-tight">فضای عضو</h1>
+                <span className="block text-xs font-medium tracking-[0.08em] text-[var(--m-subtle)]">MUSCLE PARADISE</span>
+                <h1 className="mt-0.5 text-[15px] font-bold">فضای عضو</h1>
               </span>
             </div>
             <span className="flex-1" />
@@ -264,7 +264,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
               id="member-page-title"
               as="h2"
               text={title}
-              className="text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[2.25rem]"
+              className="text-[2rem] font-bold leading-[1.15] text-ink sm:text-[2.25rem]"
             />
             <p className="mt-2 max-w-[34ch] text-sm leading-7 text-[var(--m-soft)]">{memberSubtitles[page]}</p>
           </div>
@@ -353,7 +353,7 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
             </Suspense>
           </section>
           <ToastViewport />
-          <p className="pb-2 text-center text-[11px] leading-5 text-[var(--m-subtle)]">
+          <p className="pb-2 text-center text-xs leading-5 text-[var(--m-subtle)]">
             Muscle Paradise — باشگاه
           </p>
         </div>

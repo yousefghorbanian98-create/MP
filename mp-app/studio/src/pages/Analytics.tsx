@@ -70,7 +70,7 @@ export function Analytics() {
           </p>
         </div>
         {data && (
-          <span className="rounded-full bg-primary/10 px-3 py-1 text-[11px] text-primary-light">
+          <span className="rounded-full bg-primary/10 px-3 py-1 text-xs text-primary-light">
             {data.rule_version} · بازه {fa(data.window_days)} روز
           </span>
         )}
@@ -78,7 +78,7 @@ export function Analytics() {
 
       <motion.div {...motionPreset.rise} className="surface-card p-5">
         <h3 className="text-sm font-bold">در خطر ریزش (churn)</h3>
-        <p className="mt-0.5 text-[11px] text-ink-dim">
+        <p className="mt-0.5 text-xs text-ink-dim">
           قواعد شفاف: بی‌فعالیتی/انقضای نزدیک/بدهی/افت مراجعه با دلیل — بدون داده = نامعلوم (نه صفر)
         </p>
         <div className="mt-3 space-y-2">
@@ -87,12 +87,12 @@ export function Analytics() {
             const band = CHURN_BANDS[row.band] ?? CHURN_BANDS.low;
             return (
               <div key={row.member_id} className="flex items-start gap-3 rounded-xl bg-surface/60 px-3 py-2">
-                <span className={`mt-0.5 rounded-full px-2 py-0.5 text-[10px] ${band.className}`}>
+                <span className={`mt-0.5 rounded-full px-2 py-0.5 text-xs ${band.className}`}>
                   {band.label}
                 </span>
                 <div className="flex-1">
                   <p className="text-sm">{row.full_name || `عضو ${row.member_id}`}</p>
-                  <p className="text-[11px] text-ink-dim">{row.reason}</p>
+                  <p className="text-xs text-ink-dim">{row.reason}</p>
                 </div>
                 <span className="text-xs text-ink-dim">{row.risk_score ?? "—"}</span>
               </div>
@@ -105,7 +105,7 @@ export function Analytics() {
         {sections.map((sec) => (
           <motion.div key={sec.key} {...motionPreset.rise} className="surface-card p-5">
             <h3 className="text-sm font-bold">{sec.title}</h3>
-            <p className="mt-0.5 text-[11px] text-ink-dim">{sec.hint}</p>
+            <p className="mt-0.5 text-xs text-ink-dim">{sec.hint}</p>
             <div className="mt-3 space-y-2">
               {(!data || (data[sec.key] as unknown[]).length === 0) && (
                 <p className="text-xs text-ink-dim">داده‌ای ثبت نشده — رتبه‌ای نمایش داده نمی‌شود</p>

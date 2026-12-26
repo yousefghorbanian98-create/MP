@@ -74,7 +74,7 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
   return (
     <section className="surface-card space-y-4 p-5">
       <div>
-        <h3 className="font-semibold">تغذیهٔ سازگار — TDEE واقعی</h3>
+        <h2 className="font-semibold">تغذیهٔ سازگار — TDEE واقعی</h2>
         <p className="text-xs text-ink-dim">
           تخمین از روی روند وزن و مصرف واقعی، نه فقط فرمول. هر کیلوگرم تغییر وزن ≈ ۷۷۰۰
           کیلوکالری.
@@ -92,35 +92,35 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-xl bg-surface/60 p-3">
-              <p className="text-[11px] text-ink-dim">TDEE برآوردی</p>
+              <p className="text-xs text-ink-dim">TDEE برآوردی</p>
               <p className="text-lg font-bold">
                 {est.tdee_kcal === null ? "نامعلوم" : fa(Math.round(est.tdee_kcal))}
               </p>
             </div>
             <div className="rounded-xl bg-surface/60 p-3">
-              <p className="text-[11px] text-ink-dim">روند وزن</p>
+              <p className="text-xs text-ink-dim">روند وزن</p>
               <p className="text-lg font-bold" dir="ltr">
                 {trend?.slope_kg_per_week === null || trend?.slope_kg_per_week === undefined
                   ? "—"
                   : `${trend.slope_kg_per_week > 0 ? "+" : ""}${trend.slope_kg_per_week.toFixed(2)}`}
-                <span className="ml-1 text-[11px] font-normal text-ink-dim">kg/هفته</span>
+                <span className="ml-1 text-xs font-normal text-ink-dim">kg/هفته</span>
               </p>
             </div>
             <div className="rounded-xl bg-surface/60 p-3">
-              <p className="text-[11px] text-ink-dim">میانگین مصرف</p>
+              <p className="text-xs text-ink-dim">میانگین مصرف</p>
               <p className="text-lg font-bold">
                 {est.mean_intake_kcal === null ? "—" : fa(Math.round(est.mean_intake_kcal))}
               </p>
             </div>
             <div className="rounded-xl bg-surface/60 p-3">
-              <p className="text-[11px] text-ink-dim">هدف فعلی</p>
+              <p className="text-xs text-ink-dim">هدف فعلی</p>
               <p className="text-lg font-bold">
                 {data.current_target_kcal === null ? "بدون برنامه" : fa(data.current_target_kcal)}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-[11px] text-ink-dim">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-dim">
             <span className={conf.cls}>{conf.label}</span>
             <span>
               {fa(data.data_counts.weight_entries)} وزن · {fa(data.data_counts.intake_days)} روز غذا
@@ -130,10 +130,10 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
             )}
           </div>
 
-          <p className="text-[11px] text-ink-dim">{est.reason}</p>
+          <p className="text-xs text-ink-dim">{est.reason}</p>
 
           {trend?.notes && trend.notes.length > 0 && (
-            <ul className="space-y-1 text-[11px] text-warning">
+            <ul className="space-y-1 text-xs text-warning">
               {trend.notes.map((n) => (
                 <li key={n} className="inline-flex items-center gap-1"><WarningOutlined aria-hidden /> {n}</li>
               ))}
@@ -151,14 +151,14 @@ export function AdaptiveNutritionPanel({ memberId }: { memberId: number }) {
                     {sug.suggested_target_kcal}
                   </span>
                 )}
-                {sug.capped && <span className="ml-2 text-[10px] text-warning">(سقف ۱۵٪)</span>}
+                {sug.capped && <span className="ml-2 text-xs text-warning">(سقف ۱۵٪)</span>}
               </p>
-              <p className="mt-1 text-[11px] text-ink-dim">{sug.reason}</p>
+              <p className="mt-1 text-xs text-ink-dim">{sug.reason}</p>
             </div>
           )}
 
           {est.assumptions && (
-            <details className="text-[11px] text-ink-dim">
+            <details className="text-xs text-ink-dim">
               <summary className="cursor-pointer">فرض‌های محاسبه</summary>
               <ul className="mt-1 list-inside list-disc space-y-0.5">
                 {est.assumptions.map((a) => (

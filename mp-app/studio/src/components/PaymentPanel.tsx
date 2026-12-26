@@ -261,7 +261,7 @@ export function PaymentPanel() {
           )}
 
           {receipt && (
-            <div className="mt-2 rounded-lg border border-success-deep/30 p-3 text-[11px] leading-6">
+            <div className="mt-2 rounded-lg border border-success-deep/30 p-3 text-xs leading-6">
               <p className="font-bold">{receipt.status === "refunded" ? "رسید بازگشت وجه" : "رسید پرداخت"} #{receipt.payment_id}</p>
               <p>مبلغ: {fmt(receipt.amount_rial)} ریال</p>
               <p>کد پیگیری پرداخت: {receipt.reference_id}</p>

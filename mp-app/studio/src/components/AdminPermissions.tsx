@@ -128,7 +128,7 @@ export function AdminPermissions() {
   if (forbidden) {
     return (
       <section className="surface-card p-5" aria-label="مجوزهای شخصی">
-        <h3 className="text-sm font-semibold">مجوزهای شخصی</h3>
+        <h2 className="text-sm font-semibold">مجوزهای شخصی</h2>
         <p className="mt-2 text-xs text-ink-dim">
           سرور این حساب را برای مدیریت مجوز مجاز نمی‌داند — فقط مالک سیستم مجاز است.
         </p>
@@ -139,7 +139,7 @@ export function AdminPermissions() {
   return (
     <section className="surface-card p-5" aria-label="مجوزهای شخصی">
       <header className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold">مجوزهای شخصی ادمین</h3>
+        <h2 className="text-sm font-semibold">مجوزهای شخصی ادمین</h2>
         <Button size="small" onClick={() => void loadUsersAndKeys()} disabled={loading}>
           بازخوانی
         </Button>

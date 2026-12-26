@@ -142,7 +142,7 @@ export function Nutrition() {
         <JalaliDateField label="تاریخ" value={date} onChange={setDate} />
         <div className="text-xs text-ink-dim">
           عضو #{fa(memberId)}
-          <p className="mt-1 text-[11px]">ثبت و مشاهدهٔ وعده‌های واقعی — نه برنامهٔ تجویزی</p>
+          <p className="mt-1 text-xs">ثبت و مشاهدهٔ وعده‌های واقعی — نه برنامهٔ تجویزی</p>
         </div>
       </div>
 
@@ -151,7 +151,7 @@ export function Nutrition() {
       {data && (
         <div className="surface-card space-y-3 p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="font-semibold">جمع {data.date}</h3>
+            <h2 className="font-semibold">جمع {data.date}</h2>
             <span className={data.data_state === "logged" ? "pill-green" : "pill-gold"}>
               {data.data_state === "logged" ? "ثبت‌شده" : "ثبت نشده"}
             </span>
@@ -169,12 +169,12 @@ export function Nutrition() {
                 const tgt = target ? target[k as keyof typeof target] : 0;
                 return (
                   <div key={k} className="rounded-xl bg-surface/60 p-3">
-                    <p className="text-[11px] text-ink-dim">{label}</p>
+                    <p className="text-xs text-ink-dim">{label}</p>
                     <p className="text-lg font-bold">
                       {fa(Math.round(value))}
-                      <span className="ml-1 text-[11px] font-normal text-ink-dim">{unit}</span>
+                      <span className="ml-1 text-xs font-normal text-ink-dim">{unit}</span>
                     </p>
-                    <p className="text-[11px] text-ink-dim">
+                    <p className="text-xs text-ink-dim">
                       {hasTarget ? `از ${fa(Math.round(tgt))}` : "بدون هدف"}
                     </p>
                   </div>
@@ -184,7 +184,7 @@ export function Nutrition() {
           )}
 
           {!hasTarget && (
-            <p className="rounded-lg bg-surface/50 px-3 py-2 text-[11px] text-ink-dim">
+            <p className="rounded-lg bg-surface/50 px-3 py-2 text-xs text-ink-dim">
               برنامهٔ تغذیهٔ تأییدشده‌ای برای این عضو نیست — پس هدفی هم نمایش داده نمی‌شود.
               هدف از هوا ساخته نمی‌شود.
             </p>
@@ -210,7 +210,7 @@ export function Nutrition() {
                     <td className="py-1.5">
                       {it.name_fa}
                       {it.warning && (
-                        <span className="mr-2 inline-flex items-center gap-1 text-[10px] text-warning">
+                        <span className="mr-2 inline-flex items-center gap-1 text-xs text-warning">
                       <WarningOutlined aria-hidden /> {it.warning}
                     </span>
                       )}
@@ -233,7 +233,7 @@ export function Nutrition() {
 
       {/* ثبت وعده */}
       <div className="surface-card space-y-3 p-5">
-        <h3 className="font-semibold">ثبت وعده</h3>
+        <h2 className="font-semibold">ثبت وعده</h2>
 
         {msg && <p className="rounded-lg bg-success-deep/10 px-3 py-2 text-xs text-success-soft">{msg}</p>}
         {err && (
@@ -260,7 +260,7 @@ export function Nutrition() {
             {searching ? "جستجو…" : "جستجو"}
           </button>
         </div>
-        {searchError && <p className="text-[11px] text-ink-dim">{searchError}</p>}
+        {searchError && <p className="text-xs text-ink-dim">{searchError}</p>}
 
         {results.length > 0 && (
           <div className="max-h-56 space-y-1 overflow-auto">
@@ -275,7 +275,7 @@ export function Nutrition() {
                 <span>
                   {f.name_fa}
                   {f.dry_or_raw && (
-                    <span className="mr-2 text-[10px] text-warning">وزن خشک/خام</span>
+                    <span className="mr-2 text-xs text-warning">وزن خشک/خام</span>
                   )}
                 </span>
                 <span className="text-ink-dim">
@@ -316,7 +316,7 @@ export function Nutrition() {
         </div>
 
         {selected && (
-          <p className="text-[11px] text-ink-dim">
+          <p className="text-xs text-ink-dim">
             انتخاب‌شده: <b className="text-ink">{selected.name_fa}</b>
             {selected.dry_or_raw && " — اعداد برای وزن خشک/خام است"}
           </p>

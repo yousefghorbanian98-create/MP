@@ -60,14 +60,14 @@ export function RoleManager() {
 
   return (
     <div className="surface-card p-5">
-      <h3 className="text-sm font-bold">admin pass — نقش‌های کاربران</h3>
-      <p className="mt-0.5 text-[11px] text-ink-dim">
+      <h2 className="text-sm font-bold">admin pass — نقش‌های کاربران</h2>
+      <p className="mt-0.5 text-xs text-ink-dim">
         فقط مالک سیستم (super_admin) می‌تواند نقش بدهد؛ تغییر نقش خودتان ممنوع است؛ هر تغییر در لاگ ممیزی ثبت می‌شود
       </p>
       {error && (
         <p className="mt-2 rounded-lg bg-danger/10 px-3 py-2 text-xs text-danger" role="alert">
           {error}
-          <span className="mt-1 block text-[11px] text-ink-dim">
+          <span className="mt-1 block text-xs text-ink-dim">
             این بخش فقط برای مالک سیستم (super_admin) باز است؛ مدیر معمولی ۴۰۳ می‌گیرد و
             لیست خالی نشان داده نمی‌شود.
           </span>
@@ -88,7 +88,7 @@ export function RoleManager() {
             />
             {u.role !== "member" && (
               <button
-                className="rounded-lg bg-danger/10 px-2 py-1 text-[11px] text-danger disabled:opacity-50"
+                className="rounded-lg bg-danger/10 px-2 py-1 text-xs text-danger disabled:opacity-50"
                 disabled={busy}
                 onClick={() => revokeUserRole(u.id).then(load).catch((e) => setError(e.message))}
               >
@@ -102,11 +102,11 @@ export function RoleManager() {
       <h4 className="mt-5 text-xs font-semibold">آخرین تغییرات نقش (لاگ ممیزی)</h4>
       <div className="mt-2 space-y-1">
         {audit.slice(0, 6).map((row) => (
-          <p key={row.id} className="text-[11px] text-ink-dim">
+          <p key={row.id} className="text-xs text-ink-dim">
             #{row.id} · کاربر {row.entity_id} · {row.detail} · {row.created_at?.slice(0, 16).replace("T", " ")}
           </p>
         ))}
-        {audit.length === 0 && <p className="text-[11px] text-ink-dim">تغییری ثبت نشده</p>}
+        {audit.length === 0 && <p className="text-xs text-ink-dim">تغییری ثبت نشده</p>}
       </div>
     </div>
   );

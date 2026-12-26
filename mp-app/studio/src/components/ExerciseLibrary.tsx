@@ -65,7 +65,7 @@ export function ExerciseLibrary() {
     <section className="surface-card space-y-3 p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h3 className="font-semibold">کتابخانهٔ حرکات</h3>
+          <h2 className="font-semibold">کتابخانهٔ حرکات</h2>
           <p className="text-xs text-ink-dim">
             تصاویر اجرا از پایگاه آزاد (Unlicense) · دو فریم شروع و پایان
           </p>
@@ -133,12 +133,12 @@ export function ExerciseLibrary() {
               )}
               <div className="space-y-0.5 p-2">
                 <p className="text-sm font-medium">{r.name_fa}</p>
-                <p className="text-[11px] text-ink-dim">
+                <p className="text-xs text-ink-dim">
                   {MUSCLE_LABELS[r.muscle_group] ?? r.muscle_group}
                   {r.equipment ? ` · ${r.equipment}` : ""}
                 </p>
                 {isOpen && r.name_en && (
-                  <p dir="ltr" className="text-[11px] text-ink-dim">
+                  <p dir="ltr" className="text-xs text-ink-dim">
                     {r.name_en}
                   </p>
                 )}

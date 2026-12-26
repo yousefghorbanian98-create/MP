@@ -174,7 +174,7 @@ export function Programs() {
           </button>
         ))}
         {data && (
-          <span className="mr-auto text-[11px] text-ink-dim">قاعده: {data.rule_version}</span>
+          <span className="mr-auto text-xs text-ink-dim">قاعده: {data.rule_version}</span>
         )}
       </div>
 
@@ -207,7 +207,7 @@ export function Programs() {
           >
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-semibold">{p.member_name || "بدون نام"}</h3>
+                <h2 className="font-semibold">{p.member_name || "بدون نام"}</h2>
                 <p className="text-xs text-ink-dim">
                   هدف: {p.goal || "—"} · {fa(p.weeks_count)} هفته · نسخهٔ موتور{" "}
                   {p.engine_version || "—"}
@@ -224,7 +224,7 @@ export function Programs() {
               const safety = parseSafety(p.safety_flags);
               if (!safety?.blocked?.length) return null;
               return (
-                <div className="mt-3 space-y-1 rounded-lg bg-danger/10 p-3 text-[11px] text-danger">
+                <div className="mt-3 space-y-1 rounded-lg bg-danger/10 p-3 text-xs text-danger">
                   {safety.blocked.map((b) => (
                     <p key={b.constraint}>
                       {b.label_fa}: {b.blocked_exercises.join("، ")} ممنوع — جایگزین:{" "}
@@ -246,7 +246,7 @@ export function Programs() {
               </p>
             )}
 
-            <div className="mt-4 flex items-center justify-between text-[11px] text-ink-dim">
+            <div className="mt-4 flex items-center justify-between text-xs text-ink-dim">
               <span>
                 {p.approved_at
                   ? `تأیید: ${formatShopDate(p.approved_at)}`
