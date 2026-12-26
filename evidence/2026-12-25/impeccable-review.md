@@ -101,4 +101,4 @@
 - **اسکن دوباره (زنده، ۲۳ مسیر):** `/staff/dashboard|members|classes|checkin|finance|analytics|programs|nutrition|settings|shop|chat|expenses|history`، `/login`، `/welcome`، `/member` و `today|wallet|classes|payments|checkin` → **۰ یافته** (`--no-advisory`).
 - **پاس منبع دوباره:** ۲ یافتهٔ `border-accent-on-rounded` در `CheckIn.tsx:47` (قاب اسکنر) با حذف گوشه‌های گرد (`rounded-tr/tl/br/bl-[28px]`) از چهار گوشهٔ قاب برطرف شد؛ اسکن منبع روی ۱۱۲ فایل: **۰ یافته**.
 - **گیت‌ها:** `tsc -b` ۰، `eslint --max-warnings=0` ۰، ۵ فایل تست (۳۴ تست) PASS، `bundle_budget` 376.36/377 kB PASS، `contrast_audit` ۰ از ۱۵، `slop_scan` PASS.
-- baseline بصری `evidence/screens-baseline/` پس از این تغییرها بازتولید شد (۱۷ عکس + `profile.json` با `studio_commit` = `57cc0757+dirty(checkin-corner-fix)`؛ سرریز افقی صفر).
+- baseline بصری `evidence/screens-baseline/` پس از این تغییرها و سپس پس از commit تایپوگرافی (`e1ca740b`) بازتولید شد (۱۷ عکس + `profile.json` با `studio_commit` = `e1ca740b`؛ سرریز افقی صفر). کامیت baseline: `ad826bba`.
