@@ -99,6 +99,6 @@
 - **padding چسبیده (`cramped-padding`):** افزودن `p-5` به شاخهٔ خالی `StateView` (در `programs` حالت خالی بدون padding بود).
 - **سرریز ستون (`checkin`):** سقف ارتفاع و اسکرول داخلی برای فهرست ورودهای اخیر (`max-h-[26rem] overflow-y-auto`).
 - **اسکن دوباره (زنده، ۲۳ مسیر):** `/staff/dashboard|members|classes|checkin|finance|analytics|programs|nutrition|settings|shop|chat|expenses|history`، `/login`، `/welcome`، `/member` و `today|wallet|classes|payments|checkin` → **۰ یافته** (`--no-advisory`).
-- **پاس منبع دوباره:** فقط ۲ یافتهٔ از پیش‌ماندهٔ `border-accent-on-rounded` در `CheckIn.tsx:47` (قاب اسکنر) — خارج از فهرست این دور.
+- **پاس منبع دوباره:** ۲ یافتهٔ `border-accent-on-rounded` در `CheckIn.tsx:47` (قاب اسکنر) با حذف گوشه‌های گرد (`rounded-tr/tl/br/bl-[28px]`) از چهار گوشهٔ قاب برطرف شد؛ اسکن منبع روی ۱۱۲ فایل: **۰ یافته**.
 - **گیت‌ها:** `tsc -b` ۰، `eslint --max-warnings=0` ۰، ۵ فایل تست (۳۴ تست) PASS، `bundle_budget` 376.36/377 kB PASS، `contrast_audit` ۰ از ۱۵، `slop_scan` PASS.
-- baseline بصری `evidence/screens-baseline/` در این دور بازتولید نشد؛ عکس‌ها هنوز وضعیت پیش از این تغییرها را نشان می‌دهند.
+- baseline بصری `evidence/screens-baseline/` پس از این تغییرها بازتولید شد (۱۷ عکس + `profile.json` با `studio_commit` = `57cc0757+dirty(checkin-corner-fix)`؛ سرریز افقی صفر).

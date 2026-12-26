@@ -42,7 +42,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 345758,
+      "bytes": 339426,
       "scroll_width": 1432
     },
     {
@@ -54,7 +54,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 393952,
+      "bytes": 393656,
       "scroll_width": 1432
     },
     {
@@ -78,7 +78,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 508442,
+      "bytes": 508340,
       "scroll_width": 1432
     },
     {
@@ -228,6 +228,6 @@
   ],
   "run": {
     "base": "http://127.0.0.1:4173",
-    "studio_commit": "57cc0757"
+    "studio_commit": "57cc0757+dirty(checkin-corner-fix)"
   }
 }

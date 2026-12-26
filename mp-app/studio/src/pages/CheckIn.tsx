@@ -44,7 +44,7 @@ export function CheckIn() {
           {/* قاب تشخیص چهره */}
           <div className="relative h-64 w-52">
             <div className="absolute inset-0 rounded-[28px] border-2 border-primary/50" />
-            {(["right-0 top-0 rounded-tr-[28px] border-t-2 border-r-2", "left-0 top-0 rounded-tl-[28px] border-t-2 border-l-2", "right-0 bottom-0 rounded-br-[28px] border-b-2 border-r-2", "left-0 bottom-0 rounded-bl-[28px] border-b-2 border-l-2"] as const).map((cls) => (
+            {(["right-0 top-0 border-t-2 border-r-2", "left-0 top-0 border-t-2 border-l-2", "right-0 bottom-0 border-b-2 border-r-2", "left-0 bottom-0 border-b-2 border-l-2"] as const).map((cls) => (
               <span key={cls} className={`absolute h-10 w-10 border-primary ${cls}`} />
             ))}
             {/*
