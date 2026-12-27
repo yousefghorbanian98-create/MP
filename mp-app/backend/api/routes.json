@@ -70,6 +70,7 @@
   "/api/v1/library/exercises",
   "/api/v1/library/exercises/{exercise_id}",
   "/api/v1/members",
+  "/api/v1/members/duplicates",
   "/api/v1/members/me",
   "/api/v1/members/me/checkins",
   "/api/v1/members/me/face-consent",
@@ -77,6 +78,7 @@
   "/api/v1/members/memberships/from-plan",
   "/api/v1/members/memberships/plans",
   "/api/v1/members/memberships/{membership_id}/invoice",
+  "/api/v1/members/merge",
   "/api/v1/members/{member_id}",
   "/api/v1/members/{member_id}/memberships",
   "/api/v1/metrics",
@@ -2135,6 +2137,33 @@
   },
   {
    "method": "GET",
+   "path": "/api/v1/members/duplicates",
+   "operationId": "duplicate_members_api_v1_members_duplicates_get",
+   "tags": [
+    "members"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "GET",
    "path": "/api/v1/members/me",
    "operationId": "get_me_api_v1_members_me_get",
    "tags": [
@@ -2344,6 +2373,30 @@
     "super_admin"
    ],
    "always_roles": [],
+   "anonymous": "never"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/members/merge",
+   "operationId": "merge_members_api_v1_members_merge_post",
+   "tags": [
+    "members"
+   ],
+   "guards": [
+    "permission",
+    "roles"
+   ],
+   "scopes": [],
+   "roles": [
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "manager",
+    "admin",
+    "super_admin"
+   ],
    "anonymous": "never"
   },
   {

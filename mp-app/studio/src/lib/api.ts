@@ -700,6 +700,65 @@ export function updateMember(memberId: number, patch: MemberPatch, token = getTo
   return sendJson<MemberRecord>("PATCH", `/members/${memberId}`, patch, token);
 }
 
+// ── F10-09: تشخیص و ادغام عضو تکراری ──
+
+export interface DuplicateMemberRow {
+  member_id: number;
+  user_id: number;
+  full_name: string;
+  phone: string;
+  gender: string;
+  goal: string;
+  birth_date: string | null;
+  created_at: string | null;
+  is_active: boolean;
+  memberships: number;
+  checkins: number;
+  payments: number;
+}
+
+export interface DuplicateMemberGroup {
+  match_reason: string;
+  normalized_name: string;
+  gender: string;
+  suggested_primary_member_id: number;
+  members: DuplicateMemberRow[];
+}
+
+export interface DuplicateMembersReport {
+  rule_version: string;
+  generated_at: string;
+  scanned_members: number;
+  group_count: number;
+  groups: DuplicateMemberGroup[];
+}
+
+/** گروه‌های عضو با نام نرمال‌شده و جنسیت یکسان — فقط خواندن (F10-09). */
+export function fetchDuplicateMembers(token = getToken(), signal?: AbortSignal) {
+  return getJson<DuplicateMembersReport>("/members/duplicates", token, signal);
+}
+
+export interface MemberMergeResult {
+  rule_version: string;
+  primary_member_id: number;
+  merged_member_id: number;
+  merged_user_id: number;
+  filled_fields: string[];
+  moved: Record<string, number>;
+  dropped: Record<string, number>;
+  user_refs_moved: Record<string, number>;
+  audit_log_id: number;
+  reason: string;
+}
+
+/** ادغام عضو تکراری در عضو اصلی + لاگ ممیزی سمت سرور (F10-09). */
+export function mergeMembers(
+  payload: { primary_member_id: number; duplicate_member_id: number; reason: string },
+  token = getToken(),
+) {
+  return sendJson<MemberMergeResult>("POST", "/members/merge", payload, token);
+}
+
 export interface MemberMembership {
   id: number;
   member_id: number;

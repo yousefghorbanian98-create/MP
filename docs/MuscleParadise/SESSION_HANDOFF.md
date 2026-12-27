@@ -3,7 +3,10 @@
 ## Snapshot فعلی
 
 > **منبع واحد وضعیت و صف کار:** [PROJECT-TRUTH.md](PROJECT-TRUTH.md). این فایل فقط خلاصهٔ عملیاتی نشست است.
-> تاریخ: ۲۰۲۶-۱۲-۲۵ · شاخهٔ کاری: `main` (کامیت‌های این نشست: `d4752268`، `45818a55`، `3a480eb4`، `91cdbad3`، `dc77de12`، `0049d0c2` و کامیت بازطراحی «اعضا»؛ push نشده)
+> تاریخ: ۲۰۲۶-۱۲-۲۷ · شاخهٔ کاری: `freebuff/c97621d2232973110ae83d6c` (PR #56 باز)
+
+- **F10-09 تشخیص/ادغام عضو تکراری (۲۰۲۶-۱۲-۲۷):** `modules/membership/dedupe.py` + `GET /members/duplicates` (گروه‌بندی نام نرمال‌شدهٔ فارسی/عربی + جنسیت، شمارش پرداخت/حضور/اشتراک، پیشنهاد عضو اصلی) و `POST /members/merge` (فقط manager/admin/super_admin؛ انتقال همهٔ جدول‌های وابسته به `member_id`، حل تعارض یکتای رزرو کلاس/قالب چهره/کلید idempotency پرداخت، حذف کاربر تکراری با انتقال ارجاع‌های کاربر، حذف عضو تکراری، `AuditLog` با `member_merge`؛ تراکنش واحد). DENIES در `security/rbac.py` برای member روی duplicates/merge و coach/reception روی merge. UI: `components/DuplicateMembersPanel.tsx` در انتهای `pages/Members.tsx`. تست‌ها: `tests/integration/test_f10_09_member_dedupe.py` (۵ passed) و `tests/memberDedupe.test.tsx` (۲ passed)؛ `apiCoverage` سبز. `routes.json` بازتولید شد (۱۵۰ مسیر / ۱۷۲ عملیات) و knowledge_map/interaction_map بازتولید شدند. UI در مرورگر واقعی دیده نشد. پیش‌تر در همین شاخه: F10-04/F10-07/F10-10 (کامیت `3ff31215`).
+- **گیت‌های بیرون از این تغییر که همچنان قرمزند:** `inv09_acceptance`/`verify_inv_crosswalks`/`verify_crosswalk_digests` (artifactهای crosswalk قدیمی INV-02/03/09 و نبود مکمل contract-matrix برای endpointهای تازه از F10-07/F10-10/F10-09)، `INV-05` (`Math.random` در `CheckIn.tsx` از F10-04). این‌ها نیازمند لوپ اختصاصی شواهد/ممیزی‌اند.
 
 - **بازطراحی «اعضا» به‌عنوان الگوی مرجع (۲۰۲۶-۱۲-۲۵):** `src/pages/Members.tsx` و `src/components/MemberTable.tsx` بازنویسی شدند: فهرست جدولی با ستون‌های هم‌راستا، پروندهٔ چسبان بدون کارت تودرتو، حذف رنگ HSL تصادفی و خط‌های تأکید توکنی، شعاع ۸px (`rounded-lg`) مطابق توکن ۱٫۳٫۰. جدول شعاع `mp-app/studio/DESIGN.md` از `8/12/16` به `4/6/8` اصلاح و الگو در §۱٫۹ ثبت شد. باندل `376.97/377 kB`؛ تست‌های `staffMemberDetail`/`staffMemberSearch`/`motion`/`a11y`/`rawPaletteGate`/`uiLibraryGate`/`dashboard` سبز.
 - **رفع باقی‌ماندهٔ مرور (۲۰۲۶-۱۲-۲۵، کارنشده/uncommitted):** حذف `tracking-tight`/`tracking-[-0.02em]` از ۶ عنوان فارسی (`App.tsx`، `TopBar.tsx`، `Login.tsx`، `Landing.tsx`، `Members.tsx`)؛ حذف `opacity-70` از دکمهٔ غیرفعال `MemberTodayProgram.tsx` و `opacity-60` از شمارندهٔ `FoodLibrary.tsx`؛ `Badge.tsx` پیش‌فرض ۱۱px → ۱۲px؛ تبدیل h3 سطح‌بالا به h2 در `Settings`، `Nutrition`، `Assessment` و پنل‌های `Programs` (`OfflineCachePanel`، `RoleManager`، `AdminPermissions`، `AdaptiveNutritionPanel`، `Jp7TrendCard`، `SegmentalPanel`، `RemindersPanel`، `VolumePanel`، `ReadinessPanel`، `AutoregPanel`، `ExerciseLibrary`، `FoodLibrary`) تا در حالت خالی/بارگذاری هم پرش h1→h3 نباشد. تأیید: `tsc`، `eslint`، `npm run build`، ۲۴ فایل تست (۱۷۴ تست)، `bundle_budget` (376.62/377)، `contrast_audit`، `slop_scan`، `docs_gate`، `repo_hygiene_gate`، `tool_usage_gate`، `tool_sweep` همه PASS.
@@ -47,7 +50,7 @@ cd mp-app/studio && npx vitest run tests/{rawPaletteGate,brandGate,visualBaselin
 
 ## اقدام بعدی
 
-1. صف کامل ۳۳ قلمی در `PROJECT-TRUTH.md` §۹ را اجرا کن (پس از گرفتن تصمیم‌های باز از مالک): PR #56، mypy، F10-01/04/06/07/09/10/12/13/14-16/17/18/20، سطح ۳ release/infra، سطح ۴ تصمیم‌ها، سطح ۵ debt/audit، سطح ۶ شواهد.
+1. صف کامل ۳۳ قلمی در `PROJECT-TRUTH.md` §۹ را اجرا کن (پس از گرفتن تصمیم‌های باز از مالک): PR #56، mypy، F10-01/04/06/07/09/10/12/13/14-16/17/18/20، سطح ۳ release/infra، سطح ۴ تصمیم‌ها، سطح ۵ debt/audit، سطح ۶ شواهد. قلم بعدی طبق ترتیب §۹: **F10-12** (کارت‌های «نیازمند توجه» + پیکرسنجی).
 2. فایل‌های untracked (`evidence/audit-2026-12-22-perf/`، `evidence/audit-2026-12-22-uxcheck/`، `mp-app/studio/preview-member-home.png`، `verify-screens/`) را stage نکن.
 3. هر نشست را با `python3 scripts/tool_usage_gate.py` و `python3 scripts/quality/tool_sweep.py` شروع و تمام کن؛ پس از هر تغییر مستندات `docs_gate`، `assemble_project_guide --check`، `knowledge_map --check` و `interaction_map --check` را بزن.
 

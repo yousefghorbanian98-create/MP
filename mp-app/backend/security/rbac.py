@@ -268,6 +268,12 @@ DENIES: list[tuple[str, str, str]] = [
     # واقعی بود (اجرای اول همین دور، ۲ تست whoami قرمز شد).
     ("coach", "/api/v1/members/me/checkins", "*"),
     ("reception", "/api/v1/members/me/checkins", "*"),
+    # ── F10-09 — ادغام عضو حساس است: فقط manager/admin/super_admin (guard نقش
+    # در روتر هم هست). تشخیص تکراری برای عضو عادی نه؛ `members/*` GET آن را باز می‌کرد.
+    ("member", "/api/v1/members/duplicates", "*"),
+    ("member", "/api/v1/members/merge", "*"),
+    ("coach", "/api/v1/members/merge", "*"),
+    ("reception", "/api/v1/members/merge", "*"),
     ("manager", "/api/v1/members/me/checkins", "*"),
     ("admin", "/api/v1/members/me/checkins", "*"),
     ("super_admin", "/api/v1/members/me/checkins", "*"),

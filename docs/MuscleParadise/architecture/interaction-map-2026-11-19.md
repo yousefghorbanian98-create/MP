@@ -16,10 +16,10 @@ python3 scripts/interaction_map.py --check
 
 | سنجه | مقدار |
 |---|---|
-| مسیر قرارداد API | 168 |
+| مسیر قرارداد API | 172 |
 | صفحهٔ استودیو | 18 |
 | ویژگی کلاینت | 18 |
-| endpoint یکتای استفاده‌شده | 97 |
+| endpoint یکتای استفاده‌شده | 101 |
 | سطح بی‌تست | 5 |
 
 ## گپ‌های قرارداد
@@ -75,13 +75,14 @@ python3 scripts/interaction_map.py --check
 
 ### CheckIn
 
-دکمه 3 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 5 · ورودی 1 · عدد 0 · انتخاب 0 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
 | GET | `/api/v1/admin/checkins` | permission | coach, reception, manager, admin, super_admin | بله |
+| POST | `/api/v1/face/checkin` | permission | member, coach, reception, manager, admin, super_admin | بله |
 
-تست: `mp-app/studio/tests/checkInPage.test.tsx`
+تست: `mp-app/studio/tests/checkInPage.test.tsx`، `mp-app/studio/tests/offlineCheckinQueue.test.tsx`
 
 ### Classes
 
@@ -118,13 +119,14 @@ python3 scripts/interaction_map.py --check
 
 ### Dashboard
 
-دکمه 4 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 5 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
 | GET | `/api/v1/admin/attendance` | permission | coach, reception, manager, admin, super_admin | بله |
 | GET | `/api/v1/admin/kpis` | permission | manager, admin, super_admin | بله |
 | GET | `/api/v1/admin/members-summary` | permission | coach, reception, manager, admin, super_admin | بله |
+| GET | `/api/v1/admin/setup-checklist` | permission | coach, reception, manager, admin, super_admin | بله |
 
 تست: `mp-app/studio/tests/dashboard.test.tsx`
 
@@ -156,6 +158,7 @@ python3 scripts/interaction_map.py --check
 | POST | `/api/v1/payments/*/reject` | grant:finance.write, permission | reception, manager, admin, super_admin | بله |
 | POST | `/api/v1/payments/*/verify` | grant:finance.write, permission | reception, manager, admin, super_admin | بله |
 | POST | `/api/v1/payments/coupons` | grant:finance.write, permission | reception, manager, admin, super_admin | بله |
+| GET | `/api/v1/payments/finance/anomalies` | grant:finance.read, permission | manager, admin, super_admin | بله |
 | POST | `/api/v1/payments/finance/commission` | grant:finance.write, permission | manager, admin, super_admin | بله |
 | GET | `/api/v1/payments/finance/summary` | grant:finance.read, permission | manager, admin, super_admin | بله |
 | GET | `/api/v1/payments/ledger/*` | permission | member, reception, manager, admin, super_admin | بله |
@@ -200,7 +203,7 @@ python3 scripts/interaction_map.py --check
 
 ### Members
 
-دکمه 8 · ورودی 2 · عدد 1 · انتخاب 1 · دیالوگ 0
+دکمه 10 · ورودی 3 · عدد 1 · انتخاب 3 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -208,6 +211,7 @@ python3 scripts/interaction_map.py --check
 | POST | `/api/v1/ai/program/generate` | permission | member, coach, manager, admin, super_admin | بله |
 | GET | `/api/v1/axis-assessments/*/matrix` | permission | member, coach, manager, admin, super_admin | بله |
 | GET | `/api/v1/members/*` | permission | member, coach, reception, manager, admin, super_admin | بله |
+| GET | `/api/v1/members/duplicates` | permission | coach, reception, manager, admin, super_admin | بله |
 
 تست: `mp-app/studio/tests/staffMemberDetail.test.tsx`
 
@@ -329,12 +333,12 @@ python3 scripts/interaction_map.py --check
 
 | نقش | تعداد endpoint | نمونهٔ سطح‌ها |
 |---|---|---|
-| admin | 102 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
-| coach | 72 | Assessment، Chat، CheckIn، Classes، Dashboard، History |
-| manager | 102 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
-| member | 72 | Assessment، Chat، Classes، Finance، MemberAccount، Members |
-| reception | 48 | Assessment، CheckIn، Classes، Dashboard، Finance، History |
-| super_admin | 118 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| admin | 106 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| coach | 75 | Assessment، Chat، CheckIn، Classes، Dashboard، History |
+| manager | 106 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| member | 73 | Assessment، Chat، CheckIn، Classes، Finance، MemberAccount |
+| reception | 51 | Assessment، CheckIn، Classes، Dashboard، Finance، History |
+| super_admin | 122 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 
 ## محدودیت صریح
 
