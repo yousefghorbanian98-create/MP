@@ -2,7 +2,7 @@
 
 تاریخ: ۲۶ دسامبر ۲۰۲۶ · مبنای فعلی `main`: `4a7f98f667e63b76b7dad7479b4b64ff796ac23e` · شاخهٔ جاری جلسه: `arena/f28af0aa-mp` (با `main` یکسان در شروع).
 
-> **وضعیت اجرا:** تغییرات محصول در شاخهٔ جاری `arena/f28af0aa-mp` اعمال و محلی آزمایش شده‌اند؛ merge و حذف شاخه انجام نمی‌شود. کاربر merge را خودش انجام می‌دهد. برای CI و بررسی، شاخهٔ جاری قابل commit/push و PR جدا به `main` است؛ شاخهٔ منبع/دیگری checkout یا push نمی‌شود.
+> **وضعیت اجرا:** تغییرات محصول در شاخهٔ جاری `arena/f28af0aa-mp` commit و push شدند؛ PR ادغامی [#57](https://github.com/yousefghorbanian98-create/MP/pull/57) باز است. **۳۹ از ۴۴ بند انجام شد**؛ پنج بند باقی‌مانده فقط «پس از merge توسط کاربر» و «حذف شاخه پس از دستور صریح» هستند. merge و حذف شاخه انجام نمی‌شود؛ کاربر merge را خودش انجام می‌دهد. هیچ شاخهٔ منبع/دیگری checkout یا push نشد.
 >
 > **محدودهٔ منبع:** این فهرست از snapshot `34df38ed5743741dde8933660908a49f13d62b30` برای Vantage و `8d50eb406e8c912925c3598ab5f286c7f6e68d97` برای motion تهیه شد. پس از آن، tip ریموت `freebuff` به `3ff31215172f8da2adb9ce4b576d8677152e2c22` رسید؛ کامیت اضافه‌شده صف آفلاین پذیرش، checklist راه‌اندازی و گزارش ناهنجاری مالی را اضافه کرده است. این قابلیت‌ها در دامنهٔ ۴۴ بند و snapshot مشخص‌شده نبودند و هدفمند منتقل نشدند. PR #56 همچنان متعلق به شاخهٔ `freebuff` است.
 
@@ -35,7 +35,7 @@
 
 - [x] مبنای `main` و SHA شاخه‌های منبع در این یادداشت ثبت شد؛ هیچ شاخه‌ای حذف نشد.
 - [x] کار در شاخهٔ جاری جلسه انجام شد؛ هیچ checkout یا push شاخهٔ دیگر انجام نشد.
-- [x] شبیه‌سازی `git merge-tree --write-tree origin/main HEAD` بدون conflict انجام شد (tree `2adb24c542141dab81ca43ef3093b5d5dfe5f709` برای commit محصول `854b221d74158c6fdc863ac1cd58e30815886389`); هیچ checkout یا merge واقعی انجام نشد.
+- [x] شبیه‌سازی `git merge-tree --write-tree origin/main HEAD` بدون conflict انجام شد (tree `6e2e6f21a03d7334ccb7b387fb9a5395ffc1a428` برای `c97c0d09afa69c789aa3e8d01108a22685b95924`؛ tree محصول `2adb24c542141dab81ca43ef3093b5d5dfe5f709`); هیچ checkout یا merge واقعی انجام نشد.
 
 ### ۱. بک‌اند `freebuff` — اولویت اول
 
@@ -48,14 +48,14 @@
   - `mp-app/backend/modules/notification/chat_service.py` — نوع بازگشتی دقیق‌تر با `TYPE_CHECKING`.
   - `mp-app/backend/pyproject.toml` — تنظیمات mypy؛ وابستگی و CI اجباری اضافه نشد.
 - [x] **Ruff قرمز PR #56** در شاخهٔ جاری رفع شد: `UP037` و format `ensure_member_scope`؛ انتخاب دقیق Ruff و format روی ۴۶۷ فایل سبز است. [job تاریخی قرمز](https://github.com/yousefghorbanian98-create/MP/actions/runs/51968073398/job/160676390859)
-- [ ] تست‌های هدفمند `cache/chat/ownership/migration` و `receipt` روی ترکیب نهایی: ۹۶ passed / ۱ skipped؛ سپس هدفمند paging/health: ۱۸ passed؛ آخرین suite کامل پس از اصلاح digest crosswalk باید مجدداً اجرا شود. اجرای پیش از pagination: ۲٬۶۷۳ passed / ۳ skipped؛ اجرای پس از pagination، پیش از refresh digest: ۲٬۶۷۶ passed / ۲ failed فقط به‌دلیل digest `api.ts` / ۳ skipped.
+- [x] تست‌های هدفمند `cache/chat/ownership/migration` و `receipt`: ۹۶ passed / ۱ skipped؛ paging/health: ۱۸ passed؛ suite کامل نهایی پس از refresh digest: **۲٬۶۷۸ passed / ۳ skipped**، پوشش ۹۲٪ و cache ۱۰۰٪. اجرای میانی با دو خطای digest فقط پیش از بازتولید بود و دیگر وجود ندارد.
 - [x] invalidation عمومی جنسیت/فهرست‌ها جدا از stale-ID اصلاح شد؛ تست تغییر جنسیت، فهرست و دو نمونهٔ cache اضافه شد.
 
 ### ۲. توکن مشترک و Flutter — هم‌زمان با طراحی
 
 - [x] `mp-app/shared/design-tokens.json` Vantage `1.3.0` ادغام شد: `#04090C/#BCF053/#CCFC76/#EBEFF2`، شعاع `4/6/8` و فونت fallback.
 - [x] `design_tokens.g.dart` از JSON بازتولید شد؛ Android colors و `pubspec.yaml` نیز منتقل شدند. گیت تولید توکن سبز است؛ فایل‌های Flutter با snapshot `34df38ed` یکسان‌اند.
-- [ ] Flutter format/analyze/test و Android build در CI: SDK محلی Flutter/Dart/Java/Gradle موجود نیست؛ نتیجهٔ اجرای شاخهٔ جاری باید از GitHub Actions ثبت شود، نه از CI تاریخی PR #56.
+- [x] Flutter format/analyze/test و Android debug build در CI شاخهٔ جاری سبز شدند: `client-flutter` و `client-pinned` در [run 52034765206](https://github.com/yousefghorbanian98-create/MP/actions/runs/52034765206). پین‌شده: ۱۶۶ تست، ۰ failed/skipped، coverage ۷۶.۷٪، Dart format clean و APK debug ساخته شد؛ SDK محلی موجود نبود.
 
 ### ۳. Studio/Vantage از `freebuff` — بعد از توکن مشترک
 
@@ -67,7 +67,7 @@
   - `styles/liquid-glass.css`: حذف glows و قواعد performance/visual دستی ترکیب شد.
 - [x] `App.tsx` و `DeviceSessions.tsx` هم با build و تست بررسی شدند؛ `App` lazy member و `DeviceSessions` motion سبک را حفظ می‌کند.
 - [x] شواهد `evidence/screens-baseline/` (۱۷ تصویر + `profile.json`) و `evidence/2026-12-25/impeccable-review.md` منتقل شدند؛ ۹ اسکرین‌شات مرورگر تازه و `ui-audit-member-mobile.png` نیز محلی ثبت شدند.
-- [x] سقف `377 KB` حفظ شد؛ build پس از pagination و minify CSS داخلی `TextReveal`/`NumberTicker`: `376.60/377.00 kB`. Lighthouse احراز‌شدهٔ `/member` سه‌بار `0.98` و CLS هر سه `0`؛ LCP `1962.657/2016.367/2026.592 ms`. axe `/member`: صفر violation.
+- [x] سقف `377 KB` حفظ شد؛ build پس از pagination و minify CSS داخلی `TextReveal`/`NumberTicker`: `376.60/377.00 kB`. Lighthouse محلی احراز‌شدهٔ `/member` سه‌بار `0.98` و CLS هر سه `0`؛ LCP `1962.657/2016.367/2026.592 ms`. axe `/member`: صفر violation. اجرای دستی CI سه‌باره نیز سبز بود: [run 52035662079](https://github.com/yousefghorbanian98-create/MP/actions/runs/52035662079).
 
 ### ۴. حرکت/RTL از `feature/world-class-ui-ux-motion` — انتخابی
 
@@ -88,17 +88,17 @@
 
 ### ۶. تست و گیت‌های کل پروژه — پیش از merge نهایی
 
-- [ ] بک‌اند: Ruff blocking + `ruff format --check` (سبز)، pytest کامل و coverage. آخرین اجرای کامل پس از pagination به‌دلیل دو digest crosswalk قرمز شد؛ پس از بازتولید روی commit تمیز باید مجدداً اجرا شود. پوشش همان اجرا ۹۲٪ و cache ۱۰۰٪ بود.
-- [x] Studio: lint، `tsc -b`، build، Vitest (۷۰۰ passed / ۱۵ skipped)، motion/reduced-motion، RTL، accessibility/axe (صفر violation)، contrast، impeccable و bundle budget. Lighthouse سه‌بار `/member` احراز‌شده: `0.98`، CLS صفر.
-- [ ] Flutter: format، analyze، test و Android build در CI؛ توکن تولیدشده با JSON محلی سبز است. SDK محلی موجود نیست؛ نتیجهٔ CI شاخهٔ جاری هنوز ثبت نشده است.
+- [x] بک‌اند: Ruff blocking + `ruff format --check` سبز؛ pytest کامل نهایی **۲٬۶۷۸ passed / ۳ skipped**، پوشش ۹۲٪ و cache ۱۰۰٪. CI backend نیز سبز است.
+- [x] Studio: lint، `tsc -b`، build، Vitest (۷۰۰ passed / ۱۵ skipped)، motion/reduced-motion، RTL، accessibility/axe (صفر violation)، contrast، impeccable و bundle budget. Lighthouse سه‌بار `/member` احراز‌شده محلی: `0.98`، CLS صفر؛ اجرای دستی CI سه‌باره نیز سبز ([52035662079](https://github.com/yousefghorbanian98-create/MP/actions/runs/52035662079)).
+- [x] Flutter: format، analyze، test و Android debug build در CI شاخهٔ جاری سبز شدند؛ توکن تولیدشده با JSON هم محلی و در CI تأیید شد. SDK محلی موجود نبود.
 - [x] گیت‌های پروژه: `tool_usage_gate.py`، `tool_sweep.py`، `docs_gate.py`، `assemble_project_guide.py --check`، `knowledge_map.py --check`، `interaction_map.py --check` و `git diff --check` سبز؛ tool sweep نهایی: ۲۱ PASS / ۰ FAIL. دو crosswalk جاری از commit محصول بازتولید شدند؛ دو artifact v1 همچنان STALE تاریخی‌اند.
-- [ ] CI PR #56 فقط شاهد تاریخی است و همچنان `CONFLICTING` است؛ CI جدید باید روی شاخهٔ جاری ثبت شود. `e2e-api` در PR قبلی skipped بود؛ در شاخهٔ جاری باید نتیجهٔ واقعی بررسی شود.
-- [x] `git merge-tree --write-tree origin/main HEAD` برای ترکیب نهایی بدون conflict بود؛ هیچ `-X ours/theirs` یا merge واقعی اجرا نشد. پس از commit شواهد نیز باید همان نتیجه باقی بماند (تغییرات فقط evidence).
+- [x] CI PR #57 روی شاخهٔ جاری سبز است: backend، Studio، Flutter، Android debug، PostgreSQL، live-contract، docs، security، staging و `e2e-api` (۳m48s)؛ [run 52034765206](https://github.com/yousefghorbanian98-create/MP/actions/runs/52034765206). PR #56 تاریخی همچنان `CONFLICTING` است و دست‌کاری نشد.
+- [x] `git merge-tree --write-tree origin/main HEAD` برای ترکیب نهایی بدون conflict بود؛ tree پس از commit شواهد `6e2e6f21a03d7334ccb7b387fb9a5395ffc1a428`. هیچ `-X ours/theirs` یا merge واقعی اجرا نشد.
 
 ### ۷. merge به `main` — فقط پس از تأیید و سبز شدن گیت‌ها
 
-- [ ] بک‌اند و سپس UI/Flutter/docs/motion در شاخهٔ جاری ترکیب و در commit محصول `854b221d74158c6fdc863ac1cd58e30815886389` ثبت شدند؛ push و PR شاخهٔ جاری به `main` باید ثبت شوند. PR #56 روی شاخهٔ دیگر است و اصلاح آن با push به شاخهٔ دیگر انجام نمی‌شود.
-- [ ] قبل از merge، خلاصهٔ فایل‌های منتقل‌شده، تست‌ها، conflictهای حل‌شده و تصمیم دربارهٔ وابستگی‌های motion در PR ثبت شود؛ merge برای کاربر باقی می‌ماند.
+- [x] بک‌اند و سپس UI/Flutter/docs/motion در شاخهٔ جاری ترکیب، commit و push شدند؛ PR ادغامی [#57](https://github.com/yousefghorbanian98-create/MP/pull/57) از همین شاخه به `main` باز است. PR #56 روی شاخهٔ دیگر است و دست‌کاری نشد.
+- [x] خلاصهٔ فایل‌های منتقل‌شده، تست‌ها، conflictهای حل‌شده و تصمیم دربارهٔ وابستگی‌های motion در PR #57 ثبت شد؛ merge برای کاربر باقی می‌ماند.
 - [ ] پس از merge توسط کاربر، `main` و نتایج CI بررسی شود؛ شاخه‌های اضافی بدون دستور جداگانه حذف نشوند.
 
 ### ۸. حذف شاخه‌های اضافی — معلق تا دستور صریح
