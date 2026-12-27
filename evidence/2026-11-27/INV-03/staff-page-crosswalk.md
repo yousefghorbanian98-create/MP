@@ -4,14 +4,14 @@
 > رفع می‌کند (تمپلیت `${base}`, alias نقش‌ها, مسیرهای پویا) — طبق یافته‌های
 > `review.md` خودِ اجرای قبلی. هیچ ردیفی CURRENT نمی‌شود.
 
-- SHA: `d22a39e14d0d90142ff0ff7c20cef08604bff26b` · branch: `main` · tracked-dirty: `False` · untracked: `4`
-- `backend/api/routes.json` → `sha256_b64:LVokluslyDT2ZdgJMZ1SId6oPASl6xCXhCu--ovU5cw`
-- `backend/security/rbac.py` → `sha256_b64:KDV_JxS04W4Or7SwZmni-g0ggMuNLSydb-gP7HdKkdE`
+- SHA: `778e6647979271e97a59d90e9df4a3eff8327c64` · branch: `main` · tracked-dirty: `False` · untracked: `4`
+- `backend/api/routes.json` → `sha256_b64:K-tbkUxqbS7c9CrqgfVvHF6BNRJkXRj9HKjI8VwsXLM`
+- `backend/security/rbac.py` → `sha256_b64:TOasvPC8Zzyx1f0UdSegZ7lJ5TUxaYzaB4AD1Fw7qW8`
 - `studio/src/lib/roleNav.ts` → `sha256_b64:NxY9Z5xOw8RBEVwl-gQRUHXjXst3AaCbKPjd7pEqaJ8`
-- `studio/src/lib/api.ts` → `sha256_b64:9D6OeWMxtDgpH_ogn1UGEQdpcdsKWibfYz1vuUYN95s`
+- `studio/src/lib/api.ts` → `sha256_b64:q7OYLOoizdeC8rKIUTP6FX0F68A7SAV1bWXeytXZi7E`
 - `studio/src/lib/adminApi.ts` → `sha256_b64:dWCEOf4j3lhpOfiDe-JZRKWVwOFR4FiH4eIqKxAxSz0`
 - `studio/src/lib/navigation.ts` → `sha256_b64:w2N_abs9EsTYrfSyAYYGhlYggaqlRwz4SotWt4hU7Ls`
-- call-site: `{'template-base': 32, 'helper': 82, 'literal': 3}` · پویا: **0**
+- call-site: `{'template-base': 32, 'helper': 83, 'literal': 3}` · پویا: **0**
 - شمارش: `BLOCKED=1` · `PARTIAL_REVIEW=14`
 
 | وضعیت | معنا |
@@ -31,7 +31,7 @@
 | 5 | `assessment` | 1 فایل | `/staff/assessment` | super_admin, admin, manager, coach, member | 4 / 8 | `api.ts` | — | `test_ai_kpis.py`<br>`test_api_contract.py`<br>`test_battle.py`<br>`test_e2e_adaptive_loop.py` | **PARTIAL_REVIEW** |
 | 6 | `chat` | 1 فایل | `/staff/chat` | super_admin, admin, manager, coach, reception, member | 1 / 3 | `api.ts` | — | `a11y.test.tsx`<br>`memberChatGate.test.tsx`<br>`test_e2e_adaptive_loop.py`<br>`test_m51_chat.py` | **PARTIAL_REVIEW** |
 | 7 | `checkin` | 1 فایل | `/staff/checkin` | super_admin, admin, manager, coach, reception, member | 3 / 11 | `api.ts` | — | `a11y.test.tsx`<br>`locustfile_full.py`<br>`memberCheckin.test.tsx`<br>`staffClassesGate.test.tsx` | **PARTIAL_REVIEW** |
-| 8 | `classes` | 1 فایل | `/staff/classes` | super_admin, admin, manager, coach, reception | 4 / 4 | `ScheduleTimeline.tsx`<br>`api.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`apiCoverage.test.ts`<br>`authFlow.test.tsx` | **PARTIAL_REVIEW** |
+| 8 | `classes` | 1 فایل | `/staff/classes` | super_admin, admin, manager, coach, reception | 4 / 5 | `ScheduleTimeline.tsx`<br>`api.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`apiCoverage.test.ts`<br>`authFlow.test.tsx` | **PARTIAL_REVIEW** |
 | 9 | `finance` | 1 فایل | `/staff/finance` | super_admin, admin, manager | 6 / 22 | `api.ts` | — | `a11yKeyboardGate.test.tsx`<br>`locustfile_full.py`<br>`memberPayments.test.tsx`<br>`paymentPanel.test.tsx` | **PARTIAL_REVIEW** |
 | 10 | `expenses` | 1 فایل | `/staff/expenses` | super_admin, admin, manager | 1 / 3 | `api.ts` | — | `test_phase6c_expenses.py`<br>`test_phase8_release_sweep.py`<br>`test_qf06_expense_receipt.py`<br>`test_routes_effective_guards.py` | **PARTIAL_REVIEW** |
 | 11 | `history` | 1 فایل | `/staff/history` | super_admin, admin, manager, coach, reception | 1 / 1 | `api.ts` | — | `historyPage.test.tsx`<br>`test_history_wc407.py` | **PARTIAL_REVIEW** |
