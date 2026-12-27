@@ -67,12 +67,15 @@ def _request_functions() -> tuple[str, ...]:
 
 REQUEST_FUNCTIONS = _request_functions()
 
+# A simple template parameter is a resolvable path segment, not the end of a URL.
+# Keep complex query expressions out; canon() can match ${paymentId} to {payment_id}.
+PATH_TAIL = r"(?:\$\{[A-Za-z_][A-Za-z0-9_.]*\}|[^\"'`$\s])*"
 CALL_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("template-base", re.compile(r"""\$\{(?:API_BASE|base)\}(/[^"'`$\s]*)""")),
+    ("template-base", re.compile(r"\$\{(?:API_BASE|base)\}(/" + PATH_TAIL + r")")),
     ("helper", re.compile(
-        r"""(?:%s)""" % "|".join(re.escape(name) for name in REQUEST_FUNCTIONS)
-        + r"""\s*(?:<[^>()]*>)?\(\s*[`"'](/[^`"'$\s]*)""")),
-    ("literal", re.compile(r"""["'`](/api/v1/[^"'`\s]*)["'`]""")),
+        r"(?:%s)" % "|".join(re.escape(name) for name in REQUEST_FUNCTIONS)
+        + r"\s*(?:<[^>()]*>)?\(\s*[`\"'](/" + PATH_TAIL + r")")),
+    ("literal", re.compile(r"[\"'`](/api/v1/[^\"'`\s]*)[\"'`]")),
 )
 
 MEMBER_DOMAINS: dict[str, tuple[str, ...]] = {

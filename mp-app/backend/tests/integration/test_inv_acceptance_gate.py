@@ -66,6 +66,20 @@ def test_all_claims_are_covered():
     ]
 
 
+def test_staff_payments_crosswalk_is_wired():
+    """F10-20: وجود صفحهٔ پرداخت به‌تنهایی کافی نیست؛ دامنهٔ API هم باید ثبت شود."""
+    data, problems = INV.load_json(INV.STAFF_CROSSWALK)
+    assert not problems, problems
+    assert data is not None
+    row = next((item for item in data["rows"] if item["key"] == "payments"), None)
+    assert row is not None
+    assert row["status"] in ("PARTIAL_REVIEW", "CURRENT")
+    assert row["files"] == ["mp-app/studio/src/pages/Payments.tsx"]
+    assert set(row["roles"]) == {"super_admin", "admin", "manager", "reception"}
+    assert "/api/v1/payments" in row["apis_used"]
+    assert any(path.endswith("/verify") for path in row["apis_used"])
+
+
 def test_script_is_wired_into_ci():
     """«یک تست محلی» کافی نیست: همین اسکریپت باید در CI هم اجرا شود."""
     ci = (REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
