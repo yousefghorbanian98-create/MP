@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T05:48:57Z",
+  "generated_at": "2026-12-27T06:02:44Z",
   "measured_by": "scripts/contract_matrix_supplement.py (TestClient، بدون mock)",
   "endpoints": [
     {
@@ -29,6 +29,10 @@
     {
       "method": "POST",
       "path": "/api/v1/members/merge"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/classes/{class_id}/roster"
     }
   ],
   "rows": [
@@ -308,6 +312,46 @@
       "pass_": "supplement",
       "method": "POST",
       "path": "/api/v1/members/merge",
+      "role": "super_admin",
+      "status": 422,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/classes/{class_id}/roster",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/classes/{class_id}/roster",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/classes/{class_id}/roster",
+      "role": "coach",
+      "status": 422,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/classes/{class_id}/roster",
+      "role": "admin",
+      "status": 422,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/classes/{class_id}/roster",
       "role": "super_admin",
       "status": 422,
       "classification": "allowed"

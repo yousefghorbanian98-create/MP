@@ -4,7 +4,7 @@
     "NATIVE": 6,
     "OPS": 5,
     "PAGE": 79,
-    "STUDIO": 59
+    "STUDIO": 60
   },
   "operations": [
     {
@@ -996,6 +996,25 @@
       ],
       "method": "POST",
       "path": "/api/v1/classes/cancel"
+    },
+    {
+      "allowed_roles": [
+        "admin",
+        "coach",
+        "manager",
+        "reception",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "STUDIO",
+      "claim_key": "roster",
+      "denied_proof": "member:403",
+      "evidence": "mp-app/studio/src/lib/api.ts",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "path": "/api/v1/classes/{class_id}/roster"
     },
     {
       "allowed_roles": [

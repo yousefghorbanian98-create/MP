@@ -4,8 +4,8 @@
 > هر operation در `routes.json` دقیقاً یک سبد دارد و شاهد هر سبد از خود مخزن سنجیده می‌شود.
 
 MATRIX_GENERATED_BY: scripts/inv09_acceptance.py
-MATRIX_OPERATIONS: 173
-MATRIX_COUNTS: PAGE=79 STUDIO=59 NATIVE=6 OPS=5 API_ONLY=24
+MATRIX_OPERATIONS: 174
+MATRIX_COUNTS: PAGE=79 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=24
 
 | متد | مسیر | سبد | کلید/صداکننده | نقش مجاز | گارد | نقش غیرمجاز (اثبات) | شاهد |
 |---|---|---|---|---|---|---|---|
@@ -64,6 +64,7 @@ MATRIX_COUNTS: PAGE=79 STUDIO=59 NATIVE=6 OPS=5 API_ONLY=24
 | POST | `/api/v1/classes` | PAGE | MEMBER:classes | admin, coach, manager, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | POST | `/api/v1/classes/book` | PAGE | MEMBER:classes | admin, coach, manager, member, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | POST | `/api/v1/classes/cancel` | PAGE | MEMBER:classes | admin, coach, manager, member, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
+| GET | `/api/v1/classes/{class_id}/roster` | STUDIO | roster | admin, coach, manager, reception, super_admin | permission | member:403 | `mp-app/studio/src/lib/api.ts` |
 | GET | `/api/v1/expenses` | PAGE | STAFF:expenses | admin, manager, super_admin | grant:finance.read, permission | admin:401 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | POST | `/api/v1/expenses` | PAGE | STAFF:expenses | admin, manager, super_admin | grant:finance.write, permission | admin:401 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | DELETE | `/api/v1/expenses/{expense_id}` | STUDIO | expenses | admin, manager, super_admin | grant:finance.write, permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
