@@ -3,6 +3,7 @@
   "/api/v1/admin/analytics/churn-risk",
   "/api/v1/admin/analytics/leaderboards",
   "/api/v1/admin/attendance",
+  "/api/v1/admin/attention",
   "/api/v1/admin/audit",
   "/api/v1/admin/checkins",
   "/api/v1/admin/flags",
@@ -202,6 +203,33 @@
    "method": "GET",
    "path": "/api/v1/admin/attendance",
    "operationId": "attendance_api_v1_admin_attendance_get",
+   "tags": [
+    "admin"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/attention",
+   "operationId": "_attention_api_v1_admin_attention_get",
    "tags": [
     "admin"
    ],

@@ -1533,6 +1533,71 @@ export function fetchSetupChecklist(token = getToken(), signal?: AbortSignal) {
   return getJson<SetupChecklist>("/admin/setup-checklist", token, signal);
 }
 
+// ── F10-12: کارت‌های «نیازمند توجه» + ثبت JP7 ──
+
+export interface AttentionItem {
+  member_id?: number;
+  title: string;
+  detail: string;
+  days_left?: number;
+}
+
+export interface AttentionCard {
+  key: string;
+  title: string;
+  hint: string;
+  severity: string;
+  count: number;
+  page: string;
+  items: AttentionItem[];
+}
+
+export interface AttentionReport {
+  rule_version: string;
+  expiring_days: number;
+  cards: AttentionCard[];
+  total_items: number;
+  generated_at: string;
+}
+
+export function fetchAttention(token = getToken(), signal?: AbortSignal) {
+  return getJson<AttentionReport>("/admin/attention", token, signal);
+}
+
+export const JP7_SITES = [
+  "chest",
+  "triceps",
+  "subscapular",
+  "suprailiac",
+  "abdomen",
+  "thigh",
+  "calf",
+] as const;
+
+export interface Jp7MeasurementInput {
+  member_id: number;
+  age: number;
+  gender: "male" | "female";
+  skinfolds_mm: Record<string, number>;
+}
+
+export interface Jp7Measurement {
+  id: number;
+  member_id: number;
+  age: number;
+  gender: string;
+  skinfolds_mm: string;
+  body_fat_pct: number | null;
+  equation_version: string;
+  quality: string | null;
+  method: string | null;
+  measured_at: string;
+}
+
+export function recordJp7(input: Jp7MeasurementInput, token = getToken()) {
+  return postJson<Jp7Measurement>("/assessments/jp7", input, token);
+}
+
 // ── F10-07: گزارش ناهنجاری مالی ──
 
 export interface FinanceAnomalyAuditRow {

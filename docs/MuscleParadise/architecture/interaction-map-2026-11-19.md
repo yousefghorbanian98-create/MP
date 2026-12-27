@@ -16,10 +16,10 @@ python3 scripts/interaction_map.py --check
 
 | سنجه | مقدار |
 |---|---|
-| مسیر قرارداد API | 172 |
+| مسیر قرارداد API | 173 |
 | صفحهٔ استودیو | 18 |
 | ویژگی کلاینت | 18 |
-| endpoint یکتای استفاده‌شده | 101 |
+| endpoint یکتای استفاده‌شده | 103 |
 | سطح بی‌تست | 5 |
 
 ## گپ‌های قرارداد
@@ -49,10 +49,11 @@ python3 scripts/interaction_map.py --check
 
 ### Assessment
 
-دکمه 4 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 5 · ورودی 2 · عدد 0 · انتخاب 1 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
+| POST | `/api/v1/assessments/jp7` | permission | coach, manager, admin, super_admin | بله |
 | GET | `/api/v1/assessments/jp7/member/*/trend` | permission | member, coach, manager, admin, super_admin | بله |
 | POST | `/api/v1/assessments/limb` | permission | member, coach, manager, admin, super_admin | بله |
 | GET | `/api/v1/assessments/limb/member/*/report` | permission | member, coach, manager, admin, super_admin | بله |
@@ -119,11 +120,12 @@ python3 scripts/interaction_map.py --check
 
 ### Dashboard
 
-دکمه 5 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 6 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
 | GET | `/api/v1/admin/attendance` | permission | coach, reception, manager, admin, super_admin | بله |
+| GET | `/api/v1/admin/attention` | permission | coach, reception, manager, admin, super_admin | بله |
 | GET | `/api/v1/admin/kpis` | permission | manager, admin, super_admin | بله |
 | GET | `/api/v1/admin/members-summary` | permission | coach, reception, manager, admin, super_admin | بله |
 | GET | `/api/v1/admin/setup-checklist` | permission | coach, reception, manager, admin, super_admin | بله |
@@ -333,12 +335,12 @@ python3 scripts/interaction_map.py --check
 
 | نقش | تعداد endpoint | نمونهٔ سطح‌ها |
 |---|---|---|
-| admin | 106 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
-| coach | 75 | Assessment، Chat، CheckIn، Classes، Dashboard، History |
-| manager | 106 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| admin | 108 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| coach | 77 | Assessment، Chat، CheckIn، Classes، Dashboard، History |
+| manager | 108 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 | member | 73 | Assessment، Chat، CheckIn، Classes، Finance، MemberAccount |
-| reception | 51 | Assessment، CheckIn، Classes، Dashboard، Finance، History |
-| super_admin | 122 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| reception | 52 | Assessment، CheckIn، Classes، Dashboard، Finance، History |
+| super_admin | 124 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 
 ## محدودیت صریح
 

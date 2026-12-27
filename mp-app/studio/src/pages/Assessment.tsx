@@ -1,3 +1,4 @@
+import { Jp7EntryPanel } from "../components/Jp7EntryPanel";
 import { Jp7TrendCard } from "../components/Jp7TrendPanel";
 import { RemindersPanel } from "../components/RemindersPanel";
 import { SegmentalPanel } from "../components/SegmentalPanel";
@@ -19,6 +20,9 @@ import { canSeePage, parseRole } from "../lib/roleNav";
 export function Assessment() {
   const role = parseRole();
   const allowed = !role || canSeePage("assessment", role);
+  // F10-12 / WC-60 — ورود دادهٔ پیکرسنجی فقط نقش‌های مجاز؛ عضو فقط روند خودش را می‌بیند.
+  const canEnterAnthropometry =
+    role === null || ["super_admin", "admin", "manager", "coach"].includes(role);
   const memberId = useAppStore((s) => s.selectedMemberId);
 
   // قلاب‌ها باید قبل از هر بازگشت شرطی اجرا شوند (قاعدهٔ hook)؛ درخواست هم
@@ -62,7 +66,10 @@ export function Assessment() {
           <Jp7TrendCard data={trend.data} needsSession={trend.needsSession} />
         )}
       </StateView>
-      <SegmentalPanel />
+      {canEnterAnthropometry && (
+        <Jp7EntryPanel memberId={memberId} onRecorded={trend.reload} />
+      )}
+      <SegmentalPanel canEntry={canEnterAnthropometry} />
       <RemindersPanel />
     </div>
   );

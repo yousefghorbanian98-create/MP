@@ -120,12 +120,12 @@
 | صفحهٔ استودیو | نقش‌ها | کنترل | endpoint | تست | جزئیات |
 |---|---|---|---|---|---|
 | Analytics | ۴ | ۲ | ۲ | ۰ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-analytics) |
-| Assessment | ۵ | ۴ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-assessment) |
+| Assessment | ۵ | ۸ | ۵ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-assessment) |
 | Chat | ۶ | ۸ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-chat) |
 | CheckIn | ۶ | ۶ | ۲ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-checkin) |
 | Classes | ۵ | ۳ | ۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-classes) |
 | ControlCenter | ۰ | ۹ | ۱۲ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-controlcenter) |
-| Dashboard | ۶ | ۵ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-dashboard) |
+| Dashboard | ۶ | ۶ | ۵ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-dashboard) |
 | Expenses | ۳ | ۱۱ | ۴ | ۳ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-expenses) |
 | Finance | ۳ | ۲۴ | ۱۳ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-finance) |
 | History | ۵ | ۶ | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-history) |
@@ -159,7 +159,7 @@
 | wallet | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-client-feature-wallet) |
 | core | ۱۹ | ۰ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-client-feature-core) |
 
-<sub>ساخته‌شده از کد: ۱۷۲ عملیات API · ۶۵ جدول · ۵۷ دروازه. بازتولید: `python3 scripts/knowledge_map.py` · گیت کهنگی: G55.</sub>
+<sub>ساخته‌شده از کد: ۱۷۳ عملیات API · ۶۵ جدول · ۵۷ دروازه. بازتولید: `python3 scripts/knowledge_map.py` · گیت کهنگی: G55.</sub>
 
 <!-- END:WIRING-TABLE -->
 

@@ -64,7 +64,7 @@ const SIDE_LABEL: Record<string, string> = {
   calf: "ساق",
 };
 
-export function SegmentalPanel() {
+export function SegmentalPanel({ canEntry = true }: { canEntry?: boolean } = {}) {
   const selectedMemberId = useAppStore((s) => s.selectedMemberId);
   const [report, setReport] = useState<SegmentalReport | null>(null);
   const [form, setForm] = useState<Record<string, string>>({});
@@ -156,28 +156,36 @@ export function SegmentalPanel() {
       {notice && <p className="text-xs text-success-soft">{notice}</p>}
       {loading && <p className="text-xs text-ink-dim">در حال بارگذاری…</p>}
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-        {FIELDS.map((f) => (
-          <label key={f.key} className="text-xs">
-            <span className="mb-1 block text-ink-dim">{f.label} (cm)</span>
-            <input
-              aria-label={f.label}
-              inputMode="decimal"
-              value={form[f.key] ?? ""}
-              onChange={(e) => setForm((p) => ({ ...p, [f.key]: latinDecimal(e.target.value) }))}
-              className="focus-ring w-full rounded-lg bg-surface/70 px-2 py-1.5 text-xs"
-            />
-          </label>
-        ))}
-      </div>
+      {canEntry ? (
+        <>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            {FIELDS.map((f) => (
+              <label key={f.key} className="text-xs">
+                <span className="mb-1 block text-ink-dim">{f.label} (cm)</span>
+                <input
+                  aria-label={f.label}
+                  inputMode="decimal"
+                  value={form[f.key] ?? ""}
+                  onChange={(e) => setForm((p) => ({ ...p, [f.key]: latinDecimal(e.target.value) }))}
+                  className="focus-ring w-full rounded-lg bg-surface/70 px-2 py-1.5 text-xs"
+                />
+              </label>
+            ))}
+          </div>
 
-      <button
-        onClick={() => void submit()}
-        disabled={saving}
-        className="btn-primary px-4 py-2 text-xs disabled:opacity-50"
-      >
-        {saving ? "در حال ثبت…" : "ثبت اندازهگیری"}
-      </button>
+          <button
+            onClick={() => void submit()}
+            disabled={saving}
+            className="btn-primary px-4 py-2 text-xs disabled:opacity-50"
+          >
+            {saving ? "در حال ثبت…" : "ثبت اندازهگیری"}
+          </button>
+        </>
+      ) : (
+        <p className="rounded-lg bg-surface/60 px-3 py-2 text-xs text-ink-dim">
+          ثبت اندازهگیری محیط اندام فقط توسط مربی/مدیر ممکن است؛ شما فقط روند خودتان را میبینید.
+        </p>
+      )}
 
       {!loading && report && report.measurements_count === 0 && (
         <p className="text-xs text-ink-dim">{report.reason}</p>

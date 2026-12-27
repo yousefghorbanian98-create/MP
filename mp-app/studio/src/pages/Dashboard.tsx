@@ -9,6 +9,7 @@ import { fa, useApi } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
 import { StateView } from "../components/StateView";
 import { SetupChecklist } from "../components/SetupChecklist";
+import { AttentionPanel } from "../components/AttentionPanel";
 import { navigateToPage } from "../lib/navigation";
 import { canSeePage, parseRole } from "../lib/roleNav";
 
@@ -83,6 +84,7 @@ export function Dashboard() {
       )}
 
       {showSetup && <SetupChecklist />}
+      {showSetup && <AttentionPanel />}
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((c, i) =>

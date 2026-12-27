@@ -143,10 +143,13 @@ POLICIES: list[tuple[str, str, str]] = [
     ("coach", "/api/v1/admin/checkins", "GET"),
     ("coach", "/api/v1/admin/members-summary", "GET"),
     ("coach", "/api/v1/admin/setup-checklist", "GET"),
+    # F10-12 — کارت‌های «نیازمند توجه»: کارکنان (کادر) می‌بینند؛ عضو نه.
+    ("coach", "/api/v1/admin/attention", "GET"),
     ("reception", "/api/v1/admin/attendance", "GET"),
     ("reception", "/api/v1/admin/checkins", "GET"),
     ("reception", "/api/v1/admin/members-summary", "GET"),
     ("reception", "/api/v1/admin/setup-checklist", "GET"),
+    ("reception", "/api/v1/admin/attention", "GET"),
     ("coach", "/api/v1/nutrition/*", "*"),
     # G8 — مربی طرف گفتگو
     ("coach", "/api/v1/chat/conversations", "GET"),

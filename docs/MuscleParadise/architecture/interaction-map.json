@@ -51,19 +51,35 @@
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Assessment.tsx",
       "components": [
+        "mp-app/studio/src/components/Jp7EntryPanel.tsx",
         "mp-app/studio/src/components/Jp7TrendPanel.tsx",
         "mp-app/studio/src/components/RemindersPanel.tsx",
         "mp-app/studio/src/components/SegmentalPanel.tsx",
         "mp-app/studio/src/components/StateView.tsx"
       ],
       "controls": {
-        "buttons": 4,
-        "inputs": 0,
+        "buttons": 5,
+        "inputs": 2,
         "numbers": 0,
-        "selects": 0,
+        "selects": 1,
         "modals": 0
       },
       "endpoints": [
+        {
+          "function": "recordJp7",
+          "method": "POST",
+          "path": "/api/v1/assessments/jp7",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "coach",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
         {
           "function": "fetchJp7Trend",
           "method": "GET",
@@ -519,6 +535,7 @@
       "file": "mp-app/studio/src/pages/Dashboard.tsx",
       "components": [
         "mp-app/studio/src/components/AttendanceChart.tsx",
+        "mp-app/studio/src/components/AttentionPanel.tsx",
         "mp-app/studio/src/components/KpiCard.tsx",
         "mp-app/studio/src/components/MemberTable.tsx",
         "mp-app/studio/src/components/ScheduleTimeline.tsx",
@@ -526,7 +543,7 @@
         "mp-app/studio/src/components/StateView.tsx"
       ],
       "controls": {
-        "buttons": 5,
+        "buttons": 6,
         "inputs": 0,
         "numbers": 0,
         "selects": 0,
@@ -537,6 +554,22 @@
           "function": "fetchAttendance",
           "method": "GET",
           "path": "/api/v1/admin/attendance",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "coach",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchAttention",
+          "method": "GET",
+          "path": "/api/v1/admin/attention",
           "in_contract": true,
           "guards": [
             "permission"
@@ -2556,5 +2589,5 @@
       "tests": []
     }
   ],
-  "contract_paths": 172
+  "contract_paths": 173
 }

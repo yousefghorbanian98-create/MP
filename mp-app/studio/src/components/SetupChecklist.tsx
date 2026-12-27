@@ -20,7 +20,7 @@ export function SetupChecklist() {
       </div>
     );
   }
-  if (error || !data) {
+  if (error || !data || !Array.isArray(data.steps)) {
     return (
       <div className="surface-card border-warning/30 p-5 text-sm text-warning">
         {error ?? "وضعیت راه‌اندازی دریافت نشد."}

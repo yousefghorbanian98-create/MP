@@ -1,13 +1,13 @@
 {
   "counts": {
     "client_features": 18,
-    "contract_paths": 150,
+    "contract_paths": 151,
     "gates": 57,
     "modules": 24,
-    "operations": 172,
+    "operations": 173,
     "studio_pages": 18,
     "tables": 65,
-    "test_files": 342
+    "test_files": 344
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
@@ -28,6 +28,9 @@
       "studio-page:Analytics"
     ],
     "GET /api/v1/admin/attendance": [
+      "studio-page:Dashboard"
+    ],
+    "GET /api/v1/admin/attention": [
       "studio-page:Dashboard"
     ],
     "GET /api/v1/admin/audit": [
@@ -219,6 +222,9 @@
     ],
     "POST /api/v1/ai/suggest-weight": [
       "studio-page:Programs"
+    ],
+    "POST /api/v1/assessments/jp7": [
+      "studio-page:Assessment"
     ],
     "POST /api/v1/assessments/limb": [
       "studio-page:Assessment"
@@ -812,6 +818,33 @@
       "method": "GET",
       "operationId": "attendance_api_v1_admin_attendance_get",
       "path": "/api/v1/admin/attendance",
+      "roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "scopes": [],
+      "tags": [
+        "admin"
+      ]
+    },
+    {
+      "always_roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "operationId": "_attention_api_v1_admin_attention_get",
+      "path": "/api/v1/admin/attention",
       "roles": [
         "coach",
         "reception",
@@ -5221,15 +5254,30 @@
     {
       "anchor": "surf-studio-page-assessment",
       "buttons": [],
-      "control_total": 4,
+      "control_total": 8,
       "controls": {
-        "buttons": 4,
-        "inputs": 0,
+        "buttons": 5,
+        "inputs": 2,
         "modals": 0,
         "numbers": 0,
-        "selects": 0
+        "selects": 1
       },
       "endpoints": [
+        {
+          "function": "recordJp7",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/assessments/jp7",
+          "roles": [
+            "coach",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
         {
           "function": "fetchJp7Trend",
           "guards": [
@@ -5725,9 +5773,9 @@
       "buttons": [
         "تلاش دوباره"
       ],
-      "control_total": 5,
+      "control_total": 6,
       "controls": {
-        "buttons": 5,
+        "buttons": 6,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -5742,6 +5790,22 @@
           "in_contract": true,
           "method": "GET",
           "path": "/api/v1/admin/attendance",
+          "roles": [
+            "coach",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchAttention",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/admin/attention",
           "roles": [
             "coach",
             "reception",
@@ -8194,7 +8258,7 @@
     }
   ],
   "tag_groups": {
-    "admin": 19,
+    "admin": 20,
     "ai": 1,
     "ai-engine": 2,
     "assessment": 7,
@@ -8256,8 +8320,8 @@
     "چهره و چک‌این": "mp-app/backend/app/main.py"
   },
   "tests": {
-    "backend": 206,
+    "backend": 207,
     "client": 30,
-    "studio": 106
+    "studio": 107
   }
 }

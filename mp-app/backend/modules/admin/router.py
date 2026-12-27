@@ -93,6 +93,13 @@ def _setup_checklist(db: DbSession):
     return setup_checklist(db)
 
 
+@router.get("/attention", summary="کارت‌های «نیازمند توجه» داشبورد کارکنان (F10-12)")
+def _attention(db: DbSession):
+    from modules.admin.attention import attention_cards
+
+    return attention_cards(db)
+
+
 # ── M45: دادهٔ واقعی استودیو (جایگزین mock) [finn] ──
 
 

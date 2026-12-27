@@ -99,11 +99,6 @@ const ROUTE_EXCEPTIONS: Record<string, Exception> = {
     evidence: null,
     external: "TODO: اتصال یا حذف مسیر قدیمی ثبت ارزیابی",
   },
-  "/api/v1/assessments/jp7": {
-    why: "مسیر POST برای ثبت JP7 است؛ UI فعلی فقط روند JP7 را می‌خواند و ورودی اندازه‌گیری ندارد",
-    evidence: null,
-    external: "TODO: capture/entry flow برای اندازه‌گیری JP7",
-  },
   "/api/v1/nutrition/plans": {
     why: "route مستقیم به service.create_plan_from_engine وصل است؛ apps از /ai/nutrition/generate به همان service می‌رسند، نه از این path",
     evidence: null,
