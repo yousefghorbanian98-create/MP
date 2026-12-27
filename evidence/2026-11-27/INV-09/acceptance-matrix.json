@@ -1,10 +1,10 @@
 {
   "counts": {
-    "API_ONLY": 26,
+    "API_ONLY": 22,
     "NATIVE": 6,
     "OPS": 5,
-    "PAGE": 79,
-    "STUDIO": 60
+    "PAGE": 105,
+    "STUDIO": 38
   },
   "operations": [
     {
@@ -348,10 +348,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "API_ONLY",
-      "claim_key": "",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
       "denied_proof": "admin:403",
-      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -363,10 +363,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "API_ONLY",
-      "claim_key": "",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
       "denied_proof": "admin:403",
-      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -378,10 +378,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "API_ONLY",
-      "claim_key": "",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
       "denied_proof": "admin:403",
-      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -393,10 +393,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "API_ONLY",
-      "claim_key": "",
+      "claim": "PAGE",
+      "claim_key": "STAFF:settings",
       "denied_proof": "admin:403",
-      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -505,10 +505,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "trend",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:assessment14",
       "denied_proof": "member:403",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -543,10 +543,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "report",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:assessment14",
       "denied_proof": "member:403",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -581,10 +581,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "PAGE",
-      "claim_key": "MEMBER:assessment14",
+      "claim": "STUDIO",
+      "claim_key": "assessments",
       "denied_proof": "reception:403",
-      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "evidence": "mp-app/studio/src/lib/api.ts",
       "guards": [
         "permission"
       ],
@@ -903,10 +903,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "messages",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:chat",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -922,10 +922,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "messages",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:chat",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -941,10 +941,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "read",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:chat",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -1036,10 +1036,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "roster",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:classes",
       "denied_proof": "member:403",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -1125,10 +1125,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "receipt",
+      "claim": "PAGE",
+      "claim_key": "STAFF:expenses",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
       "guards": [
         "grant:finance.read",
         "permission"
@@ -1143,10 +1143,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "receipt",
+      "claim": "PAGE",
+      "claim_key": "STAFF:expenses",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
       "guards": [
         "grant:finance.write",
         "permission"
@@ -1506,10 +1506,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "PAGE",
-      "claim_key": "STAFF:members",
+      "claim": "STUDIO",
+      "claim_key": "members",
       "denied_proof": "admin:401",
-      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "evidence": "mp-app/studio/src/lib/api.ts",
       "guards": [
         "permission"
       ],
@@ -1525,10 +1525,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "PAGE",
-      "claim_key": "STAFF:members",
+      "claim": "STUDIO",
+      "claim_key": "members",
       "denied_proof": "admin:401",
-      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
+      "evidence": "mp-app/studio/src/lib/api.ts",
       "guards": [
         "permission"
       ],
@@ -1774,10 +1774,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "memberships",
+      "claim": "PAGE",
+      "claim_key": "STAFF:members",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-03/staff-page-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -1804,10 +1804,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "PAGE",
-      "claim_key": "MEMBER:notifications",
+      "claim": "STUDIO",
+      "claim_key": "notifications",
       "denied_proof": "admin:401",
-      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "evidence": "mp-app/studio/src/lib/api.ts",
       "guards": [
         "permission"
       ],
@@ -1824,10 +1824,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "member",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:home",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -1844,10 +1844,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "member",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:notifications",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -1864,10 +1864,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "read",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:notifications",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -1902,10 +1902,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "daily",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:nutrition",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -1940,10 +1940,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "adaptive",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:bodycomp",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -1977,10 +1977,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "member",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:nutrition",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -2220,10 +2220,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "ledger",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -2314,10 +2314,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "approve",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "grant:finance.write",
         "permission"
@@ -2352,10 +2352,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "fail",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -2389,10 +2389,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "receipt",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -2408,10 +2408,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "receipt",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -2425,10 +2425,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "refund",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "grant:finance.write",
         "permission",
@@ -2445,10 +2445,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "reject",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "grant:finance.write",
         "permission"
@@ -2483,10 +2483,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "verify",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:wallet",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "grant:finance.write",
         "permission"
@@ -2600,10 +2600,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "member",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:feedback",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -2619,10 +2619,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "readiness",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:feedback",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -2638,10 +2638,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "volume",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:feedback",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -2695,10 +2695,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "PAGE",
-      "claim_key": "MEMBER:feedback",
+      "claim": "STUDIO",
+      "claim_key": "programs",
       "denied_proof": "admin:401",
-      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "evidence": "mp-app/studio/src/lib/api.ts",
       "guards": [
         "permission"
       ],
@@ -2713,10 +2713,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "approve",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:feedback",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -2731,10 +2731,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "reject",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:feedback",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -3080,10 +3080,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "STUDIO",
-      "claim_key": "receipt",
+      "claim": "PAGE",
+      "claim_key": "MEMBER:shop",
       "denied_proof": "admin:401",
-      "evidence": "mp-app/studio/src/lib/api.ts",
+      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
       "guards": [
         "permission"
       ],
@@ -3135,10 +3135,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "PAGE",
-      "claim_key": "MEMBER:shop",
+      "claim": "STUDIO",
+      "claim_key": "products",
       "denied_proof": "admin:401",
-      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "evidence": "mp-app/studio/src/lib/api.ts",
       "guards": [
         "permission"
       ],
@@ -3150,10 +3150,10 @@
         "super_admin"
       ],
       "anonymous": "never",
-      "claim": "PAGE",
-      "claim_key": "MEMBER:shop",
+      "claim": "STUDIO",
+      "claim_key": "products",
       "denied_proof": "admin:401",
-      "evidence": "evidence/2026-11-27/INV-02/member-capability-crosswalk.json",
+      "evidence": "mp-app/studio/src/lib/api.ts",
       "guards": [
         "permission"
       ],
