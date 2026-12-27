@@ -1,17 +1,17 @@
 {
   "meta": {
     "kind": "staff",
-    "sha": "ec6aec9a297c1a967c6a08407999fdda667daaff",
-    "branch": "main",
+    "sha": "5d4ae324572092300477b537e1e524fce984388d",
+    "branch": "arena/f28af0aa-mp",
     "tracked_dirty": false,
-    "untracked": 4,
+    "untracked": 44,
     "sources": {
       "backend/api/routes.json": "sha256_b64:-4-lwdwrX6mqO17SLGaxpl2n0TWmnDODZJB8hbe0lKI",
       "backend/security/rbac.py": "sha256_b64:rSYoSFw1_RMdBlz0PR6Xgb77XQbCFf24UQxGxAh7SAc",
-      "studio/src/lib/roleNav.ts": "sha256_b64:NxY9Z5xOw8RBEVwl-gQRUHXjXst3AaCbKPjd7pEqaJ8",
-      "studio/src/lib/api.ts": "sha256_b64:rxWoaq_kFKldpzXPSRNLGG4KKmFVWqLX2Jn1kPZM9yo",
+      "studio/src/lib/roleNav.ts": "sha256_b64:pvWAdIr5CjST0Q20ftb81gORS85AnRhWgU_gE-SCmA4",
+      "studio/src/lib/api.ts": "sha256_b64:2yOFUN8XWPaDp4C766SlrnGF4JE49me3fB14wQFi3aA",
       "studio/src/lib/adminApi.ts": "sha256_b64:IXnXj9HhJgWIhm4o5ioti95CNLpB67r-fmAOI6qCKpY",
-      "studio/src/lib/navigation.ts": "sha256_b64:w2N_abs9EsTYrfSyAYYGhlYggaqlRwz4SotWt4hU7Ls"
+      "studio/src/lib/navigation.ts": "sha256_b64:abS_DTaaBLRCjtPKbsEOgujspXmAgecxQv_oW71N8DA"
     },
     "site_kinds": {
       "template-base": 34,
@@ -20,7 +20,7 @@
     },
     "dynamic_sites": 0,
     "status_counts": {
-      "PARTIAL_REVIEW": 14,
+      "PARTIAL_REVIEW": 15,
       "BLOCKED": 1
     },
     "role_aliases_resolved": {
@@ -81,6 +81,12 @@
         "admin",
         "manager",
         "coach",
+        "reception"
+      ],
+      "payments": [
+        "super_admin",
+        "admin",
+        "manager",
         "reception"
       ],
       "finance": [
@@ -175,11 +181,13 @@
       ],
       "apis_used": [
         "/api/v1/admin/members-summary",
-        "/api/v1/members",
         "/api/v1/members/duplicates",
         "/api/v1/members/me",
         "/api/v1/members/me/checkins",
-        "/api/v1/members/{member_id}"
+        "/api/v1/members/memberships",
+        "/api/v1/members/merge",
+        "/api/v1/members/{member_id}",
+        "/api/v1/members/{member_id}/memberships"
       ],
       "apis_total": 13,
       "consumers": [
@@ -193,7 +201,7 @@
         "api.test.ts",
         "apiCoverage.test.ts",
         "authFlow.test.tsx",
-        "liveContractMember.test.ts"
+        "financeAccess.test.tsx"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -214,8 +222,12 @@
       ],
       "apis_used": [
         "/api/v1/programs",
+        "/api/v1/programs/member/{member_id}",
+        "/api/v1/programs/member/{member_id}/readiness",
+        "/api/v1/programs/member/{member_id}/volume",
         "/api/v1/programs/sync/set-feedback",
-        "/api/v1/programs/{program_id}"
+        "/api/v1/programs/{program_id}/approve",
+        "/api/v1/programs/{program_id}/reject"
       ],
       "apis_total": 10,
       "consumers": [
@@ -224,11 +236,11 @@
       ],
       "tests": [
         "apiCoverage.test.ts",
+        "authFlow.test.tsx",
         "locustfile_full.py",
-        "offlineCacheWiring.test.tsx",
-        "offlineScopeGate.test.ts",
-        "setFeedback.test.tsx",
-        "test_axis_assessment_api.py"
+        "memberAccountPage.test.tsx",
+        "memberTodayProgram.test.tsx",
+        "offlineCacheWiring.test.tsx"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -249,7 +261,11 @@
       ],
       "apis_used": [
         "/api/v1/nutrition/food-logs",
+        "/api/v1/nutrition/food-logs/member/{member_id}/daily",
         "/api/v1/nutrition/foods",
+        "/api/v1/nutrition/member/{member_id}/adaptive",
+        "/api/v1/nutrition/plans/member/{member_id}",
+        "/api/v1/nutrition/plans/{plan_id}/approve",
         "/api/v1/nutrition/weight-logs"
       ],
       "apis_total": 9,
@@ -257,11 +273,12 @@
         "api.ts"
       ],
       "tests": [
+        "apiCoverage.test.ts",
+        "memberNutrition.test.tsx",
         "test_e2e_adaptive_loop.py",
         "test_m49_adaptive_nutrition.py",
         "test_m49_food_logging.py",
-        "test_m78_adaptive_nutrition_client.py",
-        "test_rbac.py"
+        "test_m78_adaptive_nutrition_client.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -283,7 +300,9 @@
       "apis_used": [
         "/api/v1/ai/suggest-weight",
         "/api/v1/assessments/jp7",
+        "/api/v1/assessments/jp7/member/{member_id}/trend",
         "/api/v1/assessments/limb",
+        "/api/v1/assessments/limb/member/{member_id}/report",
         "/api/v1/assessments/{assessment_id}"
       ],
       "apis_total": 8,
@@ -291,12 +310,12 @@
         "api.ts"
       ],
       "tests": [
+        "memberJp7Trend.test.tsx",
         "test_ai_kpis.py",
         "test_api_contract.py",
         "test_battle.py",
         "test_e2e_adaptive_loop.py",
-        "test_e2e_dataflow.py",
-        "test_f10_12_attention_anthropometry.py"
+        "test_e2e_dataflow.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -317,7 +336,9 @@
         "member"
       ],
       "apis_used": [
-        "/api/v1/chat/conversations"
+        "/api/v1/chat/conversations",
+        "/api/v1/chat/conversations/{conversation_id}/messages",
+        "/api/v1/chat/conversations/{conversation_id}/read"
       ],
       "apis_total": 3,
       "consumers": [
@@ -327,7 +348,8 @@
         "a11y.test.tsx",
         "memberChatGate.test.tsx",
         "test_e2e_adaptive_loop.py",
-        "test_m51_chat.py"
+        "test_m51_chat.py",
+        "test_unhandled_errors.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -385,7 +407,8 @@
         "/api/v1/admin/checkins",
         "/api/v1/classes",
         "/api/v1/classes/book",
-        "/api/v1/classes/cancel"
+        "/api/v1/classes/cancel",
+        "/api/v1/classes/{class_id}/roster"
       ],
       "apis_total": 5,
       "consumers": [
@@ -397,8 +420,56 @@
         "a11yRatchetGate.test.tsx",
         "apiCoverage.test.ts",
         "authFlow.test.tsx",
+        "classRoster.test.tsx",
+        "locustfile_full.py"
+      ],
+      "uncovered_dynamic": [],
+      "status": "PARTIAL_REVIEW",
+      "reason": "route/نقش + call-site + اشارهٔ تستی پیدا شد؛ مجوز با تست منفی اثبات نشده و اجرای تست در این اجرا انجام نشده"
+    },
+    {
+      "key": "payments",
+      "files": [
+        "mp-app/studio/src/pages/Payments.tsx"
+      ],
+      "route": "/staff/payments",
+      "roles": [
+        "super_admin",
+        "admin",
+        "manager",
+        "reception"
+      ],
+      "apis_used": [
+        "/api/v1/payments",
+        "/api/v1/payments/coupons",
+        "/api/v1/payments/finance/anomalies",
+        "/api/v1/payments/finance/commission",
+        "/api/v1/payments/finance/export.csv",
+        "/api/v1/payments/finance/summary",
+        "/api/v1/payments/invoice/{member_id}",
+        "/api/v1/payments/ledger/{member_id}",
+        "/api/v1/payments/wallet/{member_id}",
+        "/api/v1/payments/{payment_id}/approve",
+        "/api/v1/payments/{payment_id}/callback",
+        "/api/v1/payments/{payment_id}/fail",
+        "/api/v1/payments/{payment_id}/gateway-return",
+        "/api/v1/payments/{payment_id}/receipt",
+        "/api/v1/payments/{payment_id}/refund",
+        "/api/v1/payments/{payment_id}/reject",
+        "/api/v1/payments/{payment_id}/start",
+        "/api/v1/payments/{payment_id}/verify"
+      ],
+      "apis_total": 22,
+      "consumers": [
+        "api.ts"
+      ],
+      "tests": [
+        "a11yKeyboardGate.test.tsx",
+        "apiCoverage.test.ts",
+        "financeAccess.test.tsx",
         "locustfile_full.py",
-        "memberClasses.test.tsx"
+        "memberPayments.test.tsx",
+        "memberWallet.test.tsx"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -421,7 +492,19 @@
         "/api/v1/payments/finance/anomalies",
         "/api/v1/payments/finance/commission",
         "/api/v1/payments/finance/export.csv",
-        "/api/v1/payments/finance/summary"
+        "/api/v1/payments/finance/summary",
+        "/api/v1/payments/invoice/{member_id}",
+        "/api/v1/payments/ledger/{member_id}",
+        "/api/v1/payments/wallet/{member_id}",
+        "/api/v1/payments/{payment_id}/approve",
+        "/api/v1/payments/{payment_id}/callback",
+        "/api/v1/payments/{payment_id}/fail",
+        "/api/v1/payments/{payment_id}/gateway-return",
+        "/api/v1/payments/{payment_id}/receipt",
+        "/api/v1/payments/{payment_id}/refund",
+        "/api/v1/payments/{payment_id}/reject",
+        "/api/v1/payments/{payment_id}/start",
+        "/api/v1/payments/{payment_id}/verify"
       ],
       "apis_total": 22,
       "consumers": [
@@ -429,11 +512,11 @@
       ],
       "tests": [
         "a11yKeyboardGate.test.tsx",
+        "apiCoverage.test.ts",
+        "financeAccess.test.tsx",
         "locustfile_full.py",
         "memberPayments.test.tsx",
-        "paymentPanel.test.tsx",
-        "receiptQueue.test.tsx",
-        "receiptReviewGate.test.tsx"
+        "memberWallet.test.tsx"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -451,19 +534,20 @@
         "manager"
       ],
       "apis_used": [
-        "/api/v1/expenses"
+        "/api/v1/expenses",
+        "/api/v1/expenses/{expense_id}/receipt"
       ],
       "apis_total": 3,
       "consumers": [
         "api.ts"
       ],
       "tests": [
+        "financeAccess.test.tsx",
+        "test_phase5_admin_permissions.py",
         "test_phase6c_expenses.py",
         "test_phase8_release_sweep.py",
         "test_qf06_expense_receipt.py",
-        "test_routes_effective_guards.py",
-        "test_sec02_grants_gate.py",
-        "test_wp24_rbac_decision_cache.py"
+        "test_routes_effective_guards.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -546,7 +630,6 @@
         "/api/v1/admin/analytics/leaderboards",
         "/api/v1/admin/attendance",
         "/api/v1/admin/attention",
-        "/api/v1/admin/audit",
         "/api/v1/admin/checkins",
         "/api/v1/admin/flags",
         "/api/v1/admin/kpis",
@@ -559,6 +642,9 @@
         "/api/v1/admin/retention/run",
         "/api/v1/admin/setup-checklist",
         "/api/v1/admin/users",
+        "/api/v1/admin/users/{user_id}/lock",
+        "/api/v1/admin/users/{user_id}/role",
+        "/api/v1/admin/users/{user_id}/unlock",
         "/api/v1/updates/manifest"
       ],
       "apis_total": 22,
@@ -599,8 +685,8 @@
         "/api/v1/shop/change-requests",
         "/api/v1/shop/gateways",
         "/api/v1/shop/orders",
+        "/api/v1/shop/orders/{order_id}/receipt",
         "/api/v1/shop/prices",
-        "/api/v1/shop/products",
         "/api/v1/shop/status"
       ],
       "apis_total": 15,
