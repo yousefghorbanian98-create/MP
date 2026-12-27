@@ -18,7 +18,9 @@
   "/api/v1/admin/retention/run",
   "/api/v1/admin/setup-checklist",
   "/api/v1/admin/users",
+  "/api/v1/admin/users/{user_id}/lock",
   "/api/v1/admin/users/{user_id}/role",
+  "/api/v1/admin/users/{user_id}/unlock",
   "/api/v1/ai/nutrition/generate",
   "/api/v1/ai/program/generate",
   "/api/v1/ai/suggest-weight",
@@ -621,6 +623,25 @@
    "anonymous": "never"
   },
   {
+   "method": "POST",
+   "path": "/api/v1/admin/users/{user_id}/lock",
+   "operationId": "lock_user_api_v1_admin_users__user_id__lock_post",
+   "tags": [
+    "admin"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "super_admin"
+   ],
+   "always_roles": [
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
    "method": "DELETE",
    "path": "/api/v1/admin/users/{user_id}/role",
    "operationId": "revoke_role_api_v1_admin_users__user_id__role_delete",
@@ -654,6 +675,25 @@
    "scopes": [
     "super_admin_only"
    ],
+   "roles": [
+    "super_admin"
+   ],
+   "always_roles": [
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/users/{user_id}/unlock",
+   "operationId": "unlock_user_api_v1_admin_users__user_id__unlock_post",
+   "tags": [
+    "admin"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
    "roles": [
     "super_admin"
    ],

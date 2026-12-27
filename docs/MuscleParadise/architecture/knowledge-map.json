@@ -1,13 +1,13 @@
 {
   "counts": {
     "client_features": 18,
-    "contract_paths": 152,
+    "contract_paths": 154,
     "gates": 57,
     "modules": 24,
-    "operations": 174,
+    "operations": 176,
     "studio_pages": 18,
     "tables": 65,
-    "test_files": 346
+    "test_files": 348
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
@@ -212,7 +212,15 @@
     "POST /api/v1/admin/retention/run": [
       "studio-page:ControlCenter"
     ],
+    "POST /api/v1/admin/users/*/lock": [
+      "studio-page:ControlCenter",
+      "studio-page:Settings"
+    ],
     "POST /api/v1/admin/users/*/role": [
+      "studio-page:ControlCenter",
+      "studio-page:Settings"
+    ],
+    "POST /api/v1/admin/users/*/unlock": [
       "studio-page:ControlCenter",
       "studio-page:Settings"
     ],
@@ -1234,6 +1242,25 @@
       "guards": [
         "permission"
       ],
+      "method": "POST",
+      "operationId": "lock_user_api_v1_admin_users__user_id__lock_post",
+      "path": "/api/v1/admin/users/{user_id}/lock",
+      "roles": [
+        "super_admin"
+      ],
+      "scopes": [],
+      "tags": [
+        "admin"
+      ]
+    },
+    {
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "guards": [
+        "permission"
+      ],
       "method": "DELETE",
       "operationId": "revoke_role_api_v1_admin_users__user_id__role_delete",
       "path": "/api/v1/admin/users/{user_id}/role",
@@ -1264,6 +1291,25 @@
       "scopes": [
         "super_admin_only"
       ],
+      "tags": [
+        "admin"
+      ]
+    },
+    {
+      "always_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "operationId": "unlock_user_api_v1_admin_users__user_id__unlock_post",
+      "path": "/api/v1/admin/users/{user_id}/unlock",
+      "roles": [
+        "super_admin"
+      ],
+      "scopes": [],
       "tags": [
         "admin"
       ]
@@ -5645,9 +5691,9 @@
     {
       "anchor": "surf-studio-page-controlcenter",
       "buttons": [],
-      "control_total": 9,
+      "control_total": 10,
       "controls": {
-        "buttons": 4,
+        "buttons": 5,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -5781,6 +5827,18 @@
           ]
         },
         {
+          "function": "lockUser",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/lock",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
           "function": "revokeUserRole",
           "guards": [
             "permission"
@@ -5800,6 +5858,18 @@
           "in_contract": true,
           "method": "POST",
           "path": "/api/v1/admin/users/*/role",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "unlockUser",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/unlock",
           "roles": [
             "super_admin"
           ]
@@ -6716,9 +6786,9 @@
       "buttons": [
         "قفل کردن کش آفلاین"
       ],
-      "control_total": 14,
+      "control_total": 15,
       "controls": {
-        "buttons": 10,
+        "buttons": 11,
         "inputs": 0,
         "modals": 0,
         "numbers": 0,
@@ -6814,6 +6884,18 @@
           ]
         },
         {
+          "function": "lockUser",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/lock",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
           "function": "revokeUserRole",
           "guards": [
             "permission"
@@ -6833,6 +6915,18 @@
           "in_contract": true,
           "method": "POST",
           "path": "/api/v1/admin/users/*/role",
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "unlockUser",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/unlock",
           "roles": [
             "super_admin"
           ]
@@ -8305,7 +8399,7 @@
     }
   ],
   "tag_groups": {
-    "admin": 20,
+    "admin": 22,
     "ai": 1,
     "ai-engine": 2,
     "assessment": 7,
@@ -8367,8 +8461,8 @@
     "چهره و چک‌این": "mp-app/backend/app/main.py"
   },
   "tests": {
-    "backend": 208,
+    "backend": 209,
     "client": 30,
-    "studio": 108
+    "studio": 109
   }
 }

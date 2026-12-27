@@ -16,10 +16,10 @@ python3 scripts/interaction_map.py --check
 
 | سنجه | مقدار |
 |---|---|
-| مسیر قرارداد API | 174 |
+| مسیر قرارداد API | 176 |
 | صفحهٔ استودیو | 18 |
 | ویژگی کلاینت | 18 |
-| endpoint یکتای استفاده‌شده | 104 |
+| endpoint یکتای استفاده‌شده | 106 |
 | سطح بی‌تست | 5 |
 
 ## گپ‌های قرارداد
@@ -100,7 +100,7 @@ python3 scripts/interaction_map.py --check
 
 ### ControlCenter
 
-دکمه 4 · ورودی 0 · عدد 0 · انتخاب 5 · دیالوگ 0
+دکمه 5 · ورودی 0 · عدد 0 · انتخاب 5 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -114,8 +114,10 @@ python3 scripts/interaction_map.py --check
 | GET | `/api/v1/admin/retention` | permission | super_admin | بله |
 | POST | `/api/v1/admin/retention/run` | permission | super_admin | بله |
 | GET | `/api/v1/admin/users` | permission | super_admin | بله |
+| POST | `/api/v1/admin/users/*/lock` | permission | super_admin | بله |
 | DELETE | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
 | POST | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
+| POST | `/api/v1/admin/users/*/unlock` | permission | super_admin | بله |
 
 تست: `mp-app/studio/tests/controlCenter.test.tsx`
 
@@ -248,7 +250,7 @@ python3 scripts/interaction_map.py --check
 
 ### Settings
 
-دکمه 10 · ورودی 0 · عدد 0 · انتخاب 4 · دیالوگ 0
+دکمه 11 · ورودی 0 · عدد 0 · انتخاب 4 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -259,8 +261,10 @@ python3 scripts/interaction_map.py --check
 | DELETE | `/api/v1/admin/permissions/*` | permission | super_admin | بله |
 | GET | `/api/v1/admin/permissions/known` | permission | super_admin | بله |
 | GET | `/api/v1/admin/users` | permission | super_admin | بله |
+| POST | `/api/v1/admin/users/*/lock` | permission | super_admin | بله |
 | DELETE | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
 | POST | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
+| POST | `/api/v1/admin/users/*/unlock` | permission | super_admin | بله |
 
 تست: `mp-app/studio/tests/offlineCacheWiring.test.tsx`، `mp-app/studio/tests/settingsRole.test.tsx`
 
@@ -341,7 +345,7 @@ python3 scripts/interaction_map.py --check
 | manager | 109 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 | member | 73 | Assessment، Chat، CheckIn، Classes، Finance، MemberAccount |
 | reception | 53 | Assessment، CheckIn، Classes، Dashboard، Finance، History |
-| super_admin | 125 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| super_admin | 129 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 
 ## محدودیت صریح
 

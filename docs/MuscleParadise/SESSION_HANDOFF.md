@@ -5,6 +5,8 @@
 > **منبع واحد وضعیت و صف کار:** [PROJECT-TRUTH.md](PROJECT-TRUTH.md). این فایل فقط خلاصهٔ عملیاتی نشست است.
 > تاریخ: ۲۰۲۶-۱۲-۲۷ · شاخهٔ کاری: `freebuff/c97621d2232973110ae83d6c` (PR #56 باز)
 
+- **F10-14 قفل/بازکردن حساب کارکنان (۲۰۲۶-۱۲-۲۷):** `modules/admin/roles.py` → `set_user_active` + `POST /admin/users/{id}/lock` و `/unlock`؛ فقط `super_admin` (DENY صریح admin/manager)؛ قفل خود/مالک/عضو مجاز نیست؛ `AuditLog` با `staff_lock`/`staff_unlock`؛ دکمه در `RoleManager` (`lockUser`/`unlockUser` در `adminApi.ts`). قفل از قبل در `is_active` ورود/توکن اعمال می‌شود. تست‌ها: `test_f10_14_staff_lock.py` (۲ passed) و `tests/roleManagerLock.test.tsx` (۱ passed). UI در مرورگر واقعی دیده نشد. F10-15 (SMS WC-806) و F10-16 (چک/قسط WC-807) منتظر تصمیم WC-005 ماندند.
+
 - **F10-13 نمرهٔ ریزش + فهرست لیست انتظار (۲۰۲۶-۱۲-۲۷):** نمرهٔ ریزش (`engine/churn_risk.py` + `GET /admin/analytics/churn-risk` + پنل تحلیل‌ها) و ارتقای خودکار لیست انتظار از قبل بودند. `GET /classes/{class_id}/roster` (coach/reception/manager/admin/super_admin، عضو ۴۰۳) اضافه شد: فهرست نامدار confirmed و waitlisted به ترتیب زمان + شمارش/جای خالی از DB. UI: دکمهٔ «فهرست رزروها» در صفحهٔ کلاس‌ها. تست‌ها: `test_f10_13_class_roster.py` (۲ passed) و `tests/classRoster.test.tsx` (۱ passed). UI در مرورگر واقعی دیده نشد.
 
 - **F10-12 کارت‌های «نیازمند توجه» + پیکرسنجی (۲۰۲۶-۱۲-۲۷):** `modules/admin/attention.py` + `GET /admin/attention` (چهار کارت از رکورد واقعی DB: اشتراک نزدیک انقضا تا ۷ روز، فیش `in_review`، پرداخت `pending`، عضو بدون اشتراک؛ coach/reception مجاز، member ۴۰۳). UI: `components/AttentionPanel.tsx` در داشبورد (فقط نقش‌هایی که صفحهٔ اعضا را می‌بینند). پیکرسنجی: `Jp7EntryPanel` → `POST /assessments/jp7` (فقط coach/manager/admin/super_admin؛ سرور member/reception را ۴۰۳ می‌کند) و `SegmentalPanel` با prop `canEntry` فرم ثبت محیط را برای عضو پنهان می‌کند. `routes.json` بازتولید شد (۱۵۱ مسیر / ۱۷۳ عملیات)؛ `SetupChecklist` مقاوم شد به پاسخ ناقص. تست‌ها: `test_f10_12_attention_anthropometry.py` (۳ passed) و `tests/attentionPanel.test.tsx` (۴ passed). UI در مرورگر واقعی دیده نشد.
@@ -54,7 +56,7 @@ cd mp-app/studio && npx vitest run tests/{rawPaletteGate,brandGate,visualBaselin
 
 ## اقدام بعدی
 
-1. صف کامل ۳۳ قلمی در `PROJECT-TRUTH.md` §۹ را اجرا کن (پس از گرفتن تصمیم‌های باز از مالک): PR #56، mypy، F10-01/04/06/07/09/10/12/13/14-16/17/18/20، سطح ۳ release/infra، سطح ۴ تصمیم‌ها، سطح ۵ debt/audit، سطح ۶ شواهد. قلم بعدی طبق ترتیب §۹: **F10-14/15/16** (قفل حساب کارکنان، SMS، چک/قسط — تصمیم WC-005).
+1. صف کامل ۳۳ قلمی در `PROJECT-TRUTH.md` §۹ را اجرا کن (پس از گرفتن تصمیم‌های باز از مالک): PR #56، mypy، F10-01/04/06/07/09/10/12/13/14-16/17/18/20، سطح ۳ release/infra، سطح ۴ تصمیم‌ها، سطح ۵ debt/audit، سطح ۶ شواهد. قلم بعدی طبق ترتیب §۹: **WC-005** (تصمیم مالک دربارهٔ SMS و چک/قسط برای F10-15/16)، سپس F10-17.
 2. فایل‌های untracked (`evidence/audit-2026-12-22-perf/`، `evidence/audit-2026-12-22-uxcheck/`، `mp-app/studio/preview-member-home.png`، `verify-screens/`) را stage نکن.
 3. هر نشست را با `python3 scripts/tool_usage_gate.py` و `python3 scripts/quality/tool_sweep.py` شروع و تمام کن؛ پس از هر تغییر مستندات `docs_gate`، `assemble_project_guide --check`، `knowledge_map --check` و `interaction_map --check` را بزن.
 

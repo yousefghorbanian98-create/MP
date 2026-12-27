@@ -208,3 +208,17 @@ def revoke_role(user_id: int, db: DbSession, user: CurrentUser):
     from modules.admin.roles import revoke_role as _revoke
 
     return _revoke(db, actor=user, user_id=user_id)
+
+
+@router.post("/users/{user_id}/lock", summary="قفل حساب کارکنان (WC-805 / F10-14)")
+def lock_user(user_id: int, db: DbSession, user: CurrentUser):
+    from modules.admin.roles import set_user_active
+
+    return set_user_active(db, actor=user, user_id=user_id, active=False)
+
+
+@router.post("/users/{user_id}/unlock", summary="بازکردن حساب کارکنان (WC-805 / F10-14)")
+def unlock_user(user_id: int, db: DbSession, user: CurrentUser):
+    from modules.admin.roles import set_user_active
+
+    return set_user_active(db, actor=user, user_id=user_id, active=True)

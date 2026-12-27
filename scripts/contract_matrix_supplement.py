@@ -56,6 +56,9 @@ ENDPOINTS: tuple[tuple[str, str], ...] = (
     ("POST", "/api/v1/members/merge"),
     # F10-13
     ("GET", "/api/v1/classes/{class_id}/roster"),
+    # F10-14 / WC-805
+    ("POST", "/api/v1/admin/users/{user_id}/lock"),
+    ("POST", "/api/v1/admin/users/{user_id}/unlock"),
 )
 
 # نقش‌هایی که برای «اثبات رد شدن» صدا زده می‌شوند؛ `None` = بدون توکن.

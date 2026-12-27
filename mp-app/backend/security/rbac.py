@@ -289,6 +289,12 @@ DENIES: list[tuple[str, str, str]] = [
     ("admin", "/api/v1/admin/permissions/*", "*"),
     ("manager", "/api/v1/admin/permissions", "*"),
     ("manager", "/api/v1/admin/permissions/*", "*"),
+    # ── F10-14 / WC-805 — قفل/بازکردن حساب کارکنان فقط مالک سیستم (super_admin).
+    # manager/admin با «/*» مجازند؛ DENY صریح این دو مسیر را می‌بندد.
+    ("admin", "/api/v1/admin/users/*/lock", "*"),
+    ("admin", "/api/v1/admin/users/*/unlock", "*"),
+    ("manager", "/api/v1/admin/users/*/lock", "*"),
+    ("manager", "/api/v1/admin/users/*/unlock", "*"),
     ("coach", "/api/v1/axis-assessments/:id/review", "POST"),
     # ── M59 — یافتهٔ زندهٔ ۲۰۲۶-۱۱-۱۵ ──
     # `("member", "/api/v1/payments/*", "GET")` باعث می‌شد عضو عادی

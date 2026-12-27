@@ -104,6 +104,46 @@ export async function revokeUserRole(userId: number, base = "/api/v1", token: st
   if (!resp.ok) throw new Error(`خطای ${resp.status}`);
 }
 
+// ── F10-14 / WC-805: قفل/بازکردن حساب کارکنان (فقط super_admin) ──
+
+export interface StaffLockResult {
+  id: number;
+  is_active: boolean;
+  changed: boolean;
+  reason: string;
+}
+
+async function staffLockResponse(resp: Response): Promise<StaffLockResult> {
+  if (resp.status === 401 || resp.status === 403) await throwAuthOrForbidden(resp);
+  if (!resp.ok) {
+    let message = `خطای ${resp.status}`;
+    try {
+      const body = (await resp.json()) as { error?: { message?: string } };
+      message = body.error?.message ?? message;
+    } catch {
+      // پیام پیش‌فرض می‌ماند.
+    }
+    throw new Error(message);
+  }
+  return (await resp.json()) as StaffLockResult;
+}
+
+export async function lockUser(userId: number, base = "/api/v1", token: string | null = getAccessToken()) {
+  const resp = await sessionFetch(`${base}/admin/users/${userId}/lock`, {
+    method: "POST",
+    headers: authHeaders(token),
+  });
+  return staffLockResponse(resp);
+}
+
+export async function unlockUser(userId: number, base = "/api/v1", token: string | null = getAccessToken()) {
+  const resp = await sessionFetch(`${base}/admin/users/${userId}/unlock`, {
+    method: "POST",
+    headers: authHeaders(token),
+  });
+  return staffLockResponse(resp);
+}
+
 export async function fetchAudit(action: string | null = null, base = "/api/v1", token: string | null = getAccessToken()): Promise<AuditRow[]> {
   const q = action ? `?action=${encodeURIComponent(action)}` : "";
   const resp = await sessionFetch(`${base}/admin/audit${q}`, { headers: authHeaders(token) });

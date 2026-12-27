@@ -384,7 +384,7 @@
         "mp-app/studio/src/components/StateView.tsx"
       ],
       "controls": {
-        "buttons": 4,
+        "buttons": 5,
         "inputs": 0,
         "numbers": 0,
         "selects": 5,
@@ -518,6 +518,18 @@
           ]
         },
         {
+          "function": "lockUser",
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/lock",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
           "function": "revokeUserRole",
           "method": "DELETE",
           "path": "/api/v1/admin/users/*/role",
@@ -533,6 +545,18 @@
           "function": "setUserRole",
           "method": "POST",
           "path": "/api/v1/admin/users/*/role",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "unlockUser",
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/unlock",
           "in_contract": true,
           "guards": [
             "permission"
@@ -1395,7 +1419,7 @@
         "mp-app/studio/src/components/StateView.tsx"
       ],
       "controls": {
-        "buttons": 10,
+        "buttons": 11,
         "inputs": 0,
         "numbers": 0,
         "selects": 4,
@@ -1491,6 +1515,18 @@
           ]
         },
         {
+          "function": "lockUser",
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/lock",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
           "function": "revokeUserRole",
           "method": "DELETE",
           "path": "/api/v1/admin/users/*/role",
@@ -1506,6 +1542,18 @@
           "function": "setUserRole",
           "method": "POST",
           "path": "/api/v1/admin/users/*/role",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "unlockUser",
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/unlock",
           "in_contract": true,
           "guards": [
             "permission"
@@ -2606,5 +2654,5 @@
       "tests": []
     }
   ],
-  "contract_paths": 174
+  "contract_paths": 176
 }
