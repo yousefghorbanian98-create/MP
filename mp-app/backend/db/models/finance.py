@@ -99,6 +99,8 @@ class ExpenseReceipt(Base):
     """
 
     __tablename__ = "expense_receipts"
+    # Preserve QF-06's constraint alongside DAT-05's named unique FK index.
+    __table_args__ = (UniqueConstraint("expense_id"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     expense_id: Mapped[int] = mapped_column(

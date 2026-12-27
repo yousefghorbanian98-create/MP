@@ -53,16 +53,23 @@ def get_member(db: Session, member_id: int, user=None) -> Member:
     from modules.membership.repository import MemberRepository
 
     cache = get_cache()
-    cached = cache.get(member_profile_key(member_id))
+    key = member_profile_key(member_id)
+    cached = cache.get(key)
     if cached is not None:
         from db.models import Member as MemberModel
 
-        return db.get(MemberModel, cached["id"])
+        if isinstance(cached, dict) and cached.get("id") == member_id:
+            found = db.get(MemberModel, member_id)
+            if found is None:
+                cache.invalidate(key)
+                raise NotFoundError("عضو یافت نشد")
+            return found
+        cache.invalidate(key)
     member = MemberRepository(db).get(member_id)
     if member is None:
         raise NotFoundError("عضو یافت نشد")
     cache.set(
-        member_profile_key(member_id),
+        key,
         {"id": member.id, "goal": member.goal},
         ttl=30,
     )
@@ -79,16 +86,17 @@ def list_members(
     from modules.membership.repository import MemberRepository
 
     if user is not None and user.role == "member":
-        ensure_member_scope(
-            db, user, get_own_member(db, user).id if get_own_member(db, user) else -1
-        )
         own = get_own_member(db, user)
-        return [own] if own else []
+        ensure_member_scope(db, user, own.id if own is not None else -1)
+        return [own] if own is not None else []
     cache = get_cache()
     key = members_list_key(offset, limit) + (f":{gender}" if gender else "")
     cached = cache.get(key)
     if cached is not None:
-        return [db.get(MemberModel, mid) for mid in cached]
+        members = [m for mid in cached if (m := db.get(MemberModel, mid)) is not None]
+        if len(members) == len(cached):
+            return members
+        cache.invalidate(key)
     members = MemberRepository(db).list(offset=offset, limit=limit, gender=gender)
     cache.set(key, [m.id for m in members], ttl=30)
     return members

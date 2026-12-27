@@ -104,7 +104,7 @@ export function Sidebar() {
 
   return (
     /* پاسخ‌گویی: تا `lg` سایدبار یک کارت بالای محتوا است؛ از `lg` ریل چسبان. */
-    <aside className="glass-card flex w-full flex-col gap-4 p-4 lg:sticky lg:top-8 lg:h-[calc(100vh-4rem)] lg:w-64 lg:shrink-0 lg:gap-5 lg:self-start lg:p-5">
+    <aside className="surface-card flex w-full flex-col gap-4 p-4 lg:sticky lg:top-8 lg:h-[calc(100vh-4rem)] lg:w-64 lg:shrink-0 lg:gap-5 lg:self-start lg:p-5">
       {/* نشان برند از یک منبع می‌آید (T-28). */}
       <div className="flex items-center justify-between gap-2">
         <BrandLockup subtitle="پنل مدیریت باشگاه" />
@@ -112,7 +112,7 @@ export function Sidebar() {
 
       {/* سطح دسترسی — فقط نمایش؛ مرز واقعی در سرور است. */}
       <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/[0.06] bg-white/[0.03] px-3 py-2.5">
-        <span className="text-[11px] text-ink-dim">سطح دسترسی</span>
+        <span className="text-xs text-ink-dim">سطح دسترسی</span>
         <span className={`pill ${tier === "owner" ? "pill-gold" : tier === "admin" ? "pill-green" : "pill-muted"}`}>
           {roleBadgeLabel(role)}
         </span>
@@ -127,7 +127,7 @@ export function Sidebar() {
           if (groupItems.length === 0) return null;
           return (
             <div key={group.id} className="flex flex-col gap-1">
-              <p className="hidden px-2 pb-1 text-[10px] font-semibold tracking-[0.16em] text-ink-dim/70 lg:block">
+              <p className="hidden px-2 pb-1 text-xs font-semibold text-ink-dim lg:block">
                 {group.title}
               </p>
               {/* منوی موبایل: گرید کامل، نه نوار اسکرولی. در `lg` ستون عمودی. */}

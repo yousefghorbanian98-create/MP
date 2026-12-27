@@ -153,7 +153,7 @@ export function MemberInbox() {
           {rows.map((row) => (
             <li
               key={row.id}
-              className="space-y-1 rounded-lg border border-primary/10 px-3 py-2 text-xs"
+              className="space-y-1 rounded-lg bg-white/[0.03] px-3 py-2 text-xs"
               data-notification-id={row.id}
               data-read={row.read_at === null ? "no" : "yes"}
               data-channel={row.channel}

@@ -122,7 +122,7 @@ describe("Studio OTP authentication flow (M67)", () => {
 
     await screen.findByRole("button", { name: "خروج از حساب" }, { timeout: 20000 });
     expect(window.location.pathname).toBe("/staff/members");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("مدیریت اعضا");
+    expect(screen.getByRole("heading", { level: 1, name: "مدیریت اعضا" })).toBeTruthy();
     await waitFor(() => expect(memberMeCalls).toBe(2));
     expect(calls.filter((call) => call.url === "/api/v1/auth/refresh")).toHaveLength(1);
     const memberRequests = calls.filter((call) => call.url === "/api/v1/members/me");

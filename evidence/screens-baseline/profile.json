@@ -30,7 +30,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 2886171,
+      "bytes": 393361,
       "scroll_width": 1440
     },
     {
@@ -42,7 +42,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 536664,
+      "bytes": 339427,
       "scroll_width": 1432
     },
     {
@@ -54,7 +54,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 681885,
+      "bytes": 393656,
       "scroll_width": 1432
     },
     {
@@ -66,8 +66,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 676744,
-      "scroll_width": 1440
+      "bytes": 448470,
+      "scroll_width": 1432
     },
     {
       "name": "05-checkin.png",
@@ -78,8 +78,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 840369,
-      "scroll_width": 1440
+      "bytes": 508433,
+      "scroll_width": 1432
     },
     {
       "name": "06-finance.png",
@@ -90,7 +90,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 585407,
+      "bytes": 318242,
       "scroll_width": 1432
     },
     {
@@ -102,7 +102,7 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 602582,
+      "bytes": 375475,
       "scroll_width": 1432
     },
     {
@@ -114,8 +114,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 666436,
-      "scroll_width": 1440
+      "bytes": 331542,
+      "scroll_width": 1432
     },
     {
       "name": "09-nutrition.png",
@@ -126,8 +126,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 631775,
-      "scroll_width": 1440
+      "bytes": 203043,
+      "scroll_width": 1432
     },
     {
       "name": "10-settings.png",
@@ -138,8 +138,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 602225,
-      "scroll_width": 1440
+      "bytes": 170221,
+      "scroll_width": 1432
     },
     {
       "name": "11-shop.png",
@@ -150,8 +150,8 @@
       "dpr": 2,
       "mobile": false,
       "full_page": false,
-      "bytes": 651321,
-      "scroll_width": 1440
+      "bytes": 263956,
+      "scroll_width": 1432
     },
     {
       "name": "12a-member-home.png",
@@ -162,7 +162,7 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 973480,
+      "bytes": 127843,
       "scroll_width": 382
     },
     {
@@ -174,7 +174,7 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 1186074,
+      "bytes": 115382,
       "scroll_width": 390
     },
     {
@@ -186,7 +186,7 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 1169900,
+      "bytes": 162492,
       "scroll_width": 390
     },
     {
@@ -198,8 +198,8 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 1182505,
-      "scroll_width": 390
+      "bytes": 178258,
+      "scroll_width": 382
     },
     {
       "name": "15-member-payments.png",
@@ -210,7 +210,7 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 1138516,
+      "bytes": 182599,
       "scroll_width": 382
     },
     {
@@ -222,12 +222,12 @@
       "dpr": 2,
       "mobile": true,
       "full_page": false,
-      "bytes": 1160038,
+      "bytes": 117003,
       "scroll_width": 390
     }
   ],
   "run": {
     "base": "http://127.0.0.1:4173",
-    "studio_commit": "1958a91c"
+    "studio_commit": "e1ca740b"
   }
 }

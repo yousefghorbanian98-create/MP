@@ -6,7 +6,8 @@ from collections.abc import Generator
 from datetime import UTC, datetime
 from typing import Annotated
 
-from fastapi import Depends, Header, Path, Request
+from fastapi import Depends, Path, Request, Security
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -25,6 +26,13 @@ def get_db() -> Generator[Session, None, None]:
 
 
 DbSession = Annotated[Session, Depends(get_db)]
+
+bearer = HTTPBearer(
+    auto_error=False,
+    scheme_name="BearerAuth",
+    description="Access JWT issued by OTP verification or refresh; send as Authorization: Bearer <token>.",
+)
+BearerCredentials = Annotated[HTTPAuthorizationCredentials | None, Security(bearer)]
 
 # شناسه‌های مسیر با سقف — نه `int` خالی.
 #
@@ -75,17 +83,13 @@ def _check_session(db: DbSession, user: User, session_id: object) -> None:
         raise UnauthorizedError("نشست معتبر نیست")
 
 
-def get_current_user(
-    db: DbSession,
-    authorization: Annotated[str | None, Header()] = None,
-):
+def get_current_user(db: DbSession, credentials: BearerCredentials):
     """کاربر جاری از header `Authorization: Bearer <access>`."""
     from app.security.jwt import decode_access_token
 
-    if not authorization or not authorization.lower().startswith("bearer "):
-        raise UnauthorizedError()
-    token = authorization.split(" ", 1)[1].strip()
-    payload = decode_access_token(token)
+    if credentials is None:
+        raise UnauthorizedError
+    payload = decode_access_token(credentials.credentials)
     user = db.get(User, int(payload["sub"]))
     if (
         # nosemgrep-next-line: پراپرتی SQLAlchemy (Mapped[bool]) است نه فراخوانی تابع

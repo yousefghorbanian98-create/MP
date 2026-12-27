@@ -81,7 +81,7 @@ export function ProgramSafetyPanel({ flags }: { flags: SafetyFlags | null }) {
     <div className="space-y-2" data-safety-status={status}>
       <div className="flex flex-wrap items-center gap-2">
         <SafetyBadge flags={flags} />
-        <span className="text-[11px] text-ink-dim">{ruleVersion}</span>
+        <span className="text-xs text-ink-dim">{ruleVersion}</span>
       </div>
 
       {status === "blocked" ? (
@@ -162,13 +162,13 @@ export function ProgramSafetyPanel({ flags }: { flags: SafetyFlags | null }) {
       ) : null}
 
       {highRisk.length > 0 ? (
-        <p className="text-[11px] text-warning">
+        <p className="text-xs text-warning">
           حرکات پرخطر در برنامه: {highRisk.join("، ")}
         </p>
       ) : null}
 
       {flags?.disclaimer_fa ? (
-        <p className="text-[11px] text-ink-dim">{flags.disclaimer_fa}</p>
+        <p className="text-xs text-ink-dim">{flags.disclaimer_fa}</p>
       ) : null}
     </div>
   );

@@ -54,11 +54,11 @@
 
 ### ۱.۱ زنجیره‌های ابزار (خارج از `scripts/`)
 
-| ابزار | فرمان | وضعیت در این محیط (۲۰۲۶-۱۲-۲۱) |
+| ابزار | فرمان | وضعیت در این محیط (آخرین به‌روزرسانی: ۲۰۲۶-۱۲-۲۲) |
 |---|---|---|
 | ESLint 9 | `cd mp-app/studio && npm run lint` | اجرا شد — ۰ خطا، ۰ هشدار |
 | TypeScript | `cd mp-app/studio && npx tsc -b` | اجرا شد — exit 0 |
-| Vitest | `cd mp-app/studio && npx vitest run` | اجرا شد — ۶۷۷ pass، ۱۵ skip (۱۰۱ فایل pass) |
+| Vitest | `cd mp-app/studio && npx vitest run` | اجرا شد (۲۰۲۶-۱۲-۲۲) — ۶۸۴ pass / ۲ fail / ۱۵ skip از ۷۰۱؛ هر دو fail پس از اصلاح هدفمند سبز شدند |
 | Vite build | `cd mp-app/studio && npm run build` | اجرا شد — exit 0 |
 | axe-core | داخل `tests/a11yRatchetGate.test.tsx` | اجرا شد — baseline total ۰ |
 | ruff | `cd mp-app/backend && /tmp/mpvenv/bin/ruff check --select E,F,W,I,N,UP,B,SIM,DTZ,TRY400,S --ignore E501 .` و `ruff format --check .` | اجرا شد — ۰ |
@@ -68,7 +68,7 @@
 | pip-audit | در `ci.yml` | `BLOCKED` محلی (نصب نیست) |
 | gitleaks | در `ci.yml` secret-scan | `BLOCKED` محلی (باینری نیست) |
 | Flutter SDK | CI job `client-flutter`/`client-pinned` | `BLOCKED` محلی (SDK نیست) |
-| Playwright (مرورگر واقعی) | ابزار preview +تب token | اجرا شد در فاز History/صفحات (۱۵ صفحه، ۱۴۴۰px) |
+| Playwright (مرورگر واقعی) | ابزار preview + تب token | اجرا شد در فاز History/صفحات (۱۵ صفحه، ۱۴۴۰px) |
 
 ## ۲. بسته‌های مهارت نصب‌شده (`docs/skills/`)
 

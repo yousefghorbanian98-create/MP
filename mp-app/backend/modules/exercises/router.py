@@ -50,33 +50,46 @@ def list_exercises(
     user: CurrentUser,
     muscle_group: str | None = Query(None, max_length=40),
     q: str | None = Query(None, max_length=60),
-    limit: int = Query(100, ge=1, le=300),
+    limit: int = Query(100, ge=1, le=300, description="Maximum rows per page"),
+    offset: int = Query(
+        0, ge=0, le=1_000_000, description="Rows to skip in ascending exercise ID order"
+    ),
 ):
     from sqlalchemy import or_, select
 
     from db.models import Exercise
 
-    stmt = select(Exercise).order_by(Exercise.id)
+    # Project only the contract columns; do not hydrate unrelated catalog metadata.
+    stmt = select(
+        Exercise.id,
+        Exercise.name_fa,
+        Exercise.name_en,
+        Exercise.muscle_group,
+        Exercise.equipment,
+        Exercise.difficulty,
+        Exercise.instructions_fa,
+        Exercise.video_url,
+    ).order_by(Exercise.id)
     if muscle_group:
         stmt = stmt.where(Exercise.muscle_group == muscle_group)
     if q:
         like = f"%{q}%"
         stmt = stmt.where(or_(Exercise.name_fa.like(like), Exercise.name_en.like(like)))
-    rows = db.scalars(stmt.limit(limit)).all()
+    rows = db.execute(stmt.offset(offset).limit(limit)).all()
 
     out: list[ExerciseMediaOut] = []
-    for ex in rows:
-        first = ex.video_url or ""
+    for exercise_id, name_fa, name_en, group, equipment, difficulty, instructions, first in rows:
+        first = first or ""
         alt = first.replace("_0.jpg", "_1.jpg") if first.endswith("_0.jpg") else ""
         out.append(
             ExerciseMediaOut(
-                exercise_id=ex.id,
-                name_fa=ex.name_fa,
-                name_en=ex.name_en,
-                muscle_group=ex.muscle_group,
-                equipment=ex.equipment,
-                difficulty=ex.difficulty,
-                instructions_fa=ex.instructions_fa,
+                exercise_id=exercise_id,
+                name_fa=name_fa,
+                name_en=name_en,
+                muscle_group=group,
+                equipment=equipment,
+                difficulty=difficulty,
+                instructions_fa=instructions,
                 image_url=first,
                 image_url_alt=alt,
                 gif_url=_gif_for(first),

@@ -9,6 +9,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from sqlalchemy import DateTime, create_engine, func
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 from app.config import settings
@@ -67,31 +68,37 @@ _POOL_RECYCLE = 1800
 def _engine_options(url: str) -> dict:
     """گزینه‌های engine بر اساس نوع دیتابیس.
 
-    SQLite در حافظه/فایل از QueuePool استفاده می‌کند ولی `pool_recycle` لازم
-    ندارد؛ برای Postgres (مسیر مهاجرت) هر چهار گزینه معنا دارند.
+    SQLite در فایل از QueuePool و در حافظه از StaticPool استفاده می‌کند؛
+    گزینه‌های sqlite3 (check_same_thread/timeout) هرگز به PostgreSQL نمی‌روند.
     """
+    parsed = make_url(url)
     opts: dict = {
-        "connect_args": {"check_same_thread": False},
         "pool_size": _POOL_SIZE,
         "max_overflow": _MAX_OVERFLOW,
         "pool_timeout": _POOL_TIMEOUT,
         "pool_pre_ping": True,
         "pool_recycle": _POOL_RECYCLE,
     }
-    if url.startswith("sqlite") and ":memory:" not in url:
+    if parsed.get_backend_name() != "sqlite":
+        return opts
+
+    opts["connect_args"] = {"check_same_thread": False}
+    database = parsed.database or ""
+    in_memory = (
+        database in ("", ":memory:")
+        or ":memory:" in database
+        or parsed.query.get("mode") == "memory"
+    )
+    if not in_memory:
         # M46-c4 — SQLite در حالت پیش‌فرض (journal) نوشتن را کامل سریال می‌کند.
         # زیر ۴۰۰ کاربر، تردهای نویسنده پشت قفل می‌مانند، اتصال‌ها برنمی‌گردند و
         # استخر خالی می‌شود ⇒ QueuePool limit reached ⇒ ۵۰۰ و هنگ.
         #   WAL    : خواندن و نوشتن هم‌زمان ممکن می‌شود (پیش‌فرض برای SQLite مدرن)
         #   busy_timeout: به‌جای خطای فوری «database is locked»، انتظار کوتاه
         #   synchronous=NORMAL: با WAL ایمن است و نوشتن را چند برابر سریع‌تر می‌کند
-        opts["connect_args"] = {
-            "check_same_thread": False,
-            "timeout": 15,
-        }
+        opts["connect_args"]["timeout"] = 15
         opts["_sqlite_pragmas"] = True
-
-    if url.startswith("sqlite") and ":memory:" in url:
+    else:
         # استخر ثابت برای DB درون‌حافظه — همه تردها باید یک اتصال ببینند
         from sqlalchemy.pool import StaticPool
 

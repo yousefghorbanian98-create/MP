@@ -305,6 +305,33 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+  postgres-migrations:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      MP_TEST_POSTGRES_URL: postgresql+psycopg://postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Install backend dependencies
+        run: pip install -c mp-app/backend/requirements.txt -e "mp-app/backend[dev]"
+      - name: PostgreSQL engine, offline SQL and migration round trip
+        working-directory: mp-app/backend
+        run: pytest tests/regression/test_backend_contract_fixes.py -q
+
   studio:
     runs-on: ubuntu-latest
     steps:

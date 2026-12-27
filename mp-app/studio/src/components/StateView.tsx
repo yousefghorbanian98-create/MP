@@ -1,4 +1,5 @@
 import { Skeleton } from "./Feedback";
+import { EmptyState } from "./ui/EmptyState";
 
 export type StateViewProps = {
   /** حالت بارگذاری — اسکلت هم‌شکل نشان داده می‌شود. */
@@ -52,14 +53,14 @@ export function StateView({
       <div
         role="status"
         aria-live="polite"
-        className={`glass-card flex flex-col items-center gap-3 p-6 text-center${className ? ` ${className}` : ""}`}
+        className={`surface-inset flex flex-col items-center gap-3 p-6 text-center${className ? ` ${className}` : ""}`}
       >
         <p className="text-sm text-ink-dim">{offlineMessage}</p>
         {onRetry && (
           <button
             type="button"
             onClick={onRetry}
-            className="focus-ring rounded-lg bg-primary px-4 py-2 text-sm text-ink"
+            className="focus-ring rounded-lg bg-primary px-4 py-2 text-sm text-bg"
           >
             {retryLabel}
           </button>
@@ -72,14 +73,14 @@ export function StateView({
     return (
       <div
         role="alert"
-        className={`glass-card flex flex-col items-center gap-3 p-6 text-center${className ? ` ${className}` : ""}`}
+        className={`surface-inset flex flex-col items-center gap-3 p-6 text-center${className ? ` ${className}` : ""}`}
       >
         <p className="text-sm text-danger">{error}</p>
         {onRetry && (
           <button
             type="button"
             onClick={onRetry}
-            className="focus-ring rounded-lg bg-primary px-4 py-2 text-sm text-ink"
+            className="focus-ring rounded-lg bg-primary px-4 py-2 text-sm text-bg"
           >
             {retryLabel}
           </button>
@@ -95,7 +96,7 @@ export function StateView({
         className={`space-y-3${className ? ` ${className}` : ""}`}
       >
         {Array.from({ length: skeletonCount }).map((_, i) => (
-          <div key={i} className="glass-card space-y-2 p-4">
+          <div key={i} className="surface-inset space-y-2 p-4">
             <Skeleton className="h-4 w-3/4" />
             <Skeleton className="h-4 w-1/2" />
           </div>
@@ -108,10 +109,9 @@ export function StateView({
     return (
       <div
         role="status"
-        className={`glass-card flex flex-col items-center gap-3 p-6 text-center${className ? ` ${className}` : ""}`}
+        className={`surface-inset p-5${className ? ` ${className}` : ""}`}
       >
-        <p className="text-sm text-ink-dim">{emptyMessage}</p>
-        {emptyAction}
+        <EmptyState title={emptyMessage} action={emptyAction} bare tall />
       </div>
     );
   }

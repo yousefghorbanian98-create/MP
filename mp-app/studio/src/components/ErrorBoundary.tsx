@@ -62,7 +62,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         role="alert"
         data-testid="error-boundary"
       >
-        <div className="glass-card max-w-md space-y-4 p-6 text-center">
+        <div className="surface-card max-w-md space-y-4 p-6 text-center">
           <h1 className="text-lg font-semibold text-ink">این بخش بارگذاری نشد</h1>
           <p className="text-sm text-ink-dim">
             خطایی رخ داد و صفحه بسته شد تا بقیهٔ برنامه سالم بماند. داده‌های شما تغییری نکرده

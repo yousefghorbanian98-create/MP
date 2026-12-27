@@ -56,22 +56,16 @@ body,
 
 body {
   @apply bg-bg text-ink font-vazir antialiased;
-  background-image: theme("backgroundImage.brand-radial"), theme("backgroundImage.accent-radial");
-  background-attachment: fixed;
 }
 
 /*
- * پس‌زمینهٔ پوستهٔ تیرهٔ استودیو (۲۰۲۶-۱۲-۱۹): هالهٔ بنفش/سیان + شبکهٔ نقطه‌ای
- * محو. ثابت و بدون انیمیشن است تا امضای بصری هر صفحه یکی بماند.
- * رنگ‌ها از پالت توکن‌اند (primary #10B981، accent #F5C451، info #4DE8FF).
+ * پس‌زمینهٔ پوستهٔ تیرهٔ استودیو: فقط بافت ریز نقطه‌ای محو. هاله‌های شعاعی
+ * حذف شدند (Impeccable: radial-spotlight-glow)؛ سطح با رنگ توکن‌دار خودش
+ * می‌ایستد. ثابت و بدون انیمیشن است تا امضای بصری هر صفحه یکی بماند.
  */
 .mp-shell-bg {
-  background-image:
-    radial-gradient(900px 520px at 100% -10%, rgba(168, 85, 247, 0.22), transparent 62%),
-    radial-gradient(700px 420px at -10% 110%, rgba(77, 232, 255, 0.12), transparent 60%),
-    radial-gradient(600px 380px at 50% 50%, rgba(255, 215, 0, 0.04), transparent 65%),
-    radial-gradient(rgba(245, 241, 255, 0.06) 1px, transparent 1.2px);
-  background-size: auto, auto, auto, 24px 24px;
+  background-image: radial-gradient(rgba(235, 239, 242, 0.06) 1px, transparent 1.2px);
+  background-size: 24px 24px;
   -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, rgba(0, 0, 0, 0.35) 100%);
   mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, rgba(0, 0, 0, 0.35) 100%);
 }
@@ -95,12 +89,6 @@ body {
 }
 
 @layer components {
-  .glass-card {
-    @apply rounded-card border border-brand-border bg-surface/60 shadow-glass backdrop-blur-xl;
-  }
-  .glass-card-hover {
-    @apply glass-card transition-all duration-300 hover:border-primary/35 hover:shadow-glow;
-  }
   .pill {
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
   }
@@ -117,7 +105,7 @@ body {
     @apply pill bg-ink-dim/15 text-ink-dim;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-bg shadow-glow transition-all duration-200 hover:bg-primary-light hover:shadow-glow active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-bg transition-all duration-200 hover:bg-primary-light active:scale-[0.98];
   }
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-xl border border-primary/20 px-4 py-2 text-sm text-ink-dim transition-all duration-200 hover:border-primary/45 hover:text-ink;
@@ -125,7 +113,7 @@ body {
   /**
    * سطح خنثی برای صفحه‌هایی که پاس رنگ unslop گرفته‌اند (اول: Dashboard).
    *
-   * چرا کلاس تازه و نه تغییر `.glass-card`: `.glass-card` در ۸۶ جای ۳۷ فایل
+   * چرا کلاس تازه و نه تغییر `.surface-card`: `.surface-card` در ۸۶ جای ۳۷ فایل
    * مصرف می‌شود. عوض‌کردنش یک‌شبه کل محصول را جابه‌جا می‌کند، در حالی که دامنهٔ
    * این تغییر فقط Dashboard است. عمق از پلهٔ سطح و hairline می‌آید، نه از
    * blur و سایهٔ رنگی.
@@ -133,8 +121,9 @@ body {
   .surface-card {
     @apply rounded-2xl border border-white/[0.07] bg-surface;
   }
+  /* فقط ته‌رنگ گرد — بدون مرز، تا کارت داخل کارت نشود (nested-cards). */
   .surface-inset {
-    @apply rounded-xl border border-white/[0.06] bg-white/[0.03];
+    @apply rounded-xl bg-white/[0.03];
   }
   /**
    * سه سطح ارتفاع (T-32، DESIGN.md §۲): base / raised / overlay.
@@ -155,6 +144,23 @@ body {
   .focus-ring {
     @apply outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
   }
+  /* بازخورد سبک برای کنترل‌های مسیرهای eager؛ بدون بارگذاری framer-motion. */
+  .motion-feedback {
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .motion-feedback:active,
+  .motion-feedback.btn-primary:active {
+    transform: scale(0.95);
+  }
+  @media (hover: hover) {
+    .motion-feedback:hover:not(:disabled) {
+      transform: translateY(-4px);
+    }
+    .motion-feedback:active:not(:disabled),
+    .motion-feedback.btn-primary:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+  }
 }
 
 /*
@@ -169,13 +175,10 @@ body {
   overflow: hidden;
   border-radius: 30px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background:
-    radial-gradient(520px 320px at 88% 0%, rgba(168, 85, 247, 0.55), transparent 62%),
-    radial-gradient(420px 300px at 0% 100%, rgba(77, 232, 255, 0.22), transparent 60%),
-    linear-gradient(160deg, #140b24 0%, #0b0614 55%, #07050c 100%);
+  background: linear-gradient(160deg, #1D252B 0%, #091015 55%, #04090C 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 30px 70px -40px rgba(10, 6, 20, 0.9);
+    0 30px 70px -40px rgba(4, 9, 12, 0.9);
 }
 .mp-auth-stage::before {
   content: "";
@@ -193,8 +196,8 @@ body {
 /* وردمارک روی زمینهٔ تیره: رنگ روشن، همان انیمیشن و outline. */
 .mp-auth-stage .mp-wordmark,
 .mp-auth-stage .mp-wordmark-outline {
-  color: #f5f1ff;
-  stroke: #f5f1ff;
+  color: #EBEFF2;
+  stroke: #EBEFF2;
 }
 
 /*
@@ -218,7 +221,9 @@ body {
     transition-duration: 0.01ms !important;
   }
 
-  .btn-primary:active {
+  .btn-primary:active,
+  .motion-feedback:hover,
+  .motion-feedback:active {
     transform: none !important;
   }
 }
@@ -228,7 +233,7 @@ body {
 /* کتابخانه استایل پایه را خودش تزریق می‌کند؛ اینجا فقط رنگ‌ها هم‌خوان پوسته می‌شوند. */
 .mp-jalali-picker .rmdp-wrapper,
 .rmdp-wrapper {
-  @apply border border-brand-border bg-surface text-ink shadow-glass;
+  @apply border border-brand-border bg-surface text-ink shadow-raised;
 }
 
 .rmdp-wrapper .rmdp-day span,

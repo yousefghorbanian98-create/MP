@@ -1,5 +1,7 @@
 import { WarningOutlined } from "../components/icons";
+import { motion } from "framer-motion";
 import { useCallback, useState } from "react";
+import { useMotionPreset } from "../lib/motion";
 import { fetchDailyNutrition, logFood, searchFoods, type FoodRow } from "../lib/api";
 import { AdaptiveNutritionPanel } from "../components/AdaptiveNutritionPanel";
 import { latinDecimal, toLatinDigits } from "../lib/digits";
@@ -31,6 +33,7 @@ const slots = [
 ];
 
 export function Nutrition() {
+  const m = useMotionPreset();
   const role = parseRole();
   // عضو انتخابی از صفحهٔ «اعضا» می‌آید — بدون آن هیچ عضوی فرض نمی‌شود.
   const memberId = useAppStore((s) => s.selectedMemberId);
@@ -114,7 +117,7 @@ export function Nutrition() {
 
   if (role && !canSeePage("nutrition", role)) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         تغذیه برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
         توضیح می‌دهد چرا صفحه خالی است.
       </div>
@@ -123,7 +126,7 @@ export function Nutrition() {
 
   if (memberId === null) {
     return (
-      <div className="glass-card p-10 text-center text-sm text-ink-dim">
+      <div className="surface-card p-10 text-center text-sm text-ink-dim">
         برای ثبت غذا اول یک عضو را از صفحهٔ «اعضا» انتخاب کنید — بدون عضو، هیچ
         وعده‌ای ثبت نمی‌شود و دادهٔ نمایشی ساخته نمی‌شود.
       </div>
@@ -137,21 +140,26 @@ export function Nutrition() {
   const hasTarget = data?.target_source === "approved_plan";
 
   return (
-    <div className="space-y-4">
-      <div className="glass-card flex flex-wrap items-end gap-3 p-4">
+    <motion.div
+      initial={m.rise.initial}
+      animate={m.rise.animate}
+      transition={m.rise.transition}
+      className="space-y-4"
+    >
+      <div className="surface-card flex flex-wrap items-end gap-3 p-4">
         <JalaliDateField label="تاریخ" value={date} onChange={setDate} />
         <div className="text-xs text-ink-dim">
           عضو #{fa(memberId)}
-          <p className="mt-1 text-[11px]">ثبت و مشاهدهٔ وعده‌های واقعی — نه برنامهٔ تجویزی</p>
+          <p className="mt-1 text-xs">ثبت و مشاهدهٔ وعده‌های واقعی — نه برنامهٔ تجویزی</p>
         </div>
       </div>
 
       {/* جمع روز */}
       <StateView loading={loading} error={error} empty={false}>
       {data && (
-        <div className="glass-card space-y-3 p-5">
+        <div className="surface-card space-y-3 p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="font-semibold">جمع {data.date}</h3>
+            <h2 className="font-semibold">جمع {data.date}</h2>
             <span className={data.data_state === "logged" ? "pill-green" : "pill-gold"}>
               {data.data_state === "logged" ? "ثبت‌شده" : "ثبت نشده"}
             </span>
@@ -169,12 +177,12 @@ export function Nutrition() {
                 const tgt = target ? target[k as keyof typeof target] : 0;
                 return (
                   <div key={k} className="rounded-xl bg-surface/60 p-3">
-                    <p className="text-[11px] text-ink-dim">{label}</p>
+                    <p className="text-xs text-ink-dim">{label}</p>
                     <p className="text-lg font-bold">
                       {fa(Math.round(value))}
-                      <span className="ml-1 text-[11px] font-normal text-ink-dim">{unit}</span>
+                      <span className="ml-1 text-xs font-normal text-ink-dim">{unit}</span>
                     </p>
-                    <p className="text-[11px] text-ink-dim">
+                    <p className="text-xs text-ink-dim">
                       {hasTarget ? `از ${fa(Math.round(tgt))}` : "بدون هدف"}
                     </p>
                   </div>
@@ -184,7 +192,7 @@ export function Nutrition() {
           )}
 
           {!hasTarget && (
-            <p className="rounded-lg bg-surface/50 px-3 py-2 text-[11px] text-ink-dim">
+            <p className="rounded-lg bg-surface/50 px-3 py-2 text-xs text-ink-dim">
               برنامهٔ تغذیهٔ تأییدشده‌ای برای این عضو نیست — پس هدفی هم نمایش داده نمی‌شود.
               هدف از هوا ساخته نمی‌شود.
             </p>
@@ -210,7 +218,7 @@ export function Nutrition() {
                     <td className="py-1.5">
                       {it.name_fa}
                       {it.warning && (
-                        <span className="mr-2 inline-flex items-center gap-1 text-[10px] text-warning">
+                        <span className="mr-2 inline-flex items-center gap-1 text-xs text-warning">
                       <WarningOutlined aria-hidden /> {it.warning}
                     </span>
                       )}
@@ -232,8 +240,8 @@ export function Nutrition() {
       <AdaptiveNutritionPanel memberId={memberId} />
 
       {/* ثبت وعده */}
-      <div className="glass-card space-y-3 p-5">
-        <h3 className="font-semibold">ثبت وعده</h3>
+      <div className="surface-card space-y-3 p-5">
+        <h2 className="font-semibold">ثبت وعده</h2>
 
         {msg && <p className="rounded-lg bg-success-deep/10 px-3 py-2 text-xs text-success-soft">{msg}</p>}
         {err && (
@@ -260,7 +268,7 @@ export function Nutrition() {
             {searching ? "جستجو…" : "جستجو"}
           </button>
         </div>
-        {searchError && <p className="text-[11px] text-ink-dim">{searchError}</p>}
+        {searchError && <p className="text-xs text-ink-dim">{searchError}</p>}
 
         {results.length > 0 && (
           <div className="max-h-56 space-y-1 overflow-auto">
@@ -275,7 +283,7 @@ export function Nutrition() {
                 <span>
                   {f.name_fa}
                   {f.dry_or_raw && (
-                    <span className="mr-2 text-[10px] text-warning">وزن خشک/خام</span>
+                    <span className="mr-2 text-xs text-warning">وزن خشک/خام</span>
                   )}
                 </span>
                 <span className="text-ink-dim">
@@ -316,7 +324,7 @@ export function Nutrition() {
         </div>
 
         {selected && (
-          <p className="text-[11px] text-ink-dim">
+          <p className="text-xs text-ink-dim">
             انتخاب‌شده: <b className="text-ink">{selected.name_fa}</b>
             {selected.dry_or_raw && " — اعداد برای وزن خشک/خام است"}
           </p>
@@ -324,6 +332,6 @@ export function Nutrition() {
       </div>
 
       <FoodLibrary />
-    </div>
+    </motion.div>
   );
 }

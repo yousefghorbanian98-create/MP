@@ -131,7 +131,14 @@ describe("member account API vertical slice (MEM-01)", () => {
     });
 
     render(<MemberAccount />);
-    expect(screen.getByRole("status").textContent).toContain("در حال دریافت حساب عضو");
+    const status = screen.getByRole("status");
+    expect(status.textContent).toContain("در حال دریافت حساب عضو");
+    expect(status.parentElement?.classList.contains("min-h-[174px]")).toBe(true);
+    expect(screen.getByRole("heading", { name: "پروفایل من" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "وضعیت و تاریخچهٔ عضویت" })).toBeTruthy();
+    expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual([
+      "نام", "شمارهٔ همراه", "هدف ثبت‌شده", "جنسیت ثبت‌شده", "قد ثبت‌شده", "محدودیت‌ها و آسیب‌های ثبت‌شده",
+    ]);
     releaseProfile(reply(200, memberProfile));
 
     expect(await screen.findByText("مریم عضو واقعی")).toBeTruthy();

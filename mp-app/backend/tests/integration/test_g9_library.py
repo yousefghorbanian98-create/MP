@@ -96,6 +96,68 @@ def test_library_filters_work(client: TestClient, member_headers: dict) -> None:
     assert any("اسکوات" in i["name_fa"] for i in found)
 
 
+def test_library_pagination_is_stable_and_filters_before_paging(
+    client: TestClient, member_headers: dict
+) -> None:
+    first = client.get("/api/v1/library/exercises?limit=5", headers=member_headers)
+    second = client.get("/api/v1/library/exercises?limit=5&offset=5", headers=member_headers)
+    assert first.status_code == second.status_code == 200
+    assert [row["exercise_id"] for row in first.json()] == [1, 2, 3, 4, 5]
+    assert [row["exercise_id"] for row in second.json()] == [6, 7, 8, 9, 10]
+
+    filtered = client.get(
+        "/api/v1/library/exercises?muscle_group=legs&limit=3&offset=2", headers=member_headers
+    )
+    assert filtered.status_code == 200
+    assert [row["exercise_id"] for row in filtered.json()] == [5, 7, 9]
+    assert client.get("/api/v1/library/exercises?offset=100", headers=member_headers).json() == []
+
+
+@pytest.mark.parametrize("offset", [-1, 1_000_001])
+def test_library_rejects_invalid_offsets(
+    client: TestClient, member_headers: dict, offset: int
+) -> None:
+    response = client.get(f"/api/v1/library/exercises?offset={offset}", headers=member_headers)
+    assert response.status_code == 422
+
+
+def test_library_projects_only_contract_columns(client: TestClient, member_headers: dict) -> None:
+    from sqlalchemy import event
+
+    from db.base import get_engine
+
+    statements: list[str] = []
+
+    def capture(_conn, _cursor, statement, _parameters, _context, _executemany):
+        if "FROM exercises" in statement:
+            statements.append(statement)
+
+    engine = get_engine()
+    event.listen(engine, "before_cursor_execute", capture)
+    try:
+        response = client.get("/api/v1/library/exercises?limit=2&offset=1", headers=member_headers)
+    finally:
+        event.remove(engine, "before_cursor_execute", capture)
+    assert response.status_code == 200
+    assert [row["exercise_id"] for row in response.json()] == [2, 3]
+    assert len(statements) == 1
+    query = statements[0]
+    for field in (
+        "id",
+        "name_fa",
+        "name_en",
+        "muscle_group",
+        "equipment",
+        "difficulty",
+        "instructions_fa",
+        "video_url",
+    ):
+        assert f"exercises.{field}" in query
+    for field in ("external_id", "contraindications", "created_at", "updated_at"):
+        assert f"exercises.{field}" not in query
+    assert "LIMIT" in query and "OFFSET" in query
+
+
 def test_unknown_exercise_is_404(client: TestClient, member_headers: dict) -> None:
     assert client.get("/api/v1/library/exercises/99999", headers=member_headers).status_code == 404
 
