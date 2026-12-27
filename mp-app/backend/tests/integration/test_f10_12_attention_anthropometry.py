@@ -110,9 +110,7 @@ def test_attention_cards_come_from_real_records(client, auth):
     assert cards["members_without_membership"]["count"] == 1
     assert cards["members_without_membership"]["items"][0]["member_id"] == seed["no_membership_id"]
     # عضو با اشتراک فعالِ دور (۸۰ روز) در فهرست انقضا نیست.
-    assert all(
-        i["member_id"] != seed["active_id"] for i in cards["expiring_memberships"]["items"]
-    )
+    assert all(i["member_id"] != seed["active_id"] for i in cards["expiring_memberships"]["items"])
     assert body["total_items"] == 4
 
 
@@ -142,9 +140,15 @@ def test_jp7_entry_is_staff_only_and_feeds_the_trend(client, auth):
         "skinfolds_mm": SKINFOLDS,
     }
     # عضو دادهٔ پیکرسنجی ثبت نمی‌کند (WC-60 / M18) — سرور ۴۰۳ می‌دهد.
-    assert client.post("/api/v1/assessments/jp7", json=payload, headers=auth("member")).status_code == 403
+    assert (
+        client.post("/api/v1/assessments/jp7", json=payload, headers=auth("member")).status_code
+        == 403
+    )
     # نقش پذیرش هم مسیر ورود داده ندارد.
-    assert client.post("/api/v1/assessments/jp7", json=payload, headers=auth("reception")).status_code == 403
+    assert (
+        client.post("/api/v1/assessments/jp7", json=payload, headers=auth("reception")).status_code
+        == 403
+    )
 
     coach = auth("coach")
     first = client.post("/api/v1/assessments/jp7", json=payload, headers=coach)

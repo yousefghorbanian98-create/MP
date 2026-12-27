@@ -188,8 +188,7 @@ def test_history_coach_sees_only_checkins_and_checkin_methods(client: TestClient
 
 def test_history_invalid_ranges_and_params(client: TestClient) -> None:
     h = _headers("admin")
-    now = datetime.now(UTC)
-    today = now.date()
+    today = datetime.now(UTC).astimezone(TEHRAN).date()
     assert (
         client.get(
             f"/api/v1/history?from={today.isoformat()}&to={(today - timedelta(days=1)).isoformat()}",

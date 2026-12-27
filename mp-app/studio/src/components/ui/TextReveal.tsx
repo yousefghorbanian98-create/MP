@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { DURATION } from "../../lib/motion";
 
 /*
  * Text Reveal – a text effect, in a single self-contained file.
@@ -26,9 +27,9 @@ export type TextRevealProps = {
   id?: string;
 };
 
-export function TextReveal({ text, stagger = 40, delay = 0, duration = 700, as: Tag = "p", once = true, className, id }: TextRevealProps) {
+export function TextReveal({ text, stagger = 25, delay = 0, duration = DURATION.enter * 1000, as: Tag = "p", once = true, className, id }: TextRevealProps) {
   const ref = useRef<HTMLElement>(null);
-  const [shown, setShown] = useState(false);
+  const [shown, setShown] = useState(duration === 0);
 
   useEffect(() => {
     const el = ref.current;
@@ -85,63 +86,5 @@ export function TextReveal({ text, stagger = 40, delay = 0, duration = 700, as: 
   );
 }
 
-const css = /* css */ `
-.ui-trv {
-  --ui-trv-blur: 8px;
-  --ui-trv-rise: 0.35em;
-  --ui-trv-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.ui-trv__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-/* A word longer than the line breaks inside instead of running past it */
-.ui-trv__p {
-  display: inline-block;
-  opacity: 0;
-  filter: blur(var(--ui-trv-blur));
-  transform: translateY(var(--ui-trv-rise));
-  will-change: opacity, filter, transform;
-  overflow-wrap: anywhere;
-}
-.ui-trv[data-shown] .ui-trv__p {
-  animation: ui-trv-in var(--ui-trv-duration) var(--ui-trv-ease) both;
-  animation-delay: calc(var(--ui-trv-delay) + var(--ui-trv-i) * var(--ui-trv-stagger));
-}
-@keyframes ui-trv-in {
-  from {
-    opacity: 0;
-    filter: blur(var(--ui-trv-blur));
-    transform: translateY(var(--ui-trv-rise));
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: none;
-  }
-}
-
-/* Reduced motion: the text is simply there */
-@media (prefers-reduced-motion: reduce) {
-  .ui-trv .ui-trv__p,
-  .ui-trv[data-shown] .ui-trv__p {
-    opacity: 1;
-    filter: none;
-    transform: none;
-    animation: none;
-  }
-}
-
-/* Dark mode: follows a .dark class or data-theme="dark" on any ancestor, e.g. <html>.
-   The text takes its color from the parent, so only the blur softens a touch on dark backgrounds */
-:where(.dark, [data-theme="dark"]) .ui-trv {
-  --ui-trv-blur: 6px;
-}
-`;
+// Keep the inline CSS minified: this component is imported by the eager member shell.
+const css = /* css */ `.ui-trv{--ui-trv-blur: 8px;--ui-trv-rise: .35em;--ui-trv-ease: cubic-bezier(.2, .7, .2, 1)}.ui-trv__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.ui-trv__p{display:inline-block;opacity:0;filter:blur(var(--ui-trv-blur));transform:translateY(var(--ui-trv-rise));will-change:opacity,filter,transform;overflow-wrap:anywhere}.ui-trv[data-shown] .ui-trv__p{animation:ui-trv-in var(--ui-trv-duration) var(--ui-trv-ease) both;animation-delay:calc(var(--ui-trv-delay) + var(--ui-trv-i) * var(--ui-trv-stagger))}@keyframes ui-trv-in{0%{opacity:0;filter:blur(var(--ui-trv-blur));transform:translateY(var(--ui-trv-rise))}to{opacity:1;filter:blur(0);transform:none}}@media (prefers-reduced-motion: reduce){.ui-trv .ui-trv__p,.ui-trv[data-shown] .ui-trv__p{opacity:1;filter:none;transform:none;animation:none}}:where(.dark,[data-theme=dark]) .ui-trv{--ui-trv-blur: 6px}`;

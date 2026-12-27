@@ -39,8 +39,8 @@ def _rate_limit_handler(request, exc):  # noqa: ARG001
     )
 
 
-def health() -> dict:
-    """سلامت سیستم — endpoint سطح ماژول (رفع FP semgrep)."""
+async def health() -> dict:
+    """Liveness is pure; keep it off FastAPI's sync thread pool."""
     return {"status": "ok", "service": settings.app_name, "version": "1.0.0"}
 
 
@@ -189,6 +189,14 @@ def create_app() -> FastAPI:
     app.include_router(api_router, prefix="/api/v1")
     app.add_api_route("/health", health, methods=["GET"], tags=["health"], summary="سلامت سیستم")
 
+    from app.openapi import document_auth_errors
+
+    default_openapi = app.openapi
+
+    def openapi():
+        return document_auth_errors(default_openapi())
+
+    app.openapi = openapi
     return app
 
 

@@ -46,6 +46,8 @@ pip_audit==2.10.1
 platformdirs==4.14.8
 pluggy==1.7.0
 prometheus_client==0.26.0
+psycopg==3.3.11
+psycopg-binary==3.3.11
 py-serializable==2.2.0
 pycparser==3.12
 pydantic==2.14.4

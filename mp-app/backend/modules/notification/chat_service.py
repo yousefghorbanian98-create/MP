@@ -27,7 +27,7 @@ CHAT_VERSION = "chat-1.0"
 MAX_BODY = 2000
 
 
-def _load_conversation(db: Session, conversation_id: int, user) -> "Conversation":
+def _load_conversation(db: Session, conversation_id: int, user) -> Conversation:
     from db.models import Conversation, Member, User
 
     conv = db.get(Conversation, conversation_id)

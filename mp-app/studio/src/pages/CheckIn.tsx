@@ -1,5 +1,5 @@
 import { ScanOutlined } from "../components/icons";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { SCAN_LOOP, useMotionPreset } from "../lib/motion";
 import { useEffect, useState } from "react";
 import { ApiError, createManualCheckin, fetchCheckinFeed } from "../lib/api";
@@ -12,7 +12,7 @@ import {
 } from "../lib/offlineAttendance";
 import { Input } from "../lib/antdShim";
 import { useApi } from "../lib/useApi";
-import { toDate } from "../lib/clock";
+import { now, toDate } from "../lib/clock";
 import { StateView } from "../components/StateView";
 import { canSeePage, parseRole } from "../lib/roleNav";
 
@@ -41,11 +41,11 @@ function newClientRequestId(): string {
     const bytes = new Uint8Array(8);
     cryptoApi.getRandomValues(bytes);
     const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-    return `ci-${Date.now()}-${hex}`;
+    return `ci-${now().getTime()}-${hex}`;
   }
   // INV-05: بدون Math.random؛ شمارندهٔ محلی یکتایی کلید را در همان نشست حفظ می‌کند.
   fallbackRequestCounter += 1;
-  return `ci-${Date.now()}-${fallbackRequestCounter}`;
+  return `ci-${now().getTime()}-${fallbackRequestCounter}`;
 }
 
 export function CheckIn() {
@@ -81,9 +81,14 @@ export function CheckIn() {
           networkFailed = true;
           break;
         }
-        // پاسخ قطعی سرور: همین کلید ثبت شده؛ نگه‌داشتنش صف را برای همیشه قفل می‌کند.
+        // فقط تأیید قطعی تکراری بودن همین کلید (۴۰۹ duplicate_checkin) قلم را حذف می‌کند؛
+        // ارسال دوباره با همان کلید هرگز موفق نمی‌شود. خطاهای موقت/نامعلوم (۵۰۰/۴۲۹/۴۰۱/۴۰۳/…)
+        // در صف می‌مانند تا دوباره فرستاده شوند.
+        if (err instanceof ApiError && err.status === 409 && err.code === "duplicate_checkin") {
+          await removeOfflineCheckin(item.client_request_id);
+          continue;
+        }
         serverError = err instanceof ApiError ? err.message : "پاسخ نامعتبر سرور";
-        await removeOfflineCheckin(item.client_request_id);
       }
     }
     const remaining = await loadOfflineCheckinQueue();
@@ -91,7 +96,9 @@ export function CheckIn() {
     if (networkFailed) {
       setManualNote("اتصال همچنان برقرار نیست؛ موردها در انتظار همگام‌سازی ماندند.");
     } else if (serverError) {
-      setManualError(`همگام‌سازی با خطای سرور روبه‌رو شد: ${serverError}`);
+      setManualError(
+        `همگام‌سازی با خطای سرور روبه‌رو شد (موردها در صف ماندند): ${serverError}`,
+      );
     } else if (remaining.length === 0) {
       setManualNote("صف همگام‌سازی خالی شد — همهٔ ورودهای محلی به سرور رسیدند.");
     }
@@ -100,7 +107,6 @@ export function CheckIn() {
   useEffect(() => {
     void syncQueue();
     // فقط یک بار هنگام باز شدن صفحه؛ همگام‌سازی دستی هم دکمه دارد.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const submitManual = async () => {
@@ -131,7 +137,7 @@ export function CheckIn() {
           await enqueueOfflineCheckin({
             client_request_id: clientRequestId,
             member_id: memberId,
-            queued_at: new Date().toISOString(),
+            queued_at: now().toISOString(),
           });
           setQueue(await loadOfflineCheckinQueue());
           setManualNote(

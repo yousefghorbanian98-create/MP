@@ -207,14 +207,16 @@ def _check_in(
 
     ensure_member_scope(db, user, member_id)
     if client_request_id:
-        existing = db.scalar(
-            select(CheckIn).where(
-                CheckIn.client_request_id == client_request_id,
-                CheckIn.member_id == member_id,
-            )
-        )
+        existing = db.scalar(select(CheckIn).where(CheckIn.client_request_id == client_request_id))
         if existing is not None:
-            return existing
+            if existing.member_id == member_id:
+                # همان درخواست دوباره رسیده است؛ همان ردیف برگردانده می‌شود.
+                return existing
+            # کلید درخواست قبلاً برای عضو دیگری ثبت شده؛ ارسال دوباره هرگز موفق نمی‌شود.
+            raise ConflictError(
+                "این کلید درخواست قبلاً برای عضو دیگری ثبت شده است",
+                code="duplicate_checkin",
+            )
     if method == "face":
         # The endpoint accepts no verified probe or liveness evidence. Never record
         # an account-authenticated request as a successful biometric match.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { DURATION, useMotionPreset } from "../../lib/motion";
 
 /*
  * Number Ticker – animated numbers like an odometer, in a single self-contained file.
@@ -23,9 +24,20 @@ export type NumberTickerProps = {
   className?: string;
 };
 
-type Part = { key: string; digit: number } | { key: string; char: string };
+type Part = { key: string; digit: number; glyphs: readonly string[] } | { key: string; char: string };
 
-/** "$48,240" → parts keyed from the right, so the ones column keeps its identity when the number grows */
+function digitAlphabet(char: string): { digit: number; glyphs: readonly string[] } | null {
+  const code = char.codePointAt(0);
+  if (code === undefined) return null;
+  for (const base of [0x30, 0x0660, 0x06f0]) {
+    if (code >= base && code < base + 10) {
+      return { digit: code - base, glyphs: Array.from({ length: 10 }, (_, n) => String.fromCodePoint(base + n)) };
+    }
+  }
+  return null;
+}
+
+/** "$48,240" → parts keyed from the right, so the ones column keeps its identity when the number grows. */
 function split(text: string): Part[] {
   const chars = Array.from(text);
   const parts: Part[] = [];
@@ -33,7 +45,8 @@ function split(text: string): Part[] {
   let s = 0;
   for (let i = chars.length - 1; i >= 0; i--) {
     const c = chars[i];
-    if (c >= "0" && c <= "9") parts.unshift({ key: `d${d++}`, digit: c.charCodeAt(0) - 48 });
+    const digit = digitAlphabet(c);
+    if (digit) parts.unshift({ key: `d${d++}`, ...digit });
     else parts.unshift({ key: `s${s++}`, char: c });
   }
   return parts;
@@ -48,7 +61,8 @@ const place = (el: HTMLElement, pos: number) => {
 
 type Roll = { pos: number; from: number; to: number };
 
-export function NumberTicker({ value, format, locale, duration = 900, delay = 0, className }: NumberTickerProps) {
+export function NumberTicker({ value, format, locale, duration = DURATION.page * 1000, delay = 0, className }: NumberTickerProps) {
+  const { reduced } = useMotionPreset();
   const fmtKey = JSON.stringify(format ?? {});
   const text = useMemo(
     // NaN or ∞ (no data yet, a division by zero) shows a dash instead of the raw word
@@ -105,10 +119,7 @@ export function NumberTicker({ value, format, locale, duration = 900, delay = 0,
     // Same value again (e.g. a format change) keeps the last direction
     if (value !== prev.current) up.current = value > prev.current;
     prev.current = value;
-    const reduce =
-      typeof window !== "undefined" && typeof window.matchMedia === "function"
-        ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        : false;
+    const instant = reduced || duration <= 0;
     const keys = new Set<string>();
 
     for (const p of parts) {
@@ -118,7 +129,7 @@ export function NumberTicker({ value, format, locale, duration = 900, delay = 0,
       const delta = up.current ? mod10(p.digit - r.pos) : -mod10(r.pos - p.digit);
       r.from = r.pos;
       r.to = r.pos + delta;
-      if (reduce) r.pos = r.from = r.to;
+      if (instant) r.pos = r.from = r.to;
       rolls.current.set(p.key, r);
     }
     for (const k of rolls.current.keys()) if (!keys.has(k)) rolls.current.delete(k);
@@ -129,7 +140,7 @@ export function NumberTicker({ value, format, locale, duration = 900, delay = 0,
         if (el) place(el, r.pos);
       }
     };
-    if (reduce) return apply();
+    if (instant) return apply();
 
     let raf = 0;
     const t0 = performance.now();
@@ -142,14 +153,14 @@ export function NumberTicker({ value, format, locale, duration = 900, delay = 0,
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [parts, started, value, duration]);
+  }, [parts, started, value, duration, reduced]);
 
   return (
     <>
       <style>
         {css}
       </style>
-      <span ref={root} className={["ui-nt", className].filter(Boolean).join(" ")} aria-live="polite">
+      <span ref={root} className={["ui-nt", className].filter(Boolean).join(" ")} aria-live="polite" aria-atomic="true">
         <span className="ui-nt__sr">{text}</span>
         <span className="ui-nt__track" aria-hidden="true">
           {parts.map((p) =>
@@ -158,18 +169,18 @@ export function NumberTicker({ value, format, locale, duration = 900, delay = 0,
                 <span
                   className="ui-nt__stack"
                   ref={(el) => {
-                    if (!el) return;
+                    if (!el) {
+                      stacks.current.delete(p.key);
+                      return;
+                    }
                     stacks.current.set(p.key, el);
                     const roll = rolls.current.get(p.key);
                     place(el, roll ? roll.pos : 0);
-                    return () => {
-                      if (stacks.current.get(p.key) === el) stacks.current.delete(p.key);
-                    };
                   }}
                 >
                   {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n, i) => (
                     <span key={i} className="ui-nt__cell">
-                      {n}
+                      {p.glyphs[n % 10]}
                     </span>
                   ))}
                 </span>
@@ -186,67 +197,5 @@ export function NumberTicker({ value, format, locale, duration = 900, delay = 0,
   );
 }
 
-/* ---------- Styles ---------- */
-
-const css = /* css */ `
-.ui-nt {
-  --ui-nt-lh: 1.15em;
-  --ui-nt-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  position: relative;
-  display: inline-flex;
-  line-height: var(--ui-nt-lh);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.ui-nt__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-.ui-nt__track {
-  display: inline-flex;
-  align-items: flex-start;
-  height: var(--ui-nt-lh);
-  line-height: var(--ui-nt-lh);
-}
-.ui-nt__col {
-  display: inline-block;
-  height: var(--ui-nt-lh);
-  overflow: hidden;
-  /* Soft top and bottom edges while digits pass through */
-  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
-}
-.ui-nt__col[data-enter] { animation: ui-nt-in 450ms var(--ui-nt-ease) both; }
-.ui-nt__stack {
-  display: flex;
-  flex-direction: column;
-  will-change: transform;
-}
-.ui-nt__cell,
-.ui-nt__static {
-  display: block;
-  height: var(--ui-nt-lh);
-  text-align: center;
-}
-.ui-nt__static { white-space: pre; }
-
-@keyframes ui-nt-in {
-  from { opacity: 0; transform: translateY(-35%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ui-nt__col[data-enter] { animation: none; }
-}
-
-/* Dark mode: follows a .dark class or data-theme="dark" on any ancestor, e.g. <html>.
-   The ticker inherits its color, so nothing needs to change here. */
-:where(.dark, [data-theme="dark"]) .ui-nt {
-  --ui-nt-lh: 1.15em;
-}
-`;
+// Keep the inline CSS minified: Vite does not minify template strings.
+const css = /* css */ `.ui-nt{--ui-nt-lh: 1.15em;--ui-nt-ease: cubic-bezier(.22, 1, .36, 1);position:relative;display:inline-flex;line-height:var(--ui-nt-lh);font-variant-numeric:tabular-nums;white-space:nowrap}.ui-nt__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.ui-nt__track{display:inline-flex;direction:ltr;align-items:flex-start;height:var(--ui-nt-lh);line-height:var(--ui-nt-lh)}.ui-nt__col{display:inline-block;height:var(--ui-nt-lh);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}.ui-nt__col[data-enter]{animation:ui-nt-in .45s var(--ui-nt-ease) both}.ui-nt__stack{display:flex;flex-direction:column;will-change:transform}.ui-nt__cell,.ui-nt__static{display:block;height:var(--ui-nt-lh);text-align:center}.ui-nt__static{white-space:pre}@keyframes ui-nt-in{0%{opacity:0;transform:translateY(-35%)}}@media (prefers-reduced-motion: reduce){.ui-nt__col[data-enter]{animation:none}}:where(.dark,[data-theme=dark]) .ui-nt{--ui-nt-lh: 1.15em}`;

@@ -84,10 +84,14 @@ def get_me(db: DbSession, user: CurrentUser):
 
     m = db.scalar(select(Member).where(Member.user_id == user.id))
     if m is None:
+        from cache.keys import invalidate_member_caches
+        from cache.store import get_cache
+
         m = Member(user_id=user.id, branch_id=1)
         db.add(m)
         db.commit()
         db.refresh(m)
+        invalidate_member_caches(get_cache(), m.id)
     return _me_dict(m, user)
 
 
@@ -127,6 +131,10 @@ def update_me(payload: MeUpdate, db: DbSession, user: CurrentUser):
     db.commit()
     db.refresh(m)
     db.refresh(user)
+    from cache.keys import invalidate_member_caches
+    from cache.store import get_cache
+
+    invalidate_member_caches(get_cache(), m.id)
     return _me_dict(m, user)
 
 

@@ -6,7 +6,7 @@
 
 ## ۰) در یک نگاه
 
-در این مخزن: **۱۷۶ عملیات API** در **۱۵۴ مسیر**، **۱۸ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۷ دروازهٔ کیفیت** و **۳۴۸ فایل تست** (استودیو ۱۰۹ · کلاینت ۳۰ · بک‌اند ۲۰۹).
+در این مخزن: **۱۷۶ عملیات API** در **۱۵۴ مسیر**، **۱۸ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۷ دروازهٔ کیفیت** و **۳۵۲ فایل تست** (استودیو ۱۱۰ · کلاینت ۳۰ · بک‌اند ۲۱۲).
 
 ### مسیرهای پیشنهادی خواندن
 
@@ -271,7 +271,7 @@
 | [MemberAccount](#surf-studio-page-memberaccount) | `MemberAccount.tsx` | ۰ | ۴ | ۱ | ۱ |
 | [Members](#surf-studio-page-members) | `Members.tsx` | ۵ | ۱۷ | ۵ | ۱ |
 | [Nutrition](#surf-studio-page-nutrition) | `Nutrition.tsx` | ۵ | ۱۱ | ۴ | ۲ |
-| [Programs](#surf-studio-page-programs) | `Programs.tsx` | ۵ | ۹ | ۶ | ۲ |
+| [Programs](#surf-studio-page-programs) | `Programs.tsx` | ۵ | ۱۱ | ۶ | ۲ |
 | [Settings](#surf-studio-page-settings) | `Settings.tsx` | ۲ | ۱۵ | ۱۱ | ۲ |
 | [Shop](#surf-studio-page-shop) | `Shop.tsx` | ۶ | ۴۱ | ۰ | ۱ |
 
@@ -548,7 +548,7 @@
 - فایل: [`mp-app/studio/src/pages/Programs.tsx](../../mp-app/studio/src/pages/Programs.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `member`
 - چرا این نقش‌ها: عضو برنامهٔ خودش را می‌بیند
-- کنترل‌ها: ۸ دکمه · ۱ دیالوگ
+- کنترل‌ها: ۱۰ دکمه · ۱ دیالوگ
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|

@@ -69,8 +69,12 @@ def _seed():
                     expires_at=now + timedelta(days=7),
                 ),
                 ClassBooking(class_id=class_conflict.id, member_id=primary.id, status="confirmed"),
-                ClassBooking(class_id=class_conflict.id, member_id=duplicate.id, status="confirmed"),
-                ClassBooking(class_id=class_only_dup.id, member_id=duplicate.id, status="confirmed"),
+                ClassBooking(
+                    class_id=class_conflict.id, member_id=duplicate.id, status="confirmed"
+                ),
+                ClassBooking(
+                    class_id=class_only_dup.id, member_id=duplicate.id, status="confirmed"
+                ),
             ]
         )
         db.commit()
@@ -108,9 +112,7 @@ def test_duplicates_detects_normalized_names_and_filters(client, auth):
     assert by_id[seed["dup_id"]]["memberships"] == 1
     assert by_id[seed["primary_id"]]["payments"] == 0
 
-    filtered = client.get(
-        "/api/v1/members/duplicates?q=" + "رضایی", headers=auth("reception")
-    )
+    filtered = client.get("/api/v1/members/duplicates?q=" + "رضایی", headers=auth("reception"))
     assert filtered.status_code == 200
     assert filtered.json()["group_count"] == 1
 
@@ -204,7 +206,10 @@ def test_merge_is_limited_to_managers(client, auth):
         "reason": "تلاش بدون مجوز",
     }
     for role in ("coach", "reception", "member"):
-        assert client.post("/api/v1/members/merge", headers=auth(role), json=payload).status_code == 403
+        assert (
+            client.post("/api/v1/members/merge", headers=auth(role), json=payload).status_code
+            == 403
+        )
     assert client.post("/api/v1/members/merge", json=payload).status_code in (401, 403)
 
     # هیچ تغییری نباید ثبت شده باشد.
@@ -272,3 +277,132 @@ def test_merge_validations(client, auth):
     )
     assert staff.status_code == 400
     assert staff.json()["error"]["code"] == "not_member_account"
+
+
+def _seed_two_members(names=("سارا مرادی", "سارا مرادی")):
+    with get_session_factory()() as db:
+        u1 = User(phone="09120005555", full_name=names[0], role="member")
+        u2 = User(phone="09120006666", full_name=names[1], role="member")
+        db.add_all([u1, u2])
+        db.commit()
+        m1 = Member(user_id=u1.id, goal="", gender="female", constraints="[]")
+        m2 = Member(user_id=u2.id, goal="", gender="female", constraints="[]")
+        db.add_all([m1, m2])
+        db.commit()
+        return {
+            "primary_user_id": u1.id,
+            "dup_user_id": u2.id,
+            "primary_id": m1.id,
+            "dup_id": m2.id,
+        }
+
+
+def test_merge_booking_priority_confirmed_over_cancelled_and_waitlist_order(client, auth):
+    seed = _seed_two_members()
+    early = datetime(2026, 1, 1, 9, 0, tzinfo=UTC)
+    late = datetime(2026, 1, 2, 9, 0, tzinfo=UTC)
+    with get_session_factory()() as db:
+        class_prio = GymClass(name="کلاس اولویت", capacity=10, branch_id=1)
+        class_wait = GymClass(name="کلاس انتظار", capacity=10, branch_id=1)
+        db.add_all([class_prio, class_wait])
+        db.commit()
+        db.add_all(
+            [
+                # عضو اصلی رزرو لغوشده دارد؛ تکراری رزرو تأییدشده ← تأییدشده باید بماند.
+                ClassBooking(
+                    class_id=class_prio.id,
+                    member_id=seed["primary_id"],
+                    status="cancelled",
+                    created_at=early,
+                ),
+                ClassBooking(
+                    class_id=class_prio.id,
+                    member_id=seed["dup_id"],
+                    status="confirmed",
+                    created_at=late,
+                ),
+                # هر دو در لیست انتظار: ردیفی که زودتر ثبت شده جایگاه صف را نگه می‌دارد.
+                ClassBooking(
+                    class_id=class_wait.id,
+                    member_id=seed["primary_id"],
+                    status="waitlisted",
+                    created_at=late,
+                ),
+                ClassBooking(
+                    class_id=class_wait.id,
+                    member_id=seed["dup_id"],
+                    status="waitlisted",
+                    created_at=early,
+                ),
+            ]
+        )
+        db.commit()
+
+    response = client.post(
+        "/api/v1/members/merge",
+        headers=auth("admin"),
+        json={
+            "primary_member_id": seed["primary_id"],
+            "duplicate_member_id": seed["dup_id"],
+            "reason": "ادغام با اولویت رزرو",
+        },
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["dropped"]["class_bookings"] == 2
+
+    with get_session_factory()() as db:
+        rows = db.query(ClassBooking).all()
+        by_class = {row.class_id: row for row in rows}
+        assert len(rows) == 2
+        assert by_class[class_prio.id].member_id == seed["primary_id"]
+        assert by_class[class_prio.id].status == "confirmed"
+        assert by_class[class_wait.id].member_id == seed["primary_id"]
+        assert by_class[class_wait.id].status == "waitlisted"
+        # جایگاه صف انتظار = زمان ثبت زودتر (ردیف عضو تکراری).
+        kept_wait = by_class[class_wait.id].created_at
+        kept_wait = kept_wait if kept_wait.tzinfo else kept_wait.replace(tzinfo=UTC)
+        assert kept_wait == early
+
+
+def test_merge_keeps_historical_audit_actor_and_archives_duplicate_user(client, auth):
+    seed = _seed_two_members()
+    with get_session_factory()() as db:
+        db.add(
+            AuditLog(
+                actor_user_id=seed["dup_user_id"],
+                action="legacy_export",
+                entity_type="member",
+                entity_id=seed["primary_id"],
+                detail="{}",
+            )
+        )
+        db.commit()
+
+    response = client.post(
+        "/api/v1/members/merge",
+        headers=auth("manager"),
+        json={
+            "primary_member_id": seed["primary_id"],
+            "duplicate_member_id": seed["dup_id"],
+            "reason": "ادغام با لاگ تاریخی",
+        },
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["duplicate_user_archived"] is True
+
+    with get_session_factory()() as db:
+        # لاگ تاریخی دست‌نخورده است: actor همان کاربر تکراری مانده است.
+        legacy = db.query(AuditLog).filter(AuditLog.action == "legacy_export").one()
+        assert legacy.actor_user_id == seed["dup_user_id"]
+        # حذف فیزیکی با FK سازگار نبود ← حساب تکراری غیرفعال/آرشیو شد.
+        archived = db.get(User, seed["dup_user_id"])
+        assert archived is not None
+        assert archived.is_active is False
+        assert db.get(User, seed["primary_user_id"]).is_active is True
+        assert db.get(Member, seed["dup_id"]) is None
+        merge_log = db.query(AuditLog).filter(AuditLog.action == "member_merge").one()
+        detail = json.loads(merge_log.detail)
+        assert detail["duplicate_user_archived"] is True
+        assert detail["historical_user_refs"] == {"audit_logs.actor_user_id": 1}

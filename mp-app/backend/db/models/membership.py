@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from db.base import Base, BranchMixin, TimestampMixin
@@ -18,6 +18,8 @@ class Member(TimestampMixin, BranchMixin, Base):
     """پروفایل عضو — ورودی موتور قواعد از اینجاست (هدف/محدودیت/ابعاد)."""
 
     __tablename__ = "members"
+    # The initial migration has this constraint; DAT-05 also adds the named unique FK index.
+    __table_args__ = (UniqueConstraint("user_id"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(

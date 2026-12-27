@@ -125,8 +125,8 @@ describe("buildPreset — منطق خالص حرکت", () => {
     expect(m.reduced).toBe(false);
     expect(m.rise.initial.y).toBe(10);
     expect(m.slide.initial.x).toBe(14);
-    expect(m.press.whileTap).toEqual({ scale: 0.97 });
-    expect(m.hover.whileHover).toEqual({ y: -2 });
+    expect(m.press.whileTap).toEqual({ scale: 0.95 });
+    expect(m.hover.whileHover).toEqual({ y: -4 });
     expect(m.stagger(0)).toBe(0);
     expect(m.stagger(3)).toBeGreaterThan(0);
   });
@@ -238,6 +238,15 @@ describe("گیت منبع: مصرف‌کنندگان حرکت از helper مشت
     ["Programs.tsx", "pages/Programs.tsx"],
     ["Settings.tsx", "pages/Settings.tsx"],
     ["Shop.tsx", "pages/Shop.tsx"],
+    ["Expenses.tsx", "pages/Expenses.tsx"],
+    ["History.tsx", "pages/History.tsx"],
+    ["Nutrition.tsx", "pages/Nutrition.tsx"],
+    ["MemberCheckin.tsx", "components/MemberCheckin.tsx"],
+    ["MemberClasses.tsx", "components/MemberClasses.tsx"],
+    ["MemberJp7Trend.tsx", "components/MemberJp7Trend.tsx"],
+    ["MemberNutrition.tsx", "components/MemberNutrition.tsx"],
+    ["MemberTodayProgram.tsx", "components/MemberTodayProgram.tsx"],
+    ["MemberWallet.tsx", "components/MemberWallet.tsx"],
     ["KpiCard.tsx", "components/KpiCard.tsx"],
     ["StaffShell.tsx", "components/StaffShell.tsx"],
     ["ScheduleTimeline.tsx", "components/ScheduleTimeline.tsx"],
@@ -292,6 +301,23 @@ describe("گیت منبع: مصرف‌کنندگان حرکت از helper مشت
       const src = readFileSync(join(__dirname, "..", "src", "components", file), "utf8");
       expect(src.match(/isAnimationActive=\{!motionPreset\.reduced\}/g)).toHaveLength(2);
     }
+  });
+
+  it("eager member controls stay CSS-only and preserve reduced motion and reserved space", () => {
+    const app = readFileSync(join(__dirname, "..", "src", "App.tsx"), "utf8");
+    const account = readFileSync(join(__dirname, "..", "src", "pages", "MemberAccount.tsx"), "utf8");
+    const css = readFileSync(join(__dirname, "..", "src", "styles", "index.css"), "utf8");
+    expect(app).toContain('import { MemberAccount } from "./pages/MemberAccount"');
+    expect(app).toContain('import { MemberSecurity } from "./components/MemberSecurity"');
+    expect(account).not.toMatch(/from ["']framer-motion["']/);
+    expect(account).toContain("grid gap-4 sm:grid-cols-2");
+    expect(account).toContain("min-h-[26.25px]");
+    expect(account).toContain("min-h-[32.75px]");
+    expect(account).toContain("min-h-[174px]");
+    expect(account).toContain("motion-feedback");
+    expect(account).toContain("motion-reduce:animate-none");
+    expect(css).toContain(".motion-feedback:hover");
+    expect(css).toContain(".motion-feedback:active");
   });
 
   it("stylesheet برای CSS animation/transition و scroll در reduced-motion guard دارد", () => {

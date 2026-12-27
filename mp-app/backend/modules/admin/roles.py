@@ -135,5 +135,7 @@ def set_user_active(db: Session, *, actor: User, user_id: int, active: bool) -> 
         "id": target.id,
         "is_active": active,
         "changed": True,
-        "reason": ("حساب باز شد — ثبت در لاگ ممیزی" if active else "حساب قفل شد — ثبت در لاگ ممیزی"),
+        "reason": (
+            "حساب باز شد — ثبت در لاگ ممیزی" if active else "حساب قفل شد — ثبت در لاگ ممیزی"
+        ),
     }

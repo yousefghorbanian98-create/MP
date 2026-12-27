@@ -138,7 +138,7 @@ function AccessDenied() {
 function NotFound() {
   return (
     <main dir="rtl" className="flex min-h-screen flex-col items-center justify-center gap-4 p-5 text-center">
-                    <TextReveal as="h1" text="صفحه پیدا نشد" className="text-xl font-bold" />
+      <TextReveal as="h1" text="صفحه پیدا نشد" className="text-xl font-bold" />
       <p className="text-sm text-ink-dim">این مسیر در استودیو تعریف نشده است.</p>
       <button type="button" className="btn-primary rounded-xl px-4 py-2" onClick={() => navigateTo("/")}>
         بازگشت به شروع
@@ -264,6 +264,8 @@ function MemberShell({ page, onSignOut }: { page: MemberPage; onSignOut: () => v
               id="member-page-title"
               as="h2"
               text={title}
+              duration={0}
+              stagger={0}
               className="text-[2rem] font-bold leading-[1.15] text-ink sm:text-[2.25rem]"
             />
             <p className="mt-2 max-w-[34ch] text-sm leading-7 text-[var(--m-soft)]">{memberSubtitles[page]}</p>

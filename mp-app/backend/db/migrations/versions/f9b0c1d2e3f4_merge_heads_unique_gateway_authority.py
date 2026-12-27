@@ -27,25 +27,48 @@ _OLD_INDEX = "ix_payments_gateway_authority"
 
 def upgrade() -> None:
     bind = op.get_bind()
-    duplicate_authority_groups = bind.execute(
-        sa.text(
-            """
-            SELECT COUNT(*)
-            FROM (
-                SELECT gateway_authority
-                FROM payments
-                WHERE gateway_authority IS NOT NULL AND gateway_authority <> ''
-                GROUP BY gateway_authority
-                HAVING COUNT(*) > 1
-            ) AS duplicate_authorities
-            """
-        )
-    ).scalar_one()
-    if duplicate_authority_groups:
-        raise RuntimeError(
-            f"{duplicate_authority_groups} duplicate non-empty payment gateway authorities; "
-            "investigate and reconcile them before upgrading"
-        )
+    if op.get_context().as_sql:
+        # Offline SQL cannot fetch a scalar; retain the fail-closed PostgreSQL
+        # preflight in the generated script. SQLite's unique index also rejects
+        # any remaining duplicate when the script is actually applied.
+        if bind.dialect.name == "postgresql":
+            op.execute(
+                sa.text(
+                    """
+                    DO $guard$
+                    BEGIN
+                        IF EXISTS (
+                            SELECT gateway_authority FROM payments
+                            WHERE gateway_authority IS NOT NULL AND gateway_authority <> ''
+                            GROUP BY gateway_authority HAVING COUNT(*) > 1
+                        ) THEN
+                            RAISE EXCEPTION 'duplicate non-empty payment gateway authorities; investigate and reconcile them before upgrading';
+                        END IF;
+                    END
+                    $guard$;
+                    """
+                )
+            )
+    else:
+        duplicate_authority_groups = bind.execute(
+            sa.text(
+                """
+                SELECT COUNT(*)
+                FROM (
+                    SELECT gateway_authority
+                    FROM payments
+                    WHERE gateway_authority IS NOT NULL AND gateway_authority <> ''
+                    GROUP BY gateway_authority
+                    HAVING COUNT(*) > 1
+                ) AS duplicate_authorities
+                """
+            )
+        ).scalar_one()
+        if duplicate_authority_groups:
+            raise RuntimeError(
+                f"{duplicate_authority_groups} duplicate non-empty payment gateway authorities; "
+                "investigate and reconcile them before upgrading"
+            )
 
     bind.execute(
         sa.text("UPDATE payments SET gateway_authority = NULL WHERE gateway_authority = ''")

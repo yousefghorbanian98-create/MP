@@ -26,13 +26,17 @@ def _live_expense(db: Session, expense_id: int) -> Expense:
     return row
 
 
-def upload(db: Session, *, actor, expense_id: int, data: bytes, declared_type: str) -> dict:
+def ensure_upload_allowed(db: Session, expense_id: int) -> Expense:
     row = _live_expense(db, expense_id)
     if row.deleted_at is not None:
         raise ApiError("هزینهٔ حذف‌شده فیش نمی‌پذیرد", code="expense_deleted")
     if db.scalar(select(ExpenseReceipt.id).where(ExpenseReceipt.expense_id == expense_id)):
         raise ApiError("این هزینه قبلاً فیش دارد", status_code=409, code="receipt_exists")
+    return row
 
+
+def upload(db: Session, *, actor, expense_id: int, data: bytes, declared_type: str) -> dict:
+    ensure_upload_allowed(db, expense_id)
     mime, ext = _validate(data, declared_type)
     target: Path = _storage_dir() / f"exp-{secrets.token_hex(16)}.{ext}"
     target.write_bytes(data)

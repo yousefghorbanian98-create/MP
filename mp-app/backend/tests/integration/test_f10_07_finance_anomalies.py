@@ -107,12 +107,9 @@ def test_anomalies_report_lists_four_categories(client, auth):
 
 def test_anomalies_report_is_denied_for_member_and_reception(client, auth):
     assert (
-        client.get("/api/v1/payments/finance/anomalies", headers=auth("member")).status_code
-        == 403
+        client.get("/api/v1/payments/finance/anomalies", headers=auth("member")).status_code == 403
     )
     assert (
-        client.get(
-            "/api/v1/payments/finance/anomalies", headers=auth("reception")
-        ).status_code
+        client.get("/api/v1/payments/finance/anomalies", headers=auth("reception")).status_code
         == 403
     )

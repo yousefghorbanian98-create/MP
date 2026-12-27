@@ -95,6 +95,33 @@ describe("ExerciseLibrary (G9)", () => {
     );
   });
 
+  it("صفحه‌های کتابخانه با offset پیمایش می‌شوند و جست‌وجو به صفحهٔ اول برمی‌گردد", async () => {
+    const firstPage = Array.from({ length: 100 }, (_, index) => ({
+      ...exercises[0], exercise_id: index + 1, name_fa: `حرکت ${index + 1}`, image_url: "", image_url_alt: "", gif_url: "",
+    }));
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = new URL(String(input), window.location.href);
+      const rows = url.searchParams.get("offset") === "100" ? [exercises[1]] : firstPage;
+      return new Response(JSON.stringify(rows), { status: 200 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    render(<ExerciseLibrary />);
+
+    const next = await screen.findByRole("button", { name: "بعدی" });
+    expect((screen.getByRole("button", { name: "قبلی" }) as HTMLButtonElement).disabled).toBe(true);
+    await user.click(next);
+    await waitFor(() => expect(fetchMock).toHaveBeenLastCalledWith(expect.stringContaining("offset=100"), expect.anything()));
+    expect(await screen.findByText("پرس سینه")).toBeTruthy();
+    expect(screen.getByText("صفحهٔ ۲")).toBeTruthy();
+    expect((screen.getByRole("button", { name: "بعدی" }) as HTMLButtonElement).disabled).toBe(true);
+
+    await user.type(screen.getByPlaceholderText("جست‌وجوی نام حرکت…"), "x");
+    await waitFor(() => expect(fetchMock).toHaveBeenLastCalledWith(expect.stringContaining("q=x"), expect.anything()));
+    expect(String(fetchMock.mock.calls.at(-1)?.[0])).not.toContain("offset=");
+    expect(screen.getByText("صفحهٔ ۱")).toBeTruthy();
+  });
+
   it("خطای شبکه پیام فارسی نشان می‌دهد، نه صفحهٔ خالی", async () => {
     localStorage.setItem("mp_token", "t");
     vi.stubGlobal(
@@ -135,9 +162,10 @@ describe("ExerciseLibrary (G9)", () => {
 
   it("با کلیک، انیمیشن به فریم پایان ثابت تبدیل می‌شود", async () => {
     vi.stubGlobal("fetch", mockFetch(exercises));
+    const user = userEvent.setup();
     render(<ExerciseLibrary />);
     await waitFor(() => expect(screen.getByText("اسکوات پشت")).toBeTruthy());
-    screen.getByAltText("انیمیشن اجرای اسکوات پشت").click();
+    await user.click(screen.getByAltText("انیمیشن اجرای اسکوات پشت"));
     await waitFor(() => {
       const img = screen.getByAltText("اجرای اسکوات پشت — فریم پایان") as HTMLImageElement;
       expect(img.getAttribute("src")).toBe("/static/exercises/1_1.jpg");

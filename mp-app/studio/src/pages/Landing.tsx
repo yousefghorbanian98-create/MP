@@ -44,7 +44,7 @@ export function Landing() {
           <a
             href="/login"
             onClick={goToLogin}
-            className="focus-ring rounded-full px-4 py-2 text-sm font-semibold text-ink hover:bg-white/10"
+            className="motion-feedback focus-ring rounded-full px-4 py-2 text-sm font-semibold text-ink hover:bg-white/10"
           >
             ورود
           </a>
@@ -69,7 +69,7 @@ export function Landing() {
             <a
               href="/login"
               onClick={goToLogin}
-              className="btn-primary focus-ring mt-6 px-5 py-3 text-[15px]"
+              className="btn-primary motion-feedback focus-ring mt-6 px-5 py-3 text-[15px]"
             >
               ورود به حساب
             </a>
@@ -93,7 +93,7 @@ export function Landing() {
               {PROOF.map((item) => (
                 <li
                   key={item.title}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
+                  className="animate-rise-in rounded-2xl border border-white/10 bg-white/[0.04] p-4 motion-reduce:animate-none"
                 >
                   <h3 className="text-sm font-semibold text-ink">{item.title}</h3>
                   <p className="mt-1 text-xs leading-6 text-ink-dim">{item.body}</p>

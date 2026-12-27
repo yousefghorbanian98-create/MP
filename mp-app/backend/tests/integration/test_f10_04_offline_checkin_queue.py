@@ -99,3 +99,23 @@ def test_member_cannot_queue_checkin_for_another_member(client, auth):
     )
     assert response.status_code == 403
     assert _count(other["id"]) == 0
+
+
+def test_client_request_id_of_another_member_is_a_rejected_duplicate(client, auth):
+    staff = auth("reception")
+    member = _member(client, staff)
+    other = _member(client, staff)
+    body = {"member_id": member["id"], "method": "manual", "client_request_id": "offline-shared-01"}
+
+    first = client.post("/api/v1/face/checkin", json=body, headers=staff)
+    assert first.status_code == 200, first.text
+
+    reused = client.post(
+        "/api/v1/face/checkin",
+        json={**body, "member_id": other["id"]},
+        headers=staff,
+    )
+    assert reused.status_code == 409, reused.text
+    assert reused.json()["error"]["code"] == "duplicate_checkin"
+    assert _count(other["id"]) == 0
+    assert _count(member["id"]) == 1

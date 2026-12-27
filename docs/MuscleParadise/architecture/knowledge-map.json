@@ -7,7 +7,7 @@
     "operations": 176,
     "studio_pages": 18,
     "tables": 65,
-    "test_files": 348
+    "test_files": 352
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
@@ -6660,9 +6660,9 @@
     {
       "anchor": "surf-studio-page-programs",
       "buttons": [],
-      "control_total": 9,
+      "control_total": 11,
       "controls": {
-        "buttons": 8,
+        "buttons": 10,
         "inputs": 0,
         "modals": 1,
         "numbers": 0,
@@ -8461,8 +8461,8 @@
     "چهره و چک‌این": "mp-app/backend/app/main.py"
   },
   "tests": {
-    "backend": 209,
+    "backend": 212,
     "client": 30,
-    "studio": 109
+    "studio": 110
   }
 }

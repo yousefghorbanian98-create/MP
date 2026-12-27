@@ -339,6 +339,12 @@ body:has(.mp-app) {
   animation: none;
 }
 
+/* فهرست نشست‌ها در مسیر عضو ممکن است بلند باشد؛ ردیف‌های بیرون از کادر از چیدمان اولیه کنار می‌روند. */
+.mp-app .surface-inset li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+
 /* وردمارک برند — امضای صفحهٔ ورود (T-30/T-34). کد داخلی، نه vendor: مجوز
    upstream (react-bits) «MIT + Commons Clause» و غیر OSI است (NOTICE). */
 .mp-wordmark {

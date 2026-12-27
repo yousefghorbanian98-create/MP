@@ -1,5 +1,5 @@
 import { SwapOutlined } from "../components/icons";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { formatShopDate } from "../lib/format";
 import { useEffect, useState } from "react";

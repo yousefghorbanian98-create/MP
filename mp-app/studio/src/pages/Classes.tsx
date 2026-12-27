@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Button, Input } from "../lib/antdShim";
 import { useMotionPreset } from "../lib/motion";
 import {

@@ -28,31 +28,35 @@ const statusPresentation: Record<MemberMembershipState, { label: string; classNa
 };
 
 /**
- * اسکلتون با همان ارتفاع حالت واقعیِ عضو بدون سابقهٔ اشتراک.
- *
- * ۲۰۲۶-۱۲-۲۳ — اسکلتون قبلی دو کارت بزرگ‌تر از کارت واقعی رزرو می‌کرد
- * (۶۰۴px در برابر ۲۱۸px در Lighthouse موبایل) و هنگام رسیدن داده، پنل امنیت
- * ۳۸۶px بالا می‌رفت (CLS=۰٫۱۷۶). این نسخه همان ردپای ۲۱۸px را رزرو می‌کند.
+ * اسکلتون با همان چیدمان شش فیلد پروفایل و کارت اشتراک؛ هنگام بازیابی
+ * پروفایل، جای پنل امنیت نباید جابه‌جا شود. برچسب‌ها ثابت‌اند و داده‌ها بارگذاری می‌شوند.
  */
 function AccountSkeleton() {
   return (
-    <div className="min-h-[218px] space-y-5" aria-busy="true" aria-labelledby="member-account-title">
+    <div className="space-y-5" aria-busy="true" aria-labelledby="member-account-title">
       <h3 id="member-account-title" className="text-lg font-bold">حساب و عضویت</h3>
       <section className="surface-inset p-4">
-        <Skeleton className="h-5 w-28" />
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {Array.from({ length: 2 }).map((_, i) => (
-            <div key={i}>
-              <Skeleton className="h-3 w-20" />
-              <Skeleton className="mt-2 h-5 w-32" />
+        <h4 className="text-base font-semibold">پروفایل من</h4>
+        <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+          {["نام", "شمارهٔ همراه", "هدف ثبت‌شده", "جنسیت ثبت‌شده", "قد ثبت‌شده", "محدودیت‌ها و آسیب‌های ثبت‌شده"].map((label, index) => (
+            <div key={label}>
+              <dt className="text-xs text-ink-dim">{label}</dt>
+              <dd className={`mt-1 flex items-center text-sm ${index === 1 ? "min-h-[32.75px]" : "min-h-[26.25px]"}`}>
+                <Skeleton className="h-5 w-32" />
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
       <section className="space-y-3">
-        <Skeleton className="h-5 w-40" />
+        <div>
+          <h4 className="text-base font-semibold">وضعیت و تاریخچهٔ عضویت</h4>
+          <p className="mt-1 text-xs text-ink-dim">تاریخ‌ها به تقویم فارسی و به وقت تهران نمایش داده می‌شوند.</p>
+        </div>
+        <div className="surface-inset flex min-h-[174px] items-center justify-center p-4">
+          <p role="status" className="text-sm text-ink-dim">در حال دریافت حساب عضو…</p>
+        </div>
       </section>
-      <p role="status" className="text-sm text-ink-dim">در حال دریافت حساب عضو…</p>
     </div>
   );
 }
@@ -156,7 +160,7 @@ export function MemberAccount() {
               <span dir="ltr">{profile.data.phone || "شماره ثبت نشده"}</span>
               <button
                 type="button"
-                className="focus-ring rounded-lg border border-primary/20 px-2 py-1 text-xs text-primary-light hover:bg-surface"
+                className="motion-feedback focus-ring rounded-lg border border-primary/20 px-2 py-1 text-xs text-primary-light hover:bg-surface"
                 onClick={() => setPhoneChangeOpen(true)}
               >
                 تغییر شماره
@@ -235,8 +239,8 @@ function MemberMembershipHistory({ memberId }: { memberId: number }) {
             <Skeleton className="h-6 w-16" />
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <Skeleton className="h-9 w-full" />
-            <Skeleton className="h-9 w-full" />
+            <Skeleton className="h-6 w-full" />
+            <Skeleton className="h-6 w-full" />
           </div>
           <p role="status" className="mt-3 text-xs text-ink-dim">در حال دریافت سابقهٔ عضویت از سرور…</p>
         </div>
@@ -273,7 +277,7 @@ function MembershipCard({ membership }: { membership: MemberMembership }) {
   const presentation = statusPresentation[view.state];
 
   return (
-    <article className="surface-inset p-4" aria-label={`اشتراک ${membership.plan_name || "بدون نام"}`}>
+    <article className="surface-inset animate-rise-in p-4 motion-reduce:animate-none" aria-label={`اشتراک ${membership.plan_name || "بدون نام"}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h5 className="font-semibold">{membership.plan_name || "نام پلن ثبت نشده"}</h5>
         <span className={presentation.className}>{presentation.label}</span>

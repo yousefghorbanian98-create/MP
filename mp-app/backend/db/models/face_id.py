@@ -4,7 +4,16 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Index, LargeBinary, String, func, text
+from sqlalchemy import (
+    DateTime,
+    ForeignKey,
+    Index,
+    LargeBinary,
+    String,
+    UniqueConstraint,
+    func,
+    text,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from db.base import Base, BranchMixin
@@ -17,6 +26,8 @@ class FaceTemplate(BranchMixin, Base):
     """
 
     __tablename__ = "face_templates"
+    # Preserve the initial constraint alongside DAT-05's named unique FK index.
+    __table_args__ = (UniqueConstraint("member_id"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     member_id: Mapped[int] = mapped_column(

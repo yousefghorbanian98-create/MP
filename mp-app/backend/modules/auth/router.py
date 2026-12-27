@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Annotated
-
-from fastapi import APIRouter, Header, Request
+from fastapi import APIRouter, Request
 from slowapi import Limiter
 
 from app.config import settings
-from app.deps import AuthenticatedUser, DbSession
+from app.deps import AuthenticatedUser, BearerCredentials, DbSession
 from modules.auth import service
 from modules.auth.schemas import (
     LogoutRequest,
@@ -129,16 +127,10 @@ def logout(payload: LogoutRequest, db: DbSession):
 
 
 @router.get("/sessions", summary="نشست‌های فعال من (دستگاه‌ها)")
-def sessions(
-    user: AuthenticatedUser,
-    db: DbSession,
-    authorization: Annotated[str | None, Header()] = None,
-):
+def sessions(user: AuthenticatedUser, db: DbSession, credentials: BearerCredentials):
     from app.security.jwt import decode_access_token
 
-    sid: str | None = None
-    if authorization and authorization.lower().startswith("bearer "):
-        sid = decode_access_token(authorization.split(" ", 1)[1].strip()).get("sid")
+    sid = decode_access_token(credentials.credentials).get("sid") if credentials else None
     return service.list_sessions(db, user_id=user.id, current_sid=sid)
 
 

@@ -109,10 +109,7 @@ def finance_anomalies(db: Session, limit: int = 50) -> dict:
         )
     )
     coupon_ids = {p.coupon_id for p in discounted if p.coupon_id}
-    coupons = {
-        c.id: c.code
-        for c in db.scalars(select(Coupon).where(Coupon.id.in_(coupon_ids)))
-    }
+    coupons = {c.id: c.code for c in db.scalars(select(Coupon).where(Coupon.id.in_(coupon_ids)))}
     discounts = [
         {
             "payment_id": p.id,

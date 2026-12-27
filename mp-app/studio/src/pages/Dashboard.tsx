@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { AttendanceChart } from "../components/AttendanceChart";
 import { KpiCard } from "../components/KpiCard";

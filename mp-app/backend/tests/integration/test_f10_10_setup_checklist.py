@@ -46,4 +46,6 @@ def test_checklist_marks_real_records_done(client, auth):
 
 def test_checklist_requires_staff_session(client):
     assert client.get("/api/v1/admin/setup-checklist").status_code in (401, 403)
-    assert client.get("/api/v1/admin/setup-checklist", headers={"Authorization": "Bearer bad"}).status_code in (401, 403)
+    assert client.get(
+        "/api/v1/admin/setup-checklist", headers={"Authorization": "Bearer bad"}
+    ).status_code in (401, 403)

@@ -29,6 +29,7 @@ export class ApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
+    readonly code?: string,
   ) {
     super(message);
   }
@@ -846,7 +847,7 @@ async function postJson<T>(
   if (resp.status === 401 || resp.status === 403) await throwAuthOrForbidden(resp);
   if (!resp.ok) {
     const detail = await resp.json().catch(() => null);
-    throw new ApiError(detail?.error?.message ?? `خطای ${resp.status}`, resp.status);
+    throw new ApiError(detail?.error?.message ?? `خطای ${resp.status}`, resp.status, detail?.error?.code);
   }
   return (await resp.json()) as T;
 }
@@ -1147,10 +1148,12 @@ export function browseExercises(
   query = "",
   token = getToken(),
   signal?: AbortSignal,
+  offset = 0,
 ) {
   const params = new URLSearchParams();
   if (muscleGroup) params.set("muscle_group", muscleGroup);
   if (query) params.set("q", query);
+  if (offset > 0) params.set("offset", String(offset));
   const qs = params.toString();
   return getJsonArray<ExerciseRow>(`/library/exercises${qs ? `?${qs}` : ""}`, token, signal);
 }

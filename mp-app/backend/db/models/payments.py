@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, Text, text
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, Text, text, true
 from sqlalchemy.orm import Mapped, mapped_column
 
 from db.base import Base, BranchMixin, TimestampMixin
@@ -196,5 +196,5 @@ class Coupon(TimestampMixin, Base):
         Integer, default=0, server_default=text("0"), nullable=False
     )
     is_active: Mapped[bool] = mapped_column(
-        Boolean, default=True, server_default=text("1"), nullable=False
+        Boolean, default=True, server_default=true(), nullable=False
     )

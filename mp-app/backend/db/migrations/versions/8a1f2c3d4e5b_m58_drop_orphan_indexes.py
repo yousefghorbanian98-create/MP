@@ -44,11 +44,15 @@ def upgrade() -> None:
     # idempotent: DBهایی که با create_all ساخته شده‌اند این indexها را
     # ندارند (مدل تعریفشان نمی‌کند)؛ باید بی‌خطا رد شوند.
     for name, table in _INDEXES:
-        if name in _existing(table):
+        if op.get_context().as_sql:
+            op.drop_index(name, table_name=table, if_exists=True)
+        elif name in _existing(table):
             op.drop_index(name, table_name=table)
 
 
 def downgrade() -> None:
     for name, table in _INDEXES:
-        if name not in _existing(table):
+        if op.get_context().as_sql:
+            op.create_index(name, table, ["updated_at"], if_not_exists=True)
+        elif name not in _existing(table):
             op.create_index(name, table, ["updated_at"])

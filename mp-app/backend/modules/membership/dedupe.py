@@ -72,18 +72,51 @@ def _member_tables() -> list[Any]:
     return tables
 
 
+# ستون‌هایی که ارجاع تاریخی‌اند و منتقل نمی‌شوند؛ اگر ردیفی داشته باشند کاربر
+# تکراری به‌جای حذف فیزیکی، آرشیو (غیرفعال) می‌شود.
+_USER_HISTORICAL_COLUMNS = frozenset({("audit_logs", "actor_user_id")})
+
+
 def _user_ref_columns() -> list[tuple[Any, str]]:
     refs: list[tuple[Any, str]] = []
     for table in Base.metadata.sorted_tables:
         if table.name in ("members",) or table.name in _USER_ROWS_TO_DELETE:
             continue
         for col in table.columns:
+            if (table.name, col.name) in _USER_HISTORICAL_COLUMNS:
+                continue
             if any(
                 fk.column.table.name == "users" and fk.column.name == "id"
                 for fk in col.foreign_keys
             ):
                 refs.append((table, col.name))
     return refs
+
+
+def _remaining_user_refs(db: Session, user_id: int) -> dict[str, int]:
+    """ارجاع‌های باقی‌ماندهٔ کاربر (پس از انتقال) که مانع حذف فیزیکی‌اند."""
+    remaining: dict[str, int] = {}
+    for table in Base.metadata.sorted_tables:
+        if table.name in ("members", "users"):
+            continue
+        for col in table.columns:
+            if not any(
+                fk.column.table.name == "users" and fk.column.name == "id"
+                for fk in col.foreign_keys
+            ):
+                continue
+            count = int(
+                db.execute(
+                    select(func.count()).select_from(table).where(col == user_id)
+                ).scalar_one()
+            )
+            if count:
+                remaining[f"{table.name}.{col.name}"] = count
+    return remaining
+
+
+def _sort_ts(value: datetime) -> datetime:
+    return value if value.tzinfo else value.replace(tzinfo=UTC)
 
 
 def find_duplicate_groups(db: Session, *, name: str | None = None) -> dict:
@@ -193,10 +226,15 @@ def _merge_profile(primary: Member, duplicate: Member) -> list[str]:
     if primary.birth_date is None and duplicate.birth_date is not None:
         primary.birth_date = duplicate.birth_date
         filled.append("birth_date")
-    if not (primary.emergency_contact or "").strip() and (duplicate.emergency_contact or "").strip():
+    if (
+        not (primary.emergency_contact or "").strip()
+        and (duplicate.emergency_contact or "").strip()
+    ):
         primary.emergency_contact = duplicate.emergency_contact
         filled.append("emergency_contact")
-    if (primary.constraints or "[]").strip() in ("", "[]") and (duplicate.constraints or "[]").strip() not in (
+    if (primary.constraints or "[]").strip() in ("", "[]") and (
+        duplicate.constraints or "[]"
+    ).strip() not in (
         "",
         "[]",
     ):
@@ -254,9 +292,7 @@ def merge_members(
             if name == "face_templates":
                 # یک قالب چهره برای هر عضو: اگر عضو اصلی قالب دارد، قالب تکراری حذف می‌شود.
                 has_primary = db.execute(
-                    select(func.count())
-                    .select_from(table)
-                    .where(table.c.member_id == prim_id)
+                    select(func.count()).select_from(table).where(table.c.member_id == prim_id)
                 ).scalar_one()
                 if has_primary:
                     result = db.execute(sa.delete(table).where(table.c.member_id == dup_id))
@@ -265,26 +301,43 @@ def merge_members(
                     continue
 
             if name == "class_bookings":
-                # قید یکتا (class_id, member_id): رزرو تکراریِ همان کلاس حذف می‌شود.
-                primary_classes = set(
-                    db.scalars(
-                        select(table.c.class_id).where(table.c.member_id == prim_id)
+                # قید یکتا (class_id, member_id): برای هر کلاس یک ردیف می‌ماند.
+                # اولویت confirmed > waitlisted > cancelled؛ در اولویت برابر، ردیفی که
+                # زودتر ساخته شده (جایگاه صف انتظار) می‌ماند و تساوی ← ردیف عضو اصلی.
+                primary_rows = {
+                    row.class_id: (row.id, row.status, row.created_at)
+                    for row in db.execute(
+                        select(
+                            table.c.id, table.c.class_id, table.c.status, table.c.created_at
+                        ).where(table.c.member_id == prim_id)
                     ).all()
-                )
-                duplicate_classes = set(
-                    db.scalars(
-                        select(table.c.class_id).where(table.c.member_id == dup_id)
+                }
+                duplicate_rows = {
+                    row.class_id: (row.id, row.status, row.created_at)
+                    for row in db.execute(
+                        select(
+                            table.c.id, table.c.class_id, table.c.status, table.c.created_at
+                        ).where(table.c.member_id == dup_id)
                     ).all()
-                )
-                conflicts = primary_classes & duplicate_classes
-                if conflicts:
-                    result = db.execute(
-                        sa.delete(table).where(
-                            table.c.member_id == dup_id, table.c.class_id.in_(conflicts)
-                        )
-                    )
-                    if result.rowcount:
-                        dropped[name] = int(result.rowcount)
+                }
+                priority = {"confirmed": 3, "waitlisted": 2, "cancelled": 1}
+                for class_id in sorted(set(primary_rows) & set(duplicate_rows)):
+                    p_id, p_status, p_created = primary_rows[class_id]
+                    d_id, d_status, d_created = duplicate_rows[class_id]
+                    p_rank = priority.get(p_status, 0)
+                    d_rank = priority.get(d_status, 0)
+                    if d_rank > p_rank or (
+                        d_rank == p_rank
+                        and d_status == "waitlisted"
+                        and d_created is not None
+                        and (p_created is None or _sort_ts(d_created) < _sort_ts(p_created))
+                    ):
+                        # ردیف عضو تکراری بهتر است: ردیف عضو اصلی حذف و ردیف تکراری منتقل می‌شود.
+                        db.execute(sa.delete(table).where(table.c.id == p_id))
+                        dropped[name] = dropped.get(name, 0) + 1
+                    else:
+                        db.execute(sa.delete(table).where(table.c.id == d_id))
+                        dropped[name] = dropped.get(name, 0) + 1
 
             if name == "payments" and "idempotency_key" in cols:
                 # کلید idempotency یکتاست: کلید تکراریِ برخوردی فقط خالی می‌شود (پرداخت حذف نمی‌شود).
@@ -328,7 +381,8 @@ def merge_members(
             if result.rowcount:
                 dropped[table_name] = int(result.rowcount)
 
-        # بقیهٔ ارجاع‌های کاربر (پیام، لاگ ممیزی، اندازه‌گیری و…) به کاربر اصلی منتقل می‌شوند.
+        # بقیهٔ ارجاع‌های کاربر (پیام، اندازه‌گیری و…) به کاربر اصلی منتقل می‌شوند.
+        # actor_user_id لاگ‌های ممیزی تاریخی دست‌نخورده می‌ماند (سند تاریخی جعل نمی‌شود).
         for table, col_name in _user_ref_columns():
             if table.name == "members":
                 continue
@@ -340,7 +394,14 @@ def merge_members(
 
         db.flush()
         db.execute(sa.delete(Member).where(Member.id == dup_id))
-        db.execute(sa.delete(User).where(User.id == dup_uid))
+        # اگر کاربر تکراری هنوز ارجاع تاریخی دارد (مثلاً actor لاگ ممیزی)، حذف فیزیکی
+        # با FK سازگار نیست: حساب به‌جای حذف، غیرفعال/آرشیو می‌شود.
+        historical_refs = _remaining_user_refs(db, dup_uid)
+        archived = bool(historical_refs)
+        if archived:
+            db.execute(sa.update(User).where(User.id == dup_uid).values(is_active=False))
+        else:
+            db.execute(sa.delete(User).where(User.id == dup_uid))
 
         log = AuditLog(
             actor_user_id=actor.id,
@@ -356,6 +417,8 @@ def merge_members(
                     "duplicate_user_id": dup_uid,
                     "duplicate_full_name": duplicate_user.full_name,
                     "duplicate_phone": duplicate_user.phone,
+                    "duplicate_user_archived": archived,
+                    "historical_user_refs": historical_refs,
                     "filled_fields": filled,
                     "moved": moved,
                     "dropped": dropped,
@@ -382,6 +445,7 @@ def merge_members(
         "primary_member_id": prim_id,
         "merged_member_id": dup_id,
         "merged_user_id": dup_uid,
+        "duplicate_user_archived": archived,
         "filled_fields": filled,
         "moved": moved,
         "dropped": dropped,

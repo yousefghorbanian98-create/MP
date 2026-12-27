@@ -13,7 +13,7 @@
  * سرور هم ۴۰۳ می‌دهد (`ensure_owner`). UI فقط جلوی سرخوردگی را می‌گیرد.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { toast } from "../components/Feedback";
 import { StateView } from "../components/StateView";
@@ -185,7 +185,6 @@ export function Shop() {
               >
                 {tab === t.id && (
                   <motion.span
-                    layoutId={motionPreset.reduced ? undefined : "shop-tab"}
                     className="absolute inset-0 rounded-xl bg-primary/20 ring-1 ring-primary/40"
                     transition={
                       motionPreset.reduced

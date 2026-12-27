@@ -128,10 +128,11 @@ async def upload_receipt(
     db: DbSession,
     file: Annotated[UploadFile, File(description="تصویر فیش (JPEG/PNG/WebP)")],
 ):
-    from modules.payments.receipts import submit_receipt
+    from app.receipt_upload import read_receipt_upload
+    from modules.payments.receipts import ensure_receipt_eligible, submit_receipt
 
-    data = await file.read()
-    # سقف سخت پیش از خواندن کل فایل در حافظه هم اعمال می‌شود.
+    ensure_receipt_eligible(db, user, payment_id)
+    data = await read_receipt_upload(file)
     return submit_receipt(
         db,
         user=user,

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { NumberTicker } from "./ui/NumberTicker";
 
@@ -57,9 +57,9 @@ export function KpiCard({
           <span className="text-lg font-medium text-ink-dim">نامعلوم</span>
         ) : (
           <>
-            <NumberTicker value={value} locale="fa-IR" />
+            <NumberTicker value={value} locale="fa-IR" duration={motionPreset.tier("T3").duration * 1000} />
             {unit ? (
-              <span className="mr-1 text-sm font-medium text-ink-dim">{unit}</span>
+              <span className="me-1 text-sm font-medium text-ink-dim">{unit}</span>
             ) : null}
           </>
         )}

@@ -23,21 +23,30 @@ const MUSCLE_LABELS: Record<string, string> = {
   core: "مرکز بدن",
   full_body: "کل بدن",
 };
+const PAGE_SIZE = 100;
+const PAGE_BUTTON = "btn-ghost focus-ring disabled:opacity-50";
+const FILTER_BUTTON = "rounded-full px-3 py-1 text-xs";
 
 export function ExerciseLibrary() {
   const [rows, setRows] = useState<ExerciseRow[]>([]);
   const [group, setGroup] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  function changePage(next: number) {
+    setPage(next);
+    setOpen(null);
+  }
 
   useEffect(() => {
     const ctrl = new AbortController();
     let alive = true;
     setLoading(true);
     setError(null);
-    browseExercises(group, query, undefined, ctrl.signal)
+    browseExercises(group, query, undefined, ctrl.signal, page * PAGE_SIZE)
       .then((d) => {
         if (alive) setRows(d);
       })
@@ -52,7 +61,7 @@ export function ExerciseLibrary() {
       alive = false;
       ctrl.abort();
     };
-  }, [group, query]);
+  }, [group, query, page]);
 
   // گروه‌ها از خود داده ساخته می‌شوند تا با داده ناهم‌خوان نشوند
   const groups = useMemo(() => {
@@ -72,7 +81,10 @@ export function ExerciseLibrary() {
         </div>
         <input
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            changePage(0);
+          }}
           placeholder="جست‌وجوی نام حرکت…"
           className="focus-ring w-52 rounded-lg bg-surface/70 px-3 py-2 text-sm"
         />
@@ -80,16 +92,22 @@ export function ExerciseLibrary() {
 
       <div className="flex flex-wrap gap-2">
         <button
-          onClick={() => setGroup(null)}
-          className={`rounded-full px-3 py-1 text-xs ${group === null ? "bg-accent text-bg" : "bg-surface/70 text-ink-dim"}`}
+          onClick={() => {
+            setGroup(null);
+            changePage(0);
+          }}
+          className={`${FILTER_BUTTON} ${group === null ? "bg-accent text-bg" : "bg-surface/70 text-ink-dim"}`}
         >
           همه ({loading ? "…" : fa(rows.length)})
         </button>
         {groups.map(([g, n]) => (
           <button
             key={g}
-            onClick={() => setGroup(g === group ? null : g)}
-            className={`rounded-full px-3 py-1 text-xs ${g === group ? "bg-accent text-bg" : "bg-surface/70 text-ink-dim"}`}
+            onClick={() => {
+              setGroup(g === group ? null : g);
+              changePage(0);
+            }}
+            className={`${FILTER_BUTTON} ${g === group ? "bg-accent text-bg" : "bg-surface/70 text-ink-dim"}`}
           >
             {MUSCLE_LABELS[g] ?? g} ({fa(n)})
           </button>
@@ -104,8 +122,7 @@ export function ExerciseLibrary() {
           // بسته: انیمیشن اجرا (اگر هست). باز: فریم پایان، ثابت.
           // چرا GIF در حالت بسته: کاربر بدون کلیک حرکت را می‌بیند؛ ولی در
           // حالت باز GIF متوقف می‌شود تا بشود فریم پایان را دقیق دید.
-          const still = isOpen && r.image_url_alt ? r.image_url_alt : r.image_url;
-          const src = !isOpen && r.gif_url ? r.gif_url : still;
+          const src = !isOpen && r.gif_url ? r.gif_url : isOpen && r.image_url_alt ? r.image_url_alt : r.image_url;
           return (
             <button
               key={r.exercise_id}
@@ -150,6 +167,28 @@ export function ExerciseLibrary() {
 
       {!loading && !error && rows.length === 0 && (
         <p className="text-xs text-ink-dim">حرکتی با این فیلتر پیدا نشد.</p>
+      )}
+
+      {(page > 0 || rows.length === PAGE_SIZE) && (
+        <nav aria-label="صفحه‌ها" className="flex items-center justify-center gap-3">
+          <button
+            type="button"
+            disabled={loading || page === 0}
+            onClick={() => changePage(page - 1)}
+            className={PAGE_BUTTON}
+          >
+            قبلی
+          </button>
+          <span className="text-xs text-ink-dim">صفحهٔ {fa(page + 1)}</span>
+          <button
+            type="button"
+            disabled={loading || rows.length < PAGE_SIZE}
+            onClick={() => changePage(page + 1)}
+            className={PAGE_BUTTON}
+          >
+            بعدی
+          </button>
+        </nav>
       )}
     </section>
   );

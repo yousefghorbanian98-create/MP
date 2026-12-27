@@ -165,4 +165,81 @@ describe("F10-04 — صف چک‌این آفلاین", () => {
     expect(await screen.findByText(/کش آفلاین قفل است؛ رمز کش را در «تنظیمات» وارد کنید/)).toBeTruthy();
     expect(localStorage.getItem("mp-offline-attendance")).toBeNull();
   });
+
+  it.each([500, 429, 401, 403])(
+    "keeps the queued item when the server answers %i (transient/unknown error)",
+    async (status) => {
+      await unlockOfflineCache(PASS);
+      localStorage.setItem("mp_token", "staff-token");
+      const item = {
+        client_request_id: `ci-keep-${status}-0001`,
+        member_id: 7,
+        queued_at: "2026-12-26T10:00:00Z",
+      };
+      await enqueueOfflineCheckin(item);
+
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+          const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+          if (url.includes("/face/checkin") && init?.method === "POST") {
+            return new Response(
+              JSON.stringify({ error: { code: "server_error", message: "خطای موقت" } }),
+              { status, headers: { "Content-Type": "application/json" } },
+            );
+          }
+          return new Response(
+            JSON.stringify({ items: [], rule_version: "v", generated_at: "2026-12-26T10:00:00Z" }),
+            { status: 200 },
+          );
+        }),
+      );
+
+      render(<CheckIn />);
+      await screen.findByText("ورودهای اخیر");
+      expect(await screen.findByText(/موردها در صف ماندند/)).toBeTruthy();
+      if (status === 401) {
+        // ۴۰۱ نشست را منقضی می‌کند؛ پاکت رمزشده روی دستگاه می‌ماند و syncQueue آن را حذف نکرده است.
+        expect(localStorage.getItem("mp-offline-attendance")).toBeTruthy();
+        localStorage.setItem("mp_token", "staff-token");
+      }
+      const queue = await loadOfflineCheckinQueue();
+      expect(queue.map((row) => row.client_request_id)).toEqual([item.client_request_id]);
+    },
+  );
+
+  it("drops the queued item only on a confirmed duplicate (409 duplicate_checkin)", async () => {
+    await unlockOfflineCache(PASS);
+    localStorage.setItem("mp_token", "staff-token");
+    const item = {
+      client_request_id: "ci-duplicate-0001",
+      member_id: 7,
+      queued_at: "2026-12-26T10:00:00Z",
+    };
+    await enqueueOfflineCheckin(item);
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+        if (url.includes("/face/checkin") && init?.method === "POST") {
+          return new Response(
+            JSON.stringify({
+              error: { code: "duplicate_checkin", message: "این کلید درخواست قبلاً ثبت شده است" },
+            }),
+            { status: 409, headers: { "Content-Type": "application/json" } },
+          );
+        }
+        return new Response(
+          JSON.stringify({ items: [], rule_version: "v", generated_at: "2026-12-26T10:00:00Z" }),
+          { status: 200 },
+        );
+      }),
+    );
+
+    render(<CheckIn />);
+    await screen.findByText("ورودهای اخیر");
+    await screen.findByText(/صف همگام‌سازی خالی شد/);
+    expect(await loadOfflineCheckinQueue()).toHaveLength(0);
+  });
 });

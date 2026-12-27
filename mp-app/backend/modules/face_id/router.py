@@ -59,16 +59,19 @@ def check_in(payload: CheckInIn, db: DbSession, user: CurrentUser):
         # F10-04: دو ارسال هم‌زمان صف با یک کلید — ایندکس یکتا برنده را نگه داشت.
         db.rollback()
         if payload.client_request_id:
+            from app.errors import ConflictError
             from db.models import CheckIn
 
             existing = db.scalar(
-                select(CheckIn).where(
-                    CheckIn.client_request_id == payload.client_request_id,
-                    CheckIn.member_id == payload.member_id,
-                )
+                select(CheckIn).where(CheckIn.client_request_id == payload.client_request_id)
             )
-            if existing is not None:
+            if existing is not None and existing.member_id == payload.member_id:
                 return existing
+            if existing is not None:
+                raise ConflictError(
+                    "این کلید درخواست قبلاً برای عضو دیگری ثبت شده است",
+                    code="duplicate_checkin",
+                ) from None
         raise
 
 

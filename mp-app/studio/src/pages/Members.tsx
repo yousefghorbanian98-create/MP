@@ -1,6 +1,6 @@
 import { UserOutlined } from "../components/icons";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { MemberTable } from "../components/MemberTable";
 import { DuplicateMembersPanel } from "../components/DuplicateMembersPanel";
@@ -419,11 +419,11 @@ export function Members() {
           </motion.aside>
         )}
         </AnimatePresence>
-    </div>
-    {/* F10-09 — تشخیص و ادغام عضو تکراری؛ ادغام سمت سرور نقش‌محور است. */}
-    <DuplicateMembersPanel
-      canMerge={role === null || role === "manager" || role === "admin" || role === "super_admin"}
-    />
+      </div>
+      {/* F10-09 — تشخیص و ادغام عضو تکراری؛ ادغام سمت سرور نقش‌محور است. */}
+      <DuplicateMembersPanel
+        canMerge={role === null || role === "manager" || role === "admin" || role === "super_admin"}
+      />
     </div>
   );
 }

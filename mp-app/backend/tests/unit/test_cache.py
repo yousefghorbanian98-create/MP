@@ -2,10 +2,48 @@
 
 from __future__ import annotations
 
+import json
 import time
+from unittest.mock import Mock
+
+import redis
 
 from cache.keys import invalidate_member_caches
-from cache.store import InMemoryCache, ValkeyCache, reset_cache
+from cache.store import InMemoryCache, ValkeyCache, get_cache, reset_cache
+
+
+class FakeRedis:
+    def __init__(self):
+        self.values = {}
+        self.fail = set()
+        self.calls = []
+
+    def ping(self):
+        self.calls.append(("ping",))
+
+    def get(self, key):
+        if "get" in self.fail:
+            raise RuntimeError("get failed")
+        return self.values.get(key)
+
+    def setex(self, key, ttl, value):
+        if "setex" in self.fail:
+            raise RuntimeError("setex failed")
+        self.calls.append(("setex", key, ttl))
+        self.values[key] = value.encode("utf-8")
+
+    def delete(self, *keys):
+        if "delete" in self.fail:
+            raise RuntimeError("delete failed")
+        self.calls.append(("delete", *keys))
+        for key in keys:
+            self.values.pop(key, None)
+
+    def scan_iter(self, match):
+        if "scan_iter" in self.fail:
+            raise RuntimeError("scan failed")
+        self.calls.append(("scan_iter", match))
+        return iter(key for key in self.values if key.startswith(match.removesuffix("*")))
 
 
 def test_inmemory_set_get_ttl():
@@ -102,3 +140,71 @@ def test_valkey_fallback_ttl_and_prefix():
     c.set("b:1", 3, ttl=1)
     c.invalidate_prefix("a:")
     assert c.get("a:1") is None and c.get("b:1") == 3
+
+
+def test_valkey_successful_operations_and_decoding(monkeypatch):
+    fake = FakeRedis()
+    monkeypatch.setattr(redis.Redis, "from_url", Mock(return_value=fake))
+    cache = ValkeyCache(url="redis://unit")
+
+    assert cache.get("missing") is None
+    cache.set("members:1", {"id": 1, "name": "علی"}, ttl=30)
+    assert cache.get("members:1") == {"id": 1, "name": "علی"}
+    fake.values["members:2"] = bytearray(json.dumps({"id": 2}).encode("utf-8"))
+    fake.values["members:3"] = json.dumps({"id": 3})
+    fake.values["other"] = b"true"
+    assert cache.get("members:2") == {"id": 2}
+    assert cache.get("members:3") == {"id": 3}
+
+    cache.invalidate("members:1")
+    assert cache.get("members:1") is None
+    cache.invalidate_prefix("members:")
+    assert cache.get("members:2") is None
+    assert cache.get("members:3") is None
+    assert cache.get("other") is True
+    assert ("setex", "members:1", 30) in fake.calls
+    assert ("scan_iter", "members:*") in fake.calls
+    cache.invalidate_prefix("absent:")
+
+
+def test_valkey_errors_fall_back_to_memory(monkeypatch):
+    fake = FakeRedis()
+    fake.fail.update({"get", "setex", "delete", "scan_iter"})
+    monkeypatch.setattr(redis.Redis, "from_url", Mock(return_value=fake))
+    fallback = InMemoryCache()
+    fallback.set("members:1", {"id": 1})
+    fallback.set("members:2", {"id": 2})
+    fallback.set("other", True)
+    cache = ValkeyCache(url="redis://unit", fallback=fallback)
+
+    assert cache.get("members:1") == {"id": 1}
+    cache.set("members:3", {"id": 3}, ttl=30)
+    assert fallback.get("members:3") == {"id": 3}
+    cache.invalidate("members:1")
+    assert fallback.get("members:1") is None
+    cache.invalidate_prefix("members:")
+    assert fallback.get("members:2") is None
+    assert fallback.get("members:3") is None
+    assert fallback.get("other") is True
+
+    fake.fail.clear()
+    fake.values["broken"] = b"not-json"
+    fallback.set("broken", "fallback")
+    assert cache.get("broken") == "fallback"
+
+
+def test_get_cache_reuses_the_configured_backend(monkeypatch):
+    from app.config import settings
+
+    fake = FakeRedis()
+    monkeypatch.setattr(settings, "valkey_url", "redis://unit")
+    factory = Mock(return_value=fake)
+    monkeypatch.setattr(redis.Redis, "from_url", factory)
+    reset_cache(None)
+    try:
+        first = get_cache()
+        assert isinstance(first, ValkeyCache)
+        assert get_cache() is first
+        factory.assert_called_once_with("redis://unit", socket_connect_timeout=0.5)
+    finally:
+        reset_cache(None)

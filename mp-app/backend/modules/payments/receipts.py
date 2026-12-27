@@ -26,6 +26,7 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.errors import ApiError, ForbiddenError, NotFoundError
+from app.receipt_upload import receipt_too_large
 from db.models import Member, Payment, PaymentReceipt, User
 
 ALLOWED_IMAGE_TYPES: dict[str, str] = {
@@ -49,11 +50,7 @@ def _storage_dir() -> Path:
 def _validate(data: bytes, declared_type: str) -> tuple[str, str]:
     """(mime, extension) — با اعتبارسنجی محتوا؛ خطای صریح در صورت تخلف."""
     if len(data) > settings.receipt_max_bytes:
-        raise ApiError(
-            f"حجم فیش بیش از سقف {settings.receipt_max_bytes // (1024 * 1024)} مگابایت است",
-            status_code=413,
-            code="receipt_too_large",
-        )
+        raise receipt_too_large(settings.receipt_max_bytes)
     if declared_type not in ALLOWED_IMAGE_TYPES:
         raise ApiError(
             "فقط تصویر JPEG/PNG/WebP پذیرفته می‌شود",
@@ -82,14 +79,7 @@ def _validate(data: bytes, declared_type: str) -> tuple[str, str]:
     return actual, ALLOWED_IMAGE_TYPES[actual]
 
 
-def submit_receipt(
-    db: Session,
-    *,
-    user: User,
-    payment_id: int,
-    data: bytes,
-    declared_type: str,
-) -> dict:
+def ensure_receipt_eligible(db: Session, user: User, payment_id: int) -> Payment:
     from app.security.ownership import ensure_record_scope
 
     payment = db.get(Payment, payment_id)
@@ -102,7 +92,18 @@ def submit_receipt(
         raise ApiError("این پرداخت مسیر فیش ندارد", code="receipt_not_applicable")
     if payment.status != "pending":
         raise ApiError("این پرداخت قبلاً پردازش شده است", code="already_processed")
+    return payment
 
+
+def submit_receipt(
+    db: Session,
+    *,
+    user: User,
+    payment_id: int,
+    data: bytes,
+    declared_type: str,
+) -> dict:
+    payment = ensure_receipt_eligible(db, user, payment_id)
     mime, ext = _validate(data, declared_type)
     stored_name = f"{secrets.token_hex(16)}.{ext}"
     target = _storage_dir() / stored_name
