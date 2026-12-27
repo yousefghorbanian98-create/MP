@@ -22,7 +22,11 @@ branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
 
-def _has_column() -> bool:
+def _has_column(offline_default: bool) -> bool:
+    """آیا ستون وجود دارد؟ در حالت offline (`--sql`) اتصال Mock است و inspect ممکن نیست؛
+    برای SQL آفلاین فرض پایه (نبودن ستون در upgrade، بودنش در downgrade) استفاده می‌شود."""
+    if op.get_context().as_sql:
+        return offline_default
     from sqlalchemy import inspect
 
     insp = inspect(op.get_bind())
@@ -30,7 +34,7 @@ def _has_column() -> bool:
 
 
 def upgrade() -> None:
-    if not _has_column():
+    if not _has_column(False):
         with op.batch_alter_table("checkins") as batch:
             batch.add_column(sa.Column("client_request_id", sa.String(length=64), nullable=True))
     op.create_index(
@@ -45,6 +49,6 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     op.drop_index("uq_checkins_client_request_id", table_name="checkins")
-    if _has_column():
+    if _has_column(True):
         with op.batch_alter_table("checkins") as batch:
             batch.drop_column("client_request_id")
