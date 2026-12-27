@@ -4,14 +4,14 @@
 > رفع می‌کند (تمپلیت `${base}`, alias نقش‌ها, مسیرهای پویا) — طبق یافته‌های
 > `review.md` خودِ اجرای قبلی. هیچ ردیفی CURRENT نمی‌شود.
 
-- SHA: `778e6647979271e97a59d90e9df4a3eff8327c64` · branch: `main` · tracked-dirty: `False` · untracked: `4`
-- `backend/api/routes.json` → `sha256_b64:K-tbkUxqbS7c9CrqgfVvHF6BNRJkXRj9HKjI8VwsXLM`
-- `backend/security/rbac.py` → `sha256_b64:TOasvPC8Zzyx1f0UdSegZ7lJ5TUxaYzaB4AD1Fw7qW8`
+- SHA: `1366957b3f9d6220d2b3950b2cc6bd6e6768accc` · branch: `main` · tracked-dirty: `False` · untracked: `4`
+- `backend/api/routes.json` → `sha256_b64:-4-lwdwrX6mqO17SLGaxpl2n0TWmnDODZJB8hbe0lKI`
+- `backend/security/rbac.py` → `sha256_b64:rSYoSFw1_RMdBlz0PR6Xgb77XQbCFf24UQxGxAh7SAc`
 - `studio/src/lib/roleNav.ts` → `sha256_b64:NxY9Z5xOw8RBEVwl-gQRUHXjXst3AaCbKPjd7pEqaJ8`
 - `studio/src/lib/api.ts` → `sha256_b64:q7OYLOoizdeC8rKIUTP6FX0F68A7SAV1bWXeytXZi7E`
-- `studio/src/lib/adminApi.ts` → `sha256_b64:dWCEOf4j3lhpOfiDe-JZRKWVwOFR4FiH4eIqKxAxSz0`
+- `studio/src/lib/adminApi.ts` → `sha256_b64:IXnXj9HhJgWIhm4o5ioti95CNLpB67r-fmAOI6qCKpY`
 - `studio/src/lib/navigation.ts` → `sha256_b64:w2N_abs9EsTYrfSyAYYGhlYggaqlRwz4SotWt4hU7Ls`
-- call-site: `{'template-base': 32, 'helper': 83, 'literal': 3}` · پویا: **0**
+- call-site: `{'template-base': 34, 'helper': 83, 'literal': 3}` · پویا: **0**
 - شمارش: `BLOCKED=1` · `PARTIAL_REVIEW=14`
 
 | وضعیت | معنا |
@@ -36,7 +36,7 @@
 | 10 | `expenses` | 1 فایل | `/staff/expenses` | super_admin, admin, manager | 1 / 3 | `api.ts` | — | `test_phase6c_expenses.py`<br>`test_phase8_release_sweep.py`<br>`test_qf06_expense_receipt.py`<br>`test_routes_effective_guards.py` | **PARTIAL_REVIEW** |
 | 11 | `history` | 1 فایل | `/staff/history` | super_admin, admin, manager, coach, reception | 1 / 1 | `api.ts` | — | `historyPage.test.tsx`<br>`test_history_wc407.py` | **PARTIAL_REVIEW** |
 | 12 | `analytics` | 1 فایل | `/staff/analytics` | super_admin, admin, manager, coach | 4 / 4 | `adminApi.ts` | — | `a11y.test.tsx`<br>`controlCenter.test.tsx`<br>`locustfile_full.py`<br>`test_admin_analytics.py` | **PARTIAL_REVIEW** |
-| 13 | `settings` | 1 فایل | `/staff/settings` | super_admin, admin | 18 / 20 | `adminApi.ts`<br>`api.ts`<br>`update.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`adminPermissions.test.tsx`<br>`api.test.ts` | **PARTIAL_REVIEW** |
+| 13 | `settings` | 1 فایل | `/staff/settings` | super_admin, admin | 18 / 22 | `adminApi.ts`<br>`api.ts`<br>`update.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`adminPermissions.test.tsx`<br>`api.test.ts` | **PARTIAL_REVIEW** |
 | 14 | `shop` | 1 فایل | `/staff/shop` | super_admin, admin, manager, coach, reception, member | 8 / 15 | `api.ts` | — | `apiCoverage.test.ts`<br>`memberShop.test.tsx`<br>`test_card_to_card_gate.py`<br>`test_m59_shop.py` | **PARTIAL_REVIEW** |
 | 15 | `control` | 0 فایل | `/staff/control` | super_admin | 0 / 0 | — | — | — | **BLOCKED** |
 |  |  |  |  |  |  |  |  |  | ↳ هیچ مسیر API در routes.json برای این دامنه نیست |
