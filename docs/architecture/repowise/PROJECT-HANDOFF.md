@@ -334,9 +334,9 @@
 | `MP_ACCESS_TOKEN_MINUTES` | `30` |
 | `MP_REFRESH_TOKEN_DAYS` | `14` |
 | `MP_OTP_TTL_SECONDS` | `120` |
-| `MP_SMS_PROVIDER` | `"dev"` |
-| `MP_SMS_API_URL` | `""` |
-| `MP_SMS_API_KEY` | `""` |
+| `MP_SMS_PROVIDER` | `"dev"` (در production: `api_ir`، `api.ir`، `webmagfa` یا `kavenegar`) |
+| `MP_SMS_API_URL` | `""` (api.ir: خالی یا `https://s.api.ir`) |
+| `MP_SMS_API_KEY` | `""` (api.ir: توکن Bearer؛ فقط در محیط سرور) |
 | `MP_SMS_USERNAME` | `""` |
 | `MP_SMS_PASSWORD` | `""` |
 | `MP_SMS_ORIGINATOR` | `""` |

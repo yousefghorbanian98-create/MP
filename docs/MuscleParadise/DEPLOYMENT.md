@@ -38,7 +38,7 @@ cp ../backend/.env.example .env
 | `MP_SECRET_KEY` | دست‌کم ۳۲ بایت تصادفی؛ نه مقدار نمونه یا پیش‌فرض توسعه |
 | `MP_BIOMETRIC_KEY` | Base64 از دقیقاً ۳۲ بایت تصادفی، مجزا از کلید JWT |
 | `MP_CORS_ORIGINS` | فهرست originهای واقعی HTTPS، با کاما جداشده؛ نه localhost و نه `*` |
-| `MP_SMS_PROVIDER` | `webmagfa` یا `kavenegar`، به‌همراه URL HTTPS و credentialهای همان provider؛ `dev` مجاز نیست |
+| `MP_SMS_PROVIDER` | `api_ir` (نام مستعار `api.ir`)، `webmagfa` یا `kavenegar`؛ `dev` مجاز نیست. برای api.ir فقط `MP_SMS_API_KEY` لازم است؛ جزئیات در [پیامک api.ir](#پیامک-apiir). |
 | `MP_PAYMENT_GATEWAY` | `manual` (کارت‌به‌کارت؛ انتشار اول). در کد فعلی `mock`/`sandbox` فقط برای توسعه‌اند و در production رد می‌شوند؛ `zarinpal` تا افزودن پشتیبانی config معتبر نیست. |
 | `MP_COMPOSE_SUBNET`, `MP_BACKEND_IP`, `MP_STUDIO_IP`, `MP_CADDY_IP` | پیش‌فرض شبکهٔ پروژه `172.30.0.0/24` است: backend=`172.30.0.2`، Studio=`172.30.0.3`، Caddy=`172.30.0.4`. اگر با route/VPN میزبان تداخل دارد، subnet و IPهای استفاده‌شده را با هم عوض کنید و `MP_TRUSTED_PROXIES` را نیز به peer جدید تغییر دهید. |
 | `MP_TRUSTED_PROXIES` | **الزامی در production** — فقط IP همتای مستقیم backend: `172.30.0.3` (Nginx/Studio در `deploy`) یا `172.30.0.4` (Caddy در `infra`). این IPها در Compose ثابت‌اند؛ از CIDR گسترده یا `*` استفاده نکنید. Uvicorn فقط از همان peer، `X-Forwarded-For` را می‌پذیرد (`scripts/uvicorn_proxy_flags.sh`). |
@@ -68,6 +68,21 @@ STUDIO_TRUSTED_PROXY=<IP/CIDR که Nginx داخل کانتینر به‌عنوا
 ```
 
 `MP_TRUSTED_PROXIES` در این stack برابر IP ثابت Studio/Nginx است. `STUDIO_TRUSTED_PROXY` را با آدرس واقعی upstream تنظیم کنید؛ Nginx فقط وقتی آن peer منطبق باشد هدر `X-Forwarded-For` را با `real_ip` تفسیر می‌کند و سپس آدرس پالایش‌شده را به backend می‌فرستد. upstream باید IP واقعی کاربر را به‌صورت امن در XFF قرار دهد (append یا replace، نه pass-through خامِ هدر ورودی کاربر). اگر peer دقیق معلوم نیست، ابتدا روی staging آدرس `remote_addr` مشاهده‌شده در Nginx را بیابید؛ CIDR کل subnet را بی‌دلیل trusted نکنید.
+
+## پیامک api.ir
+
+برای مشتریان ایران، `api_ir` (نام مستعار `api.ir`) از سرویس رسمی [OTP پیامکی api.ir](https://github.com/api-ir/python-sdk/blob/main/services/sms_otp.py) استفاده می‌کند. ورود و تغییر شمارهٔ حساب از `SmsOTP` با قالب `2` («کد تایید») هستند؛ ارسال عمومی از `SendSms` است. شماره‌های `09xxxxxxxxx`، `+989xxxxxxxxx` و `00989xxxxxxxxx` در آداپتور به قالب `09xxxxxxxxx` تبدیل می‌شوند؛ API عمومی احراز هویت فعلاً قالب محلی `09xxxxxxxxx` می‌پذیرد.
+
+```dotenv
+MP_SMS_PROVIDER=api_ir
+MP_SMS_API_URL=
+MP_SMS_API_KEY=
+```
+
+- `MP_SMS_API_URL` اختیاری است؛ خالی یا دقیقاً `https://s.api.ir` (با `/` یا پورت `443` هم مجاز)؛ آدرس دیگر برای جلوگیری از نشت توکن رد می‌شود. درخواست به `https://s.api.ir/api/sw1/` است و توکن فقط در هدر `Authorization: Bearer` می‌رود. `MP_SMS_USERNAME`، `MP_SMS_PASSWORD` و `MP_SMS_ORIGINATOR` برای api.ir لازم نیستند و نباید جای کلید را بگیرند.
+- مقدار واقعی `MP_SMS_API_KEY` را فقط در secret manager یا فایل `.env` سرور قرار دهید (نه چت، Git، لاگ یا frontend)؛ مقدار خالی نمونه عمداً نامعتبر است. بعد از تنظیم، backend را restart کنید. آداپتور توکن و متن پاسخ provider را لاگ نمی‌کند و redirect را دنبال نمی‌کند.
+- برای افزودن خودکار نام کسب‌وکار به پیامک، مستند رسمی به احراز سطح ۱ با اینماد یا تیکت پشتیبانی اشاره می‌کند؛ این قابلیت در کد تضمین نشده است. برای `kavenegar` همچنان URL/key/originator و برای `webmagfa` URL/username/password/originator لازم‌اند.
+- هیچ پیامک واقعی در تست‌های مخزن ارسال نمی‌شود. قبل از فعال‌سازی واقعی، امکان ثبت‌نام/احراز/پرداخت از آلمان، قیمت جاری و دسترسی حساب به سرویس را با [api.ir](https://www.api.ir/) بررسی کنید. تست واقعی فقط با تأیید مالک و شمارهٔ رضایت‌داده‌شده انجام شود؛ پاسخ موفق API به‌تنهایی تحویل به گوشی یا اپراتور را اثبات نمی‌کند.
 
 ## اجرا و راستی‌آزمایی
 

@@ -32,7 +32,7 @@
 
 ### OTP و SMS
 
-`app/sms.py` الگوی adapter `dev`, `webmagfa`, `kavenegar` دارد. Dev provider SMS واقعی نمی‌فرستد؛ API response echo نیز به تنظیم dev وابسته است. providerهای وب، HTTPS را اجباری می‌کنند و متن exception شامل credential/URL را در log پنهان می‌کنند. برای production، `config.py` provider غیر-dev، URL HTTPS و فیلدهای secret لازم را validate می‌کند. وجود adapter/test به‌تنهایی اتصال به provider، اعتبار حساب یا deliverability را نمی‌سنجد.
+`app/sms.py` الگوی adapter `dev`, `webmagfa`, `kavenegar`, `api_ir` (نام مستعار `api.ir`) دارد. Dev provider SMS واقعی نمی‌فرستد؛ API response echo نیز به تنظیم dev وابسته است. providerهای وب HTTPS را اجباری می‌کنند و متن exception شامل credential/URL را در log پنهان می‌کنند. برای `api_ir` فقط `MP_SMS_API_KEY` لازم است؛ URL خالی یا `https://s.api.ir` است و username/password/originator لازم نیست. برای production، `config.py` provider غیر-dev و فیلدهای secret لازم را validate می‌کند. OTP ورود و تغییر شماره از `SmsOTP` با قالب تایید استفاده می‌کنند؛ ارسال عمومی از `SendSms` است. وجود adapter/test به‌تنهایی اتصال به provider، اعتبار حساب، امکان پرداخت از آلمان یا deliverability را نمی‌سنجد. جزئیات: [راهنمای راه‌اندازی](../DEPLOYMENT.md#پیامک-apiir).
 
 ### رمز/کلید و transport
 

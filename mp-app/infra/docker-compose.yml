@@ -15,7 +15,7 @@ services:
       MP_BIOMETRIC_KEY: ${MP_BIOMETRIC_KEY:?set base64 MP_BIOMETRIC_KEY (32 random bytes)}
       MP_CORS_ORIGINS: ${MP_CORS_ORIGINS:?set the production HTTPS origins}
       MP_VALKEY_URL: redis://valkey:6379/0
-      MP_SMS_PROVIDER: ${MP_SMS_PROVIDER:?set webmagfa or kavenegar}
+      MP_SMS_PROVIDER: ${MP_SMS_PROVIDER:?set api_ir, webmagfa or kavenegar}
       MP_SMS_API_URL: ${MP_SMS_API_URL:-}
       MP_SMS_API_KEY: ${MP_SMS_API_KEY:-}
       MP_SMS_USERNAME: ${MP_SMS_USERNAME:-}

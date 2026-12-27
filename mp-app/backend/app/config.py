@@ -14,6 +14,30 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # RFC 7518 §3.2 — HMAC-SHA256 با کلید کوتاه‌تر از ۳۲ بایت، امنیت اعلام‌شده را ندارد.
 MIN_SECRET_BYTES = 32
 DEFAULT_DEV_SECRET = "dev-secret-change-in-production-x"  # noqa: S105 — WP 4.5 (S): مقدار پیش‌فرض توسعه؛ در production رد می‌شود، رمز واقعی نیست
+API_IR_SMS_BASE_URL = "https://s.api.ir"
+API_IR_SMS_PROVIDERS = frozenset({"api_ir", "api.ir"})
+
+
+def api_ir_sms_base_url(value: str) -> str | None:
+    """Only the official origin may receive the api.ir bearer token."""
+    candidate = value.strip() or API_IR_SMS_BASE_URL
+    try:
+        parsed = urlsplit(candidate)
+        port = parsed.port
+    except ValueError:
+        return None
+    if (
+        parsed.scheme != "https"
+        or parsed.hostname != "s.api.ir"
+        or port not in (None, 443)
+        or parsed.username is not None
+        or parsed.password is not None
+        or parsed.path not in ("", "/")
+        or parsed.query
+        or parsed.fragment
+    ):
+        return None
+    return API_IR_SMS_BASE_URL
 
 
 class Settings(BaseSettings):
@@ -45,7 +69,7 @@ class Settings(BaseSettings):
     access_token_minutes: int = 30
     refresh_token_days: int = 14
     otp_ttl_seconds: int = 120
-    # M28 — لایهٔ پیامک (app/sms.py): dev | webmagfa | kavenegar
+    # M28 — لایهٔ پیامک (app/sms.py): dev | webmagfa | kavenegar | api_ir (api.ir alias)
     sms_provider: str = "dev"
     sms_api_url: str = ""
     sms_api_key: str = ""
@@ -107,8 +131,8 @@ class Settings(BaseSettings):
     @field_validator("sms_provider")
     @classmethod
     def _supported_sms_provider(cls, value: str) -> str:
-        if value not in {"dev", "webmagfa", "kavenegar"}:
-            raise ValueError("MP_SMS_PROVIDER باید dev، webmagfa یا kavenegar باشد")
+        if value not in {"dev", "webmagfa", "kavenegar"} | API_IR_SMS_PROVIDERS:
+            raise ValueError("MP_SMS_PROVIDER باید dev، webmagfa، kavenegar یا api_ir باشد")
         return value
 
     @field_validator("shop_timezone")
@@ -215,6 +239,13 @@ class Settings(BaseSettings):
             problems.append("MP_SMS_PROVIDER در production نباید dev باشد")
         if self.allow_dev_otp_echo:
             problems.append("MP_ALLOW_DEV_OTP_ECHO در production باید false باشد")
+        elif self.sms_provider in API_IR_SMS_PROVIDERS:
+            if not self.sms_api_key.strip():
+                problems.append("MP_SMS_API_KEY در production الزامی است")
+            elif any(not 0x21 <= ord(char) <= 0x7E for char in self.sms_api_key.strip()):
+                problems.append("MP_SMS_API_KEY برای api.ir باید ASCII و بدون فاصله باشد")
+            if api_ir_sms_base_url(self.sms_api_url) is None:
+                problems.append("MP_SMS_API_URL برای api.ir باید https://s.api.ir یا خالی باشد")
         elif self.sms_provider == "webmagfa":
             for name, value in (
                 ("MP_SMS_API_URL", self.sms_api_url),

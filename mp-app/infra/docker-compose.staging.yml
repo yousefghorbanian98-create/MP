@@ -30,7 +30,7 @@ services:
       MP_BIOMETRIC_KEY: ${MP_BIOMETRIC_KEY:?set MP_BIOMETRIC_KEY}
       MP_CORS_ORIGINS: ${MP_CORS_ORIGINS:-http://localhost:8080}
       MP_VALKEY_URL: redis://valkey:6379/0
-      # `noop` مقدار مجاز نیست؛ validator فقط dev/webmagfa/kavenegar را می‌پذیرد.
+      # `noop` مقدار مجاز نیست؛ validator مقدارهای dev/webmagfa/kavenegar/api_ir را می‌پذیرد.
       MP_SMS_PROVIDER: ${MP_SMS_PROVIDER:-dev}
       MP_SMS_API_URL: ""
       MP_SMS_API_KEY: ""
