@@ -1,6 +1,6 @@
 {
   "counts": {
-    "API_ONLY": 24,
+    "API_ONLY": 26,
     "NATIVE": 6,
     "OPS": 5,
     "PAGE": 79,
@@ -355,6 +355,21 @@
       "guards": [
         "permission"
       ],
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:403",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
       "method": "DELETE",
       "path": "/api/v1/admin/users/{user_id}/role"
     },
@@ -372,6 +387,21 @@
       ],
       "method": "POST",
       "path": "/api/v1/admin/users/{user_id}/role"
+    },
+    {
+      "allowed_roles": [
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "claim": "API_ONLY",
+      "claim_key": "",
+      "denied_proof": "admin:403",
+      "evidence": "evidence/2026-11-27/INV-09/api-only.json",
+      "guards": [
+        "permission"
+      ],
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock"
     },
     {
       "allowed_roles": [

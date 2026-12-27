@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T06:02:44Z",
+  "generated_at": "2026-12-27T06:17:50Z",
   "measured_by": "scripts/contract_matrix_supplement.py (TestClient، بدون mock)",
   "endpoints": [
     {
@@ -33,6 +33,14 @@
     {
       "method": "GET",
       "path": "/api/v1/classes/{class_id}/roster"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock"
     }
   ],
   "rows": [
@@ -352,6 +360,86 @@
       "pass_": "supplement",
       "method": "GET",
       "path": "/api/v1/classes/{class_id}/roster",
+      "role": "super_admin",
+      "status": 422,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock",
+      "role": "coach",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock",
+      "role": "admin",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock",
+      "role": "super_admin",
+      "status": 422,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock",
+      "role": "coach",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock",
+      "role": "admin",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock",
       "role": "super_admin",
       "status": 422,
       "classification": "allowed"

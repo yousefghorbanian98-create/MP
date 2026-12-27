@@ -4,8 +4,8 @@
 > هر operation در `routes.json` دقیقاً یک سبد دارد و شاهد هر سبد از خود مخزن سنجیده می‌شود.
 
 MATRIX_GENERATED_BY: scripts/inv09_acceptance.py
-MATRIX_OPERATIONS: 174
-MATRIX_COUNTS: PAGE=79 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=24
+MATRIX_OPERATIONS: 176
+MATRIX_COUNTS: PAGE=79 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=26
 
 | متد | مسیر | سبد | کلید/صداکننده | نقش مجاز | گارد | نقش غیرمجاز (اثبات) | شاهد |
 |---|---|---|---|---|---|---|---|
@@ -29,8 +29,10 @@ MATRIX_COUNTS: PAGE=79 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=24
 | POST | `/api/v1/admin/retention/run` | PAGE | STAFF:analytics | super_admin | permission | admin:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | GET | `/api/v1/admin/setup-checklist` | PAGE | STAFF:settings | admin, coach, manager, reception, super_admin | permission | member:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | GET | `/api/v1/admin/users` | PAGE | STAFF:settings | super_admin | permission | admin:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
+| POST | `/api/v1/admin/users/{user_id}/lock` | API_ONLY | — | super_admin | permission | admin:403 | `evidence/2026-11-27/INV-09/api-only.json` |
 | DELETE | `/api/v1/admin/users/{user_id}/role` | API_ONLY | — | super_admin | permission | admin:403 | `evidence/2026-11-27/INV-09/api-only.json` |
 | POST | `/api/v1/admin/users/{user_id}/role` | API_ONLY | — | super_admin | permission | admin:403 | `evidence/2026-11-27/INV-09/api-only.json` |
+| POST | `/api/v1/admin/users/{user_id}/unlock` | API_ONLY | — | super_admin | permission | admin:403 | `evidence/2026-11-27/INV-09/api-only.json` |
 | POST | `/api/v1/ai/nutrition/generate` | STUDIO | generate | admin, coach, manager, member, super_admin | permission | reception:403 | `mp-app/studio/src/lib/api.ts` |
 | POST | `/api/v1/ai/program/generate` | STUDIO | generate | admin, coach, manager, member, super_admin | permission | reception:403 | `mp-app/studio/src/lib/api.ts` |
 | POST | `/api/v1/ai/suggest-weight` | PAGE | STAFF:assessment | admin, coach, manager, member, super_admin | permission | reception:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
