@@ -30,12 +30,22 @@ const methodLabel: Record<string, string> = {
   manual: "دستی",
 };
 
+let fallbackRequestCounter = 0;
+
 function newClientRequestId(): string {
   const cryptoApi = globalThis.crypto;
   if (cryptoApi && typeof cryptoApi.randomUUID === "function") {
     return `ci-${cryptoApi.randomUUID()}`;
   }
-  return `ci-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  if (cryptoApi && typeof cryptoApi.getRandomValues === "function") {
+    const bytes = new Uint8Array(8);
+    cryptoApi.getRandomValues(bytes);
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    return `ci-${Date.now()}-${hex}`;
+  }
+  // INV-05: بدون Math.random؛ شمارندهٔ محلی یکتایی کلید را در همان نشست حفظ می‌کند.
+  fallbackRequestCounter += 1;
+  return `ci-${Date.now()}-${fallbackRequestCounter}`;
 }
 
 export function CheckIn() {

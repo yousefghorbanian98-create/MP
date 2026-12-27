@@ -48,6 +48,12 @@ OUT_DIR = ROOT / "docs" / "MuscleParadise" / "audit" / "evidence" / "after"
 ENDPOINTS: tuple[tuple[str, str], ...] = (
     ("GET", "/api/v1/admin/profile"),
     ("GET", "/api/v1/history"),
+    # F10-07 / F10-09 / F10-10 / F10-12
+    ("GET", "/api/v1/admin/setup-checklist"),
+    ("GET", "/api/v1/admin/attention"),
+    ("GET", "/api/v1/payments/finance/anomalies"),
+    ("GET", "/api/v1/members/duplicates"),
+    ("POST", "/api/v1/members/merge"),
 )
 
 # نقش‌هایی که برای «اثبات رد شدن» صدا زده می‌شوند؛ `None` = بدون توکن.
