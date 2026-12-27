@@ -1,7 +1,7 @@
 {
   "meta": {
     "kind": "member",
-    "sha": "94cdb675cbc34cdc3143bb773b215f880ec2597e",
+    "sha": "51bbde70c2a702756a11ba45f670eeb7588e2a4c",
     "branch": "arena/f28af0aa-mp",
     "tracked_dirty": false,
     "untracked": 44,
@@ -143,8 +143,7 @@
         "/api/v1/assessments/jp7",
         "/api/v1/assessments/jp7/member/{member_id}/trend",
         "/api/v1/assessments/limb",
-        "/api/v1/assessments/limb/member/{member_id}/report",
-        "/api/v1/assessments/{assessment_id}"
+        "/api/v1/assessments/limb/member/{member_id}/report"
       ],
       "apis_total": 7,
       "consumers": [
@@ -208,7 +207,6 @@
         "/api/v1/assessments/jp7/member/{member_id}/trend",
         "/api/v1/assessments/limb",
         "/api/v1/assessments/limb/member/{member_id}/report",
-        "/api/v1/assessments/{assessment_id}",
         "/api/v1/nutrition/member/{member_id}/adaptive"
       ],
       "apis_total": 8,
@@ -381,8 +379,6 @@
       "apis_used": [
         "/api/v1/members/me",
         "/api/v1/members/me/checkins",
-        "/api/v1/members/memberships",
-        "/api/v1/members/merge",
         "/api/v1/notifications/member/{member_id}",
         "/api/v1/programs/member/{member_id}",
         "/api/v1/programs/member/{member_id}/readiness",
@@ -470,7 +466,6 @@
         "/api/v1/nutrition/foods",
         "/api/v1/nutrition/member/{member_id}/adaptive",
         "/api/v1/nutrition/plans/member/{member_id}",
-        "/api/v1/nutrition/plans/{plan_id}/approve",
         "/api/v1/nutrition/weight-logs"
       ],
       "apis_total": 8,
@@ -478,12 +473,12 @@
         "api.ts"
       ],
       "tests": [
-        "apiCoverage.test.ts",
         "memberNutrition.test.tsx",
         "test_e2e_adaptive_loop.py",
         "test_m49_adaptive_nutrition.py",
         "test_m49_food_logging.py",
-        "test_m78_adaptive_nutrition_client.py"
+        "test_m78_adaptive_nutrition_client.py",
+        "test_rbac.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -502,9 +497,7 @@
         "/api/v1/auth/phone-change/request",
         "/api/v1/auth/phone-change/verify-old",
         "/api/v1/members/me",
-        "/api/v1/members/me/checkins",
-        "/api/v1/members/memberships",
-        "/api/v1/members/merge"
+        "/api/v1/members/me/checkins"
       ],
       "apis_total": 11,
       "consumers": [
@@ -517,9 +510,9 @@
         "a11y.test.tsx",
         "a11yRatchetGate.test.tsx",
         "api.test.ts",
-        "apiCoverage.test.ts",
         "authFlow.test.tsx",
-        "financeAccess.test.tsx"
+        "financeAccess.test.tsx",
+        "liveContractMember.test.ts"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -536,8 +529,7 @@
         "/api/v1/assessments/jp7",
         "/api/v1/assessments/jp7/member/{member_id}/trend",
         "/api/v1/assessments/limb",
-        "/api/v1/assessments/limb/member/{member_id}/report",
-        "/api/v1/assessments/{assessment_id}"
+        "/api/v1/assessments/limb/member/{member_id}/report"
       ],
       "apis_total": 7,
       "consumers": [
@@ -672,24 +664,18 @@
       "route": null,
       "roles": null,
       "apis_used": [
-        "/api/v1/members/memberships",
         "/api/v1/payments",
         "/api/v1/payments/coupons",
         "/api/v1/payments/finance/anomalies",
         "/api/v1/payments/finance/commission",
         "/api/v1/payments/finance/export.csv",
         "/api/v1/payments/finance/summary",
-        "/api/v1/payments/invoice/{member_id}",
         "/api/v1/payments/ledger/{member_id}",
-        "/api/v1/payments/wallet/{member_id}",
         "/api/v1/payments/{payment_id}/approve",
-        "/api/v1/payments/{payment_id}/callback",
         "/api/v1/payments/{payment_id}/fail",
-        "/api/v1/payments/{payment_id}/gateway-return",
         "/api/v1/payments/{payment_id}/receipt",
         "/api/v1/payments/{payment_id}/refund",
         "/api/v1/payments/{payment_id}/reject",
-        "/api/v1/payments/{payment_id}/start",
         "/api/v1/payments/{payment_id}/verify"
       ],
       "apis_total": 26,
