@@ -74,6 +74,16 @@ def allowed_for(user: User, db: Session, permission: str) -> bool:
     return is_granted(db, user.id, permission)
 
 
+def finance_permissions(user: User, db: Session) -> dict[str, bool] | None:
+    """مجوزهای مؤثرِ مالی فقط برای نقش‌های دارای دسترسی به پنل مالی."""
+    if user.role not in RESTRICTED_ROLES and user.role != OWNER_ROLE:
+        return None
+    return {
+        "read": allowed_for(user, db, "finance.read"),
+        "write": allowed_for(user, db, "finance.write"),
+    }
+
+
 def require_grant(permission: str):
     """guard FastAPI: کلید مجوز باید فعال باشد، وگرنه ۴۰۳ `permission_required`."""
     if permission not in KNOWN_PERMISSIONS:

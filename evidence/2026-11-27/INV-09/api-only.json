@@ -2,18 +2,6 @@
   "rows": [
     {
       "category": "no-client-callsite",
-      "method": "DELETE",
-      "path": "/api/v1/admin/users/{user_id}/role",
-      "why": "حذف نقش کاربر؛ Settings.tsx فقط grantهای سرور را می‌خواند و این مسیر را صدا نمی‌زند."
-    },
-    {
-      "category": "no-client-callsite",
-      "method": "POST",
-      "path": "/api/v1/admin/users/{user_id}/role",
-      "why": "اعطای نقش کاربر؛ هیچ صفحهٔ استودیو این مسیر را صدا نمی‌زند (فقط grantها خوانده می‌شوند)."
-    },
-    {
-      "category": "no-client-callsite",
       "method": "POST",
       "path": "/api/v1/face/checkin-qr",
       "why": "check-in با QR چهره؛ CheckIn.tsx از /checkins استفاده می‌کند نه این مسیر."
@@ -143,18 +131,6 @@
       "method": "GET",
       "path": "/api/v1/reports/confidential/{member_id}",
       "why": "گزارش محرمانهٔ عضو؛ هیچ صفحه‌ای این مسیر را صدا نمی‌زند."
-    },
-    {
-      "category": "no-client-callsite",
-      "method": "POST",
-      "path": "/api/v1/admin/users/{user_id}/lock",
-      "why": "قفل حساب کارکنان؛ مصرف‌کننده در adminApi.ts (lockUser از RoleManager) است نه api.ts، پس این سنجش آن را API_ONLY می‌بیند."
-    },
-    {
-      "category": "no-client-callsite",
-      "method": "POST",
-      "path": "/api/v1/admin/users/{user_id}/unlock",
-      "why": "بازکردن حساب کارکنان؛ مصرف‌کننده در adminApi.ts (unlockUser از RoleManager) است نه api.ts، پس این سنجش آن را API_ONLY می‌بیند."
     }
   ]
 }

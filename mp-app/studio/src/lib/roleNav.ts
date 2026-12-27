@@ -12,6 +12,7 @@
  * پنهان‌کردن دکمه UX است، نه امنیت.
  */
 
+import type { FinancePermissions } from "./api";
 import { getAccessToken } from "./session";
 
 export type Role = "super_admin" | "admin" | "manager" | "coach" | "reception" | "member" | "guest";
@@ -49,17 +50,18 @@ export const PAGE_RULES: Record<string, NavRule> = {
     roles: ["super_admin", "admin", "manager", "coach", "reception"],
     why: "ظرفیت و رزرو کلاس دادهٔ عملیاتی کارکنان است؛ نقش member به اپ عضو هدایت می‌شود",
   },
-  // ── R3: دادهٔ مالی خالص ──
-  // reception پیش‌تر منو را می‌دید ولی سرور ۴۰۳ می‌داد (DENIES در rbac.py).
-  // manager و بالاتر می‌مانند؛ coach و member هرگز.
+  payments: {
+    roles: ["super_admin", "admin", "manager", "reception"],
+    why: "ثبت و جست‌وجوی پرداخت عملیاتی؛ مستقل از گزارش مالی و مجوز شخصی آن",
+  },
+  // F10-20: نقش‌ها فقط نامزدند؛ admin/manager دست‌کم یک مجوز شخصی فعال لازم دارند.
   finance: {
     roles: ["super_admin", "admin", "manager"],
-    why: "درآمد باشگاه و CSV همهٔ پرداخت‌ها — reception/coach/member رد می‌شوند (rbac DENIES)",
+    why: "دادهٔ مالی؛ admin/manager پیش‌فرض خاموش و فقط با finance.read یا finance.write",
   },
-  // QF-06: هزینه‌های باشگاه — دادهٔ مالی خالص؛ همان قاعدهٔ «مالی» برای reception/coach/member.
   expenses: {
     roles: ["super_admin", "admin", "manager"],
-    why: "هزینه‌ها سود/زیان باشگاه را می‌سازند؛ reception/coach/member رد می‌شوند (finance.read سرور)",
+    why: "هزینه‌ها؛ خواندن finance.read و نوشتن finance.write؛ مالک همیشه مجاز است",
   },
   analytics: {
     roles: ["super_admin", "admin", "manager", "coach"],
@@ -167,14 +169,42 @@ export function parseRole(token: string | null | undefined = readToken()): Role 
   }
 }
 
+export function isFinancePage(page: string): boolean {
+  return page === "finance" || page === "expenses";
+}
+
+export function needsPersonalFinancePermission(role: Role | null): boolean {
+  return role === "admin" || role === "manager";
+}
+
+/** دادهٔ سرورِ نشست، نه نقش یا توکن، منبع مجوزهای مالی است. */
+export function financeAccess(role: Role | null, permissions?: FinancePermissions | null): FinancePermissions {
+  if (role === "super_admin") return { read: true, write: true };
+  if (!needsPersonalFinancePermission(role)) return { read: false, write: false };
+  return { read: permissions?.read === true, write: permissions?.write === true };
+}
+
+/** عملیات عملیاتی پرداخت؛ تأیید دستی برای پذیرش مجاز است ولی بازگشت وجه نه. */
+export function paymentActions(role: Role | null, permissions?: FinancePermissions | null) {
+  const canWrite = financeAccess(role, permissions).write;
+  return {
+    verify: role === null || role === "reception" || role === "super_admin" || canWrite,
+    refund: role === null || role === "super_admin" || canWrite,
+  };
+}
+
 /** آیا این نقش این صفحه را می‌بیند؟ صفحهٔ ناشناخته → نه (fail-closed). */
-export function canSeePage(page: string, role: Role): boolean {
+export function canSeePage(page: string, role: Role, permissions?: FinancePermissions | null): boolean {
   const rule = PAGE_RULES[page];
-  if (!rule) return false;
-  return rule.roles.includes(role);
+  if (!rule || !rule.roles.includes(role)) return false;
+  if (isFinancePage(page)) {
+    const access = financeAccess(role, permissions);
+    return access.read || access.write;
+  }
+  return true;
 }
 
 /** فهرست صفحه‌هایی که این نقش می‌بیند — برای ساخت منو. */
-export function visiblePages(role: Role): string[] {
-  return Object.keys(PAGE_RULES).filter((p) => canSeePage(p, role));
+export function visiblePages(role: Role, permissions?: FinancePermissions | null): string[] {
+  return Object.keys(PAGE_RULES).filter((p) => canSeePage(p, role, permissions));
 }

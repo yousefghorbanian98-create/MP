@@ -1,66 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
   <title id="title">Muscle Paradise — Gym Operating System</title>
-  <desc id="desc">A dark violet and gold banner with a dumbbell and a rising progress graph.</desc>
+  <desc id="desc">A compact blue-black and lime banner for Muscle Paradise, with the project’s bolt mark and the tagline Train with intent. Run your gym with clarity.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#171123" />
-      <stop offset="0.58" stop-color="#08060D" />
-      <stop offset="1" stop-color="#100A18" />
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111A1F"/>
+      <stop offset="0.55" stop-color="#091015"/>
+      <stop offset="1" stop-color="#04090C"/>
     </linearGradient>
-    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#C084FC" />
-      <stop offset="1" stop-color="#A855F7" />
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#BCF053"/>
+      <stop offset="1" stop-color="#CCFC76"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffe89a" />
-      <stop offset="1" stop-color="#ffd700" />
-    </linearGradient>
-    <radialGradient id="glow" cx="75%" cy="48%" r="55%">
-      <stop offset="0" stop-color="#A855F7" stop-opacity="0.27" />
-      <stop offset="1" stop-color="#A855F7" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#A855F7" stop-opacity="0.22" />
-      <stop offset="1" stop-color="#A855F7" stop-opacity="0" />
-    </linearGradient>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#B9A8D8" stroke-opacity="0.045" stroke-width="1" />
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#89949A" stroke-opacity="0.10"/>
     </pattern>
-    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="15" result="blur" />
-      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-    </filter>
   </defs>
 
-  <rect width="1600" height="520" rx="34" fill="url(#bg)" />
-  <rect width="1600" height="520" rx="34" fill="url(#grid)" />
-  <rect width="1600" height="520" rx="34" fill="url(#glow)" />
-  <path d="M0 430 C280 392 455 476 720 430 S1180 365 1600 418" fill="none" stroke="#A855F7" stroke-opacity="0.10" stroke-width="1.5" />
+  <rect x="1" y="1" width="1198" height="298" rx="24" fill="url(#canvas)" stroke="#1D252B" stroke-width="2"/>
+  <path d="M816 25V275M834 25V275" stroke="#1D252B" stroke-width="1"/>
+  <rect x="835" y="25" width="337" height="250" rx="14" fill="url(#grid)" opacity="0.55"/>
 
-  <g font-family="Inter, Segoe UI, Arial, sans-serif">
-    <text x="112" y="118" fill="#C084FC" font-size="18" font-weight="700" letter-spacing="5">MP  /  GYM OPERATING SYSTEM</text>
-    <text x="108" y="229" fill="#F5F1FF" font-size="72" font-weight="800" letter-spacing="-2">MUSCLE</text>
-    <text x="108" y="316" fill="#F5F1FF" font-size="72" font-weight="800" letter-spacing="-2">PARADISE</text>
-    <rect x="112" y="348" width="112" height="5" rx="3" fill="url(#gold)" />
-    <text x="112" y="398" fill="#A9A2BC" font-size="22" font-weight="500">Train with intent. Run your gym with clarity.</text>
-    <text x="112" y="444" fill="#8B84A3" font-size="17" font-weight="500" letter-spacing="1">MEMBER APP  ·  COACH STUDIO  ·  GYM OPERATIONS</text>
+  <g font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+    <rect x="62" y="54" width="28" height="4" rx="2" fill="url(#brand)"/>
+    <text x="103" y="61" fill="#BCF053" font-size="14" font-weight="700" letter-spacing="3">MP / GYM OPERATING SYSTEM</text>
+    <text x="60" y="147" fill="#EBEFF2" font-size="64" font-weight="800" letter-spacing="-2">MUSCLE PARADISE</text>
+    <text x="63" y="193" fill="#EBEFF2" font-size="24" font-weight="500">Train with intent. Run your gym with clarity.</text>
+    <text x="64" y="241" fill="#89949A" font-size="15" font-weight="600" letter-spacing="2">MEMBERS  /  STAFF  /  OPERATIONS</text>
   </g>
 
-  <g transform="translate(1110 82)">
-    <circle cx="226" cy="178" r="170" fill="#A855F7" fill-opacity="0.055" stroke="#A855F7" stroke-opacity="0.16" stroke-width="1.5" />
-    <circle cx="226" cy="178" r="133" fill="#15121E" fill-opacity="0.72" stroke="#3A2B52" stroke-width="1.5" />
-    <path d="M98 268 C143 244 165 259 198 226 C231 194 247 217 277 183 C303 153 330 166 358 118" fill="none" stroke="#A855F7" stroke-opacity="0.23" stroke-width="22" stroke-linecap="round" filter="url(#softGlow)" />
-    <path d="M98 268 C143 244 165 259 198 226 C231 194 247 217 277 183 C303 153 330 166 358 118 L358 294 L98 294 Z" fill="url(#chartFill)" />
-    <path d="M98 268 C143 244 165 259 198 226 C231 194 247 217 277 183 C303 153 330 166 358 118" fill="none" stroke="url(#violet)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="358" cy="118" r="7" fill="#ffe89a" stroke="#08060D" stroke-width="4" />
-    <g transform="translate(152 95)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M26 83 H148" stroke="#EFE9FA" stroke-opacity="0.75" stroke-width="12" />
-      <path d="M32 50 V116 M50 39 V127 M124 39 V127 M142 50 V116" stroke="url(#violet)" stroke-width="14" />
-      <path d="M21 65 V101 M153 65 V101" stroke="url(#gold)" stroke-width="10" />
-      <circle cx="86" cy="83" r="7" fill="#F5F1FF" stroke="none" />
-    </g>
-    <text x="226" y="332" text-anchor="middle" fill="#A9A2BC" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" letter-spacing="3">PROGRESS, MADE VISIBLE</text>
+  <g transform="translate(1004 137)">
+    <circle r="83" fill="#091015" stroke="#1D252B" stroke-width="2"/>
+    <circle r="69" fill="#111A1F" stroke="#8CB635" stroke-opacity="0.65" stroke-width="1.5"/>
+    <circle r="55" fill="url(#brand)"/>
+    <path d="M13 2 4.5 13.2c-.4.5 0 1.3.7 1.3H11l-1 7.5 8.5-11.2c.4-.5 0-1.3-.7-1.3H12l1-7.5Z" transform="translate(-36 -36) scale(3)" fill="#010200"/>
+    <path d="M-92 0h12m160 0h12M0-92v12M0 80v12" stroke="#64E0FF" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="64" cy="-62" r="4" fill="#64E0FF"/>
   </g>
-
-  <rect x="1" y="1" width="1598" height="518" rx="33" fill="none" stroke="#A855F7" stroke-opacity="0.28" stroke-width="2" />
+  <text x="1004" y="250" text-anchor="middle" fill="#89949A" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">ONE PLATFORM</text>
 </svg>

@@ -47,7 +47,7 @@ import { TextReveal } from "./components/ui/TextReveal";
 
 /** نشست پیش از هر route محافظت‌شده بررسی می‌شود؛ URL جای مجوز سمت سرور نیست. */
 function AppContent() {
-  const { status, signOut } = useAuth();
+  const { status, signOut, profile, staffProfileChecked } = useAuth();
   const location = useStudioLocation();
   const route = useMemo(() => parseStudioRoute(location), [location]);
   const role = parseRole();
@@ -79,10 +79,11 @@ function AppContent() {
       const destination = homePathForRole(role);
       if (destination) navigateTo(destination, true);
     } else if (route.type === "login") {
-      const destination = postLoginPath(route.returnTo, role);
+      const grants = profile?.role === role ? profile.finance_permissions : undefined;
+      const destination = postLoginPath(route.returnTo, role, grants, !staffProfileChecked);
       if (destination) navigateTo(destination, true);
     }
-  }, [role, route, status]);
+  }, [role, route, status, profile, staffProfileChecked]);
 
   if (route.type === "not-found") return <NotFound />;
   if (route.type === "landing") {

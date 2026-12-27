@@ -31,7 +31,7 @@ import { errorMessage } from "../lib/errors";
 
 const fmt = (n: number) => n.toLocaleString("fa-IR");
 
-export function PaymentPanel() {
+export function PaymentPanel({ canVerify = true, canRefund = true }: { canVerify?: boolean; canRefund?: boolean } = {}) {
   const [memberId, setMemberId] = useState("");
   const [lookupId, setLookupId] = useState("");
   const [amount, setAmount] = useState("500000");
@@ -216,7 +216,7 @@ export function PaymentPanel() {
           </p>
           {tx.reference_id && <p className="text-ink-dim">کد پیگیری: {tx.reference_id}</p>}
 
-          {tx.status === "pending" && (
+          {canVerify && tx.status === "pending" && (
             <button
               onClick={() => void confirmManual()}
               disabled={busy}
@@ -236,7 +236,7 @@ export function PaymentPanel() {
             </button>
           )}
 
-          {tx.status === "paid" && tx.gateway_authority && (
+          {canRefund && tx.status === "paid" && tx.gateway_authority && (
             <Popconfirm
               title={`بازگشت ${fmt(tx.amount_rial)} ریال برای پرداخت #${tx.id}؟`}
               okText="بازگشت بده"

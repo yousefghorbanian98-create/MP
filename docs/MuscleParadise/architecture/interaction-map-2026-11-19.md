@@ -17,7 +17,7 @@ python3 scripts/interaction_map.py --check
 | سنجه | مقدار |
 |---|---|
 | مسیر قرارداد API | 176 |
-| صفحهٔ استودیو | 18 |
+| صفحهٔ استودیو | 19 |
 | ویژگی کلاینت | 18 |
 | endpoint یکتای استفاده‌شده | 106 |
 | سطح بی‌تست | 5 |
@@ -233,6 +233,20 @@ python3 scripts/interaction_map.py --check
 
 تست: `mp-app/studio/tests/nutritionNoMemberSentinel.test.tsx`، `mp-app/studio/tests/nutritionPage.test.tsx`
 
+### Payments
+
+دکمه 7 · ورودی 1 · عدد 0 · انتخاب 1 · دیالوگ 0
+
+| متد | مسیر | guard | نقش‌ها | در قرارداد |
+|---|---|---|---|---|
+| POST | `/api/v1/payments` | permission | member, reception, manager, admin, super_admin | بله |
+| POST | `/api/v1/payments/*/fail` | permission | reception, manager, admin, super_admin | بله |
+| GET | `/api/v1/payments/*/receipt` | permission | member, reception, manager, admin, super_admin | بله |
+| POST | `/api/v1/payments/*/refund` | grant:finance.write, permission, roles | manager, admin, super_admin | بله |
+| POST | `/api/v1/payments/*/verify` | grant:finance.write, permission | reception, manager, admin, super_admin | بله |
+
+تست: `mp-app/studio/tests/paymentsPage.test.tsx`
+
 ### Programs
 
 دکمه 10 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 1
@@ -340,12 +354,12 @@ python3 scripts/interaction_map.py --check
 
 | نقش | تعداد endpoint | نمونهٔ سطح‌ها |
 |---|---|---|
-| admin | 109 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| admin | 114 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 | coach | 78 | Assessment، Chat، CheckIn، Classes، Dashboard، History |
-| manager | 109 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
-| member | 73 | Assessment، Chat، CheckIn، Classes، Finance، MemberAccount |
-| reception | 53 | Assessment، CheckIn، Classes، Dashboard، Finance، History |
-| super_admin | 129 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| manager | 114 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| member | 75 | Assessment، Chat، CheckIn، Classes، Finance، MemberAccount |
+| reception | 57 | Assessment، CheckIn، Classes، Dashboard، Finance، History |
+| super_admin | 134 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 
 ## محدودیت صریح
 

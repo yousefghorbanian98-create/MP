@@ -16,6 +16,7 @@ export const PAGE_IDS = [
   "chat",
   "checkin",
   "classes",
+  "payments",
   "finance",
   "expenses",
   "history",

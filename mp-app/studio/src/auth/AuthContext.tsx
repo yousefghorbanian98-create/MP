@@ -1,6 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { roleFromToken } from "../lib/roleNav";
-import { logoutAllSessions, type Me } from "../lib/api";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { needsPersonalFinancePermission, roleFromToken } from "../lib/roleNav";
+import { fetchMe, logoutAllSessions, type Me } from "../lib/api";
+import { errorMessage } from "../lib/errors";
 import {
   API_BASE,
   SESSION_EXPIRED_EVENT,
@@ -23,6 +24,10 @@ interface AuthContextValue {
   notice: string | null;
   /** پروفایل تأییدشدهٔ `/members/me` از بازیابی نشست؛ MemberAccount دوباره درخواست نمی‌زند. */
   profile: Me | null;
+  /** برای admin/manager، عدم پاسخ سرور با «مجوز ندارد» یکی نیست. */
+  staffProfileChecked: boolean;
+  staffProfileError: string | null;
+  refreshStaffProfile: (signal?: AbortSignal) => Promise<Me>;
   signIn: (phone: string, code: string) => Promise<void>;
   signOut: () => Promise<boolean>;
   /**
@@ -38,6 +43,9 @@ const noProvider: AuthContextValue = {
   status: "authenticated",
   notice: null,
   profile: null,
+  staffProfileChecked: false,
+  staffProfileError: null,
+  refreshStaffProfile: (signal) => fetchMe(undefined, signal),
   signIn: async () => undefined,
   signOut: async () => false,
   finishPhoneChange: async () => "signed-out",
@@ -51,11 +59,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>("checking");
   const [notice, setNotice] = useState<string | null>(null);
   const [profile, setProfile] = useState<Me | null>(null);
+  const [staffProfileChecked, setStaffProfileChecked] = useState(false);
+  const [staffProfileError, setStaffProfileError] = useState<string | null>(null);
+  const profileGeneration = useRef(0);
+
+  const refreshStaffProfile = useCallback(async (signal?: AbortSignal): Promise<Me> => {
+    const generation = profileGeneration.current;
+    const role = roleFromToken(getAccessToken());
+    const active = () => !signal?.aborted && generation === profileGeneration.current && needsPersonalFinancePermission(role);
+    if (active()) setStaffProfileError(null);
+    try {
+      const identity = await fetchMe(undefined, signal);
+      if (identity.role !== role) {
+        if (active()) setProfile(null);
+        throw new Error("نقش نشست با هویت حساب در سرور هم‌خوان نیست");
+      }
+      if (active()) {
+        setProfile(identity);
+        setStaffProfileChecked(true);
+      }
+      return identity;
+    } catch (error) {
+      if (active()) setStaffProfileError(errorMessage(error, "تأیید مجوز مالی از سرور ممکن نشد"));
+      throw error;
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
     const onSessionExpired = () => {
+      profileGeneration.current += 1;
       setProfile(null);
+      setStaffProfileChecked(false);
+      setStaffProfileError(null);
       setNotice("نشست منقضی یا لغو شده است؛ دوباره وارد شوید.");
       setStatus("unauthenticated");
     };
@@ -74,6 +110,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           if (APP_ROLES.has(role) && identity?.role === role) {
             if (active) {
               setProfile(identity as Me);
+              if (needsPersonalFinancePermission(role)) {
+                setStaffProfileChecked(true);
+                setStaffProfileError(null);
+              }
               setStatus("authenticated");
             }
             return;
@@ -121,7 +161,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       throw new Error("این حساب مجاز به ورود به برنامه نیست");
     }
     storeTokenPair(pair);
+    profileGeneration.current += 1;
     setProfile(null);
+    setStaffProfileChecked(false);
+    setStaffProfileError(null);
     setNotice(null);
     setStatus("authenticated");
   }, []);
@@ -129,7 +172,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async () => {
     const revocation = logoutSession();
     // Hide protected UI immediately; the server call only confirms remote revocation.
+    profileGeneration.current += 1;
     setProfile(null);
+    setStaffProfileChecked(false);
+    setStaffProfileError(null);
     setStatus("unauthenticated");
     const serverRevoked = await revocation;
     setNotice(
@@ -147,7 +193,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // `confirm` already revoked every refresh token server-side; this call only
     // reports the outcome and must never delay leaving the protected screens.
     if (refreshToken) void logoutSession(refreshToken);
+    profileGeneration.current += 1;
     setProfile(null);
+    setStaffProfileChecked(false);
+    setStaffProfileError(null);
     setStatus("unauthenticated");
     setNotice("شمارهٔ موبایل تغییر کرد و همهٔ نشست‌ها بسته شد؛ با شمارهٔ جدید وارد شوید.");
     return outcome;
@@ -162,7 +211,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return false;
     }
     clearSession();
+    profileGeneration.current += 1;
     setProfile(null);
+    setStaffProfileChecked(false);
+    setStaffProfileError(null);
     setStatus("unauthenticated");
     setNotice("همهٔ دستگاه‌ها از این حساب خارج شدند؛ دوباره وارد شوید.");
     return true;
@@ -170,7 +222,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ status, notice, profile, signIn, signOut, finishPhoneChange, signOutEverywhere }}
+      value={{ status, notice, profile, staffProfileChecked, staffProfileError, refreshStaffProfile, signIn, signOut, finishPhoneChange, signOutEverywhere }}
     >
       {children}
     </AuthContext.Provider>

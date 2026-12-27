@@ -23,6 +23,9 @@ if TYPE_CHECKING:
 
 from app.errors import ApiError, ForbiddenError, NotFoundError
 
+if TYPE_CHECKING:
+    from db.models import Conversation
+
 CHAT_VERSION = "chat-1.0"
 MAX_BODY = 2000
 

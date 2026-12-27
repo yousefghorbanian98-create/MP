@@ -10,19 +10,22 @@
  * هم‌عرض با `max-w-[1440px]` و سربرگ تازهٔ TopBar. منطق مسیر/نقش/حرکت تغییر
  * نکرده است.
  */
-import { lazy, Suspense, type ComponentType } from "react";
+import { lazy, Suspense, useState, type ComponentType } from "react";
 import { MotionProvider } from "./MotionProvider";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
 import { UpdateBanner } from "./UpdateBanner";
 import { ToastViewport } from "./Feedback";
-import { canSeePage, type Role } from "../lib/roleNav";
+import { canSeePage, isFinancePage, needsPersonalFinancePermission, type Role } from "../lib/roleNav";
+import { useAuth } from "../auth/AuthContext";
+import { errorMessage } from "../lib/errors";
 import type { PageId } from "../stores/appStore";
 import { useMotionPreset } from "../lib/motion";
 
 const CheckIn = lazy(() => import("../pages/CheckIn").then((m) => ({ default: m.CheckIn })));
 const Classes = lazy(() => import("../pages/Classes").then((m) => ({ default: m.Classes })));
+const Payments = lazy(() => import("../pages/Payments").then((m) => ({ default: m.Payments })));
 const Finance = lazy(() => import("../pages/Finance").then((m) => ({ default: m.Finance })));
 const Expenses = lazy(() => import("../pages/Expenses").then((m) => ({ default: m.Expenses })));
 const History = lazy(() => import("../pages/History").then((m) => ({ default: m.History })));
@@ -46,6 +49,7 @@ const pages: Record<PageId, ComponentType> = {
   chat: Chat,
   checkin: CheckIn,
   classes: Classes,
+  payments: Payments,
   finance: Finance,
   expenses: Expenses,
   history: History,
@@ -75,8 +79,25 @@ function PagePending() {
 
 function StaffShellInner({ page, role }: { page: PageId; role: Role }) {
   const motionPreset = useMotionPreset(); // حالت نامعلوم نیز محافظه‌کارانه reduced است
+  const { profile, staffProfileChecked, staffProfileError, refreshStaffProfile } = useAuth();
+  const [retrying, setRetrying] = useState(false);
+  const [grantError, setGrantError] = useState("");
   const Page = pages[page];
-  const pageAllowed = canSeePage(page, role);
+  const grants = profile?.role === role ? profile.finance_permissions : undefined;
+  const pageAllowed = canSeePage(page, role, grants);
+  const financePending = isFinancePage(page) && needsPersonalFinancePermission(role) && !staffProfileChecked && !grants && !staffProfileError;
+
+  async function retryFinanceAccess() {
+    setRetrying(true);
+    setGrantError("");
+    try {
+      await refreshStaffProfile();
+    } catch (error) {
+      setGrantError(errorMessage(error, "مجوز مالی تأیید نشد"));
+    } finally {
+      setRetrying(false);
+    }
+  }
 
   return (
     <div dir="rtl" className="relative min-h-screen">
@@ -96,10 +117,22 @@ function StaffShellInner({ page, role }: { page: PageId; role: Role }) {
                   : { opacity: 0, y: -10 }
               }
             >
-              {pageAllowed ? (
+              {financePending ? (
+                <div className="surface-card p-5 text-sm text-ink-dim" role="status">
+                  در حال بررسی مجوز شخصی مالی…
+                </div>
+              ) : pageAllowed ? (
                 <Suspense fallback={<PagePending />}>
                   <Page />
                 </Suspense>
+              ) : isFinancePage(page) && needsPersonalFinancePermission(role) ? (
+                <div className="surface-card space-y-3 p-5 text-sm text-ink-dim" role="alert">
+                  <p>{staffProfileError ? "تأیید مجوز مالی از سرور ممکن نشد؛ دوباره بررسی کنید." : "برای دسترسی به مالی یا هزینه‌ها مجوز شخصی لازم است. اگر مالک مجوز را اعطا کرده، دوباره بررسی کنید."}</p>
+                  {(grantError || staffProfileError) && <p>{grantError || staffProfileError}</p>}
+                  <button type="button" className="btn-primary rounded-xl px-4 py-2" disabled={retrying} onClick={() => void retryFinanceAccess()}>
+                    {retrying ? "در حال بررسی…" : "بررسی دوبارهٔ مجوز مالی"}
+                  </button>
+                </div>
               ) : (
                 <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
                   دسترسی به این صفحه برای نقش جاری مجاز نیست.

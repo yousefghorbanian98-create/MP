@@ -17,7 +17,9 @@ import {
   PAGE_RULES,
   ROLE_LABELS,
   canSeePage,
+  financeAccess,
   parseRole,
+  paymentActions,
   roleFromToken,
   visiblePages,
   type Role,
@@ -63,13 +65,38 @@ describe("roleNav — قاعدهٔ دسترسی", () => {
   });
 
   // ── قواعد صریح کارفرما و یافتهٔ M60/R3 ──
-  it("مالی برای reception/coach/member بسته است و برای manager/admin باز", () => {
-    expect(canSeePage("finance", "reception")).toBe(false);
-    expect(canSeePage("finance", "coach")).toBe(false);
-    expect(canSeePage("finance", "member")).toBe(false);
-    expect(canSeePage("finance", "manager")).toBe(true);
-    expect(canSeePage("finance", "admin")).toBe(true);
+  it("مالی برای reception/coach/member بسته و برای manager/admin پیش‌فرض خاموش است", () => {
+    for (const role of ["reception", "coach", "member", "manager", "admin"] as Role[]) {
+      expect(canSeePage("finance", role)).toBe(false);
+      expect(canSeePage("expenses", role)).toBe(false);
+    }
     expect(canSeePage("finance", "super_admin")).toBe(true);
+    expect(canSeePage("expenses", "super_admin")).toBe(true);
+  });
+
+  it("مجوز شخصی خواندن و نوشتن مستقل است و نقش به‌تنهایی اجازه نمی‌دهد", () => {
+    for (const role of ["manager", "admin"] as Role[]) {
+      expect(financeAccess(role, { read: true, write: false })).toEqual({ read: true, write: false });
+      expect(financeAccess(role, { read: false, write: true })).toEqual({ read: false, write: true });
+      expect(canSeePage("finance", role, { read: true, write: false })).toBe(true);
+      expect(canSeePage("expenses", role, { read: false, write: true })).toBe(true);
+      expect(visiblePages(role, { read: true, write: false })).toContain("finance");
+      expect(visiblePages(role, { read: false, write: false })).not.toContain("expenses");
+    }
+    expect(financeAccess("super_admin")).toEqual({ read: true, write: true });
+    expect(financeAccess("reception", { read: true, write: true })).toEqual({ read: false, write: false });
+  });
+
+  it("پرداخت عملیاتی از گزارش مالی جداست؛ پذیرش بازگشت وجه ندارد", () => {
+    expect(canSeePage("payments", "reception")).toBe(true);
+    expect(canSeePage("payments", "admin")).toBe(true);
+    expect(canSeePage("payments", "manager")).toBe(true);
+    expect(canSeePage("payments", "coach")).toBe(false);
+    expect(paymentActions("reception")).toEqual({ verify: true, refund: false });
+    expect(paymentActions("manager")).toEqual({ verify: false, refund: false });
+    expect(paymentActions("admin", { read: true, write: false })).toEqual({ verify: false, refund: false });
+    expect(paymentActions("manager", { read: false, write: true })).toEqual({ verify: true, refund: true });
+    expect(paymentActions("super_admin")).toEqual({ verify: true, refund: true });
   });
 
   it("تنظیمات فقط برای super_admin و admin", () => {
@@ -113,6 +140,13 @@ describe("Sidebar — منو تابع نقش", () => {
     render(<Sidebar />);
     expect(screen.getByText("مالی")).toBeTruthy();
     expect(screen.getByText("تنظیمات")).toBeTruthy();
+  });
+
+  it("admin/manager بدون پروفایل تأییدشده منوی مالی را نمی‌بینند", () => {
+    localStorage.setItem("mp_token", tokenFor("manager"));
+    render(<Sidebar />);
+    expect(screen.queryByText("مالی")).toBeNull();
+    expect(screen.queryByText("هزینه‌ها")).toBeNull();
   });
 
   it("بدون توکن منو خالی نمی‌شود، ولی مالی/تنظیمات پنهان است", () => {

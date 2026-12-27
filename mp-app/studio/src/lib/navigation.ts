@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
-import { canSeePage, type Role } from "./roleNav";
+import type { FinancePermissions } from "./api";
+import { canSeePage, isFinancePage, needsPersonalFinancePermission, type Role } from "./roleNav";
 import { PAGE_IDS, useAppStore, type PageId } from "../stores/appStore";
 
 const ROUTE_ORIGIN = "https://studio.invalid";
@@ -149,14 +150,20 @@ export function homePathForRole(role: Role | null): string | null {
 }
 
 /** A login destination is honored only when the authenticated role may enter it. */
-export function postLoginPath(returnTo: string | null, role: Role | null): string | null {
+export function postLoginPath(
+  returnTo: string | null,
+  role: Role | null,
+  permissions?: FinancePermissions | null,
+  financePending = false,
+): string | null {
   const safeReturnTo = normalizeReturnTo(returnTo);
   if (safeReturnTo === "/") return homePathForRole(role);
   if (!safeReturnTo) return homePathForRole(role);
 
   const route = parseStudioRoute(safeReturnTo);
-  if (route.type === "staff" && isStaffRole(role) && canSeePage(route.page, role)) {
-    return route.path;
+  if (route.type === "staff" && isStaffRole(role)) {
+    const waitingForGrant = financePending && needsPersonalFinancePermission(role) && isFinancePage(route.page);
+    if (waitingForGrant || canSeePage(route.page, role, permissions)) return route.path;
   }
   if (route.type === "member" && role === "member") return route.path;
   return homePathForRole(role);

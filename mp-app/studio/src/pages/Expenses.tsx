@@ -2,8 +2,7 @@ import { m as motion } from "framer-motion";
 import { Alert, Button, Input, InputNumber, Modal, Select, Table, Upload } from "../lib/antdShim";
 import { Badge } from "../components/ui/Badge";
 import { useMotionPreset } from "../lib/motion";
-import { useCallback, useState } from "react";
-import { useMountEffect } from "../lib/useMountEffect";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   EXPENSE_CATEGORIES,
   createExpense,
@@ -17,7 +16,8 @@ import {
   uploadExpenseReceipt,
 } from "../lib/api";
 import { JalaliDateField } from "../components/ui/JalaliDateField";
-import { canSeePage, parseRole } from "../lib/roleNav";
+import { canSeePage, financeAccess, parseRole } from "../lib/roleNav";
+import { useAuth } from "../auth/AuthContext";
 import { StateView } from "../components/StateView";
 import { fa } from "../lib/useApi";
 import { shiftIsoDay, today } from "../lib/clock";
@@ -46,6 +46,12 @@ const isoDay = (offsetDays = 0): string => shiftIsoDay(today(), offsetDays);
 export function Expenses() {
   const m = useMotionPreset();
   const role = parseRole();
+  const { profile } = useAuth();
+  const grants = profile?.role === role ? profile.finance_permissions : undefined;
+  const access = financeAccess(role, grants);
+  const canRead = role === null || access.read;
+  const canWrite = role === null || access.write;
+  const didLoad = useRef(false);
   const [from, setFrom] = useState(isoDay(-30));
   const [to, setTo] = useState(isoDay(0));
   const [period, setPeriod] = useState<ExpensePeriod | null>(null);
@@ -81,10 +87,14 @@ export function Expenses() {
     [from, to],
   );
 
-  // یک‌بار در باز شدن صفحه؛ تغییر بازه با دکمهٔ «نمایش دوره» انجام می‌شود.
-  useMountEffect(() => {
-    void load(from, to);
-  });
+  // فقط دارندهٔ خواندن، یک‌بار در باز شدن صفحه؛ تغییر بازه با دکمه انجام می‌شود.
+  useEffect(() => {
+    if (canRead && !didLoad.current) {
+      didLoad.current = true;
+      void load(from, to);
+    }
+    if (!canRead) didLoad.current = false;
+  }, [canRead, from, to, load]);
 
   async function uploadReceipt(id: number, file: File) {
     setError("");
@@ -126,7 +136,7 @@ export function Expenses() {
       setAmount(null);
       setNote("");
       setPayee("");
-      await load();
+      if (canRead) await load();
     } catch (err) {
       setError(errorMessage(err, "ثبت هزینه ناموفق بود"));
     } finally {
@@ -157,7 +167,7 @@ export function Expenses() {
       });
       setEditing(null);
       setEditReason("");
-      await load();
+      if (canRead) await load();
     } catch (err) {
       setError(errorMessage(err, "اصلاح هزینه ناموفق بود"));
     } finally {
@@ -177,7 +187,7 @@ export function Expenses() {
       await deleteExpense(removing.id, removeReason.trim());
       setRemoving(null);
       setRemoveReason("");
-      await load();
+      if (canRead) await load();
     } catch (err) {
       setError(errorMessage(err, "حذف هزینه ناموفق بود"));
     } finally {
@@ -185,11 +195,10 @@ export function Expenses() {
     }
   }
 
-  if (role && !canSeePage("expenses", role)) {
+  if (role && !canSeePage("expenses", role, grants)) {
     return (
       <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
-        هزینه‌ها برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
-        توضیح می‌دهد چرا صفحه خالی است.
+        هزینه‌ها برای این حساب مجاز نیست. برای admin/manager مجوز شخصی فعال لازم است.
       </div>
     );
   }
@@ -202,7 +211,7 @@ export function Expenses() {
       className="space-y-4"
       aria-label="هزینه‌های باشگاه"
     >
-      <div className="surface-card space-y-4 p-5">
+      {canRead && <div className="surface-card space-y-4 p-5">
         <h2 className="text-sm font-bold">هزینه‌های باشگاه</h2>
         <div className="flex flex-wrap items-end gap-3">
           <JalaliDateField label="از تاریخ" value={from} onChange={setFrom} />
@@ -237,9 +246,9 @@ export function Expenses() {
           </div>
         ) : null}
         </StateView>
-      </div>
+      </div>}
 
-      <div className="surface-card space-y-3 p-5">
+      {canWrite && <div className="surface-card space-y-3 p-5">
         <h2 className="text-sm font-bold">ثبت هزینهٔ تازه</h2>
         <div className="flex flex-wrap items-end gap-3">
           <label className="text-xs text-ink-dim">
@@ -287,9 +296,9 @@ export function Expenses() {
             ثبت هزینه
           </Button>
         </div>
-      </div>
+      </div>}
 
-      <div className="surface-card space-y-3 p-5">
+      {canRead && <div className="surface-card space-y-3 p-5">
         <h2 className="text-sm font-bold">ریز هزینه‌های دوره</h2>
         {period && period.items.length > 0 ? (
           <Table
@@ -318,7 +327,7 @@ export function Expenses() {
                 key: "actions",
                 render: (_, row) => (
                   <div className="flex gap-2">
-                    <Button
+                    {canWrite && <Button
                       size="small"
                       onClick={() => {
                         setEditing(row);
@@ -327,8 +336,8 @@ export function Expenses() {
                       }}
                     >
                       اصلاح
-                    </Button>
-                    <Upload
+                    </Button>}
+                    {canWrite && <Upload
                       accept="image/jpeg,image/png,image/webp"
                       showUploadList={false}
                       beforeUpload={(file) => {
@@ -337,13 +346,13 @@ export function Expenses() {
                       }}
                     >
                       <Button size="small">فیش</Button>
-                    </Upload>
+                    </Upload>}
                     <Button size="small" onClick={() => void openReceipt(row.id)}>
                       مشاهدهٔ فیش
                     </Button>
-                    <Button size="small" danger onClick={() => setRemoving(row)}>
+                    {canWrite && <Button size="small" danger onClick={() => setRemoving(row)}>
                       حذف
-                    </Button>
+                    </Button>}
                   </div>
                 ),
               },
@@ -352,13 +361,13 @@ export function Expenses() {
         ) : (
 <StateView empty emptyMessage="هزینه‌ای در این دوره ثبت نشده است" />
         )}
-      </div>
+      </div>}
 
-      {error && period && <Alert type="error" showIcon message={error} role="alert" />}
+      {error && (period || !canRead) && <Alert type="error" showIcon message={error} role="alert" />}
 
       <Modal
         title="اصلاح مبلغ هزینه"
-        open={editing !== null}
+        open={canWrite && editing !== null}
         okText="ثبت اصلاح"
         cancelText="انصراف"
         confirmLoading={busy}
@@ -391,7 +400,7 @@ export function Expenses() {
 
       <Modal
         title="حذف هزینه"
-        open={removing !== null}
+        open={canWrite && removing !== null}
         okText="حذف کن"
         cancelText="انصراف"
         okButtonProps={{ danger: true }}

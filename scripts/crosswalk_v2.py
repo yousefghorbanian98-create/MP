@@ -67,12 +67,15 @@ def _request_functions() -> tuple[str, ...]:
 
 REQUEST_FUNCTIONS = _request_functions()
 
+# A simple template parameter is a resolvable path segment, not the end of a URL.
+# Keep complex query expressions out; canon() can match ${paymentId} to {payment_id}.
+PATH_TAIL = r"(?:\$\{[A-Za-z_][A-Za-z0-9_.]*\}|[^\"'`$\s])*"
 CALL_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("template-base", re.compile(r"""\$\{(?:API_BASE|base)\}(/[^"'`$\s]*)""")),
+    ("template-base", re.compile(r"\$\{(?:API_BASE|base)\}(/" + PATH_TAIL + r")")),
     ("helper", re.compile(
-        r"""(?:%s)""" % "|".join(re.escape(name) for name in REQUEST_FUNCTIONS)
-        + r"""\s*(?:<[^>()]*>)?\(\s*[`"'](/[^`"'$\s]*)""")),
-    ("literal", re.compile(r"""["'`](/api/v1/[^"'`\s]*)["'`]""")),
+        r"(?:%s)" % "|".join(re.escape(name) for name in REQUEST_FUNCTIONS)
+        + r"\s*(?:<[^>()]*>)?\(\s*[`\"'](/" + PATH_TAIL + r")")),
+    ("literal", re.compile(r"[\"'`](/api/v1/[^\"'`\s]*)[\"'`]")),
 )
 
 MEMBER_DOMAINS: dict[str, tuple[str, ...]] = {
@@ -105,6 +108,7 @@ STAFF_DOMAINS: dict[str, tuple[str, ...]] = {
     "assessment": ("/api/v1/assessments/", "/api/v1/ai/suggest-weight"),
     "chat": ("/api/v1/chat/",),
     "checkin": ("/api/v1/face/", "/api/v1/admin/checkins"),
+    "payments": ("/api/v1/payments/",),
     "finance": ("/api/v1/payments/",),
     "expenses": ("/api/v1/expenses/",),
     "analytics": ("/api/v1/admin/analytics/", "/api/v1/admin/retention"),
@@ -145,14 +149,23 @@ def source_digest(path: Path) -> str | None:
 
 
 def canon(path: str) -> str:
-    return PLACEHOLDER.sub("*", path.split("?")[0].rstrip("/"))
+    path = re.sub(r"\$\{(?:q|query|qs|params|search)\}$", "", path.split("?")[0])
+    return PLACEHOLDER.sub("*", path.rstrip("/"))
 
 
 def path_match(a: str, b: str) -> bool:
     pa, pb = canon(a).split("/"), canon(b).split("/")
     if len(pa) != len(pb):
         return False
-    return all(x == "*" or y == "*" or x == y for x, y in zip(pa, pb))
+    # The inventory is the first argument; a call-site parameter cannot stand in
+    # for a static operation suffix. Two patterns with parameters at different
+    # positions must not claim each other's routes (e.g. ledger/{id} versus
+    # {payment_id}/gateway-return). Concrete numeric IDs in tests still match.
+    wa = {i for i, part in enumerate(pa) if part == "*"}
+    wb = {i for i, part in enumerate(pb) if part == "*"}
+    if wa and wb and wa != wb:
+        return False
+    return all(x == y or (x == "*" and y.isdigit()) for x, y in zip(pa, pb))
 
 
 def under_prefix(path: str, prefix: str) -> bool:

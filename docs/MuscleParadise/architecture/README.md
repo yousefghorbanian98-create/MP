@@ -13,7 +13,8 @@
 | **برنامهٔ کلان تولید و آمادگی انتشار با عامل‌های AI** | [پیش‌نویس نسخهٔ ۱](ai-autonomous-production-plan-v1-2026-11-23.md) | فازها، گیت‌های Go/No-Go و کنترل‌های اختیار؛ baseline محصول با OQ-01…10 هم‌راستا شده است، اما این سند به‌تنهایی ۱۳ لایه/micro-loop یا مجوز اجرا نیست |
 | **پیش‌نویس خردسازی Finn-loop** | [پیش‌نویس مستقل تاریخی](finn-loop-microtask-backlog-draft-v1-2026-11-23.md) | کارت‌های D-01…D-11 snapshot پیش از OQ-01…10 هستند؛ برای صف اجرا ملاک نیستند. هیچ issue یا مجوز اجرای Finn ایجاد نمی‌شود. |
 | **Motion/reduced-motion — crosswalk و handoff** | [فهرست sandbox/Codespace و گیت‌های بیرونی](motion-pwa-availability-matrix-2026-11-23.fa.md) · [crosswalk ایستای current-tree و browser evidence](studio-motion-current-tree-static-crosswalk-2026-11-23.fa.md) · [PROJECT-TRUTH](../PROJECT-TRUTH.md) | synthetic browser evidence محدود؛ سه follow-up همچنان PARTIAL، device/OS، screen reader و reviewer مستقل جدا هستند |
-| **System Atlas** | [system-atlas.md](system-atlas.md) | تصویر README، گراف متنی، وضعیت ادعاها و مسیرهای کد مرتبط |
+| **نمای کلی جاریِ معماری (مفهومی)** | [SVG صفحهٔ اصلی](../assets/system-architecture.svg) · [راهنمای خواندن و گراف متنی](system-atlas.md) · [سیم‌کشی لایه‌ها](wiring-layers-2026-11-30.svg) | PWA مشترک عضو/کادر، Flutter و Electron حفظ‌شده، API، داده و کش؛ وابستگی‌های شرطی جدا مشخص‌اند. SVGها محلی و مستقل از شاخه‌اند. |
+| **فلوچارت تاریخی یکپارچه** | [SVG یکپارچهٔ قدیمی](system-integrated-flow-v1-2026-11-23.svg) | بایگانی تصویری ۲۰۲۶-۱۱-۲۳؛ برای نمای جاری از System Atlas استفاده کنید. این تصویر شاهد اجرای سرتاسری یا انتشار نیست. |
 | **C4 — Context** | [c4.md](c4.md) | نقش‌های عضو، مربی، پذیرش و مدیر؛ مرز محصول و سامانه‌های بیرونی |
 | **C4 — Container** | [c4.md](c4.md) | Client، Studio، API، پایگاه داده، cache، jobها و مرزهای شبکه |
 | **C4 — Component** | [c4.md](c4.md) | مسئولیت ماژول‌های FastAPI و ارتباط‌های دامنه |

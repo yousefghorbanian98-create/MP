@@ -17,7 +17,7 @@ import {
 } from "./icons";
 import type { ReactNode } from "react";
 import { m as motion } from "framer-motion";
-import { canSeePage, parseRole, roleBadgeLabel, roleTier } from "../lib/roleNav";
+import { canSeePage, financeAccess, isFinancePage, needsPersonalFinancePermission, parseRole, roleBadgeLabel, roleTier } from "../lib/roleNav";
 import type { PageId } from "../stores/appStore";
 import { navigateToPage, parseStudioRoute, useStudioLocation } from "../lib/navigation";
 import { useAuth } from "../auth/AuthContext";
@@ -42,6 +42,7 @@ const items: { id: PageId; label: string; icon: ReactNode }[] = [
   { id: "chat", label: "چت", icon: <MessageOutlined aria-hidden /> },
   { id: "checkin", label: "حضور", icon: <CheckCircleOutlined aria-hidden /> },
   { id: "classes", label: "کلاس‌ها", icon: <CalendarOutlined aria-hidden /> },
+  { id: "payments", label: "پرداخت‌ها", icon: <WalletOutlined aria-hidden /> },
   { id: "finance", label: "مالی", icon: <WalletOutlined aria-hidden /> },
   { id: "expenses", label: "هزینه‌ها", icon: <AccountBookOutlined aria-hidden /> },
   { id: "history", label: "تاریخچه", icon: <ClockCircleOutlined aria-hidden /> },
@@ -63,7 +64,7 @@ const GROUPS: { id: string; title: string; ids: PageId[] }[] = [
   {
     id: "operations",
     title: "اعضا و عملیات",
-    ids: ["members", "checkin", "classes", "programs", "assessment", "nutrition", "chat", "shop"],
+    ids: ["members", "checkin", "classes", "payments", "programs", "assessment", "nutrition", "chat", "shop"],
   },
   { id: "management", title: "مدیریت باشگاه", ids: ["finance", "expenses", "history", "settings"] },
   { id: "controlcenter", title: "مرکز کنترل", ids: ["control"] },
@@ -73,7 +74,7 @@ const GROUPS: { id: string; title: string; ids: PageId[] }[] = [
  * صفحه‌هایی که بدون نقش شناخته‌شده نمایش داده نمی‌شوند (fail-closed):
  * دادهٔ مالی و پیکربندی نباید با یک توکن ناشناخته حتی در منو ظاهر شوند.
  */
-const NEEDS_ROLE = new Set<PageId>(["finance", "expenses", "settings"]);
+const NEEDS_ROLE = new Set<PageId>(["payments", "finance", "expenses", "settings"]);
 
 /**
  * نوار کناری با نشانگر متحرک و hover نرم.
@@ -88,16 +89,19 @@ const NEEDS_ROLE = new Set<PageId>(["finance", "expenses", "settings"]);
 export function Sidebar() {
   const route = parseStudioRoute(useStudioLocation());
   const page = route.type === "staff" ? route.page : "dashboard";
-  const { signOut } = useAuth();
+  const { signOut, profile, staffProfileChecked, staffProfileError, refreshStaffProfile } = useAuth();
   const motionPreset = useMotionPreset();
   const role = parseRole();
+  const grants = profile?.role === role ? profile.finance_permissions : undefined;
+  const access = financeAccess(role, grants);
+  const showFinanceRefresh = needsPersonalFinancePermission(role) && staffProfileChecked && !isFinancePage(page) && !access.read && !access.write;
   const tier = roleTier(role);
   // بدون نقش قابل‌تشخیص، منو را پنهان نمی‌کنیم: کاربر تازه‌وارد باید بفهمد
   // باید وارد شود، نه اینکه با یک ستون خالی روبه‌رو شود. اما داده‌های حساس
   // (مالی/تنظیمات) فقط با نقش شناخته‌شده نمایش داده می‌شوند — جدول
   // STAFF_ONLY_ROLES در تست‌ها این را نگه می‌دارد.
   const allowed = role
-    ? items.filter((i) => canSeePage(i.id, role))
+    ? items.filter((i) => canSeePage(i.id, role, grants))
     : items.filter((i) => !NEEDS_ROLE.has(i.id));
   const allowedIds = new Set(allowed.map((i) => i.id));
   const byId = new Map(items.map((i) => [i.id, i]));
@@ -119,6 +123,10 @@ export function Sidebar() {
       </div>
 
       <nav aria-label="ناوبری استودیو" className="flex flex-col gap-4">
+        {showFinanceRefresh && <button type="button" className="btn-ghost rounded-xl px-3 py-2 text-xs" onClick={() => void refreshStaffProfile().catch(() => undefined)}>
+          بررسی مجوز مالی
+        </button>}
+        {showFinanceRefresh && staffProfileError && <p className="px-2 text-xs text-ink-dim" role="status">{staffProfileError}</p>}
         {GROUPS.map((group) => {
           const groupItems = group.ids
             .filter((id) => allowedIds.has(id))
