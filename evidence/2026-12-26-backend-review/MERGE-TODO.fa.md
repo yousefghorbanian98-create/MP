@@ -35,7 +35,7 @@
 
 - [x] مبنای `main` و SHA شاخه‌های منبع در این یادداشت ثبت شد؛ هیچ شاخه‌ای حذف نشد.
 - [x] کار در شاخهٔ جاری جلسه انجام شد؛ هیچ checkout یا push شاخهٔ دیگر انجام نشد.
-- [ ] قبل از merge، `git merge-tree --write-tree` را برای شاخهٔ جاری نسبت به `main` دوباره اجرا کن؛ این شبیه‌سازی checkout یا merge واقعی انجام نمی‌دهد.
+- [x] شبیه‌سازی `git merge-tree --write-tree origin/main HEAD` بدون conflict انجام شد (tree `2adb24c542141dab81ca43ef3093b5d5dfe5f709` برای commit محصول `854b221d74158c6fdc863ac1cd58e30815886389`); هیچ checkout یا merge واقعی انجام نشد.
 
 ### ۱. بک‌اند `freebuff` — اولویت اول
 
@@ -91,13 +91,13 @@
 - [ ] بک‌اند: Ruff blocking + `ruff format --check` (سبز)، pytest کامل و coverage. آخرین اجرای کامل پس از pagination به‌دلیل دو digest crosswalk قرمز شد؛ پس از بازتولید روی commit تمیز باید مجدداً اجرا شود. پوشش همان اجرا ۹۲٪ و cache ۱۰۰٪ بود.
 - [x] Studio: lint، `tsc -b`، build، Vitest (۷۰۰ passed / ۱۵ skipped)، motion/reduced-motion، RTL، accessibility/axe (صفر violation)، contrast، impeccable و bundle budget. Lighthouse سه‌بار `/member` احراز‌شده: `0.98`، CLS صفر.
 - [ ] Flutter: format، analyze، test و Android build در CI؛ توکن تولیدشده با JSON محلی سبز است. SDK محلی موجود نیست؛ نتیجهٔ CI شاخهٔ جاری هنوز ثبت نشده است.
-- [ ] گیت‌های پروژه: `tool_usage_gate.py`، `tool_sweep.py`، `docs_gate.py`، `assemble_project_guide.py --check`، `knowledge_map.py --check`، `interaction_map.py --check` و `git diff --check`. اجرای قبلی tool sweep: ۲۱ PASS / ۰ FAIL؛ پس از refresh crosswalk دوباره اجرا شود.
+- [x] گیت‌های پروژه: `tool_usage_gate.py`، `tool_sweep.py`، `docs_gate.py`، `assemble_project_guide.py --check`، `knowledge_map.py --check`، `interaction_map.py --check` و `git diff --check` سبز؛ tool sweep نهایی: ۲۱ PASS / ۰ FAIL. دو crosswalk جاری از commit محصول بازتولید شدند؛ دو artifact v1 همچنان STALE تاریخی‌اند.
 - [ ] CI PR #56 فقط شاهد تاریخی است و همچنان `CONFLICTING` است؛ CI جدید باید روی شاخهٔ جاری ثبت شود. `e2e-api` در PR قبلی skipped بود؛ در شاخهٔ جاری باید نتیجهٔ واقعی بررسی شود.
-- [ ] `git merge-tree --write-tree origin/main HEAD` برای ترکیب نهایی باید بدون conflict باشد؛ هیچ `-X ours/theirs` یا merge واقعی اجرا نشد.
+- [x] `git merge-tree --write-tree origin/main HEAD` برای ترکیب نهایی بدون conflict بود؛ هیچ `-X ours/theirs` یا merge واقعی اجرا نشد. پس از commit شواهد نیز باید همان نتیجه باقی بماند (تغییرات فقط evidence).
 
 ### ۷. merge به `main` — فقط پس از تأیید و سبز شدن گیت‌ها
 
-- [ ] ابتدا بک‌اند و سپس UI/Flutter/docs/motion در شاخهٔ جاری ترکیب شدند؛ commit/push و PR شاخهٔ جاری به `main` باید ثبت شوند. PR #56 روی شاخهٔ دیگر است و اصلاح آن با push به شاخهٔ دیگر انجام نمی‌شود.
+- [ ] بک‌اند و سپس UI/Flutter/docs/motion در شاخهٔ جاری ترکیب و در commit محصول `854b221d74158c6fdc863ac1cd58e30815886389` ثبت شدند؛ push و PR شاخهٔ جاری به `main` باید ثبت شوند. PR #56 روی شاخهٔ دیگر است و اصلاح آن با push به شاخهٔ دیگر انجام نمی‌شود.
 - [ ] قبل از merge، خلاصهٔ فایل‌های منتقل‌شده، تست‌ها، conflictهای حل‌شده و تصمیم دربارهٔ وابستگی‌های motion در PR ثبت شود؛ merge برای کاربر باقی می‌ماند.
 - [ ] پس از merge توسط کاربر، `main` و نتایج CI بررسی شود؛ شاخه‌های اضافی بدون دستور جداگانه حذف نشوند.
 
