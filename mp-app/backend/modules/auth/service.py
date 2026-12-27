@@ -45,10 +45,10 @@ def request_otp(db: Session, phone: str) -> dict:
     db.add(otp)
     db.commit()
     # ارسال واقعی پیامک در M13/M15 (provider) — خروجی dev فقط لاگ ساختاریافته است
-    from app.sms import get_sms_provider
+    from app.sms import get_sms_provider, send_otp
 
     provider = get_sms_provider()
-    sent = provider.send(phone, f"کد تایید MuscleParadise: {code}")
+    sent = send_otp(provider, phone, code, f"کد تایید MuscleParadise: {code}")
     if not sent:
         from app.errors import ApiError
 
@@ -252,11 +252,13 @@ def _deliver_phone_change_code(
     code: str,
     stage: str,
 ) -> dict:
-    from app.sms import get_sms_provider
+    from app.sms import get_sms_provider, send_otp
 
     provider = get_sms_provider()
     try:
-        sent = provider.send(phone, f"کد تغییر شماره برای تأیید {stage} MuscleParadise: {code}")
+        sent = send_otp(
+            provider, phone, code, f"کد تغییر شماره برای تأیید {stage} MuscleParadise: {code}"
+        )
     except Exception:
         sent = False
     if not sent:

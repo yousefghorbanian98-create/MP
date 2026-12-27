@@ -6,10 +6,15 @@
 
 from __future__ import annotations
 
+import http.client
+import json
 import logging
-from typing import Protocol
+import re
+import urllib.error
+import urllib.request
+from typing import Protocol, runtime_checkable
 
-from app.config import settings
+from app.config import api_ir_sms_base_url, settings
 
 log = logging.getLogger("mp.sms")
 
@@ -29,6 +34,18 @@ class SmsProvider(Protocol):
     name: str
 
     def send(self, phone: str, text: str) -> bool: ...
+
+
+@runtime_checkable
+class OtpSmsProvider(Protocol):
+    def send_otp(self, phone: str, code: str) -> bool: ...
+
+
+def send_otp(provider: SmsProvider, phone: str, code: str, text: str) -> bool:
+    """Use a dedicated OTP service when available; preserve generic provider behavior."""
+    if isinstance(provider, OtpSmsProvider):
+        return provider.send_otp(phone, code)
+    return provider.send(phone, text)
 
 
 class DevSmsProvider:
@@ -121,10 +138,117 @@ class KavenegarProvider:
             return False
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # Never forward the bearer token to a redirect target.
+        return None
+
+
+def _api_ir_open(request: urllib.request.Request, *, timeout: int):
+    return urllib.request.build_opener(_NoRedirect()).open(request, timeout=timeout)
+
+
+class ApiIrProvider:
+    """api.ir: dedicated OTP plus generic service SMS for Iranian mobiles."""
+
+    name = "api_ir"
+
+    @staticmethod
+    def _mobile(phone: str) -> str | None:
+        digits = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
+        normalized = phone.translate(digits)
+        if normalized.startswith("+98"):
+            normalized = "0" + normalized[3:]
+        elif normalized.startswith("0098"):
+            normalized = "0" + normalized[4:]
+        return normalized if re.fullmatch(r"09[0-9]{9}", normalized) else None
+
+    @staticmethod
+    def _post(endpoint: str, payload: dict[str, object]) -> object | None:
+        base = api_ir_sms_base_url(settings.sms_api_url)
+        if base is None:
+            log.error("[SMS-API.IR] API origin is not allowed")
+            return None
+        token = settings.sms_api_key.strip()
+        if not token or any(not 0x21 <= ord(char) <= 0x7E for char in token):
+            log.error("[SMS-API.IR] API key is missing or invalid")
+            return None
+        request = urllib.request.Request(  # noqa: S310 — HTTPS origin is allowlisted above  # nosec B310
+            f"{base}/api/sw1/{endpoint}",
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers={
+                "Accept": "application/json",
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        try:
+            with _api_ir_open(request, timeout=10) as response:
+                if not 200 <= response.status < 300:
+                    log.error("[SMS-API.IR] provider returned HTTP %s", response.status)
+                    return None
+                raw = response.read(65_537)
+                if len(raw) > 65_536:
+                    log.error("[SMS-API.IR] provider response is too large")
+                    return None
+                envelope = json.loads(raw)
+        except urllib.error.HTTPError as exc:
+            _log_provider_failure("[SMS-API.IR] provider returned HTTP %s", exc.code, exc=exc)
+            return None
+        except urllib.error.URLError as exc:
+            _log_provider_failure(
+                "[SMS-API.IR] network request failed (%s)", type(exc.reason).__name__, exc=exc
+            )
+            return None
+        except TimeoutError as exc:
+            _log_provider_failure("[SMS-API.IR] request timed out", exc=exc)
+            return None
+        except (http.client.HTTPException, OSError) as exc:
+            _log_provider_failure(
+                "[SMS-API.IR] network request failed (%s)", type(exc).__name__, exc=exc
+            )
+            return None
+        except (ValueError, RecursionError) as exc:
+            _log_provider_failure("[SMS-API.IR] invalid provider response", exc=exc)
+            return None
+        if not isinstance(envelope, dict) or envelope.get("success") is not True:
+            log.error("[SMS-API.IR] provider rejected request")
+            return None
+        return envelope.get("data")
+
+    def send_otp(self, phone: str, code: str) -> bool:
+        mobile = self._mobile(phone)
+        if mobile is None or not re.fullmatch(r"[0-9]{6}", code):
+            log.error("[SMS-API.IR] invalid Iranian mobile or OTP")
+            return False
+        # Official template 2 is the verification-code template; it does not need a sender line.
+        return self._post("SmsOTP", {"code": code, "mobile": mobile, "template": 2}) is True
+
+    def send(self, phone: str, text: str) -> bool:
+        mobile = self._mobile(phone)
+        if mobile is None or not text.strip():
+            log.error("[SMS-API.IR] invalid Iranian mobile or empty message")
+            return False
+        data = self._post("SendSms", {"message": text, "mobiles": [mobile]})
+        if data is True:
+            return True
+        if type(data) is int:
+            return data > 0
+        return (
+            isinstance(data, str)
+            and data.isascii()
+            and data.isdigit()
+            and any(digit != "0" for digit in data)
+        )
+
+
 _PROVIDERS: dict[str, type] = {
     "dev": DevSmsProvider,
     "webmagfa": WebMagfaProvider,
     "kavenegar": KavenegarProvider,
+    "api_ir": ApiIrProvider,
+    "api.ir": ApiIrProvider,
 }
 
 
