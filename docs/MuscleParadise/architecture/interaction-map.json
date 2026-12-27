@@ -321,6 +321,22 @@
           ]
         },
         {
+          "function": "fetchClassRoster",
+          "method": "GET",
+          "path": "/api/v1/classes/*/roster",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "coach",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
           "function": "bookClass",
           "method": "POST",
           "path": "/api/v1/classes/book",
@@ -354,6 +370,7 @@
         }
       ],
       "tests": [
+        "mp-app/studio/tests/classRoster.test.tsx",
         "mp-app/studio/tests/staffClassesGate.test.tsx"
       ]
     },
@@ -2589,5 +2606,5 @@
       "tests": []
     }
   ],
-  "contract_paths": 173
+  "contract_paths": 174
 }

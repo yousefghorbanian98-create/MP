@@ -6,8 +6,10 @@ import {
   bookClass,
   cancelClassBooking,
   fetchCheckinFeed,
+  fetchClassRoster,
   fetchClasses,
   type ClassBookingResult,
+  type ClassRoster,
 } from "../lib/api";
 import { useApi } from "../lib/useApi";
 import { fa } from "../lib/useApi";
@@ -25,9 +27,9 @@ import { errorMessage } from "../lib/errors";
  *     `capacity`/`confirmed`/`waitlisted`/`seats_left` می‌دهد
  *     (`modules/classes/service.py:198-211`). هیچ عددی در مرورگر ساخته یا
  *     جمع زده نمی‌شود.
- *  ۲. **فهرست نام‌دار رزروها endpoint ندارد.** `GAP:` هیچ مسیری رزروهای یک
- *     کلاس را با نام عضو برنمی‌گرداند؛ پس این صفحه «roster» جعلی نمی‌سازد و
- *     نبودش را صریح می‌نویسد.
+ *  ۲. **فهرست نام‌دار رزروها از `GET /classes/{class_id}/roster` می‌آید (F10-13).**
+ *     تا پیش از این endpoint، صفحه roster جعلی نمی‌ساخت؛ اکنون فقط با درخواست
+ *     کاربر و از پاسخ سرور (نام، وضعیت، ترتیب انتظار) نمایش داده می‌شود.
  *  ۳. **رزرو/لغو یک‌طرفه نیست.** `POST /classes/book|cancel` وضعیت را از سرور
  *     برمی‌گرداند (`confirmed` / `waitlisted` / `cancelled`) و همان نمایش داده
  *     می‌شود؛ سپس فهرست دوباره از سرور خوانده می‌شود (شمارش‌ها دستی +/- نمی‌شوند).
@@ -51,6 +53,32 @@ export function Classes() {
   const [busyClass, setBusyClass] = useState<number | null>(null);
   const [bookingResult, setBookingResult] = useState<{ classId: number; result: ClassBookingResult } | null>(null);
   const [bookingError, setBookingError] = useState<{ classId: number; message: string } | null>(null);
+
+  // ── فهرست نام‌دار رزروها/لیست انتظار (F10-13) ──
+  const [rosterClassId, setRosterClassId] = useState<number | null>(null);
+  const [roster, setRoster] = useState<ClassRoster | null>(null);
+  const [rosterLoading, setRosterLoading] = useState(false);
+  const [rosterError, setRosterError] = useState<string | null>(null);
+
+  async function toggleRoster(classId: number) {
+    if (rosterClassId === classId) {
+      setRosterClassId(null);
+      setRoster(null);
+      setRosterError(null);
+      return;
+    }
+    setRosterClassId(classId);
+    setRoster(null);
+    setRosterError(null);
+    setRosterLoading(true);
+    try {
+      setRoster(await fetchClassRoster(classId));
+    } catch (e) {
+      setRosterError(errorMessage(e));
+    } finally {
+      setRosterLoading(false);
+    }
+  }
 
   async function mutateBooking(classId: number, action: "book" | "cancel") {
     const id = Number(memberId.trim());
@@ -156,6 +184,13 @@ export function Classes() {
                     >
                       لغو
                     </Button>
+                    <Button
+                      size="small"
+                      onClick={() => void toggleRoster(c.id)}
+                      data-testid={`roster-${c.id}`}
+                    >
+                      {rosterClassId === c.id ? "بستن فهرست" : "فهرست رزروها"}
+                    </Button>
                   </div>
                   {bookingResult?.classId === c.id && (
                     <p
@@ -174,6 +209,48 @@ export function Classes() {
                       {bookingError.message}
                     </p>
                   )}
+                  {rosterClassId === c.id && (
+                    <div
+                      className="mt-2 rounded-md border border-stroke-subtle p-2 text-right"
+                      data-testid={`roster-panel-${c.id}`}
+                    >
+                      {rosterLoading && <p>در حال دریافت فهرست…</p>}
+                      {rosterError && (
+                        <p role="alert" className="text-danger">
+                          {rosterError}
+                        </p>
+                      )}
+                      {roster && (
+                        <>
+                          <p>
+                            فهرست رزروها از سرور: {fa(roster.confirmed_count)} تأییدشده ·{" "}
+                            {fa(roster.waitlisted_count)} در انتظار
+                          </p>
+                          {roster.confirmed.length > 0 && (
+                            <ul className="mt-1 space-y-0.5" data-testid={`roster-confirmed-${c.id}`}>
+                              {roster.confirmed.map((r) => (
+                                <li key={r.booking_id}>
+                                  {r.full_name || `عضو #${fa(r.member_id)}`} — تأییدشده
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          {roster.waitlisted.length > 0 && (
+                            <ol className="mt-1 space-y-0.5" data-testid={`roster-waitlist-${c.id}`}>
+                              {roster.waitlisted.map((r) => (
+                                <li key={r.booking_id}>
+                                  {r.full_name || `عضو #${fa(r.member_id)}`} — لیست انتظار
+                                </li>
+                              ))}
+                            </ol>
+                          )}
+                          {roster.confirmed.length === 0 && roster.waitlisted.length === 0 && (
+                            <p className="mt-1">هیچ رزرو فعالی برای این کلاس نیست.</p>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             );
@@ -182,8 +259,8 @@ export function Classes() {
         </StateView>
 
         <p className="border-t border-primary/10 px-5 py-3 text-xs text-ink-dim">
-          GAP: فهرست نام‌دار رزروهای هر کلاس endpoint ندارد (نه در `api/routes.json`، نه در
-          `modules/classes/router.py`) — این صفحه roster نمی‌سازد و شمارش‌ها را از سرور می‌خواند.
+          فهرست نام‌دار رزروها از `GET /classes/:class_id/roster` خوانده می‌شود؛ شمارش‌های این
+          صفحه همچنان از `GET /classes` می‌آید.
         </p>
       </motion.div>
 

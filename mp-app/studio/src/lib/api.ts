@@ -1444,6 +1444,36 @@ export function cancelClassBooking(classId: number, memberId: number, token = ge
   return postJson<ClassBookingResult>("/classes/cancel", { class_id: classId, member_id: memberId }, token);
 }
 
+// ── F10-13: فهرست نام‌دار رزروها و لیست انتظار یک کلاس ──
+
+export interface ClassRosterRow {
+  booking_id: number;
+  member_id: number;
+  full_name: string;
+  status: string;
+  booked_at: string | null;
+}
+
+export interface ClassRoster {
+  class_id: number;
+  name: string;
+  capacity: number;
+  confirmed_count: number;
+  waitlisted_count: number;
+  seats_left: number;
+  confirmed: ClassRosterRow[];
+  waitlisted: ClassRosterRow[];
+  rule_version: string;
+}
+
+export function fetchClassRoster(
+  classId: number,
+  token = getToken(),
+  signal?: AbortSignal,
+) {
+  return getJson<ClassRoster>(`/classes/${classId}/roster`, token, signal);
+}
+
 // ── MEM-10 / PWA-39 — QR حضور: توکن کوتاه‌عمر + تاریخچهٔ چک‌این خود عضو ──
 //
 // قرارداد (با grep -n): `modules/face_id/router.py:70-80` توکن امضاشده می‌دهد

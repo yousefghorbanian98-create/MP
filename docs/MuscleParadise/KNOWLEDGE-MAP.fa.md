@@ -6,7 +6,7 @@
 
 ## ۰) در یک نگاه
 
-در این مخزن: **۱۷۳ عملیات API** در **۱۵۱ مسیر**، **۱۸ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۷ دروازهٔ کیفیت** و **۳۴۴ فایل تست** (استودیو ۱۰۷ · کلاینت ۳۰ · بک‌اند ۲۰۷).
+در این مخزن: **۱۷۴ عملیات API** در **۱۵۲ مسیر**، **۱۸ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۷ دروازهٔ کیفیت** و **۳۴۶ فایل تست** (استودیو ۱۰۸ · کلاینت ۳۰ · بک‌اند ۲۰۸).
 
 ### مسیرهای پیشنهادی خواندن
 
@@ -37,7 +37,7 @@
 
 ## ۲) قرارداد API
 
-منبع: `mp-app/backend/api/routes.json` — ۱۷۳ عملیات در ۲۴ روتر. ستون «نگهبان» یعنی چه چیزی درخواست را رد می‌کند (پنهان‌کردن دکمه در UI امنیت نیست؛ لایهٔ واقعی همین است).
+منبع: `mp-app/backend/api/routes.json` — ۱۷۴ عملیات در ۲۴ روتر. ستون «نگهبان» یعنی چه چیزی درخواست را رد می‌کند (پنهان‌کردن دکمه در UI امنیت نیست؛ لایهٔ واقعی همین است).
 
 ### ۲-الف) گروه‌ها
 
@@ -50,7 +50,7 @@
 | `auth` | ۱۰ | [`mp-app/backend/modules/auth/router.py`](../../mp-app/backend/modules/auth/router.py) |
 | `axis-assessment` | ۴ | [`mp-app/backend/modules/axis_assessment/router.py`](../../mp-app/backend/modules/axis_assessment/router.py) |
 | `chat` | ۵ | [`mp-app/backend/modules/notification/chat_router.py`](../../mp-app/backend/modules/notification/chat_router.py) |
-| `classes` | ۴ | [`mp-app/backend/modules/classes/router.py`](../../mp-app/backend/modules/classes/router.py) |
+| `classes` | ۵ | [`mp-app/backend/modules/classes/router.py`](../../mp-app/backend/modules/classes/router.py) |
 | `expenses` | ۶ | [`mp-app/backend/modules/expenses/router.py`](../../mp-app/backend/modules/expenses/router.py) |
 | `face-id` | ۱۰ | [`mp-app/backend/modules/face_id/router.py`](../../mp-app/backend/modules/face_id/router.py) |
 | `health` | ۳ | [`mp-app/backend/api/v1/monitoring.py`](../../mp-app/backend/api/v1/monitoring.py) |
@@ -126,6 +126,7 @@
 | `POST` | `/api/v1/classes` | permission | coach, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/classes/book` | permission | member, coach, manager, admin, super_admin | ۱ |
 | `POST` | `/api/v1/classes/cancel` | permission | member, coach, manager, admin, super_admin | ۱ |
+| `GET` | `/api/v1/classes/{class_id}/roster` | permission | coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `GET` | `/api/v1/expenses` | grant:finance.read, permission | manager, admin, super_admin | ۱ |
 | `POST` | `/api/v1/expenses` | grant:finance.write, permission | manager, admin, super_admin | ۱ |
 | `DELETE` | `/api/v1/expenses/{expense_id}` | grant:finance.write, permission | manager, admin, super_admin | ۰ (بدون سطح UI) |
@@ -257,7 +258,7 @@
 | [Assessment](#surf-studio-page-assessment) | `Assessment.tsx` | ۵ | ۸ | ۵ | ۱ |
 | [Chat](#surf-studio-page-chat) | `Chat.tsx` | ۶ | ۸ | ۴ | ۱ |
 | [CheckIn](#surf-studio-page-checkin) | `CheckIn.tsx` | ۶ | ۶ | ۲ | ۲ |
-| [Classes](#surf-studio-page-classes) | `Classes.tsx` | ۵ | ۳ | ۳ | ۱ |
+| [Classes](#surf-studio-page-classes) | `Classes.tsx` | ۵ | ۳ | ۴ | ۲ |
 | [ControlCenter](#surf-studio-page-controlcenter) | `ControlCenter.tsx` | ۰ | ۹ | ۱۲ | ۱ |
 | [Dashboard](#surf-studio-page-dashboard) | `Dashboard.tsx` | ۶ | ۶ | ۵ | ۱ |
 | [Expenses](#surf-studio-page-expenses) | `Expenses.tsx` | ۳ | ۱۱ | ۴ | ۳ |
@@ -353,10 +354,11 @@
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
 | `GET` | `/api/v1/admin/checkins` | permission | coach, reception, manager, admin, super_admin |
+| `GET` | `/api/v1/classes/*/roster` | permission | coach, reception, manager, admin, super_admin |
 | `POST` | `/api/v1/classes/book` | permission | member, coach, manager, admin, super_admin |
 | `POST` | `/api/v1/classes/cancel` | permission | member, coach, manager, admin, super_admin |
 
-- تست‌ها: [`staffClassesGate.test.tsx`](../../mp-app/studio/tests/staffClassesGate.test.tsx)
+- تست‌ها: [`classRoster.test.tsx`](../../mp-app/studio/tests/classRoster.test.tsx) · [`staffClassesGate.test.tsx`](../../mp-app/studio/tests/staffClassesGate.test.tsx)
 
 <a id="surf-studio-page-controlcenter"></a>
 
@@ -926,7 +928,7 @@
   - `client-feature:progress` ← `mp-app/client/lib/features/progress`
   - `client-feature:shell` ← `mp-app/client/lib/features/shell`
   - `client-feature:core` ← `mp-app/client/lib/core`
-- endpointِ بدون سطح UI (فقط API/سیستم): **۱۰۵**
+- endpointِ بدون سطح UI (فقط API/سیستم): **۱۰۶**
   - `GET /api/v1/admin/flags`
   - `GET /api/v1/admin/flags/{key}`
   - `DELETE /api/v1/admin/permissions/{grant_id}`
@@ -947,6 +949,6 @@
   - `POST /api/v1/chat/conversations/{conversation_id}/messages`
   - `POST /api/v1/chat/conversations/{conversation_id}/read`
   - `POST /api/v1/classes`
-  - … و ۸۵ مورد دیگر
+  - … و ۸۶ مورد دیگر
 
 > این فهرست «بدهی» نیست؛ صورت‌حساب است. هر مورد یا دلیل دارد، یا کار است.

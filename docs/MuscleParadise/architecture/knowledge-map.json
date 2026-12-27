@@ -1,13 +1,13 @@
 {
   "counts": {
     "client_features": 18,
-    "contract_paths": 151,
+    "contract_paths": 152,
     "gates": 57,
     "modules": 24,
-    "operations": 173,
+    "operations": 174,
     "studio_pages": 18,
     "tables": 65,
-    "test_files": 344
+    "test_files": 346
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
@@ -95,6 +95,9 @@
     ],
     "GET /api/v1/classes": [
       "client-feature:core"
+    ],
+    "GET /api/v1/classes/*/roster": [
+      "studio-page:Classes"
     ],
     "GET /api/v1/expenses": [
       "studio-page:Expenses"
@@ -2113,6 +2116,33 @@
       "scopes": [
         "owner_scope"
       ],
+      "tags": [
+        "classes"
+      ]
+    },
+    {
+      "always_roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "anonymous": "never",
+      "guards": [
+        "permission"
+      ],
+      "method": "GET",
+      "operationId": "roster_api_v1_classes__class_id__roster_get",
+      "path": "/api/v1/classes/{class_id}/roster",
+      "roles": [
+        "coach",
+        "reception",
+        "manager",
+        "admin",
+        "super_admin"
+      ],
+      "scopes": [],
       "tags": [
         "classes"
       ]
@@ -5547,6 +5577,22 @@
           ]
         },
         {
+          "function": "fetchClassRoster",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/classes/*/roster",
+          "roles": [
+            "coach",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
           "function": "bookClass",
           "guards": [
             "permission"
@@ -5591,6 +5637,7 @@
         "reception"
       ],
       "tests": [
+        "mp-app/studio/tests/classRoster.test.tsx",
         "mp-app/studio/tests/staffClassesGate.test.tsx"
       ],
       "why": "ظرفیت و رزرو کلاس دادهٔ عملیاتی کارکنان است؛ نقش member به اپ عضو هدایت می‌شود"
@@ -8265,7 +8312,7 @@
     "auth": 10,
     "axis-assessment": 4,
     "chat": 5,
-    "classes": 4,
+    "classes": 5,
     "expenses": 6,
     "face-id": 10,
     "health": 3,
@@ -8320,8 +8367,8 @@
     "چهره و چک‌این": "mp-app/backend/app/main.py"
   },
   "tests": {
-    "backend": 207,
+    "backend": 208,
     "client": 30,
-    "studio": 107
+    "studio": 108
   }
 }

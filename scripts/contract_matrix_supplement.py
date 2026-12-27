@@ -54,6 +54,8 @@ ENDPOINTS: tuple[tuple[str, str], ...] = (
     ("GET", "/api/v1/payments/finance/anomalies"),
     ("GET", "/api/v1/members/duplicates"),
     ("POST", "/api/v1/members/merge"),
+    # F10-13
+    ("GET", "/api/v1/classes/{class_id}/roster"),
 )
 
 # نقش‌هایی که برای «اثبات رد شدن» صدا زده می‌شوند؛ `None` = بدون توکن.

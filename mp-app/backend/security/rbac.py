@@ -137,6 +137,8 @@ POLICIES: list[tuple[str, str, str]] = [
     ("coach", "/api/v1/classes", "POST"),
     ("coach", "/api/v1/classes/book", "POST"),
     ("coach", "/api/v1/classes/cancel", "POST"),
+    # F10-13 — فهرست نام‌دار رزروها/لیست انتظار: فقط کارکنان؛ عضو نه.
+    ("coach", "/api/v1/classes/*", "GET"),
     ("coach", "/api/v1/reports/*", "*"),
     # M45: دادهٔ واقعی استودیو — حضور و خلاصهٔ اعضا برای مربی/مدیر/پذیرش/مالک
     ("coach", "/api/v1/admin/attendance", "GET"),
@@ -162,6 +164,7 @@ POLICIES: list[tuple[str, str, str]] = [
     ("coach", "/api/v1/notifications/*", "*"),
     # پذیرش: ثبت‌نام/پرداخت/چک‌این
     ("reception", "/api/v1/classes", "GET"),
+    ("reception", "/api/v1/classes/*", "GET"),
     ("reception", "/api/v1/members", "GET"),
     ("reception", "/api/v1/members", "POST"),
     ("reception", "/api/v1/members/*", "*"),

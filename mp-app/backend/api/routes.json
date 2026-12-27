@@ -49,6 +49,7 @@
   "/api/v1/classes",
   "/api/v1/classes/book",
   "/api/v1/classes/cancel",
+  "/api/v1/classes/{class_id}/roster",
   "/api/v1/expenses",
   "/api/v1/expenses/{expense_id}",
   "/api/v1/expenses/{expense_id}/receipt",
@@ -1511,6 +1512,33 @@
     "super_admin"
    ],
    "always_roles": [],
+   "anonymous": "never"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/classes/{class_id}/roster",
+   "operationId": "roster_api_v1_classes__class_id__roster_get",
+   "tags": [
+    "classes"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
    "anonymous": "never"
   },
   {

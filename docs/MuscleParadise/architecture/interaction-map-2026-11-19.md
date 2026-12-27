@@ -16,10 +16,10 @@ python3 scripts/interaction_map.py --check
 
 | سنجه | مقدار |
 |---|---|
-| مسیر قرارداد API | 173 |
+| مسیر قرارداد API | 174 |
 | صفحهٔ استودیو | 18 |
 | ویژگی کلاینت | 18 |
-| endpoint یکتای استفاده‌شده | 103 |
+| endpoint یکتای استفاده‌شده | 104 |
 | سطح بی‌تست | 5 |
 
 ## گپ‌های قرارداد
@@ -92,10 +92,11 @@ python3 scripts/interaction_map.py --check
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
 | GET | `/api/v1/admin/checkins` | permission | coach, reception, manager, admin, super_admin | بله |
+| GET | `/api/v1/classes/*/roster` | permission | coach, reception, manager, admin, super_admin | بله |
 | POST | `/api/v1/classes/book` | permission | member, coach, manager, admin, super_admin | بله |
 | POST | `/api/v1/classes/cancel` | permission | member, coach, manager, admin, super_admin | بله |
 
-تست: `mp-app/studio/tests/staffClassesGate.test.tsx`
+تست: `mp-app/studio/tests/classRoster.test.tsx`، `mp-app/studio/tests/staffClassesGate.test.tsx`
 
 ### ControlCenter
 
@@ -335,12 +336,12 @@ python3 scripts/interaction_map.py --check
 
 | نقش | تعداد endpoint | نمونهٔ سطح‌ها |
 |---|---|---|
-| admin | 108 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
-| coach | 77 | Assessment، Chat، CheckIn، Classes، Dashboard، History |
-| manager | 108 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| admin | 109 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| coach | 78 | Assessment، Chat، CheckIn، Classes، Dashboard، History |
+| manager | 109 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 | member | 73 | Assessment، Chat، CheckIn، Classes، Finance، MemberAccount |
-| reception | 52 | Assessment، CheckIn، Classes، Dashboard، Finance، History |
-| super_admin | 124 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| reception | 53 | Assessment، CheckIn، Classes، Dashboard، Finance، History |
+| super_admin | 125 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 
 ## محدودیت صریح
 

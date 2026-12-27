@@ -5,6 +5,8 @@
 > **منبع واحد وضعیت و صف کار:** [PROJECT-TRUTH.md](PROJECT-TRUTH.md). این فایل فقط خلاصهٔ عملیاتی نشست است.
 > تاریخ: ۲۰۲۶-۱۲-۲۷ · شاخهٔ کاری: `freebuff/c97621d2232973110ae83d6c` (PR #56 باز)
 
+- **F10-13 نمرهٔ ریزش + فهرست لیست انتظار (۲۰۲۶-۱۲-۲۷):** نمرهٔ ریزش (`engine/churn_risk.py` + `GET /admin/analytics/churn-risk` + پنل تحلیل‌ها) و ارتقای خودکار لیست انتظار از قبل بودند. `GET /classes/{class_id}/roster` (coach/reception/manager/admin/super_admin، عضو ۴۰۳) اضافه شد: فهرست نامدار confirmed و waitlisted به ترتیب زمان + شمارش/جای خالی از DB. UI: دکمهٔ «فهرست رزروها» در صفحهٔ کلاس‌ها. تست‌ها: `test_f10_13_class_roster.py` (۲ passed) و `tests/classRoster.test.tsx` (۱ passed). UI در مرورگر واقعی دیده نشد.
+
 - **F10-12 کارت‌های «نیازمند توجه» + پیکرسنجی (۲۰۲۶-۱۲-۲۷):** `modules/admin/attention.py` + `GET /admin/attention` (چهار کارت از رکورد واقعی DB: اشتراک نزدیک انقضا تا ۷ روز، فیش `in_review`، پرداخت `pending`، عضو بدون اشتراک؛ coach/reception مجاز، member ۴۰۳). UI: `components/AttentionPanel.tsx` در داشبورد (فقط نقش‌هایی که صفحهٔ اعضا را می‌بینند). پیکرسنجی: `Jp7EntryPanel` → `POST /assessments/jp7` (فقط coach/manager/admin/super_admin؛ سرور member/reception را ۴۰۳ می‌کند) و `SegmentalPanel` با prop `canEntry` فرم ثبت محیط را برای عضو پنهان می‌کند. `routes.json` بازتولید شد (۱۵۱ مسیر / ۱۷۳ عملیات)؛ `SetupChecklist` مقاوم شد به پاسخ ناقص. تست‌ها: `test_f10_12_attention_anthropometry.py` (۳ passed) و `tests/attentionPanel.test.tsx` (۴ passed). UI در مرورگر واقعی دیده نشد.
 
 - **F10-09 تشخیص/ادغام عضو تکراری (۲۰۲۶-۱۲-۲۷):** `modules/membership/dedupe.py` + `GET /members/duplicates` (گروه‌بندی نام نرمال‌شدهٔ فارسی/عربی + جنسیت، شمارش پرداخت/حضور/اشتراک، پیشنهاد عضو اصلی) و `POST /members/merge` (فقط manager/admin/super_admin؛ انتقال همهٔ جدول‌های وابسته به `member_id`، حل تعارض یکتای رزرو کلاس/قالب چهره/کلید idempotency پرداخت، حذف کاربر تکراری با انتقال ارجاع‌های کاربر، حذف عضو تکراری، `AuditLog` با `member_merge`؛ تراکنش واحد). DENIES در `security/rbac.py` برای member روی duplicates/merge و coach/reception روی merge. UI: `components/DuplicateMembersPanel.tsx` در انتهای `pages/Members.tsx`. تست‌ها: `tests/integration/test_f10_09_member_dedupe.py` (۵ passed) و `tests/memberDedupe.test.tsx` (۲ passed)؛ `apiCoverage` سبز. `routes.json` بازتولید شد (۱۵۰ مسیر / ۱۷۲ عملیات) و knowledge_map/interaction_map بازتولید شدند. UI در مرورگر واقعی دیده نشد. پیش‌تر در همین شاخه: F10-04/F10-07/F10-10 (کامیت `3ff31215`).
@@ -52,7 +54,7 @@ cd mp-app/studio && npx vitest run tests/{rawPaletteGate,brandGate,visualBaselin
 
 ## اقدام بعدی
 
-1. صف کامل ۳۳ قلمی در `PROJECT-TRUTH.md` §۹ را اجرا کن (پس از گرفتن تصمیم‌های باز از مالک): PR #56، mypy، F10-01/04/06/07/09/10/12/13/14-16/17/18/20، سطح ۳ release/infra، سطح ۴ تصمیم‌ها، سطح ۵ debt/audit، سطح ۶ شواهد. قلم بعدی طبق ترتیب §۹: **F10-13** (نمرهٔ ریزش + لیست انتظار).
+1. صف کامل ۳۳ قلمی در `PROJECT-TRUTH.md` §۹ را اجرا کن (پس از گرفتن تصمیم‌های باز از مالک): PR #56، mypy، F10-01/04/06/07/09/10/12/13/14-16/17/18/20، سطح ۳ release/infra، سطح ۴ تصمیم‌ها، سطح ۵ debt/audit، سطح ۶ شواهد. قلم بعدی طبق ترتیب §۹: **F10-14/15/16** (قفل حساب کارکنان، SMS، چک/قسط — تصمیم WC-005).
 2. فایل‌های untracked (`evidence/audit-2026-12-22-perf/`، `evidence/audit-2026-12-22-uxcheck/`، `mp-app/studio/preview-member-home.png`، `verify-screens/`) را stage نکن.
 3. هر نشست را با `python3 scripts/tool_usage_gate.py` و `python3 scripts/quality/tool_sweep.py` شروع و تمام کن؛ پس از هر تغییر مستندات `docs_gate`، `assemble_project_guide --check`، `knowledge_map --check` و `interaction_map --check` را بزن.
 
