@@ -1,17 +1,17 @@
 {
   "meta": {
     "kind": "member",
-    "sha": "61b0529f49ea4460dcee36cba432382f6f1c6804",
-    "branch": "main",
+    "sha": "94cdb675cbc34cdc3143bb773b215f880ec2597e",
+    "branch": "arena/f28af0aa-mp",
     "tracked_dirty": false,
-    "untracked": 4,
+    "untracked": 44,
     "sources": {
       "backend/api/routes.json": "sha256_b64:-4-lwdwrX6mqO17SLGaxpl2n0TWmnDODZJB8hbe0lKI",
       "backend/security/rbac.py": "sha256_b64:rSYoSFw1_RMdBlz0PR6Xgb77XQbCFf24UQxGxAh7SAc",
-      "studio/src/lib/roleNav.ts": "sha256_b64:NxY9Z5xOw8RBEVwl-gQRUHXjXst3AaCbKPjd7pEqaJ8",
-      "studio/src/lib/api.ts": "sha256_b64:rxWoaq_kFKldpzXPSRNLGG4KKmFVWqLX2Jn1kPZM9yo",
+      "studio/src/lib/roleNav.ts": "sha256_b64:pvWAdIr5CjST0Q20ftb81gORS85AnRhWgU_gE-SCmA4",
+      "studio/src/lib/api.ts": "sha256_b64:2yOFUN8XWPaDp4C766SlrnGF4JE49me3fB14wQFi3aA",
       "studio/src/lib/adminApi.ts": "sha256_b64:IXnXj9HhJgWIhm4o5ioti95CNLpB67r-fmAOI6qCKpY",
-      "studio/src/lib/navigation.ts": "sha256_b64:w2N_abs9EsTYrfSyAYYGhlYggaqlRwz4SotWt4hU7Ls"
+      "studio/src/lib/navigation.ts": "sha256_b64:abS_DTaaBLRCjtPKbsEOgujspXmAgecxQv_oW71N8DA"
     },
     "site_kinds": {
       "template-base": 34,
@@ -20,8 +20,8 @@
     },
     "dynamic_sites": 0,
     "status_counts": {
-      "PARTIAL_REVIEW": 15,
-      "GAP": 2
+      "PARTIAL_REVIEW": 16,
+      "GAP": 1
     },
     "role_aliases_resolved": {
       "dashboard": [
@@ -83,6 +83,12 @@
         "coach",
         "reception"
       ],
+      "payments": [
+        "super_admin",
+        "admin",
+        "manager",
+        "reception"
+      ],
       "finance": [
         "super_admin",
         "admin",
@@ -135,7 +141,9 @@
       "roles": null,
       "apis_used": [
         "/api/v1/assessments/jp7",
+        "/api/v1/assessments/jp7/member/{member_id}/trend",
         "/api/v1/assessments/limb",
+        "/api/v1/assessments/limb/member/{member_id}/report",
         "/api/v1/assessments/{assessment_id}"
       ],
       "apis_total": 7,
@@ -143,12 +151,12 @@
         "api.ts"
       ],
       "tests": [
+        "memberJp7Trend.test.tsx",
         "test_api_contract.py",
         "test_battle.py",
         "test_e2e_adaptive_loop.py",
         "test_e2e_dataflow.py",
-        "test_f10_12_attention_anthropometry.py",
-        "test_m54_segmental.py"
+        "test_f10_12_attention_anthropometry.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -197,20 +205,23 @@
       "roles": null,
       "apis_used": [
         "/api/v1/assessments/jp7",
+        "/api/v1/assessments/jp7/member/{member_id}/trend",
         "/api/v1/assessments/limb",
-        "/api/v1/assessments/{assessment_id}"
+        "/api/v1/assessments/limb/member/{member_id}/report",
+        "/api/v1/assessments/{assessment_id}",
+        "/api/v1/nutrition/member/{member_id}/adaptive"
       ],
       "apis_total": 8,
       "consumers": [
         "api.ts"
       ],
       "tests": [
+        "memberJp7Trend.test.tsx",
         "test_api_contract.py",
         "test_battle.py",
         "test_e2e_adaptive_loop.py",
         "test_e2e_dataflow.py",
-        "test_f10_12_attention_anthropometry.py",
-        "test_m54_segmental.py"
+        "test_f10_12_attention_anthropometry.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -232,7 +243,9 @@
         "member"
       ],
       "apis_used": [
-        "/api/v1/chat/conversations"
+        "/api/v1/chat/conversations",
+        "/api/v1/chat/conversations/{conversation_id}/messages",
+        "/api/v1/chat/conversations/{conversation_id}/read"
       ],
       "apis_total": 3,
       "consumers": [
@@ -242,7 +255,8 @@
         "a11y.test.tsx",
         "memberChatGate.test.tsx",
         "test_e2e_adaptive_loop.py",
-        "test_m51_chat.py"
+        "test_m51_chat.py",
+        "test_unhandled_errors.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -302,7 +316,8 @@
       "apis_used": [
         "/api/v1/classes",
         "/api/v1/classes/book",
-        "/api/v1/classes/cancel"
+        "/api/v1/classes/cancel",
+        "/api/v1/classes/{class_id}/roster"
       ],
       "apis_total": 4,
       "consumers": [
@@ -314,8 +329,8 @@
         "a11yRatchetGate.test.tsx",
         "apiCoverage.test.ts",
         "authFlow.test.tsx",
-        "memberClasses.test.tsx",
-        "staffClassesGate.test.tsx"
+        "classRoster.test.tsx",
+        "memberClasses.test.tsx"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -332,8 +347,12 @@
       "roles": null,
       "apis_used": [
         "/api/v1/programs",
+        "/api/v1/programs/member/{member_id}",
+        "/api/v1/programs/member/{member_id}/readiness",
+        "/api/v1/programs/member/{member_id}/volume",
         "/api/v1/programs/sync/set-feedback",
-        "/api/v1/programs/{program_id}"
+        "/api/v1/programs/{program_id}/approve",
+        "/api/v1/programs/{program_id}/reject"
       ],
       "apis_total": 10,
       "consumers": [
@@ -342,11 +361,11 @@
       ],
       "tests": [
         "apiCoverage.test.ts",
+        "authFlow.test.tsx",
         "locustfile_full.py",
-        "offlineCacheWiring.test.tsx",
-        "offlineScopeGate.test.ts",
-        "setFeedback.test.tsx",
-        "test_axis_assessment_api.py"
+        "memberAccountPage.test.tsx",
+        "memberTodayProgram.test.tsx",
+        "offlineCacheWiring.test.tsx"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -361,7 +380,13 @@
       "roles": null,
       "apis_used": [
         "/api/v1/members/me",
-        "/api/v1/members/me/checkins"
+        "/api/v1/members/me/checkins",
+        "/api/v1/members/memberships",
+        "/api/v1/members/merge",
+        "/api/v1/notifications/member/{member_id}",
+        "/api/v1/programs/member/{member_id}",
+        "/api/v1/programs/member/{member_id}/readiness",
+        "/api/v1/programs/member/{member_id}/volume"
       ],
       "apis_total": 12,
       "consumers": [
@@ -373,9 +398,9 @@
         "a11y.test.tsx",
         "a11yRatchetGate.test.tsx",
         "api.test.ts",
+        "apiCoverage.test.ts",
         "authFlow.test.tsx",
-        "liveContractMember.test.ts",
-        "liveContractPhoneChange.test.ts"
+        "financeAccess.test.tsx"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -405,7 +430,9 @@
       "route": null,
       "roles": null,
       "apis_used": [
-        "/api/v1/notifications"
+        "/api/v1/notifications/member/{member_id}",
+        "/api/v1/notifications/reminders/member/{member_id}",
+        "/api/v1/notifications/{notification_id}/read"
       ],
       "apis_total": 4,
       "consumers": [
@@ -414,8 +441,10 @@
       "tests": [
         "apiCoverage.test.ts",
         "memberInbox.test.tsx",
-        "test_api_contract.py",
-        "test_m75_notifications.py"
+        "test_e2e_adaptive_loop.py",
+        "test_m55_reminders.py",
+        "test_m75_notifications.py",
+        "test_phase6_card_to_card.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -437,7 +466,11 @@
       ],
       "apis_used": [
         "/api/v1/nutrition/food-logs",
+        "/api/v1/nutrition/food-logs/member/{member_id}/daily",
         "/api/v1/nutrition/foods",
+        "/api/v1/nutrition/member/{member_id}/adaptive",
+        "/api/v1/nutrition/plans/member/{member_id}",
+        "/api/v1/nutrition/plans/{plan_id}/approve",
         "/api/v1/nutrition/weight-logs"
       ],
       "apis_total": 8,
@@ -445,11 +478,12 @@
         "api.ts"
       ],
       "tests": [
+        "apiCoverage.test.ts",
+        "memberNutrition.test.tsx",
         "test_e2e_adaptive_loop.py",
         "test_m49_adaptive_nutrition.py",
         "test_m49_food_logging.py",
-        "test_m78_adaptive_nutrition_client.py",
-        "test_rbac.py"
+        "test_m78_adaptive_nutrition_client.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -468,7 +502,9 @@
         "/api/v1/auth/phone-change/request",
         "/api/v1/auth/phone-change/verify-old",
         "/api/v1/members/me",
-        "/api/v1/members/me/checkins"
+        "/api/v1/members/me/checkins",
+        "/api/v1/members/memberships",
+        "/api/v1/members/merge"
       ],
       "apis_total": 11,
       "consumers": [
@@ -481,9 +517,9 @@
         "a11y.test.tsx",
         "a11yRatchetGate.test.tsx",
         "api.test.ts",
+        "apiCoverage.test.ts",
         "authFlow.test.tsx",
-        "liveContractMember.test.ts",
-        "liveContractPhoneChange.test.ts"
+        "financeAccess.test.tsx"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -498,7 +534,9 @@
       "roles": null,
       "apis_used": [
         "/api/v1/assessments/jp7",
+        "/api/v1/assessments/jp7/member/{member_id}/trend",
         "/api/v1/assessments/limb",
+        "/api/v1/assessments/limb/member/{member_id}/report",
         "/api/v1/assessments/{assessment_id}"
       ],
       "apis_total": 7,
@@ -506,12 +544,12 @@
         "api.ts"
       ],
       "tests": [
+        "memberJp7Trend.test.tsx",
         "test_api_contract.py",
         "test_battle.py",
         "test_e2e_adaptive_loop.py",
         "test_e2e_dataflow.py",
-        "test_f10_12_attention_anthropometry.py",
-        "test_m54_segmental.py"
+        "test_f10_12_attention_anthropometry.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -573,8 +611,8 @@
         "/api/v1/shop/change-requests",
         "/api/v1/shop/gateways",
         "/api/v1/shop/orders",
+        "/api/v1/shop/orders/{order_id}/receipt",
         "/api/v1/shop/prices",
-        "/api/v1/shop/products",
         "/api/v1/shop/status"
       ],
       "apis_total": 15,
@@ -603,13 +641,27 @@
       ],
       "route": null,
       "roles": null,
-      "apis_used": [],
+      "apis_used": [
+        "/api/v1/nutrition/member/{member_id}/adaptive",
+        "/api/v1/programs/member/{member_id}",
+        "/api/v1/programs/member/{member_id}/readiness",
+        "/api/v1/programs/member/{member_id}/volume"
+      ],
       "apis_total": 4,
-      "consumers": [],
-      "tests": [],
+      "consumers": [
+        "api.ts"
+      ],
+      "tests": [
+        "authFlow.test.tsx",
+        "locustfile_full.py",
+        "memberAccountPage.test.tsx",
+        "memberTodayProgram.test.tsx",
+        "offlineCacheWiring.test.tsx",
+        "setFeedback.test.tsx"
+      ],
       "uncovered_dynamic": [],
-      "status": "GAP",
-      "reason": "هیچ call-site استاتیکی برای مسیرهای این دامنه نیست"
+      "status": "PARTIAL_REVIEW",
+      "reason": "route/نقش + call-site + اشارهٔ تستی پیدا شد؛ مجوز با تست منفی اثبات نشده و اجرای تست در این اجرا انجام نشده"
     },
     {
       "key": "wallet",
@@ -620,12 +672,25 @@
       "route": null,
       "roles": null,
       "apis_used": [
+        "/api/v1/members/memberships",
         "/api/v1/payments",
         "/api/v1/payments/coupons",
         "/api/v1/payments/finance/anomalies",
         "/api/v1/payments/finance/commission",
         "/api/v1/payments/finance/export.csv",
-        "/api/v1/payments/finance/summary"
+        "/api/v1/payments/finance/summary",
+        "/api/v1/payments/invoice/{member_id}",
+        "/api/v1/payments/ledger/{member_id}",
+        "/api/v1/payments/wallet/{member_id}",
+        "/api/v1/payments/{payment_id}/approve",
+        "/api/v1/payments/{payment_id}/callback",
+        "/api/v1/payments/{payment_id}/fail",
+        "/api/v1/payments/{payment_id}/gateway-return",
+        "/api/v1/payments/{payment_id}/receipt",
+        "/api/v1/payments/{payment_id}/refund",
+        "/api/v1/payments/{payment_id}/reject",
+        "/api/v1/payments/{payment_id}/start",
+        "/api/v1/payments/{payment_id}/verify"
       ],
       "apis_total": 26,
       "consumers": [
@@ -633,11 +698,11 @@
       ],
       "tests": [
         "a11yKeyboardGate.test.tsx",
+        "apiCoverage.test.ts",
+        "financeAccess.test.tsx",
         "locustfile_full.py",
         "memberPayments.test.tsx",
-        "paymentPanel.test.tsx",
-        "receiptQueue.test.tsx",
-        "receiptReviewGate.test.tsx"
+        "memberWallet.test.tsx"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
