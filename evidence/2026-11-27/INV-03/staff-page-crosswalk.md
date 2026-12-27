@@ -4,7 +4,7 @@
 > رفع می‌کند (تمپلیت `${base}`, alias نقش‌ها, مسیرهای پویا) — طبق یافته‌های
 > `review.md` خودِ اجرای قبلی. هیچ ردیفی CURRENT نمی‌شود.
 
-- SHA: `5d4ae324572092300477b537e1e524fce984388d` · branch: `arena/f28af0aa-mp` · tracked-dirty: `False` · untracked: `44`
+- SHA: `1ed7061355a92edccbf5a4d337df4db3ca20a0b7` · branch: `arena/f28af0aa-mp` · tracked-dirty: `False` · untracked: `44`
 - `backend/api/routes.json` → `sha256_b64:-4-lwdwrX6mqO17SLGaxpl2n0TWmnDODZJB8hbe0lKI`
 - `backend/security/rbac.py` → `sha256_b64:rSYoSFw1_RMdBlz0PR6Xgb77XQbCFf24UQxGxAh7SAc`
 - `studio/src/lib/roleNav.ts` → `sha256_b64:pvWAdIr5CjST0Q20ftb81gORS85AnRhWgU_gE-SCmA4`
@@ -25,19 +25,19 @@
 | # | کلید | فایل | route | نقش‌ها (alias حل‌شده) | API مصرف‌شده/کل | call-site | پویای پوشش‌داده‌نشده | اشارهٔ تستی | وضعیت |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `dashboard` | 1 فایل | `/staff/dashboard` | super_admin, admin, manager, coach, reception, member | 3 / 4 | `api.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`api.test.ts`<br>`authFlow.test.tsx` | **PARTIAL_REVIEW** |
-| 2 | `members` | 1 فایل | `/staff/members` | super_admin, admin, manager, coach, reception | 8 / 13 | `AuthContext.tsx`<br>`api.ts`<br>`offlinePolicy.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`api.test.ts`<br>`apiCoverage.test.ts` | **PARTIAL_REVIEW** |
+| 2 | `members` | 1 فایل | `/staff/members` | super_admin, admin, manager, coach, reception | 6 / 13 | `AuthContext.tsx`<br>`api.ts`<br>`offlinePolicy.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`api.test.ts`<br>`authFlow.test.tsx` | **PARTIAL_REVIEW** |
 | 3 | `programs` | 1 فایل | `/staff/programs` | super_admin, admin, manager, coach, member | 7 / 10 | `api.ts`<br>`offlinePolicy.ts` | — | `apiCoverage.test.ts`<br>`authFlow.test.tsx`<br>`locustfile_full.py`<br>`memberAccountPage.test.tsx` | **PARTIAL_REVIEW** |
-| 4 | `nutrition` | 1 فایل | `/staff/nutrition` | super_admin, admin, manager, coach, member | 7 / 9 | `api.ts` | — | `apiCoverage.test.ts`<br>`memberNutrition.test.tsx`<br>`test_e2e_adaptive_loop.py`<br>`test_m49_adaptive_nutrition.py` | **PARTIAL_REVIEW** |
-| 5 | `assessment` | 1 فایل | `/staff/assessment` | super_admin, admin, manager, coach, member | 6 / 8 | `api.ts` | — | `memberJp7Trend.test.tsx`<br>`test_ai_kpis.py`<br>`test_api_contract.py`<br>`test_battle.py` | **PARTIAL_REVIEW** |
+| 4 | `nutrition` | 1 فایل | `/staff/nutrition` | super_admin, admin, manager, coach, member | 6 / 9 | `api.ts` | — | `memberNutrition.test.tsx`<br>`test_e2e_adaptive_loop.py`<br>`test_m49_adaptive_nutrition.py`<br>`test_m49_food_logging.py` | **PARTIAL_REVIEW** |
+| 5 | `assessment` | 1 فایل | `/staff/assessment` | super_admin, admin, manager, coach, member | 5 / 8 | `api.ts` | — | `memberJp7Trend.test.tsx`<br>`test_ai_kpis.py`<br>`test_api_contract.py`<br>`test_battle.py` | **PARTIAL_REVIEW** |
 | 6 | `chat` | 1 فایل | `/staff/chat` | super_admin, admin, manager, coach, reception, member | 3 / 3 | `api.ts` | — | `a11y.test.tsx`<br>`memberChatGate.test.tsx`<br>`test_e2e_adaptive_loop.py`<br>`test_m51_chat.py` | **PARTIAL_REVIEW** |
 | 7 | `checkin` | 1 فایل | `/staff/checkin` | super_admin, admin, manager, coach, reception, member | 3 / 11 | `api.ts` | — | `a11y.test.tsx`<br>`locustfile_full.py`<br>`memberCheckin.test.tsx`<br>`staffClassesGate.test.tsx` | **PARTIAL_REVIEW** |
 | 8 | `classes` | 1 فایل | `/staff/classes` | super_admin, admin, manager, coach, reception | 5 / 5 | `ScheduleTimeline.tsx`<br>`api.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`apiCoverage.test.ts`<br>`authFlow.test.tsx` | **PARTIAL_REVIEW** |
-| 9 | `payments` | 1 فایل | `/staff/payments` | super_admin, admin, manager, reception | 18 / 22 | `api.ts` | — | `a11yKeyboardGate.test.tsx`<br>`apiCoverage.test.ts`<br>`financeAccess.test.tsx`<br>`locustfile_full.py` | **PARTIAL_REVIEW** |
-| 10 | `finance` | 1 فایل | `/staff/finance` | super_admin, admin, manager | 18 / 22 | `api.ts` | — | `a11yKeyboardGate.test.tsx`<br>`apiCoverage.test.ts`<br>`financeAccess.test.tsx`<br>`locustfile_full.py` | **PARTIAL_REVIEW** |
+| 9 | `payments` | 1 فایل | `/staff/payments` | super_admin, admin, manager, reception | 13 / 22 | `api.ts` | — | `a11yKeyboardGate.test.tsx`<br>`apiCoverage.test.ts`<br>`financeAccess.test.tsx`<br>`locustfile_full.py` | **PARTIAL_REVIEW** |
+| 10 | `finance` | 1 فایل | `/staff/finance` | super_admin, admin, manager | 13 / 22 | `api.ts` | — | `a11yKeyboardGate.test.tsx`<br>`apiCoverage.test.ts`<br>`financeAccess.test.tsx`<br>`locustfile_full.py` | **PARTIAL_REVIEW** |
 | 11 | `expenses` | 1 فایل | `/staff/expenses` | super_admin, admin, manager | 2 / 3 | `api.ts` | — | `financeAccess.test.tsx`<br>`test_phase5_admin_permissions.py`<br>`test_phase6c_expenses.py`<br>`test_phase8_release_sweep.py` | **PARTIAL_REVIEW** |
 | 12 | `history` | 1 فایل | `/staff/history` | super_admin, admin, manager, coach, reception | 1 / 1 | `api.ts` | — | `historyPage.test.tsx`<br>`test_history_wc407.py` | **PARTIAL_REVIEW** |
 | 13 | `analytics` | 1 فایل | `/staff/analytics` | super_admin, admin, manager, coach | 4 / 4 | `adminApi.ts` | — | `a11y.test.tsx`<br>`controlCenter.test.tsx`<br>`locustfile_full.py`<br>`test_admin_analytics.py` | **PARTIAL_REVIEW** |
-| 14 | `settings` | 1 فایل | `/staff/settings` | super_admin, admin | 20 / 22 | `adminApi.ts`<br>`api.ts`<br>`update.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`adminPermissions.test.tsx`<br>`api.test.ts` | **PARTIAL_REVIEW** |
+| 14 | `settings` | 1 فایل | `/staff/settings` | super_admin, admin | 21 / 22 | `adminApi.ts`<br>`api.ts`<br>`update.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`adminPermissions.test.tsx`<br>`api.test.ts` | **PARTIAL_REVIEW** |
 | 15 | `shop` | 1 فایل | `/staff/shop` | super_admin, admin, manager, coach, reception, member | 8 / 15 | `api.ts` | — | `apiCoverage.test.ts`<br>`memberShop.test.tsx`<br>`test_card_to_card_gate.py`<br>`test_m59_shop.py` | **PARTIAL_REVIEW** |
 | 16 | `control` | 0 فایل | `/staff/control` | super_admin | 0 / 0 | — | — | — | **BLOCKED** |
 |  |  |  |  |  |  |  |  |  | ↳ هیچ مسیر API در routes.json برای این دامنه نیست |

@@ -1,7 +1,7 @@
 {
   "meta": {
     "kind": "staff",
-    "sha": "5d4ae324572092300477b537e1e524fce984388d",
+    "sha": "1ed7061355a92edccbf5a4d337df4db3ca20a0b7",
     "branch": "arena/f28af0aa-mp",
     "tracked_dirty": false,
     "untracked": 44,
@@ -184,8 +184,6 @@
         "/api/v1/members/duplicates",
         "/api/v1/members/me",
         "/api/v1/members/me/checkins",
-        "/api/v1/members/memberships",
-        "/api/v1/members/merge",
         "/api/v1/members/{member_id}",
         "/api/v1/members/{member_id}/memberships"
       ],
@@ -199,9 +197,9 @@
         "a11y.test.tsx",
         "a11yRatchetGate.test.tsx",
         "api.test.ts",
-        "apiCoverage.test.ts",
         "authFlow.test.tsx",
-        "financeAccess.test.tsx"
+        "financeAccess.test.tsx",
+        "liveContractMember.test.ts"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -265,7 +263,6 @@
         "/api/v1/nutrition/foods",
         "/api/v1/nutrition/member/{member_id}/adaptive",
         "/api/v1/nutrition/plans/member/{member_id}",
-        "/api/v1/nutrition/plans/{plan_id}/approve",
         "/api/v1/nutrition/weight-logs"
       ],
       "apis_total": 9,
@@ -273,12 +270,12 @@
         "api.ts"
       ],
       "tests": [
-        "apiCoverage.test.ts",
         "memberNutrition.test.tsx",
         "test_e2e_adaptive_loop.py",
         "test_m49_adaptive_nutrition.py",
         "test_m49_food_logging.py",
-        "test_m78_adaptive_nutrition_client.py"
+        "test_m78_adaptive_nutrition_client.py",
+        "test_rbac.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -302,8 +299,7 @@
         "/api/v1/assessments/jp7",
         "/api/v1/assessments/jp7/member/{member_id}/trend",
         "/api/v1/assessments/limb",
-        "/api/v1/assessments/limb/member/{member_id}/report",
-        "/api/v1/assessments/{assessment_id}"
+        "/api/v1/assessments/limb/member/{member_id}/report"
       ],
       "apis_total": 8,
       "consumers": [
@@ -446,17 +442,12 @@
         "/api/v1/payments/finance/commission",
         "/api/v1/payments/finance/export.csv",
         "/api/v1/payments/finance/summary",
-        "/api/v1/payments/invoice/{member_id}",
         "/api/v1/payments/ledger/{member_id}",
-        "/api/v1/payments/wallet/{member_id}",
         "/api/v1/payments/{payment_id}/approve",
-        "/api/v1/payments/{payment_id}/callback",
         "/api/v1/payments/{payment_id}/fail",
-        "/api/v1/payments/{payment_id}/gateway-return",
         "/api/v1/payments/{payment_id}/receipt",
         "/api/v1/payments/{payment_id}/refund",
         "/api/v1/payments/{payment_id}/reject",
-        "/api/v1/payments/{payment_id}/start",
         "/api/v1/payments/{payment_id}/verify"
       ],
       "apis_total": 22,
@@ -493,17 +484,12 @@
         "/api/v1/payments/finance/commission",
         "/api/v1/payments/finance/export.csv",
         "/api/v1/payments/finance/summary",
-        "/api/v1/payments/invoice/{member_id}",
         "/api/v1/payments/ledger/{member_id}",
-        "/api/v1/payments/wallet/{member_id}",
         "/api/v1/payments/{payment_id}/approve",
-        "/api/v1/payments/{payment_id}/callback",
         "/api/v1/payments/{payment_id}/fail",
-        "/api/v1/payments/{payment_id}/gateway-return",
         "/api/v1/payments/{payment_id}/receipt",
         "/api/v1/payments/{payment_id}/refund",
         "/api/v1/payments/{payment_id}/reject",
-        "/api/v1/payments/{payment_id}/start",
         "/api/v1/payments/{payment_id}/verify"
       ],
       "apis_total": 22,
@@ -630,6 +616,7 @@
         "/api/v1/admin/analytics/leaderboards",
         "/api/v1/admin/attendance",
         "/api/v1/admin/attention",
+        "/api/v1/admin/audit",
         "/api/v1/admin/checkins",
         "/api/v1/admin/flags",
         "/api/v1/admin/kpis",
