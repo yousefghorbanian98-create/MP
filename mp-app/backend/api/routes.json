@@ -3,6 +3,7 @@
   "/api/v1/admin/analytics/churn-risk",
   "/api/v1/admin/analytics/leaderboards",
   "/api/v1/admin/attendance",
+  "/api/v1/admin/attention",
   "/api/v1/admin/audit",
   "/api/v1/admin/checkins",
   "/api/v1/admin/flags",
@@ -15,8 +16,11 @@
   "/api/v1/admin/profile",
   "/api/v1/admin/retention",
   "/api/v1/admin/retention/run",
+  "/api/v1/admin/setup-checklist",
   "/api/v1/admin/users",
+  "/api/v1/admin/users/{user_id}/lock",
   "/api/v1/admin/users/{user_id}/role",
+  "/api/v1/admin/users/{user_id}/unlock",
   "/api/v1/ai/nutrition/generate",
   "/api/v1/ai/program/generate",
   "/api/v1/ai/suggest-weight",
@@ -47,6 +51,7 @@
   "/api/v1/classes",
   "/api/v1/classes/book",
   "/api/v1/classes/cancel",
+  "/api/v1/classes/{class_id}/roster",
   "/api/v1/expenses",
   "/api/v1/expenses/{expense_id}",
   "/api/v1/expenses/{expense_id}/receipt",
@@ -69,6 +74,7 @@
   "/api/v1/library/exercises",
   "/api/v1/library/exercises/{exercise_id}",
   "/api/v1/members",
+  "/api/v1/members/duplicates",
   "/api/v1/members/me",
   "/api/v1/members/me/checkins",
   "/api/v1/members/me/face-consent",
@@ -76,6 +82,7 @@
   "/api/v1/members/memberships/from-plan",
   "/api/v1/members/memberships/plans",
   "/api/v1/members/memberships/{membership_id}/invoice",
+  "/api/v1/members/merge",
   "/api/v1/members/{member_id}",
   "/api/v1/members/{member_id}/memberships",
   "/api/v1/metrics",
@@ -93,6 +100,7 @@
   "/api/v1/nutrition/weight-logs",
   "/api/v1/payments",
   "/api/v1/payments/coupons",
+  "/api/v1/payments/finance/anomalies",
   "/api/v1/payments/finance/commission",
   "/api/v1/payments/finance/export.csv",
   "/api/v1/payments/finance/summary",
@@ -198,6 +206,33 @@
    "method": "GET",
    "path": "/api/v1/admin/attendance",
    "operationId": "attendance_api_v1_admin_attendance_get",
+   "tags": [
+    "admin"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/attention",
+   "operationId": "_attention_api_v1_admin_attention_get",
    "tags": [
     "admin"
    ],
@@ -541,6 +576,33 @@
   },
   {
    "method": "GET",
+   "path": "/api/v1/admin/setup-checklist",
+   "operationId": "_setup_checklist_api_v1_admin_setup_checklist_get",
+   "tags": [
+    "admin"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "GET",
    "path": "/api/v1/admin/users",
    "operationId": "users_list_api_v1_admin_users_get",
    "tags": [
@@ -552,6 +614,25 @@
    "scopes": [
     "super_admin_only"
    ],
+   "roles": [
+    "super_admin"
+   ],
+   "always_roles": [
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/users/{user_id}/lock",
+   "operationId": "lock_user_api_v1_admin_users__user_id__lock_post",
+   "tags": [
+    "admin"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
    "roles": [
     "super_admin"
    ],
@@ -594,6 +675,25 @@
    "scopes": [
     "super_admin_only"
    ],
+   "roles": [
+    "super_admin"
+   ],
+   "always_roles": [
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/users/{user_id}/unlock",
+   "operationId": "unlock_user_api_v1_admin_users__user_id__unlock_post",
+   "tags": [
+    "admin"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
    "roles": [
     "super_admin"
    ],
@@ -1456,6 +1556,33 @@
   },
   {
    "method": "GET",
+   "path": "/api/v1/classes/{class_id}/roster",
+   "operationId": "roster_api_v1_classes__class_id__roster_get",
+   "tags": [
+    "classes"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "GET",
    "path": "/api/v1/expenses",
    "operationId": "list_expenses_api_v1_expenses_get",
    "tags": [
@@ -2106,6 +2233,33 @@
   },
   {
    "method": "GET",
+   "path": "/api/v1/members/duplicates",
+   "operationId": "duplicate_members_api_v1_members_duplicates_get",
+   "tags": [
+    "members"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "GET",
    "path": "/api/v1/members/me",
    "operationId": "get_me_api_v1_members_me_get",
    "tags": [
@@ -2315,6 +2469,30 @@
     "super_admin"
    ],
    "always_roles": [],
+   "anonymous": "never"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/members/merge",
+   "operationId": "merge_members_api_v1_members_merge_post",
+   "tags": [
+    "members"
+   ],
+   "guards": [
+    "permission",
+    "roles"
+   ],
+   "scopes": [],
+   "roles": [
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "manager",
+    "admin",
+    "super_admin"
+   ],
    "anonymous": "never"
   },
   {
@@ -2794,6 +2972,28 @@
    ],
    "always_roles": [
     "reception",
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/payments/finance/anomalies",
+   "operationId": "_finance_anomalies_api_v1_payments_finance_anomalies_get",
+   "tags": [
+    "payments"
+   ],
+   "guards": [
+    "grant:finance.read",
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
     "super_admin"
    ],
    "anonymous": "never"

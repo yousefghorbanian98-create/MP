@@ -10,7 +10,7 @@
  * بازطراحی ۲۰۲۶-۱۲-۱۹: سربرگ صفحه با برچسب بخش، تیتر درشت‌تر، کارت هویت
  * با برچسب سطح دسترسی (سوپر ادمین / ادمین / کارکنان / کاربر عادی).
  */
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import { toLatinDigits } from "../lib/digits";

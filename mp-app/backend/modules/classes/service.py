@@ -162,6 +162,52 @@ def cancel(db: Session, *, class_id: int, member_id: int, user=None) -> ClassBoo
     return b
 
 
+ROSTER_VERSION = "class-roster-1.0"
+
+
+def class_roster(db: Session, *, class_id: int) -> dict:
+    """F10-13 — فهرست نام‌دار رزروهای یک کلاس: تأییدشده‌ها و لیست انتظار به ترتیب زمان.
+
+    فقط رزروهای فعال (confirmed/waitlisted) برمی‌گردند؛ لغوشده‌ها پنهان نمی‌شوند
+    بلکه جزو فهرست نیستند. شمارش‌ها از همین ردیف‌ها می‌آید، نه محاسبهٔ کلاینتی.
+    """
+    cls = db.get(GymClass, class_id)
+    if cls is None:
+        raise NotFoundError("کلاس یافت نشد")
+    rows = db.execute(
+        select(ClassBooking, Member.id, User.full_name)
+        .join(Member, Member.id == ClassBooking.member_id)
+        .join(User, User.id == Member.user_id)
+        .where(
+            ClassBooking.class_id == class_id,
+            ClassBooking.status.in_(("confirmed", "waitlisted")),
+        )
+        .order_by(ClassBooking.created_at.asc(), ClassBooking.id.asc())
+    ).all()
+    confirmed: list[dict] = []
+    waitlisted: list[dict] = []
+    for booking, member_id, full_name in rows:
+        item = {
+            "booking_id": booking.id,
+            "member_id": member_id,
+            "full_name": full_name or "",
+            "status": booking.status,
+            "booked_at": booking.created_at.isoformat() if booking.created_at else None,
+        }
+        (confirmed if booking.status == "confirmed" else waitlisted).append(item)
+    return {
+        "class_id": cls.id,
+        "name": cls.name,
+        "capacity": cls.capacity,
+        "confirmed_count": len(confirmed),
+        "waitlisted_count": len(waitlisted),
+        "seats_left": max(cls.capacity - len(confirmed), 0),
+        "confirmed": confirmed,
+        "waitlisted": waitlisted,
+        "rule_version": ROSTER_VERSION,
+    }
+
+
 def list_classes(db: Session, *, member_id: int | None = None) -> list[dict]:
     member_bookings: dict[int, str] = {}
     member_name = member_display_name(db, member_id) if member_id is not None else None

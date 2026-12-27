@@ -105,6 +105,7 @@ STAFF_DOMAINS: dict[str, tuple[str, ...]] = {
     "assessment": ("/api/v1/assessments/", "/api/v1/ai/suggest-weight"),
     "chat": ("/api/v1/chat/",),
     "checkin": ("/api/v1/face/", "/api/v1/admin/checkins"),
+    "payments": ("/api/v1/payments/",),
     "finance": ("/api/v1/payments/",),
     "expenses": ("/api/v1/expenses/",),
     "analytics": ("/api/v1/admin/analytics/", "/api/v1/admin/retention"),

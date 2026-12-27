@@ -6,7 +6,7 @@
 
 ## ۰) در یک نگاه
 
-در این مخزن: **۱۶۸ عملیات API** در **۱۴۶ مسیر**، **۱۹ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۷ دروازهٔ کیفیت** و **۳۴۱ فایل تست** (استودیو ۱۰۶ · کلاینت ۳۰ · بک‌اند ۲۰۵).
+در این مخزن: **۱۷۶ عملیات API** در **۱۵۴ مسیر**، **۱۹ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۷ دروازهٔ کیفیت** و **۳۵۴ فایل تست** (استودیو ۱۱۲ · کلاینت ۳۰ · بک‌اند ۲۱۲).
 
 ### مسیرهای پیشنهادی خواندن
 
@@ -37,29 +37,29 @@
 
 ## ۲) قرارداد API
 
-منبع: `mp-app/backend/api/routes.json` — ۱۶۸ عملیات در ۲۴ روتر. ستون «نگهبان» یعنی چه چیزی درخواست را رد می‌کند (پنهان‌کردن دکمه در UI امنیت نیست؛ لایهٔ واقعی همین است).
+منبع: `mp-app/backend/api/routes.json` — ۱۷۶ عملیات در ۲۴ روتر. ستون «نگهبان» یعنی چه چیزی درخواست را رد می‌کند (پنهان‌کردن دکمه در UI امنیت نیست؛ لایهٔ واقعی همین است).
 
 ### ۲-الف) گروه‌ها
 
 | گروه (tag) | عملیات | ماژول |
 |---|---|---|
-| `admin` | ۱۸ | [`mp-app/backend/modules/admin/router.py`](../../mp-app/backend/modules/admin/router.py) |
+| `admin` | ۲۲ | [`mp-app/backend/modules/admin/router.py`](../../mp-app/backend/modules/admin/router.py) |
 | `ai` | ۱ | [`mp-app/backend/modules/ai/router.py`](../../mp-app/backend/modules/ai/router.py) |
 | `ai-engine` | ۲ | [`mp-app/backend/modules/ai_engine/router.py`](../../mp-app/backend/modules/ai_engine/router.py) |
 | `assessment` | ۷ | [`mp-app/backend/modules/assessment/router.py`](../../mp-app/backend/modules/assessment/router.py) |
 | `auth` | ۱۰ | [`mp-app/backend/modules/auth/router.py`](../../mp-app/backend/modules/auth/router.py) |
 | `axis-assessment` | ۴ | [`mp-app/backend/modules/axis_assessment/router.py`](../../mp-app/backend/modules/axis_assessment/router.py) |
 | `chat` | ۵ | [`mp-app/backend/modules/notification/chat_router.py`](../../mp-app/backend/modules/notification/chat_router.py) |
-| `classes` | ۴ | [`mp-app/backend/modules/classes/router.py`](../../mp-app/backend/modules/classes/router.py) |
+| `classes` | ۵ | [`mp-app/backend/modules/classes/router.py`](../../mp-app/backend/modules/classes/router.py) |
 | `expenses` | ۶ | [`mp-app/backend/modules/expenses/router.py`](../../mp-app/backend/modules/expenses/router.py) |
 | `face-id` | ۱۰ | [`mp-app/backend/modules/face_id/router.py`](../../mp-app/backend/modules/face_id/router.py) |
 | `health` | ۳ | [`mp-app/backend/api/v1/monitoring.py`](../../mp-app/backend/api/v1/monitoring.py) |
 | `history` | ۱ | [`mp-app/backend/modules/history/router.py`](../../mp-app/backend/modules/history/router.py) |
 | `library` | ۲ | [`mp-app/backend/modules/exercises/router.py`](../../mp-app/backend/modules/exercises/router.py) |
-| `members` | ۱۳ | [`mp-app/backend/modules/membership/router.py`](../../mp-app/backend/modules/membership/router.py) |
+| `members` | ۱۵ | [`mp-app/backend/modules/membership/router.py`](../../mp-app/backend/modules/membership/router.py) |
 | `notifications` | ۴ | [`mp-app/backend/modules/notification/router.py`](../../mp-app/backend/modules/notification/router.py) |
 | `nutrition` | ۸ | [`mp-app/backend/modules/nutrition/router.py`](../../mp-app/backend/modules/nutrition/router.py) |
-| `payments` | ۲۴ | [`mp-app/backend/modules/payments/router.py`](../../mp-app/backend/modules/payments/router.py) |
+| `payments` | ۲۵ | [`mp-app/backend/modules/payments/router.py`](../../mp-app/backend/modules/payments/router.py) |
 | `privacy` | ۲ | [`mp-app/backend/modules/privacy/router.py`](../../mp-app/backend/modules/privacy/router.py) |
 | `programs` | ۱۳ | [`mp-app/backend/modules/population/router.py`](../../mp-app/backend/modules/population/router.py) |
 | `push` | ۳ | [`mp-app/backend/modules/push/router.py`](../../mp-app/backend/modules/push/router.py) |
@@ -74,6 +74,7 @@
 | `GET` | `/api/v1/admin/analytics/churn-risk` | permission | manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/admin/analytics/leaderboards` | permission | manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/admin/attendance` | permission | coach, reception, manager, admin, super_admin | ۱ |
+| `GET` | `/api/v1/admin/attention` | permission | coach, reception, manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/admin/audit` | permission | manager, admin, super_admin | ۲ |
 | `GET` | `/api/v1/admin/checkins` | permission | coach, reception, manager, admin, super_admin | ۲ |
 | `GET` | `/api/v1/admin/flags` | permission | manager, admin, super_admin | ۰ (بدون سطح UI) |
@@ -88,14 +89,17 @@
 | `GET` | `/api/v1/admin/profile` | permission | manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/admin/retention` | permission | super_admin | ۱ |
 | `POST` | `/api/v1/admin/retention/run` | permission | super_admin | ۱ |
+| `GET` | `/api/v1/admin/setup-checklist` | permission | coach, reception, manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/admin/users` | permission | super_admin | ۲ |
+| `POST` | `/api/v1/admin/users/{user_id}/lock` | permission | super_admin | ۰ (بدون سطح UI) |
 | `DELETE` | `/api/v1/admin/users/{user_id}/role` | permission | super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/admin/users/{user_id}/role` | permission | super_admin | ۰ (بدون سطح UI) |
+| `POST` | `/api/v1/admin/users/{user_id}/unlock` | permission | super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/ai/nutrition/generate` | permission | member, coach, manager, admin, super_admin | ۱ |
 | `POST` | `/api/v1/ai/program/generate` | permission | member, coach, manager, admin, super_admin | ۲ |
 | `POST` | `/api/v1/ai/suggest-weight` | permission | member, coach, manager, admin, super_admin | ۱ |
 | `POST` | `/api/v1/assessments` | permission | coach, manager, admin, super_admin | ۰ (بدون سطح UI) |
-| `POST` | `/api/v1/assessments/jp7` | permission | coach, manager, admin, super_admin | ۰ (بدون سطح UI) |
+| `POST` | `/api/v1/assessments/jp7` | permission | coach, manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/assessments/jp7/member/{member_id}/trend` | permission | member, coach, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/assessments/limb` | permission | member, coach, manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/assessments/limb/member/{member_id}/report` | permission | member, coach, manager, admin, super_admin | ۰ (بدون سطح UI) |
@@ -124,13 +128,14 @@
 | `POST` | `/api/v1/classes` | permission | coach, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/classes/book` | permission | member, coach, manager, admin, super_admin | ۱ |
 | `POST` | `/api/v1/classes/cancel` | permission | member, coach, manager, admin, super_admin | ۱ |
+| `GET` | `/api/v1/classes/{class_id}/roster` | permission | coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `GET` | `/api/v1/expenses` | grant:finance.read, permission | manager, admin, super_admin | ۱ |
 | `POST` | `/api/v1/expenses` | grant:finance.write, permission | manager, admin, super_admin | ۱ |
 | `DELETE` | `/api/v1/expenses/{expense_id}` | grant:finance.write, permission | manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `PATCH` | `/api/v1/expenses/{expense_id}` | grant:finance.write, permission | manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `GET` | `/api/v1/expenses/{expense_id}/receipt` | grant:finance.read, permission | manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/expenses/{expense_id}/receipt` | grant:finance.write, permission | manager, admin, super_admin | ۰ (بدون سطح UI) |
-| `POST` | `/api/v1/face/checkin` | permission | member, coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
+| `POST` | `/api/v1/face/checkin` | permission | member, coach, reception, manager, admin, super_admin | ۱ |
 | `POST` | `/api/v1/face/checkin-qr` | permission | member, coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/face/checkins/{checkin_id}/exit` | permission | member, coach, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/face/consent` | permission | member, coach, reception, manager, admin, super_admin | ۱ |
@@ -150,6 +155,7 @@
 | `GET` | `/api/v1/library/exercises/{exercise_id}` | permission | member, coach, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `GET` | `/api/v1/members` | permission | coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/members` | permission | coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
+| `GET` | `/api/v1/members/duplicates` | permission | coach, reception, manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/members/me` | permission | member, coach, reception, manager, admin, super_admin | ۴ |
 | `PUT` | `/api/v1/members/me` | permission | member, coach, reception, manager, admin, super_admin | ۲ |
 | `GET` | `/api/v1/members/me/checkins` | permission | member | ۱ |
@@ -158,6 +164,7 @@
 | `POST` | `/api/v1/members/memberships/from-plan` | permission | coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `GET` | `/api/v1/members/memberships/plans` | permission | member, coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `GET` | `/api/v1/members/memberships/{membership_id}/invoice` | permission | member, coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
+| `POST` | `/api/v1/members/merge` | permission, roles | manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `GET` | `/api/v1/members/{member_id}` | permission | member, coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `PATCH` | `/api/v1/members/{member_id}` | permission | coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `GET` | `/api/v1/members/{member_id}/memberships` | permission | member, coach, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
@@ -178,6 +185,7 @@
 | `POST` | `/api/v1/payments` | permission | member, reception, manager, admin, super_admin | ۲ |
 | `GET` | `/api/v1/payments/coupons` | grant:finance.write, permission | member, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/payments/coupons` | grant:finance.write, permission | reception, manager, admin, super_admin | ۱ |
+| `GET` | `/api/v1/payments/finance/anomalies` | grant:finance.read, permission | manager, admin, super_admin | ۱ |
 | `POST` | `/api/v1/payments/finance/commission` | grant:finance.write, permission | manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/payments/finance/export.csv` | grant:finance.read, permission | manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `GET` | `/api/v1/payments/finance/summary` | grant:finance.read, permission | manager, admin, super_admin | ۱ |
@@ -249,23 +257,23 @@
 | صفحه | فایل | نقش‌ها | کنترل | endpoint | تست |
 |---|---|---|---|---|---|
 | [Analytics](#surf-studio-page-analytics) | `Analytics.tsx` | ۴ | ۲ | ۲ | ۰ |
-| [Assessment](#surf-studio-page-assessment) | `Assessment.tsx` | ۵ | ۴ | ۴ | ۱ |
+| [Assessment](#surf-studio-page-assessment) | `Assessment.tsx` | ۵ | ۸ | ۵ | ۱ |
 | [Chat](#surf-studio-page-chat) | `Chat.tsx` | ۶ | ۸ | ۴ | ۱ |
-| [CheckIn](#surf-studio-page-checkin) | `CheckIn.tsx` | ۶ | ۳ | ۱ | ۱ |
-| [Classes](#surf-studio-page-classes) | `Classes.tsx` | ۵ | ۳ | ۳ | ۱ |
-| [ControlCenter](#surf-studio-page-controlcenter) | `ControlCenter.tsx` | ۰ | ۹ | ۱۲ | ۱ |
-| [Dashboard](#surf-studio-page-dashboard) | `Dashboard.tsx` | ۶ | ۴ | ۳ | ۱ |
+| [CheckIn](#surf-studio-page-checkin) | `CheckIn.tsx` | ۶ | ۶ | ۲ | ۲ |
+| [Classes](#surf-studio-page-classes) | `Classes.tsx` | ۵ | ۳ | ۴ | ۲ |
+| [ControlCenter](#surf-studio-page-controlcenter) | `ControlCenter.tsx` | ۰ | ۱۰ | ۱۴ | ۱ |
+| [Dashboard](#surf-studio-page-dashboard) | `Dashboard.tsx` | ۶ | ۶ | ۵ | ۱ |
 | [Expenses](#surf-studio-page-expenses) | `Expenses.tsx` | ۳ | ۱۱ | ۴ | ۳ |
-| [Finance](#surf-studio-page-finance) | `Finance.tsx` | ۳ | ۲۴ | ۱۲ | ۱ |
+| [Finance](#surf-studio-page-finance) | `Finance.tsx` | ۳ | ۲۴ | ۱۳ | ۱ |
 | [History](#surf-studio-page-history) | `History.tsx` | ۵ | ۶ | ۱ | ۱ |
 | [Landing](#surf-studio-page-landing) | `Landing.tsx` | ۰ | ۰ | ۰ | ۱ |
 | [Login](#surf-studio-page-login) | `Login.tsx` | ۰ | ۳ | ۰ | ۱ |
 | [MemberAccount](#surf-studio-page-memberaccount) | `MemberAccount.tsx` | ۰ | ۴ | ۱ | ۱ |
-| [Members](#surf-studio-page-members) | `Members.tsx` | ۵ | ۱۲ | ۴ | ۱ |
+| [Members](#surf-studio-page-members) | `Members.tsx` | ۵ | ۱۷ | ۵ | ۱ |
 | [Nutrition](#surf-studio-page-nutrition) | `Nutrition.tsx` | ۵ | ۱۱ | ۴ | ۲ |
 | [Payments](#surf-studio-page-payments) | `Payments.tsx` | ۴ | ۹ | ۵ | ۱ |
 | [Programs](#surf-studio-page-programs) | `Programs.tsx` | ۵ | ۱۱ | ۶ | ۲ |
-| [Settings](#surf-studio-page-settings) | `Settings.tsx` | ۲ | ۱۴ | ۹ | ۲ |
+| [Settings](#surf-studio-page-settings) | `Settings.tsx` | ۲ | ۱۵ | ۱۱ | ۲ |
 | [Shop](#surf-studio-page-shop) | `Shop.tsx` | ۶ | ۴۱ | ۰ | ۱ |
 
 <a id="surf-studio-page-analytics"></a>
@@ -291,10 +299,11 @@
 - فایل: [`mp-app/studio/src/pages/Assessment.tsx](../../mp-app/studio/src/pages/Assessment.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `member`
 - چرا این نقش‌ها: ارزیابی خودِ عضو مجاز است
-- کنترل‌ها: ۴ دکمه
+- کنترل‌ها: ۵ دکمه · ۲ ورودی · ۱ انتخابی
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
+| `POST` | `/api/v1/assessments/jp7` | permission | coach, manager, admin, super_admin |
 | `GET` | `/api/v1/assessments/jp7/member/*/trend` | permission | member, coach, manager, admin, super_admin |
 | `POST` | `/api/v1/assessments/limb` | permission | member, coach, manager, admin, super_admin |
 | `GET` | `/api/v1/assessments/limb/member/*/report` | permission | member, coach, manager, admin, super_admin |
@@ -327,13 +336,14 @@
 - فایل: [`mp-app/studio/src/pages/CheckIn.tsx](../../mp-app/studio/src/pages/CheckIn.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`, `member`
 - چرا این نقش‌ها: حضور برای همه
-- کنترل‌ها: ۳ دکمه
+- کنترل‌ها: ۵ دکمه · ۱ ورودی
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
 | `GET` | `/api/v1/admin/checkins` | permission | coach, reception, manager, admin, super_admin |
+| `POST` | `/api/v1/face/checkin` | permission | member, coach, reception, manager, admin, super_admin |
 
-- تست‌ها: [`checkInPage.test.tsx`](../../mp-app/studio/tests/checkInPage.test.tsx)
+- تست‌ها: [`checkInPage.test.tsx`](../../mp-app/studio/tests/checkInPage.test.tsx) · [`offlineCheckinQueue.test.tsx`](../../mp-app/studio/tests/offlineCheckinQueue.test.tsx)
 
 <a id="surf-studio-page-classes"></a>
 
@@ -347,17 +357,18 @@
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
 | `GET` | `/api/v1/admin/checkins` | permission | coach, reception, manager, admin, super_admin |
+| `GET` | `/api/v1/classes/*/roster` | permission | coach, reception, manager, admin, super_admin |
 | `POST` | `/api/v1/classes/book` | permission | member, coach, manager, admin, super_admin |
 | `POST` | `/api/v1/classes/cancel` | permission | member, coach, manager, admin, super_admin |
 
-- تست‌ها: [`staffClassesGate.test.tsx`](../../mp-app/studio/tests/staffClassesGate.test.tsx)
+- تست‌ها: [`classRoster.test.tsx`](../../mp-app/studio/tests/classRoster.test.tsx) · [`staffClassesGate.test.tsx`](../../mp-app/studio/tests/staffClassesGate.test.tsx)
 
 <a id="surf-studio-page-controlcenter"></a>
 
 ### ControlCenter
 
 - فایل: [`mp-app/studio/src/pages/ControlCenter.tsx](../../mp-app/studio/src/pages/ControlCenter.tsx)
-- کنترل‌ها: ۴ دکمه · ۵ انتخابی
+- کنترل‌ها: ۵ دکمه · ۵ انتخابی
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
@@ -371,8 +382,10 @@
 | `GET` | `/api/v1/admin/retention` | permission | super_admin |
 | `POST` | `/api/v1/admin/retention/run` | permission | super_admin |
 | `GET` | `/api/v1/admin/users` | permission | super_admin |
+| `POST` | `/api/v1/admin/users/*/lock` | permission | super_admin |
 | `DELETE` | `/api/v1/admin/users/*/role` | permission | super_admin |
 | `POST` | `/api/v1/admin/users/*/role` | permission | super_admin |
+| `POST` | `/api/v1/admin/users/*/unlock` | permission | super_admin |
 
 - تست‌ها: [`controlCenter.test.tsx`](../../mp-app/studio/tests/controlCenter.test.tsx)
 
@@ -383,14 +396,16 @@
 - فایل: [`mp-app/studio/src/pages/Dashboard.tsx](../../mp-app/studio/src/pages/Dashboard.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`, `member`
 - چرا این نقش‌ها: خلاصهٔ روز برای همه
-- کنترل‌ها: ۴ دکمه
+- کنترل‌ها: ۶ دکمه
 - دکمه‌ها: «تلاش دوباره»
 
 | متد | مسیر | نگهبان | نقش‌ها |
 |---|---|---|---|
 | `GET` | `/api/v1/admin/attendance` | permission | coach, reception, manager, admin, super_admin |
+| `GET` | `/api/v1/admin/attention` | permission | coach, reception, manager, admin, super_admin |
 | `GET` | `/api/v1/admin/kpis` | permission | manager, admin, super_admin |
 | `GET` | `/api/v1/admin/members-summary` | permission | coach, reception, manager, admin, super_admin |
+| `GET` | `/api/v1/admin/setup-checklist` | permission | coach, reception, manager, admin, super_admin |
 
 - تست‌ها: [`dashboard.test.tsx`](../../mp-app/studio/tests/dashboard.test.tsx)
 
@@ -433,6 +448,7 @@
 | `POST` | `/api/v1/payments/*/reject` | grant:finance.write, permission | reception, manager, admin, super_admin |
 | `POST` | `/api/v1/payments/*/verify` | grant:finance.write, permission | reception, manager, admin, super_admin |
 | `POST` | `/api/v1/payments/coupons` | grant:finance.write, permission | reception, manager, admin, super_admin |
+| `GET` | `/api/v1/payments/finance/anomalies` | grant:finance.read, permission | manager, admin, super_admin |
 | `POST` | `/api/v1/payments/finance/commission` | grant:finance.write, permission | manager, admin, super_admin |
 | `GET` | `/api/v1/payments/finance/summary` | grant:finance.read, permission | manager, admin, super_admin |
 | `GET` | `/api/v1/payments/ledger/*` | permission | member, reception, manager, admin, super_admin |
@@ -495,7 +511,7 @@
 - فایل: [`mp-app/studio/src/pages/Members.tsx](../../mp-app/studio/src/pages/Members.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`, `coach`, `reception`
 - چرا این نقش‌ها: عضو عادی فهرست اعضا را نمی‌بیند
-- کنترل‌ها: ۸ دکمه · ۲ ورودی · ۱ عددی · ۱ انتخابی
+- کنترل‌ها: ۱۰ دکمه · ۳ ورودی · ۱ عددی · ۳ انتخابی
 - دکمه‌ها: «تلاش دوباره»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -504,6 +520,7 @@
 | `POST` | `/api/v1/ai/program/generate` | permission | member, coach, manager, admin, super_admin |
 | `GET` | `/api/v1/axis-assessments/*/matrix` | permission | member, coach, manager, admin, super_admin |
 | `GET` | `/api/v1/members/*` | permission | member, coach, reception, manager, admin, super_admin |
+| `GET` | `/api/v1/members/duplicates` | permission | coach, reception, manager, admin, super_admin |
 
 - تست‌ها: [`staffMemberDetail.test.tsx`](../../mp-app/studio/tests/staffMemberDetail.test.tsx)
 
@@ -572,7 +589,7 @@
 - فایل: [`mp-app/studio/src/pages/Settings.tsx](../../mp-app/studio/src/pages/Settings.tsx)
 - نقش‌ها: `super_admin`, `admin`
 - چرا این نقش‌ها: تنظیمات و نقش‌ها — manager/coach/reception/member نمی‌بینند
-- کنترل‌ها: ۱۰ دکمه · ۴ انتخابی
+- کنترل‌ها: ۱۱ دکمه · ۴ انتخابی
 - دکمه‌ها: «قفل کردن کش آفلاین»
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -584,8 +601,10 @@
 | `DELETE` | `/api/v1/admin/permissions/*` | permission | super_admin |
 | `GET` | `/api/v1/admin/permissions/known` | permission | super_admin |
 | `GET` | `/api/v1/admin/users` | permission | super_admin |
+| `POST` | `/api/v1/admin/users/*/lock` | permission | super_admin |
 | `DELETE` | `/api/v1/admin/users/*/role` | permission | super_admin |
 | `POST` | `/api/v1/admin/users/*/role` | permission | super_admin |
+| `POST` | `/api/v1/admin/users/*/unlock` | permission | super_admin |
 
 - تست‌ها: [`offlineCacheWiring.test.tsx`](../../mp-app/studio/tests/offlineCacheWiring.test.tsx) · [`settingsRole.test.tsx`](../../mp-app/studio/tests/settingsRole.test.tsx)
 
@@ -936,14 +955,15 @@
   - `client-feature:progress` ← `mp-app/client/lib/features/progress`
   - `client-feature:shell` ← `mp-app/client/lib/features/shell`
   - `client-feature:core` ← `mp-app/client/lib/core`
-- endpointِ بدون سطح UI (فقط API/سیستم): **۱۰۶**
+- endpointِ بدون سطح UI (فقط API/سیستم): **۱۰۸**
   - `GET /api/v1/admin/flags`
   - `GET /api/v1/admin/flags/{key}`
   - `DELETE /api/v1/admin/permissions/{grant_id}`
+  - `POST /api/v1/admin/users/{user_id}/lock`
   - `DELETE /api/v1/admin/users/{user_id}/role`
   - `POST /api/v1/admin/users/{user_id}/role`
+  - `POST /api/v1/admin/users/{user_id}/unlock`
   - `POST /api/v1/assessments`
-  - `POST /api/v1/assessments/jp7`
   - `GET /api/v1/assessments/jp7/member/{member_id}/trend`
   - `GET /api/v1/assessments/limb/member/{member_id}/report`
   - `GET /api/v1/assessments/member/{member_id}`
@@ -956,7 +976,6 @@
   - `POST /api/v1/axis-assessments/{assessment_id}/review`
   - `GET /api/v1/chat/conversations/{conversation_id}/messages`
   - `POST /api/v1/chat/conversations/{conversation_id}/messages`
-  - `POST /api/v1/chat/conversations/{conversation_id}/read`
-  - … و ۸۶ مورد دیگر
+  - … و ۸۸ مورد دیگر
 
 > این فهرست «بدهی» نیست؛ صورت‌حساب است. هر مورد یا دلیل دارد، یا کار است.

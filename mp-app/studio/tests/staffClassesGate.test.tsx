@@ -8,7 +8,8 @@
  *     سرور، متن UI را عوض می‌کند — یعنی متن hard-coded نیست.
  *  ۳. صفحه هیچ درخواست POST/PATCH نمی‌فرستد: بدون endpoint تأیید مربی، دکمهٔ
  *     «حاضر شد» ساخته نمی‌شود (همان قاعدهٔ MEM-12: دکمه ادعا نیست).
- *  ۴. roster نام‌دار endpoint ندارد؛ صفحه GAP را صریح می‌نویسد.
+ *  ۴. roster نام‌دار از `GET /classes/{class_id}/roster` می‌آید (F10-13)؛ دکمه
+ *     فهرست فقط با درخواست کاربر و از پاسخ سرور نمایش داده می‌شود.
  */
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -221,7 +222,8 @@ describe("STAFF-04 — کلاس‌ها و حضور کارکنان", () => {
     await waitFor(() => expect(calls.length).toBeGreaterThanOrEqual(2));
     expect(calls.every((c) => c.method === "GET")).toBe(true);
     expect(screen.queryByRole("button", { name: /حاضر/ })).toBeNull();
-    // نبود roster نام‌دار صریح گفته می‌شود، نه با دادهٔ ساختگی پر می‌شود.
-    expect(screen.getByText(/roster نمی‌سازد/)).toBeTruthy();
+    // فهرست نام‌دار از endpoint واقعی می‌آید، نه دادهٔ ساختگی.
+    expect(screen.getByText(/فهرست نام‌دار رزروها از/)).toBeTruthy();
+    expect(screen.getByTestId("roster-3")).toBeTruthy();
   }, 15000);
 });

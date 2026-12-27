@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Alert, Button, Input, InputNumber, Modal, Select, Table, Upload } from "../lib/antdShim";
 import { Badge } from "../components/ui/Badge";
 import { useMotionPreset } from "../lib/motion";

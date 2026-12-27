@@ -11,7 +11,8 @@
  * نکرده است.
  */
 import { lazy, Suspense, useState, type ComponentType } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { MotionProvider } from "./MotionProvider";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
 import { UpdateBanner } from "./UpdateBanner";
@@ -76,7 +77,7 @@ function PagePending() {
   );
 }
 
-export function StaffShell({ page, role }: { page: PageId; role: Role }) {
+function StaffShellInner({ page, role }: { page: PageId; role: Role }) {
   const motionPreset = useMotionPreset(); // حالت نامعلوم نیز محافظه‌کارانه reduced است
   const { profile, staffProfileChecked, staffProfileError, refreshStaffProfile } = useAuth();
   const [retrying, setRetrying] = useState(false);
@@ -147,5 +148,14 @@ export function StaffShell({ page, role }: { page: PageId; role: Role }) {
         </main>
       </div>
     </div>
+  );
+}
+
+/** StaffShell با LazyMotion(domAnimation) در همان چانکِ تنبل؛ کد layout/drag در باندل نمی‌آید. */
+export function StaffShell(props: { page: PageId; role: Role }) {
+  return (
+    <MotionProvider>
+      <StaffShellInner page={props.page} role={props.role} />
+    </MotionProvider>
   );
 }

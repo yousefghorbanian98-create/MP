@@ -23,7 +23,8 @@
  * - face recognition در این کامپوننت وجود ندارد و صدا زده نمی‌شود.
  */
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { MotionProvider } from "./MotionProvider";
+import { m as motion } from "framer-motion";
 import { formatShopDateTime } from "../lib/format";
 import {
   ApiError,
@@ -52,7 +53,7 @@ function stamp(iso: string | null): string {
   return formatShopDateTime(iso);
 }
 
-export function MemberCheckin() {
+function MemberCheckinInner() {
   const m = useMotionPreset();
   const [history, setHistory] = useState<History>({ kind: "loading" });
   const [token, setToken] = useState<string | null>(null);
@@ -289,5 +290,14 @@ export function MemberCheckin() {
         ) : null}
       </motion.div>
     </motion.section>
+  );
+}
+
+/** MemberCheckin با LazyMotion(domAnimation) در همان چانکِ تنبل؛ کد layout/drag در باندل نمی‌آید. */
+export function MemberCheckin() {
+  return (
+    <MotionProvider>
+      <MemberCheckinInner />
+    </MotionProvider>
   );
 }

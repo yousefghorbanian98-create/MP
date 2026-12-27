@@ -32,6 +32,9 @@ function setup(role: string, path: string, grants?: { read: boolean; write: bool
     if (url.pathname === "/api/v1/payments/finance/summary") {
       return response({ total_paid_rial: 123000, total_pending_rial: 0, paid_count: 1, generated_at: "2026-01-01T00:00:00Z" });
     }
+    if (url.pathname === "/api/v1/payments/finance/anomalies") {
+      return response({ rule_version: "finance-anomalies-1.0", generated_at: "2026-01-01T00:00:00Z", counts: { discounts: 0, price_changes: 0, refunds: 0, suspicious_corrections: 0 }, discounts: [], price_changes: [], refunds: [], suspicious_corrections: [] });
+    }
     if (url.pathname === "/api/v1/finance/reports/period") {
       return response({ kind: "month", label: "ماه", timezone: "Asia/Tehran", start: "2026-01-01", end_exclusive: "2026-02-01", start_jalali: "1404/10/01", received_rial: 0, received_count: 0, refunds_rial: 0, refunds_count: 0, net_income_rial: 0, expenses_rial: 0, expenses_count: 0, profit_rial: 0, undated_refunds_count: 0, complete: true });
     }
@@ -60,6 +63,7 @@ describe("F10-20 finance access in Studio", () => {
     expect(screen.queryByRole("button", { name: "مالی" })).toBeNull();
     expect(screen.queryByRole("button", { name: "خلاصهٔ مالی" })).toBeNull();
     expect(calls).not.toContain("/api/v1/payments/finance/summary");
+    expect(calls).not.toContain("/api/v1/payments/finance/anomalies");
   });
 
   it("shows reports and CSV to a manager with read only, not write controls", async () => {
@@ -70,7 +74,9 @@ describe("F10-20 finance access in Studio", () => {
     expect(screen.getByRole("button", { name: "دانلود CSV حسابداری" })).toBeTruthy();
     expect(screen.queryByRole("heading", { name: "کمیسیون مربی" })).toBeNull();
     expect(screen.getByRole("heading", { name: "پرداخت حضوری" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "گزارش ناهنجاری مالی" })).toBeTruthy();
     await waitFor(() => expect(calls).toContain("/api/v1/payments/finance/summary"));
+    await waitFor(() => expect(calls).toContain("/api/v1/payments/finance/anomalies"));
   });
 
   it("shows write actions and ledger but not aggregate reports for write only", async () => {
@@ -80,7 +86,9 @@ describe("F10-20 finance access in Studio", () => {
     expect(screen.getByRole("heading", { name: "دفتر پول عضو" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "پرداخت حضوری" })).toBeTruthy();
     expect(screen.queryByRole("heading", { name: "گزارش مالی" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "گزارش ناهنجاری مالی" })).toBeNull();
     expect(calls).not.toContain("/api/v1/payments/finance/summary");
+    expect(calls).not.toContain("/api/v1/payments/finance/anomalies");
   });
 
   it("shows expense creation for write only without fetching the protected list", async () => {

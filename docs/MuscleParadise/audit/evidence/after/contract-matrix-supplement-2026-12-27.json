@@ -1,0 +1,448 @@
+{
+  "generated_at": "2026-12-27T07:47:04Z",
+  "measured_by": "scripts/contract_matrix_supplement.py (TestClient، بدون mock)",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/profile"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/history"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/setup-checklist"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/attention"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/finance/anomalies"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/members/duplicates"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/members/merge"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/classes/{class_id}/roster"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock"
+    }
+  ],
+  "rows": [
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": "coach",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": "admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/profile",
+      "role": "super_admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/history",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/history",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/history",
+      "role": "coach",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/history",
+      "role": "admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/history",
+      "role": "super_admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/setup-checklist",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/setup-checklist",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/setup-checklist",
+      "role": "coach",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/setup-checklist",
+      "role": "admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/setup-checklist",
+      "role": "super_admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/attention",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/attention",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/attention",
+      "role": "coach",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/attention",
+      "role": "admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/admin/attention",
+      "role": "super_admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/payments/finance/anomalies",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/payments/finance/anomalies",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/payments/finance/anomalies",
+      "role": "coach",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/payments/finance/anomalies",
+      "role": "admin",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/payments/finance/anomalies",
+      "role": "super_admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/members/duplicates",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/members/duplicates",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/members/duplicates",
+      "role": "coach",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/members/duplicates",
+      "role": "admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/members/duplicates",
+      "role": "super_admin",
+      "status": 200,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/members/merge",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/members/merge",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/members/merge",
+      "role": "coach",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/members/merge",
+      "role": "admin",
+      "status": 422,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/members/merge",
+      "role": "super_admin",
+      "status": 422,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/classes/{class_id}/roster",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/classes/{class_id}/roster",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/classes/{class_id}/roster",
+      "role": "coach",
+      "status": 422,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/classes/{class_id}/roster",
+      "role": "admin",
+      "status": 422,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "GET",
+      "path": "/api/v1/classes/{class_id}/roster",
+      "role": "super_admin",
+      "status": 422,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock",
+      "role": "coach",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock",
+      "role": "admin",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock",
+      "role": "super_admin",
+      "status": 422,
+      "classification": "allowed"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock",
+      "role": null,
+      "status": 401,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock",
+      "role": "member",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock",
+      "role": "coach",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock",
+      "role": "admin",
+      "status": 403,
+      "classification": "denied"
+    },
+    {
+      "pass_": "supplement",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock",
+      "role": "super_admin",
+      "status": 422,
+      "classification": "allowed"
+    }
+  ]
+}

@@ -51,19 +51,35 @@
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Assessment.tsx",
       "components": [
+        "mp-app/studio/src/components/Jp7EntryPanel.tsx",
         "mp-app/studio/src/components/Jp7TrendPanel.tsx",
         "mp-app/studio/src/components/RemindersPanel.tsx",
         "mp-app/studio/src/components/SegmentalPanel.tsx",
         "mp-app/studio/src/components/StateView.tsx"
       ],
       "controls": {
-        "buttons": 4,
-        "inputs": 0,
+        "buttons": 5,
+        "inputs": 2,
         "numbers": 0,
-        "selects": 0,
+        "selects": 1,
         "modals": 0
       },
       "endpoints": [
+        {
+          "function": "recordJp7",
+          "method": "POST",
+          "path": "/api/v1/assessments/jp7",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "coach",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
         {
           "function": "fetchJp7Trend",
           "method": "GET",
@@ -227,8 +243,8 @@
         "mp-app/studio/src/components/icons.tsx"
       ],
       "controls": {
-        "buttons": 3,
-        "inputs": 0,
+        "buttons": 5,
+        "inputs": 1,
         "numbers": 0,
         "selects": 0,
         "modals": 0
@@ -249,10 +265,28 @@
             "admin",
             "super_admin"
           ]
+        },
+        {
+          "function": "createManualCheckin",
+          "method": "POST",
+          "path": "/api/v1/face/checkin",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "member",
+            "coach",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
         }
       ],
       "tests": [
-        "mp-app/studio/tests/checkInPage.test.tsx"
+        "mp-app/studio/tests/checkInPage.test.tsx",
+        "mp-app/studio/tests/offlineCheckinQueue.test.tsx"
       ]
     },
     {
@@ -274,6 +308,22 @@
           "function": "fetchCheckinFeed",
           "method": "GET",
           "path": "/api/v1/admin/checkins",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "coach",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchClassRoster",
+          "method": "GET",
+          "path": "/api/v1/classes/*/roster",
           "in_contract": true,
           "guards": [
             "permission"
@@ -320,6 +370,7 @@
         }
       ],
       "tests": [
+        "mp-app/studio/tests/classRoster.test.tsx",
         "mp-app/studio/tests/staffClassesGate.test.tsx"
       ]
     },
@@ -333,7 +384,7 @@
         "mp-app/studio/src/components/StateView.tsx"
       ],
       "controls": {
-        "buttons": 4,
+        "buttons": 5,
         "inputs": 0,
         "numbers": 0,
         "selects": 5,
@@ -467,6 +518,18 @@
           ]
         },
         {
+          "function": "lockUser",
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/lock",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
           "function": "revokeUserRole",
           "method": "DELETE",
           "path": "/api/v1/admin/users/*/role",
@@ -489,6 +552,18 @@
           "roles": [
             "super_admin"
           ]
+        },
+        {
+          "function": "unlockUser",
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/unlock",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
         }
       ],
       "tests": [
@@ -501,13 +576,15 @@
       "file": "mp-app/studio/src/pages/Dashboard.tsx",
       "components": [
         "mp-app/studio/src/components/AttendanceChart.tsx",
+        "mp-app/studio/src/components/AttentionPanel.tsx",
         "mp-app/studio/src/components/KpiCard.tsx",
         "mp-app/studio/src/components/MemberTable.tsx",
         "mp-app/studio/src/components/ScheduleTimeline.tsx",
+        "mp-app/studio/src/components/SetupChecklist.tsx",
         "mp-app/studio/src/components/StateView.tsx"
       ],
       "controls": {
-        "buttons": 4,
+        "buttons": 6,
         "inputs": 0,
         "numbers": 0,
         "selects": 0,
@@ -518,6 +595,22 @@
           "function": "fetchAttendance",
           "method": "GET",
           "path": "/api/v1/admin/attendance",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "coach",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchAttention",
+          "method": "GET",
+          "path": "/api/v1/admin/attention",
           "in_contract": true,
           "guards": [
             "permission"
@@ -548,6 +641,22 @@
           "function": "fetchMembersSummary",
           "method": "GET",
           "path": "/api/v1/admin/members-summary",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "coach",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchSetupChecklist",
+          "method": "GET",
+          "path": "/api/v1/admin/setup-checklist",
           "in_contract": true,
           "guards": [
             "permission"
@@ -653,6 +762,7 @@
       "file": "mp-app/studio/src/pages/Finance.tsx",
       "components": [
         "mp-app/studio/src/components/CouponPanel.tsx",
+        "mp-app/studio/src/components/FinanceAnomalyPanel.tsx",
         "mp-app/studio/src/components/LedgerPanel.tsx",
         "mp-app/studio/src/components/PaymentPanel.tsx",
         "mp-app/studio/src/components/PeriodReportPanel.tsx",
@@ -805,6 +915,21 @@
           ],
           "roles": [
             "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchFinanceAnomalies",
+          "method": "GET",
+          "path": "/api/v1/payments/finance/anomalies",
+          "in_contract": true,
+          "guards": [
+            "grant:finance.read",
+            "permission"
+          ],
+          "roles": [
             "manager",
             "admin",
             "super_admin"
@@ -973,15 +1098,16 @@
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Members.tsx",
       "components": [
+        "mp-app/studio/src/components/DuplicateMembersPanel.tsx",
         "mp-app/studio/src/components/MemberTable.tsx",
         "mp-app/studio/src/components/StateView.tsx",
         "mp-app/studio/src/components/icons.tsx"
       ],
       "controls": {
-        "buttons": 8,
-        "inputs": 2,
+        "buttons": 10,
+        "inputs": 3,
         "numbers": 1,
-        "selects": 1,
+        "selects": 3,
         "modals": 0
       },
       "endpoints": [
@@ -1043,6 +1169,22 @@
           ],
           "roles": [
             "member",
+            "coach",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchDuplicateMembers",
+          "method": "GET",
+          "path": "/api/v1/members/duplicates",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
             "coach",
             "reception",
             "manager",
@@ -1376,7 +1518,7 @@
         "mp-app/studio/src/components/StateView.tsx"
       ],
       "controls": {
-        "buttons": 10,
+        "buttons": 11,
         "inputs": 0,
         "numbers": 0,
         "selects": 4,
@@ -1472,6 +1614,18 @@
           ]
         },
         {
+          "function": "lockUser",
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/lock",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
           "function": "revokeUserRole",
           "method": "DELETE",
           "path": "/api/v1/admin/users/*/role",
@@ -1487,6 +1641,18 @@
           "function": "setUserRole",
           "method": "POST",
           "path": "/api/v1/admin/users/*/role",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "super_admin"
+          ]
+        },
+        {
+          "function": "unlockUser",
+          "method": "POST",
+          "path": "/api/v1/admin/users/*/unlock",
           "in_contract": true,
           "guards": [
             "permission"
@@ -2587,5 +2753,5 @@
       "tests": []
     }
   ],
-  "contract_paths": 168
+  "contract_paths": 176
 }

@@ -5,8 +5,10 @@ import {
   AuthError,
   fetchAudit,
   fetchUsers,
+  lockUser,
   revokeUserRole,
   setUserRole,
+  unlockUser,
   type AuditRow,
   type UserRow,
 } from "../lib/adminApi";
@@ -56,6 +58,20 @@ export function RoleManager() {
     }
   };
 
+  const toggleLock = async (u: UserRow) => {
+    setBusy(true);
+    setError(null);
+    try {
+      if (u.is_active) await lockUser(u.id);
+      else await unlockUser(u.id);
+      load();
+    } catch (e) {
+      setError(e instanceof AuthError ? e.message : errorMessage(e, "خطا"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
   if (!isOwner) return null;
 
   return (
@@ -76,7 +92,10 @@ export function RoleManager() {
       <div className="mt-3 space-y-2">
         {users.map((u) => (
           <div key={u.id} className="flex items-center gap-3 rounded-xl bg-surface/60 px-3 py-2">
-            <span className="flex-1 truncate text-sm">{u.full_name} · {u.phone}</span>
+            <span className="flex-1 truncate text-sm">
+              {u.full_name} · {u.phone}
+              {!u.is_active && <span className="mx-1 text-xs text-danger">قفل‌شده</span>}
+            </span>
             <Select
               aria-label={`نقش ${u.full_name}`}
               className="w-36"
@@ -93,6 +112,16 @@ export function RoleManager() {
                 onClick={() => revokeUserRole(u.id).then(load).catch((e) => setError(e.message))}
               >
                 ابطال
+              </button>
+            )}
+            {u.role !== "member" && u.role !== "super_admin" && (
+              <button
+                className="rounded-lg bg-warning/15 px-2 py-1 text-xs text-warning disabled:opacity-50"
+                disabled={busy}
+                data-testid={`toggle-lock-${u.id}`}
+                onClick={() => void toggleLock(u)}
+              >
+                {u.is_active ? "قفل حساب" : "بازکردن حساب"}
               </button>
             )}
           </div>

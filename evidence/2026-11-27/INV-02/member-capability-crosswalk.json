@@ -1,21 +1,21 @@
 {
   "meta": {
     "kind": "member",
-    "sha": "854b221d74158c6fdc863ac1cd58e30815886389",
-    "branch": "arena/f28af0aa-mp",
+    "sha": "61b0529f49ea4460dcee36cba432382f6f1c6804",
+    "branch": "main",
     "tracked_dirty": false,
-    "untracked": 43,
+    "untracked": 4,
     "sources": {
-      "backend/api/routes.json": "sha256_b64:CmMpEpWqzQizAxOuPmNZzZvY3uXcsJ7MrHkc1oy7or0",
-      "backend/security/rbac.py": "sha256_b64:CUJKeOLHUiicCOEjBSzYtpvy3Jq83Fb35Ur_7sJc_Rc",
+      "backend/api/routes.json": "sha256_b64:-4-lwdwrX6mqO17SLGaxpl2n0TWmnDODZJB8hbe0lKI",
+      "backend/security/rbac.py": "sha256_b64:rSYoSFw1_RMdBlz0PR6Xgb77XQbCFf24UQxGxAh7SAc",
       "studio/src/lib/roleNav.ts": "sha256_b64:NxY9Z5xOw8RBEVwl-gQRUHXjXst3AaCbKPjd7pEqaJ8",
-      "studio/src/lib/api.ts": "sha256_b64:hhkfkRNWdaDws6jKfnRM-uzgmXb5Bg6C6Ts-9GQZe4M",
-      "studio/src/lib/adminApi.ts": "sha256_b64:dWCEOf4j3lhpOfiDe-JZRKWVwOFR4FiH4eIqKxAxSz0",
+      "studio/src/lib/api.ts": "sha256_b64:rxWoaq_kFKldpzXPSRNLGG4KKmFVWqLX2Jn1kPZM9yo",
+      "studio/src/lib/adminApi.ts": "sha256_b64:IXnXj9HhJgWIhm4o5ioti95CNLpB67r-fmAOI6qCKpY",
       "studio/src/lib/navigation.ts": "sha256_b64:w2N_abs9EsTYrfSyAYYGhlYggaqlRwz4SotWt4hU7Ls"
     },
     "site_kinds": {
-      "template-base": 32,
-      "helper": 76,
+      "template-base": 34,
+      "helper": 83,
       "literal": 3
     },
     "dynamic_sites": 0,
@@ -134,6 +134,7 @@
       "route": null,
       "roles": null,
       "apis_used": [
+        "/api/v1/assessments/jp7",
         "/api/v1/assessments/limb",
         "/api/v1/assessments/{assessment_id}"
       ],
@@ -142,11 +143,11 @@
         "api.ts"
       ],
       "tests": [
-        "apiCoverage.test.ts",
         "test_api_contract.py",
         "test_battle.py",
         "test_e2e_adaptive_loop.py",
         "test_e2e_dataflow.py",
+        "test_f10_12_attention_anthropometry.py",
         "test_m54_segmental.py"
       ],
       "uncovered_dynamic": [],
@@ -195,6 +196,7 @@
       "route": null,
       "roles": null,
       "apis_used": [
+        "/api/v1/assessments/jp7",
         "/api/v1/assessments/limb",
         "/api/v1/assessments/{assessment_id}"
       ],
@@ -203,11 +205,11 @@
         "api.ts"
       ],
       "tests": [
-        "apiCoverage.test.ts",
         "test_api_contract.py",
         "test_battle.py",
         "test_e2e_adaptive_loop.py",
         "test_e2e_dataflow.py",
+        "test_f10_12_attention_anthropometry.py",
         "test_m54_segmental.py"
       ],
       "uncovered_dynamic": [],
@@ -263,6 +265,7 @@
       ],
       "apis_used": [
         "/api/v1/admin/checkins",
+        "/api/v1/face/checkin",
         "/api/v1/face/qr-token",
         "/api/v1/members/me/checkins"
       ],
@@ -276,8 +279,8 @@
         "locustfile_full.py",
         "memberCheckin.test.tsx",
         "staffClassesGate.test.tsx",
-        "test_m45_checkin_feed.py",
-        "test_m46_security_matrix.py"
+        "test_api_contract.py",
+        "test_battle.py"
       ],
       "uncovered_dynamic": [],
       "status": "PARTIAL_REVIEW",
@@ -301,7 +304,7 @@
         "/api/v1/classes/book",
         "/api/v1/classes/cancel"
       ],
-      "apis_total": 3,
+      "apis_total": 4,
       "consumers": [
         "ScheduleTimeline.tsx",
         "api.ts"
@@ -360,7 +363,7 @@
         "/api/v1/members/me",
         "/api/v1/members/me/checkins"
       ],
-      "apis_total": 11,
+      "apis_total": 12,
       "consumers": [
         "AuthContext.tsx",
         "api.ts",
@@ -467,7 +470,7 @@
         "/api/v1/members/me",
         "/api/v1/members/me/checkins"
       ],
-      "apis_total": 10,
+      "apis_total": 11,
       "consumers": [
         "AuthContext.tsx",
         "api.ts",
@@ -494,6 +497,7 @@
       "route": null,
       "roles": null,
       "apis_used": [
+        "/api/v1/assessments/jp7",
         "/api/v1/assessments/limb",
         "/api/v1/assessments/{assessment_id}"
       ],
@@ -502,11 +506,11 @@
         "api.ts"
       ],
       "tests": [
-        "apiCoverage.test.ts",
         "test_api_contract.py",
         "test_battle.py",
         "test_e2e_adaptive_loop.py",
         "test_e2e_dataflow.py",
+        "test_f10_12_attention_anthropometry.py",
         "test_m54_segmental.py"
       ],
       "uncovered_dynamic": [],
@@ -618,11 +622,12 @@
       "apis_used": [
         "/api/v1/payments",
         "/api/v1/payments/coupons",
+        "/api/v1/payments/finance/anomalies",
         "/api/v1/payments/finance/commission",
         "/api/v1/payments/finance/export.csv",
         "/api/v1/payments/finance/summary"
       ],
-      "apis_total": 25,
+      "apis_total": 26,
       "consumers": [
         "api.ts"
       ],

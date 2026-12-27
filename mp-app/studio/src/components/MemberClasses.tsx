@@ -20,7 +20,8 @@
  * - خطای سرور (`already_booked`، ۴۰۳ و …) به‌صورت متن دیده‌شدنی می‌آید و حذف نمی‌شود.
  */
 import { useCallback, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { MotionProvider } from "./MotionProvider";
+import { m as motion } from "framer-motion";
 import {
   ApiError,
   ForbiddenError,
@@ -52,7 +53,7 @@ function failureMessage(error: unknown): string {
   return "کلاس‌ها از سرور دریافت نشد";
 }
 
-export function MemberClasses({ memberId: memberIdProp }: { memberId?: number } = {}) {
+function MemberClassesInner({ memberId: memberIdProp }: { memberId?: number } = {}) {
   const m = useMotionPreset();
   const [memberId, setMemberId] = useState<number | null>(memberIdProp ?? null);
   const [load, setLoad] = useState<Load>({ kind: "loading" });
@@ -285,5 +286,14 @@ export function MemberClasses({ memberId: memberIdProp }: { memberId?: number } 
         </motion.ul>
       )}
     </motion.section>
+  );
+}
+
+/** MemberClasses با LazyMotion(domAnimation) در همان چانکِ تنبل؛ کد layout/drag در باندل نمی‌آید. */
+export function MemberClasses(props: { memberId?: number } = {}) {
+  return (
+    <MotionProvider>
+      <MemberClassesInner memberId={props.memberId} />
+    </MotionProvider>
   );
 }

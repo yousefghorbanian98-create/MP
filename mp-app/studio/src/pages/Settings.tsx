@@ -7,7 +7,7 @@
  *   - نوشتن: `PUT /admin/flags` و سپس بازخوانی
  *   - خطا: پیام واقعی سرور، بدون سوییچِ خوش‌بینانه
  */
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { canSeePage, parseRole } from "../lib/roleNav";
 import { StateView } from "../components/StateView";

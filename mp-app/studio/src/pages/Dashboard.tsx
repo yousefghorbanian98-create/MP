@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { AttendanceChart } from "../components/AttendanceChart";
 import { KpiCard } from "../components/KpiCard";
@@ -8,7 +8,10 @@ import { fetchAttendance, fetchKpis } from "../lib/api";
 import { fa, useApi } from "../lib/useApi";
 import { useAppStore } from "../stores/appStore";
 import { StateView } from "../components/StateView";
+import { SetupChecklist } from "../components/SetupChecklist";
+import { AttentionPanel } from "../components/AttentionPanel";
 import { navigateToPage } from "../lib/navigation";
+import { canSeePage, parseRole } from "../lib/roleNav";
 
 /**
  * داشبورد (M45-c1) — KPI از `/admin/kpis`، حضور از `/admin/attendance`.
@@ -18,6 +21,8 @@ import { navigateToPage } from "../lib/navigation";
  */
 export function Dashboard() {
   const motionPreset = useMotionPreset();
+  const role = parseRole();
+  const showSetup = role === null || canSeePage("members", role);
   const { selectMember } = useAppStore();
   const kpis = useApi((s) => fetchKpis(undefined, s), []);
   const attendance = useApi((s) => fetchAttendance(7, undefined, s), []);
@@ -77,6 +82,9 @@ export function Dashboard() {
           {kpis.error}
         </div>
       )}
+
+      {showSetup && <SetupChecklist />}
+      {showSetup && <AttentionPanel />}
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((c, i) =>

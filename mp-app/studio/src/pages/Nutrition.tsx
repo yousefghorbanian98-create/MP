@@ -1,5 +1,5 @@
 import { WarningOutlined } from "../components/icons";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useCallback, useState } from "react";
 import { useMotionPreset } from "../lib/motion";
 import { fetchDailyNutrition, logFood, searchFoods, type FoodRow } from "../lib/api";
