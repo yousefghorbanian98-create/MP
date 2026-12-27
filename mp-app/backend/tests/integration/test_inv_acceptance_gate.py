@@ -80,6 +80,20 @@ def test_staff_payments_crosswalk_is_wired():
     assert any(path.endswith("/verify") for path in row["apis_used"])
 
 
+def test_crosswalk_parameters_do_not_claim_unrelated_static_routes():
+    """A wildcard in a call cannot hide a different endpoint at another position."""
+    spec = importlib.util.spec_from_file_location("crosswalk_v2", REPO / "scripts" / "crosswalk_v2.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    assert module.path_match("/api/v1/payments/{payment_id}/verify", "/api/v1/payments/*/verify")
+    assert module.path_match("/api/v1/payments/{payment_id}/verify", "/api/v1/payments/123/verify")
+    assert not module.path_match("/api/v1/payments/invoice/{member_id}", "/api/v1/payments/*/receipt")
+    assert not module.path_match("/api/v1/payments/{payment_id}/gateway-return", "/api/v1/payments/ledger/*")
+    assert module.path_match("/api/v1/admin/audit", module.canon("/api/v1/admin/audit${q}"))
+
+
 def test_script_is_wired_into_ci():
     """«یک تست محلی» کافی نیست: همین اسکریپت باید در CI هم اجرا شود."""
     ci = (REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")

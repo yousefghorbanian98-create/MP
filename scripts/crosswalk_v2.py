@@ -149,14 +149,23 @@ def source_digest(path: Path) -> str | None:
 
 
 def canon(path: str) -> str:
-    return PLACEHOLDER.sub("*", path.split("?")[0].rstrip("/"))
+    path = re.sub(r"\$\{(?:q|query|qs|params|search)\}$", "", path.split("?")[0])
+    return PLACEHOLDER.sub("*", path.rstrip("/"))
 
 
 def path_match(a: str, b: str) -> bool:
     pa, pb = canon(a).split("/"), canon(b).split("/")
     if len(pa) != len(pb):
         return False
-    return all(x == "*" or y == "*" or x == y for x, y in zip(pa, pb))
+    # The inventory is the first argument; a call-site parameter cannot stand in
+    # for a static operation suffix. Two patterns with parameters at different
+    # positions must not claim each other's routes (e.g. ledger/{id} versus
+    # {payment_id}/gateway-return). Concrete numeric IDs in tests still match.
+    wa = {i for i, part in enumerate(pa) if part == "*"}
+    wb = {i for i, part in enumerate(pb) if part == "*"}
+    if wa and wb and wa != wb:
+        return False
+    return all(x == y or (x == "*" and y.isdigit()) for x, y in zip(pa, pb))
 
 
 def under_prefix(path: str, prefix: str) -> bool:
