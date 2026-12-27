@@ -244,12 +244,14 @@
 
 ### سطح ۶ — شواهد/بازبینی چشمی (بدون تغییر کد)
 31. بازبینی چشمی `.mp-shell-bg` و `text-accent`/`text-warning` در پیش‌نمایش.
-32. اجرای کامل `npx vitest run` و `npm run build`.
+32. اجرای کامل `npx vitest run` و `npm run build`. ✅ انجام شد (۲۰۲۶-۱۲-۲۷): vitest کامل ۱۰۸ فایل/۷۰۰ تست PASS، ۱۵ SKIP، ۰ FAIL؛ build سبز.
 33. Lighthouse سه‌اجرا روی `/member` + axe روی صفحات.
 
 ### وضعیت اجرا (به‌روزرسانی ۲۰۲۶-۱۲-۲۷)
+- **شواهد کامل تست (۲۰۲۶-۱۲-۲۷):** `npx vitest run` کامل: ۱۰۸ فایل PASS / ۴ SKIP، ۷۰۰ تست PASS / ۱۵ SKIP / ۰ FAIL. `npm run build` سبز.
 - **شواهد/گیت‌های ممیزی (۲۰۲۶-۱۲-۲۷):** `tool_sweep` ۲۱ PASS / ۰ FAIL؛ crosswalkهای INV-02/INV-03 و `acceptance-matrix` بازتولید شدند؛ مکمل `contract-matrix-supplement-2026-12-27.json` پنج endpoint تازه (setup-checklist، attention، finance/anomalies، members/duplicates، members/merge) را سنجید؛ `Math.random` در `CheckIn.tsx` حذف شد (INV-05).
 - **انجام‌شده:** #2 (mypy اصلاح‌ها اعمال + config + تست ۷۸ passed)، #24 (WC-004 ثبت در NOTICE-THIRD-PARTY)، #6 (F10-06 backup/restore drill — تست‌ها ۱۰ passed)، CSP/mp.db/rate-limit/logging پیش‌تر موجود (audit #19 بخشی)، #5 (F10-04 صف چک‌این آفلاین پذیرش + idempotency سرور؛ ۳ تست backend + ۳ تست frontend)، #7 (F10-07 گزارش ناهنجاری مالی در `/payments/finance/anomalies` + پنل مالی؛ ۲ تست backend + ۱ تست frontend)، #9 (F10-10 چک‌لیست راه‌اندازی در `/admin/setup-checklist` + کارت داشبورد؛ ۳ تست backend + ۱ تست frontend)، #8 (F10-09 تشخیص/ادغام عضو تکراری: `GET /members/duplicates` + `POST /members/merge` با guard نقش manager/admin/super_admin، انتقال همهٔ ردیف‌های وابسته، حذف عضو/کاربر تکراری و `AuditLog` با `member_merge`؛ ۵ تست backend + ۲ تست frontend)، #10 (F10-12 کارت‌های «نیازمند توجه» در `GET /admin/attention` + `AttentionPanel` داشبورد؛ فرم ورود JP7 در صفحهٔ ارزیابی و گیت نقش WC-60؛ ۳ تست backend + ۴ تست frontend)، #11 (F10-13 فهرست نامدار رزرو/انتظار `GET /classes/{id}/roster` + دکمه در صفحهٔ کلاس‌ها؛ ۲ تست backend + ۱ تست frontend)، #12 بخش F10-14 (قفل/بازکردن حساب کارکنان WC-805 در `POST /admin/users/{id}/lock|unlock` + دکمه در RoleManager + AuditLog؛ ۲ تست backend + ۱ تست frontend). typecheck/build سبز.
 - **مسدود/نیاز به محیط:** #4 (F10-01 QA مرورگر — preview خصوصی ۴۰۳)، #16 (OPS-01 تصمیم باز)، #20 (Flutter — SDK نیست)، #21 (security queue — خارجی)، #28 (F10-02 CI واقعی — از sandbox دیده نمی‌شود)، #31/33 (بازبینی چشمی/Lighthouse — محیط).
-- **نیاز به لوپ اختصاصی (بزرگ، چند فایل+تست):** #12 ادامهٔ F10-15/16 (منتظر WC-005)، #13 (F10-17)، #14 (F10-18)، #15 (F10-20)، #17/18/19 (release/infra)، #22/23/25/26/27 (تصمیم‌ها)، #29/30 (debt/audit)، #32 (vitest کامل — فقط spot-check انجام شد).
+- **انجام‌شدهٔ نشست ۲۰۲۶-۱۲-۲۷ (ادامه):** #10 (F10-12)، #11 (F10-13)، #12 بخش F10-14 (قفل حساب)، #32 (vitest کامل ۷۰۰ PASS/۰ FAIL؛ build سبز)، و گیت‌های شواهد/ممیوزی (tool_sweep ۲۱ PASS/۰ FAIL).
+- **نیاز به لوپ اختصاصی (بزرگ، چند فایل+تست):** #12 ادامهٔ F10-15/16 (منتظر WC-005)، #13 (F10-17)، #14 (F10-18)، #15 (F10-20)، #17/18/19 (release/infra)، #22/23/25/26/27 (تصمیم‌ها)، #29/30 (debt/audit).
 - **پیشنهاد:** هر یک از اقلام بزرگ در یک نشست/PR جداگانه با تست‌های هدفمند انجام شود؛ ترتیب همین §۹ حفظ می‌شود.
