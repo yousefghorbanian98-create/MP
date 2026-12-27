@@ -4,14 +4,14 @@
 > رفع می‌کند (تمپلیت `${base}`, alias نقش‌ها, مسیرهای پویا) — طبق یافته‌های
 > `review.md` خودِ اجرای قبلی. هیچ ردیفی CURRENT نمی‌شود.
 
-- SHA: `f515beef9d90ec5425e78f0b2cd1cfd7d47b22dc` · branch: `main` · tracked-dirty: `False` · untracked: `4`
-- `backend/api/routes.json` → `sha256_b64:LVokluslyDT2ZdgJMZ1SId6oPASl6xCXhCu--ovU5cw`
-- `backend/security/rbac.py` → `sha256_b64:KDV_JxS04W4Or7SwZmni-g0ggMuNLSydb-gP7HdKkdE`
+- SHA: `95fc9ce1cdc51d24fe1fb73df9e1bd030d5f7d8b` · branch: `main` · tracked-dirty: `False` · untracked: `4`
+- `backend/api/routes.json` → `sha256_b64:K-tbkUxqbS7c9CrqgfVvHF6BNRJkXRj9HKjI8VwsXLM`
+- `backend/security/rbac.py` → `sha256_b64:TOasvPC8Zzyx1f0UdSegZ7lJ5TUxaYzaB4AD1Fw7qW8`
 - `studio/src/lib/roleNav.ts` → `sha256_b64:NxY9Z5xOw8RBEVwl-gQRUHXjXst3AaCbKPjd7pEqaJ8`
-- `studio/src/lib/api.ts` → `sha256_b64:9D6OeWMxtDgpH_ogn1UGEQdpcdsKWibfYz1vuUYN95s`
+- `studio/src/lib/api.ts` → `sha256_b64:q7OYLOoizdeC8rKIUTP6FX0F68A7SAV1bWXeytXZi7E`
 - `studio/src/lib/adminApi.ts` → `sha256_b64:dWCEOf4j3lhpOfiDe-JZRKWVwOFR4FiH4eIqKxAxSz0`
 - `studio/src/lib/navigation.ts` → `sha256_b64:w2N_abs9EsTYrfSyAYYGhlYggaqlRwz4SotWt4hU7Ls`
-- call-site: `{'template-base': 32, 'helper': 82, 'literal': 3}` · پویا: **0**
+- call-site: `{'template-base': 32, 'helper': 83, 'literal': 3}` · پویا: **0**
 - شمارش: `GAP=2` · `PARTIAL_REVIEW=15`
 
 | وضعیت | معنا |
@@ -29,7 +29,7 @@
 | 3 | `bodycomp` | 1 فایل | — | — | 3 / 8 | `api.ts` | — | `test_api_contract.py`<br>`test_battle.py`<br>`test_e2e_adaptive_loop.py`<br>`test_e2e_dataflow.py` | **PARTIAL_REVIEW** |
 | 4 | `chat` | 2 فایل | — | super_admin, admin, manager, coach, reception, member | 1 / 3 | `api.ts` | — | `a11y.test.tsx`<br>`memberChatGate.test.tsx`<br>`test_e2e_adaptive_loop.py`<br>`test_m51_chat.py` | **PARTIAL_REVIEW** |
 | 5 | `checkin` | 2 فایل | — | super_admin, admin, manager, coach, reception, member | 4 / 12 | `api.ts`<br>`offlinePolicy.ts` | — | `a11y.test.tsx`<br>`locustfile_full.py`<br>`memberCheckin.test.tsx`<br>`staffClassesGate.test.tsx` | **PARTIAL_REVIEW** |
-| 6 | `classes` | 1 فایل | — | super_admin, admin, manager, coach, reception | 3 / 3 | `ScheduleTimeline.tsx`<br>`api.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`apiCoverage.test.ts`<br>`authFlow.test.tsx` | **PARTIAL_REVIEW** |
+| 6 | `classes` | 1 فایل | — | super_admin, admin, manager, coach, reception | 3 / 4 | `ScheduleTimeline.tsx`<br>`api.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`apiCoverage.test.ts`<br>`authFlow.test.tsx` | **PARTIAL_REVIEW** |
 | 7 | `feedback` | 3 فایل | — | — | 3 / 10 | `api.ts`<br>`offlinePolicy.ts` | — | `apiCoverage.test.ts`<br>`locustfile_full.py`<br>`offlineCacheWiring.test.tsx`<br>`offlineScopeGate.test.ts` | **PARTIAL_REVIEW** |
 | 8 | `home` | 1 فایل | — | — | 2 / 12 | `AuthContext.tsx`<br>`api.ts`<br>`offlinePolicy.ts` | — | `a11y.test.tsx`<br>`a11yRatchetGate.test.tsx`<br>`api.test.ts`<br>`authFlow.test.tsx` | **PARTIAL_REVIEW** |
 | 9 | `intake` | 2 فایل | — | — | 0 / 3 | — | — | — | **GAP** |

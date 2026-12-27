@@ -1,21 +1,21 @@
 {
   "meta": {
     "kind": "member",
-    "sha": "f515beef9d90ec5425e78f0b2cd1cfd7d47b22dc",
+    "sha": "95fc9ce1cdc51d24fe1fb73df9e1bd030d5f7d8b",
     "branch": "main",
     "tracked_dirty": false,
     "untracked": 4,
     "sources": {
-      "backend/api/routes.json": "sha256_b64:LVokluslyDT2ZdgJMZ1SId6oPASl6xCXhCu--ovU5cw",
-      "backend/security/rbac.py": "sha256_b64:KDV_JxS04W4Or7SwZmni-g0ggMuNLSydb-gP7HdKkdE",
+      "backend/api/routes.json": "sha256_b64:K-tbkUxqbS7c9CrqgfVvHF6BNRJkXRj9HKjI8VwsXLM",
+      "backend/security/rbac.py": "sha256_b64:TOasvPC8Zzyx1f0UdSegZ7lJ5TUxaYzaB4AD1Fw7qW8",
       "studio/src/lib/roleNav.ts": "sha256_b64:NxY9Z5xOw8RBEVwl-gQRUHXjXst3AaCbKPjd7pEqaJ8",
-      "studio/src/lib/api.ts": "sha256_b64:9D6OeWMxtDgpH_ogn1UGEQdpcdsKWibfYz1vuUYN95s",
+      "studio/src/lib/api.ts": "sha256_b64:q7OYLOoizdeC8rKIUTP6FX0F68A7SAV1bWXeytXZi7E",
       "studio/src/lib/adminApi.ts": "sha256_b64:dWCEOf4j3lhpOfiDe-JZRKWVwOFR4FiH4eIqKxAxSz0",
       "studio/src/lib/navigation.ts": "sha256_b64:w2N_abs9EsTYrfSyAYYGhlYggaqlRwz4SotWt4hU7Ls"
     },
     "site_kinds": {
       "template-base": 32,
-      "helper": 82,
+      "helper": 83,
       "literal": 3
     },
     "dynamic_sites": 0,
@@ -304,7 +304,7 @@
         "/api/v1/classes/book",
         "/api/v1/classes/cancel"
       ],
-      "apis_total": 3,
+      "apis_total": 4,
       "consumers": [
         "ScheduleTimeline.tsx",
         "api.ts"
