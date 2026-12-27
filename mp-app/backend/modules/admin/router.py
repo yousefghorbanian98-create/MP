@@ -86,6 +86,20 @@ def _kpis(db: DbSession):
     return _admin_kpis(db)
 
 
+@router.get("/setup-checklist", summary="چک‌لیست راه‌اندازی اولیهٔ باشگاه (F10-10)")
+def _setup_checklist(db: DbSession):
+    from modules.admin.setup import setup_checklist
+
+    return setup_checklist(db)
+
+
+@router.get("/attention", summary="کارت‌های «نیازمند توجه» داشبورد کارکنان (F10-12)")
+def _attention(db: DbSession):
+    from modules.admin.attention import attention_cards
+
+    return attention_cards(db)
+
+
 # ── M45: دادهٔ واقعی استودیو (جایگزین mock) [finn] ──
 
 
@@ -194,3 +208,17 @@ def revoke_role(user_id: int, db: DbSession, user: CurrentUser):
     from modules.admin.roles import revoke_role as _revoke
 
     return _revoke(db, actor=user, user_id=user_id)
+
+
+@router.post("/users/{user_id}/lock", summary="قفل حساب کارکنان (WC-805 / F10-14)")
+def lock_user(user_id: int, db: DbSession, user: CurrentUser):
+    from modules.admin.roles import set_user_active
+
+    return set_user_active(db, actor=user, user_id=user_id, active=False)
+
+
+@router.post("/users/{user_id}/unlock", summary="بازکردن حساب کارکنان (WC-805 / F10-14)")
+def unlock_user(user_id: int, db: DbSession, user: CurrentUser):
+    from modules.admin.roles import set_user_active
+
+    return set_user_active(db, actor=user, user_id=user_id, active=True)

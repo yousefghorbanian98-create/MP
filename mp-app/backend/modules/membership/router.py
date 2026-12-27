@@ -6,10 +6,10 @@ from fastapi import APIRouter, Depends, Query, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
-from app.deps import CurrentUser, DbSession, require_permission
+from app.deps import CurrentUser, DbSession, require_permission, require_roles
 from app.errors import ForbiddenError
 from app.ids import Id
-from modules.membership import service
+from modules.membership import dedupe, service
 from modules.membership.schemas import (
     MemberCreate,
     MemberOut,
@@ -180,6 +180,40 @@ def get_invoice(membership_id: int, db: DbSession, user: CurrentUser):
     # QF-00 — `member` به `/members/*` GET دسترسی دارد؛ بدون فرستادن کاربر،
     # صورتحساب هر عضوی (شامل gender و price) خواندنی بود.
     return service.membership_invoice(db, membership_id, user=user)
+
+
+# ── F10-09: تشخیص و ادغام عضو تکراری با لاگ ممیزی ──
+
+
+class MemberMergeIn(BaseModel):
+    primary_member_id: Id
+    duplicate_member_id: Id
+    reason: str = Field(..., min_length=3, max_length=300)
+
+
+@router.get("/duplicates", summary="تشخیص اعضای تکراری (F10-09)")
+def duplicate_members(
+    db: DbSession,
+    user: CurrentUser,
+    q: str | None = Query(None, max_length=120),
+):
+    """گروه‌های عضو با نام نرمال‌شده و جنسیت یکسان — فقط خواندن."""
+    return dedupe.find_duplicate_groups(db, name=q)
+
+
+@router.post(
+    "/merge",
+    summary="ادغام عضو تکراری در عضو اصلی + لاگ ممیزی (F10-09)",
+    dependencies=[Depends(require_roles("manager", "admin", "super_admin"))],
+)
+def merge_members(payload: MemberMergeIn, db: DbSession, actor: CurrentUser):
+    return dedupe.merge_members(
+        db,
+        actor=actor,
+        primary_member_id=payload.primary_member_id,
+        duplicate_member_id=payload.duplicate_member_id,
+        reason=payload.reason,
+    )
 
 
 @router.get("/{member_id}", response_model=MemberOut, summary="پروفایل عضو")

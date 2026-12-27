@@ -137,14 +137,21 @@ POLICIES: list[tuple[str, str, str]] = [
     ("coach", "/api/v1/classes", "POST"),
     ("coach", "/api/v1/classes/book", "POST"),
     ("coach", "/api/v1/classes/cancel", "POST"),
+    # F10-13 — فهرست نام‌دار رزروها/لیست انتظار: فقط کارکنان؛ عضو نه.
+    ("coach", "/api/v1/classes/*", "GET"),
     ("coach", "/api/v1/reports/*", "*"),
     # M45: دادهٔ واقعی استودیو — حضور و خلاصهٔ اعضا برای مربی/مدیر/پذیرش/مالک
     ("coach", "/api/v1/admin/attendance", "GET"),
     ("coach", "/api/v1/admin/checkins", "GET"),
     ("coach", "/api/v1/admin/members-summary", "GET"),
+    ("coach", "/api/v1/admin/setup-checklist", "GET"),
+    # F10-12 — کارت‌های «نیازمند توجه»: کارکنان (کادر) می‌بینند؛ عضو نه.
+    ("coach", "/api/v1/admin/attention", "GET"),
     ("reception", "/api/v1/admin/attendance", "GET"),
     ("reception", "/api/v1/admin/checkins", "GET"),
     ("reception", "/api/v1/admin/members-summary", "GET"),
+    ("reception", "/api/v1/admin/setup-checklist", "GET"),
+    ("reception", "/api/v1/admin/attention", "GET"),
     ("coach", "/api/v1/nutrition/*", "*"),
     # G8 — مربی طرف گفتگو
     ("coach", "/api/v1/chat/conversations", "GET"),
@@ -157,6 +164,7 @@ POLICIES: list[tuple[str, str, str]] = [
     ("coach", "/api/v1/notifications/*", "*"),
     # پذیرش: ثبت‌نام/پرداخت/چک‌این
     ("reception", "/api/v1/classes", "GET"),
+    ("reception", "/api/v1/classes/*", "GET"),
     ("reception", "/api/v1/members", "GET"),
     ("reception", "/api/v1/members", "POST"),
     ("reception", "/api/v1/members/*", "*"),
@@ -266,6 +274,12 @@ DENIES: list[tuple[str, str, str]] = [
     # واقعی بود (اجرای اول همین دور، ۲ تست whoami قرمز شد).
     ("coach", "/api/v1/members/me/checkins", "*"),
     ("reception", "/api/v1/members/me/checkins", "*"),
+    # ── F10-09 — ادغام عضو حساس است: فقط manager/admin/super_admin (guard نقش
+    # در روتر هم هست). تشخیص تکراری برای عضو عادی نه؛ `members/*` GET آن را باز می‌کرد.
+    ("member", "/api/v1/members/duplicates", "*"),
+    ("member", "/api/v1/members/merge", "*"),
+    ("coach", "/api/v1/members/merge", "*"),
+    ("reception", "/api/v1/members/merge", "*"),
     ("manager", "/api/v1/members/me/checkins", "*"),
     ("admin", "/api/v1/members/me/checkins", "*"),
     ("super_admin", "/api/v1/members/me/checkins", "*"),
@@ -275,6 +289,12 @@ DENIES: list[tuple[str, str, str]] = [
     ("admin", "/api/v1/admin/permissions/*", "*"),
     ("manager", "/api/v1/admin/permissions", "*"),
     ("manager", "/api/v1/admin/permissions/*", "*"),
+    # ── F10-14 / WC-805 — قفل/بازکردن حساب کارکنان فقط مالک سیستم (super_admin).
+    # manager/admin با «/*» مجازند؛ DENY صریح این دو مسیر را می‌بندد.
+    ("admin", "/api/v1/admin/users/*/lock", "*"),
+    ("admin", "/api/v1/admin/users/*/unlock", "*"),
+    ("manager", "/api/v1/admin/users/*/lock", "*"),
+    ("manager", "/api/v1/admin/users/*/unlock", "*"),
     ("coach", "/api/v1/axis-assessments/:id/review", "POST"),
     # ── M59 — یافتهٔ زندهٔ ۲۰۲۶-۱۱-۱۵ ──
     # `("member", "/api/v1/payments/*", "GET")` باعث می‌شد عضو عادی

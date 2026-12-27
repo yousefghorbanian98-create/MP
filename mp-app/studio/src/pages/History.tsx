@@ -5,7 +5,7 @@
  * قاعده: UI فقط گزینه‌های مجاز نقش را می‌سازد و بازهٔ ممنوع را نمی‌فرستد؛
  * سرور هم مستقلاً ۴۰۳ می‌دهد و پیامش عیناً نمایش داده می‌شود.
  */
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useCallback, useState, type ReactNode } from "react";
 import { useMotionPreset } from "../lib/motion";
 import { StateView } from "../components/StateView";

@@ -18,10 +18,10 @@ from typing import TYPE_CHECKING
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.errors import ApiError, ForbiddenError, NotFoundError
-
 if TYPE_CHECKING:
     from db.models import Conversation
+
+from app.errors import ApiError, ForbiddenError, NotFoundError
 
 CHAT_VERSION = "chat-1.0"
 MAX_BODY = 2000

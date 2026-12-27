@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { API_BASE, AuthError, ForbiddenError } from "../lib/api";
 import { getAccessToken, sessionFetch } from "../lib/session";

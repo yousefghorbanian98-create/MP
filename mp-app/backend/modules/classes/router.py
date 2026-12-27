@@ -82,3 +82,12 @@ def book(payload: BookIn, db: DbSession, user: CurrentUser):
 def cancel(payload: BookIn, db: DbSession, user: CurrentUser):
     b = service.cancel(db, class_id=payload.class_id, member_id=payload.member_id, user=user)
     return {"id": b.id, "status": b.status}
+
+
+@router.get(
+    "/{class_id}/roster",
+    summary="فهرست نام‌دار رزروها و لیست انتظار یک کلاس (F10-13)",
+    dependencies=[Depends(require_permission())],
+)
+def roster(class_id: int, db: DbSession):
+    return service.class_roster(db, class_id=class_id)

@@ -14,7 +14,7 @@
  * مرز نهایی همچنان RBAC سرور است.
  */
 import { useCallback, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Alert, Button, Empty, Popconfirm, Segmented, Select, Spin, Table } from "../lib/antdShim";
 import { Badge } from "../components/ui/Badge";
 import { useMotionPreset } from "../lib/motion";

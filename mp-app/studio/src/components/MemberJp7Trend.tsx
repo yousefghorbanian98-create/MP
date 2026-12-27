@@ -22,7 +22,8 @@
  *   نمایش داده می‌شود (این فایل هیچ ارجاع تصویری ندارد).
  */
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { MotionProvider } from "./MotionProvider";
+import { m as motion } from "framer-motion";
 import { ApiError, ForbiddenError, fetchJp7Trend, fetchMe, type Jp7Trend } from "../lib/api";
 import { toDate } from "../lib/clock";
 import { formatMemberDateTime } from "../lib/memberAccount";
@@ -57,7 +58,7 @@ function measuredAt(iso: string | null): string {
   return formatMemberDateTime(iso);
 }
 
-export function MemberJp7Trend({ memberId: memberIdProp }: { memberId?: number } = {}) {
+function MemberJp7TrendInner({ memberId: memberIdProp }: { memberId?: number } = {}) {
   const m = useMotionPreset();
   const [memberId, setMemberId] = useState<number | null>(memberIdProp ?? null);
   const [load, setLoad] = useState<Load>({ kind: "loading" });
@@ -292,5 +293,14 @@ export function MemberJp7Trend({ memberId: memberIdProp }: { memberId?: number }
         عکس پیشرفت بدن در این برش نه پیاده‌سازی شده و نه نمایش داده می‌شود.
       </motion.p>
     </motion.section>
+  );
+}
+
+/** MemberJp7Trend با LazyMotion(domAnimation) در همان چانکِ تنبل؛ کد layout/drag در باندل نمی‌آید. */
+export function MemberJp7Trend(props: { memberId?: number } = {}) {
+  return (
+    <MotionProvider>
+      <MemberJp7TrendInner memberId={props.memberId} />
+    </MotionProvider>
   );
 }

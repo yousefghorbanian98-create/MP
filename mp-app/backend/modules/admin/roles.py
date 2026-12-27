@@ -90,3 +90,52 @@ def revoke_role(db: Session, *, actor: User, user_id: int) -> dict:
     if target is not None:
         ensure_can_manage(actor.role, target.role)
     return set_role(db, actor=actor, user_id=user_id, role="member")
+
+
+def set_user_active(db: Session, *, actor: User, user_id: int, active: bool) -> dict:
+    """F10-14 / WC-805 — قفل/بازکردن حساب کارکنان.
+
+    فقط `super_admin`. قفل‌کردن حساب خود یا حساب مالک دیگر ممنوع است و این
+    مسیر فقط برای حساب کارکنان (`coach`/`reception`/`manager`/`admin`) است.
+    قفل واقعی است: `get_current_user` و ورود، `is_active=False` را رد می‌کنند.
+    هر تغییر با `AuditLog` (`staff_lock` / `staff_unlock`) ثبت می‌شود.
+    """
+    if actor.role != "super_admin":
+        raise ForbiddenError("فقط مالک سیستم (super_admin) می‌تواند حساب را قفل/باز کند")
+    if actor.id == user_id:
+        raise ApiError("قفل/بازکردن حساب خودتان مجاز نیست", code="self_lock")
+    target = db.get(User, user_id)
+    if target is None:
+        raise NotFoundError("کاربر یافت نشد")
+    if target.role == "super_admin":
+        raise ApiError("حساب مالک سیستم قابل قفل‌کردن نیست", code="owner_protected")
+    if target.role == "member":
+        raise ApiError("این مسیر فقط برای حساب کارکنان است", code="staff_only")
+    if bool(target.is_active) == active:
+        return {
+            "id": target.id,
+            "is_active": bool(target.is_active),
+            "changed": False,
+            "reason": "وضعیت حساب همین الان همین است",
+        }
+    target.is_active = active
+    db.add(
+        AuditLog(
+            actor_user_id=actor.id,
+            action="staff_unlock" if active else "staff_lock",
+            entity_type="user",
+            entity_id=target.id,
+            detail=json.dumps(
+                {"target_role": target.role, "is_active": active}, ensure_ascii=False
+            ),
+        )
+    )
+    db.commit()
+    return {
+        "id": target.id,
+        "is_active": active,
+        "changed": True,
+        "reason": (
+            "حساب باز شد — ثبت در لاگ ممیزی" if active else "حساب قفل شد — ثبت در لاگ ممیزی"
+        ),
+    }

@@ -4,14 +4,15 @@
 > هر operation در `routes.json` دقیقاً یک سبد دارد و شاهد هر سبد از خود مخزن سنجیده می‌شود.
 
 MATRIX_GENERATED_BY: scripts/inv09_acceptance.py
-MATRIX_OPERATIONS: 168
-MATRIX_COUNTS: PAGE=73 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=24
+MATRIX_OPERATIONS: 176
+MATRIX_COUNTS: PAGE=79 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=26
 
 | متد | مسیر | سبد | کلید/صداکننده | نقش مجاز | گارد | نقش غیرمجاز (اثبات) | شاهد |
 |---|---|---|---|---|---|---|---|
 | GET | `/api/v1/admin/analytics/churn-risk` | PAGE | STAFF:analytics | admin, manager, super_admin | permission | coach:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | GET | `/api/v1/admin/analytics/leaderboards` | PAGE | STAFF:analytics | admin, manager, super_admin | permission | coach:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | GET | `/api/v1/admin/attendance` | PAGE | STAFF:dashboard | admin, coach, manager, reception, super_admin | permission | member:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
+| GET | `/api/v1/admin/attention` | PAGE | STAFF:settings | admin, coach, manager, reception, super_admin | permission | member:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | GET | `/api/v1/admin/audit` | PAGE | STAFF:settings | admin, manager, super_admin | permission | coach:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | GET | `/api/v1/admin/checkins` | PAGE | MEMBER:checkin | admin, coach, manager, reception, super_admin | permission | member:403 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | GET | `/api/v1/admin/flags` | PAGE | STAFF:settings | admin, manager, super_admin | permission | coach:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
@@ -26,14 +27,17 @@ MATRIX_COUNTS: PAGE=73 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=24
 | GET | `/api/v1/admin/profile` | PAGE | STAFF:settings | admin, manager, super_admin | permission | coach:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | GET | `/api/v1/admin/retention` | PAGE | STAFF:analytics | super_admin | permission | admin:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | POST | `/api/v1/admin/retention/run` | PAGE | STAFF:analytics | super_admin | permission | admin:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
+| GET | `/api/v1/admin/setup-checklist` | PAGE | STAFF:settings | admin, coach, manager, reception, super_admin | permission | member:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | GET | `/api/v1/admin/users` | PAGE | STAFF:settings | super_admin | permission | admin:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
+| POST | `/api/v1/admin/users/{user_id}/lock` | API_ONLY | — | super_admin | permission | admin:403 | `evidence/2026-11-27/INV-09/api-only.json` |
 | DELETE | `/api/v1/admin/users/{user_id}/role` | API_ONLY | — | super_admin | permission | admin:403 | `evidence/2026-11-27/INV-09/api-only.json` |
 | POST | `/api/v1/admin/users/{user_id}/role` | API_ONLY | — | super_admin | permission | admin:403 | `evidence/2026-11-27/INV-09/api-only.json` |
+| POST | `/api/v1/admin/users/{user_id}/unlock` | API_ONLY | — | super_admin | permission | admin:403 | `evidence/2026-11-27/INV-09/api-only.json` |
 | POST | `/api/v1/ai/nutrition/generate` | STUDIO | generate | admin, coach, manager, member, super_admin | permission | reception:403 | `mp-app/studio/src/lib/api.ts` |
 | POST | `/api/v1/ai/program/generate` | STUDIO | generate | admin, coach, manager, member, super_admin | permission | reception:403 | `mp-app/studio/src/lib/api.ts` |
 | POST | `/api/v1/ai/suggest-weight` | PAGE | STAFF:assessment | admin, coach, manager, member, super_admin | permission | reception:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | POST | `/api/v1/assessments` | STUDIO | assessments | admin, coach, manager, super_admin | permission | member:403 | `mp-app/studio/src/lib/api.ts` |
-| POST | `/api/v1/assessments/jp7` | STUDIO | jp7 | admin, coach, manager, super_admin | permission | member:403 | `mp-app/studio/src/lib/api.ts` |
+| POST | `/api/v1/assessments/jp7` | PAGE | MEMBER:assessment14 | admin, coach, manager, super_admin | permission | member:403 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | GET | `/api/v1/assessments/jp7/member/{member_id}/trend` | STUDIO | trend | admin, coach, manager, member, super_admin | permission | member:403 | `mp-app/studio/src/lib/api.ts` |
 | POST | `/api/v1/assessments/limb` | PAGE | MEMBER:assessment14 | admin, coach, manager, member, super_admin | permission | reception:403 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | GET | `/api/v1/assessments/limb/member/{member_id}/report` | STUDIO | report | admin, coach, manager, member, super_admin | permission | member:403 | `mp-app/studio/src/lib/api.ts` |
@@ -62,13 +66,14 @@ MATRIX_COUNTS: PAGE=73 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=24
 | POST | `/api/v1/classes` | PAGE | MEMBER:classes | admin, coach, manager, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | POST | `/api/v1/classes/book` | PAGE | MEMBER:classes | admin, coach, manager, member, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | POST | `/api/v1/classes/cancel` | PAGE | MEMBER:classes | admin, coach, manager, member, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
+| GET | `/api/v1/classes/{class_id}/roster` | STUDIO | roster | admin, coach, manager, reception, super_admin | permission | member:403 | `mp-app/studio/src/lib/api.ts` |
 | GET | `/api/v1/expenses` | PAGE | STAFF:expenses | admin, manager, super_admin | grant:finance.read, permission | admin:401 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | POST | `/api/v1/expenses` | PAGE | STAFF:expenses | admin, manager, super_admin | grant:finance.write, permission | admin:401 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | DELETE | `/api/v1/expenses/{expense_id}` | STUDIO | expenses | admin, manager, super_admin | grant:finance.write, permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
 | PATCH | `/api/v1/expenses/{expense_id}` | STUDIO | expenses | admin, manager, super_admin | grant:finance.write, permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
 | GET | `/api/v1/expenses/{expense_id}/receipt` | STUDIO | receipt | admin, manager, super_admin | grant:finance.read, permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
 | POST | `/api/v1/expenses/{expense_id}/receipt` | STUDIO | receipt | admin, manager, super_admin | grant:finance.write, permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
-| POST | `/api/v1/face/checkin` | STUDIO | checkin | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
+| POST | `/api/v1/face/checkin` | PAGE | MEMBER:checkin | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | POST | `/api/v1/face/checkin-qr` | API_ONLY | — | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-09/api-only.json` |
 | POST | `/api/v1/face/checkins/{checkin_id}/exit` | API_ONLY | — | admin, coach, manager, member, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-09/api-only.json` |
 | POST | `/api/v1/face/consent` | NATIVE | consent | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `mp-app/client/lib/features/checkin/checkin_page.dart` |
@@ -88,6 +93,7 @@ MATRIX_COUNTS: PAGE=73 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=24
 | GET | `/api/v1/library/exercises/{exercise_id}` | STUDIO | exercises | admin, coach, manager, member, super_admin | permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
 | GET | `/api/v1/members` | PAGE | STAFF:members | admin, coach, manager, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | POST | `/api/v1/members` | PAGE | STAFF:members | admin, coach, manager, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
+| GET | `/api/v1/members/duplicates` | PAGE | STAFF:members | admin, coach, manager, reception, super_admin | permission | member:403 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | GET | `/api/v1/members/me` | PAGE | MEMBER:home | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | PUT | `/api/v1/members/me` | PAGE | MEMBER:home | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | GET | `/api/v1/members/me/checkins` | PAGE | MEMBER:checkin | member | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
@@ -96,6 +102,7 @@ MATRIX_COUNTS: PAGE=73 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=24
 | POST | `/api/v1/members/memberships/from-plan` | API_ONLY | — | admin, coach, manager, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-09/api-only.json` |
 | GET | `/api/v1/members/memberships/plans` | STUDIO | plans | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
 | GET | `/api/v1/members/memberships/{membership_id}/invoice` | API_ONLY | — | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-09/api-only.json` |
+| POST | `/api/v1/members/merge` | STUDIO | merge | admin, manager, super_admin | permission, roles | coach:403 | `mp-app/studio/src/lib/api.ts` |
 | GET | `/api/v1/members/{member_id}` | PAGE | STAFF:members | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | PATCH | `/api/v1/members/{member_id}` | PAGE | STAFF:members | admin, coach, manager, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-03/staff-page-crosswalk.json` |
 | GET | `/api/v1/members/{member_id}/memberships` | STUDIO | memberships | admin, coach, manager, member, reception, super_admin | permission | admin:401 | `mp-app/studio/src/lib/api.ts` |
@@ -116,6 +123,7 @@ MATRIX_COUNTS: PAGE=73 STUDIO=60 NATIVE=6 OPS=5 API_ONLY=24
 | POST | `/api/v1/payments` | PAGE | MEMBER:wallet | admin, manager, member, reception, super_admin | permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | GET | `/api/v1/payments/coupons` | PAGE | MEMBER:wallet | admin, manager, member, reception, super_admin | grant:finance.write, permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | POST | `/api/v1/payments/coupons` | PAGE | MEMBER:wallet | admin, manager, reception, super_admin | grant:finance.write, permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
+| GET | `/api/v1/payments/finance/anomalies` | PAGE | MEMBER:wallet | admin, manager, super_admin | grant:finance.read, permission | admin:403 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | POST | `/api/v1/payments/finance/commission` | PAGE | MEMBER:wallet | admin, manager, super_admin | grant:finance.write, permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | GET | `/api/v1/payments/finance/export.csv` | PAGE | MEMBER:wallet | admin, manager, super_admin | grant:finance.read, permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |
 | GET | `/api/v1/payments/finance/summary` | PAGE | MEMBER:wallet | admin, manager, super_admin | grant:finance.read, permission | admin:401 | `evidence/2026-11-27/INV-02/member-capability-crosswalk.json` |

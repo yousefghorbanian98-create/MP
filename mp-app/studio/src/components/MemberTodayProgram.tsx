@@ -17,7 +17,8 @@
  *   حرکات و فرم ثبت بازخورد رندر نمی‌شود و دلیلش متن دیده‌شدنی است.
  */
 import { lazy, Suspense, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { MotionProvider } from "./MotionProvider";
+import { m as motion } from "framer-motion";
 import type { MemberProgram, ReadinessReport } from "../lib/api";
 import {
   ProgramSafetyPanel,
@@ -131,7 +132,7 @@ function isNetworkFailure(error: string | null, needsSession: boolean): boolean 
   return Boolean(error && !needsSession && error.startsWith("اتصال به سرور برقرار نشد"));
 }
 
-export function MemberTodayProgram() {
+function MemberTodayProgramInner() {
   const m = useMotionPreset();
   const profile = useApi((signal) => fetchMe(undefined, signal), []);
   const memberId = profile.data?.id ?? null;
@@ -477,5 +478,14 @@ export function MemberTodayProgram() {
         </motion.p>
       )}
     </motion.section>
+  );
+}
+
+/** MemberTodayProgram با LazyMotion(domAnimation) در همان چانکِ تنبل؛ کد layout/drag در باندل نمی‌آید. */
+export function MemberTodayProgram() {
+  return (
+    <MotionProvider>
+      <MemberTodayProgramInner />
+    </MotionProvider>
   );
 }

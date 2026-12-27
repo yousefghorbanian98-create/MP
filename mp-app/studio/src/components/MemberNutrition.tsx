@@ -21,7 +21,8 @@
  * - این فایل هیچ محاسبهٔ تغذیه‌ای و هیچ ادعای پزشکی ندارد؛ همهٔ اعداد از سرور است.
  */
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { MotionProvider } from "./MotionProvider";
+import { m as motion } from "framer-motion";
 import {
   ApiError,
   ForbiddenError,
@@ -159,7 +160,7 @@ function DailyLogCard({ log }: { log: DailyFoodLog }) {
   );
 }
 
-export function MemberNutrition({ memberId: memberIdProp }: { memberId?: number } = {}) {
+function MemberNutritionInner({ memberId: memberIdProp }: { memberId?: number } = {}) {
   const m = useMotionPreset();
   const [memberId, setMemberId] = useState<number | null>(memberIdProp ?? null);
   const [state, setState] = useState<State>({ kind: "loading" });
@@ -302,5 +303,14 @@ export function MemberNutrition({ memberId: memberIdProp }: { memberId?: number 
 
       <DailyLogCard log={state.log} />
     </motion.section>
+  );
+}
+
+/** MemberNutrition با LazyMotion(domAnimation) در همان چانکِ تنبل؛ کد layout/drag در باندل نمی‌آید. */
+export function MemberNutrition(props: { memberId?: number } = {}) {
+  return (
+    <MotionProvider>
+      <MemberNutritionInner memberId={props.memberId} />
+    </MotionProvider>
   );
 }

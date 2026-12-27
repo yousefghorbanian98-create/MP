@@ -16,10 +16,10 @@ python3 scripts/interaction_map.py --check
 
 | سنجه | مقدار |
 |---|---|
-| مسیر قرارداد API | 168 |
+| مسیر قرارداد API | 176 |
 | صفحهٔ استودیو | 18 |
 | ویژگی کلاینت | 18 |
-| endpoint یکتای استفاده‌شده | 97 |
+| endpoint یکتای استفاده‌شده | 106 |
 | سطح بی‌تست | 5 |
 
 ## گپ‌های قرارداد
@@ -49,10 +49,11 @@ python3 scripts/interaction_map.py --check
 
 ### Assessment
 
-دکمه 4 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 5 · ورودی 2 · عدد 0 · انتخاب 1 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
+| POST | `/api/v1/assessments/jp7` | permission | coach, manager, admin, super_admin | بله |
 | GET | `/api/v1/assessments/jp7/member/*/trend` | permission | member, coach, manager, admin, super_admin | بله |
 | POST | `/api/v1/assessments/limb` | permission | member, coach, manager, admin, super_admin | بله |
 | GET | `/api/v1/assessments/limb/member/*/report` | permission | member, coach, manager, admin, super_admin | بله |
@@ -75,13 +76,14 @@ python3 scripts/interaction_map.py --check
 
 ### CheckIn
 
-دکمه 3 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 5 · ورودی 1 · عدد 0 · انتخاب 0 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
 | GET | `/api/v1/admin/checkins` | permission | coach, reception, manager, admin, super_admin | بله |
+| POST | `/api/v1/face/checkin` | permission | member, coach, reception, manager, admin, super_admin | بله |
 
-تست: `mp-app/studio/tests/checkInPage.test.tsx`
+تست: `mp-app/studio/tests/checkInPage.test.tsx`، `mp-app/studio/tests/offlineCheckinQueue.test.tsx`
 
 ### Classes
 
@@ -90,14 +92,15 @@ python3 scripts/interaction_map.py --check
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
 | GET | `/api/v1/admin/checkins` | permission | coach, reception, manager, admin, super_admin | بله |
+| GET | `/api/v1/classes/*/roster` | permission | coach, reception, manager, admin, super_admin | بله |
 | POST | `/api/v1/classes/book` | permission | member, coach, manager, admin, super_admin | بله |
 | POST | `/api/v1/classes/cancel` | permission | member, coach, manager, admin, super_admin | بله |
 
-تست: `mp-app/studio/tests/staffClassesGate.test.tsx`
+تست: `mp-app/studio/tests/classRoster.test.tsx`، `mp-app/studio/tests/staffClassesGate.test.tsx`
 
 ### ControlCenter
 
-دکمه 4 · ورودی 0 · عدد 0 · انتخاب 5 · دیالوگ 0
+دکمه 5 · ورودی 0 · عدد 0 · انتخاب 5 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -111,20 +114,24 @@ python3 scripts/interaction_map.py --check
 | GET | `/api/v1/admin/retention` | permission | super_admin | بله |
 | POST | `/api/v1/admin/retention/run` | permission | super_admin | بله |
 | GET | `/api/v1/admin/users` | permission | super_admin | بله |
+| POST | `/api/v1/admin/users/*/lock` | permission | super_admin | بله |
 | DELETE | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
 | POST | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
+| POST | `/api/v1/admin/users/*/unlock` | permission | super_admin | بله |
 
 تست: `mp-app/studio/tests/controlCenter.test.tsx`
 
 ### Dashboard
 
-دکمه 4 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
+دکمه 6 · ورودی 0 · عدد 0 · انتخاب 0 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
 | GET | `/api/v1/admin/attendance` | permission | coach, reception, manager, admin, super_admin | بله |
+| GET | `/api/v1/admin/attention` | permission | coach, reception, manager, admin, super_admin | بله |
 | GET | `/api/v1/admin/kpis` | permission | manager, admin, super_admin | بله |
 | GET | `/api/v1/admin/members-summary` | permission | coach, reception, manager, admin, super_admin | بله |
+| GET | `/api/v1/admin/setup-checklist` | permission | coach, reception, manager, admin, super_admin | بله |
 
 تست: `mp-app/studio/tests/dashboard.test.tsx`
 
@@ -156,6 +163,7 @@ python3 scripts/interaction_map.py --check
 | POST | `/api/v1/payments/*/reject` | grant:finance.write, permission | reception, manager, admin, super_admin | بله |
 | POST | `/api/v1/payments/*/verify` | grant:finance.write, permission | reception, manager, admin, super_admin | بله |
 | POST | `/api/v1/payments/coupons` | grant:finance.write, permission | reception, manager, admin, super_admin | بله |
+| GET | `/api/v1/payments/finance/anomalies` | grant:finance.read, permission | manager, admin, super_admin | بله |
 | POST | `/api/v1/payments/finance/commission` | grant:finance.write, permission | manager, admin, super_admin | بله |
 | GET | `/api/v1/payments/finance/summary` | grant:finance.read, permission | manager, admin, super_admin | بله |
 | GET | `/api/v1/payments/ledger/*` | permission | member, reception, manager, admin, super_admin | بله |
@@ -200,7 +208,7 @@ python3 scripts/interaction_map.py --check
 
 ### Members
 
-دکمه 8 · ورودی 2 · عدد 1 · انتخاب 1 · دیالوگ 0
+دکمه 10 · ورودی 3 · عدد 1 · انتخاب 3 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -208,6 +216,7 @@ python3 scripts/interaction_map.py --check
 | POST | `/api/v1/ai/program/generate` | permission | member, coach, manager, admin, super_admin | بله |
 | GET | `/api/v1/axis-assessments/*/matrix` | permission | member, coach, manager, admin, super_admin | بله |
 | GET | `/api/v1/members/*` | permission | member, coach, reception, manager, admin, super_admin | بله |
+| GET | `/api/v1/members/duplicates` | permission | coach, reception, manager, admin, super_admin | بله |
 
 تست: `mp-app/studio/tests/staffMemberDetail.test.tsx`
 
@@ -241,7 +250,7 @@ python3 scripts/interaction_map.py --check
 
 ### Settings
 
-دکمه 10 · ورودی 0 · عدد 0 · انتخاب 4 · دیالوگ 0
+دکمه 11 · ورودی 0 · عدد 0 · انتخاب 4 · دیالوگ 0
 
 | متد | مسیر | guard | نقش‌ها | در قرارداد |
 |---|---|---|---|---|
@@ -252,8 +261,10 @@ python3 scripts/interaction_map.py --check
 | DELETE | `/api/v1/admin/permissions/*` | permission | super_admin | بله |
 | GET | `/api/v1/admin/permissions/known` | permission | super_admin | بله |
 | GET | `/api/v1/admin/users` | permission | super_admin | بله |
+| POST | `/api/v1/admin/users/*/lock` | permission | super_admin | بله |
 | DELETE | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
 | POST | `/api/v1/admin/users/*/role` | permission | super_admin | بله |
+| POST | `/api/v1/admin/users/*/unlock` | permission | super_admin | بله |
 
 تست: `mp-app/studio/tests/offlineCacheWiring.test.tsx`، `mp-app/studio/tests/settingsRole.test.tsx`
 
@@ -329,12 +340,12 @@ python3 scripts/interaction_map.py --check
 
 | نقش | تعداد endpoint | نمونهٔ سطح‌ها |
 |---|---|---|
-| admin | 102 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
-| coach | 72 | Assessment، Chat، CheckIn، Classes، Dashboard، History |
-| manager | 102 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
-| member | 72 | Assessment، Chat، Classes، Finance، MemberAccount، Members |
-| reception | 48 | Assessment، CheckIn، Classes، Dashboard، Finance، History |
-| super_admin | 118 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| admin | 109 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| coach | 78 | Assessment، Chat، CheckIn، Classes، Dashboard، History |
+| manager | 109 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
+| member | 73 | Assessment، Chat، CheckIn، Classes، Finance، MemberAccount |
+| reception | 53 | Assessment، CheckIn، Classes، Dashboard، Finance، History |
+| super_admin | 129 | Analytics، Assessment، Chat، CheckIn، Classes، ControlCenter |
 
 ## محدودیت صریح
 

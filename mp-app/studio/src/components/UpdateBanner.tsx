@@ -1,7 +1,7 @@
 /**
  * بنر به‌روزرسانی بدون نصب مجدد (M20) — نوار پایین با انیمیشن ورود.
  */
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { useUpdateCheck } from "../lib/update";
 

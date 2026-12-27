@@ -1,8 +1,9 @@
 import { UserOutlined } from "../components/icons";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { useMotionPreset } from "../lib/motion";
 import { MemberTable } from "../components/MemberTable";
+import { DuplicateMembersPanel } from "../components/DuplicateMembersPanel";
 import { Input, InputNumber, Select } from "../lib/antdShim";
 import {
   fetchAssessmentHistory,
@@ -147,6 +148,7 @@ export function Members() {
   const matrixError = matrixState.error ?? "ماتریس ارزیابی دریافت نشد";
 
   return (
+    <div className="space-y-6">
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-3 xl:items-start">
       <div className="min-w-0 xl:col-span-2">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
@@ -417,6 +419,11 @@ export function Members() {
           </motion.aside>
         )}
         </AnimatePresence>
+      </div>
+      {/* F10-09 — تشخیص و ادغام عضو تکراری؛ ادغام سمت سرور نقش‌محور است. */}
+      <DuplicateMembersPanel
+        canMerge={role === null || role === "manager" || role === "admin" || role === "super_admin"}
+      />
     </div>
   );
 }

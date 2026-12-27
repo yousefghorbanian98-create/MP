@@ -24,7 +24,8 @@
  *   `reverses_entry_id` مشخص می‌شود.
  */
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { MotionProvider } from "./MotionProvider";
+import { m as motion } from "framer-motion";
 import { formatShopDateTime } from "../lib/format";
 import {
   ApiError,
@@ -98,7 +99,7 @@ function EntryRow({ row, index, m }: { row: LedgerRow; index: number; m: ReturnT
   );
 }
 
-export function MemberWallet({ memberId: memberIdProp }: { memberId?: number } = {}) {
+function MemberWalletInner({ memberId: memberIdProp }: { memberId?: number } = {}) {
   const m = useMotionPreset();
   const [memberId, setMemberId] = useState<number | null>(memberIdProp ?? null);
   const [load, setLoad] = useState<Load>({ kind: "loading" });
@@ -255,5 +256,14 @@ export function MemberWallet({ memberId: memberIdProp }: { memberId?: number } =
         </motion.p>
       </motion.div>
     </motion.section>
+  );
+}
+
+/** MemberWallet با LazyMotion(domAnimation) در همان چانکِ تنبل؛ کد layout/drag در باندل نمی‌آید. */
+export function MemberWallet(props: { memberId?: number } = {}) {
+  return (
+    <MotionProvider>
+      <MemberWalletInner memberId={props.memberId} />
+    </MotionProvider>
   );
 }

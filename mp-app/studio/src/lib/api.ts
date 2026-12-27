@@ -29,6 +29,7 @@ export class ApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
+    readonly code?: string,
   ) {
     super(message);
   }
@@ -700,6 +701,65 @@ export function updateMember(memberId: number, patch: MemberPatch, token = getTo
   return sendJson<MemberRecord>("PATCH", `/members/${memberId}`, patch, token);
 }
 
+// ── F10-09: تشخیص و ادغام عضو تکراری ──
+
+export interface DuplicateMemberRow {
+  member_id: number;
+  user_id: number;
+  full_name: string;
+  phone: string;
+  gender: string;
+  goal: string;
+  birth_date: string | null;
+  created_at: string | null;
+  is_active: boolean;
+  memberships: number;
+  checkins: number;
+  payments: number;
+}
+
+export interface DuplicateMemberGroup {
+  match_reason: string;
+  normalized_name: string;
+  gender: string;
+  suggested_primary_member_id: number;
+  members: DuplicateMemberRow[];
+}
+
+export interface DuplicateMembersReport {
+  rule_version: string;
+  generated_at: string;
+  scanned_members: number;
+  group_count: number;
+  groups: DuplicateMemberGroup[];
+}
+
+/** گروه‌های عضو با نام نرمال‌شده و جنسیت یکسان — فقط خواندن (F10-09). */
+export function fetchDuplicateMembers(token = getToken(), signal?: AbortSignal) {
+  return getJson<DuplicateMembersReport>("/members/duplicates", token, signal);
+}
+
+export interface MemberMergeResult {
+  rule_version: string;
+  primary_member_id: number;
+  merged_member_id: number;
+  merged_user_id: number;
+  filled_fields: string[];
+  moved: Record<string, number>;
+  dropped: Record<string, number>;
+  user_refs_moved: Record<string, number>;
+  audit_log_id: number;
+  reason: string;
+}
+
+/** ادغام عضو تکراری در عضو اصلی + لاگ ممیزی سمت سرور (F10-09). */
+export function mergeMembers(
+  payload: { primary_member_id: number; duplicate_member_id: number; reason: string },
+  token = getToken(),
+) {
+  return sendJson<MemberMergeResult>("POST", "/members/merge", payload, token);
+}
+
 export interface MemberMembership {
   id: number;
   member_id: number;
@@ -787,7 +847,7 @@ async function postJson<T>(
   if (resp.status === 401 || resp.status === 403) await throwAuthOrForbidden(resp);
   if (!resp.ok) {
     const detail = await resp.json().catch(() => null);
-    throw new ApiError(detail?.error?.message ?? `خطای ${resp.status}`, resp.status);
+    throw new ApiError(detail?.error?.message ?? `خطای ${resp.status}`, resp.status, detail?.error?.code);
   }
   return (await resp.json()) as T;
 }
@@ -1387,6 +1447,36 @@ export function cancelClassBooking(classId: number, memberId: number, token = ge
   return postJson<ClassBookingResult>("/classes/cancel", { class_id: classId, member_id: memberId }, token);
 }
 
+// ── F10-13: فهرست نام‌دار رزروها و لیست انتظار یک کلاس ──
+
+export interface ClassRosterRow {
+  booking_id: number;
+  member_id: number;
+  full_name: string;
+  status: string;
+  booked_at: string | null;
+}
+
+export interface ClassRoster {
+  class_id: number;
+  name: string;
+  capacity: number;
+  confirmed_count: number;
+  waitlisted_count: number;
+  seats_left: number;
+  confirmed: ClassRosterRow[];
+  waitlisted: ClassRosterRow[];
+  rule_version: string;
+}
+
+export function fetchClassRoster(
+  classId: number,
+  token = getToken(),
+  signal?: AbortSignal,
+) {
+  return getJson<ClassRoster>(`/classes/${classId}/roster`, token, signal);
+}
+
 // ── MEM-10 / PWA-39 — QR حضور: توکن کوتاه‌عمر + تاریخچهٔ چک‌این خود عضو ──
 //
 // قرارداد (با grep -n): `modules/face_id/router.py:70-80` توکن امضاشده می‌دهد
@@ -1426,6 +1516,170 @@ export function fetchCheckinQrToken(token = getToken(), signal?: AbortSignal) {
 
 export function fetchMyCheckins(limit = 10, offset = 0, token = getToken(), signal?: AbortSignal) {
   return getJson<MyCheckinHistory>(`/membership/me/checkins?limit=${limit}&offset=${offset}`, token, signal);
+}
+
+// ── F10-04: چک‌این دستی پذیرش با کلید idempotency صف آفلاین ──
+
+export interface ManualCheckinResult {
+  id: number;
+  member_id: number;
+  method: string;
+  result: string;
+  denial_reason: string;
+  created_at: string;
+  client_request_id?: string | null;
+}
+
+export function createManualCheckin(
+  memberId: number,
+  clientRequestId: string,
+  token = getToken(),
+) {
+  return postJson<ManualCheckinResult>(
+    "/face/checkin",
+    { member_id: memberId, method: "manual", client_request_id: clientRequestId },
+    token,
+  );
+}
+
+// ── F10-10: چک‌لیست راه‌اندازی اولیهٔ باشگاه ──
+
+export interface SetupStep {
+  key: string;
+  label: string;
+  done: boolean;
+  count: number;
+  page: string;
+}
+
+export interface SetupChecklist {
+  rule_version: string;
+  steps: SetupStep[];
+  done_count: number;
+  total: number;
+  completed: boolean;
+  next_step: string | null;
+  generated_at: string;
+}
+
+export function fetchSetupChecklist(token = getToken(), signal?: AbortSignal) {
+  return getJson<SetupChecklist>("/admin/setup-checklist", token, signal);
+}
+
+// ── F10-12: کارت‌های «نیازمند توجه» + ثبت JP7 ──
+
+export interface AttentionItem {
+  member_id?: number;
+  title: string;
+  detail: string;
+  days_left?: number;
+}
+
+export interface AttentionCard {
+  key: string;
+  title: string;
+  hint: string;
+  severity: string;
+  count: number;
+  page: string;
+  items: AttentionItem[];
+}
+
+export interface AttentionReport {
+  rule_version: string;
+  expiring_days: number;
+  cards: AttentionCard[];
+  total_items: number;
+  generated_at: string;
+}
+
+export function fetchAttention(token = getToken(), signal?: AbortSignal) {
+  return getJson<AttentionReport>("/admin/attention", token, signal);
+}
+
+export const JP7_SITES = [
+  "chest",
+  "triceps",
+  "subscapular",
+  "suprailiac",
+  "abdomen",
+  "thigh",
+  "calf",
+] as const;
+
+export interface Jp7MeasurementInput {
+  member_id: number;
+  age: number;
+  gender: "male" | "female";
+  skinfolds_mm: Record<string, number>;
+}
+
+export interface Jp7Measurement {
+  id: number;
+  member_id: number;
+  age: number;
+  gender: string;
+  skinfolds_mm: string;
+  body_fat_pct: number | null;
+  equation_version: string;
+  quality: string | null;
+  method: string | null;
+  measured_at: string;
+}
+
+export function recordJp7(input: Jp7MeasurementInput, token = getToken()) {
+  return postJson<Jp7Measurement>("/assessments/jp7", input, token);
+}
+
+// ── F10-07: گزارش ناهنجاری مالی ──
+
+export interface FinanceAnomalyAuditRow {
+  audit_id: number;
+  action?: string;
+  entity_type?: string;
+  entity_id: number | null;
+  actor_user_id: number | null;
+  detail: Record<string, unknown>;
+  created_at: string | null;
+  kind?: string;
+}
+
+export interface FinanceAnomalyDiscount {
+  payment_id: number;
+  member_id: number;
+  amount_rial: number;
+  discount_rial: number;
+  coupon_code: string;
+  status: string;
+  created_at: string | null;
+}
+
+export interface FinanceAnomalyRefund {
+  payment_id: number;
+  member_id: number;
+  amount_rial: number;
+  refund_reference: string;
+  refunded_at: string | null;
+  method: string;
+}
+
+export interface FinanceAnomalies {
+  rule_version: string;
+  generated_at: string;
+  counts: {
+    discounts: number;
+    price_changes: number;
+    refunds: number;
+    suspicious_corrections: number;
+  };
+  discounts: FinanceAnomalyDiscount[];
+  price_changes: FinanceAnomalyAuditRow[];
+  refunds: FinanceAnomalyRefund[];
+  suspicious_corrections: FinanceAnomalyAuditRow[];
+}
+
+export function fetchFinanceAnomalies(token = getToken(), signal?: AbortSignal) {
+  return getJson<FinanceAnomalies>("/payments/finance/anomalies", token, signal);
 }
 
 /** G12 — مرور جدول غذایی با فیلتر دسته (بدون جستجو = همهٔ غذاها). */

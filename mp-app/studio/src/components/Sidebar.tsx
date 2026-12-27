@@ -16,7 +16,7 @@ import {
   WalletOutlined,
 } from "./icons";
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { canSeePage, parseRole, roleBadgeLabel, roleTier } from "../lib/roleNav";
 import type { PageId } from "../stores/appStore";
 import { navigateToPage, parseStudioRoute, useStudioLocation } from "../lib/navigation";
@@ -145,7 +145,6 @@ export function Sidebar() {
                     >
                       {active && (
                         <motion.span
-                          layoutId={motionPreset.reduced ? undefined : "nav-pill"}
                           className="absolute inset-0 rounded-xl bg-gradient-to-l from-primary/30 via-primary/15 to-transparent ring-1 ring-primary/40 lg:rounded-2xl"
                           transition={
                             motionPreset.reduced

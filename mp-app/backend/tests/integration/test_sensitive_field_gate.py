@@ -59,7 +59,9 @@ ROLES: tuple[str, ...] = ("member", "coach", "reception", "manager", "admin", "s
 # `api/routes.json` خوانده شده، نه از حافظه — `GET /admin/profile` (دور ۲۶) سه
 # سلول اضافه کرد: admin, manager, super_admin.
 CONTENT_SCANNED = (
-    348  # +۵ سلول `GET /history` (coach, reception, manager, admin, super_admin) — WC-407
+    371  # +۵ سلول `GET /history` (WC-407) + ۲۳ سلول پنج GET تازهٔ F10:
+    # /admin/attention (5)، /admin/setup-checklist (5)، /classes/{class_id}/roster (5)،
+    # /members/duplicates (5)، /payments/finance/anomalies (3)
 )
 
 # کلیدهایی که در **هیچ** پاسخ JSON نباید دیده شوند. عمداً «token» خالی نیست:

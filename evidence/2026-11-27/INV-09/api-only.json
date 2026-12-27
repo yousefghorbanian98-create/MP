@@ -143,6 +143,18 @@
       "method": "GET",
       "path": "/api/v1/reports/confidential/{member_id}",
       "why": "گزارش محرمانهٔ عضو؛ هیچ صفحه‌ای این مسیر را صدا نمی‌زند."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/lock",
+      "why": "قفل حساب کارکنان؛ مصرف‌کننده در adminApi.ts (lockUser از RoleManager) است نه api.ts، پس این سنجش آن را API_ONLY می‌بیند."
+    },
+    {
+      "category": "no-client-callsite",
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/unlock",
+      "why": "بازکردن حساب کارکنان؛ مصرف‌کننده در adminApi.ts (unlockUser از RoleManager) است نه api.ts، پس این سنجش آن را API_ONLY می‌بیند."
     }
   ]
 }
