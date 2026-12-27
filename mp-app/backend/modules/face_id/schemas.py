@@ -51,6 +51,8 @@ class FaceTemplateOut(BaseModel):
 class CheckInIn(BaseModel):
     member_id: Id
     method: str = Field(..., pattern="^(qr|face|manual)$")
+    # F10-04: کلید idempotency صف آفلاین پذیرش؛ ارسال دوباره همان ردیف را برمی‌گرداند.
+    client_request_id: str | None = Field(None, min_length=8, max_length=64)
 
 
 class CheckInQrIn(BaseModel):
@@ -66,5 +68,6 @@ class CheckInOut(BaseModel):
     result: str
     denial_reason: str
     created_at: datetime
+    client_request_id: str | None = None
 
     model_config = {"from_attributes": True}

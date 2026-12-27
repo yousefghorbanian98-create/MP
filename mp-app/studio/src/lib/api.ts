@@ -1426,6 +1426,105 @@ export function fetchMyCheckins(limit = 10, offset = 0, token = getToken(), sign
   return getJson<MyCheckinHistory>(`/membership/me/checkins?limit=${limit}&offset=${offset}`, token, signal);
 }
 
+// ── F10-04: چک‌این دستی پذیرش با کلید idempotency صف آفلاین ──
+
+export interface ManualCheckinResult {
+  id: number;
+  member_id: number;
+  method: string;
+  result: string;
+  denial_reason: string;
+  created_at: string;
+  client_request_id?: string | null;
+}
+
+export function createManualCheckin(
+  memberId: number,
+  clientRequestId: string,
+  token = getToken(),
+) {
+  return postJson<ManualCheckinResult>(
+    "/face/checkin",
+    { member_id: memberId, method: "manual", client_request_id: clientRequestId },
+    token,
+  );
+}
+
+// ── F10-10: چک‌لیست راه‌اندازی اولیهٔ باشگاه ──
+
+export interface SetupStep {
+  key: string;
+  label: string;
+  done: boolean;
+  count: number;
+  page: string;
+}
+
+export interface SetupChecklist {
+  rule_version: string;
+  steps: SetupStep[];
+  done_count: number;
+  total: number;
+  completed: boolean;
+  next_step: string | null;
+  generated_at: string;
+}
+
+export function fetchSetupChecklist(token = getToken(), signal?: AbortSignal) {
+  return getJson<SetupChecklist>("/admin/setup-checklist", token, signal);
+}
+
+// ── F10-07: گزارش ناهنجاری مالی ──
+
+export interface FinanceAnomalyAuditRow {
+  audit_id: number;
+  action?: string;
+  entity_type?: string;
+  entity_id: number | null;
+  actor_user_id: number | null;
+  detail: Record<string, unknown>;
+  created_at: string | null;
+  kind?: string;
+}
+
+export interface FinanceAnomalyDiscount {
+  payment_id: number;
+  member_id: number;
+  amount_rial: number;
+  discount_rial: number;
+  coupon_code: string;
+  status: string;
+  created_at: string | null;
+}
+
+export interface FinanceAnomalyRefund {
+  payment_id: number;
+  member_id: number;
+  amount_rial: number;
+  refund_reference: string;
+  refunded_at: string | null;
+  method: string;
+}
+
+export interface FinanceAnomalies {
+  rule_version: string;
+  generated_at: string;
+  counts: {
+    discounts: number;
+    price_changes: number;
+    refunds: number;
+    suspicious_corrections: number;
+  };
+  discounts: FinanceAnomalyDiscount[];
+  price_changes: FinanceAnomalyAuditRow[];
+  refunds: FinanceAnomalyRefund[];
+  suspicious_corrections: FinanceAnomalyAuditRow[];
+}
+
+export function fetchFinanceAnomalies(token = getToken(), signal?: AbortSignal) {
+  return getJson<FinanceAnomalies>("/payments/finance/anomalies", token, signal);
+}
+
 /** G12 — مرور جدول غذایی با فیلتر دسته (بدون جستجو = همهٔ غذاها). */
 export function browseFoods(
   query: string,

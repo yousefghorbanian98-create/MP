@@ -1,8 +1,16 @@
 import { ScanOutlined } from "../components/icons";
 import { motion } from "framer-motion";
 import { SCAN_LOOP, useMotionPreset } from "../lib/motion";
-import { useState } from "react";
-import { fetchCheckinFeed } from "../lib/api";
+import { useEffect, useState } from "react";
+import { ApiError, createManualCheckin, fetchCheckinFeed } from "../lib/api";
+import { isOfflineCacheUnlocked } from "../lib/offlineCache";
+import {
+  enqueueOfflineCheckin,
+  loadOfflineCheckinQueue,
+  removeOfflineCheckin,
+  type OfflineCheckinQueueItem,
+} from "../lib/offlineAttendance";
+import { Input } from "../lib/antdShim";
 import { useApi } from "../lib/useApi";
 import { toDate } from "../lib/clock";
 import { StateView } from "../components/StateView";
@@ -22,12 +30,112 @@ const methodLabel: Record<string, string> = {
   manual: "دستی",
 };
 
+function newClientRequestId(): string {
+  const cryptoApi = globalThis.crypto;
+  if (cryptoApi && typeof cryptoApi.randomUUID === "function") {
+    return `ci-${cryptoApi.randomUUID()}`;
+  }
+  return `ci-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export function CheckIn() {
   const motionPreset = useMotionPreset();
   const role = parseRole();
   const [scanning, setScanning] = useState(true);
+  const [manualMemberId, setManualMemberId] = useState("");
+  const [manualBusy, setManualBusy] = useState(false);
+  const [manualNote, setManualNote] = useState<string | null>(null);
+  const [manualError, setManualError] = useState<string | null>(null);
+  const [queue, setQueue] = useState<OfflineCheckinQueueItem[]>([]);
   const { data, loading, error } = useApi((s) => fetchCheckinFeed(20, undefined, s), []);
   const feed = data?.items ?? [];
+
+  const syncQueue = async () => {
+    if (!isOfflineCacheUnlocked()) return;
+    let pending: OfflineCheckinQueueItem[] = [];
+    try {
+      pending = await loadOfflineCheckinQueue();
+    } catch {
+      return;
+    }
+    setQueue(pending);
+    if (pending.length === 0) return;
+    let networkFailed = false;
+    let serverError = "";
+    for (const item of pending) {
+      try {
+        await createManualCheckin(item.member_id, item.client_request_id);
+        await removeOfflineCheckin(item.client_request_id);
+      } catch (err) {
+        if (err instanceof ApiError && err.status === 0) {
+          networkFailed = true;
+          break;
+        }
+        // پاسخ قطعی سرور: همین کلید ثبت شده؛ نگه‌داشتنش صف را برای همیشه قفل می‌کند.
+        serverError = err instanceof ApiError ? err.message : "پاسخ نامعتبر سرور";
+        await removeOfflineCheckin(item.client_request_id);
+      }
+    }
+    const remaining = await loadOfflineCheckinQueue();
+    setQueue(remaining);
+    if (networkFailed) {
+      setManualNote("اتصال همچنان برقرار نیست؛ موردها در انتظار همگام‌سازی ماندند.");
+    } else if (serverError) {
+      setManualError(`همگام‌سازی با خطای سرور روبه‌رو شد: ${serverError}`);
+    } else if (remaining.length === 0) {
+      setManualNote("صف همگام‌سازی خالی شد — همهٔ ورودهای محلی به سرور رسیدند.");
+    }
+  };
+
+  useEffect(() => {
+    void syncQueue();
+    // فقط یک بار هنگام باز شدن صفحه؛ همگام‌سازی دستی هم دکمه دارد.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const submitManual = async () => {
+    setManualError(null);
+    setManualNote(null);
+    const memberId = Number(manualMemberId);
+    if (!Number.isSafeInteger(memberId) || memberId < 1) {
+      setManualError("شناسهٔ عضو باید عدد مثبت باشد");
+      return;
+    }
+    setManualBusy(true);
+    const clientRequestId = newClientRequestId();
+    try {
+      const result = await createManualCheckin(memberId, clientRequestId);
+      setManualNote(
+        result.result === "ok"
+          ? "ورود ثبت شد."
+          : `ورود ثبت شد؛ نتیجه: ${result.result}${result.denial_reason ? ` (${result.denial_reason})` : ""}`,
+      );
+      setManualMemberId("");
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 0) {
+        if (!isOfflineCacheUnlocked()) {
+          setManualError(
+            "اتصال به سرور برقرار نشد و کش آفلاین قفل است؛ رمز کش را در «تنظیمات» وارد کنید.",
+          );
+        } else {
+          await enqueueOfflineCheckin({
+            client_request_id: clientRequestId,
+            member_id: memberId,
+            queued_at: new Date().toISOString(),
+          });
+          setQueue(await loadOfflineCheckinQueue());
+          setManualNote(
+            "در انتظار همگام‌سازی — ورود محلی ثبت شد و با برگشت شبکه دوباره فرستاده می‌شود.",
+          );
+          setManualMemberId("");
+        }
+      } else {
+        setManualError(err instanceof ApiError ? err.message : "ثبت ورود انجام نشد");
+      }
+    } finally {
+      setManualBusy(false);
+    }
+  };
 
   if (role && !canSeePage("checkin", role)) {
     return (
@@ -87,6 +195,66 @@ export function CheckIn() {
       </motion.div>
 
       <div className="space-y-4 xl:col-span-2">
+        <div className="surface-card space-y-3 p-5">
+          <div>
+            <h2 className="text-base font-semibold">ثبت ورود دستی (پذیرش)</h2>
+            <p className="mt-1 text-xs text-ink-dim">
+              اگر شبکه قطع باشد ورود در صف محلی می‌ماند و بعد از اتصال دوباره فرستاده می‌شود؛ کلید
+              یکتا از ثبت دوباره جلوگیری می‌کند.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Input
+              value={manualMemberId}
+              onChange={(e) => setManualMemberId(e.target.value)}
+              placeholder="شناسهٔ عضو"
+              inputMode="numeric"
+              aria-label="شناسهٔ عضو برای ورود دستی"
+              className="focus-ring !w-36"
+            />
+            <button
+              type="button"
+              onClick={() => void submitManual()}
+              disabled={manualBusy}
+              className="rounded-xl bg-primary/25 px-4 py-2 text-sm font-semibold disabled:opacity-60"
+            >
+              {manualBusy ? "در حال ثبت…" : "ثبت ورود"}
+            </button>
+          </div>
+          {manualError ? (
+            <p role="alert" className="text-sm text-danger">
+              {manualError}
+            </p>
+          ) : null}
+          {manualNote ? (
+            <p role="status" className="text-sm text-accent">
+              {manualNote}
+            </p>
+          ) : null}
+          {queue.length > 0 && (
+            <div className="space-y-1" data-checkin-queue>
+              <p role="status" className="text-xs text-warning">
+                {queue.length} مورد در انتظار همگام‌سازی
+              </p>
+              <ul className="space-y-1 text-xs text-ink-dim">
+                {queue.map((item) => (
+                  <li key={item.client_request_id}>
+                    عضو #{item.member_id} · در انتظار همگام‌سازی
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                onClick={() => void syncQueue()}
+                disabled={manualBusy}
+                className="btn-ghost px-3 py-1.5 text-xs"
+              >
+                همگام‌سازی الان
+              </button>
+            </div>
+          )}
+        </div>
+
         <div className="surface-card p-5">
           <h2 className="mb-3 flex items-center justify-between text-base font-semibold">
             <span>ورودهای اخیر</span>

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Index, LargeBinary, String, func
+from sqlalchemy import DateTime, ForeignKey, Index, LargeBinary, String, func, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from db.base import Base, BranchMixin
@@ -49,7 +49,17 @@ class CheckIn(BranchMixin, Base):
     """چک‌این ورود به باشگاه (qr | face | manual)."""
 
     __tablename__ = "checkins"
-    __table_args__ = (Index("uq_checkins_qr_jti_hash", "qr_jti_hash", unique=True),)
+    __table_args__ = (
+        Index("uq_checkins_qr_jti_hash", "qr_jti_hash", unique=True),
+        # F10-04: کلید idempotency صف آفلاین پذیرش — ارسال دوباره همان ردیف را برمی‌گرداند.
+        Index(
+            "uq_checkins_client_request_id",
+            "client_request_id",
+            unique=True,
+            sqlite_where=text("client_request_id IS NOT NULL"),
+            postgresql_where=text("client_request_id IS NOT NULL"),
+        ),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     member_id: Mapped[int] = mapped_column(
@@ -60,6 +70,8 @@ class CheckIn(BranchMixin, Base):
     denial_reason: Mapped[str] = mapped_column(String(60), default="", nullable=False)
     # هش jti توکن QR یک‌بارمصرف؛ توکن خام هیچ‌وقت ذخیره نمی‌شود.
     qr_jti_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # F10-04: شناسهٔ یکتای درخواستکلاینت (صف آفلاین پذیرش)؛ ارسال دوباره ردیف دوم نمی‌سازد.
+    client_request_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
     )

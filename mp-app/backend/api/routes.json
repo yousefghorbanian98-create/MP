@@ -15,6 +15,7 @@
   "/api/v1/admin/profile",
   "/api/v1/admin/retention",
   "/api/v1/admin/retention/run",
+  "/api/v1/admin/setup-checklist",
   "/api/v1/admin/users",
   "/api/v1/admin/users/{user_id}/role",
   "/api/v1/ai/nutrition/generate",
@@ -93,6 +94,7 @@
   "/api/v1/nutrition/weight-logs",
   "/api/v1/payments",
   "/api/v1/payments/coupons",
+  "/api/v1/payments/finance/anomalies",
   "/api/v1/payments/finance/commission",
   "/api/v1/payments/finance/export.csv",
   "/api/v1/payments/finance/summary",
@@ -535,6 +537,33 @@
     "super_admin"
    ],
    "always_roles": [
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/setup-checklist",
+   "operationId": "_setup_checklist_api_v1_admin_setup_checklist_get",
+   "tags": [
+    "admin"
+   ],
+   "guards": [
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
+    "coach",
+    "reception",
+    "manager",
+    "admin",
     "super_admin"
    ],
    "anonymous": "never"
@@ -2794,6 +2823,28 @@
    ],
    "always_roles": [
     "reception",
+    "super_admin"
+   ],
+   "anonymous": "never"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/payments/finance/anomalies",
+   "operationId": "_finance_anomalies_api_v1_payments_finance_anomalies_get",
+   "tags": [
+    "payments"
+   ],
+   "guards": [
+    "grant:finance.read",
+    "permission"
+   ],
+   "scopes": [],
+   "roles": [
+    "manager",
+    "admin",
+    "super_admin"
+   ],
+   "always_roles": [
     "super_admin"
    ],
    "anonymous": "never"

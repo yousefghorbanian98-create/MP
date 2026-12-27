@@ -316,6 +316,17 @@ def _finance_csv(db: DbSession):
     return PlainTextResponse(payments_csv(db), media_type="text/csv; charset=utf-8")
 
 
+@router.get(
+    "/finance/anomalies",
+    summary="گزارش ناهنجاری مالی (F10-07)",
+    dependencies=[Depends(require_grant("finance.read"))],
+)
+def _finance_anomalies(db: DbSession, limit: int = Query(50, ge=1, le=200)):
+    from modules.payments.finance import finance_anomalies
+
+    return finance_anomalies(db, limit=limit)
+
+
 class CommissionIn(BaseModel):
     coach_id: Id
     rate: float | None = Field(default=None, ge=0, le=100)

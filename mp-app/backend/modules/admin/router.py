@@ -86,6 +86,13 @@ def _kpis(db: DbSession):
     return _admin_kpis(db)
 
 
+@router.get("/setup-checklist", summary="چک‌لیست راه‌اندازی اولیهٔ باشگاه (F10-10)")
+def _setup_checklist(db: DbSession):
+    from modules.admin.setup import setup_checklist
+
+    return setup_checklist(db)
+
+
 # ── M45: دادهٔ واقعی استودیو (جایگزین mock) [finn] ──
 
 

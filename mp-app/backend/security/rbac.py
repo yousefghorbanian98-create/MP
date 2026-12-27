@@ -142,9 +142,11 @@ POLICIES: list[tuple[str, str, str]] = [
     ("coach", "/api/v1/admin/attendance", "GET"),
     ("coach", "/api/v1/admin/checkins", "GET"),
     ("coach", "/api/v1/admin/members-summary", "GET"),
+    ("coach", "/api/v1/admin/setup-checklist", "GET"),
     ("reception", "/api/v1/admin/attendance", "GET"),
     ("reception", "/api/v1/admin/checkins", "GET"),
     ("reception", "/api/v1/admin/members-summary", "GET"),
+    ("reception", "/api/v1/admin/setup-checklist", "GET"),
     ("coach", "/api/v1/nutrition/*", "*"),
     # G8 — مربی طرف گفتگو
     ("coach", "/api/v1/chat/conversations", "GET"),

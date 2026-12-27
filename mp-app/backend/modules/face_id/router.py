@@ -45,7 +45,31 @@ def delete_face(member_id: int, db: DbSession, user: CurrentUser):
 
 @router.post("/checkin", response_model=CheckInOut, summary="چک‌این (US-106)")
 def check_in(payload: CheckInIn, db: DbSession, user: CurrentUser):
-    return service.check_in(db, payload.member_id, payload.method, user=user)
+    from sqlalchemy.exc import IntegrityError
+
+    try:
+        return service.check_in(
+            db,
+            payload.member_id,
+            payload.method,
+            user=user,
+            client_request_id=payload.client_request_id,
+        )
+    except IntegrityError:
+        # F10-04: دو ارسال هم‌زمان صف با یک کلید — ایندکس یکتا برنده را نگه داشت.
+        db.rollback()
+        if payload.client_request_id:
+            from db.models import CheckIn
+
+            existing = db.scalar(
+                select(CheckIn).where(
+                    CheckIn.client_request_id == payload.client_request_id,
+                    CheckIn.member_id == payload.member_id,
+                )
+            )
+            if existing is not None:
+                return existing
+        raise
 
 
 from modules.face_id.privacy import PRIVACY_NOTICE  # noqa: E402

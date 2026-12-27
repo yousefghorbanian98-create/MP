@@ -196,11 +196,25 @@ def _check_in(
     denial_reason: str = "",
     user=None,
     qr_jti_hash: str | None = None,
+    client_request_id: str | None = None,
 ) -> CheckIn:
-    """ثبت چک‌این (US-106) — ورود فقط با اشتراک فعال."""
+    """ثبت چک‌این (US-106) — ورود فقط با اشتراک فعال.
+
+    F10-04: اگر `client_request_id` تکراری باشد، همان ردیف قبلی برگردانده
+    می‌شود؛ صف آفلاین پذیرش ممکن است یک ورود را چند بار بفرستد.
+    """
     from app.security.ownership import ensure_member_scope
 
     ensure_member_scope(db, user, member_id)
+    if client_request_id:
+        existing = db.scalar(
+            select(CheckIn).where(
+                CheckIn.client_request_id == client_request_id,
+                CheckIn.member_id == member_id,
+            )
+        )
+        if existing is not None:
+            return existing
     if method == "face":
         # The endpoint accepts no verified probe or liveness evidence. Never record
         # an account-authenticated request as a successful biometric match.
@@ -230,6 +244,7 @@ def _check_in(
         result=result,
         denial_reason=denial_reason,
         qr_jti_hash=qr_jti_hash,
+        client_request_id=client_request_id,
         branch_id=member.branch_id,
     )
     db.add(ci)
@@ -253,6 +268,7 @@ def check_in(
     denial_reason: str = "",
     user=None,
     qr_jti_hash: str | None = None,
+    client_request_id: str | None = None,
 ) -> CheckIn:
     """Record a check-in and observe its end-to-end service duration."""
     from app.metrics import Timer
@@ -266,4 +282,5 @@ def check_in(
             denial_reason=denial_reason,
             user=user,
             qr_jti_hash=qr_jti_hash,
+            client_request_id=client_request_id,
         )

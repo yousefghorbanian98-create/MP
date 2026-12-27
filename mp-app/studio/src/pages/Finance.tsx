@@ -6,6 +6,7 @@ import { LedgerPanel } from "../components/LedgerPanel";
 import { ReceiptQueue } from "../components/ReceiptQueue";
 import { latinDecimal, toLatinDigits } from "../lib/digits";
 import { PeriodReportPanel } from "../components/PeriodReportPanel";
+import { FinanceAnomalyPanel } from "../components/FinanceAnomalyPanel";
 import { useState } from "react";
 import { Input } from "../lib/antdShim";
 import { useMountEffect } from "../lib/useMountEffect";
@@ -152,6 +153,8 @@ export function Finance() {
           )}
         </StateView>
       </div>
+
+      <FinanceAnomalyPanel />
 
       <PaymentPanel />
 
