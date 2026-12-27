@@ -4,11 +4,11 @@
 > رفع می‌کند (تمپلیت `${base}`, alias نقش‌ها, مسیرهای پویا) — طبق یافته‌های
 > `review.md` خودِ اجرای قبلی. هیچ ردیفی CURRENT نمی‌شود.
 
-- SHA: `1366957b3f9d6220d2b3950b2cc6bd6e6768accc` · branch: `main` · tracked-dirty: `False` · untracked: `4`
+- SHA: `ec6aec9a297c1a967c6a08407999fdda667daaff` · branch: `main` · tracked-dirty: `False` · untracked: `4`
 - `backend/api/routes.json` → `sha256_b64:-4-lwdwrX6mqO17SLGaxpl2n0TWmnDODZJB8hbe0lKI`
 - `backend/security/rbac.py` → `sha256_b64:rSYoSFw1_RMdBlz0PR6Xgb77XQbCFf24UQxGxAh7SAc`
 - `studio/src/lib/roleNav.ts` → `sha256_b64:NxY9Z5xOw8RBEVwl-gQRUHXjXst3AaCbKPjd7pEqaJ8`
-- `studio/src/lib/api.ts` → `sha256_b64:q7OYLOoizdeC8rKIUTP6FX0F68A7SAV1bWXeytXZi7E`
+- `studio/src/lib/api.ts` → `sha256_b64:rxWoaq_kFKldpzXPSRNLGG4KKmFVWqLX2Jn1kPZM9yo`
 - `studio/src/lib/adminApi.ts` → `sha256_b64:IXnXj9HhJgWIhm4o5ioti95CNLpB67r-fmAOI6qCKpY`
 - `studio/src/lib/navigation.ts` → `sha256_b64:w2N_abs9EsTYrfSyAYYGhlYggaqlRwz4SotWt4hU7Ls`
 - call-site: `{'template-base': 34, 'helper': 83, 'literal': 3}` · پویا: **0**
