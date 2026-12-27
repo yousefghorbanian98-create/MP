@@ -7,7 +7,7 @@
     "operations": 176,
     "studio_pages": 19,
     "tables": 65,
-    "test_files": 354
+    "test_files": 355
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
@@ -8576,7 +8576,7 @@
     "چهره و چک‌این": "mp-app/backend/app/main.py"
   },
   "tests": {
-    "backend": 212,
+    "backend": 213,
     "client": 30,
     "studio": 112
   }
