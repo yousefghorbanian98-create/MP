@@ -43,7 +43,7 @@ describe("TopBar — عنوان هر صفحه", () => {
       window.history.replaceState({}, "", `/staff/${page}`);
       useAppStore.setState({ page: page as PageId, search: "" });
       render(<TopBar />);
-      expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(title);
+      expect(screen.getByRole("heading", { level: 1, name: title })).toBeTruthy();
     });
   }
 });

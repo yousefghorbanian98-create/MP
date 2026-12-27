@@ -20,6 +20,7 @@
  * - خطای سرور (`already_booked`، ۴۰۳ و …) به‌صورت متن دیده‌شدنی می‌آید و حذف نمی‌شود.
  */
 import { useCallback, useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import {
   ApiError,
   ForbiddenError,
@@ -29,6 +30,7 @@ import {
   fetchMe,
   type GymClassRow,
 } from "../lib/api";
+import { useMotionPreset } from "../lib/motion";
 
 const bookingLabels: Record<string, string> = {
   confirmed: "رزرو شما: تأییدشده",
@@ -51,6 +53,7 @@ function failureMessage(error: unknown): string {
 }
 
 export function MemberClasses({ memberId: memberIdProp }: { memberId?: number } = {}) {
+  const m = useMotionPreset();
   const [memberId, setMemberId] = useState<number | null>(memberIdProp ?? null);
   const [load, setLoad] = useState<Load>({ kind: "loading" });
   const [action, setAction] = useState<{ classId: number; kind: "book" | "cancel" } | null>(null);
@@ -117,66 +120,115 @@ export function MemberClasses({ memberId: memberIdProp }: { memberId?: number } 
 
   if (load.kind === "error") {
     return (
-      <section aria-labelledby="member-classes-title" className="space-y-3">
+      <motion.section
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        aria-labelledby="member-classes-title"
+        className="space-y-3"
+      >
         <h3 id="member-classes-title" className="text-base font-semibold">
           کلاس و رزرو
         </h3>
         <p role="alert" className="text-sm text-danger">
           {load.message}
         </p>
-      </section>
+      </motion.section>
     );
   }
 
   if (load.kind === "loading") {
     return (
-      <section aria-labelledby="member-classes-title" className="space-y-3">
+      <motion.section
+        initial={m.fade.initial}
+        animate={m.fade.animate}
+        transition={m.fade.transition}
+        aria-labelledby="member-classes-title"
+        className="space-y-3"
+      >
         <h3 id="member-classes-title" className="text-base font-semibold">
           کلاس و رزرو
         </h3>
         <p role="status" className="text-sm text-ink-dim">
           در حال دریافت کلاس‌ها از سرور…
         </p>
-      </section>
+      </motion.section>
     );
   }
 
   return (
-    <section aria-labelledby="member-classes-title" className="space-y-4">
+    <motion.section
+      initial={m.rise.initial}
+      animate={m.rise.animate}
+      transition={m.rise.transition}
+      aria-labelledby="member-classes-title"
+      className="space-y-4"
+    >
       <div>
         <h3 id="member-classes-title" className="text-base font-semibold">
           کلاس و رزرو
         </h3>
-        <p className="mt-1 text-xs text-ink-dim">
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          className="mt-1 text-xs text-ink-dim"
+        >
           ظرفیت و وضعیت رزرو از سرور خوانده می‌شود. رزرو تکراری را سرور رد می‌کند و تصمیم
           نهایی با سرور است؛ این صفحه خودش چیزی اضافه نمی‌کند.
-        </p>
+        </motion.p>
       </div>
 
       {notice ? (
-        <p role="status" className="rounded-xl border border-success/30 bg-success/10 px-4 py-2 text-xs">
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          role="status"
+          className="rounded-xl border border-success/30 bg-success/10 px-4 py-2 text-xs"
+        >
           {notice}
-        </p>
+        </motion.p>
       ) : null}
       {actionError ? (
-        <p role="alert" className="rounded-xl border border-danger/30 bg-danger/10 px-4 py-2 text-xs">
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          role="alert"
+          className="rounded-xl border border-danger/30 bg-danger/10 px-4 py-2 text-xs"
+        >
           {actionError}
-        </p>
+        </motion.p>
       ) : null}
 
       {load.classes.length === 0 ? (
-        <p role="status" className="text-sm text-ink-dim">
+        <motion.p
+          initial={m.fade.initial}
+          animate={m.fade.animate}
+          transition={m.fade.transition}
+          role="status"
+          className="text-sm text-ink-dim"
+        >
           سرور هیچ کلاسی برنگرداند.
-        </p>
+        </motion.p>
       ) : (
-        <ul className="space-y-2">
-          {load.classes.map((item) => {
+        <motion.ul
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ ...m.tier("T2"), staggerChildren: 0.06 }}
+          className="space-y-2"
+        >
+          {load.classes.map((item, index) => {
             const booked = item.member_booking_status ?? null;
             const full = item.seats_left <= 0;
             const busy = action?.classId === item.id;
             return (
-              <li
+              <motion.li
                 key={item.id}
+                initial={m.slide.initial}
+                animate={m.slide.animate}
+                transition={{ ...m.tier("T2"), delay: m.stagger(index) }}
                 data-class-id={item.id}
                 data-seats-left={item.seats_left}
                 data-member-booking={booked ?? "none"}
@@ -200,30 +252,38 @@ export function MemberClasses({ memberId: memberIdProp }: { memberId?: number } 
                   </p>
                 ) : null}
 
-                <div className="mt-2 flex flex-wrap gap-2">
-                  <button
+                <motion.div
+                  initial={m.fade.initial}
+                  animate={m.fade.animate}
+                  transition={m.fade.transition}
+                  className="mt-2 flex flex-wrap gap-2"
+                >
+                  <motion.button
                     type="button"
                     disabled={busy || booked !== null}
+                    whileTap={m.press.whileTap}
+                    whileHover={m.hover.whileHover}
                     onClick={() => void mutate(item.id, "book", booked)}
                     className="rounded-xl bg-primary/25 px-3 py-1 text-xs font-semibold disabled:opacity-60"
                   >
                     {busy && action?.kind === "book" ? "در حال رزرو…" : "رزرو"}
-                  </button>
-                  <button
+                  </motion.button>
+                  <motion.button
                     type="button"
                     disabled={busy || booked === null}
+                    whileTap={m.press.whileTap}
+                    whileHover={m.hover.whileHover}
                     onClick={() => void mutate(item.id, "cancel", booked)}
                     className="rounded-xl bg-surface/70 px-3 py-1 text-xs font-semibold disabled:opacity-60"
                   >
                     {busy && action?.kind === "cancel" ? "در حال لغو…" : "لغو رزرو"}
-                  </button>
-                </div>
-              </li>
+                  </motion.button>
+                </motion.div>
+              </motion.li>
             );
           })}
-        </ul>
+        </motion.ul>
       )}
-
-    </section>
+    </motion.section>
   );
 }

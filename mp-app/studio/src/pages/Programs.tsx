@@ -135,7 +135,7 @@ export function Programs() {
 
   if (role && !canSeePage("programs", role)) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         برنامه‌ها برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
         توضیح می‌دهد چرا صفحه خالی است.
       </div>
@@ -148,7 +148,7 @@ export function Programs() {
         {...motionPreset.rise}
         className="space-y-4"
       >
-      <div className="glass-card flex items-center gap-3 border-accent/25 p-4">
+      <div className="surface-card flex items-center gap-3 border-accent/25 p-4">
         <span className="text-xl text-primary"><SwapOutlined aria-hidden /></span>
         <p className="text-sm text-ink-dim">
           اعداد بار/ست/تکرار فقط از <b className="text-accent-soft">موتور قواعد قطعی</b> تولید
@@ -174,17 +174,17 @@ export function Programs() {
           </button>
         ))}
         {data && (
-          <span className="mr-auto text-[11px] text-ink-dim">قاعده: {data.rule_version}</span>
+          <span className="mr-auto text-xs text-ink-dim">قاعده: {data.rule_version}</span>
         )}
       </div>
 
       {needsSession && (
-        <div className="glass-card border border-gold/30 p-4 text-sm text-gold">
+        <div className="surface-card border border-accent/30 p-4 text-sm text-accent">
           نشست معتبر نیست — برای ادامه با کد یک‌بارمصرف وارد شوید.
         </div>
       )}
       {offlineNote && (
-        <div role="status" className="glass-card border border-gold/30 p-4 text-sm text-gold">
+        <div role="status" className="surface-card border border-accent/30 p-4 text-sm text-accent">
           {offlineNote}
         </div>
       )}
@@ -203,11 +203,11 @@ export function Programs() {
             {...motionPreset.rise}
             transition={{ ...motionPreset.rise.transition, delay: motionPreset.stagger(i) }}
             {...motionPreset.hover}
-            className="glass-card-hover p-5"
+            className="surface-card p-5"
           >
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-semibold">{p.member_name || "بدون نام"}</h3>
+                <h2 className="font-semibold">{p.member_name || "بدون نام"}</h2>
                 <p className="text-xs text-ink-dim">
                   هدف: {p.goal || "—"} · {fa(p.weeks_count)} هفته · نسخهٔ موتور{" "}
                   {p.engine_version || "—"}
@@ -224,7 +224,7 @@ export function Programs() {
               const safety = parseSafety(p.safety_flags);
               if (!safety?.blocked?.length) return null;
               return (
-                <div className="mt-3 space-y-1 rounded-lg bg-danger/10 p-3 text-[11px] text-danger">
+                <div className="mt-3 space-y-1 rounded-lg bg-danger/10 p-3 text-xs text-danger">
                   {safety.blocked.map((b) => (
                     <p key={b.constraint}>
                       {b.label_fa}: {b.blocked_exercises.join("، ")} ممنوع — جایگزین:{" "}
@@ -246,7 +246,7 @@ export function Programs() {
               </p>
             )}
 
-            <div className="mt-4 flex items-center justify-between text-[11px] text-ink-dim">
+            <div className="mt-4 flex items-center justify-between text-xs text-ink-dim">
               <span>
                 {p.approved_at
                   ? `تأیید: ${formatShopDate(p.approved_at)}`
@@ -265,7 +265,7 @@ export function Programs() {
       {selectedMemberId === null ? (
         // یک پیام، نه دو تا: ReadinessPanel هم حالت خالی خودش را دارد و
         // اگر هر دو رندر شوند، کاربر دو کارت هم‌متن می‌بیند.
-        <section className="glass-card p-6 text-center text-sm text-ink-dim">
+        <section className="surface-card p-6 text-center text-sm text-ink-dim">
           برای دیدن آمادگی و حجم تمرین، یک عضو را از صفحهٔ «اعضا» انتخاب کنید.
         </section>
       ) : (

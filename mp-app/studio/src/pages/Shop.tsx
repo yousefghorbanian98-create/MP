@@ -138,7 +138,7 @@ export function Shop() {
 
   if (role && !canSeePage("shop", role)) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         فروشگاه برای نقش شما مجاز نیست.
       </div>
     );
@@ -208,7 +208,7 @@ export function Shop() {
         className="space-y-5"
       >
       {shopStatus && !purchaseOpen && (
-        <div className="glass-card space-y-1 p-4 text-sm" role="status">
+        <div className="surface-card space-y-1 p-4 text-sm" role="status">
           <p className="font-bold">خرید درون‌برنامه‌ای بسته است</p>
           <p className="text-ink-dim">
             خرید به‌صورت حضوری در باشگاه انجام می‌شود؛ کاتالوگ و قیمت فقط برای مشاهده است.
@@ -252,7 +252,7 @@ export function Shop() {
           </div>
 
           {visible.length === 0 ? (
-            <div className="glass-card p-8 text-center text-sm text-ink-dim">
+            <div className="surface-card p-8 text-center text-sm text-ink-dim">
               هنوز محصولی ثبت نشده است.
               {isOwner && " از تب «مدیریت کاتالوگ» اولین محصول را با تصویر بسازید."}
             </div>
@@ -263,7 +263,7 @@ export function Shop() {
                   key={p.id}
                   layout={!motionPreset.reduced}
                   {...motionPreset.rise}
-                  className="glass-card group overflow-hidden"
+                  className="surface-card group overflow-hidden"
                 >
                   {p.image_url ? (
                     <img
@@ -369,7 +369,7 @@ export function Shop() {
       </Modal>
 
       {tab === "cart" && (
-        <section className="glass-card space-y-4 p-5">
+        <section className="surface-card space-y-4 p-5">
           {!cart || cart.count === 0 ? (
             <p className="text-sm text-ink-dim">سبد خالی است.</p>
           ) : (
@@ -448,7 +448,7 @@ export function Shop() {
             <p className="text-sm text-ink-dim">سفارشی ثبت نشده است.</p>
           ) : (
             orders.map((o) => (
-              <article key={o.id} className="glass-card p-4">
+              <article key={o.id} className="surface-card p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-bold">سفارش #{fa(o.id)}</span>
                   <span className="pill">{o.status}</span>
@@ -509,7 +509,7 @@ export function Shop() {
             <p className="text-sm text-ink-dim">درخواستی وجود ندارد.</p>
           ) : (
             requests.map((r) => (
-              <article key={r.id} className="glass-card p-4">
+              <article key={r.id} className="surface-card p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-bold">
                     {r.kind_label} — #{fa(r.id)}
@@ -526,7 +526,7 @@ export function Shop() {
                     {r.status === "pending" ? "منتظر تأیید مالک" : r.status}
                   </span>
                 </div>
-                <pre className="mt-2 overflow-x-auto rounded-xl bg-black/30 p-3 text-[11px] text-ink-dim" dir="ltr">
+                <pre className="mt-2 overflow-x-auto rounded-xl bg-black/30 p-3 text-xs text-ink-dim" dir="ltr">
                   {JSON.stringify(r.payload, null, 2)}
                 </pre>
                 {isOwner && r.status === "pending" && r.requested_by !== undefined && (
@@ -631,7 +631,7 @@ function OwnerConsole({
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <form
-        className="glass-card space-y-3 p-5"
+        className="surface-card space-y-3 p-5"
         onSubmit={(e) => {
           e.preventDefault();
           void run(async () => {
@@ -673,13 +673,13 @@ function OwnerConsole({
         <button type="submit" className="focus-ring w-full rounded-xl bg-primary px-3 py-2 text-sm font-medium text-bg">
           ساخت محصول
         </button>
-        <p className="text-[11px] text-ink-dim">
+        <p className="text-xs text-ink-dim">
           {fa(products.length)} محصول در کاتالوگ — تغییر قیمت از همین فرم با SKU تکراری پیام خطا می‌دهد
         </p>
       </form>
 
       <form
-        className="glass-card space-y-3 p-5"
+        className="surface-card space-y-3 p-5"
         onSubmit={(e) => {
           e.preventDefault();
           void run(async () => {
@@ -728,7 +728,7 @@ function OwnerConsole({
       </form>
 
       <form
-        className="glass-card space-y-3 p-5 lg:col-span-2"
+        className="surface-card space-y-3 p-5 lg:col-span-2"
         onSubmit={(e) => {
           e.preventDefault();
           void run(async () => {
@@ -770,7 +770,7 @@ function OwnerConsole({
             </li>
           ))}
         </ul>
-        <p className="text-[11px] text-ink-dim">
+        <p className="text-xs text-ink-dim">
           شمارهٔ کارت ماسک‌شده نمایش داده می‌شود؛ کلید خصوصی درگاه هرگز از سرور برنمی‌گردد.
         </p>
       </form>
@@ -795,7 +795,7 @@ function AdminRequestForm({
 
   return (
     <form
-      className="glass-card space-y-3 p-5"
+      className="surface-card space-y-3 p-5"
       onSubmit={(e) => {
         e.preventDefault();
         void (async () => {
@@ -841,7 +841,7 @@ function AdminRequestForm({
           ارسال برای تأیید
         </button>
       </div>
-      {categories.length === 0 && <p className="text-[11px] text-ink-dim">دسته‌ای وجود ندارد؛ مالک باید ابتدا دسته بسازد.</p>}
+      {categories.length === 0 && <p className="text-xs text-ink-dim">دسته‌ای وجود ندارد؛ مالک باید ابتدا دسته بسازد.</p>}
     </form>
   );
 }

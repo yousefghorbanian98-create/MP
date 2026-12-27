@@ -1,47 +1,47 @@
 {
   "name": "Muscle Paradise",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Design tokens مشترک بین MP Studio (React) و MP Client (Flutter)",
   "color": {
-    "background": "#070B0A",
-    "surface": "#0E1412",
-    "surfaceBase": "#070B0A",
-    "surfaceRaised": "#0E1412",
-    "surfaceOverlay": "#162019",
-    "surfaceGlass": "rgba(14, 20, 18, 0.55)",
-    "border": "rgba(16, 185, 129, 0.20)",
-    "borderStrong": "rgba(16, 185, 129, 0.60)",
-    "strokeSubtle": "rgba(16, 185, 129, 0.20)",
-    "strokeStrong": "rgba(16, 185, 129, 0.60)",
-    "primary": "#10B981",
-    "primaryDark": "#059669",
-    "primaryLight": "#34D399",
-    "accent": "#F5C451",
-    "accentSoft": "#FDE68A",
-    "ink": "#F2F7F4",
-    "inkOnPrimary": "#04120C",
-    "textPrimary": "#F2F7F4",
-    "textSecondary": "#8B9E96",
-    "danger": "#FF6B9D",
-    "warning": "#FFC857",
-    "info": "#4DE8FF",
-    "success": "#34D399",
-    "successSoft": "#6EE7B7",
-    "successDeep": "#10B981",
-    "successPale": "#A7F3D0"
+    "background": "#04090C",
+    "surface": "#091015",
+    "surfaceBase": "#04090C",
+    "surfaceRaised": "#111A1F",
+    "surfaceOverlay": "#1D252B",
+    "surfaceGlass": "rgba(9, 16, 21, 0.55)",
+    "border": "rgba(32, 40, 44, 0.25)",
+    "borderStrong": "rgba(189, 198, 202, 0.70)",
+    "strokeSubtle": "rgba(32, 40, 44, 0.25)",
+    "strokeStrong": "rgba(189, 198, 202, 0.70)",
+    "primary": "#BCF053",
+    "primaryDark": "#8CB635",
+    "primaryLight": "#CCFC76",
+    "accent": "#CCFC76",
+    "accentSoft": "#DEFFA7",
+    "ink": "#EBEFF2",
+    "inkOnPrimary": "#010200",
+    "textPrimary": "#EBEFF2",
+    "textSecondary": "#89949A",
+    "danger": "#FF6C8B",
+    "warning": "#F1C955",
+    "info": "#64E0FF",
+    "success": "#A1D862",
+    "successSoft": "#CCFC76",
+    "successDeep": "#8CB635",
+    "successPale": "#DEFFA7"
   },
   "gradient": {
     "brand": {
-      "from": "#10B981",
-      "to": "#34D399"
+      "from": "#BCF053",
+      "to": "#CCFC76"
     },
     "accent": {
-      "from": "#F5C451",
-      "to": "#FDE68A"
+      "from": "#CCFC76",
+      "to": "#DEFFA7"
     }
   },
   "typography": {
-    "fontFamily": "Vazirmatn Variable, Vazirmatn, system-ui, sans-serif",
+    "fontFamily": "Vazirmatn Variable, Vazirmatn, Geologica, system-ui, sans-serif",
     "display": 32,
     "title": 24,
     "heading": 18,
@@ -56,9 +56,9 @@
     "xl": 32
   },
   "radius": {
-    "sm": 8,
-    "md": 12,
-    "lg": 16,
+    "sm": 4,
+    "md": 6,
+    "lg": 8,
     "full": 999
   },
   "elevation": {
@@ -97,10 +97,9 @@
     },
     "spring": "stiffness 260, damping 24"
   },
-  "_palette_source": "نسخهٔ ۱٫۲٫۰ (F1، طرح بازسازی ۲۰۲۶-۱۲-۲۰): پالت تازه «گرافیت + زمرد + طلا» — پس‌زمینه #070B0A، اکشن اصلی زمرد #10B981، تأکید طلایی #F5C451، متن روشن #F2F7F4، متن روی اکشن اصلی #04120C. تصمیم مالک WC-001. جایگزین پالت بنفش/سیان قبلی (D-6).",
-  "_semantic_additions": "نسخهٔ ۱٫۱٫۰ (T-27): سطوح معنایی (surfaceBase/Raised/Overlay)، خط معنایی (strokeSubtle/Strong)، خانوادهٔ success. نسخهٔ ۱٫۲٫۰: توکن inkOnPrimary تازه برای کنتراست متن روی اکشن اصلی (WC-001).",
-  "_visual_delta": "F1: پالت کامل عوض شد (بنفش/سیان → گرافیت/زمرد/طلا). successDeep اکنون هم‌ارز primary (#10B981).",
-  "_gradient_note": "گرادیان‌ها در Studio فقط از این مقادیر ساخته می‌شوند (brand-radial/accent-radial).",
-  "_motion_tiers": "T-33/T-36 (Wave 4.4): رده‌های معنایی T1/T2/T3 منبع مشترک وب (MOTION_TIERS در studio) و فلاتر (MpMotionTiers در design_tokens.g.dart). T1=fast=150ms و T2=base=250ms. T3=340ms است، نه slow=450ms، چون گیت G52 سقف DURATION.page ≤ 0.4s را نگه می‌دارد. نسخهٔ ۱٫۲٫۰: افزودن توکن‌های منحنی (easing) برای هم‌سان‌سازی CSS/JS/Flutter (D-M4).",
-  "_motion_easing": "نسخهٔ ۱٫۲٫۰ (D-M4): منحنی‌های easeOut/easeIn/easeInOut/spring به‌صورت توکن افزوده شدند تا CSS و JS و فلاتر از یک منبع بخوانند. easeOut = [0.22, 1, 0.36, 1] (EASE در motion.ts)."
+  "_palette_source": "نسخهٔ ۱٫۳٫۰ (بازطراحی Vantage): پالت «آبی-سیاه + لیمویی» — پس‌زمینه #04090C، اکشن اصلی لیمویی #BCF053، تأکید #CCFC76، متن روشن #EBEFF2، متن روی اکشن اصلی #010200. جایگزین پالت گرافیت/زمرد/طلا (WC-001).",
+  "_semantic_additions": "نسخهٔ ۱٫۱٫۰ (T-27): سطوح معنایی. نسخهٔ ۱٫۲٫۰: توکن inkOnPrimary. نسخهٔ ۱٫۳٫۰: رنگ‌های Vantage.",
+  "_visual_delta": "F2: پالت کامل عوض شد (گرافیت/زمرد/طلا → آبی-سیاه/لیمویی). radius 4/6/8.",
+  "_motion_tiers": "T-33/T-36 (Wave 4.4): رده‌های معنایی T1/T2/T3.",
+  "_motion_easing": "نسخهٔ ۱٫۲٫۰ (D-M4): منحنی‌های easeOut/easeIn/easeInOut/spring."
 }

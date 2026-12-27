@@ -42,9 +42,12 @@ _TIMESTAMP_TABLES = [
 def _drop_index_if_exists(table: str, name: str) -> None:
     """حذف ایندکس بدون ساختن SQL از رشته (F‑22).
 
-    وجود ایندکس با inspector بررسی می‌شود و حذف با `op.drop_index` انجام می‌شود، پس
-    متن SQL در این migration ساخته نمی‌شود. نام‌ها از فهرست ثابتِ همین فایل می‌آیند.
+    وجود ایندکس در حالت آنلاین با inspector بررسی می‌شود؛ آفلاین بدون اتصال
+    از `IF EXISTS` استفاده می‌کند. نام‌ها از فهرست ثابتِ همین فایل می‌آیند.
     """
+    if op.get_context().as_sql:
+        op.drop_index(name, table_name=table, if_exists=True)
+        return
     existing = {ix["name"] for ix in sa.inspect(op.get_bind()).get_indexes(table)}
     if name in existing:
         op.drop_index(name, table_name=table)

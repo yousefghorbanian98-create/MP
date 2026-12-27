@@ -8,11 +8,11 @@
  */
 export const memberAntdTheme: { token: Record<string, unknown> } = {
   token: {
-    colorPrimary: "#7c3aed",
-    colorBgContainer: "#ffffff",
-    colorBgElevated: "#ffffff",
-    colorText: "#14141a",
-    colorBorder: "rgba(20, 20, 26, 0.12)",
+    colorPrimary: "#BCF053",
+    colorBgContainer: "#091015",
+    colorBgElevated: "#091015",
+    colorText: "#EBEFF2",
+    colorBorder: "rgba(188, 240, 83, 0.14)",
     borderRadius: 14,
     fontFamily: "inherit",
   },

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-26",
+  "branch": "arena/f28af0aa-mp",
+  "base": "4a7f98f667e63b76b7dad7479b4b64ff796ac23e",
+  "tool": "k6 v1.1.0",
+  "script": "mp-app/backend/tests/load/k6_library_slo.js",
+  "environment": "Local FastAPI/Uvicorn, SQLite with 300 synthetic exercise rows; not production or a production SLO certification",
+  "vus": 8,
+  "duration_seconds": 8,
+  "thresholds": {"http_req_failed": "rate<0.01", "checks": "rate>0.99", "library_p95_ms": 300},
+  "endpoints": [
+    {"endpoint": "/health", "requests": 6264, "rps": 782.15, "p95_ms": 12.935, "failed_rate": 0, "checks_rate": 1},
+    {"endpoint": "/api/v1/health/ready", "requests": 2117, "rps": 263.87, "p95_ms": 53.833, "failed_rate": 0, "checks_rate": 1},
+    {"endpoint": "/api/v1/library/exercises?limit=100", "requests": 1406, "rps": 175.35, "p95_ms": 80.349, "failed_rate": 0, "checks_rate": 1, "expected_rows": 100},
+    {"endpoint": "/api/v1/library/exercises?limit=100&offset=100", "requests": 1334, "rps": 166.18, "p95_ms": 84.346, "failed_rate": 0, "checks_rate": 1, "expected_rows": 100}
+  ],
+  "live_pagination_smoke": {"page_2_status": 200, "first_id": 101, "last_id": 200, "rows": 100},
+  "result": "passed"
+}

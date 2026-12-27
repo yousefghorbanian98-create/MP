@@ -64,7 +64,7 @@ function Field({
     <label className="block text-xs text-ink-dim">
       {label}
       <Input aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1" />
-      {hint ? <span className="mt-1 block text-[11px] text-ink-dim">{hint}</span> : null}
+      {hint ? <span className="mt-1 block text-xs text-ink-dim">{hint}</span> : null}
     </label>
   );
 }

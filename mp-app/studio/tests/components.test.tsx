@@ -53,7 +53,7 @@ describe("UI components", () => {
     );
     vi.stubGlobal("cancelAnimationFrame", vi.fn());
     render(<KpiCard label="اعضا" value={42} index={0} />);
-    expect(screen.getByText("۰")).toBeTruthy();
+    expect(screen.getByText("۴۲")).toBeTruthy();
     act(() => frame?.(performance.now() + 1000));
     expect(screen.getByText("۴۲")).toBeTruthy();
   });

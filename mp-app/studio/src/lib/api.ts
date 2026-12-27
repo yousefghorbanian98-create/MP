@@ -1088,10 +1088,12 @@ export function browseExercises(
   query = "",
   token = getToken(),
   signal?: AbortSignal,
+  offset = 0,
 ) {
   const params = new URLSearchParams();
   if (muscleGroup) params.set("muscle_group", muscleGroup);
   if (query) params.set("q", query);
+  if (offset > 0) params.set("offset", String(offset));
   const qs = params.toString();
   return getJsonArray<ExerciseRow>(`/library/exercises${qs ? `?${qs}` : ""}`, token, signal);
 }

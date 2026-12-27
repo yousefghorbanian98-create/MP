@@ -6,9 +6,11 @@ import hmac
 import logging
 import threading
 from pathlib import Path
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request, Response
+from fastapi import APIRouter, Depends, Response, Security
 from fastapi.responses import JSONResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from prometheus_client import CONTENT_TYPE_LATEST
 
 from app.config import settings
@@ -37,6 +39,11 @@ def scrape_error_count() -> int:
 
 
 router = APIRouter(tags=["health"])
+metrics_bearer = HTTPBearer(
+    auto_error=False,
+    scheme_name="MetricsBearer",
+    description="Prometheus scrape token (MP_METRICS_TOKEN).",
+)
 
 
 def receipts_dir_bytes() -> int | None:
@@ -76,7 +83,9 @@ def publish_service_gauges() -> bool:
     return ok
 
 
-def require_metrics_token(request: Request) -> None:
+def require_metrics_token(
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Security(metrics_bearer)],
+) -> None:
     """گارد `/metrics` (WP 1.3 / F-06): Bearer با `MP_METRICS_TOKEN`.
 
     - توکن تنظیم‌نشده ⇒ ۴۰۳ (endpoint بسته است).
@@ -86,9 +95,8 @@ def require_metrics_token(request: Request) -> None:
     expected = settings.metrics_token
     if not expected:
         raise ForbiddenError("متریک‌ها در این محیط غیرفعال‌اند", code="metrics_disabled")
-    scheme, _, token = request.headers.get("authorization", "").partition(" ")
-    if scheme.lower() != "bearer" or not hmac.compare_digest(
-        token.strip().encode(), expected.encode()
+    if credentials is None or not hmac.compare_digest(
+        credentials.credentials.encode(), expected.encode()
     ):
         raise UnauthorizedError("توکن متریک معتبر نیست")
 

@@ -94,7 +94,10 @@ async def upload_expense_receipt(
     user: CurrentUser,
     file: Annotated[UploadFile, File(description="تصویر فیش (JPEG/PNG/WebP)")],
 ):
-    data = await file.read()
+    from app.receipt_upload import read_receipt_upload
+
+    receipts.ensure_upload_allowed(db, expense_id)
+    data = await read_receipt_upload(file)
     return receipts.upload(
         db,
         actor=user,

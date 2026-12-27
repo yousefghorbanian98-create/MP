@@ -85,7 +85,7 @@ export function Classes() {
 
   if (role && !canSeePage("classes", role)) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         کلاس‌ها برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام فقط
         توضیح می‌دهد چرا صفحه خالی است.
       </div>
@@ -94,10 +94,10 @@ export function Classes() {
 
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-      <motion.div {...motionPreset.fade} className="glass-card overflow-hidden xl:col-span-2">
+      <motion.div {...motionPreset.fade} className="surface-card overflow-hidden xl:col-span-2">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-primary/10 px-5 py-4">
           <h2 className="text-base font-semibold">کلاس‌ها — ظرفیت و رزرو</h2>
-          <label className="flex items-center gap-2 text-[11px] text-ink-dim">
+          <label className="flex items-center gap-2 text-xs text-ink-dim">
             شناسهٔ عضو
             <Input
               size="small"
@@ -127,16 +127,16 @@ export function Classes() {
               <div key={c.id} className="flex flex-wrap items-center gap-3 px-5 py-3" data-testid={`class-${c.id}`}>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">{c.name}</p>
-                  <p className="truncate text-[11px] text-ink-dim">
+                  <p className="truncate text-xs text-ink-dim">
                     {c.schedule_text || "زمان اعلام نشده"}
                     {c.coach_id == null ? " · مربی نامشخص" : ` · مربی #${fa(c.coach_id)}`}
                   </p>
                 </div>
-                <div className="text-left text-[11px] text-ink-dim">
+                <div className="text-left text-xs text-ink-dim">
                   <p>
                     ظرفیت {fa(c.capacity)} · تأییدشده {fa(c.confirmed)} · انتظار {fa(c.waitlisted)}
                   </p>
-                  <p className={full ? "text-gold" : "text-success-soft"}>
+                  <p className={full ? "text-accent" : "text-success-soft"}>
                     {full ? "ظرفیت پر — فقط لیست انتظار" : `${fa(c.seats_left)} جای خالی`}
                   </p>
                   <div className="mt-2 flex items-center gap-1">
@@ -163,7 +163,7 @@ export function Classes() {
                       className={
                         bookingResult.result.status === "confirmed"
                           ? "mt-1 text-success-soft"
-                          : "mt-1 text-gold"
+                          : "mt-1 text-accent"
                       }
                     >
                       {bookingLabel(bookingResult.result.status)} · #{fa(bookingResult.result.id)}
@@ -181,13 +181,13 @@ export function Classes() {
         </div>
         </StateView>
 
-        <p className="border-t border-primary/10 px-5 py-3 text-[11px] text-ink-dim">
+        <p className="border-t border-primary/10 px-5 py-3 text-xs text-ink-dim">
           GAP: فهرست نام‌دار رزروهای هر کلاس endpoint ندارد (نه در `api/routes.json`، نه در
           `modules/classes/router.py`) — این صفحه roster نمی‌سازد و شمارش‌ها را از سرور می‌خواند.
         </p>
       </motion.div>
 
-      <motion.div {...motionPreset.fade} className="glass-card overflow-hidden">
+      <motion.div {...motionPreset.fade} className="surface-card overflow-hidden">
         <div className="flex items-center justify-between border-b border-primary/10 px-5 py-4">
           <h2 className="text-base font-semibold">آخرین ورودها</h2>
           <span className="text-xs text-ink-dim">{feed.loading ? "…" : `${fa(recent.length)} ردیف`}</span>
@@ -213,7 +213,7 @@ export function Classes() {
                       : "رد شد"}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-ink-dim">
+                <p className="mt-1 text-xs text-ink-dim">
                   {row.checked_in_at ? toDate(row.checked_in_at).toISOString().slice(11, 16) : "زمان نامعلوم"}
                   {" · "}
                   {row.method === "qr" ? "QR" : row.method === "face" ? "چهره" : "دستی"}
@@ -224,7 +224,7 @@ export function Classes() {
           })}
         </div>
         </StateView>
-        <p className="border-t border-primary/10 px-5 py-3 text-[11px] text-ink-dim">
+        <p className="border-t border-primary/10 px-5 py-3 text-xs text-ink-dim">
           تأیید حضور توسط مربی endpoint ندارد؛ دکمه‌ای ساخته نمی‌شود. وضعیت هر ردیف از
           `GET /admin/checkins` خوانده می‌شود.
         </p>

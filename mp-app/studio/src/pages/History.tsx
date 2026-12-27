@@ -5,7 +5,9 @@
  * قاعده: UI فقط گزینه‌های مجاز نقش را می‌سازد و بازهٔ ممنوع را نمی‌فرستد؛
  * سرور هم مستقلاً ۴۰۳ می‌دهد و پیامش عیناً نمایش داده می‌شود.
  */
+import { motion } from "framer-motion";
 import { useCallback, useState, type ReactNode } from "react";
+import { useMotionPreset } from "../lib/motion";
 import { StateView } from "../components/StateView";
 import { JalaliDateField } from "../components/ui/JalaliDateField";
 import { Input } from "../lib/antdShim";
@@ -77,7 +79,7 @@ function HistoryRow({ event }: { event: HistoryEvent }) {
     formatShopDateTime(event.occurred_at),
   ].join(" · ");
   return (
-    <li className="glass-card space-y-1 p-4 text-sm">
+    <li className="surface-card space-y-1 p-4 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex flex-wrap items-center gap-2">
           <span className={`pill ${isPayment ? "pill-green" : "pill-muted"}`}>
@@ -111,6 +113,7 @@ function HistoryRow({ event }: { event: HistoryEvent }) {
 }
 
 export function History() {
+  const m = useMotionPreset();
   const role = parseRole();
   const policy = historyPolicyFor(role);
   const pageAllowed = role === null || canSeePage("history", role);
@@ -156,7 +159,7 @@ export function History() {
 
   if (!pageAllowed) {
     return (
-      <div className="glass-card p-5 text-sm text-ink-dim" role="alert">
+      <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
         تاریخچه برای نقش شما مجاز نیست.
       </div>
     );
@@ -186,8 +189,14 @@ export function History() {
   };
 
   return (
-    <section className="space-y-4" aria-label="تاریخچهٔ یکپارچه">
-      <div className="glass-card space-y-3 p-5">
+    <motion.section
+      initial={m.rise.initial}
+      animate={m.rise.animate}
+      transition={m.rise.transition}
+      className="space-y-4"
+      aria-label="تاریخچهٔ یکپارچه"
+    >
+      <div className="surface-card space-y-3 p-5">
         <div>
           <h2 className="text-sm font-bold">تاریخچهٔ پرداخت‌ها و ورودها</h2>
           <p className="mt-1 text-xs text-ink-dim">
@@ -300,6 +309,6 @@ export function History() {
           </div>
         )}
       </StateView>
-    </section>
+    </motion.section>
   );
 }
