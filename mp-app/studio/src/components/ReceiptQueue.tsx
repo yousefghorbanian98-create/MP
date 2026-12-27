@@ -23,7 +23,7 @@ import { errorMessage } from "../lib/errors";
 
 const formatRial = (value: number) => `${value.toLocaleString("fa-IR")} ریال`;
 
-export function ReceiptQueue() {
+export function ReceiptQueue({ canWrite = true }: { canWrite?: boolean }) {
   const [rows, setRows] = useState<PaymentRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<number | null>(null);
@@ -138,7 +138,7 @@ export function ReceiptQueue() {
             {
               title: "",
               key: "actions",
-              render: (_, row) => (
+              render: (_, row) => canWrite ? (
                 <div className="flex gap-2">
                   <Popconfirm
                     title="این فیش تأیید شود؟"
@@ -154,7 +154,7 @@ export function ReceiptQueue() {
                     رد
                   </Button>
                 </div>
-              ),
+              ) : null,
             },
           ]}
         />
@@ -162,7 +162,7 @@ export function ReceiptQueue() {
 
       <Modal
         title="رد فیش"
-        open={rejecting !== null}
+        open={canWrite && rejecting !== null}
         okText="ثبت رد"
         cancelText="انصراف"
         okButtonProps={{ disabled: reason.trim().length < 3, loading: busyId === rejecting?.id }}

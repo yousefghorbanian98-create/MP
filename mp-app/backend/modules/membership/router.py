@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
 from app.deps import CurrentUser, DbSession, require_permission
 from app.errors import ForbiddenError
 from app.ids import Id
+from app.security.grants import finance_permissions
 from modules.membership import service
 from modules.membership.schemas import (
     MemberCreate,
@@ -63,8 +64,8 @@ class MeUpdate(BaseModel):
     constraints: str | None = None
 
 
-def _me_dict(m, u) -> dict:
-    return {
+def _me_dict(m, u, db) -> dict:
+    result = {
         "id": m.id,
         "user_id": u.id,
         "full_name": u.full_name,
@@ -76,12 +77,18 @@ def _me_dict(m, u) -> dict:
         "height_cm": m.height_cm,
         "constraints": m.constraints,
     }
+    permissions = finance_permissions(u, db)
+    if permissions is not None:
+        result["finance_permissions"] = permissions
+    return result
 
 
 @router.get("/me", summary="پروفایل من (ساخت خودکار در اولین ورود)")
-def get_me(db: DbSession, user: CurrentUser):
+def get_me(db: DbSession, user: CurrentUser, response: Response):
     from db.models import Member
 
+    # مجوزهای مؤثر شخصی ممکن است در هر لحظه ابطال/منقضی شوند؛ پاسخ کش نمی‌شود.
+    response.headers["Cache-Control"] = "no-store"
     m = db.scalar(select(Member).where(Member.user_id == user.id))
     if m is None:
         from cache.keys import invalidate_member_caches
@@ -92,7 +99,7 @@ def get_me(db: DbSession, user: CurrentUser):
         db.commit()
         db.refresh(m)
         invalidate_member_caches(get_cache(), m.id)
-    return _me_dict(m, user)
+    return _me_dict(m, user, db)
 
 
 @router.get("/me/checkins", summary="تاریخچهٔ چک‌این‌های خود عضو (M80)")
@@ -135,7 +142,7 @@ def update_me(payload: MeUpdate, db: DbSession, user: CurrentUser):
     from cache.store import get_cache
 
     invalidate_member_caches(get_cache(), m.id)
-    return _me_dict(m, user)
+    return _me_dict(m, user, db)
 
 
 # ── M41: پلن جنسیت‌محور + صورتحساب [finn] ──

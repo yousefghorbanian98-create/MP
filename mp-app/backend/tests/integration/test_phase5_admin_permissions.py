@@ -242,3 +242,103 @@ def test_role_change_is_super_admin_only(client: TestClient) -> None:
     )
     assert res.status_code == 200
     assert res.json()["role"] == "coach"
+
+
+def test_finance_permissions_in_profile_are_deny_by_default(client: TestClient) -> None:
+    _, owner_h = _make_user("super_admin")
+    owner = client.get("/api/v1/members/me", headers=owner_h)
+    assert owner.status_code == 200
+    assert owner.headers["cache-control"] == "no-store"
+    assert owner.json()["finance_permissions"] == {"read": True, "write": True}
+
+    for role in ("admin", "manager"):
+        _, headers = _make_user(role)
+        me = client.get("/api/v1/members/me", headers=headers)
+        assert me.status_code == 200
+        assert me.headers["cache-control"] == "no-store"
+        assert me.json()["finance_permissions"] == {"read": False, "write": False}
+        summary = client.get("/api/v1/payments/finance/summary", headers=headers)
+        assert summary.status_code == 403
+        assert summary.json()["error"]["code"] == "permission_required"
+        expenses = client.get("/api/v1/expenses?from=2026-01-01&to=2026-01-31", headers=headers)
+        assert expenses.status_code == 403
+        assert expenses.json()["error"]["code"] == "permission_required"
+
+    for role in ("member", "coach", "reception"):
+        _, headers = _make_user(role)
+        me = client.get("/api/v1/members/me", headers=headers)
+        assert me.status_code == 200
+        assert "finance_permissions" not in me.json()
+
+
+def test_finance_profile_grants_are_independent_active_and_account_scoped(
+    client: TestClient,
+) -> None:
+    _, owner_h = _make_user("super_admin")
+    admin_id, admin_h = _make_user("admin")
+    _, other_h = _make_user("admin")
+    manager_id, manager_h = _make_user("manager")
+    read = _grant(owner_h, client, admin_id, "finance.read")
+    _grant(owner_h, client, manager_id, "finance.read")
+
+    def permissions(headers: dict) -> dict:
+        response = client.get("/api/v1/members/me", headers=headers)
+        assert response.status_code == 200, response.text
+        return response.json()["finance_permissions"]
+
+    assert permissions(admin_h) == {"read": True, "write": False}
+    assert permissions(other_h) == {"read": False, "write": False}
+    assert permissions(manager_h) == {"read": True, "write": False}
+    assert client.get("/api/v1/payments/finance/summary", headers=manager_h).status_code == 200
+    assert client.get("/api/v1/payments/finance/summary", headers=admin_h).status_code == 200
+    assert (
+        client.get("/api/v1/expenses?from=2026-01-01&to=2026-01-31", headers=admin_h).status_code
+        == 200
+    )
+    assert (
+        client.post(
+            "/api/v1/expenses",
+            json={"amount_rial": 1000, "category": "rent", "spent_on": "2026-01-01"},
+            headers=admin_h,
+        ).status_code
+        == 403
+    )
+
+    write = _grant(owner_h, client, admin_id, "finance.write")
+    assert permissions(admin_h) == {"read": True, "write": True}
+    assert client.delete(f"{PERMISSIONS}/{read['id']}", headers=owner_h).status_code == 200
+    assert permissions(admin_h) == {"read": False, "write": True}
+    assert client.get("/api/v1/payments/finance/summary", headers=admin_h).status_code == 403
+
+    with get_session_factory()() as session:
+        row = session.get(AdminPermission, write["id"])
+        assert row is not None
+        row.expires_at = datetime.now(UTC) - timedelta(minutes=1)
+        session.commit()
+    assert permissions(admin_h) == {"read": False, "write": False}
+
+
+def test_ordinary_staff_payments_stay_open_without_finance_grants(client: TestClient) -> None:
+    member_id, _, _ = _member_with_cash_payment(client)
+    _, reception = _make_user("reception")
+    _, admin = _make_user("admin")
+    _, manager = _make_user("manager")
+
+    for headers in (reception, admin, manager):
+        created = client.post(
+            "/api/v1/payments",
+            json={"member_id": member_id, "amount_rial": 1000, "method": "cash"},
+            headers=headers,
+        )
+        assert created.status_code in (200, 201), created.text
+        assert client.get("/api/v1/payments", headers=headers).status_code == 200
+        verify = client.post(
+            f"/api/v1/payments/{created.json()['id']}/verify", json={}, headers=headers
+        )
+        if headers is reception:
+            assert verify.status_code == 200, verify.text
+            refund = client.post(f"/api/v1/payments/{created.json()['id']}/refund", headers=headers)
+            assert refund.status_code == 403, refund.text
+        else:
+            assert verify.status_code == 403, verify.text
+            assert verify.json()["error"]["code"] == "permission_required"

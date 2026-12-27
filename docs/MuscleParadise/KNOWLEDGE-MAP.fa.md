@@ -6,7 +6,7 @@
 
 ## ۰) در یک نگاه
 
-در این مخزن: **۱۶۸ عملیات API** در **۱۴۶ مسیر**، **۱۸ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۷ دروازهٔ کیفیت** و **۳۳۹ فایل تست** (استودیو ۱۰۴ · کلاینت ۳۰ · بک‌اند ۲۰۵).
+در این مخزن: **۱۶۸ عملیات API** در **۱۴۶ مسیر**، **۱۹ صفحهٔ استودیو**، **۱۸ ویژگی کلاینت فلاتر**، **۶۵ جدول داده**، **۵۷ دروازهٔ کیفیت** و **۳۴۱ فایل تست** (استودیو ۱۰۶ · کلاینت ۳۰ · بک‌اند ۲۰۵).
 
 ### مسیرهای پیشنهادی خواندن
 
@@ -175,7 +175,7 @@
 | `POST` | `/api/v1/nutrition/plans/{plan_id}/approve` | permission | coach, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/nutrition/weight-logs` | permission | member, coach, manager, admin, super_admin | ۱ |
 | `GET` | `/api/v1/payments` | permission | member, reception, manager, admin, super_admin | ۱ |
-| `POST` | `/api/v1/payments` | permission | member, reception, manager, admin, super_admin | ۱ |
+| `POST` | `/api/v1/payments` | permission | member, reception, manager, admin, super_admin | ۲ |
 | `GET` | `/api/v1/payments/coupons` | grant:finance.write, permission | member, reception, manager, admin, super_admin | ۰ (بدون سطح UI) |
 | `POST` | `/api/v1/payments/coupons` | grant:finance.write, permission | reception, manager, admin, super_admin | ۱ |
 | `POST` | `/api/v1/payments/finance/commission` | grant:finance.write, permission | manager, admin, super_admin | ۱ |
@@ -263,6 +263,7 @@
 | [MemberAccount](#surf-studio-page-memberaccount) | `MemberAccount.tsx` | ۰ | ۴ | ۱ | ۱ |
 | [Members](#surf-studio-page-members) | `Members.tsx` | ۵ | ۱۲ | ۴ | ۱ |
 | [Nutrition](#surf-studio-page-nutrition) | `Nutrition.tsx` | ۵ | ۱۱ | ۴ | ۲ |
+| [Payments](#surf-studio-page-payments) | `Payments.tsx` | ۴ | ۹ | ۵ | ۱ |
 | [Programs](#surf-studio-page-programs) | `Programs.tsx` | ۵ | ۱۱ | ۶ | ۲ |
 | [Settings](#surf-studio-page-settings) | `Settings.tsx` | ۲ | ۱۴ | ۹ | ۲ |
 | [Shop](#surf-studio-page-shop) | `Shop.tsx` | ۶ | ۴۱ | ۰ | ۱ |
@@ -399,7 +400,7 @@
 
 - فایل: [`mp-app/studio/src/pages/Expenses.tsx](../../mp-app/studio/src/pages/Expenses.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`
-- چرا این نقش‌ها: هزینه‌ها سود/زیان باشگاه را می‌سازند؛ reception/coach/member رد می‌شوند (finance.read سرور)
+- چرا این نقش‌ها: هزینه‌ها؛ خواندن finance.read و نوشتن finance.write؛ مالک همیشه مجاز است
 - کنترل‌ها: ۲ دکمه · ۴ ورودی · ۲ عددی · ۱ انتخابی · ۲ دیالوگ
 
 | متد | مسیر | نگهبان | نقش‌ها |
@@ -417,7 +418,7 @@
 
 - فایل: [`mp-app/studio/src/pages/Finance.tsx](../../mp-app/studio/src/pages/Finance.tsx)
 - نقش‌ها: `super_admin`, `admin`, `manager`
-- چرا این نقش‌ها: درآمد باشگاه و CSV همهٔ پرداخت‌ها — reception/coach/member رد می‌شوند (rbac DENIES)
+- چرا این نقش‌ها: دادهٔ مالی؛ admin/manager پیش‌فرض خاموش و فقط با finance.read یا finance.write
 - کنترل‌ها: ۱۲ دکمه · ۸ ورودی · ۲ انتخابی · ۲ دیالوگ
 - دکمه‌ها: «خلاصهٔ مالی» · «دانلود CSV حسابداری» · «محاسبه» · «بازگشت وجه» · «پاک کردن»
 
@@ -523,6 +524,26 @@
 | `POST` | `/api/v1/nutrition/weight-logs` | permission | member, coach, manager, admin, super_admin |
 
 - تست‌ها: [`nutritionNoMemberSentinel.test.tsx`](../../mp-app/studio/tests/nutritionNoMemberSentinel.test.tsx) · [`nutritionPage.test.tsx`](../../mp-app/studio/tests/nutritionPage.test.tsx)
+
+<a id="surf-studio-page-payments"></a>
+
+### Payments
+
+- فایل: [`mp-app/studio/src/pages/Payments.tsx](../../mp-app/studio/src/pages/Payments.tsx)
+- نقش‌ها: `super_admin`, `admin`, `manager`, `reception`
+- چرا این نقش‌ها: ثبت و جست‌وجوی پرداخت عملیاتی؛ مستقل از گزارش مالی و مجوز شخصی آن
+- کنترل‌ها: ۷ دکمه · ۱ ورودی · ۱ انتخابی
+- دکمه‌ها: «بازگشت وجه» · «پاک کردن»
+
+| متد | مسیر | نگهبان | نقش‌ها |
+|---|---|---|---|
+| `POST` | `/api/v1/payments` | permission | member, reception, manager, admin, super_admin |
+| `POST` | `/api/v1/payments/*/fail` | permission | reception, manager, admin, super_admin |
+| `GET` | `/api/v1/payments/*/receipt` | permission | member, reception, manager, admin, super_admin |
+| `POST` | `/api/v1/payments/*/refund` | grant:finance.write, permission, roles | manager, admin, super_admin |
+| `POST` | `/api/v1/payments/*/verify` | grant:finance.write, permission | reception, manager, admin, super_admin |
+
+- تست‌ها: [`paymentsPage.test.tsx`](../../mp-app/studio/tests/paymentsPage.test.tsx)
 
 <a id="surf-studio-page-programs"></a>
 

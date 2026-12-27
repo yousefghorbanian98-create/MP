@@ -20,6 +20,7 @@ import { toast } from "./Feedback";
 import { useAppStore } from "../stores/appStore";
 import { parseStudioRoute, useStudioLocation } from "../lib/navigation";
 import { useMotionPreset } from "../lib/motion";
+import { needsPersonalFinancePermission, parseRole } from "../lib/roleNav";
 import { TextReveal } from "./ui/TextReveal";
 
 const titles: Record<string, { title: string; sub: string }> = {
@@ -31,6 +32,7 @@ const titles: Record<string, { title: string; sub: string }> = {
   chat: { title: "چت", sub: "گفتگو با اعضا" },
   checkin: { title: "حضور و چک‌این", sub: "نمای زندهٔ ورود اعضا" },
   classes: { title: "کلاس‌ها", sub: "ظرفیت و رزرو کلاس‌ها" },
+  payments: { title: "پرداخت‌ها", sub: "ثبت، جست‌وجو و رسید پرداخت حضوری" },
   finance: { title: "مالی و پرداخت", sub: "خلاصهٔ مالی، کمیسیون و خروجی CSV" },
   expenses: { title: "هزینه‌ها", sub: "ثبت و ویرایش هزینه‌های باشگاه" },
   history: { title: "تاریخچه", sub: "خط زمانی پرداخت‌ها و ورودها با فیلتر تاریخ" },
@@ -47,6 +49,7 @@ const SECTIONS: Record<string, string> = {
   members: "اعضا و عملیات",
   checkin: "اعضا و عملیات",
   classes: "اعضا و عملیات",
+  payments: "اعضا و عملیات",
   programs: "اعضا و عملیات",
   assessment: "اعضا و عملیات",
   nutrition: "اعضا و عملیات",
@@ -78,7 +81,8 @@ export function TopBar() {
   const page = route.type === "staff" ? route.page : "dashboard";
   const search = useAppStore((state) => state.search);
   const setSearch = useAppStore((state) => state.setSearch);
-  const { finishPhoneChange } = useAuth();
+  const { finishPhoneChange, refreshStaffProfile } = useAuth();
+  const role = parseRole();
   const [me, setMe] = useState<Me | null>(null);
   const [meError, setMeError] = useState<string | null>(null);
   const [phoneChangeOpen, setPhoneChangeOpen] = useState(false);
@@ -89,7 +93,10 @@ export function TopBar() {
   useEffect(() => {
     const ctrl = new AbortController();
     let active = true;
-    fetchMe(undefined, ctrl.signal)
+    const request = needsPersonalFinancePermission(role)
+      ? refreshStaffProfile?.(ctrl.signal) ?? fetchMe(undefined, ctrl.signal)
+      : fetchMe(undefined, ctrl.signal);
+    request
       .then((result) => {
         if (active) setMe(result);
       })
@@ -100,7 +107,7 @@ export function TopBar() {
       active = false;
       ctrl.abort();
     };
-  }, []);
+  }, [role, refreshStaffProfile]);
 
   const initials = me?.full_name
     ? me.full_name

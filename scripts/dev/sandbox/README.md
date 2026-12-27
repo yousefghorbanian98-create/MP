@@ -65,4 +65,4 @@ python scripts/dev/sandbox/shoot_screens.py
 | `.mutmut-cache` | می‌رود | `mutmut run` (شبانه) — عدد قبلی همیشه قابل بازتولید نیست |
 | `/tmp/mp-chromium` | می‌رود | `install_chromium.sh` |
 | `evidence/…/screens/*.png` | **می‌ماند** (commit + zip) | لینک زیپ در `SCREENS.md` |
-| کد، اسناد، شاهدها | **می‌ماند** (GitHub) | `git clone` + `git checkout arena/3c08bfbd-mp` |
+| کد، اسناد، شاهدها | **می‌ماند** (GitHub) | `git clone https://github.com/yousefghorbanian98-create/MP.git` (شاخهٔ پیش‌فرض) |

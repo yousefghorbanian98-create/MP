@@ -17,7 +17,8 @@ import {
   type FinanceSummary,
 } from "../lib/api";
 import { useMotionPreset } from "../lib/motion";
-import { canSeePage, parseRole } from "../lib/roleNav";
+import { canSeePage, financeAccess, parseRole, paymentActions } from "../lib/roleNav";
+import { useAuth } from "../auth/AuthContext";
 import { StateView } from "../components/StateView";
 import { fa } from "../lib/useApi";
 import { errorMessage } from "../lib/errors";
@@ -31,14 +32,17 @@ import { errorMessage } from "../lib/errors";
  * پیام ورود دوباره با OTP می‌دهد و ۴۰۳ جداگانه به‌عنوان نداشتن مجوز نمایش داده می‌شود.
  */
 export function Finance() {
-  // M60/R3: صفحهٔ مالی پیش‌تر برای هر نقشی رندر می‌شد و سه دکمه‌اش برای
-  // reception/coach/member همه ۴۰۳ می‌گرفتند. حالا خودِ صفحه هم گیت می‌شود،
-  // نه فقط منو — چون کاربر می‌تواند با URL/state مستقیم به صفحه برسد.
-  // نقش ناشناخته (توکن غیر-JWT یا قدیمی) → گیت اعمال نمی‌شود و تصمیم با
-  // سرور است. منطق: پنهان‌کردن صفحه بر پایهٔ حدس، کاربر را قفل می‌کند؛
-  // سرور همچنان ۴۰۳ می‌دهد و پیامش نمایش داده می‌شود.
+  // F10-20: نقش فقط نامزد است؛ مجوز مالی مؤثر از پروفایل سرور می‌آید.
+  // نقش ناشناخته در تست/توکن قدیمی، مانند قبل، تصمیم را به سرور می‌سپارد؛
+  // اپ واقعی برای مسیر کارکنان به نقش احراز‌شده نیاز دارد.
   const role = parseRole();
-  const canExport = role === null || role === "admin" || role === "super_admin";
+  const { profile } = useAuth();
+  const grants = profile?.role === role ? profile.finance_permissions : undefined;
+  const access = financeAccess(role, grants);
+  const actions = paymentActions(role, grants);
+  const canRead = role === null || access.read;
+  const canWrite = role === null || access.write;
+  const canExport = canRead;
   const motionPreset = useMotionPreset();
   const [coachId, setCoachId] = useState("");
   const [rate, setRate] = useState("10");
@@ -78,7 +82,7 @@ export function Finance() {
   // خلاصه هنگام باز شدن صفحه بارگذاری می‌شود — صفحهٔ مالی نباید تا کلیک
   // کاربر خالی بماند و «خراب» به نظر برسد.
   useMountEffect(() => {
-    void fetchSummary();
+    if (canRead) void fetchSummary();
   });
 
   const calculateCommission = () =>
@@ -104,18 +108,17 @@ export function Finance() {
       URL.revokeObjectURL(url);
     });
 
-  if (role && !canSeePage("finance", role)) {
+  if (role && !canSeePage("finance", role, grants)) {
     return (
       <div className="surface-card p-5 text-sm text-ink-dim" role="alert">
-        گزارش مالی برای نقش شما مجاز نیست. سرور هم این را رد می‌کند (۴۰۳) — این پیام
-        فقط توضیح می‌دهد چرا صفحه خالی است.
+        گزارش مالی برای این حساب مجاز نیست. برای admin/manager مجوز شخصی فعال لازم است.
       </div>
     );
   }
 
   return (
     <motion.div {...motionPreset.rise} className="space-y-4">
-      <div className="surface-card space-y-4 p-5">
+      {canRead && <div className="surface-card space-y-4 p-5">
         <h2 className="text-sm font-bold">گزارش مالی</h2>
         <div className="flex items-center gap-3">
           <button onClick={fetchSummary} disabled={busy} className="focus-ring rounded-xl bg-primary px-4 py-2 text-sm text-bg transition-transform hover:scale-[1.02] active:scale-95 motion-reduce:hover:transform-none motion-reduce:active:transform-none">
@@ -151,22 +154,22 @@ export function Finance() {
           </motion.div>
           )}
         </StateView>
-      </div>
+      </div>}
 
-      <PaymentPanel />
+      <PaymentPanel canVerify={actions.verify} canRefund={actions.refund} />
 
-      <CouponPanel />
+      {canWrite && <CouponPanel />}
 
-      <ReceiptQueue />
+      <ReceiptQueue canWrite={canWrite} />
 
-      <LedgerPanel />
+      <LedgerPanel canWrite={canWrite} />
 
-      <div className="surface-card space-y-4 p-5">
+      {canRead && <div className="surface-card space-y-4 p-5">
         <h2 className="text-sm font-bold">سود و زیان دوره‌ای (QF-10)</h2>
         <PeriodReportPanel />
-      </div>
+      </div>}
 
-      <div className="surface-card space-y-4 p-5">
+      {canWrite && <div className="surface-card space-y-4 p-5">
         <h2 className="text-sm font-bold">کمیسیون مربی</h2>
         <div className="flex flex-wrap items-center gap-3">
           <Input
@@ -194,7 +197,7 @@ export function Finance() {
             <p>کمیسیون {fa(commission.rate * 100)}٪: <b className="text-primary-light">{fa(commission.commission_rial)}</b> ریال</p>
           </motion.div>
         )}
-      </div>
+      </div>}
 
       {error && (
         <motion.p {...motionPreset.fade} className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-2 text-sm text-danger">

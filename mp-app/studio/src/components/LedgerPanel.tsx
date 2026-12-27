@@ -29,7 +29,7 @@ const KIND_LABELS: Record<LedgerRow["kind"], string> = {
 
 const rial = (value: number) => `${value.toLocaleString("fa-IR")} ریال`;
 
-export function LedgerPanel() {
+export function LedgerPanel({ canWrite = true }: { canWrite?: boolean }) {
   const [memberId, setMemberId] = useState<number | null>(null);
   const [ledger, setLedger] = useState<MemberLedger | null>(null);
   const [loading, setLoading] = useState(false);
@@ -167,7 +167,7 @@ export function LedgerPanel() {
                 {
                   title: "",
                   key: "actions",
-                  render: (_, row) => (
+                  render: (_, row) => canWrite ? (
                     <Button
                       size="small"
                       disabled={row.reversed_by_entry_id !== null || row.kind === "reversal"}
@@ -178,7 +178,7 @@ export function LedgerPanel() {
                     >
                       معکوس‌سازی
                     </Button>
-                  ),
+                  ) : null,
                 },
               ]}
             />
@@ -188,7 +188,7 @@ export function LedgerPanel() {
 
       <Modal
         title="معکوس‌سازی ردیف دفتر"
-        open={reversing !== null}
+        open={canWrite && reversing !== null}
         okText="ثبت معکوس"
         cancelText="انصراف"
         confirmLoading={busy}

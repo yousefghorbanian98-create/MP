@@ -643,6 +643,11 @@ export async function fetchHealth(signal?: AbortSignal): Promise<HealthInfo> {
 
 // ── من (GET /members/me) — M46-c2 ──
 
+export interface FinancePermissions {
+  read: boolean;
+  write: boolean;
+}
+
 export interface Me {
   id: number;
   user_id: number;
@@ -652,6 +657,8 @@ export interface Me {
   goal: string;
   gender: string;
   height_cm: number | null;
+  /** فقط برای admin/manager/مالک؛ نبود فیلد = دسترسی مالی تأییدنشده. */
+  finance_permissions?: FinancePermissions;
   /** JSON-encoded list of member constraints returned by `/members/me`. */
   constraints: string;
 }

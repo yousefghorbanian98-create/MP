@@ -5,9 +5,9 @@
     "gates": 57,
     "modules": 24,
     "operations": 168,
-    "studio_pages": 18,
+    "studio_pages": 19,
     "tables": 65,
-    "test_files": 339
+    "test_files": 341
   },
   "endpoint_users": {
     "DELETE /api/v1/admin/permissions/*": [
@@ -146,7 +146,8 @@
       "client-feature:core"
     ],
     "GET /api/v1/payments/*/receipt": [
-      "studio-page:Finance"
+      "studio-page:Finance",
+      "studio-page:Payments"
     ],
     "GET /api/v1/payments/finance/summary": [
       "studio-page:Finance"
@@ -271,22 +272,26 @@
       "studio-page:Nutrition"
     ],
     "POST /api/v1/payments": [
-      "studio-page:Finance"
+      "studio-page:Finance",
+      "studio-page:Payments"
     ],
     "POST /api/v1/payments/*/approve": [
       "studio-page:Finance"
     ],
     "POST /api/v1/payments/*/fail": [
-      "studio-page:Finance"
+      "studio-page:Finance",
+      "studio-page:Payments"
     ],
     "POST /api/v1/payments/*/refund": [
-      "studio-page:Finance"
+      "studio-page:Finance",
+      "studio-page:Payments"
     ],
     "POST /api/v1/payments/*/reject": [
       "studio-page:Finance"
     ],
     "POST /api/v1/payments/*/verify": [
-      "studio-page:Finance"
+      "studio-page:Finance",
+      "studio-page:Payments"
     ],
     "POST /api/v1/payments/coupons": [
       "studio-page:Finance"
@@ -5755,7 +5760,7 @@
         "mp-app/studio/tests/expensesPage.test.tsx",
         "mp-app/studio/tests/moneySourceGate.test.tsx"
       ],
-      "why": "هزینه‌ها سود/زیان باشگاه را می‌سازند؛ reception/coach/member رد می‌شوند (finance.read سرور)"
+      "why": "هزینه‌ها؛ خواندن finance.read و نوشتن finance.write؛ مالک همیشه مجاز است"
     },
     {
       "anchor": "surf-studio-page-finance",
@@ -5976,7 +5981,7 @@
       "tests": [
         "mp-app/studio/tests/financePage.test.tsx"
       ],
-      "why": "درآمد باشگاه و CSV همهٔ پرداخت‌ها — reception/coach/member رد می‌شوند (rbac DENIES)"
+      "why": "دادهٔ مالی؛ admin/manager پیش‌فرض خاموش و فقط با finance.read یا finance.write"
     },
     {
       "anchor": "surf-studio-page-history",
@@ -6298,6 +6303,116 @@
         "mp-app/studio/tests/nutritionPage.test.tsx"
       ],
       "why": "عضو برنامهٔ غذایی خودش"
+    },
+    {
+      "anchor": "surf-studio-page-payments",
+      "buttons": [
+        "بازگشت وجه",
+        "پاک کردن"
+      ],
+      "control_total": 9,
+      "controls": {
+        "buttons": 7,
+        "inputs": 1,
+        "modals": 0,
+        "numbers": 0,
+        "selects": 1
+      },
+      "endpoints": [
+        {
+          "function": "createPayment",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/payments",
+          "roles": [
+            "member",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "failPayment",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/payments/*/fail",
+          "roles": [
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchReceipt",
+          "guards": [
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "GET",
+          "path": "/api/v1/payments/*/receipt",
+          "roles": [
+            "member",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "refundPayment",
+          "guards": [
+            "grant:finance.write",
+            "permission",
+            "roles"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/payments/*/refund",
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "verifyPayment",
+          "guards": [
+            "grant:finance.write",
+            "permission"
+          ],
+          "in_contract": true,
+          "method": "POST",
+          "path": "/api/v1/payments/*/verify",
+          "roles": [
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        }
+      ],
+      "file": "mp-app/studio/src/pages/Payments.tsx",
+      "kind": "studio-page",
+      "lane": "استودیو",
+      "name": "Payments",
+      "roles": [
+        "super_admin",
+        "admin",
+        "manager",
+        "reception"
+      ],
+      "tests": [
+        "mp-app/studio/tests/paymentsPage.test.tsx"
+      ],
+      "why": "ثبت و جست‌وجوی پرداخت عملیاتی؛ مستقل از گزارش مالی و مجوز شخصی آن"
     },
     {
       "anchor": "surf-studio-page-programs",
@@ -8081,6 +8196,6 @@
   "tests": {
     "backend": 205,
     "client": 30,
-    "studio": 104
+    "studio": 106
   }
 }

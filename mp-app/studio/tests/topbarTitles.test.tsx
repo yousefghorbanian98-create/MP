@@ -25,6 +25,7 @@ const expected: Record<PageId, string> = {
   assessment: "ارزیابی",
   chat: "چت",
   checkin: "حضور و چک‌این",
+  payments: "پرداخت‌ها",
   finance: "مالی و پرداخت",
   expenses: "هزینه‌ها",
   analytics: "تحلیل‌ها",

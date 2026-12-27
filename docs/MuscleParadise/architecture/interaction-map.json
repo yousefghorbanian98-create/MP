@@ -1144,6 +1144,105 @@
       ]
     },
     {
+      "surface": "Payments",
+      "kind": "studio-page",
+      "file": "mp-app/studio/src/pages/Payments.tsx",
+      "components": [
+        "mp-app/studio/src/components/PaymentPanel.tsx"
+      ],
+      "controls": {
+        "buttons": 7,
+        "inputs": 1,
+        "numbers": 0,
+        "selects": 1,
+        "modals": 0
+      },
+      "endpoints": [
+        {
+          "function": "createPayment",
+          "method": "POST",
+          "path": "/api/v1/payments",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "member",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "failPayment",
+          "method": "POST",
+          "path": "/api/v1/payments/*/fail",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "fetchReceipt",
+          "method": "GET",
+          "path": "/api/v1/payments/*/receipt",
+          "in_contract": true,
+          "guards": [
+            "permission"
+          ],
+          "roles": [
+            "member",
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "refundPayment",
+          "method": "POST",
+          "path": "/api/v1/payments/*/refund",
+          "in_contract": true,
+          "guards": [
+            "grant:finance.write",
+            "permission",
+            "roles"
+          ],
+          "roles": [
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        },
+        {
+          "function": "verifyPayment",
+          "method": "POST",
+          "path": "/api/v1/payments/*/verify",
+          "in_contract": true,
+          "guards": [
+            "grant:finance.write",
+            "permission"
+          ],
+          "roles": [
+            "reception",
+            "manager",
+            "admin",
+            "super_admin"
+          ]
+        }
+      ],
+      "tests": [
+        "mp-app/studio/tests/paymentsPage.test.tsx"
+      ]
+    },
+    {
       "surface": "Programs",
       "kind": "studio-page",
       "file": "mp-app/studio/src/pages/Programs.tsx",

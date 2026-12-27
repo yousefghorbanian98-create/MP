@@ -1,119 +1,65 @@
 <div align="center">
   <img src="docs/MuscleParadise/assets/readme-hero.svg" alt="Muscle Paradise — سامانهٔ عملیات باشگاه" width="100%" />
-  <h1>Muscle Paradise</h1>
-  <p dir="rtl"><strong>سامانهٔ فارسی‌محور عملیات باشگاه — از تجربهٔ عضو تا کار روزانهٔ تیم</strong></p>
-  <p dir="rtl">یک API دامنه، یک پنل وب برای کادر، یک اپ برای عضو؛ همه با یک قرارداد و یک پالت.</p>
-  <p>
-    <a href="https://github.com/yousefghorbanian98-create/MP/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/yousefghorbanian98-create/MP/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-    <a href="LICENSE"><img alt="License: Proprietary" src="https://img.shields.io/badge/License-Proprietary-D6B650?style=for-the-badge"></a>
-  </p>
-  <p>
-    <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white">
-    <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white">
-    <img alt="Flutter" src="https://img.shields.io/badge/Client-Flutter-02569B?style=flat-square&logo=flutter&logoColor=white">
-    <img alt="React and TypeScript" src="https://img.shields.io/badge/Studio-React%20%2B%20TypeScript-149ECA?style=flat-square&logo=react&logoColor=white">
-    <img alt="Persian RTL" src="https://img.shields.io/badge/UI-Persian%20%7C%20RTL-10B981?style=flat-square">
-  </p>
 </div>
 
-<p align="center" dir="rtl">
-  <a href="#tour"><strong>۶۰ ثانیه تا شناخت</strong></a> ·
-  <a href="#wiring"><strong>سیم‌کشی: از دکمه تا جدول</strong></a> ·
-  <a href="#surfaces"><strong>فهرست کامل صفحه‌ها و کنترل‌ها</strong></a> ·
-  <a href="#verify"><strong>خودت بسنج</strong></a> ·
-  <a href="#maps"><strong>نقشهٔ نقشه‌ها</strong></a> ·
-  <a href="#quickstart"><strong>شروع توسعه</strong></a> ·
-  <a href="#glossary"><strong>واژه‌نامه</strong></a>
+<div dir="rtl" lang="fa">
+
+# سامانهٔ عملیات باشگاه — Muscle Paradise
+
+پلتفرم فارسی‌محور و راست‌به‌چپ برای مدیریت یک باشگاه: تجربهٔ عضو، کار روزانهٔ کادر و API مشترک در یک مخزن.
+
+<p dir="rtl">
+  <a href="#overview">معرفی</a> · <a href="#recent">تازه‌ها</a> · <a href="#architecture">معماری</a> · <a href="#quickstart">شروع سریع</a> · <a href="#docs">مستندات</a>
 </p>
 
-> 🚧 **وضعیت:** توسعه فعال است و این صفحه ادعای آمادگی انتشار ندارد. سبز بودن CI فقط همان اجرا را ثابت می‌کند؛ جایگزین QA دستگاه، سرویس‌های بیرونی، بازیابی پشتیبان یا تأیید انتشار نیست. `RELEASE = NO-GO` تا بستهٔ QA و فهرست تعامل‌ها بسته شود.
->
-> 🧭 **baseline انتشار:** طبق [ADR-007](docs/MuscleParadise/adr/007-pwa-primary-release.md)، PWA مشترک React بر پایهٔ `mp-app/studio/` رابط اصلی انتشار اول است؛ Flutter/Android و Electron حفظ می‌شوند. این تصمیم به‌تنهایی پیاده‌سازی، parity یا انتشار را ثابت نمی‌کند. [ADR-006](docs/MuscleParadise/adr/006-shared-react-pwa.md) جهت را ثبت می‌کند و [تحلیل شواهد](docs/MuscleParadise/architecture/analysis-2026-11-23.md) فاصله‌ها را.
->
-> 🔒 **مجوز:** مخزن عمومی است، نرم‌افزار اختصاصی؛ مشاهدهٔ کد مجوز استفاده، کپی یا بازتوزیع نمی‌دهد. [LICENSE](LICENSE).
+[CI در GitHub Actions](https://github.com/yousefghorbanian98-create/MP/actions/workflows/ci.yml) · [مجوز اختصاصی](LICENSE)
 
+> **وضعیت انتشار: `NO-GO`.** توسعه فعال است؛ سبز بودن CI به‌معنای تکمیل QA دستگاه، سرویس‌های بیرونی، بازیابی یا مجوز انتشار نیست. [آمادگی انتشار](docs/MuscleParadise/RELEASE-READINESS.md)
+
+<a id="overview"></a>
 <a id="tour"></a>
-## 🎯 ۶۰ ثانیه تا شناخت
 
-این مخزن یک محصول است، نه مجموعه‌ای از نمونه‌کد. سه لایه دارد و هر لایه یک مصرف‌کننده:
+## معرفی کوتاه
 
-<table>
-<tr>
-<td width="50%" valign="top" dir="rtl">
+| بخش | کاربرد و مسیر کد |
+|---|---|
+| **عضو** | برنامه و تغذیه، حضور، کلاس، کیف پول و ارتباط با مربی؛ مسیرهای `/member/*` در [Studio](mp-app/studio/) و [کلاینت Flutter](mp-app/client/) |
+| **کادر باشگاه** | داشبورد، اعضا، کلاس و ظرفیت، حضور، چت، تاریخچه، مالی، هزینه، فروشگاه و مرکز کنترل؛ [پنل React](mp-app/studio/src/pages/) |
+| **API و داده** | [FastAPI](mp-app/backend/)، [قرارداد عملیات API](mp-app/backend/api/routes.json)، ماژول‌های دامنه، SQLAlchemy و مهاجرت‌های نسخه‌دار؛ SQLite مبنای فعلی است |
 
-### برای عضو
-اپ عضو (Flutter + مسیر PWA) مسیر تمرین، تغذیه، حضور، کیف پول و ارتباط با مربی را می‌دهد. دادهٔ نمایشی گمراه‌کننده ندارد؛ هر صفحه یا دادهٔ واقعی دارد یا صریح می‌گوید ندارد.
+**مسیر انتشار اول:** PWA مشترک React برای عضو و کادر در `mp-app/studio/`؛ Flutter/Android و Electron حفظ می‌شوند. [تصمیم ADR-007](docs/MuscleParadise/adr/007-pwa-primary-release.md) انتخاب رابط است، نه تأیید انتشار یا برابری کامل قابلیت‌ها.
 
-</td>
-<td width="50%" valign="top" dir="rtl">
+<a id="recent"></a>
 
-### برای کادر باشگاه
-استودیو (React + TypeScript) هجده صفحه دارد (عملیاتی، عضو و عمومی): داشبورد، اعضا، برنامه، تغذیه، ارزیابی، کلاس و ظرفیت، حضور، چت، تاریخچه، مالی، هزینه، فروشگاه، تحلیل، مرکز کنترل، حساب عضو، تنظیمات، ورود و صفحهٔ عمومی (`/welcome`). کنترل‌هایش بومی‌اند (`src/lib/antdShim.tsx`) و کتابخانهٔ UI خارجی در باندل نیست. نقش‌ها در UI و در سرور جدا بررسی می‌شوند.
+## تازه‌ها
 
-</td>
-</tr>
-<tr>
-<td valign="top" dir="rtl">
-
-### برای مهندس
-یک API نسخه‌دار (FastAPI) با قرارداد ماشین‌خوان: هر عملیات، نگهبان و نقش‌هایش در `routes.json` است. منطق در ماژول‌های دامنه و داده در مدل‌های SQLAlchemy؛ مهاجرت‌ها نسخه‌دار.
-
-</td>
-<td valign="top" dir="rtl">
-
-### برای بازبین
-هر ادعا یک دروازه دارد: تست، میوتیشن نام‌دار، و سند شاهد. عددها از کد ساخته می‌شوند، نه از حافظه. جای شک، [فهرست دروازه‌ها](docs/MuscleParadise/GATES-INDEX.md) است.
-
-</td>
-</tr>
-</table>
+| تغییر | وضعیت در کد |
+|---|---|
+| **پرداخت و دسترسی مالی (F10-20)** | صفحهٔ مستقل `/staff/payments` برای عملیات پرداخت؛ گزارش مالی و هزینه برای مدیر/سرپرست پیش‌فرض بسته است و فقط با مجوز شخصی فعال باز می‌شود. مالک همیشه مجاز است. [قوانین دسترسی](mp-app/studio/src/lib/roleNav.ts) · [سرور](mp-app/backend/app/security/grants.py) |
+| **عملیات کادر (ادغام‌شده)** | کارت‌های نیازمند توجه، فهرست رزرو کلاس، قفل حساب کارکنان، جلوگیری از تکرار و بهبود صف آفلاین؛ [PR #56](https://github.com/yousefghorbanian98-create/MP/pull/56) |
+| **تجربهٔ عضو و کنترل‌ها** | مسیرهای عضو در PWA، مرکز کنترل مالک و کش رمزنگاری‌شدهٔ برنامه/حضور؛ [مسیرها](mp-app/studio/src/lib/navigation.ts) · [مرکز کنترل](mp-app/studio/src/pages/ControlCenter.tsx) · [سیاست آفلاین](mp-app/studio/src/lib/offlinePolicy.ts) |
 
 <a id="architecture"></a>
-## 🗺️ نقشهٔ سامانه
+<a id="wiring"></a>
+
+## معماری در یک نگاه
 
 <div align="center">
-  <a href="docs/MuscleParadise/architecture/system-integrated-flow-v1-2026-11-23.svg">
-    <img src="docs/MuscleParadise/architecture/system-integrated-flow-v1-2026-11-23.svg" alt="فلوچارت یکپارچه: نقش‌ها، اپ‌ها، صفحه‌ها، API، سرویس‌ها و داده" width="100%">
+  <a href="docs/MuscleParadise/assets/system-architecture.svg">
+    <img src="docs/MuscleParadise/assets/system-architecture.svg" alt="نمودار معماری: PWA مشترک و کلاینت Flutter، API نسخه‌دار، ماژول‌ها، داده و کش؛ وابستگی‌های شرطی جدا نشان داده شده‌اند" width="100%" />
   </a>
 </div>
 
-<p align="center" dir="rtl"><sub>خط پیوسته یعنی اتصال قابل‌ردیابی در کد؛ خط‌چین کهربایی یعنی هدف یا تصمیم باز. برای نسخهٔ لایه‌به‌لایه و راهنمای خواندن،
-<a href="docs/MuscleParadise/architecture/wiring-layers-2026-11-30.svg">سیم‌کشی لایه‌ها</a> و
-<a href="docs/MuscleParadise/KNOWLEDGE-MAP.fa.md">نقشهٔ دانش</a> را ببینید.</sub></p>
-
-| لایه | جایش در مخزن | چه چیزی را تعیین می‌کند |
-|---|---|---|
-| رابط کاربری | `mp-app/studio/src`, `mp-app/client/lib` | صفحه‌ها، کنترل‌ها، حالت‌های بارگذاری/خطا، نقش‌های قابل‌دیدن |
-| قرارداد | `mp-app/backend/api/routes.json` | مسیر، متد، نگهبان، نقش‌های مجاز هر عملیات |
-| دامنه | `mp-app/backend/modules/*` | قاعده‌های کسب‌وکار: ظرفیت، پرداخت، عضویت، ارزیابی |
-| داده | `mp-app/backend/db/models`, `db/migrations` | جدول‌ها و تاریخ نسخه‌هایشان |
-
-<a id="wiring"></a>
-## 🔌 سیم‌کشی: از یک دکمه تا یک جدول
-
-این نمونه واقعی است؛ هر پله قابل کلیک و قابل اجراست. کاربر در صفحهٔ اعضا تایپ می‌کند:
-
-```text
-۱. Members.tsx  →  <MemberTable>                  [mp-app/studio/src/pages/Members.tsx](mp-app/studio/src/pages/Members.tsx#L1-L18)
-۲. MemberTable  →  fetchMembersSummary(q)          [mp-app/studio/src/components/MemberTable.tsx](mp-app/studio/src/components/MemberTable.tsx#L30-L34)
-۳. api.ts       →  GET /admin/members-summary?q=   [mp-app/studio/src/lib/api.ts](mp-app/studio/src/lib/api.ts#L174-L193)
-۴. قرارداد      →  guard: permission · نقش‌ها      [routes.json](mp-app/backend/api/routes.json)
-۵. روتر         →  modules/admin/router.py         [router.py](mp-app/backend/modules/admin/router.py#L112)
-۶. سرویس        →  modules/admin/analytics.py      [analytics.py](mp-app/backend/modules/admin/analytics.py#L295)
-۷. داده         →  جدول members                     [db/models/membership.py](mp-app/backend/db/models/membership.py)
-۸. تست‌ها       →  استودیو + یکپارچهٔ بک‌اند        [tests](mp-app/studio/tests) · [integration](mp-app/backend/tests/integration/test_m45_admin_attendance.py)
-```
-
-سه قاعدهٔ ثابت که در همین مسیر دیده می‌شوند:
-
-1. **پنهان‌کردن دکمه امنیت نیست.** نقش در UI (`roleNav.ts`) و در سرور (`rbac.py`) جدا بررسی می‌شود.
-2. **سرور منبع نتیجه است.** جست‌وجو در سرور انجام می‌شود؛ فیلتر مرورگری عضوی را که در صفحهٔ اول نیست پیدا نمی‌کند.
-3. **هر پله تست دارد.** اگر یکی نباشد، در بخش ۹ نقشهٔ دانش به‌عنوان شکاف ثبت می‌شود.
+نمودارها SVG محلی و مستقل از شاخه یا سرویس بیرونی هستند؛ خط پیوسته اتصال مفهومی و خط‌چین وابستگی شرطی یا نیازمند بررسی است، نه اثبات کارکرد سرتاسری. برای اندازهٔ کامل، تصویر را باز کنید. [راهنمای معماری](docs/MuscleParadise/architecture/system-atlas.md) · [سیم‌کشی لایه‌ها](docs/MuscleParadise/architecture/wiring-layers-2026-11-30.svg) · [فهرست کامل نمودارها](docs/MuscleParadise/architecture/README.md)
 
 <a id="surfaces"></a>
-## 📋 فهرست کامل صفحه‌ها، کنترل‌ها و اتصال‌ها
 
-این جدول با `python3 scripts/knowledge_map.py` از کد ساخته می‌شود و گیت `G55` کهنگی‌اش را می‌گیرد؛ دستی ویرایش نمی‌شود.
+## نقشهٔ دانش و کنترل‌ها
+
+[نقشهٔ کامل مهندسی](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md) صفحه‌ها، کنترل‌ها، عملیات API، جدول‌ها و تست‌ها را به کد وصل می‌کند. جدول تولیدشدهٔ زیر برای مرور سریع است و به‌صورت پیش‌فرض بسته است.
+
+<details>
+<summary><strong>نمایش جدول تولیدشدهٔ صفحات و ویژگی‌ها</strong></summary>
 
 <!-- BEGIN:WIRING-TABLE (generated by scripts/knowledge_map.py) -->
 
@@ -134,6 +80,7 @@
 | MemberAccount | ۰ | ۴ | ۱ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-memberaccount) |
 | Members | ۵ | ۱۲ | ۴ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-members) |
 | Nutrition | ۵ | ۱۱ | ۴ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-nutrition) |
+| Payments | ۴ | ۹ | ۵ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-payments) |
 | Programs | ۵ | ۱۱ | ۶ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-programs) |
 | Settings | ۲ | ۱۴ | ۹ | ۲ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-settings) |
 | Shop | ۶ | ۴۱ | ۰ | ۱ | [نقشه](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md#surf-studio-page-shop) |
@@ -163,128 +110,101 @@
 
 <!-- END:WIRING-TABLE -->
 
-هر ردیف به بخش خودش در [نقشهٔ دانش مهندسی](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md) وصل است: نقش‌های مجاز و دلیلشان، کنترل‌های واقعی، endpointها با نگهبان، و تست‌هایی که آن سطح را import می‌کنند.
-
-<a id="verify"></a>
-## ✅ خودت بسنج (۶۰ ثانیه)
-
-هیچ عددی در این صفحه از حافظه نمی‌آید. این‌ها را در ریشهٔ مخزن اجرا کن:
-
-```bash
-python3 scripts/knowledge_map.py --check        # نقشهٔ دانش با کد می‌خواند؟ (G55)
-python3 scripts/interaction_map.py --check      # هر endpoint مصرف‌شده در قرارداد هست؟
-python3 scripts/docs_gate.py                    # همهٔ اسناد، لینک‌ها، بلوک‌های Mermaid
-python3 scripts/quality/contrast_audit.py       # کنتراست WCAG پالت واقعی
-python3 scripts/gen_flutter_theme.py --check    # توکن‌های فلاتر از JSON ساخته شده‌اند؟
-python3 scripts/quality/prove_mutations.py      # هر دروازه با میوتیشن قرمز می‌شود؟
-cd mp-app/studio && npx vitest run              # تست‌های رابط
-cd mp-app/backend && ../..//.venv/bin/python -m pytest -q   # تست‌های API
-```
-
-| اگر … | این را ببین |
-|---|---|
-| دنبال «این دکمه چه می‌کند» هستی | [نقشهٔ دانش — بخش ۳ و ۴](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md) |
-| می‌خواهی بدانی چه چیزی هنوز آزموده نشده | [نقشهٔ دانش — بخش ۹](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md) و [فاصله تا انتشار](docs/MuscleParadise/RELEASE-READINESS.md) |
-| شک داری یک دروازه واقعاً کار می‌کند | `scripts/quality/prove_mutations.py` و [فهرست دروازه‌ها](docs/MuscleParadise/GATES-INDEX.md) |
-| دنبال تصمیم‌ها و دلیل‌ها هستی | [ADR](docs/MuscleParadise/adr/README.md) · [تصمیم‌های قطعی](docs/MuscleParadise/PROJECT-TRUTH.md) |
-
-<a id="maps"></a>
-## 📚 نقشهٔ نقشه‌ها
-
-| سؤال تو | سند |
-|---|---|
-| کل دانش مهندسی در یک صفحه (هر دکمه، هر مسیر، هر جدول) | [نقشهٔ دانش مهندسی](docs/MuscleParadise/KNOWLEDGE-MAP.fa.md) |
-| راهنمای جامع فارسی از صفر تا عملیات | [PROJECT_GUIDE](docs/MuscleParadise/PROJECT_GUIDE.fa.md) · [فصل‌ها](docs/MuscleParadise/project-guide/README.md) |
-| معماری، لایه‌ها و مرزها | [Architecture Atlas](docs/MuscleParadise/architecture/README.md) · [لایه‌ها و مرحله‌ها](docs/MuscleParadise/ARCHITECTURE-LAYERS-AND-STAGES.md) |
-| قرارداد API و کاتالوگ مسیرها | [routes.json](mp-app/backend/api/routes.json) · [کاتالوگ](docs/MuscleParadise/architecture/session-decisions-2026-11-23/API-ROUTE-CATALOG.md) |
-| فهرست دروازه‌ها و میوتیشن‌ها | [GATES-INDEX](docs/MuscleParadise/GATES-INDEX.md) |
-| کنترل‌های UI از کجا می‌آیند (Q11) | [UI-CONTROLS-Q11](docs/MuscleParadise/UI-CONTROLS-Q11.md) |
-| وضعیت کار، تصمیم‌ها و صف فعال | [PROJECT-TRUTH](docs/MuscleParadise/PROJECT-TRUTH.md) |
-| فاصله تا انتشار و هزینهٔ هر بند | [RELEASE-READINESS](docs/MuscleParadise/RELEASE-READINESS.md) · [PROJECT-TRUTH](docs/MuscleParadise/PROJECT-TRUTH.md) |
-| استقرار و عملیات | [DEPLOYMENT](docs/MuscleParadise/DEPLOYMENT.md) · [OPS-RUNBOOK](docs/MuscleParadise/OPS-RUNBOOK.md) |
-| حریم خصوصی و نگهداری داده | [DATA-RETENTION](docs/MuscleParadise/DATA-RETENTION.md) · [ADR-008](docs/MuscleParadise/adr/008-phone-change-challenge-retention.md) |
-| دستور کار نشست بعد | [SESSION_HANDOFF](docs/MuscleParadise/SESSION_HANDOFF.md) · [منبع حقیقت](docs/MuscleParadise/PROJECT-TRUTH.md) |
-| راهنمای مخزن و قواعد کار | [AGENTS.md](AGENTS.md) · [نقشهٔ مستندات](docs/README.md) |
-
-<a id="quality"></a>
-## 🧪 کیفیت: دروازه، نه قول
-
-قاعدهٔ این مخزن: هر دروازه باید بتواند **قرمز شود**. چهار نمونه از چیزهایی که خودکار گرفته می‌شوند:
-
-| دروازه | چه چیزی را می‌گیرد | اثبات |
-|---|---|---|
-| `G55 KNOWLEDGE_MAP_CURRENT` | نقشهٔ دانش کهنه شود (کد عوض شود، سند نه) | میوتیشن M121 |
-| `G54 RAW_PALETTE_RATCHET` | زیادشدن رنگ خام در UI (پالت دوتکه شود) | M119 |
-| `G53 VISUAL_BASELINE_PINNED` | سرریز افقی و baseline بصری کهنه | M117، M120 |
-| `G50 CONTENT_SECURITY_POLICY` | ضعیف‌شدن CSP در وب و Electron | M114 |
-
-فهرست کامل: [GATES-INDEX](docs/MuscleParadise/GATES-INDEX.md). اجرای همهٔ میوتیشن‌ها: `python3 scripts/quality/prove_mutations.py`.
-
-**باندل استودیو (build ۲۰۲۶-۱۲-۲۲، `npm run build` = 0، نسخهٔ ۱٫۱٫۰):** `vendor-charts` ۳۹۶٫۶۳ KB (gzip ۱۰۸٫۸۲) · `vendor-react` ۱۴۲٫۴۲ KB (۴۵٫۶۱) · `vendor-motion` ۱۱۴٫۳۸ KB (۳۷٫۷۶) · `vendor-dates` ۸۱٫۸۷ KB (۲۸٫۴۳) · `index` ۱۰۳٫۹۳ KB (۳۲٫۰۶) · `css` ۶۲٫۲۰ KB (۱۲٫۵۵). جمع گزیپ JS+CSS: **۳۶۴٫۴۴ / ۳۸۰ KB** طبق `scripts/quality/bundle_budget.py` (گیت G57، گام CI پس از build)؛ chunk `vendor-antd` حذف شده و antd از باندل خارج است. `robots.txt` هم در `public/` اضافه شد.
+</details>
 
 <a id="quickstart"></a>
-## 🚀 شروع توسعه
 
-### پیش‌نیازها
-- Python **3.11+** · Node.js **22** · Flutter SDK مطابق نسخهٔ pin‌شدهٔ CI
+## شروع سریع
 
-### ۱. API
+پیش‌نیاز: Python **3.11+** و Node.js **22**؛ برای Flutter، SDK نسخهٔ pin‌شدهٔ CI. برای راه‌اندازی API و Studio با دادهٔ نمونه از ریشهٔ مخزن:
+
+<div dir="ltr">
+
 ```bash
-cd mp-app/backend
-python3.11 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-MP_ENVIRONMENT=development uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+bash scripts/dev/sandbox/run_ui.sh
 ```
 
-### ۲. استودیو
+</div>
+
+راهنمای [اجرای محلی و حساب‌های نمونه](scripts/dev/sandbox/README.md) · [راهنمای توسعه و تست](docs/MuscleParadise/project-guide/04-development-testing-operations.md)
+
+<a id="docs"></a>
+<a id="maps"></a>
+
+## مستندات و کیفیت
+
+| نیاز | مسیر |
+|---|---|
+| شناخت و معماری | [راهنمای جامع فارسی](docs/MuscleParadise/PROJECT_GUIDE.fa.md) · [نقشهٔ معماری](docs/MuscleParadise/architecture/README.md) · [نقشهٔ تعامل](docs/MuscleParadise/architecture/interaction-map-2026-11-19.md) · [کاتالوگ API](docs/MuscleParadise/architecture/session-decisions-2026-11-23/API-ROUTE-CATALOG.md) |
+| وضعیت و تصمیم‌ها | [منبع حقیقت پروژه](docs/MuscleParadise/PROJECT-TRUTH.md) · [ADRها](docs/MuscleParadise/adr/README.md) · [دستور کار نشست](docs/MuscleParadise/SESSION_HANDOFF.md) |
+| کیفیت و انتشار | [فهرست دروازه‌ها](docs/MuscleParadise/GATES-INDEX.md) · [آمادگی انتشار](docs/MuscleParadise/RELEASE-READINESS.md) · [کنترل‌های UI](docs/MuscleParadise/UI-CONTROLS-Q11.md) |
+| عملیات و حریم | [استقرار](docs/MuscleParadise/DEPLOYMENT.md) · [راهنمای عملیات](docs/MuscleParadise/OPS-RUNBOOK.md) · [نگهداری داده](docs/MuscleParadise/DATA-RETENTION.md) |
+| شروع برای توسعه‌دهنده | [AGENTS.md](AGENTS.md) · [فهرست مستندات](docs/README.md) |
+
+<a id="verify"></a>
+<a id="quality"></a>
+
+برای بررسی نقشه و لینک‌ها از ریشهٔ مخزن:
+
+<div dir="ltr">
+
 ```bash
-cd mp-app/studio
-npm ci && npm test
-MP_API_TARGET=http://127.0.0.1:8000 npm run dev -- --host 0.0.0.0
+python3 scripts/knowledge_map.py --check
+python3 scripts/interaction_map.py --check
+python3 scripts/docs_gate.py
 ```
 
-### ۳. کلاینت
-```bash
-cd mp-app/client
-flutter pub get && flutter test
-flutter run --dart-define=MP_API=http://10.0.2.2:8000/api/v1
-```
+</div>
 
-### ۴. همه‌چیز با هم، با دادهٔ نمونه
-```bash
-bash scripts/dev/sandbox/run_ui.sh      # migrate + seed + API + Studio
-python3 scripts/dev/sandbox/shoot_screens.py   # عکس‌های baseline بصری
-```
+<details>
+<summary><strong>آزمون‌های بیشتر و جزئیات توسعه</strong></summary>
+
+- Studio: `cd mp-app/studio && npm ci && npm test`؛ ساخت: `npm run build`.
+- Backend: `cd mp-app/backend && ../../.venv/bin/python -m pytest -q` (پس از ساخت محیط مجازی در ریشه).
+- Flutter: `cd mp-app/client && flutter pub get && flutter test`.
+- کیفیت UI: `python3 scripts/quality/contrast_audit.py`؛ توکن Flutter: `python3 scripts/gen_flutter_theme.py --check`.
+- میوتیشن‌ها: `python3 scripts/quality/prove_mutations.py`؛ [فهرست دروازه‌ها](docs/MuscleParadise/GATES-INDEX.md).
+
+</details>
 
 <a id="glossary"></a>
-## 📖 واژه‌نامه
+
+<details>
+<summary><strong>واژه‌نامه</strong></summary>
 
 | واژه | معنی در این مخزن |
 |---|---|
-| **استودیو** | پنل وب React برای کادر؛ مسیرهای `/staff/*` و `/member/*` |
+| **استودیو** | پنل React برای کادر و عضو؛ مسیرهای `/staff/*` و `/member/*` |
 | **کلاینت** | اپ Flutter عضو (Android/Web) |
 | **قرارداد** | `routes.json`؛ مسیر، متد، نگهبان و نقش‌های هر عملیات |
-| **نگهبان (guard)** | شرطی که سرور با آن درخواست را رد می‌کند (`permission`، `grant:*`) |
-| **سطح (surface)** | یک صفحهٔ استودیو یا یک ویژگی کلاینت که کنترل و endpoint دارد |
-| **دروازه (gate)** | تستی که باید بتواند قرمز شود؛ بی آن، ادعا نیست |
-| **میوتیشن** | خراب‌کردن عمدی کد برای اثبات اینکه دروازه واقعاً می‌گیرد |
-| **baseline پین‌شده** | پروفایل ثابت عکس‌گیری (عرض/DPR/زبان) تا مقایسه معنا داشته باشد |
-| **پالت تک‌منبع** | `mp-app/shared/design-tokens.json`؛ تنها جای رنگ، فاصله و حرکت |
-| **NO-GO** | وضعیت انتشار: تا بستن QA و فهرست تعامل‌ها، انتشار ادعا نمی‌شود |
+| **نگهبان (guard)** | شرط سرور برای اجازه یا رد درخواست (`permission`، `grant:*`) |
+| **سطح (surface)** | یک صفحهٔ استودیو یا یک ویژگی کلاینت |
+| **دروازه (gate)** | آزمونی که باید بتواند خطای واقعی را بگیرد |
+| **میوتیشن** | خراب‌کردن عمدی کد برای اثبات اینکه دروازه خطا را می‌گیرد |
+| **baseline پین‌شده** | پروفایل ثابت عکس‌گیری برای مقایسهٔ قابل‌تکرار |
+| **پالت تک‌منبع** | [توکن‌های مشترک طراحی](mp-app/shared/design-tokens.json) |
+| **NO-GO** | وضعیت انتشار؛ تا بستن QA و فهرست تعامل‌ها، انتشار ادعا نمی‌شود |
+
+</details>
 
 <a id="license"></a>
-## 📄 مجوز و قدردانی
 
-Muscle Paradise نرم‌افزار اختصاصی است؛ [LICENSE](LICENSE) و [NOTICE-THIRD-PARTY.md](NOTICE-THIRD-PARTY.md).
+## مجوز
 
-ساختار این صفحه از دو پروژهٔ متن‌باز الگو گرفته است — ایده، نه کد:
-[repowise](https://github.com/repowise-dev/repowise) برای «نقشهٔ دانشِ قابل‌پیداکردن و ادعاهای برچسب‌دار»
-و [diagram-design](https://github.com/cathrynlavery/diagram-design) برای «دیاگرام تمیز با پالت خودِ محصول، بدون سایه و بدون شلوغی».
-هر دو MIT/AGPL مستقل‌اند و هیچ کدی از آن‌ها در این مخزن نیست.
+مخزن عمومی است، اما نرم‌افزار اختصاصی است؛ مشاهدهٔ کد مجوز استفاده، کپی یا بازتوزیع نمی‌دهد. [LICENSE](LICENSE) · [NOTICE-THIRD-PARTY.md](NOTICE-THIRD-PARTY.md)
+
+<details dir="ltr" lang="en">
+<summary><strong>English overview</strong></summary>
+
+Muscle Paradise is a Persian-first, RTL gym operations platform. It combines a versioned FastAPI backend, a shared React + TypeScript PWA for members and staff (the primary first-release client per ADR-007), and a preserved Flutter member client. The engineering knowledge map is generated from the code; release readiness remains **NO-GO**. See [release readiness](docs/MuscleParadise/RELEASE-READINESS.md) and [license](LICENSE).
+
+</details>
 
 <details>
-  <summary><strong>English overview</strong></summary>
-  <br />
-  Muscle Paradise is a Persian-first gym operations platform: a versioned FastAPI backend, a React + TypeScript staff/member Studio (the primary first-release client per ADR-007) with native UI controls (`src/lib/antdShim.tsx`, no external UI framework in the bundle), and a Flutter member client that is preserved alongside it. Everything a newcomer needs is reachable from this page: the
-  <a href="docs/MuscleParadise/KNOWLEDGE-MAP.fa.md">engineering knowledge map</a> is generated from the code (every Studio page, member route, Flutter feature, API operation, database table and quality gate) and verified by gate G55, so it cannot silently drift. Release readiness is <strong>NO-GO</strong>; see <a href="docs/MuscleParadise/RELEASE-READINESS.md">RELEASE-READINESS</a> and <a href="LICENSE">LICENSE</a>.
+<summary><strong>قدردانی طراحی</strong></summary>
+
+ایده‌های ساختار صفحه از [repowise](https://github.com/repowise-dev/repowise) و [diagram-design](https://github.com/cathrynlavery/diagram-design) الهام گرفته‌اند؛ هیچ کدی از آن‌ها در این مخزن نیست.
+
 </details>
+
+</div>
